@@ -5,6 +5,475 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "lushan-yunwu:bai-juyi",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "bai-juyi",
+    "label": "A letter from the hut",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白居易",
+        "pinyin": "bái jūyì",
+        "gloss": "Bai Juyi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+    "sourceIds": [
+      "paper-bai-juyi-lushan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-4422BBD9694EF8993C243367"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lushan-yunwu:definition",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "definition",
+    "label": "What Lushan cloud tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "庐山云雾",
+        "pinyin": "lúshān yúnwù",
+        "gloss": "Lushan cloud and mist"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+    "sourceIds": [
+      "paper-lushan-clouds-2024",
+      "tea-society-lushan-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-0568D8D2B223911B2AEBA55C",
+          "EVIDENCE-B44D384B2F8D7E44294B1903",
+          "EVIDENCE-AA116FF7FA43052597F1A0F4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lushan-yunwu:monks",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "monks",
+    "label": "The tea the monks climbed for",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "钻林茶",
+        "pinyin": "zuān lín chá",
+        "gloss": "through-the-forest tea"
+      },
+      {
+        "original": "慧远",
+        "pinyin": "huìyuǎn",
+        "gloss": "Huiyuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+    "sourceIds": [
+      "peoples-daily-lushan-2023",
+      "tea-society-lushan-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-3F618277963D2E4C0B90479B",
+          "EVIDENCE-20DE894BC872B0118324A7DE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:land-and-river",
+    "pageId": "luxi",
+    "sectionKey": "land-and-river",
+    "label": "River, forest and tea ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Luxi village and its river valley",
+    "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Luxi village and its river valley",
+        "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Landscape and land use opened in the 2017 village account; riverside silt claim removed",
+        "evidenceIds": [
+          "EVIDENCE-CF07BE4FA89AD3EA4ADDDF54"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:lost-and-revived",
+    "pageId": "luxi",
+    "sectionKey": "lost-and-revived",
+    "label": "The lost decades and the return",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "江南春",
+        "pinyin": "Jiang Nan Chun",
+        "gloss": "an An Cha works founded in 1992"
+      }
+    ],
+    "rev": 1,
+    "scope": "Revival of An Cha in Luxi",
+    "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Revival of An Cha in Luxi",
+        "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates 1983, 1992 and 1997 opened",
+        "evidenceIds": [
+          "EVIDENCE-37E1C72A38F5909D67443A42",
+          "EVIDENCE-3F7AE4C2ED5D68E6AE11E66E",
+          "EVIDENCE-2E28BE862D56D3C3B045C846",
+          "EVIDENCE-785EBDC7EFE021B1E58DCA93"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:river-history",
+    "pageId": "luxi",
+    "sectionKey": "river-history",
+    "label": "A port on the way south",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "向阳春",
+        "pinyin": "Xiang Yang Chun",
+        "gloss": "an old An Cha firm"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi as a river trading place, Ming and Qing onward",
+    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Luxi as a river trading place, Ming and Qing onward",
+        "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Goods, firm names and decline opened in the 2017 village account",
+        "evidenceIds": [
+          "EVIDENCE-9BC0D99BB19B3240A9368A70",
+          "EVIDENCE-E4A48352A42A8D23E3CAC66C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:river-why",
+    "pageId": "luxi",
+    "sectionKey": "river-why",
+    "label": "Why a village tea was known far away",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why the trade from Luxi faced south",
+    "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why the trade from Luxi faced south",
+        "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Boats, docks, southern drinkers and the basket opened; basket as pattern corrected to basket as request",
+        "evidenceIds": [
+          "EVIDENCE-F8B951AA6859A3B12C9A70B1",
+          "EVIDENCE-CE51BABF0021EE89D3F99085",
+          "EVIDENCE-FB0F83D02D4B6FB04ECE4F1C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:tea-and-bushes",
+    "pageId": "luxi",
+    "sectionKey": "tea-and-bushes",
+    "label": "One bush, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "the local Qimen tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea made in Luxi",
+    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea made in Luxi",
+        "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Bush, three teas and half year making opened in two articles",
+        "evidenceIds": [
+          "EVIDENCE-2A588CABC43CEEE21E07C90A",
+          "EVIDENCE-16D45652E71C2A00A53DFB2C",
+          "EVIDENCE-90A17C962803596571DC1A34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:where-it-is",
+    "pageId": "luxi",
+    "sectionKey": "where-it-is",
+    "label": "Where Luxi is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芦溪乡",
+        "pinyin": "Luxi xiang",
+        "gloss": "reed stream township"
+      },
+      {
+        "original": "安茶",
+        "pinyin": "an cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi township, Qimen County",
+    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p35",
+      "yao-2022",
+      "zh-wikipedia-luxi-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Luxi township, Qimen County",
+        "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Villages, river and An Cha link each opened; direction taken from the 2022 study",
+        "evidenceIds": [
+          "EVIDENCE-3A803778A491862A1F50B74E",
+          "EVIDENCE-596E14410781C72E36BAC2CE",
+          "EVIDENCE-F31818931E26AB889301C1F8",
+          "EVIDENCE-4DC05E0740AFF22C687F1B23"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mae-salong-chiang-rai:history",
+    "pageId": "mae-salong-chiang-rai",
+    "sectionKey": "history",
+    "label": "The army that stayed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mae salong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Settlement of the Nationalist soldiers",
+    "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
+    "sourceIds": [
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Settlement of the Nationalist soldiers",
+        "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1961, General Tuan and citizenship read in the village article",
+        "evidenceIds": [
+          "EVIDENCE-EB66F7B397E1E84DBA4F76B4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mae-salong-chiang-rai:tea",
     "pageId": "mae-salong-chiang-rai",
     "sectionKey": "tea",
@@ -506,458 +975,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-1AB10C8E2526273419FCDE8E",
           "EVIDENCE-AE2535F861B396D0F73CCE6E",
           "EVIDENCE-033730E331E270BABA2E2AD7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:tribute-history",
-    "pageId": "mansong",
-    "sectionKey": "tribute-history",
-    "label": "Tea for the court",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea history of Yibang and the claim for Mansong",
-    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tea history of Yibang and the claim for Mansong",
-        "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang tribute and 1735 read in the sources; fires and war line cut",
-        "evidenceIds": [
-          "EVIDENCE-2B4EF46DC595770EB4ED4821",
-          "EVIDENCE-F2F69E0DB3041C2FF4D7CAE4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:where-it-is",
-    "pageId": "mansong",
-    "sectionKey": "where-it-is",
-    "label": "A village on Yibang",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王子山",
-        "pinyin": "Wangzi Shan",
-        "gloss": "Prince Mountain"
-      },
-      {
-        "original": "背阴山",
-        "pinyin": "Beiyin Shan",
-        "gloss": "the shaded back mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and old tea ground of Mansong",
-    "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and old tea ground of Mansong",
-        "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four of six places in the note; no opened source covers the village itself",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:gardens",
-    "pageId": "manzhuan",
-    "sectionKey": "gardens",
-    "label": "Manlin and the forest trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼林",
-        "pinyin": "Mànlín",
-        "gloss": "Manlin village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old gardens of Manzhuan",
-    "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old gardens of Manzhuan",
-        "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Picking figures checked; they belong to a village near Xiangming, now said so",
-        "evidenceIds": [
-          "EVIDENCE-7F129F04E049873E5A491B13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:history-history",
-    "pageId": "manzhuan",
-    "sectionKey": "history-history",
-    "label": "A rich mountain before the fires",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼庄",
-        "pinyin": "Mànzhuāng",
-        "gloss": "Manzhuang village"
-      }
-    ],
-    "rev": 2,
-    "scope": "Qing trade and decline",
-    "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing trade and decline",
-        "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All dates checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-3A01A0E6187F2BF64E9551E1",
-          "EVIDENCE-0146BBBC54FAC0CB028B188E"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Qing trade and decline",
-        "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
-        "approvedAt": "2026-12-29",
-        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
-        "evidenceIds": [
-          "EVIDENCE-3A01A0E6187F2BF64E9551E1",
-          "EVIDENCE-0146BBBC54FAC0CB028B188E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:known-for",
-    "pageId": "manzhuan",
-    "sectionKey": "known-for",
-    "label": "An old reputation",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "General reputation, not any lot",
-    "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf description corrected to the source; both strength claims cited",
-        "evidenceIds": [
-          "EVIDENCE-A826FEE065C970DE50209750",
-          "EVIDENCE-6D165B22D6F30634B58C259F",
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
-        "approvedAt": "2026-12-29",
-        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
-        "evidenceIds": [
-          "EVIDENCE-A826FEE065C970DE50209750",
-          "EVIDENCE-6D165B22D6F30634B58C259F",
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:leaf",
-    "pageId": "manzhuan",
-    "sectionKey": "leaf",
-    "label": "One of the two strong ones",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
-        "evidenceIds": [
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:story",
-    "pageId": "manzhuan",
-    "sectionKey": "story",
-    "label": "The tea inside other people’s cakes",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35",
-      "netease-manzhuan-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
-        "evidenceIds": [
-          "EVIDENCE-BEC69826187AA4DDA04BF7F3",
-          "EVIDENCE-0D5FB690FA68D38C2F626D60",
-          "EVIDENCE-344567D5ABEA6B335B804324",
-          "EVIDENCE-0326F764FC60C9D3E3E2AAFF",
-          "EVIDENCE-0D58C53EA4BEA1B9D7462B3B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:tree-shape-why",
-    "pageId": "manzhuan",
-    "sectionKey": "tree-shape-why",
-    "label": "What a tree left to grow does",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-    "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-    "sourceIds": [
-      "unpruned-tea-trees-yunnan-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-        "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; tree age and pruning years corrected",
-        "evidenceIds": [
-          "EVIDENCE-D050A08BBC21F5383A77FAC6",
-          "EVIDENCE-4F39617B817D214CFF94ECF1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:where-it-is",
-    "pageId": "manzhuan",
-    "sectionKey": "where-it-is",
-    "label": "Where Manzhuan is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮砖",
-        "pinyin": "Mánzhuān",
-        "gloss": "Manzhuan"
-      },
-      {
-        "original": "彝族",
-        "pinyin": "Yí zú",
-        "gloss": "the Yi people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place, name and people",
-    "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p9"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Place, name and people",
-        "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles agree; legend told as legend",
-        "evidenceIds": [
-          "EVIDENCE-101B8660F7E64E4AA42696C7",
-          "EVIDENCE-401B5D3E58159FD025637BEB",
-          "EVIDENCE-8BC6402D130E22462F1DFB88"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:as-a-grade",
-    "pageId": "mao-jian",
-    "sectionKey": "as-a-grade",
-    "label": "As a rung on a grade ladder",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "毛茶",
-        "pinyin": "mao cha",
-        "gloss": "rough tea"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "An Cha",
-        "gloss": "basket tea of Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-    "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-        "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-43C287BF7AE9FFD329F62095",
-          "EVIDENCE-2904226CD8D59944D149853E",
-          "EVIDENCE-5D3A1AC5907CBBB555810D37"
         ]
       }
     ],

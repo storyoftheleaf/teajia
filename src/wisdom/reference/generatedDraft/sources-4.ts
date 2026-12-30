@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "li-ancient-tea-trees-2024",
+    "publisher": "Plant Diversity",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic analyses of ancient tea trees provide insights into the breeding history and dissemination of Chinese Assam tea",
+    "author": "Li MM et al.",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11128837/"
+  },
+  {
+    "sourceId": "li-anji-metabolites-2015",
+    "publisher": "PLOS ONE",
+    "publisherRoleLabel": "Original research",
+    "title": "Differential metabolic profiles during the albescent stages of Anji Baicha",
+    "author": "Li Chunfang and others",
+    "publishedDate": "2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622044/"
+  },
+  {
     "sourceId": "li-anthracnose-2026",
     "publisher": "BMC Plant Biology",
     "publisherRoleLabel": "Original research",
@@ -572,6 +590,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
   },
   {
+    "sourceId": "netease-ninghong-2026",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The legends of Ninghong tea",
+    "author": "",
+    "publishedDate": "2026-05-08",
+    "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
+  },
+  {
     "sourceId": "netease-old-rock-tea-2025",
     "publisher": "Shenzhou Chayun, on NetEase",
     "publisherRoleLabel": "Specialist editorial",
@@ -590,6 +617,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
   },
   {
+    "sourceId": "netease-tanyang-legends-2024",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is Tanyang Gongfu?",
+    "author": "",
+    "publishedDate": "2024-06-20",
+    "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
+  },
+  {
     "sourceId": "netease-xishan-letters-2025",
     "publisher": "Xunzhoufu, on NetEase",
     "publisherRoleLabel": "Local history feature",
@@ -606,6 +642,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-08-14",
     "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+  },
+  {
+    "sourceId": "ningde-tanyang-2022",
+    "publisher": "Ningde Radio and Television, on Sohu",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Tanyang and the weight of its history",
+    "author": "Lin Haoyun, Qiu Shutian",
+    "publishedDate": "2022-06-28",
+    "url": "https://www.sohu.com/a/561801060_121087783"
   },
   {
     "sourceId": "niu-three-black-teas-2022",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025",
     "url": "https://www.mdpi.com/2076-2607/13/8/1857"
-  },
-  {
-    "sourceId": "pu-erh-pile-multiomics-2025",
-    "publisher": "Microorganisms",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
-    "author": "",
-    "publishedDate": "2025-08-08",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12388847/"
-  },
-  {
-    "sourceId": "puer-magazine-export-cartons",
-    "publisher": "Pu’er magazine",
-    "publisherRoleLabel": "Trade history and package photographs",
-    "title": "Small packages in the loose-tea export trade",
-    "author": "Mama",
-    "publishedDate": "",
-    "url": "https://m.ipucha.com/show-25-4533.html"
-  },
-  {
-    "sourceId": "puer-magazine-jixing-design",
-    "publisher": "Pu’er magazine",
-    "publisherRoleLabel": "Designer interview",
-    "title": "The designers of Y562 and Y671",
-    "author": "Cheng Xin",
-    "publishedDate": "2017-02",
-    "url": "https://m.ipucha.com/show-24-7921.html"
-  },
-  {
-    "sourceId": "puer-mountain-aroma-2024",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Unveiling the chemical composition of unique flavor profiles in raw Pu-erh tea from different Tea-Producing Mountains",
-    "author": "Zhang Xinyi and others",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754136/"
-  },
-  {
-    "sourceId": "puer-vintage-nir-2025",
-    "publisher": "Frontiers in Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
-    "author": "",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/"
   }
 ];

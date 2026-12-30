@@ -3,6 +3,251 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "malaysian-returned-liu-bao:returned",
+    "pageId": "malaysian-returned-liu-bao",
+    "sectionKey": "returned",
+    "label": "Why the tea is called “returned”",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "malaysian-returned-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Meaning of the trade name.",
+    "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade",
+      "teajia-malaysian-returned"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "malaysian-returned-liu-bao:river-trade",
+    "pageId": "malaysian-returned-liu-bao",
+    "sectionKey": "river-trade",
+    "label": "The river route to Malaya",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "malaysian-returned-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The commercial route in the 1951 trade account.",
+    "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
+    "sourceIds": [
+      "guangxi-archives-liubao"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "malaysian-returned-liu-bao:tea-came-back",
+    "pageId": "malaysian-returned-liu-bao",
+    "sectionKey": "tea-came-back",
+    "label": "How older tea found its way back",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "malaysian-returned-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lin Hengyi’s account of Malaysian trade and a proposal reported in 2024.",
+    "text": "On a visit to Wuzhou in 2024, Malaysian trade representative Lin Hengyi saw a 1973 import order linking a Malaysian firm and a Wuzhou tea company. His family still kept tea from the 1970s. During the visit, merchants asked him about bringing older Liu Bao back to the Chinese market.",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:burned-garden-story",
+    "pageId": "mansong",
+    "sectionKey": "burned-garden-story",
+    "label": "The village that burned its own tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王子山",
+        "pinyin": "wángzǐ shān",
+        "gloss": "Prince Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The village’s own telling; no Qing record of the burning is cited.",
+    "text": "Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.\n\nThe emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.\n\nSo the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.\n\nThat is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.\n\nSince 2006 the village has been planting again, with cuttings taken from the old trees.",
+    "sourceIds": [
+      "sina-mansong-tears-2017",
+      "sina-mansong-village-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:known-for",
+    "pageId": "mansong",
+    "sectionKey": "known-for",
+    "label": "Gentle, and much imitated",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Character attributed to Mansong and the scarcity of old leaf",
+    "text": "Among pu'er drinkers Mansong stands for a gentle cup: sweet, fragrant, with little bitterness or astringency. That is close to the general character of Yibang's small leaf, which is liked for fragrance, a delicate liquor and a fresh lingering taste. Because old tree leaf is scarce and costly, the name is used very freely. A garden, a harvest and a maker say more than the name on a wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:small-leaf",
+    "pageId": "mansong",
+    "sectionKey": "small-leaf",
+    "label": "The small leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小叶种",
+        "pinyin": "xiaoye zhong",
+        "gloss": "small leaf type"
+      }
+    ],
+    "rev": 1,
+    "scope": "Leaf forms on Yibang including Mansong",
+    "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:small-leaf-why",
+    "pageId": "mansong",
+    "sectionKey": "small-leaf-why",
+    "label": "Why a small leaf stays, and why it drifts",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
+    "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
+    "sourceIds": [
+      "huangshan-landraces-2025",
+      "leaf-size-gwas-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:tribute-history",
+    "pageId": "mansong",
+    "sectionKey": "tribute-history",
+    "label": "Tea for the court",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tribute tea history of Yibang and the claim for Mansong",
+    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:where-it-is",
+    "pageId": "mansong",
+    "sectionKey": "where-it-is",
+    "label": "A village on Yibang",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王子山",
+        "pinyin": "Wangzi Shan",
+        "gloss": "Prince Mountain"
+      },
+      {
+        "original": "背阴山",
+        "pinyin": "Beiyin Shan",
+        "gloss": "the shaded back mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and old tea ground of Mansong",
+    "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "manzhuan:gardens",
+    "pageId": "manzhuan",
+    "sectionKey": "gardens",
+    "label": "Manlin and the forest trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "manzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼林",
+        "pinyin": "Mànlín",
+        "gloss": "Manlin village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old gardens of Manzhuan",
+    "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "manzhuan:history-history",
     "pageId": "manzhuan",
     "sectionKey": "history-history",
@@ -699,249 +944,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2018-08-p23",
       "global-tea-hut-2018-08-p4"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mei-zhan:made-into",
-    "pageId": "mei-zhan",
-    "sectionKey": "made-into",
-    "label": "Where it shows up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [
-      {
-        "original": "色种",
-        "pinyin": "sè zhǒng",
-        "gloss": "the other cultivar oolongs of Anxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "teas made from the cultivar",
-    "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "lin-meizhan-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mei-zhan:notice",
-    "pageId": "mei-zhan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions across teas of the cultivar",
-    "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
-    "sourceIds": [
-      "ou-meizhan-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mei-zhan:plant",
-    "pageId": "mei-zhan",
-    "sectionKey": "plant",
-    "label": "Upright, with long joints",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [
-      {
-        "original": "小乔木",
-        "pinyin": "xiǎo qiáo mù",
-        "gloss": "small tree"
-      },
-      {
-        "original": "高脚乌龙",
-        "pinyin": "gāo jiǎo wū lóng",
-        "gloss": "tall-legged oolong, a local name"
-      }
-    ],
-    "rev": 1,
-    "scope": "growth habit, season, registration",
-    "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "meiryoku:definition",
-    "pageId": "meiryoku",
-    "sectionKey": "definition",
-    "label": "What Meiryoku is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "meiryoku"
-    },
-    "terms": [
-      {
-        "original": "めいりょく",
-        "pinyin": "Meiryoku",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.\n\nThe name is tea green. Mei is an old word for tea, and ryoku is one way of saying the character for green.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "meiryoku:parentage-why",
-    "pageId": "meiryoku",
-    "sectionKey": "parentage-why",
-    "label": "A father who may not be the one on record",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "meiryoku"
-    },
-    "terms": [
-      {
-        "original": "やまとみどり",
-        "pinyin": "Yamatomidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage as read by DNA",
-    "text": "Meiryoku was recorded as Yabukita crossed with Yamatomidori. A tea flower is nearly always fertilised by another bush, though, and a breeder can be surer of the bush the seed was picked from than of the pollen that reached it. DNA markers test the record: at each point on the genome a child must share one copy with each parent. For Meiryoku the mother stands, but the father seems to be Z1, a numbered breeding plant, and not Yamatomidori. Mistakes of this kind are usually on the father’s side, for the simple reason that pollen moves and seed does not.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "meiryoku:plant",
-    "pageId": "meiryoku",
-    "sectionKey": "plant",
-    "label": "What growers see in it",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "meiryoku"
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yield, disease, cold",
-    "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mengding-ganlu-green:aroma-why",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "aroma-why",
-    "label": "What a sweet dew smells of",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "aroma compounds from two studies",
-    "text": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. ",
-    "sourceIds": [
-      "mengding-green-aroma-2025",
-      "mengshan-ganlu-aroma-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mengding-ganlu-green:definition",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "definition",
-    "label": "The sweet dew of Meng Mountain",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蒙顶甘露",
-        "pinyin": "mengding ganlu",
-        "gloss": "sweet dew of Mengding"
-      }
-    ],
-    "rev": 1,
-    "scope": "name, place, form",
-    "text": "Mengding Ganlu is a green tea from Meng Mountain at Ya'an in Sichuan. The name means sweet dew of Mengding, the mountain's summit, and it echoes the title given to Wu Lizhen, the first planter there in the old story. It is made from very young spring shoots, a bud with its first leaf just opening, and the finished tea is small, curled and thick with down. It is the mountain's green counterpart to the yellow buds of Mengding Huangya.",
-    "sourceIds": [
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mengding-ganlu-green:history",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "history",
-    "label": "An old name on a remade tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "name in records, revival, heritage listing",
-    "text": "The sweet dew name is tied to the mountain in writing by the Ming dynasty, and tea from Mengding was sent to the court for centuries. The craft lapsed in the troubled decades before 1949 and was rebuilt in the late 1950s from older Mengding methods. What is drunk today follows that revival, and the traditional tea craft of the mountain is now on China's national list of intangible heritage.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

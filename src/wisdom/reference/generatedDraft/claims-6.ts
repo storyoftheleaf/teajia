@@ -413,6 +413,160 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "bailin-gongfu:definition",
+    "pageId": "bailin-gongfu",
+    "sectionKey": "definition",
+    "label": "Red tea with white down",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fuding"
+      ],
+      "name_any": [
+        "bailin",
+        "bai lin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白琳工夫",
+        "pinyin": "báilín gōngfu",
+        "gloss": "Bailin Gongfu"
+      },
+      {
+        "original": "橘红",
+        "pinyin": "jú hóng",
+        "gloss": "tangerine red"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Fuding is one of the two homes of Silver Needle, the white tea, and Bailin is one of its tea towns. The same downy bush makes this red tea. The down doesn’t vanish, it turns orange and gold, so the leaf is thin, curled and full of light threads. The tea is a bright, clear red, fresh and soft. A hundred years ago it had a name for that, ju hong, tangerine red.",
+    "sourceIds": [
+      "sohu-bailin-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Fuding is one of the two homes of Silver Needle, the white tea, and Bailin is one of its tea towns. The same downy bush makes this red tea. The down doesn’t vanish, it turns orange and gold, so the leaf is thin, curled and full of light threads. The tea is a bright, clear red, fresh and soft. A hundred years ago it had a name for that, ju hong, tangerine red.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4E75C8FA5235E232971B0358"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bailin-gongfu:leaf-gone-red-story",
+    "pageId": "bailin-gongfu",
+    "sectionKey": "leaf-gone-red-story",
+    "label": "A bad batch",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fuding"
+      ],
+      "name_any": [
+        "bailin",
+        "bai lin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "袁子卿",
+        "pinyin": "yuán zǐqīng",
+        "gloss": "Yuan Ziqing"
+      },
+      {
+        "original": "合茂智",
+        "pinyin": "hé mào zhì",
+        "gloss": "He Mao Zhi, the tea house"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Red tea in Bailin used to be made from small old bushes. It changed early in the twentieth century.\n\nThe story they tell is about Yuan Ziqing, a tea merchant in Bailin whose tea was struggling against Keemun. One day he met a man on the road with a load of picked leaf meant for white tea. It had been carried too far in the heat and had started to go red. Nobody wanted it. Yuan bought the lot, cheap, took it home and finished it as red tea.\n\nIt was better than what he had been making on purpose. So he used the white tea bush from then on, only the youngest leaf.\n\nThe man on the road may just be a good story. The bush is not. A family named Chen in the next town, Diantou, had begun making red tea from it, and the tea house He Mao Zhi, which people say was Yuan’s, made it famous.",
+    "sourceIds": [
+      "sohu-bailin-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Red tea in Bailin used to be made from small old bushes. It changed early in the twentieth century.\n\nThe story they tell is about Yuan Ziqing, a tea merchant in Bailin whose tea was struggling against Keemun. One day he met a man on the road with a load of picked leaf meant for white tea. It had been carried too far in the heat and had started to go red. Nobody wanted it. Yuan bought the lot, cheap, took it home and finished it as red tea.\n\nIt was better than what he had been making on purpose. So he used the white tea bush from then on, only the youngest leaf.\n\nThe man on the road may just be a good story. The bush is not. A family named Chen in the next town, Diantou, had begun making red tea from it, and the tea house He Mao Zhi, which people say was Yuan’s, made it famous.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-293DD21E2929C1B973609A6B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bailin-gongfu:white-tea-town",
+    "pageId": "bailin-gongfu",
+    "sectionKey": "white-tea-town",
+    "label": "When red was the famous one",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fuding"
+      ],
+      "name_any": [
+        "bailin",
+        "bai lin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红改绿",
+        "pinyin": "hóng gǎi lǜ",
+        "gloss": "changing red to green, the order of the 1970s"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Today people come to Bailin for white tea, and most of them have never heard of the red. It used to be the other way round. In the late nineteenth century Fuding sent out twenty thousand chests of red tea. Later it went by sea to Yingkou in the north-east, and on through the border town of Manzhouli to the Soviet Union. At the end of the 1950s buyers abroad began to want less of it. In the early 1970s the district changed over to other tea, and the red was nearly forgotten.",
+    "sourceIds": [
+      "sohu-bailin-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Today people come to Bailin for white tea, and most of them have never heard of the red. It used to be the other way round. In the late nineteenth century Fuding sent out twenty thousand chests of red tea. Later it went by sea to Yingkou in the north-east, and on through the border town of Manzhouli to the Soviet Union. At the end of the 1950s buyers abroad began to want less of it. In the early 1970s the district changed over to other tea, and the red was nearly forgotten.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-7015B2E23AB175769C2C9C8A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bamboo-tube:aroma-why",
     "pageId": "bamboo-tube",
     "sectionKey": "aroma-why",
@@ -798,166 +952,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:where-it-is",
-    "pageId": "ban-komaen",
-    "sectionKey": "where-it-is",
-    "label": "Where Ban Komaen is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:definition",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "definition",
-    "label": "What Ban Tian Yao is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "半天腰",
-        "pinyin": "ban tian yao",
-        "gloss": "halfway to the sky"
-      },
-      {
-        "original": "三花峰",
-        "pinyin": "san hua feng",
-        "gloss": "Three Flower Peak"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, kind of plant and original site.",
-    "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, kind of plant and original site.",
-        "text": "Ban Tian Yao is one of the named bushes of the Wuyi Mountains, grown for rock oolong. The name means halfway up the sky and describes its home, partway up Sanhua Peak. You will also see it written with other characters that sound alike, and one of them turns the waist of the sky into a sky sprite. A legend has a bird dropping the first seed on the cliff.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p30 opened; spellings and legend in 3 places",
-        "evidenceIds": [
-          "EVIDENCE-E9EE0F2944E7A49A1EEE8D27"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:leaf-why",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "leaf-why",
-    "label": "A catechin that stands out",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
-    "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh second leaf in one 2018 study; no claim about finished tea.",
-        "text": "Among fourteen Wuyi cultivars grown in the same area under the same care, Ban Tian Yao stood apart in one measure. A 2018 study found it richest in a methylated catechin called EGCG3″Me, at 12.05 mg per gram of leaf. Three others, Tie Luo Han, Bai Ji Guan and Jin Feng Huang, had 6 to 7 mg, and Bei Dou and Que She had next to none. A methylated catechin is the familiar green tea compound EGCG with one small carbon group added. Since the ground and the farming were shared, the authors put differences like this down mostly to the plant itself. They measured fresh leaf, before any making or roasting.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chen 2018 text and Table 2 opened, all figures checked",
-        "evidenceIds": [
-          "EVIDENCE-0861A432ED0A551A8D7424F6",
-          "EVIDENCE-3926B2C53DDF76FE3BF24F5C",
-          "EVIDENCE-B4234306F041885C837C7B62"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-tian-yao:origin",
-    "pageId": "ban-tian-yao",
-    "sectionKey": "origin",
-    "label": "Out of the seed gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ban-tian-yao"
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "vegetable tea, the seed grown mix"
-      }
-    ],
-    "rev": 1,
-    "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
-    "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "jiang-2024-fujian-snp"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Selection from Wuyi Cai Cha; period of Wuyi naming.",
-        "text": "Like many Wuyi names it was lifted out of Cai Cha, the mixed seed grown tea of the mountains, where each bush differs from the next. In the late Qing and early Republic, makers picked out bushes with a character of their own and gave them names that would catch the eye. Nobody recorded its parents.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Jiang 2024 discussion and Global Tea Hut p31 opened",
-        "evidenceIds": [
-          "EVIDENCE-8D88958BA56CCF5D0B0A4F72",
-          "EVIDENCE-822FF901358D421BB60BC448"
-        ]
       }
     ],
     "pageVisibility": "public"

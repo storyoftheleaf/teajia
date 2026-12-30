@@ -3,6 +3,92 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bi-luo-chun-qunti:definition",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "definition",
+    "label": "What the Qunti is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      },
+      {
+        "original": "洞庭山",
+        "pinyin": "dong ting shan",
+        "gloss": "Dongting mountains"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the population is and where.",
+    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun-qunti:spread-why",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "spread-why",
+    "label": "How far apart the bushes are",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 sampled plants in one study.",
+    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:bushes-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "bushes-why",
+    "label": "The bushes are a crowd",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体小叶种",
+        "pinyin": "qunti xiaoye zhong",
+        "gloss": "mixed small leaf population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Resequencing of 95 Dongting plants",
+    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bi-luo-chun:common-impressions",
     "pageId": "bi-luo-chun",
     "sectionKey": "common-impressions",
@@ -871,90 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "wikipedia-zh-tuocha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bullet-tuo:making",
-    "pageId": "bullet-tuo",
-    "sectionKey": "making",
-    "label": "How they are shaped",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bullet-tuo"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Steaming, shaping and drying",
-    "text": "Pressed tea starts with leaf steamed just enough to turn soft. It is gathered in cloth, turned and shaped into a ball, pressed, unwrapped and set out to dry. A pearl stops near that first ball. A tuo goes on under weight and comes out with a hollow beneath.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bullet-tuo:shape-why",
-    "pageId": "bullet-tuo",
-    "sectionKey": "shape-why",
-    "label": "Pressure, surface and time",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bullet-tuo"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Effect of compression and size on ageing",
-    "text": "Two things pull against each other. A small piece has more surface for its weight, and more surface lets tea age faster. Pressure works the other way. Tuo are usually pressed tighter than cakes and so age more slowly, and one long account of storing pu'er calls the pace of hard pressed tuo unbearably slow. Size alone therefore does not tell you how far a little tuo has come. Pressing leaves its own mark too. A 2025 study by Lin and colleagues pressed one white tea in several ways and found that taste and aroma differed with the method.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p49",
-      "lin-compression-2025",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:aroma-why",
-    "pageId": "camphor-aroma",
-    "sectionKey": "aroma-why",
-    "label": "Why it can grow with age",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two aroma studies of aged raw pu'er.",
-    "text": "In raw pu'er the taste settles before the smell does. A 2026 study compared teas aged from 1 to 22 years and found that differences in the taste compounds narrowed after about 14 years while the aroma went on rearranging itself. In the older samples a group of resinous, camphor-like compounds counted for more: camphene, cedrol and borneol. A 2025 study of raw pu'er from Wenshan, aged 1 to 10 years, points to other molecules. Naphthalene, described as camphor and tar, was among the key aromas at every age, and one form of linalool oxide, woody and floral with a camphor edge, appeared only from the fifth year and peaked at the eighth. So the camphor in an old tea is likely several molecules read by the nose as one, and their balance differs from tea to tea.",
-    "sourceIds": [
-      "raw-puer-ageing-markers-2025",
-      "zhou-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "camphor-aroma:camphor-substance",
-    "pageId": "camphor-aroma",
-    "sectionKey": "camphor-substance",
-    "label": "The smell it borrows",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "camphor-aroma"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The substance the term is named after.",
-    "text": "Camphor is a waxy, strongly scented solid taken from the wood of the camphor laurel, an evergreen of East Asia. For centuries the wood was cut into chips and heated, and the vapour was caught as it cooled. It belongs to the terpenoids, and it turns up in rosemary leaves as well. When a tea is said to smell of camphor, the comparison is with that wood, whichever molecules in the cup produce the effect.",
-    "sourceIds": [
-      "wikipedia-camphor-2026"
     ],
     "reviewState": "approved"
   }

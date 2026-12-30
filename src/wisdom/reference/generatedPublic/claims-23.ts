@@ -3,6 +3,268 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "keemun:history",
+    "pageId": "keemun",
+    "sectionKey": "history",
+    "label": "The two men behind Keemun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "池州",
+        "pinyin": "Chizhou",
+        "gloss": "a neighbouring city of southern Anhui"
+      },
+      {
+        "original": "胡元龙",
+        "pinyin": "hú yuánlóng",
+        "gloss": "Hu Yuanlong"
+      },
+      {
+        "original": "余干臣",
+        "pinyin": "yú gānchén",
+        "gloss": "Yu Ganchen"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p37",
+      "netease-keemun-origins",
+      "wiki-qihong-zh",
+      "xinhua-keemun-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:leaf",
+    "pageId": "keemun",
+    "sectionKey": "leaf",
+    "label": "Many mountains and little sun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
+    "sourceIds": [
+      "xinhua-keemun-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:making",
+    "pageId": "keemun",
+    "sectionKey": "making",
+    "label": "Why it is called gongfu",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "精制",
+        "pinyin": "jingzhi",
+        "gloss": "refining, the sorting and finishing"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "maocha",
+        "gloss": "rough tea before finishing"
+      }
+    ],
+    "rev": 1,
+    "scope": "Classic gongfu Keemun",
+    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:shapes",
+    "pageId": "keemun",
+    "sectionKey": "shapes",
+    "label": "Congou, Hao Ya and the newer shapes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毫芽",
+        "pinyin": "hao ya",
+        "gloss": "fine downy bud"
+      },
+      {
+        "original": "香螺",
+        "pinyin": "xiang luo",
+        "gloss": "fragrant snail"
+      },
+      {
+        "original": "金针",
+        "pinyin": "jin zhen",
+        "gloss": "golden needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Grades and styles sold as Keemun",
+    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "keemun:shapes-why",
+    "pageId": "keemun",
+    "sectionKey": "shapes-why",
+    "label": "Same leaf, different scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Four Keemun styles from one study",
+    "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kirari-31:definition",
+    "pageId": "kirari-31",
+    "sectionKey": "definition",
+    "label": "What Kirari 31 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "きらり31",
+        "pinyin": "Kirari 31",
+        "gloss": "cultivar name; kirari suggests a glint"
+      },
+      {
+        "original": "さきみどり",
+        "pinyin": "Sakimidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kirari-31:family",
+    "pageId": "kirari-31",
+    "sectionKey": "family",
+    "label": "Three generations of southern breeding",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pedigree of both parents",
+    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "komakage:definition",
     "pageId": "komakage",
     "sectionKey": "definition",
@@ -689,261 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-lam-dong"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:against-neighbours",
-    "pageId": "lao-man-e",
-    "sectionKey": "against-neighbours",
-    "label": "Beside Banzhang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Comparison with Lao Banzhang.",
-    "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitter-and-sweet",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitter-and-sweet",
-    "label": "Bitter tea and sweet tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶",
-        "pinyin": "ku cha",
-        "gloss": "bitter tea"
-      },
-      {
-        "original": "甜茶",
-        "pinyin": "tian cha",
-        "gloss": "sweet tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two local categories of old garden tea.",
-    "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitterness-why",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitterness-why",
-    "label": "What bitterness is made of",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶碱",
-        "pinyin": "kucha jian",
-        "gloss": "theacrine, the bitter tea alkaloid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-    "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:history",
-    "pageId": "lao-man-e",
-    "sectionKey": "history",
-    "label": "The village the others paid",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement and land relations.",
-    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:salt-story",
-    "pageId": "lao-man-e",
-    "sectionKey": "salt-story",
-    "label": "Fifty kilos of tea for one of salt",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea, salt and the brand signs, told in 2021.",
-    "text": "Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.\n\nIn the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.\n\nThen it turned around. Dai people now climb the mountain to work as tea pickers.\n\nWhen the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:temple-and-trees",
-    "pageId": "lao-man-e",
-    "sectionKey": "temple-and-trees",
-    "label": "Temple and tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗",
-        "pinyin": "Bulang",
-        "gloss": "the people of the village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Religion and tea ritual in the village.",
-    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27",
-      "yan-laomane-consecration-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:where-it-is",
-    "pageId": "lao-man-e",
-    "sectionKey": "where-it-is",
-    "label": "Where Lao Man'e is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "Lao Man'e",
-        "gloss": "old Man'e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, administration and garden area.",
-    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-xian-weng:definition",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "definition",
-    "label": "The old immortal",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [
-      {
-        "original": "老仙翁",
-        "pinyin": "lao xian weng",
-        "gloss": "old immortal"
-      }
-    ],
-    "rev": 2,
-    "scope": "Name, scent family and the mother tree",
-    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-xian-weng:dna-why",
-    "pageId": "lao-xian-weng",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lao-xian-weng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lapsang:ageing",
-    "pageId": "lapsang",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

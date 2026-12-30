@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-09-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "The Majesty of Wuyi Tea, by Huang Xian Geng, Global Tea Hut, September 2019",
+    "author": "",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-09-p37",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Garden Grades of Cliff Tea",
+    "author": "Wu De",
+    "publishedDate": "2019-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-09-p45",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Li et al.",
     "publishedDate": "2025",
     "url": "https://europepmc.org/article/MED/41267237"
-  },
-  {
-    "sourceId": "li-ancient-tea-trees-2024",
-    "publisher": "Plant Diversity",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic analyses of ancient tea trees provide insights into the breeding history and dissemination of Chinese Assam tea",
-    "author": "Li MM et al.",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11128837/"
-  },
-  {
-    "sourceId": "li-anji-metabolites-2015",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Differential metabolic profiles during the albescent stages of Anji Baicha",
-    "author": "Li Chunfang and others",
-    "publishedDate": "2015",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4622044/"
   }
 ];

@@ -3,6 +3,195 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fujian-white:cultivars",
+    "pageId": "fujian-white",
+    "sectionKey": "cultivars",
+    "label": "The bushes",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎大白",
+        "pinyin": "fúdǐng dàbái",
+        "gloss": "Fuding Da Bai"
+      },
+      {
+        "original": "福鼎大毫",
+        "pinyin": "fúdǐng dàháo",
+        "gloss": "Fuding Da Hao"
+      },
+      {
+        "original": "政和大白",
+        "pinyin": "zhènghé dàbái",
+        "gloss": "Zhenghe Da Bai"
+      },
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Fuding grows two named cultivars, Fuding Da Bai and Fuding Da Hao, and Fuding Silver Needle is made from their buds; Fuding Da Bai comes from Bailiu village in Diantou and has plump buds heavy with white down. Zhenghe has its own, Zhenghe Da Bai, used for its Silver Needle and White Peony. Both replaced, mostly from the late 1800s on, the older small-leaf local plants grown from seed, called Cai Cha.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fujian-white:definition",
+    "pageId": "fujian-white",
+    "sectionKey": "definition",
+    "label": "What Fujian white is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "福鼎白茶",
+        "pinyin": "fúdǐng báichá",
+        "gloss": "Fuding white tea"
+      },
+      {
+        "original": "政和白茶",
+        "pinyin": "zhènghé báichá",
+        "gloss": "Zhenghe white tea"
+      },
+      {
+        "original": "太姥山",
+        "pinyin": "tàimǔ shān",
+        "gloss": "Taimu Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fujian-white:fuding-and-zhenghe",
+    "pageId": "fujian-white",
+    "sectionKey": "fuding-and-zhenghe",
+    "label": "Fuding and Zhenghe",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Fuding buds are plumper and downier than Zhenghe's. In the cup, Fuding is most often called the lighter, fresher, more floral style, and Zhenghe the fuller, thicker, mellower one. That is the trade's comparison of the two places, not a rule for every tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fujian-white:grades",
+    "pageId": "fujian-white",
+    "sectionKey": "grades",
+    "label": "Grades",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫银针",
+        "pinyin": "báiháo yínzhēn",
+        "gloss": "Silver Needle"
+      },
+      {
+        "original": "白牡丹",
+        "pinyin": "bái mǔdān",
+        "gloss": "White Peony"
+      },
+      {
+        "original": "贡眉",
+        "pinyin": "gòngméi",
+        "gloss": "Gong Mei"
+      },
+      {
+        "original": "寿眉",
+        "pinyin": "shòuméi",
+        "gloss": "Shou Mei"
+      },
+      {
+        "original": "新工艺白茶",
+        "pinyin": "xīn gōngyì báichá",
+        "gloss": "new-craft white tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Fujian white style kit",
+    "text": "The trade sorts Fujian white tea by how the leaf was picked. Silver Needle is buds alone. White Peony is a bud with one or two young leaves. Gong Mei has more leaf than bud, and Shou Mei is the mature-leaf grade, with large leaves and few or no buds, often from later picks. The national standard also uses Gong Mei for leaf from bushes grown from seed, whatever its size. Fuding also makes a separate new-craft white tea, xin gongyi, which is lightly rolled after withering and is darker in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fujian-white:history",
+    "pageId": "fujian-white",
+    "sectionKey": "history",
+    "label": "How Fujian white began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "White tea in its present form is a Qing dynasty tea of the 1700s and 1800s, first from Fuding or Jianyang and from Zhenghe later in the 1800s. Fuding Silver Needle was first sold abroad around 1890. The stories of Taimu and older uses of the name white tea are legend, kept apart from this record.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fujian-white:making",
+    "pageId": "fujian-white",
+    "sectionKey": "making",
+    "label": "How Fujian white is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fujian white style kit",
+    "text": "Two steps make it: withering, then drying at low heat, with no fixing and no rolling for the classic grades. The leaf is withered in the sun, indoors in moving air, indoors with gentle warmth, or by a mix of these, as the weather and the leaf allow, usually for two to three days. It is then dried at low heat, over charcoal or by machine, until it keeps.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fujian-white:notice-aged",
     "pageId": "fujian-white",
     "sectionKey": "notice-aged",
@@ -773,183 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "general character of the type",
     "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "genmaicha:rice-why",
-    "pageId": "genmaicha",
-    "sectionKey": "rice-why",
-    "label": "Where the toast smell comes from",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "genmaicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "rice aroma from a study of rice-only tea",
-    "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
-    "sourceIds": [
-      "brown-rice-tea-milling-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:coating",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "coating",
-    "label": "The coating",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "making",
-    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:definition",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "definition",
-    "label": "What ginseng oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "人参乌龙",
-        "pinyin": "ren shen wu long",
-        "gloss": "ginseng oolong"
-      },
-      {
-        "original": "兰贵人",
-        "pinyin": "lan gui ren",
-        "gloss": "a trade name for it"
-      }
-    ],
-    "rev": 1,
-    "scope": "the style",
-    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:ginseng-name",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "ginseng-name",
-    "label": "Which ginseng",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the word ginseng in trade",
-    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
-    "sourceIds": [
-      "sandasi-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:sweetness-why",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "sweetness-why",
-    "label": "Why the sweetness lasts",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "four commercial samples only",
-    "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
-    "sourceIds": [
-      "stavrianidi-2018"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "goishi-cha:common-impressions",
-    "pageId": "goishi-cha",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "goishi"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
     "sourceIds": [],
     "reviewState": "approved"
   }

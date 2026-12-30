@@ -53310,6 +53310,698 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "netease-tanyang-legends-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shenzhou Chayun, on NetEase",
+        "publisher_role_label": "Specialist editorial",
+        "title": "What is Tanyang Gongfu?",
+        "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html",
+        "published_date": "2024-06-20"
+      },
+      "original_title": "坦洋工夫是什么茶?",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8B5108E5EDA74AF7DE543207",
+          "locator": {
+            "heading": "The sick merchant",
+            "section": "The sick merchant",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8b5108e5eda74af7de54320745dfd4a80c0b42fc73b208095aaaeedb2a5c4af9",
+          "uses": [
+            {
+              "page_id": "tanyang-gongfu",
+              "section_key": "inn-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ningde-tanyang-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Ningde Radio and Television, on Sohu",
+        "publisher_role_label": "Local history feature",
+        "title": "Tanyang and the weight of its history",
+        "url": "https://www.sohu.com/a/561801060_121087783",
+        "author": "Lin Haoyun, Qiu Shutian",
+        "published_date": "2022-06-28"
+      },
+      "original_title": "历史厚重数“坦洋”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-28EBDCFF31BAB4890C7D1DBA",
+          "locator": {
+            "heading": "The address",
+            "section": "The address",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "28ebdcff31bab4890c7d1dba377d04b4a67b657fe60a9e8881cd4516b7f7638e",
+          "uses": [
+            {
+              "page_id": "tanyang-gongfu",
+              "section_key": "letter-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "fujian-daily-tanyang-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Tea Ceremony magazine, in Fujian Daily",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Tanyang Gongfu, a tea that takes work",
+        "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html",
+        "published_date": "2023-01-17"
+      },
+      "original_title": "茶非遗档案 | 坦洋工夫：鲜纯清甘有“工夫”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FF3BB12B9CE94AA9B8268BC8",
+          "locator": {
+            "heading": "The scent",
+            "section": "The scent",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ff3bb12b9ce94aa9b8268bc8937797d388a1dd68dde6e0c9eacd5b2a8f0dbea2",
+          "uses": [
+            {
+              "page_id": "tanyang-gongfu",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F6696E6288D346A63E0C0F8D",
+          "locator": {
+            "heading": "The osmanthus village",
+            "section": "The osmanthus village",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f6696e6288d346a63e0c0f8d526cf6f11cbb0b33278e65db6d5a4d1ca99a941a",
+          "uses": [
+            {
+              "page_id": "tanyang-gongfu",
+              "section_key": "inn-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-37123BF914675E7ABC145EE4",
+          "locator": {
+            "heading": "Changed to green",
+            "section": "Changed to green",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "37123bf914675e7abc145ee4317012dc76103d246f579f5f166995d7eecbeabe",
+          "uses": [
+            {
+              "page_id": "tanyang-gongfu",
+              "section_key": "letter-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-bailin-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Where Bailin Gongfu comes from",
+        "url": "https://www.sohu.com/a/279933785_99921346",
+        "published_date": "2018-12-05"
+      },
+      "original_title": "白琳工夫红茶的历史渊源",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-293DD21E2929C1B973609A6B",
+          "locator": {
+            "heading": "The bush",
+            "section": "The bush",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "293dd21e2929c1b973609a6b68f791bcc99bdef3df18bdf710376ad0051f6596",
+          "uses": [
+            {
+              "page_id": "bailin-gongfu",
+              "section_key": "leaf-gone-red-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7015B2E23AB175769C2C9C8A",
+          "locator": {
+            "heading": "Twenty thousand chests",
+            "section": "Twenty thousand chests",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7015b2e23ab175769c2c9c8a2c0fb619d774536b56219847dd0933d3f2d8a016",
+          "uses": [
+            {
+              "page_id": "bailin-gongfu",
+              "section_key": "white-tea-town"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4E75C8FA5235E232971B0358",
+          "locator": {
+            "heading": "Orange red",
+            "section": "Orange red",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4e75c8fa5235e232971b035874e68ada597fc95a444064c40166b2b4024782b5",
+          "uses": [
+            {
+              "page_id": "bailin-gongfu",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "fujian-yanhuang-jinping-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Fujian Yanhuang magazine",
+        "publisher_role_label": "Travel essay",
+        "title": "Asking about tea in Jinping",
+        "url": "https://fjsyhzh.com/zh/zjbm/352.html",
+        "author": "He Shaochuan",
+        "published_date": "2018-06-07"
+      },
+      "original_title": "锦屏问茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-AFDDB336403D097B47C1185C",
+          "locator": {
+            "heading": "Plain water",
+            "section": "Plain water",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "afddb336403d097b47c1185c1095fe630832fea3dd55a6ac3bc9d0de2fe29f26",
+          "uses": [
+            {
+              "page_id": "zhenghe-gongfu",
+              "section_key": "water-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4A91D66F18D9E4E337AA1047",
+          "locator": {
+            "heading": "The notice",
+            "section": "The notice",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4a91d66f18d9e4e337aa10473670fd6ec3e8646d65bbb8b83f2185c466b0cd0e",
+          "uses": [
+            {
+              "page_id": "zhenghe-gongfu",
+              "section_key": "notice-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EE7B14E1DF40E0516B7EAA59",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ee7b14e1df40e0516b7eaa59e2ab77429f155caf5bd7086bd898a913b8a69cb5",
+          "uses": [
+            {
+              "page_id": "zhenghe-gongfu",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xunyang-evening-xiushui-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xunyang Evening News, on a Sina blog",
+        "publisher_role_label": "Local history feature",
+        "title": "The tea merchants of Xiushui",
+        "url": "https://blog.sina.com.cn/s/blog_6095a88b0101bexi.html",
+        "author": "Xie Xiaoming",
+        "published_date": "2013-02-20"
+      },
+      "original_title": "名扬中外的修水茶商",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3ABE97F65DFEF593E7CC1063",
+          "locator": {
+            "heading": "The price",
+            "section": "The price",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3abe97f65dfef593e7cc10635bb6227fc179a7df6c32bff86437b7a0668cf7f4",
+          "uses": [
+            {
+              "page_id": "ninghong",
+              "section_key": "prince-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C464ABD4AC2C946E12C1FF21",
+          "locator": {
+            "heading": "The house rule",
+            "section": "The house rule",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c464abd4ac2c946e12c1ff211a37c16a9403a087d7c4802137c4eb2dba444614",
+          "uses": [
+            {
+              "page_id": "ninghong",
+              "section_key": "chest-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-ninghong-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shenzhou Chayun, on NetEase",
+        "publisher_role_label": "Specialist editorial",
+        "title": "The legends of Ninghong tea",
+        "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html",
+        "published_date": "2026-05-08"
+      },
+      "original_title": "宁红茶的传说",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-14C7D159AD7869C4B717BDD6",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "14c7d159ad7869c4b717bdd6f1f210e5229c2f9b0fd59e0dd044405b57f8f119",
+          "uses": [
+            {
+              "page_id": "ninghong",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "shimen-taihehe-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shimen county media, on Sohu",
+        "publisher_role_label": "Local history essay",
+        "title": "Nisha, where a hundred years of Yihong began",
+        "url": "https://www.sohu.com/a/380302429_663311",
+        "author": "Tang Mingzhe",
+        "published_date": "2020-03-15"
+      },
+      "original_title": "【古镇秘史】泥沙 · 百年宜红出泥沙",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-59B93466E110717D6BB6FC5A",
+          "locator": {
+            "heading": "New songs",
+            "section": "New songs",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "59b93466e110717d6bb6fc5a011e47052b2108b53a40c3c9d06b8687f559a40e",
+          "uses": [
+            {
+              "page_id": "yihong",
+              "section_key": "song-of-the-sorters"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FB649DE0CC02F864595C0DFA",
+          "locator": {
+            "heading": "The promise",
+            "section": "The promise",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fb649de0cc02f864595c0dfaf8957a3345fb783b9d07d79ad3027ec9042c775a",
+          "uses": [
+            {
+              "page_id": "yihong",
+              "section_key": "lu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D8164A58B3B75CFBD6A62E00",
+          "locator": {
+            "heading": "On the wharf",
+            "section": "On the wharf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d8164a58b3b75cfbd6a62e00b19a0d82a06fed7055adadc32479834324d536fd",
+          "uses": [
+            {
+              "page_id": "yihong",
+              "section_key": "lu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2D0D2EFC5B664C83507C269C",
+          "locator": {
+            "heading": "The couplet",
+            "section": "The couplet",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2d0d2efc5b664c83507c269cdcb17166ebb7aa9d056755cebdfe6cc79e917684",
+          "uses": [
+            {
+              "page_id": "yihong",
+              "section_key": "lu-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-73BACA49E4B3F6FDE93E3C21",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "73baca49e4b3f6fde93e3c21defbff66f760bcb2f770eaa23e06366c283a9c2a",
+          "uses": [
+            {
+              "page_id": "yihong",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-chuanhong-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sichuan and Chongqing local news, on Sohu",
+        "publisher_role_label": "News feature",
+        "title": "The past and present of Sichuan red tea",
+        "url": "https://www.sohu.com/a/742704376_121106884",
+        "published_date": "2023-12-09"
+      },
+      "original_title": "带你走近川红工夫的“前世”与“今生”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-54F315881DD7D290CECDFE2B",
+          "locator": {
+            "heading": "The debt",
+            "section": "The debt",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "54f315881dd7d290cecdfe2ba712efffb410ff806583aa45ab34c172ff081e0d",
+          "uses": [
+            {
+              "page_id": "chuanhong",
+              "section_key": "debt-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-chuanhong-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A writer’s column, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Sichuan red tea, the latecomer from Yibin",
+        "url": "https://m.sohu.com/a/941655069_121124707/",
+        "published_date": "2025-10-07"
+      },
+      "original_title": "川红工夫茶：诞生于宜宾的后起之秀",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D3056C7865E55DE6C05B517D",
+          "locator": {
+            "heading": "An early spring",
+            "section": "An early spring",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d3056c7865e55de6c05b517d53b52d60302a22d25d5de16ee3f86c2b235d9427",
+          "uses": [
+            {
+              "page_id": "chuanhong",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BDCB7CA8A0D51A1389C426E8",
+          "locator": {
+            "heading": "The fair",
+            "section": "The fair",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bdcb7ca8a0d51a1389c426e867ba01278f8a1f025423ee0338ce3117c63da743",
+          "uses": [
+            {
+              "page_id": "chuanhong",
+              "section_key": "debt-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-jiuqu-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Hanlin Tea House, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Jiu Qu Hong Mei, the red tea of the Republic years",
+        "url": "https://www.sohu.com/a/396642099_99909821",
+        "published_date": "2020-05-21"
+      },
+      "original_title": "九曲红梅，最具民国范儿的红茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4046C2FB9BDACCAB89E97B77",
+          "locator": {
+            "heading": "From Wuyi",
+            "section": "From Wuyi",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4046c2fb9bdaccab89e97b7735dd482996da1d26604b90c8b8f6800025c9a7b4",
+          "uses": [
+            {
+              "page_id": "jiu-qu-hong-mei",
+              "section_key": "nine-bends-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F5CA2DA9FB706C0F867A087D",
+          "locator": {
+            "heading": "One bush, two teas",
+            "section": "One bush, two teas",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f5ca2da9fb706c0f867a087d421ec0239c9afec99539acd885fdcb771da571a0",
+          "uses": [
+            {
+              "page_id": "jiu-qu-hong-mei",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2E905C3BB896A5E208D1A11D",
+          "locator": {
+            "heading": "Too dear",
+            "section": "Too dear",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2e905c3bb896a5e208d1a11d13442beabdf98dd5c98a8d041e8d78a6aefdc2b6",
+          "uses": [
+            {
+              "page_id": "jiu-qu-hong-mei",
+              "section_key": "chest-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-arai",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Arai Kokichiro",
+        "url": "https://zh.wikipedia.org/zh-tw/%E6%96%B0%E4%BA%95%E8%80%95%E5%90%89%E9%83%8E",
+        "published_date": "2026"
+      },
+      "original_title": "新井耕吉郎",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DC5FCDA4A458730607F1A89A",
+          "locator": {
+            "heading": "The ashes",
+            "section": "The ashes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dc5fcda4a458730607f1a89a2c3e43b8ca689544575f44b58220af1a12630f1e",
+          "uses": [
+            {
+              "page_id": "sun-moon-lake-red",
+              "section_key": "arai-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-yixing-red-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Purple Sand Knowledge, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Red tea in a purple sand pot, what the people of Dingshan like",
+        "url": "https://www.sohu.com/a/372738478_120257036",
+        "published_date": "2020-02-13"
+      },
+      "original_title": "紫砂壶泡红茶丁山人的最爱",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B86804088C02D4750F4C1BA2",
+          "locator": {
+            "heading": "Good for the pot",
+            "section": "Good for the pot",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b86804088c02d4750f4c1ba2a197b5eace0bfba68c76232cec113e469941049e",
+          "uses": [
+            {
+              "page_id": "yixing-red",
+              "section_key": "potter-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F4BBE7C061348B10E197413E",
+          "locator": {
+            "heading": "After 1945",
+            "section": "After 1945",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f4bbe7c061348b10e197413e02164a5164bd42edbfd1a38632194842371dd1e7",
+          "uses": [
+            {
+              "page_id": "yixing-red",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D2206F9A2CE6F2F03200C7CF",
+          "locator": {
+            "heading": "The woodcutter",
+            "section": "The woodcutter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d2206f9a2ce6f2f03200c7cf80de512225dbadef4f4bfbe73df84dad75955219",
+          "uses": [
+            {
+              "page_id": "yixing-red",
+              "section_key": "woodcutter-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -64562,6 +65254,499 @@
       },
       "original": "三江全县油茶林面积达61.7万亩",
       "english": "Sanjiang has 617,000 mu of oil camellia forest.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8B5108E5EDA74AF7DE543207",
+      "source_id": "netease-tanyang-legends-2024",
+      "locator": {
+        "heading": "The sick merchant",
+        "section": "The sick merchant",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "以坦洋出产之茶，加生姜、红糖泡冲为药",
+      "english": "He steeped Tanyang tea with ginger and brown sugar and gave it as medicine.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-28EBDCFF31BAB4890C7D1DBA",
+      "source_id": "ningde-tanyang-2022",
+      "locator": {
+        "heading": "The address",
+        "section": "The address",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "直书“中国坦洋”，即可准确无误地安抵收信人手中",
+      "english": "With only “Tanyang, China” written on it, a letter came safely into the right hands.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FF3BB12B9CE94AA9B8268BC8",
+      "source_id": "fujian-daily-tanyang-2023",
+      "locator": {
+        "heading": "The scent",
+        "section": "The scent",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有特殊的桂圆香",
+      "english": "with a scent of dried longan all its own",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F6696E6288D346A63E0C0F8D",
+      "source_id": "fujian-daily-tanyang-2023",
+      "locator": {
+        "heading": "The osmanthus village",
+        "section": "The osmanthus village",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "桂香茶销量开始下滑，渐渐从抢手货变成了滞销货",
+      "english": "The osmanthus tea began to sell less, and what everyone had wanted slowly became what nobody would buy.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-37123BF914675E7ABC145EE4",
+      "source_id": "fujian-daily-tanyang-2023",
+      "locator": {
+        "heading": "Changed to green",
+        "section": "Changed to green",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "六十年末，产区改制绿茶之后，“坦洋工夫”仅保留少量生产",
+      "english": "At the end of the sixties the district changed to green tea, and only a little Tanyang Gongfu was still made.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-293DD21E2929C1B973609A6B",
+      "source_id": "sohu-bailin-2018",
+      "locator": {
+        "heading": "The bush",
+        "section": "The bush",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "得用福鼎大白茶代替了原有的小茶种，使其质量有了显著提高",
+      "english": "They used Fuding Da Bai in place of the old small bush, and the tea became much better.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7015B2E23AB175769C2C9C8A",
+      "source_id": "sohu-bailin-2018",
+      "locator": {
+        "heading": "Twenty thousand chests",
+        "section": "Twenty thousand chests",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清光绪年间，福鼎出境红茶2万箱",
+      "english": "In the Guangxu years 20,000 chests of red tea left Fuding.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-59B93466E110717D6BB6FC5A",
+      "source_id": "shimen-taihehe-2020",
+      "locator": {
+        "heading": "New songs",
+        "section": "New songs",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "至今流传民间",
+      "english": "They are still sung among the people.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4046C2FB9BDACCAB89E97B77",
+      "source_id": "sohu-jiuqu-2020",
+      "locator": {
+        "heading": "From Wuyi",
+        "section": "From Wuyi",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "太平天国时期，一批福建武夷茶农北迁至浙江，在大坞山一带落户",
+      "english": "In the Taiping years a group of tea farmers from Wuyi in Fujian moved north to Zhejiang and settled around Dawu hill.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4E75C8FA5235E232971B0358",
+      "source_id": "sohu-bailin-2018",
+      "locator": {
+        "heading": "Orange red",
+        "section": "Orange red",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因此又名“桔红”，意为桔子般红艳的工夫",
+      "english": "so it was also called orange red, a gongfu tea as bright as a tangerine",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AFDDB336403D097B47C1185C",
+      "source_id": "fujian-yanhuang-jinping-2018",
+      "locator": {
+        "heading": "Plain water",
+        "section": "Plain water",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "范祖氏捧出的是碗白开水，客人心里怪主人家刻薄",
+      "english": "The woman of the Fan family brought out a bowl of plain hot water, and the guest thought it mean of them.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4A91D66F18D9E4E337AA1047",
+      "source_id": "fujian-yanhuang-jinping-2018",
+      "locator": {
+        "heading": "The notice",
+        "section": "The notice",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "发布一张用英文书写的打假告示，提醒外国茶商识别真假",
+      "english": "They put out a notice in English to warn foreign tea merchants how to tell the real from the false.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EE7B14E1DF40E0516B7EAA59",
+      "source_id": "fujian-yanhuang-jinping-2018",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用政和大白茶树鲜叶制作工夫红茶，定名为“政和工夫”",
+      "english": "They made gongfu red tea from the leaf of the Zhenghe Da Bai bush and named it Zhenghe Gongfu.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3ABE97F65DFEF593E7CC1063",
+      "source_id": "xunyang-evening-xiushui-2013",
+      "locator": {
+        "heading": "The price",
+        "section": "The price",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "俄商争以高价购买，每箱（50斤/箱）出白银100两",
+      "english": "The Russian merchants fought to buy it, at 100 taels of silver for a chest of 50 jin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C464ABD4AC2C946E12C1FF21",
+      "source_id": "xunyang-evening-xiushui-2013",
+      "locator": {
+        "heading": "The house rule",
+        "section": "The house rule",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "专等宁红茶及老板来开箱评优",
+      "english": "They waited for the Ninghong and its owner to arrive before they opened the chests and judged.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-14C7D159AD7869C4B717BDD6",
+      "source_id": "netease-ninghong-2026",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "修水武宁古属义宁州，所产红茶称宁州红茶，简称宁红",
+      "english": "Xiushui and Wuning once belonged to Yining, so the red tea made there was called Ningzhou red, Ninghong for short.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FB649DE0CC02F864595C0DFA",
+      "source_id": "shimen-taihehe-2020",
+      "locator": {
+        "heading": "The promise",
+        "section": "The promise",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "承诺茶农因改制红茶所遭受的一切损失都由他负担",
+      "english": "He promised the growers that he would bear every loss they had from changing to red tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D8164A58B3B75CFBD6A62E00",
+      "source_id": "shimen-taihehe-2020",
+      "locator": {
+        "heading": "On the wharf",
+        "section": "On the wharf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“泰和合”将运去的全部米茶在码头上毁烧",
+      "english": "Taihehe burned all the tea it had shipped there, on the wharf.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2D0D2EFC5B664C83507C269C",
+      "source_id": "shimen-taihehe-2020",
+      "locator": {
+        "heading": "The couplet",
+        "section": "The couplet",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "空手来，空手去",
+      "english": "He came with empty hands and he left with empty hands.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-73BACA49E4B3F6FDE93E3C21",
+      "source_id": "shimen-taihehe-2020",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "卢次伦定名“宜红”",
+      "english": "Lu Cilun gave it the name Yihong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-54F315881DD7D290CECDFE2B",
+      "source_id": "sohu-chuanhong-2023",
+      "locator": {
+        "heading": "The debt",
+        "section": "The debt",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "将苏联人喜欢的红茶列为中方还贷的商品",
+      "english": "Red tea, which the Soviets liked, was put on the list of goods with which China paid back its loans.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D3056C7865E55DE6C05B517D",
+      "source_id": "sohu-chuanhong-2025",
+      "locator": {
+        "heading": "An early spring",
+        "section": "An early spring",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这里茶树发芽早，比川西茶区早39～40天",
+      "english": "The bushes bud early here, 39 to 40 days before those of western Sichuan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BDCB7CA8A0D51A1389C426E8",
+      "source_id": "sohu-chuanhong-2025",
+      "locator": {
+        "heading": "The fair",
+        "section": "The fair",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在春季广交会上以每吨12000美元的天价轰动会场",
+      "english": "At the spring fair in Guangzhou its price of 12,000 dollars a tonne was the talk of the hall.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F5CA2DA9FB706C0F867A087D",
+      "source_id": "sohu-jiuqu-2020",
+      "locator": {
+        "heading": "One bush, two teas",
+        "section": "One bush, two teas",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "九曲红梅和西湖龙井，采摘自同样的茶园和茶树",
+      "english": "Jiu Qu Hong Mei and West Lake Longjing are picked from the same gardens and the same bushes.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2E905C3BB896A5E208D1A11D",
+      "source_id": "sohu-jiuqu-2020",
+      "locator": {
+        "heading": "Too dear",
+        "section": "Too dear",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "杭州之红茶，色、香、味亦极优，惜价值太高",
+      "english": "The red tea of Hangzhou is excellent in color, scent and taste. A pity it costs so much.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DC5FCDA4A458730607F1A89A",
+      "source_id": "wikipedia-zh-arai",
+      "locator": {
+        "heading": "The ashes",
+        "section": "The ashes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "途中輪船發生船難，玲子倖免於難可是耕吉郎的骨灰卻因而沈入海中",
+      "english": "The ship was wrecked on the way. Reiko was saved, but her father’s ashes sank into the sea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B86804088C02D4750F4C1BA2",
+      "source_id": "sohu-yixing-red-2020",
+      "locator": {
+        "heading": "Good for the pot",
+        "section": "Good for the pot",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "宜兴红茶最养壶，喝上一个月壶就润了",
+      "english": "Yixing red is best for the pot. Drink it for a month and the pot has a glow.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F4BBE7C061348B10E197413E",
+      "source_id": "sohu-yixing-red-2020",
+      "locator": {
+        "heading": "After 1945",
+        "section": "After 1945",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1937年以前，宜兴茶主要是绿茶;1945年后，才由绿改红",
+      "english": "Before 1937 the tea of Yixing was mainly green. After 1945 it changed from green to red.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D2206F9A2CE6F2F03200C7CF",
+      "source_id": "sohu-yixing-red-2020",
+      "locator": {
+        "heading": "The woodcutter",
+        "section": "The woodcutter",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "三者皆非小人之利也",
+      "english": "None of the three is any good to me.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2012-11-p02",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
+    "author": "",
+    "publishedDate": "2012-11",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2012-11-p26",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "A Handful of Leaves, by Wu De, Global Tea Hut, November 2012",
+    "author": "",
+    "publishedDate": "2012-11",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2013-06-p2",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -882,24 +900,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
     "title": "Wuyi Cliff Tea: Geography and Terroir",
-    "author": "Wu De",
-    "publishedDate": "2019-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-09-p29",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Tea magazine",
-    "title": "The Majesty of Wuyi Tea, by Huang Xian Geng, Global Tea Hut, September 2019",
-    "author": "",
-    "publishedDate": "2019-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-09-p37",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Garden Grades of Cliff Tea",
     "author": "Wu De",
     "publishedDate": "2019-09",
     "url": "https://globalteahut.org"

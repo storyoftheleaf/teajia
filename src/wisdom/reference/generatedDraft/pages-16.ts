@@ -5,6 +5,195 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "sichuan-dark",
+    "slug": "sichuan-dark",
+    "kind": "tea_type",
+    "label": "Sichuan border tea",
+    "visibility": "public",
+    "nativeName": "南路边茶",
+    "parentId": "dark",
+    "madeIn": [
+      "ya-an"
+    ],
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sichuan border tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Sichuan border tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "kangzhuan-jinjian",
+        "label": "Kangzhuan and Jinjian",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-horse-road",
+        "label": "The Tea Horse Road",
+        "sourceIds": []
+      },
+      {
+        "key": "packing",
+        "label": "Strip packs and yak hide",
+        "sourceIds": []
+      },
+      {
+        "key": "butter-tea",
+        "label": "Butter tea",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Sichuan border tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Sichuan border tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Sichuan border tea kept for years",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "single-bush",
+    "slug": "single-bush",
+    "kind": "leaf_grade",
+    "label": "Single bush",
+    "visibility": "public",
+    "nativeName": "单株",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What single bush means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why one bush stands apart",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "small-yellow-mark",
+    "slug": "small-yellow-mark",
+    "kind": "leaf_grade",
+    "label": "Small Yellow Mark",
+    "visibility": "public",
+    "nativeName": "小黄印",
+    "classOf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2018-12-p53",
+      "sina-small-yellow-mark-2013"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the name means",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p53"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Between two eras",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2014-09-p49"
+        ]
+      },
+      {
+        "key": "faded-ink-story",
+        "label": "It used to be green",
+        "sourceIds": [
+          "sina-small-yellow-mark-2013"
+        ]
+      },
+      {
+        "key": "small-and-large",
+        "label": "Small, large and the recipe numbers",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29"
+        ]
+      },
+      {
+        "key": "dating-why",
+        "label": "Why a wrapper cannot date a cake",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2014-09-p29"
+        ]
+      },
+      {
+        "key": "raw-or-ripe",
+        "label": "Raw by name",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sofu",
+    "slug": "sofu",
+    "kind": "cultivar",
+    "label": "Sofu",
+    "visibility": "public",
+    "nativeName": "そうふう",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "japan-volatiles-2026",
+      "seimei-genome-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sofu is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "An Assam grandparent",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "japan-volatiles-2026",
+          "seimei-genome-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "A grape note in a green tea",
+        "sourceIds": [
+          "japan-volatiles-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "song-zhong",
     "slug": "song-zhong",
     "kind": "cultivar",
@@ -135,6 +324,41 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "common-impressions",
         "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "sun-moon-lake-red",
+    "slug": "sun-moon-lake-red",
+    "kind": "tea_type",
+    "label": "Sun Moon Lake red",
+    "visibility": "public",
+    "nativeName": "日月潭紅茶",
+    "parentId": "red",
+    "madeIn": [
+      "yuchi"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "wikipedia-zh-arai"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sun Moon Lake red is",
+        "sourceIds": []
+      },
+      {
+        "key": "arai-story",
+        "label": "The man who stayed",
+        "sourceIds": [
+          "wikipedia-zh-arai"
+        ]
+      },
+      {
+        "key": "earthquake-story",
+        "label": "The earthquake that brought it back",
         "sourceIds": []
       }
     ]
@@ -481,6 +705,49 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "tanyang-gongfu",
+    "slug": "tanyang-gongfu",
+    "kind": "tea_type",
+    "label": "Tanyang Gongfu",
+    "visibility": "public",
+    "nativeName": "坦洋工夫",
+    "parentId": "red",
+    "madeIn": [
+      "fu-an-city-fujian"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "fujian-daily-tanyang-2023",
+      "netease-tanyang-legends-2024",
+      "ningde-tanyang-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Tanyang Gongfu is",
+        "sourceIds": [
+          "fujian-daily-tanyang-2023"
+        ]
+      },
+      {
+        "key": "inn-story",
+        "label": "A sick man at an inn",
+        "sourceIds": [
+          "fujian-daily-tanyang-2023",
+          "netease-tanyang-legends-2024"
+        ]
+      },
+      {
+        "key": "letter-story",
+        "label": "Tanyang, China",
+        "sourceIds": [
+          "fujian-daily-tanyang-2023",
+          "ningde-tanyang-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tay-con-linh",
     "slug": "tay-con-linh",
     "kind": "tea_area",
@@ -662,299 +929,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "yu-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "tie-bing",
-    "slug": "tie-bing",
-    "kind": "leaf_grade",
-    "label": "Iron cake",
-    "visibility": "public",
-    "nativeName": "铁饼",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p15",
-      "ma-storage-2026",
-      "sohu-kunming-iron-cake-2024",
-      "wikipedia-puer"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What an iron cake is",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Metal in place of cloth",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "closed-factory-story",
-        "label": "The factory that closed and kept working",
-        "sourceIds": [
-          "sohu-kunming-iron-cake-2024"
-        ]
-      },
-      {
-        "key": "ageing-why",
-        "label": "Why a dense disc keeps its youth",
-        "sourceIds": [
-          "aw-puerh-storage-2026",
-          "global-tea-hut-2014-09-p15",
-          "ma-storage-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tie-guan-yin",
-    "slug": "tie-guan-yin",
-    "kind": "cultivar",
-    "label": "Tie Guan Yin, the plant",
-    "visibility": "public",
-    "nativeName": "铁观音",
-    "growsIn": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "guo-tieguanyin-benshan-2019",
-      "hu-oolong-spectra-2022",
-      "kong-jinguanyin-2025",
-      "wang-snp-pedigree-2022",
-      "wikipedia-zh-tieguanyin-2026",
-      "zhang-tieguanyin-genome-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The bush behind the name",
-        "sourceIds": [
-          "guo-tieguanyin-benshan-2019",
-          "wikipedia-zh-tieguanyin-2026"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Two first bushes",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "guo-tieguanyin-benshan-2019"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "Known children, unknown parents",
-        "sourceIds": [
-          "kong-jinguanyin-2025",
-          "wang-snp-pedigree-2022"
-        ]
-      },
-      {
-        "key": "clone-why",
-        "label": "Why every bush is a cutting",
-        "sourceIds": [
-          "zhang-tieguanyin-genome-2021"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Leaf and shoot",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4",
-          "guo-tieguanyin-benshan-2019"
-        ]
-      },
-      {
-        "key": "taiwan",
-        "label": "The bush and the name in Taiwan",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-tieguanyin-2026"
-        ]
-      },
-      {
-        "key": "lookalikes",
-        "label": "Its stand-ins",
-        "sourceIds": [
-          "hu-oolong-spectra-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tie-luo-han",
-    "slug": "tie-luo-han",
-    "kind": "cultivar",
-    "label": "Tie Luo Han",
-    "visibility": "public",
-    "nativeName": "铁罗汉",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "global-tea-hut-2019-09-p45",
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast",
-      "wikipedia-tieluohan",
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Iron Arhat",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "wikipedia-tieluohan"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Where the first bush stood",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What the DNA says about its family",
-        "sourceIds": [
-          "jiang-2024-fujian-snp",
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "What the leaf carries",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites"
-        ]
-      },
-      {
-        "key": "aroma",
-        "label": "Roast ahead of perfume",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tieguanyin",
-    "slug": "tieguanyin",
-    "kind": "tea_type",
-    "label": "Tieguanyin",
-    "visibility": "public",
-    "nativeName": "铁观音",
-    "parentId": "oolong",
-    "madeIn": [
-      "anxi"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "chenxiang-tieguanyin-2026",
-      "sohu-old-tie-guan-yin-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Tieguanyin is",
-        "sourceIds": []
-      },
-      {
-        "key": "guanyin-rhyme",
-        "label": "Guanyin rhyme",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Tieguanyin is made",
-        "sourceIds": []
-      },
-      {
-        "key": "styles",
-        "label": "Light, roasted and aged",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "osmanthus",
-        "label": "Osmanthus Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Tieguanyin began",
-        "sourceIds": []
-      },
-      {
-        "key": "old-jar",
-        "label": "The jar in the corner",
-        "sourceIds": [
-          "chenxiang-tieguanyin-2026",
-          "sohu-old-tie-guan-yin-2023"
-        ]
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Tieguanyin",
-        "sourceIds": []
       }
     ]
   }

@@ -3,6 +3,166 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "high-mountain:taiwan-line",
+    "pageId": "high-mountain",
+    "sectionKey": "taiwan-line",
+    "label": "Taiwan's thousand metres",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "high-mountain"
+    },
+    "terms": [
+      {
+        "original": "平地茶",
+        "pinyin": "ping di cha",
+        "gloss": "flatland tea"
+      },
+      {
+        "original": "阿里山",
+        "pinyin": "Alishan",
+        "gloss": "a tea area in Chiayi"
+      },
+      {
+        "original": "杉林溪",
+        "pinyin": "Shanlinxi",
+        "gloss": "a tea area in Nantou"
+      },
+      {
+        "original": "梨山",
+        "pinyin": "Lishan",
+        "gloss": "a tea area in Taichung"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taiwan usage of the term",
+    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hojicha:definition",
+    "pageId": "hojicha",
+    "sectionKey": "definition",
+    "label": "What hojicha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "焙じ茶",
+        "pinyin": "hojicha",
+        "gloss": "roasted tea"
+      },
+      {
+        "original": "番茶",
+        "pinyin": "bancha",
+        "gloss": "later-picked, coarser tea"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kukicha",
+        "gloss": "stem tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "definition and base leaf",
+    "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-hojicha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hojicha:history",
+    "pageId": "hojicha",
+    "sectionKey": "history",
+    "label": "A Kyoto answer to leftover leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "origin story, told as an account",
+    "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
+    "sourceIds": [
+      "wikipedia-hojicha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hojicha:notice",
+    "pageId": "hojicha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice brown leaf and stem, a smell of toast, roasted nuts and caramel, a light reddish brown liquor, and very little bitterness or astringency.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hojicha:roast-why",
+    "pageId": "hojicha",
+    "sectionKey": "roast-why",
+    "label": "What the roast builds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "roast chemistry from one study",
+    "text": "Strong heat does two things at once. It takes apart much of what was there: in a 2021 study that roasted steamed green tea in a drum and under far infrared, heavy roasting cut most catechins, the compounds behind astringency, and most flavonol glycosides. It also builds new aroma from sugars and amino acids, the browning that works on bread crust and coffee. Pyrazines and pyrroles, which smell of nuts and roasting, rose sharply, along with furans, which lean toward caramel. The way of heating showed in the smell: drum roasted tea was more toasted and burnt, infrared roasted tea distinctly nutty.",
+    "sourceIds": [
+      "zhu-roasted-green-tea-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "honey-fragrance:definition",
     "pageId": "honey-fragrance",
     "sectionKey": "definition",
@@ -792,171 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
     "sourceIds": [
       "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hualien-county:where-it-is",
-    "pageId": "hualien-county",
-    "sectionKey": "where-it-is",
-    "label": "The long east coast county",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hualien"
-      ]
-    },
-    "terms": [
-      {
-        "original": "舞鶴",
-        "pinyin": "wu he",
-        "gloss": "the Wuhe terrace"
-      },
-      {
-        "original": "瑞穗",
-        "pinyin": "rui sui",
-        "gloss": "Ruisui township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hualien geography and the Wuhe terrace",
-    "text": "Hualien lies on Taiwan's east side, long and narrow between the Central Range and the Pacific, with the lower Coastal Range running down it as well. It is the largest county on the island and nearly all of it is mountain, with flat land on only about a tenth. Its main tea ground is the Wuhe terrace in Ruisui township, a raised flat between two rivers in the long valley between the ranges.",
-    "sourceIds": [
-      "wikipedia-zh-hualien",
-      "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hualien-county:wuhe-history",
-    "pageId": "hualien-county",
-    "sectionKey": "wuhe-history",
-    "label": "A tea terrace from 1973",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hualien"
-      ]
-    },
-    "terms": [
-      {
-        "original": "天鶴茶",
-        "pinyin": "tian he cha",
-        "gloss": "Tianhe tea, heavenly crane"
-      },
-      {
-        "original": "錢天鶴",
-        "pinyin": "qian tian he",
-        "gloss": "Qian Tianhe, a researcher"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuhe terrace tea history",
-    "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
-    "sourceIds": [
-      "wikipedia-zh-ruisui"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huang-guan-yin:aroma",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "aroma",
-    "label": "What it does as rock tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      }
-    ],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huang-guan-yin:definition",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "definition",
-    "label": "A modern cross with an old family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "黄观音",
-        "pinyin": "huáng guānyīn",
-        "gloss": "yellow Guanyin"
-      },
-      {
-        "original": "茗科2号",
-        "pinyin": "míngkē èr hào",
-        "gloss": "Ming Ke No. 2, the breeding name"
-      },
-      {
-        "original": "黄棪",
-        "pinyin": "huáng dàn",
-        "gloss": "Huang Dan, also called Huang Jin Gui"
-      },
-      {
-        "original": "铁观音",
-        "pinyin": "tiě guānyīn",
-        "gloss": "Tie Guan Yin, iron Guanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "The registered cultivar",
-    "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
-    "sourceIds": [
-      "wang-2021-huangdan-genome"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huang-guan-yin:heterosis-why",
-    "pageId": "huang-guan-yin",
-    "sectionKey": "heterosis-why",
-    "label": "When a child outsmells its parents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huang-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "杂种优势",
-        "pinyin": "zázhǒng yōushì",
-        "gloss": "hybrid vigour"
-      },
-      {
-        "original": "金观音",
-        "pinyin": "jīn guānyīn",
-        "gloss": "Jin Guan Yin, golden Guanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar against its parents",
-    "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
-    "sourceIds": [
-      "zheng-2019-heterosis"
     ],
     "reviewState": "approved"
   }

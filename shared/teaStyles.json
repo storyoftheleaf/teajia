@@ -45,6 +45,15 @@
     "nativeName": "白牡丹"
   },
   {
+    "id": "bailin-gongfu",
+    "parent": "red",
+    "word": "Bailin Gongfu",
+    "names": [
+      "Bailin Gongfu"
+    ],
+    "nativeName": "白琳工夫"
+  },
+  {
     "id": "batabata-cha",
     "parent": "dark",
     "word": "Batabata cha",
@@ -61,6 +70,17 @@
       "Bi Luo Chun"
     ],
     "nativeName": "碧螺春"
+  },
+  {
+    "id": "chuanhong",
+    "parent": "red",
+    "word": "Chuanhong",
+    "names": [
+      "Sichuan red",
+      "Chuan Hong",
+      "chuanhong"
+    ],
+    "nativeName": "川红"
   },
   {
     "id": "dancong",
@@ -235,6 +255,15 @@
     "nativeName": "泾阳茯茶"
   },
   {
+    "id": "jiu-qu-hong-mei",
+    "parent": "red",
+    "word": "Jiu Qu Hong Mei",
+    "names": [
+      "Jiu Qu Hong Mei"
+    ],
+    "nativeName": "九曲红梅"
+  },
+  {
     "id": "junshan-yinzhen",
     "parent": "yellow",
     "word": "Junshan Yinzhen",
@@ -387,6 +416,16 @@
     "nativeName": "南山白毛茶"
   },
   {
+    "id": "ninghong",
+    "parent": "red",
+    "word": "Ninghong",
+    "names": [
+      "Ninghong",
+      "ninghong"
+    ],
+    "nativeName": "宁红"
+  },
+  {
     "id": "oriental-beauty",
     "parent": "oolong",
     "word": "Oriental Beauty",
@@ -483,6 +522,15 @@
     "nativeName": "南路边茶"
   },
   {
+    "id": "sun-moon-lake-red",
+    "parent": "red",
+    "word": "Sun Moon Lake red",
+    "names": [
+      "Sun Moon Lake red"
+    ],
+    "nativeName": "日月潭紅茶"
+  },
+  {
     "id": "taiping-houkui",
     "parent": "green",
     "word": "Taiping Houkui",
@@ -502,6 +550,15 @@
       "Oriental Beauty"
     ],
     "nativeName": "台灣烏龍茶"
+  },
+  {
+    "id": "tanyang-gongfu",
+    "parent": "red",
+    "word": "Tanyang Gongfu",
+    "names": [
+      "Tanyang Gongfu"
+    ],
+    "nativeName": "坦洋工夫"
   },
   {
     "id": "tea-heads",
@@ -555,6 +612,16 @@
     "nativeName": "武夷岩茶"
   },
   {
+    "id": "yihong",
+    "parent": "red",
+    "word": "Yihong",
+    "names": [
+      "Yihong",
+      "yihong"
+    ],
+    "nativeName": "宜红"
+  },
+  {
     "id": "yingde-red",
     "parent": "red",
     "word": "Yingde red",
@@ -562,6 +629,15 @@
       "Yingde red"
     ],
     "nativeName": "英德红茶"
+  },
+  {
+    "id": "yixing-red",
+    "parent": "red",
+    "word": "Yixing red",
+    "names": [
+      "Yixing red"
+    ],
+    "nativeName": "宜兴红茶"
   },
   {
     "id": "yunnan-white",
@@ -580,5 +656,14 @@
       "Zhangping Shui Xian"
     ],
     "nativeName": "漳平水仙"
+  },
+  {
+    "id": "zhenghe-gongfu",
+    "parent": "red",
+    "word": "Zhenghe Gongfu",
+    "names": [
+      "Zhenghe Gongfu"
+    ],
+    "nativeName": "政和工夫"
   }
 ]

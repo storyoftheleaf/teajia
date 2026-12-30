@@ -5,6 +5,233 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "san-he-liu-bao",
+    "slug": "san-he-liu-bao",
+    "kind": "named_tea",
+    "label": "San He Liu Bao",
+    "visibility": "public",
+    "nativeName": "三鹤六堡茶",
+    "classOf": "liu-bao",
+    "sourceIds": [
+      "china-coop-san-he-baskets",
+      "cns-wuzhou-aging-warehouse",
+      "guangxi-archives-liubao",
+      "mofcom-three-cranes"
+    ],
+    "sections": [
+      {
+        "key": "three-cranes",
+        "label": "The three cranes",
+        "sourceIds": [
+          "mofcom-three-cranes"
+        ]
+      },
+      {
+        "key": "export-buyers",
+        "label": "What buyers wanted from the leaf",
+        "sourceIds": [
+          "guangxi-archives-liubao"
+        ]
+      },
+      {
+        "key": "cold-water-piling",
+        "label": "Water and the Wuzhou pile",
+        "sourceIds": [
+          "mofcom-three-cranes"
+        ]
+      },
+      {
+        "key": "basket-weavers",
+        "label": "The basket makers",
+        "sourceIds": [
+          "china-coop-san-he-baskets"
+        ]
+      },
+      {
+        "key": "aging-warehouse",
+        "label": "A warehouse built for aging",
+        "sourceIds": [
+          "cns-wuzhou-aging-warehouse"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sanjiang",
+    "slug": "sanjiang",
+    "kind": "tea_area",
+    "label": "Sanjiang",
+    "visibility": "public",
+    "nativeName": "三江",
+    "parentId": "guangxi",
+    "leaf": "green",
+    "sourceIds": [
+      "peoples-daily-buyang-2019"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Sanjiang is",
+        "sourceIds": []
+      },
+      {
+        "key": "buyang-story",
+        "label": "The village no one would marry into",
+        "sourceIds": [
+          "peoples-daily-buyang-2019"
+        ]
+      },
+      {
+        "key": "oil-tea-home",
+        "label": "What Sanjiang drinks at home",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "sencha",
+    "slug": "sencha",
+    "kind": "tea_type",
+    "label": "Sencha",
+    "visibility": "public",
+    "nativeName": "煎茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-sencha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What sencha is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-sencha-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Steam, then needles",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A way of rolling from 1738",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "steaming-why",
+        "label": "How long the steam runs",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shai-hong",
+    "slug": "shai-hong",
+    "kind": "tea_type",
+    "label": "Shai Hong (sun-dried red)",
+    "visibility": "public",
+    "nativeName": "晒红",
+    "parentId": "red",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Shai Hong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Shai Hong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Shai Hong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shan-lin-xi-nantou",
+    "slug": "shan-lin-xi-nantou",
+    "kind": "tea_area",
+    "label": "Shan Lin Xi",
+    "visibility": "public",
+    "nativeName": "杉林溪",
+    "parentId": "nantou",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016",
+      "plants-altitude-2025",
+      "wang-altitude-2024",
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The fir forest stream",
+        "sourceIds": [
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Afternoon fog",
+        "sourceIds": [
+          "wiki-slx-zh",
+          "wiki-taiwan-tea-en"
+        ]
+      },
+      {
+        "key": "tea",
+        "label": "Qingxin at height",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "gth-mountain-pass-2019",
+          "gth-tw-history-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Loggers first",
+        "sourceIds": [
+          "gth-mountain-pass-2019",
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "What height does to the leaf",
+        "sourceIds": [
+          "plants-altitude-2025",
+          "wang-altitude-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shan-qie-ye",
     "slug": "shan-qie-ye",
     "kind": "cultivar",
@@ -751,195 +978,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "sichuan-dark",
-    "slug": "sichuan-dark",
-    "kind": "tea_type",
-    "label": "Sichuan border tea",
-    "visibility": "public",
-    "nativeName": "南路边茶",
-    "parentId": "dark",
-    "madeIn": [
-      "ya-an"
-    ],
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Sichuan border tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Sichuan border tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "kangzhuan-jinjian",
-        "label": "Kangzhuan and Jinjian",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-horse-road",
-        "label": "The Tea Horse Road",
-        "sourceIds": []
-      },
-      {
-        "key": "packing",
-        "label": "Strip packs and yak hide",
-        "sourceIds": []
-      },
-      {
-        "key": "butter-tea",
-        "label": "Butter tea",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Sichuan border tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Sichuan border tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in Sichuan border tea kept for years",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "single-bush",
-    "slug": "single-bush",
-    "kind": "leaf_grade",
-    "label": "Single bush",
-    "visibility": "public",
-    "nativeName": "单株",
-    "classOf": "any",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What single bush means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why one bush stands apart",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "small-yellow-mark",
-    "slug": "small-yellow-mark",
-    "kind": "leaf_grade",
-    "label": "Small Yellow Mark",
-    "visibility": "public",
-    "nativeName": "小黄印",
-    "classOf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2018-12-p53",
-      "sina-small-yellow-mark-2013"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the name means",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2018-12-p53"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Between two eras",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2014-09-p49"
-        ]
-      },
-      {
-        "key": "faded-ink-story",
-        "label": "It used to be green",
-        "sourceIds": [
-          "sina-small-yellow-mark-2013"
-        ]
-      },
-      {
-        "key": "small-and-large",
-        "label": "Small, large and the recipe numbers",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29"
-        ]
-      },
-      {
-        "key": "dating-why",
-        "label": "Why a wrapper cannot date a cake",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2014-09-p29"
-        ]
-      },
-      {
-        "key": "raw-or-ripe",
-        "label": "Raw by name",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "sofu",
-    "slug": "sofu",
-    "kind": "cultivar",
-    "label": "Sofu",
-    "visibility": "public",
-    "nativeName": "そうふう",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Sofu is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "An Assam grandparent",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "japan-volatiles-2026",
-          "seimei-genome-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A grape note in a green tea",
-        "sourceIds": [
-          "japan-volatiles-2026"
-        ]
       }
     ]
   }

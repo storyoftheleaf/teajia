@@ -237,6 +237,45 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "bailin-gongfu",
+    "slug": "bailin-gongfu",
+    "kind": "tea_type",
+    "label": "Bailin Gongfu",
+    "visibility": "public",
+    "nativeName": "白琳工夫",
+    "parentId": "red",
+    "madeIn": [
+      "fuding"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "sohu-bailin-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red tea with white down",
+        "sourceIds": [
+          "sohu-bailin-2018"
+        ]
+      },
+      {
+        "key": "leaf-gone-red-story",
+        "label": "A bad batch",
+        "sourceIds": [
+          "sohu-bailin-2018"
+        ]
+      },
+      {
+        "key": "white-tea-town",
+        "label": "When red was the famous one",
+        "sourceIds": [
+          "sohu-bailin-2018"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bamboo-tube",
     "slug": "bamboo-tube",
     "kind": "leaf_grade",
@@ -864,115 +903,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "lei-biluochun-gwas-2023"
         ]
-      }
-    ]
-  },
-  {
-    "id": "bingdao",
-    "slug": "bingdao",
-    "kind": "tea_area",
-    "label": "Bingdao",
-    "visibility": "public",
-    "nativeName": "冰岛",
-    "parentId": "lincang",
-    "leaf": "sheng",
-    "sourceIds": [
-      "china-newsweek-bingdao-2021",
-      "jiemian-lincang-tea"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Bingdao is",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-is-line",
-        "label": "Bingdao in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The tea Bingdao is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for-line",
-        "label": "Bingdao in the cup",
-        "sourceIds": []
-      },
-      {
-        "key": "old-trees",
-        "label": "The chief’s private garden",
-        "sourceIds": [
-          "china-newsweek-bingdao-2021",
-          "jiemian-lincang-tea"
-        ]
-      },
-      {
-        "key": "old-trees-line",
-        "label": "Old trees in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "village-move",
-        "label": "The village that was told to move",
-        "sourceIds": [
-          "china-newsweek-bingdao-2021"
-        ]
-      },
-      {
-        "key": "five-villages",
-        "label": "The five villages",
-        "sourceIds": []
-      },
-      {
-        "key": "five-villages-line",
-        "label": "Five villages in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "why-prized",
-        "label": "Why Bingdao costs so much",
-        "sourceIds": []
-      },
-      {
-        "key": "why-prized-line",
-        "label": "The price in one line",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Bingdao on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "blue-seal-green-label",
-    "slug": "blue-seal-green-label",
-    "kind": "leaf_grade",
-    "label": "Blue Seal Green Label",
-    "visibility": "draft",
-    "nativeName": "蓝印绿标",
-    "parentId": "sheng",
-    "classOf": "sheng",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the name means",
-        "sourceIds": []
-      },
-      {
-        "key": "not-a-grade",
-        "label": "A name for a wrapper, not a grade",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-does-not-prove",
-        "label": "What the label does not prove",
-        "sourceIds": []
       }
     ]
   }

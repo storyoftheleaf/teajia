@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "pu-erh-pile-multiomics-2025",
+    "publisher": "Microorganisms",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+    "author": "",
+    "publishedDate": "2025-08-08",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12388847/"
+  },
+  {
+    "sourceId": "puer-magazine-export-cartons",
+    "publisher": "Pu’er magazine",
+    "publisherRoleLabel": "Trade history and package photographs",
+    "title": "Small packages in the loose-tea export trade",
+    "author": "Mama",
+    "publishedDate": "",
+    "url": "https://m.ipucha.com/show-25-4533.html"
+  },
+  {
+    "sourceId": "puer-magazine-jixing-design",
+    "publisher": "Pu’er magazine",
+    "publisherRoleLabel": "Designer interview",
+    "title": "The designers of Y562 and Y671",
+    "author": "Cheng Xin",
+    "publishedDate": "2017-02",
+    "url": "https://m.ipucha.com/show-24-7921.html"
+  },
+  {
+    "sourceId": "puer-mountain-aroma-2024",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Unveiling the chemical composition of unique flavor profiles in raw Pu-erh tea from different Tea-Producing Mountains",
+    "author": "Zhang Xinyi and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754136/"
+  },
+  {
+    "sourceId": "puer-vintage-nir-2025",
+    "publisher": "Frontiers in Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/"
+  },
+  {
     "sourceId": "puerh-aroma-regions-2025",
     "publisher": "PubMed Central",
     "publisherRoleLabel": "Original research",
@@ -210,6 +255,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Kawahara, Y. et al.",
     "publishedDate": "2024",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
+  },
+  {
+    "sourceId": "shimen-taihehe-2020",
+    "publisher": "Shimen county media, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Nisha, where a hundred years of Yihong began",
+    "author": "Tang Mingzhe",
+    "publishedDate": "2020-03-15",
+    "url": "https://www.sohu.com/a/380302429_663311"
   },
   {
     "sourceId": "shoot-metabolism-2026",
@@ -482,6 +536,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/123407756_559413"
   },
   {
+    "sourceId": "sohu-bailin-2018",
+    "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Where Bailin Gongfu comes from",
+    "author": "",
+    "publishedDate": "2018-12-05",
+    "url": "https://www.sohu.com/a/279933785_99921346"
+  },
+  {
     "sourceId": "sohu-bamboo-tea-2016",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -489,6 +552,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2016-10-21",
     "url": "https://www.sohu.com/a/116795142_388929"
+  },
+  {
+    "sourceId": "sohu-chuanhong-2023",
+    "publisher": "Sichuan and Chongqing local news, on Sohu",
+    "publisherRoleLabel": "News feature",
+    "title": "The past and present of Sichuan red tea",
+    "author": "",
+    "publishedDate": "2023-12-09",
+    "url": "https://www.sohu.com/a/742704376_121106884"
+  },
+  {
+    "sourceId": "sohu-chuanhong-2025",
+    "publisher": "A writer’s column, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Sichuan red tea, the latecomer from Yibin",
+    "author": "",
+    "publishedDate": "2025-10-07",
+    "url": "https://m.sohu.com/a/941655069_121124707/"
   },
   {
     "sourceId": "sohu-chuncheng-factory-2024",
@@ -615,6 +696,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2019-01-05",
     "url": "https://m.sohu.com/a/286925641_99926724/"
+  },
+  {
+    "sourceId": "sohu-jiuqu-2020",
+    "publisher": "Hanlin Tea House, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Jiu Qu Hong Mei, the red tea of the Republic years",
+    "author": "",
+    "publishedDate": "2020-05-21",
+    "url": "https://www.sohu.com/a/396642099_99909821"
   },
   {
     "sourceId": "sohu-kunming-iron-cake-2024",
@@ -788,6 +878,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.sohu.com/n/467373626/"
   },
   {
+    "sourceId": "sohu-yixing-red-2020",
+    "publisher": "Purple Sand Knowledge, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Red tea in a purple sand pot, what the people of Dingshan like",
+    "author": "",
+    "publishedDate": "2020-02-13",
+    "url": "https://www.sohu.com/a/372738478_120257036"
+  },
+  {
     "sourceId": "song-zhong-legend",
     "publisher": "Rishi Tea",
     "publisherRoleLabel": "Tea merchant",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-12-29",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
-  },
-  {
-    "sourceId": "stavrianidi-2018",
-    "publisher": "Natural Product Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
-    "author": "Stavrianidi et al.",
-    "publishedDate": "2018",
-    "url": "https://europepmc.org/article/MED/29251993"
-  },
-  {
-    "sourceId": "strobilanthes-black-tea-2022",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
-    "author": "",
-    "publishedDate": "2022-06-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
-  },
-  {
-    "sourceId": "super-barcodes-thea-2024",
-    "publisher": "Peer-reviewed article",
-    "publisherRoleLabel": "Original research",
-    "title": "Species delimitation of tea plants (Camellia sect. Thea) based on super-barcodes",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926627/"
-  },
-  {
-    "sourceId": "taiping-houkui-regions-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Discrepancy on the flavor compound affect the quality of Taiping Houkui tea from different production regions",
-    "author": "Huang Songyan and others",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
-  },
-  {
-    "sourceId": "tang-shaping-2025",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Influence of Different Shaping Techniques on the Aroma Quality and Volatile Metabolites of Green Tea",
-    "author": "Tang Junjie et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898589/"
-  },
-  {
-    "sourceId": "tanyang-aroma-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of aroma profiles of Tanyang Congou black tea with flowery-fruity flavor",
-    "author": "Zhou D et al.",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
-  },
-  {
-    "sourceId": "tao-fu-trial-1954",
-    "publisher": "Tea Industry Guide, reprinted on Sohu",
-    "publisherRoleLabel": "Factory report of 1954",
-    "title": "How the Anhua tea factory tried to make Fu brick",
-    "author": "Tao Shunong",
-    "publishedDate": "1954-10",
-    "url": "https://www.sohu.com/a/1116100077_121124791"
-  },
-  {
-    "sourceId": "tea-catechin-oxidation-2022",
-    "publisher": "Molecules (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Enzymatic Oxidation of Tea Catechins and Its Mechanism (Abudureheman, Yu, Fang, Zhang)",
-    "author": "",
-    "publishedDate": "2022-01-29",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840101/"
-  },
-  {
-    "sourceId": "tea-chloroplast-2011",
-    "publisher": "Journal of the Science of Food and Agriculture",
-    "publisherRoleLabel": "Original research",
-    "title": "Molecular evidence for maternal inheritance of the chloroplast genome in tea",
-    "author": "Kaundun, S. S. and Matsumoto, S.",
-    "publishedDate": "2011",
-    "url": "https://europepmc.org/article/MED/21769876"
-  },
-  {
-    "sourceId": "tea-cold-hardiness-2021",
-    "publisher": "Annals of Botany",
-    "publisherRoleLabel": "Original research",
-    "title": "Dynamic modelling of cold-hardiness in tea buds by imitating past temperature memory",
-    "author": "Kimura, K. et al.",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7872117/"
-  },
-  {
-    "sourceId": "tea-domestication-frontiers-2018",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Domestication Origin and Breeding History of the Tea Plant in China and India Based on Nuclear Microsatellites and cpDNA Sequence Data",
-    "author": "Meegahakumbura et al.",
-    "publishedDate": "2018-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
   }
 ];

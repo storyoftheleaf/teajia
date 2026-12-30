@@ -5,6 +5,135 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "greater-yiwu",
+    "slug": "greater-yiwu",
+    "kind": "tea_area",
+    "label": "Greater Yiwu",
+    "visibility": "public",
+    "nativeName": "易武",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p09",
+      "global-tea-hut-2018-06-p43",
+      "sina-zhen-chun-ya",
+      "sina-zhen-chun-ya-lin",
+      "six-tea-mountains-enwiki",
+      "six-tea-mountains-names-enwiki",
+      "teadb-greater-yiwu",
+      "yiwu-tribute-tea-enwiki"
+    ],
+    "sections": [
+      {
+        "key": "scope",
+        "label": "A name at several scales",
+        "sourceIds": [
+          "teadb-greater-yiwu"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "Shared reputation, varied tea",
+        "sourceIds": [
+          "teadb-greater-yiwu"
+        ]
+      },
+      {
+        "key": "return-story",
+        "label": "How Yiwu came back",
+        "sourceIds": [
+          "global-tea-hut-2015-01-p09",
+          "sina-zhen-chun-ya",
+          "sina-zhen-chun-ya-lin"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Trade history",
+        "sourceIds": [
+          "teadb-greater-yiwu"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The six mountains and a legend",
+        "sourceIds": [
+          "six-tea-mountains-enwiki",
+          "six-tea-mountains-names-enwiki",
+          "yiwu-tribute-tea-enwiki"
+        ]
+      },
+      {
+        "key": "plaque-story",
+        "label": "Two families and one plaque",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p43"
+        ]
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Yiwu is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Yiwu is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Yiwu on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "green",
+    "slug": "green",
+    "kind": "tea_family",
+    "label": "Green tea (lü cha)",
+    "visibility": "public",
+    "nativeName": "绿茶",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What green tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How green tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "styles",
+        "label": "The main styles",
+        "sourceIds": []
+      },
+      {
+        "key": "anhui",
+        "label": "Anhui green tea",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping green tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing green tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "gu-hua-cha",
     "slug": "gu-hua-cha",
     "kind": "leaf_grade",
@@ -829,90 +958,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-ttes-18"
         ]
-      }
-    ]
-  },
-  {
-    "id": "hong-yun",
-    "slug": "hong-yun",
-    "kind": "cultivar",
-    "label": "Hong Yun",
-    "visibility": "public",
-    "nativeName": "紅韻",
-    "growsIn": "taiwan",
-    "leaf": "red",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A black tea plant",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Assam from India, Keemun from China",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not the same as Ruby",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hsinchu",
-    "slug": "hsinchu",
-    "kind": "major_region",
-    "label": "Hsinchu",
-    "visibility": "public",
-    "nativeName": "新竹",
-    "parentId": "taiwan",
-    "leaf": "oolong-tippy",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Hsinchu is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Hsinchu tea",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-townships",
-        "label": "The tea townships",
-        "sourceIds": []
-      },
-      {
-        "key": "hakka",
-        "label": "A Hakka tea country",
-        "sourceIds": []
-      },
-      {
-        "key": "summer-leafhopper",
-        "label": "The summer leafhopper",
-        "sourceIds": []
-      },
-      {
-        "key": "oriental-beauty-names",
-        "label": "Oriental Beauty and its names",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Hsinchu on a label",
-        "sourceIds": []
       }
     ]
   }
