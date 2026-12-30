@@ -5,6 +5,623 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "charcoal-roast:electric",
+    "pageId": "charcoal-roast",
+    "sectionKey": "electric",
+    "label": "Charcoal and electric",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the two heat sources",
+    "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2015-01-p19",
+      "graphene-reheat-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the two heat sources",
+        "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-E8EA4520FA1B8EF823D179BB",
+          "EVIDENCE-04B280ED09FCCA3AE118FB79",
+          "EVIDENCE-80D62352F9DAAEFEE3BC2687"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:heat-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "heat-why",
+    "label": "What a hotter fire trades away",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "Tieguanyin",
+        "gloss": "oolong cultivar and tea"
+      },
+      {
+        "original": "奇丹",
+        "pinyin": "Qidan",
+        "gloss": "Wuyi tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "volatile changes with roasting temperature and time in two studies",
+    "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "volatile changes with roasting temperature and time in two studies",
+        "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-30A76BE37879E45EC8366D8B",
+          "EVIDENCE-D4586211C5F8B3B8A8CE017F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:history",
+    "pageId": "charcoal-roast",
+    "sectionKey": "history",
+    "label": "From the shop to the farm",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "冻顶",
+        "pinyin": "Dong Ding",
+        "gloss": "Frozen Summit"
+      }
+    ],
+    "rev": 1,
+    "scope": "roasting practice in Taiwan",
+    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p03",
+      "global-tea-hut-2015-01-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "roasting practice in Taiwan",
+        "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-CC6FDE87B6A894B49610FA8E",
+          "EVIDENCE-388026C06C91B7247A0899AA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:notice",
+    "pageId": "charcoal-roast",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions of roasted oolong",
+    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p19",
+      "qidan-kinetics-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general impressions of roasted oolong",
+        "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-507B8F61300AACD99D31AEAB",
+          "EVIDENCE-143D47DBDFE208927BAAD796"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:theanine-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "theanine-why",
+    "label": "Where the theanine goes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "theanine loss on roasting",
+    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021",
+      "wuyi-roast-levels-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "theanine loss on roasting",
+        "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-3D6E09E64C1772B3C2C71F43",
+          "EVIDENCE-25AA1C861A012FCF965E6064",
+          "EVIDENCE-B0F0E91912C35E26A53506B7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:assam-and-miang",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "assam-and-miang",
+    "label": "An older tea that is eaten",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miang across northern Thailand, not only this province",
+    "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+    "sourceIds": [
+      "unban-miang-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miang across northern Thailand, not only this province",
+        "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; the province placed on the western side as the study has it",
+        "evidenceIds": [
+          "EVIDENCE-ECF6560F76C97A1B7228DEF5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:opium-to-tea",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "opium-to-tea",
+    "label": "From poppies to tea and coffee",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Crop substitution in the hills",
+    "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri",
+      "zhwiki-chiang-rai-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Crop substitution in the hills",
+        "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three articles opened and in agreement",
+        "evidenceIds": [
+          "EVIDENCE-20F75E8C887BDF8DC4131364",
+          "EVIDENCE-5041FE0693C9E9B14927D576",
+          "EVIDENCE-C7812BB33A0B26351C6C8BEB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:where-it-is",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "where-it-is",
+    "label": "Thailand's northern corner",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location and terrain",
+    "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and terrain",
+        "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
+        "evidenceIds": [
+          "EVIDENCE-A11583D4A685449E173F0D19",
+          "EVIDENCE-48A3AA98391852CACC634FD9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:high-ground",
+    "pageId": "chiayi-county",
+    "sectionKey": "high-ground",
+    "label": "One of the two high tea counties",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "High mountain tea acreage in Chiayi and Nantou",
+    "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "High mountain tea acreage in Chiayi and Nantou",
+        "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height band and counties read in the Taiwan tea article",
+        "evidenceIds": [
+          "EVIDENCE-63DFAA1446572E2B072EFD7A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:meishan-history",
+    "pageId": "chiayi-county",
+    "sectionKey": "meishan-history",
+    "label": "Bamboo hills turned to tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan, plum mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of high mountain tea planting in Meishan",
+    "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-meishan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of high mountain tea planting in Meishan",
+        "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and township article both opened",
+        "evidenceIds": [
+          "EVIDENCE-55DE5F68241F1049C4123D04",
+          "EVIDENCE-95DCFC909C924787875C1CCF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:where-it-is",
+    "pageId": "chiayi-county",
+    "sectionKey": "where-it-is",
+    "label": "From the coast to Yushan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "a li shan",
+        "gloss": "Alishan"
+      },
+      {
+        "original": "竹崎",
+        "pinyin": "zhu qi",
+        "gloss": "Zhuqi township"
+      },
+      {
+        "original": "番路",
+        "pinyin": "fan lu",
+        "gloss": "Fanlu township"
+      },
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chiayi County geography and tea townships",
+    "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+    "sourceIds": [
+      "wikipedia-zh-chiayi"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chiayi County geography and tea townships",
+        "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Geography cited; townships match the live Alishan page",
+        "evidenceIds": [
+          "EVIDENCE-E53015E788B3610BC0EDBC62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chin-hsin:definition",
+    "pageId": "chin-hsin",
+    "sectionKey": "definition",
+    "label": "Number 22",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [
+      {
+        "original": "沁玉",
+        "pinyin": "qin yu",
+        "gloss": "seeping jade"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 22",
+    "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "TTES 22",
+        "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2023 Table 1 opened; name gloss is plain Chinese",
+        "evidenceIds": [
+          "EVIDENCE-A131AB63B57BB07EF0819060"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chin-hsin:not-qing-xin",
+    "pageId": "chin-hsin",
+    "sectionKey": "not-qing-xin",
+    "label": "Not Chin Hsin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [
+      {
+        "original": "青心",
+        "pinyin": "qing xin",
+        "gloss": "green heart"
+      }
+    ],
+    "rev": 1,
+    "scope": "The spelling confusion between Chin Hsin and Qin Yu",
+    "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The spelling confusion between Chin Hsin and Qin Yu",
+        "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p9 opened; agrees with live Qing Xin page",
+        "evidenceIds": [
+          "EVIDENCE-204754815218F1A30C65729E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chin-hsin:protected",
+    "pageId": "chin-hsin",
+    "sectionKey": "protected",
+    "label": "A protected variety",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Legal and DNA identification of TTES 22",
+    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legal and DNA identification of TTES 22",
+        "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2023 abstract and introduction opened",
+        "evidenceIds": [
+          "EVIDENCE-AC10B4A2809F6C26BD10266C",
+          "EVIDENCE-E0977039BB08346078138A34",
+          "EVIDENCE-D6BEE5CFF7CE40A0FF086EB5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:logo-contest-story",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "logo-contest-story",
+    "label": "A prize for the best drawing",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曹承熙",
+        "pinyin": "cáo chéngxī",
+        "gloss": "Cao Chengxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trademark notice of March 1951, as the company tells it.",
+    "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+    "sourceIds": [
+      "thepaper-red-eight-zhong-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trademark notice of March 1951, as the company tells it.",
+        "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-BBD318E213A48E9E1E580432",
+          "EVIDENCE-0BF6540BD5D4EA510504EF89",
+          "EVIDENCE-D7B7D3CB21D6A961B44352E9",
+          "EVIDENCE-AE0DF858CA9A1FFA4A42D8EB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "china-national-tea-corporation:many-factories",
     "pageId": "china-national-tea-corporation",
     "sectionKey": "many-factories",
@@ -332,645 +949,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-75CA5A3B52759BA97913A95D",
           "EVIDENCE-7DE821BB21F7579E3CE18287"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:made-into",
-    "pageId": "cui-yu",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3",
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from this cultivar",
-        "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Making and suitability for both teas opened in two sources",
-        "evidenceIds": [
-          "EVIDENCE-8FAC87A160EC670FC73FF04E",
-          "EVIDENCE-E3CD8E23AA076BB8BA5E7884"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:notice",
-    "pageId": "cui-yu",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [
-      {
-        "original": "野姜花",
-        "pinyin": "ye jiang hua",
-        "gloss": "ginger lily flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "Common impressions of light Cui Yu oolong",
-    "text": "Light Cui Yu oolong is noted for wildflowers, sometimes likened to lilac, ginger lily or magnolia, with fresh fruit in the aftertaste and a smooth liquor.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of light Cui Yu oolong",
-        "text": "Light Cui Yu oolong is noted for wildflowers, sometimes likened to lilac, ginger lily or magnolia, with fresh fruit in the aftertaste and a smooth liquor.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Flowers and fruit quoted; finer likenesses agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-8FAC87A160EC670FC73FF04E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:parentage-why",
-    "pageId": "cui-yu",
-    "sectionKey": "parentage-why",
-    "label": "Half sister to Jin Xuan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard-stem red heart, the mother"
-      },
-      {
-        "original": "台农80号",
-        "pinyin": "tai nong ba shi hao",
-        "gloss": "the father line"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding record and DNA grouping",
-    "text": "Cui Yu's mother was Ying Zhi Hong Xin, the same old strain that fathered Jin Xuan. Its father was Tai Nong 80, a line selected from tea of Hankou stock. So the two bushes named together share one parent and differ in the other. DNA shows the split: in a 2014 comparison Cui Yu sat on the branch with its mother, Ying Zhi Hong Xin, while Jin Xuan sat on another with Huang Gan, from its mother's side. Unlike Jin Xuan, Cui Yu has no Qing Xin in its recorded pedigree.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding record and DNA grouping",
-        "text": "Cui Yu's mother was Ying Zhi Hong Xin, the same old strain that fathered Jin Xuan. Its father was Tai Nong 80, a line selected from tea of Hankou stock. So the two bushes named together share one parent and differ in the other. DNA shows the split: in a 2014 comparison Cui Yu sat on the branch with its mother, Ying Zhi Hong Xin, while Jin Xuan sat on another with Huang Gan, from its mother's side. Unlike Jin Xuan, Cui Yu has no Qing Xin in its recorded pedigree.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cross, Hankou line and branches checked in the 2014 table and tree",
-        "evidenceIds": [
-          "EVIDENCE-ED49A9756568B0F596609813",
-          "EVIDENCE-3D27B87BC0FDBB44D37FC1F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "cui-yu:plant",
-    "pageId": "cui-yu",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Habit and where it grows",
-    "text": "The leaves are long and pointed, with side veins that leave the midrib nearly at a right angle, and a field of Cui Yu looks lush and blue green. It dislikes cold, so it is not found very high; most grows in the low country of Ming Jian and around Zhushan in Nantou. It is planted far less than Qing Xin or Jin Xuan, though it ranked among Taiwan's first five cultivars in 2011.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Habit and where it grows",
-        "text": "The leaves are long and pointed, with side veins that leave the midrib nearly at a right angle, and a field of Cui Yu looks lush and blue green. It dislikes cold, so it is not found very high; most grows in the low country of Ming Jian and around Zhushan in Nantou. It is planted far less than Qing Xin or Jin Xuan, though it ranked among Taiwan's first five cultivars in 2011.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cold dislike and top five ranking both quoted",
-        "evidenceIds": [
-          "EVIDENCE-D57984BE005BB0EBB298A5E1",
-          "EVIDENCE-C2C50DFC43247F2BFC78AE24"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:blend",
-    "pageId": "da-hong-pao",
-    "sectionKey": "blend",
-    "label": "Why so much of it is a blend",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "拼配",
-        "pinyin": "pīn pèi",
-        "gloss": "blending"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Blended and single-strain tea",
-    "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Blended and single-strain tea",
-        "text": "Most tea sold as Da Hong Pao is a blend of several rock cultivars, often with Shui Xian and Rou Gui among them, put together so that one gives weight and another scent. Some houses use the name for their own blend and others for their top tea of the year. It has also covered mixed, sorted-out leaf roasted hard to hide the differences. The name alone therefore does not tell you whether a tea comes from one bush or from many.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut 2019 opened for the uses of the name; common blend partners agreed by 5 of 6 places",
-        "evidenceIds": [
-          "EVIDENCE-CEDD3496D61BC0EED414DE4B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:definition",
-    "pageId": "da-hong-pao",
-    "sectionKey": "definition",
-    "label": "One name, three meanings",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      },
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      },
-      {
-        "original": "母树",
-        "pinyin": "mǔ shù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Senses of the name",
-    "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Senses of the name",
-        "text": "Da Hong Pao, Big Red Robe, is three things under one name: six old bushes on a cliff at Jiulongke in Wuyi, the plants grown from them, and a style of blended rock oolong. Some tea makers keep the name for the six cliff bushes alone and call their offspring by the place they grow. In China the name is also used loosely for Wuyi rock tea as a whole.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; six bushes and Jiulongke match the live pages",
-        "evidenceIds": [
-          "EVIDENCE-38C80112EF7EF2A3C009301C",
-          "EVIDENCE-593FE9647F5948C50C445FE1",
-          "EVIDENCE-F0BD2813971DE29078BEA6F6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:dna-why",
-    "pageId": "da-hong-pao",
-    "sectionKey": "dna-why",
-    "label": "Why DNA has not tidied this up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the name",
-    "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "liu-2022-oolong-chloroplast",
-      "wang-ssr-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the name",
-        "text": "Tea crosses with its neighbours, so every seedling is different, and a named bush can only be copied by taking cuttings. A laboratory sample labelled Da Hong Pao is therefore only as sure as the bush it was cut from. A 2016 study that sorted 66 tea cultivars by DNA markers placed its Da Hong Pao beside Bai Ji Guan, the pale-leafed Wuyi bush. A 2022 study of chloroplast DNA, which follows the mother's line only, put it beside Rou Gui instead. The two methods read different parts of the plant's inheritance, so both can be right, and neither names its parents.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and quotes matched; muddled last sentence rewritten",
-        "evidenceIds": [
-          "EVIDENCE-2E08F36973D8A0A4C33CE086",
-          "EVIDENCE-339B12CE22770552E72EF2AC",
-          "EVIDENCE-62B2AC37D813CAC1CA2573ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:history",
-    "pageId": "da-hong-pao",
-    "sectionKey": "history",
-    "label": "From cliff to gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      }
-    ],
-    "rev": 1,
-    "scope": "Propagation and protection",
-    "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
-    "sourceIds": [
-      "dahongpao-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Propagation and protection",
-        "text": "The mother bushes grow on the cliff at Jiulongke, with the name carved in the rock beside them. Plants rooted from cuttings were released in 1982, and in 1988 professional tasters judged their tea a match for that of the mother bushes, which opened the way to wider planting. In 2006 the city of Wuyishan stopped the picking of the mother bushes and put them under protection.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened for 1982, 1988 and 2006; the 1985 Fuan account cut, seen only in search",
-        "evidenceIds": [
-          "EVIDENCE-1272E92B895712B01FB220A6",
-          "EVIDENCE-7358E2BC008DD56E6EA8FE41"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:legend",
-    "pageId": "da-hong-pao",
-    "sectionKey": "legend",
-    "label": "The red robe",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      }
-    ],
-    "rev": 1,
-    "scope": "Legend and name",
-    "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
-    "sourceIds": [
-      "dahongpao-zhwiki",
-      "global-tea-hut-2015-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legend and name",
-        "text": "The legends share a shape. Someone gravely ill is cured by tea from the cliff, and red robes are laid over the bushes in thanks. In one, a court scholar recovers first and an emperor after him. In another, a poor scholar falls ill on his way to the imperial examinations, is cured by a temple's tea, and later cures the empress with it. A plainer explanation is that the bushes' spring buds open purplish red.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tellings and the bud explanation opened and matched",
-        "evidenceIds": [
-          "EVIDENCE-E541D08D60CD09286D59E6C7",
-          "EVIDENCE-9147BB9E4958E90A2905FD0C",
-          "EVIDENCE-B99176E2880D98FD60B0E238"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:notice",
-    "pageId": "da-hong-pao",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General impressions, not one lot",
-    "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
-    "sourceIds": [
-      "dahongpao-zhwiki",
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General impressions, not one lot",
-        "text": "People often notice a high, lasting scent of orchid or osmanthus, sometimes with a touch of orange peel, a full liquor, and a long sweet aftertaste felt high in the mouth.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Orchid from the Chinese encyclopedia, osmanthus and citrus from Global Tea Hut, both opened",
-        "evidenceIds": [
-          "EVIDENCE-FBE640C08F6AE1B6BF99E2DA",
-          "EVIDENCE-9BF6064ABAB31FEE32E54E00",
-          "EVIDENCE-1031C85395FBF9CEB0D6CD41"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-hong-pao:strains",
-    "pageId": "da-hong-pao",
-    "sectionKey": "strains",
-    "label": "Qi Dan and Bei Dou",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-hong-pao"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "Qi Dan"
-      },
-      {
-        "original": "北斗",
-        "pinyin": "běi dǒu",
-        "gloss": "the Northern Dipper"
-      }
-    ],
-    "rev": 1,
-    "scope": "Strains sold as Da Hong Pao",
-    "text": "Two strain names matter. Qi Dan is the one usually meant by purebred Da Hong Pao, a plant grown from cuttings of the mother bushes. Bei Dou, the Northern Dipper, is named for a place in the park where a farmer planted cuttings in the 1970s, taken from the same mother bushes by Global Tea Hut's account. Others count it as a variety of its own, and the leaf gives them some support: a 2018 study listed Da Hong Pao and Bei Dou as separate cultivars and measured about three times as much theanine in the first.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Strains sold as Da Hong Pao",
-        "text": "Two strain names matter. Qi Dan is the one usually meant by purebred Da Hong Pao, a plant grown from cuttings of the mother bushes. Bei Dou, the Northern Dipper, is named for a place in the park where a farmer planted cuttings in the 1970s, taken from the same mother bushes by Global Tea Hut's account. Others count it as a variety of its own, and the leaf gives them some support: a 2018 study listed Da Hong Pao and Bei Dou as separate cultivars and measured about three times as much theanine in the first.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2018 study opened; theanine 2.61 against 0.80 mg/g; dispute told once",
-        "evidenceIds": [
-          "EVIDENCE-DD95EF5BEF042D928E44BC47",
-          "EVIDENCE-ED1CD239EC8DBA40E975D613",
-          "EVIDENCE-EF4F56F76EED33B1126ADCC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:chemistry-why",
-    "pageId": "da-li-cha",
-    "sectionKey": "chemistry-why",
-    "label": "Caffeine, catechins and tannins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf chemistry of Camellia taliensis in the cited samples",
-    "text": "Dali tea is a caffeine plant. A 2008 analysis of green tea made from its leaf found caffeine and plenty of catechins, much like the Yunnan large leaf tea plant, and also many hydrolysable tannins, a family of large tannins that stood out as typical of the species. Later comparisons point lower for some things. One 2024 study found most catechins lower in Dali tea than in a Yunnan large leaf cultivar, and another found far less caffeine in its Dali sample than in its ordinary tea. Each compared particular trees, so there is no single caffeine figure to give for the species.",
-    "sourceIds": [
-      "dali-yunkang-2024",
-      "gao-2008-taliensis",
-      "li-2024-two-camellia"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf chemistry of Camellia taliensis in the cited samples",
-        "text": "Dali tea is a caffeine plant. A 2008 analysis of green tea made from its leaf found caffeine and plenty of catechins, much like the Yunnan large leaf tea plant, and also many hydrolysable tannins, a family of large tannins that stood out as typical of the species. Later comparisons point lower for some things. One 2024 study found most catechins lower in Dali tea than in a Yunnan large leaf cultivar, and another found far less caffeine in its Dali sample than in its ordinary tea. Each compared particular trees, so there is no single caffeine figure to give for the species.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three studies matched and their differences stated",
-        "evidenceIds": [
-          "EVIDENCE-180B4327A1463561C007F343",
-          "EVIDENCE-48FEB03D309B5B80048018A6",
-          "EVIDENCE-D7D17096D65E86BD4379CB35"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:definition",
-    "pageId": "da-li-cha",
-    "sectionKey": "definition",
-    "label": "What Dali tea is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "大理茶",
-        "pinyin": "da li cha",
-        "gloss": "Dali tea"
-      },
-      {
-        "original": "野茶",
-        "pinyin": "ye cha",
-        "gloss": "wild tea"
-      },
-      {
-        "original": "本山茶",
-        "pinyin": "ben shan cha",
-        "gloss": "local mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The species Camellia taliensis",
-    "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
-    "sourceIds": [
-      "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The species Camellia taliensis",
-        "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height, range and names read in the 2014 study",
-        "evidenceIds": [
-          "EVIDENCE-531EBBC5661BC02A822D3BF9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:origin",
-    "pageId": "da-li-cha",
-    "sectionKey": "origin",
-    "label": "Planted trees from the forest",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Domestication of Camellia taliensis in Yunnan",
-    "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
-    "sourceIds": [
-      "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Domestication of Camellia taliensis in Yunnan",
-        "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 587 trees, 25 groups and 14 markers matched",
-        "evidenceIds": [
-          "EVIDENCE-69E291CE0BE181BE4001E963"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "da-li-cha:parentage-why",
-    "pageId": "da-li-cha",
-    "sectionKey": "parentage-why",
-    "label": "A wild cousin in the family tree",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
-    "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "ddrad-yunnan-2024",
-      "liu-2012-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
-        "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1.25 and 98.75 percent, one in ten and the main donor all matched",
-        "evidenceIds": [
-          "EVIDENCE-63ABA533C1B52ED794704F4B",
-          "EVIDENCE-5B161EA5783E125BEEB8985E",
-          "EVIDENCE-6B7BA8F9277B94E022744FA3"
         ]
       }
     ],

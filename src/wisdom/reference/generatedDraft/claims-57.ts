@@ -5,381 +5,532 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "shou-mei:ageing-why",
-    "pageId": "shou-mei",
-    "sectionKey": "ageing-why",
-    "label": "What the years change",
-    "axis": "type",
+    "claimId": "shan-lin-xi-nantou:tea",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "tea",
+    "label": "Qingxin at height",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
       "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
+        "shan lin xi"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "青心乌龙",
+        "pinyin": "qing xin wu long",
+        "gloss": "green heart oolong"
+      }
+    ],
     "rev": 1,
-    "scope": "Two storage studies of Shou Mei; links to microbes are associations and the last sentence is interpretation",
-    "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood.",
+    "scope": "Cultivar and making style usual here",
+    "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
     "sourceIds": [
-      "shoumei-microbes-2026",
-      "shoumei-storage-2026"
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Two storage studies of Shou Mei; links to microbes are associations and the last sentence is interpretation",
-        "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened and read in full; years, compounds and the dip and return checked",
+        "scope": "Cultivar and making style usual here",
+        "text": "The bush most tied to high ground in Taiwan is Qing Xin, a delicate plant that falls sick easily in the lowlands. High gardens get less sun, and growers found that such leaf responds well to light oxidation. The making of Shan Lin Xi oolong came from its neighbour, the Dong Ding side of Nantou.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles; the link to Dong Ding making quoted",
         "evidenceIds": [
-          "EVIDENCE-2BF732A0E2160F1EED70F7E0",
-          "EVIDENCE-2FA556ECC68F3AE419B6F37C"
+          "EVIDENCE-27CD46CD567ECB0785F4E816",
+          "EVIDENCE-E42BFECFAAB8827468262289",
+          "EVIDENCE-EA87FEDB903882605037D6F7"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou-mei:definition",
-    "pageId": "shou-mei",
+    "claimId": "shan-qie-ye:definition",
+    "pageId": "shan-qie-ye",
     "sectionKey": "definition",
-    "label": "The leafy white",
-    "axis": "type",
+    "label": "A leaf like wild eggplant",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
+      "cultivar": "shan-qie-ye"
     },
     "terms": [
       {
-        "original": "寿眉",
-        "pinyin": "shou mei",
-        "gloss": "long life eyebrow"
+        "original": "山茄叶",
+        "pinyin": "shan qie ye",
+        "gloss": "mountain eggplant leaf"
       }
     ],
     "rev": 1,
-    "scope": "Leaf standard, look and use in cakes",
-    "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes.",
+    "scope": "Name and scent families",
+    "text": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
     "sourceIds": [
-      "wikipedia-en-shoumei-2026"
+      "global-tea-hut-2022-06-p23"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Leaf standard, look and use in cakes",
-        "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry for later picking and color; leaf standard and cakes agree with both live white pages",
+        "scope": "Name and scent families",
+        "text": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Leaf naming read in the Phoenix Mountain article; the lists differ on scent and the page says so",
         "evidenceIds": [
-          "EVIDENCE-D6628D96B956FA420DEF76F4"
+          "EVIDENCE-C51A02282F2BE9C8F22F2EE5"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou-mei:gong-mei",
-    "pageId": "shou-mei",
-    "sectionKey": "gong-mei",
-    "label": "Gong Mei, the sibling",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡眉",
-        "pinyin": "gong mei",
-        "gloss": "tribute eyebrow"
-      },
-      {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "seed grown local bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Difference between the two names in the trade and in the national standard",
-    "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
-    "sourceIds": [
-      "hangzhou-gongmei-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Difference between the two names in the trade and in the national standard",
-        "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition seen in search results of published group standards quoting GB/T 22291-2017 clauses 3.3 and 3.4, standard itself not opened; Hangzhou study opened",
-        "evidenceIds": [
-          "EVIDENCE-103745C2C20DDBD0A963ED44"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou-mei:leaf-why",
-    "pageId": "shou-mei",
-    "sectionKey": "leaf-why",
-    "label": "Why mature leaf is not weak leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Infusion yield in one study and grade chemistry in another",
-    "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for.",
-    "sourceIds": [
-      "fuding-white-infusions-2018",
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Infusion yield in one study and grade chemistry in another",
-        "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2018 abstract and 2026 full text opened; both say this",
-        "evidenceIds": [
-          "EVIDENCE-2C199EC9D1F512DC94DCA475",
-          "EVIDENCE-F15396A5A216BF6BC8380E74"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou-mei:notice",
-    "pageId": "shou-mei",
-    "sectionKey": "notice",
-    "label": "What people often notice",
+    "claimId": "shen-xiang:chen-1992-tasting-history",
+    "pageId": "shen-xiang",
+    "sectionKey": "chen-1992-tasting-history",
+    "label": "A taster’s 1992 shou example",
     "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
+    "appliesWhen": {},
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood.",
-    "sourceIds": [],
+    "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+    "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions of the kind",
-        "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common trade knowledge; same notes as the live white and Fujian white pages",
-        "evidenceIds": []
+        "scope": "Chen Ganbang’s account of 1992 shou examples, not the listed tea.",
+        "text": "Chen Ganbang’s account describes a ginseng fragrance in examples of shou from 1992 after underground storage.",
+        "approvedAt": "2026-12-20",
+        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+        "evidenceIds": [
+          "EVIDENCE-6D272391AFD21C2783F726CF"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:age-aged",
-    "pageId": "shou",
-    "sectionKey": "age-aged",
-    "label": "Ten years and more",
-    "axis": "type",
+    "claimId": "shen-xiang:definition",
+    "pageId": "shen-xiang",
+    "sectionKey": "definition",
+    "label": "What ginseng aroma means on a tea",
+    "axis": "grade",
     "basis": "trade_knowledge",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou"
+      "grade": "shen-xiang"
     },
     "terms": [
       {
-        "original": "陈香",
-        "pinyin": "chén xiāng",
-        "gloss": "aged aroma"
+        "original": "参香",
+        "pinyin": "shēn xiāng",
+        "gloss": "ginseng aroma"
       }
     ],
-    "rev": 1,
-    "scope": "Ripe pu'er at ten years and more",
-    "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+    "rev": 2,
+    "scope": "What ginseng aroma means on a tea",
+    "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Ripe pu'er at ten years and more",
-        "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It names a scent, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What ginseng aroma means on a tea",
+        "text": "Shen xiang, ginseng aroma, is one of the names the old-tea trade gives to the scent of tea kept a long time: dry, rooty and faintly bittersweet, like a sliced ginseng root. It is an aroma and a flavour at once, met in the steam and then again in the mouth. It names a quality, not an ingredient. No ginseng goes into the tea.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:age-settling",
-    "pageId": "shou",
-    "sectionKey": "age-settling",
-    "label": "Five to ten years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "shen-xiang:infusions",
+    "pageId": "shen-xiang",
+    "sectionKey": "infusions",
+    "label": "Across the steeps",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou"
+      "grade": "shen-xiang"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Ripe pu'er at about five to ten years",
-    "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+    "scope": "Across the steeps",
+    "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Across the steeps",
+        "text": "A very old tea does not show itself all at once. At a 2007 tasting of a Liu An basket from the late 1940s, the first steeps were muddled and a little astringent, and only by the eighth or ninth did the astringency fade and the tea come clear. Most drinkers there found a hint of Chinese medicine or ginseng in its aroma. With old tea the ginseng often comes forward once the early steeps have opened the leaf, and lingers on into the last.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-3982A7F6EA8D76DED7E7FC31",
+          "EVIDENCE-5ADB3C41B178E79D7ABC13A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:taste",
+    "pageId": "shen-xiang",
+    "sectionKey": "taste",
+    "label": "In the cup",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "In the cup",
+    "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "In the cup",
+        "text": "Tea people who drink old pu'er describe what the decades leave behind in the same breath: ginseng, Chinese herbs, sandalwood and mushroom, in a dark, rich cup that has lost the bitterness and pucker of young tea. The ginseng is in the smell of the steam, and it carries into the mouth as a sweet, rooty, slightly medicinal taste that stays after the sip. The Taiwanese tea teacher Huang Chanfang explains why the cup changes this way: over the years the leaf's cell walls break down and give up their sugars and scented oils, so the tea grows sweeter, smoother and more fragrant.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-D75CD715E4EF55C5AF85829E",
+          "EVIDENCE-D6C9A29779D98B88632E90D2",
+          "EVIDENCE-4EBF7A5E33245A1EFC9C64B3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:where",
+    "pageId": "shen-xiang",
+    "sectionKey": "where",
+    "label": "Where you meet it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Where you meet it",
+    "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Ripe pu'er at about five to ten years",
-        "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Where you meet it",
+        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, and of Liu Bao kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Where you meet it",
+        "text": "The word belongs to aged tea. Sellers of old pu'er, raw and ripe, of Liu Bao and of Liu An kept for decades use it beside the other scents of age, such as camphor, dates and old wood. Young tea does not have it: it comes only with many years of dry keeping.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:age-young",
-    "pageId": "shou",
+    "claimId": "shen-xiang:where-history",
+    "pageId": "shen-xiang",
+    "sectionKey": "where-history",
+    "label": "Hong Kong's ginseng teas",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong's ginseng teas",
+    "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong's ginseng teas",
+        "text": "Hong Kong drank pu'er every day for a century, and its merchants learned which teas the years rewarded. Chen Ganbang, a pu'er lover from Hong Kong, writes that ripe pu'er from 1992, brought out of the city's damp underground stores and left to recover, brews with a ginseng fragrance, and that lightly piled ripe cakes of the 1990s aged towards the herbs, plum and ginseng of old raw tea. The same merchants sold their longest-kept loose tea under names of their own, such as Zhen Cang, collector's treasure.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 (thread: Fix why new teas skip the writing structure): the ginseng aroma is an aroma and a flavour, go much deeper. Global Tea Hut quotes read word for word through atlas_read; told in our own words.",
+        "evidenceIds": [
+          "EVIDENCE-6D272391AFD21C2783F726CF",
+          "EVIDENCE-87B34ADDB34568CB04DCDEDE",
+          "EVIDENCE-2EF24952B7D7977B16590579"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shen-xiang:where-why",
+    "pageId": "shen-xiang",
+    "sectionKey": "where-why",
+    "label": "How the scent of raw pu'er changes with age",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "shen-xiang"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "What the years do to the scent",
+    "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+    "sourceIds": [
+      "raw-puer-storage-volatiles-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the years do to the scent",
+        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on, and the researchers named the compounds behind each stage, among them methoxybenzenes such as 1,2,3-trimethoxybenzene for the later, fragrant scent. No study yet names ginseng itself; what the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian asked for the ginseng aroma of the two 1970s teas (V1T13, V1T14) to lead, 2026-12-16 (thread: Fix why new teas skip the writing structure); excerpts checked word for word against the fetched abstract (Foods 2025).",
+        "evidenceIds": [
+          "EVIDENCE-27792F0886D3A1618D7BDB52",
+          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "What the years do to the scent",
+        "text": "A 2025 study in Foods followed raw pu'er from one maker kept between 7 and 21 years. Its aroma moved from fruity and floral towards smoky and fragrant as the years went on. No study yet names ginseng itself. What the lab shows is the slow turn from fresh leaf to the scents of age that ginseng aroma belongs to.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": [
+          "EVIDENCE-27792F0886D3A1618D7BDB52",
+          "EVIDENCE-0A9C415FA0FA18689FEDBA13"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:age-young",
+    "pageId": "sheng",
     "sectionKey": "age-young",
-    "label": "Young ripe pu’er",
+    "label": "Young raw pu’er",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
-    "terms": [
-      {
-        "original": "堆味",
-        "pinyin": "duī wèi",
-        "gloss": "pile taste"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Ripe pu'er under about five years",
-    "text": "In its first few years a ripe pu’er often still carries the smell of the pile, a damp, earthy note left over from fermentation that the trade calls pile taste. Air carries it off, so it fades with airing and with time, and a rinse or two before drinking helps.",
+    "scope": "Raw pu'er under about three to five years",
+    "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Ripe pu'er under about five years",
-        "text": "In its first few years a ripe pu’er often still carries the smell of the pile, a damp, earthy note left over from fermentation that the trade calls pile taste. Air carries it off, so it fades with airing and with time, and a rinse or two before drinking helps.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Raw pu'er under about three to five years",
+        "text": "Under about three to five years a raw pu’er is young. Its cup is pale, yellow-green to pale gold, fresh and lean, with a bite of bitterness and astringency that is meant to turn sweet in the throat. Some drink it young for that liveliness; others treat it as a tea to put away.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:brewing",
-    "pageId": "shou",
+    "claimId": "sheng:ageing",
+    "pageId": "sheng",
+    "sectionKey": "ageing",
+    "label": "Raw pu’er with age",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Raw pu'er past its first years",
+    "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er past its first years",
+        "text": "With years, a well-kept raw pu’er turns from pale gold toward amber and then red in the cup, and its bitterness and astringency soften as it grows smoother and sweeter. How fast depends on how it is pressed and stored. The trade does not agree where aged begins: some say ten years, many wait for twenty or more.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:ageing-tcm",
+    "pageId": "sheng",
+    "sectionKey": "ageing-tcm",
+    "label": "Cold when young, warm when old",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "From cold to warm",
+    "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "From cold to warm",
+        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth, and well aged tea was at times kept as a medicine.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-61BD2B0BE08E147F8A59453B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "From cold to warm",
+        "text": "Chinese medicine counts young raw pu'er as cold and bitter. Years of slow change are said to turn that cold into a soft warmth.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": [
+          "EVIDENCE-61BD2B0BE08E147F8A59453B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:aging",
+    "pageId": "sheng",
+    "sectionKey": "aging",
+    "label": "Change through storage",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
+    "sourceIds": [
+      "marshaln-young-puer-2013"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sheng Pu’er",
+        "text": "Sheng is not given shou’s rapid fermentation. Its character instead changes gradually during storage, with leaf, liquor, aroma, and texture developing over years. Storage conditions therefore belong to the tea’s history, not as a guarantee of quality but as part of how any particular cake has evolved.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-E31C7DFEB22516770374C078"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:brewing",
+    "pageId": "sheng",
     "sectionKey": "brewing",
-    "label": "Brewing ripe pu’er",
+    "label": "Brewing raw pu’er",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 2,
-    "scope": "Gongfu brewing of ripe pu'er in general",
-    "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma.",
+    "scope": "Raw pu'er in general",
+    "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Gongfu brewing of ripe pu'er in general",
-        "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Raw pu'er in general",
+        "text": "Young raw pu’er takes water a little off the boil, about 85 to 95°C, because hotter water draws out more of its bitterness; an aged one takes 95°C to boiling. A common start is about 7 grams to 100 ml and a quick rinse of a few seconds, then a first steep of ten to fifteen seconds, adding a few seconds each round. A good raw tea gives eight to ten cups or more.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Gongfu brewing of ripe pu'er in general",
-        "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma.",
+        "scope": "Raw pu'er in general",
+        "text": "Use about 6 to 7 grams to 100 ml in a gaiwan or small clay pot. Young raw pu’er takes water a little off the boil, about 85 to 95°C, because full heat pulls its bitterness forward; aged raw pu’er takes a full boil. Rinse once for 5 to 10 seconds and pour it away. Start with steeps of 5 to 10 seconds and add about 5 seconds each round, but watch the third to fifth: as pressed leaf comes apart it can get stronger, so hold the time there. A good raw pu’er gives ten infusions or more, with late steeps of a minute or longer. If it turns harsh, pour sooner before you touch the temperature. Aged raw pu’er wants the pot warmed right through, a rinse or two and a clay pot that holds its heat, and it often opens up after the first few cups.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -388,37 +539,37 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:brewing-pressed",
-    "pageId": "shou",
+    "claimId": "sheng:brewing-pressed",
+    "pageId": "sheng",
     "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed tea",
+    "label": "Breaking a pressed cake",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
     "terms": [],
     "rev": 2,
-    "scope": "Cakes, bricks and tuo",
-    "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
+    "scope": "Raw pu'er in general",
+    "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Cakes, bricks and tuo",
-        "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Raw pu'er in general",
+        "text": "Pry the leaf off a cake or brick in chunks with a pick or knife, from the surface and toward the centre, rather than crumbling it. A mix of larger pieces and smaller ones brews evenly.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Cakes, bricks and tuo",
-        "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
+        "scope": "Raw pu'er in general",
+        "text": "Ease the leaf off a cake or brick with a pick, sliding it between the layers from a natural gap on the surface and lifting flakes rather than crumbling it. Whole leaf brews evenly; dust and broken bits turn the cup bitter, so leave them behind. A freshly broken piece opens more evenly if it rests a minute in the warm pot after the rinse.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -427,524 +578,382 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:common-impressions",
-    "pageId": "shou",
+    "claimId": "sheng:common-impressions",
+    "pageId": "sheng",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "回甘",
+        "pinyin": "huí gān",
+        "gloss": "returning sweetness"
+      }
+    ],
     "rev": 1,
-    "scope": "The ripe style, not any lot",
-    "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
+    "scope": "Raw pu'er in general",
+    "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The ripe style, not any lot",
-        "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Raw pu'er in general",
+        "text": "In young raw pu’er, a bitter, drying bite that turns into a returning sweetness, a feel in the throat that makes the mouth water, and fresh, floral or fruity notes such as apricot or plum. Tea kept in humid storage can carry a damp, earthy storage taste.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:definition",
-    "pageId": "shou",
-    "sectionKey": "definition",
-    "label": "What ripe pu’er is",
+    "claimId": "sheng:common-impressions-mind",
+    "pageId": "sheng",
+    "sectionKey": "common-impressions-mind",
+    "label": "Three mouths",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
-    "terms": [
+    "terms": [],
+    "rev": 1,
+    "scope": "Three mouths",
+    "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
       {
-        "original": "熟普洱",
-        "pinyin": "shú pǔ’ěr",
-        "gloss": "ripe pu’er"
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Three mouths",
+        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
+        "evidenceIds": [
+          "EVIDENCE-337B85578E607A076DBCB744"
+        ]
       }
     ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:history",
+    "pageId": "sheng",
+    "sectionKey": "history",
+    "label": "How the trade grew",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
     "rev": 1,
-    "scope": "Ripe pu'er in general",
-    "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
+    "scope": "Raw pu'er in general",
+    "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Ripe pu'er in general",
-        "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Raw pu'er in general",
+        "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:fair-hall-story",
-    "pageId": "shou",
-    "sectionKey": "fair-hall-story",
-    "label": "The tea that dried in the trade fair hall",
-    "axis": "maker_history",
-    "basis": "sourced",
+    "claimId": "sheng:history-modern",
+    "pageId": "sheng",
+    "sectionKey": "history-modern",
+    "label": "Collectors and mountains",
+    "axis": "process",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
     "terms": [
       {
-        "original": "张成",
-        "pinyin": "zhāng chéng",
-        "gloss": "Zhang Cheng"
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu'er in general",
+    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:identity",
+    "pageId": "sheng",
+    "sectionKey": "identity",
+    "label": "What sheng means",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
+    "sourceIds": [
+      "teaguardian-raw-cooked-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sheng Pu’er",
+        "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-3BB473838666F92132E285E0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:making",
+    "pageId": "sheng",
+    "sectionKey": "making",
+    "label": "How raw pu’er is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "杀青",
+        "pinyin": "shā qīng",
+        "gloss": "kill-green"
       },
       {
-        "original": "寿星茶",
-        "pinyin": "shòuxīng chá",
-        "gloss": "longevity tea"
+        "original": "晒青",
+        "pinyin": "shài qīng",
+        "gloss": "sun-drying"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "máo chá",
+        "gloss": "rough tea"
       }
     ],
-    "rev": 1,
-    "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
-    "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
-    "sourceIds": [
-      "ifeng-guangdong-puer-2015"
-    ],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
-        "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-129431432E8C55DB7C1350DF",
-          "EVIDENCE-9F2A0FBD23F54E6BF1CF8BD7",
-          "EVIDENCE-9383709CE8D93B2A2CC916F7",
-          "EVIDENCE-6B93FA65AC4FF41859674E4F",
-          "EVIDENCE-12BF7F0848B1424A5B521FBE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:hong-kong-cellars-history",
-    "pageId": "shou",
-    "sectionKey": "hong-kong-cellars-history",
-    "label": "Hong Kong tea houses and cellars",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
-    "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
-    "sourceIds": [
-      "flagstaff-puer-hong-kong-2022",
-      "yee-on-tea-company-history"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
+        "scope": "Raw pu'er in general",
+        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
+      },
       {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
-        "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-8C4C3754F47B402B95F37773",
-          "EVIDENCE-ABFF94B0A450324BB46F0FBB"
-        ]
+        "scope": "Raw pu'er in general",
+        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:menghai-factory-timeline-history",
-    "pageId": "shou",
-    "sectionKey": "menghai-factory-timeline-history",
-    "label": "Menghai’s factory timeline",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
-    "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
-    "sourceIds": [
-      "mofcom-menghai-dayi-history"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
-        "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-A911B4B3C2ADA1CE17D65994"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:notice-aged",
-    "pageId": "shou",
+    "claimId": "sheng:notice-aged",
+    "pageId": "sheng",
     "sectionKey": "notice-aged",
-    "label": "What people often notice in aged ripe pu’er",
+    "label": "What people often notice in aged raw pu’er",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
     "terms": [
       {
-        "original": "陈香",
-        "pinyin": "chén xiāng",
-        "gloss": "aged aroma"
+        "original": "樟香",
+        "pinyin": "zhāng xiāng",
+        "gloss": "camphor aroma"
       }
     ],
     "rev": 1,
-    "scope": "The aged ripe style, not any lot",
-    "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
+    "scope": "Aged raw pu'er",
+    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The aged ripe style, not any lot",
-        "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Aged raw pu'er",
+        "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:piling-1973",
-    "pageId": "shou",
-    "sectionKey": "piling-1973",
-    "label": "Yunnan learns the pile",
+    "claimId": "sheng:pressing",
+    "pageId": "sheng",
+    "sectionKey": "pressing",
+    "label": "Pressing",
     "axis": "process",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou"
+      "type": "Sheng"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuó chá",
+        "gloss": "tuo"
+      }
+    ],
     "rev": 1,
-    "scope": "Yunnan state factories, 1973 to 1975",
-    "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
+    "scope": "Raw pu'er in general",
+    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Yunnan state factories, 1973 to 1975",
-        "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "scope": "Raw pu'er in general",
+        "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shou:piling-history",
-    "pageId": "shou",
-    "sectionKey": "piling-history",
-    "label": "The first attempts at piling",
+    "claimId": "sheng:processing",
+    "pageId": "sheng",
+    "sectionKey": "processing",
+    "label": "From maocha to finished tea",
     "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Trade history before 1973",
-    "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Trade history before 1973",
-        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup. Leaf was packed damp into bamboo baskets, the caravan journey could take a year, and merchants kept the tea for years more before selling it. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste, and the trade set out to hurry it. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too: dampening leaf for its pressed jin cha, and in 1958 a steam method at Xiaguan that cut fermentation to about fifteen days.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Trade history before 1973",
-        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:piling-today",
-    "pageId": "shou",
-    "sectionKey": "piling-today",
-    "label": "Piling today",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Current factory practice in general",
-    "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Current factory practice in general",
-        "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:rice-scent",
-    "pageId": "shou",
-    "sectionKey": "rice-scent",
-    "label": "A sticky rice scent",
-    "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
+      "type": "Sheng"
     },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Shou (ripe pu’er)",
-    "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
     "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "wikipedia-puer"
+      "teaguardian-raw-cooked-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Shou (ripe pu’er)",
-        "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every specific is in the research note: 2-AP as the scent of fragrant rice and pandan (agreed 4 of 4), its popcorn-like description from the 2-AP reviews, and the 2025 30-day pile study seeing it build up late as a main source of popcorn and roasted notes. The closing line only says the rice smell 'can' come from the pile, which is as far as the research goes, and 'with nothing added' keeps it apart from herb-scented sticky rice pu'er.",
+        "scope": "Sheng Pu’er",
+        "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
         "evidenceIds": [
-          "EVIDENCE-E9ADAA567C30C6A67C96FD7C"
+          "EVIDENCE-6761D903E45891EFCB26F71D"
         ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sheng:storage",
+    "pageId": "sheng",
+    "sectionKey": "storage",
+    "label": "Storage",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "干仓",
+        "pinyin": "gān cāng",
+        "gloss": "dry storage"
+      },
+      {
+        "original": "湿仓",
+        "pinyin": "shī cāng",
+        "gloss": "humid storage"
+      }
+    ],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Raw pu'er in general",
+        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own. At home, keep a cake wrapped in paper, away from smells and direct sun, at roughly 60 to 75 percent humidity.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
+        "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Shou (ripe pu’er)",
-        "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
+        "scope": "Raw pu'er in general",
+        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
         "approvedAt": "2026-12-25",
         "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
-          "EVIDENCE-482C4223F88E15A2B668F460"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:rice-scent-why",
-    "pageId": "shou",
-    "sectionKey": "rice-scent-why",
-    "label": "Why it smells of sticky rice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
-    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "two-ap-foods-review-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
-        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). The compound, its place in fragrant rice, pandan and popcorn, and its Maillard formation from proline- and ornithine-derived 1-pyrroline with sugar breakdown products are in the 2017 Food Chemistry review (PubMed 28490108); its late build-up in a 30-day ripe pile is in the 2025 Microorganisms study already cited on this page. The close says only 'can come from the pile'.",
-        "evidenceIds": [
-          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
-          "EVIDENCE-20D8F057FA95571426728745"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
-        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
-          "EVIDENCE-20D8F057FA95571426728745",
-          "EVIDENCE-1CB32B784822A232FB6A9973"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:wet-piling",
-    "pageId": "shou",
-    "sectionKey": "wet-piling",
-    "label": "Wet piling",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "wet piling"
-      }
-    ],
-    "rev": 2,
-    "scope": "The wet-pile process in general",
-    "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
-    "sourceIds": [
-      "white2tea-ripe-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ripe pu’er",
-        "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved this general process passage for verified ripe pu’er types.",
-        "evidenceIds": [
-          "EVIDENCE-B4A4CF2B45A1A698E998DFED"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "The wet-pile process in general",
-        "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
-        "approvedAt": "2026-11-23",
-        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
-        "evidenceIds": [
-          "EVIDENCE-B4A4CF2B45A1A698E998DFED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou:wet-piling-why",
-    "pageId": "shou",
-    "sectionKey": "wet-piling-why",
-    "label": "What happens in the pile",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Who lives in the pile",
-    "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-multiomics-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Who lives in the pile",
-        "text": "The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Microorganisms 2025-08-08, PLoS ONE 2016-06-23).",
-        "evidenceIds": [
-          "EVIDENCE-99884FA18BB2DBEDA0E5C319"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Who lives in the pile",
-        "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-99884FA18BB2DBEDA0E5C319"
-        ]
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

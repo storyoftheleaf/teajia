@@ -5,6 +5,165 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bullet-tuo",
+    "slug": "bullet-tuo",
+    "kind": "leaf_grade",
+    "label": "Bullet tuo and dragon pearls",
+    "visibility": "public",
+    "nativeName": "子弹沱",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p49",
+      "lin-compression-2025",
+      "wikipedia-puer",
+      "wikipedia-zh-tuocha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Two small shapes",
+        "sourceIds": [
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How they are shaped",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Why tea was made small",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-zh-tuocha"
+        ]
+      },
+      {
+        "key": "shape-why",
+        "label": "Pressure, surface and time",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2014-09-p49",
+          "lin-compression-2025",
+          "wikipedia-puer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "camphor-aroma",
+    "slug": "camphor-aroma",
+    "kind": "leaf_grade",
+    "label": "Camphor aroma",
+    "visibility": "public",
+    "nativeName": "樟香",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-12-p3",
+      "raw-puer-ageing-markers-2025",
+      "sina-deng-shihai-interview",
+      "wikipedia-camphor-2026",
+      "wikipedia-puer",
+      "zhou-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What camphor aroma means",
+        "sourceIds": [
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "teacher-story",
+        "label": "The teacher who said it was there",
+        "sourceIds": [
+          "sina-deng-shihai-interview"
+        ]
+      },
+      {
+        "key": "camphor-substance",
+        "label": "The smell it borrows",
+        "sourceIds": [
+          "wikipedia-camphor-2026"
+        ]
+      },
+      {
+        "key": "trees-and-leaf",
+        "label": "Trees, leaf or time",
+        "sourceIds": [
+          "global-tea-hut-2014-12-p3",
+          "wikipedia-puer",
+          "zhou-2026"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why it can grow with age",
+        "sourceIds": [
+          "raw-puer-ageing-markers-2025",
+          "zhou-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-puer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cangwu",
+    "slug": "cangwu",
+    "kind": "major_region",
+    "label": "Cangwu",
+    "visibility": "public",
+    "nativeName": "苍梧",
+    "parentId": "guangxi",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Cangwu is",
+        "sourceIds": []
+      },
+      {
+        "key": "land-and-climate",
+        "label": "Why the mountains matter to the tea",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "The home of Liu Bao",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-boat-road",
+        "label": "The tea boat road",
+        "sourceIds": []
+      },
+      {
+        "key": "decline-and-return",
+        "label": "Decline and return",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Cangwu on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ceylon",
     "slug": "ceylon",
     "kind": "major_region",
@@ -788,184 +947,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The horse that neighed and the tree that flowered",
         "sourceIds": [
           "xu-xiake-diary-dian-8"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dancong",
-    "slug": "dancong",
-    "kind": "tea_type",
-    "label": "Phoenix Dancong",
-    "visibility": "public",
-    "nativeName": "凤凰单丛",
-    "parentId": "oolong",
-    "madeIn": [
-      "phoenix-mountain"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "global-tea-hut-2022-06-p11",
-      "global-tea-hut-2022-06-p23",
-      "oolong-storage-2021",
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Phoenix Dancong is",
-        "sourceIds": []
-      },
-      {
-        "key": "name",
-        "label": "Single bush",
-        "sourceIds": []
-      },
-      {
-        "key": "mother-tree",
-        "label": "Mother tree",
-        "sourceIds": []
-      },
-      {
-        "key": "mother-tree-history",
-        "label": "The Song emperor's tea",
-        "sourceIds": [
-          "phoenix-mountain-wiki",
-          "song-zhong-legend"
-        ]
-      },
-      {
-        "key": "aromas",
-        "label": "The ten scents",
-        "sourceIds": []
-      },
-      {
-        "key": "aromas-why",
-        "label": "Why each strain smells different",
-        "sourceIds": [
-          "dancong-aroma-2020"
-        ]
-      },
-      {
-        "key": "zhi-lan-xiang",
-        "label": "Zhi Lan Xiang",
-        "sourceIds": []
-      },
-      {
-        "key": "ya-shi-xiang",
-        "label": "Ya Shi Xiang",
-        "sourceIds": []
-      },
-      {
-        "key": "mi-lan-xiang",
-        "label": "Mi Lan Xiang",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Dancong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "old-bushes",
-        "label": "Old bushes and Song tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "The local tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history-tcm",
-        "label": "What the old Bird Beak tea was for",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p11"
-        ]
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "aged",
-        "label": "Aged Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "aged-why",
-        "label": "What the years change in the leaf",
-        "sourceIds": [
-          "oolong-storage-2021"
-        ]
-      },
-      {
-        "key": "aged-tcm",
-        "label": "Warmer with age",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Dancong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "strain-names",
-        "label": "How the bushes got their names",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "strain-count",
-        "label": "How many there are",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "daping-anxi",
-    "slug": "daping-anxi",
-    "kind": "tea_area",
-    "label": "Daping",
-    "visibility": "public",
-    "nativeName": "大坪乡",
-    "parentId": "anxi",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wiki-daping-anxi-zh",
-      "wiki-maoxie-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A township of Anxi",
-        "sourceIds": [
-          "wiki-daping-anxi-zh"
-        ]
-      },
-      {
-        "key": "mao-xie-home",
-        "label": "Home of Mao Xie",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "wiki-maoxie-zh"
         ]
       }
     ]

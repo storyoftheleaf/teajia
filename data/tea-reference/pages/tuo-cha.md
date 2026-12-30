@@ -12,6 +12,8 @@ source_ids:
   - global-tea-hut-2014-09-p15
   - liu-2019
   - luo-2025
+  - sina-tuo-origins-2017
+  - sohu-tuo-caravan-2020
   - wikipedia-compressed-tea-2026
   - wikipedia-puer
   - wikipedia-zh-tuocha
@@ -22,6 +24,18 @@ source_ids:
 ## What a tuo cha is {#definition}
 
 A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. [cite:global-tea-hut-2014-09-p15] The mini tuo, at 3 to 5 grams, is made to fill one pot. [cite:wikipedia-compressed-tea-2026] Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, [cite:liu-2019] but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own. [cite:luo-2025]
+
+## A thousand people picking over leaves {#sorting-story}
+
+A good raw tuo is strong and lasts. In Sichuan's teahouses most teas were thin by the second pour, and people noticed that this one still had taste at the fifth. [cite:sohu-tuo-caravan-2020]
+
+It was made for them, a long way off. Yan Zizhen of Xiaguan had been buying leaf from farmers on the road since he was about thirteen. His firm, Yongchangxiang, made a name for the tuo and sold it in Sichuan. For years the pressing was given out to others, and the firm opened a tuo workshop of its own only around 1930. [cite:sina-tuo-origins-2017]
+
+Most of the work was looking. Every leaf was sorted by hand for size and colour, with the straw and grit picked out, and a sorter got through only a few pounds in a day. At its height the firm needed more than a thousand people for that alone, most of them women from around Xiaguan.
+
+The recipe was written down. Six parts of leaf came from Mengku and four from Fengqing. The finest went on the face of the tuo, the middling inside it, and the coarsest at the bottom. [cite:sohu-tuo-caravan-2020]
+
+In Yibin, on the Yangtze, the merchants had a saying for it: water from the Tuo river, tea from Xiaguan. People say that Yan invented the shape. One of his own sons said that tea in this shape was probably around in Yunnan already, and that what his father did was settle it, in about 1917, and make it something everybody could buy. [cite:sina-tuo-origins-2017]
 
 ## A Xiaguan shape {#xiaguan-history}
 

@@ -5,777 +5,130 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "sheng:common-impressions-mind",
-    "pageId": "sheng",
-    "sectionKey": "common-impressions-mind",
-    "label": "Three mouths",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Three mouths",
-    "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three mouths",
-        "text": "At Lao Man'e, a village known for very bitter tea, the advice is to sip. The Chinese character for tasting, pin, is written as three mouths: take one cup in several small sips and give the bitterness time to turn.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-337B85578E607A076DBCB744"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history",
-    "pageId": "sheng",
+    "claimId": "saitama-prefecture:history",
+    "pageId": "saitama-prefecture",
     "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "In the Qing dynasty pu’er went to the court as tribute, but far more was ordinary trade, carried as pressed tea along the Tea Horse Road to Tibet and Southeast Asia. In the twentieth century Hong Kong became its great drinking market, and merchants there kept it in humid stores to speed its change. After 1949 the private tea houses were folded into state factories, among them Menghai, Xiaguan and Kunming, which made pu’er to standard recipes under the state tea company’s labels.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:history-modern",
-    "pageId": "sheng",
-    "sectionKey": "history-modern",
-    "label": "Collectors and mountains",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:identity",
-    "pageId": "sheng",
-    "sectionKey": "identity",
-    "label": "What sheng means",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-3BB473838666F92132E285E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:making",
-    "pageId": "sheng",
-    "sectionKey": "making",
-    "label": "How raw pu’er is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "kill-green"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-drying"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "máo chá",
-        "gloss": "rough tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:notice-aged",
-    "pageId": "sheng",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged raw pu’er",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "樟香",
-        "pinyin": "zhāng xiāng",
-        "gloss": "camphor aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aged raw pu'er",
-    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aged raw pu'er",
-        "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:pressing",
-    "pageId": "sheng",
-    "sectionKey": "pressing",
-    "label": "Pressing",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuó chá",
-        "gloss": "tuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:processing",
-    "pageId": "sheng",
-    "sectionKey": "processing",
-    "label": "From maocha to finished tea",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-6761D903E45891EFCB26F71D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:storage",
-    "pageId": "sheng",
-    "sectionKey": "storage",
-    "label": "Storage",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "干仓",
-        "pinyin": "gān cāng",
-        "gloss": "dry storage"
-      },
-      {
-        "original": "湿仓",
-        "pinyin": "shī cāng",
-        "gloss": "humid storage"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own. At home, keep a cake wrapped in paper, away from smells and direct sun, at roughly 60 to 75 percent humidity.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:aroma-why",
-    "pageId": "shi-da-cha",
-    "sectionKey": "aroma-why",
-    "label": "Where its flower comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made in one study; aroma compounds and gene activity.",
-    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made in one study; aroma compounds and gene activity.",
-        "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened; catechin and amino acid finding added",
-        "evidenceIds": [
-          "EVIDENCE-6E8B7817A5B3E5EA613085F5",
-          "EVIDENCE-92159AA99DB4323E5C6BDA7D",
-          "EVIDENCE-CD263721A4EE4B74F4A00498"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:definition",
-    "pageId": "shi-da-cha",
-    "sectionKey": "definition",
-    "label": "What Shi Da Cha is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [
-      {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "the green tea made from it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nature of the plant and its main use.",
-    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Nature of the plant and its main use.",
-        "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened; large leaf on two live pages",
-        "evidenceIds": [
-          "EVIDENCE-2414AE447BD4C42CB2F1D72A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:strains",
-    "pageId": "shi-da-cha",
-    "sectionKey": "strains",
-    "label": "Named strains inside it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Five selections compared in one study.",
-    "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Five selections compared in one study.",
-        "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened, strain names checked",
-        "evidenceIds": [
-          "EVIDENCE-CC1C10EAB8856FB760F57DA5",
-          "EVIDENCE-161136DFFF028C207F66982B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:dragon-king-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "dragon-king-history",
-    "label": "A drought and a dragon",
+    "label": "Lost and revived",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The naming legend.",
-    "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The naming legend.",
-        "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page opened; called a legend",
-        "evidenceIds": [
-          "EVIDENCE-4267A558794663B120A1153C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:flat-leaf-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "flat-leaf-history",
-    "label": "Leaves in the emperor's clothing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
+        "saitama"
       ]
     },
     "terms": [
       {
-        "original": "胡公庙",
-        "pinyin": "Hu Gong Miao",
-        "gloss": "temple of Lord Hu"
+        "original": "狭山火入れ",
+        "pinyin": "Sayama hiire",
+        "gloss": "the Sayama finishing fire"
+      },
+      {
+        "original": "吉川温恭",
+        "pinyin": "Yoshikawa Yoshizumi",
+        "gloss": "a reviver of Sayama tea"
       }
     ],
     "rev": 1,
-    "scope": "The legend of the flat shape and the eighteen bushes.",
-    "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
+    "scope": "Sayama tea history",
+    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
     "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wikipedia-longjing-en"
+      "wikipedia-en-sayama-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The legend of the flat shape and the eighteen bushes.",
-        "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
+        "scope": "Sayama tea history",
+        "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened; legend told once and local doubt kept",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; it cites the Iruma tea museum",
         "evidenceIds": [
-          "EVIDENCE-83C6695026C53C4FB9C3D755",
-          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
-          "EVIDENCE-2C5F3182BD5A3AF4DB51AD12"
+          "EVIDENCE-DD61997629A1C9750E2AD9F8",
+          "EVIDENCE-9DF0A5273496FB2BF61CFF88"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shifeng-mountain-hangzhou:where-it-is",
-    "pageId": "shifeng-mountain-hangzhou",
+    "claimId": "saitama-prefecture:where-it-is",
+    "pageId": "saitama-prefecture",
     "sectionKey": "where-it-is",
-    "label": "The peak above the Dragon Well",
+    "label": "Where Sayama tea grows",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shifeng"
+        "saitama"
       ]
     },
     "terms": [
       {
-        "original": "狮峰山",
-        "pinyin": "Shi Feng Shan",
-        "gloss": "Lion Peak mountain"
+        "original": "狭山茶",
+        "pinyin": "Sayama-cha",
+        "gloss": "Sayama tea"
       }
     ],
     "rev": 1,
-    "scope": "Position and its place in the old five names.",
-    "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+    "scope": "Sayama tea area",
+    "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
     "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wikipedia-longjing-en"
+      "wikipedia-en-iruma-2026",
+      "wikipedia-en-sayama-tea-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Position and its place in the old five names.",
-        "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
+        "scope": "Sayama tea area",
+        "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peak names and well opened; wording matched to the live West Lake page",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
         "evidenceIds": [
-          "EVIDENCE-214DBAF43036A4251A24339D",
-          "EVIDENCE-CC09D2EFE2BD1D5989EA3C97"
+          "EVIDENCE-0AA1F72812BF2714A8321D8C",
+          "EVIDENCE-9D685DFE65945FB0CCE5686A"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizu-7132:aroma-why",
-    "pageId": "shizu-7132",
-    "sectionKey": "aroma-why",
-    "label": "The cherry leaf molecule",
+    "claimId": "samidori:definition",
+    "pageId": "samidori",
+    "sectionKey": "definition",
+    "label": "What Samidori is",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shizu-7132"
+      "cultivar": "samidori"
     },
     "terms": [
       {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
       },
       {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Coumarin in the leaf and in making",
-    "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
       {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Coumarin in the leaf and in making",
-        "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every number and the steaming effect read in the abstract",
-        "evidenceIds": [
-          "EVIDENCE-E5F707760D89A6AE8B125169",
-          "EVIDENCE-B6AD803419D1B4FD4C497ECD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shizu-7132:definition",
-    "pageId": "shizu-7132",
-    "sectionKey": "definition",
-    "label": "A cultivar with a number for a name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shizu-7132"
-    },
-    "terms": [
-      {
-        "original": "静7132",
-        "pinyin": "Shizu-7132",
-        "gloss": "trial number; the first character stands for Shizuoka"
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
       }
     ],
     "rev": 3,
     "scope": "public Tea Wisdom page",
-    "text": "Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
+    "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves.\n\nKoyama was the third head of the Uji tea house Yamamasa Koyamaen, and he picked the plant out together with a farmer, Hirano Jinnojo.",
     "sourceIds": [
-      "coumarin-japan-green-tea-2009"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and scent",
-        "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Scent quoted from the 2009 abstract; unregistered in prefecture and specialist places",
-        "evidenceIds": [
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
-        ]
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
-        "evidenceIds": [
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shizu-7132:name-history",
-    "pageId": "shizu-7132",
-    "sectionKey": "name-history",
-    "label": "The picker who gave it her name",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shizu-7132"
-    },
-    "terms": [
-      {
-        "original": "まちこ",
-        "pinyin": "Machiko",
-        "gloss": "a woman’s name"
-      },
-      {
-        "original": "清水",
-        "pinyin": "Shimizu",
-        "gloss": "tea district in Shizuoka"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "It came out of a trial garden in Shizuoka with a number, and was never registered under a name. A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted it because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shizu-7132:relatives",
-    "pageId": "shizu-7132",
-    "sectionKey": "relatives",
-    "label": "Its named daughter",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shizu-7132"
-    },
-    "terms": [
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Offspring",
-    "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009",
+      "japan-breeding-review-2026",
       "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved",
@@ -783,41 +136,524 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Offspring",
-        "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
+        "scope": "Origin, use, share",
+        "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the 2021 table and Shizuoka prefecture breeding papers; scent quoted",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Private selection and share quoted; breeder and 1954 from Kyoto Prefecture pages",
         "evidenceIds": [
-          "EVIDENCE-F3F64F09456821987A88B6C2",
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+          "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves. Koyama Masajiro was the third head of the Uji tea house Yamamasa Koyamaen, and he worked with a farmer, Hirano Jinnojo.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves.\n\nKoyama was the third head of the Uji tea house Yamamasa Koyamaen, and he picked the plant out together with a farmer, Hirano Jinnojo.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": [
+          "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizuoka:deep-steaming-why",
-    "pageId": "shizuoka",
-    "sectionKey": "deep-steaming-why",
-    "label": "Why Shizuoka steams longer",
-    "axis": "place",
+    "claimId": "samidori:notice",
+    "pageId": "samidori",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Leaf colour and what people notice",
+    "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Leaf colour and what people notice",
+        "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "samidori:relatives",
+    "pageId": "samidori",
+    "sectionKey": "relatives",
+    "label": "Its children",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
+    },
+    "terms": [
+      {
+        "original": "鳳春",
+        "pinyin": "Houshun",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "展茗",
+        "pinyin": "Tenmyo",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ろくろう",
+        "pinyin": "Rokurou",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Offspring and their fathers",
+    "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Offspring and their fathers",
+        "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Fathers and the gray blight inheritance read in the study",
+        "evidenceIds": [
+          "EVIDENCE-B5AC4532E72586B1CFCA3D62",
+          "EVIDENCE-434F73C7D4C9C14FBC4FCE81"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:aging-warehouse",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "aging-warehouse",
+    "label": "A warehouse built for aging",
+    "axis": "named_tea_history",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+    "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+    "sourceIds": [
+      "cns-wuzhou-aging-warehouse"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+        "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-AC2A67D3B1B5B15ED4E41970"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:basket-weavers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "basket-weavers",
+    "label": "The basket makers",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baskets used by Wuzhou Tea Factory.",
+    "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+    "sourceIds": [
+      "china-coop-san-he-baskets"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Baskets used by Wuzhou Tea Factory.",
+        "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-01935FA9B3ED16A899C96AE0",
+          "EVIDENCE-3C9F563CB37502F0AAAE5274"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:cold-water-piling",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "cold-water-piling",
+    "label": "Water and the Wuzhou pile",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s documented processing history.",
+    "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
+    "sourceIds": [
+      "mofcom-three-cranes"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory’s documented processing history.",
+        "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-8214350D25B5D7AAC7EC2C99",
+          "EVIDENCE-15FF408CEBEE1FB22D9133A5",
+          "EVIDENCE-032891B0557E265ACEF9BA27",
+          "EVIDENCE-5A3694521BEEDB837DC86DA9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:export-buyers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "export-buyers",
+    "label": "What buyers wanted from the leaf",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cangwu County export trade in 1959.",
+    "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
+    "sourceIds": [
+      "guangxi-archives-liubao"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cangwu County export trade in 1959.",
+        "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-E2B7E17EF2EC4C244C0DE398",
+          "EVIDENCE-FC7A270106D6F64BE874A1FA",
+          "EVIDENCE-3390025E05FABA35E65109A2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "san-he-liu-bao:three-cranes",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "three-cranes",
+    "label": "The three cranes",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
+    "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
+    "sourceIds": [
+      "mofcom-three-cranes"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
+        "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
+        "approvedAt": "2026-11-23",
+        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
+        "evidenceIds": [
+          "EVIDENCE-AEDB9F86CC043681D5AA7735",
+          "EVIDENCE-5A42B40D3004267C273C17CB",
+          "EVIDENCE-D7706B13A0199430490E0D3A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:definition",
+    "pageId": "sencha",
+    "sectionKey": "definition",
+    "label": "What sencha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "shizuoka"
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "simmered or infused tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, process family, share of production, difference from matcha and gyokuro",
+    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-sencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "name, process family, share of production, difference from matcha and gyokuro",
+        "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-78784A94801BB220ADBA16A4",
+          "EVIDENCE-CF0FB57E8E99A283A5562B46"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:history",
+    "pageId": "sencha",
+    "sectionKey": "history",
+    "label": "A way of rolling from 1738",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永谷宗円",
+        "pinyin": "Nagatani Soen",
+        "gloss": "Uji tea maker credited with the method"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of the rolling method and mechanisation",
+    "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin of the rolling method and mechanisation",
+        "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full; Ujitawara made to agree with the Uji page",
+        "evidenceIds": [
+          "EVIDENCE-DE5B5EFA705D82B5421824C0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:making",
+    "pageId": "sencha",
+    "sectionKey": "making",
+    "label": "Steam, then needles",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒸熱",
+        "pinyin": "jonetsu",
+        "gloss": "steaming"
+      },
+      {
+        "original": "揉切り",
+        "pinyin": "momikiri",
+        "gloss": "rolling into needles"
+      },
+      {
+        "original": "火入れ",
+        "pinyin": "hiire",
+        "gloss": "final firing"
+      }
+    ],
+    "rev": 1,
+    "scope": "mechanised sencha processing",
+    "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "mechanised sencha processing",
+        "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full; every step matches",
+        "evidenceIds": [
+          "EVIDENCE-9C697F05464C1F6A65F8B935"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:notice",
+    "pageId": "sencha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sencha:steaming-why",
+    "pageId": "sencha",
+    "sectionKey": "steaming-why",
+    "label": "How long the steam runs",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
       ]
     },
     "terms": [
       {
         "original": "深蒸し",
         "pinyin": "fukamushi",
-        "gloss": "deep steaming"
+        "gloss": "deep steamed"
+      },
+      {
+        "original": "浅蒸し",
+        "pinyin": "asamushi",
+        "gloss": "lightly steamed"
       }
     ],
     "rev": 1,
-    "scope": "Deep steaming as practised around Shizuoka",
-    "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
+    "scope": "effect of steaming time",
+    "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
     "sourceIds": [
       "global-tea-hut-2016-05-p33",
       "global-tea-hut-2020-07-p29"
@@ -827,135 +663,295 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Deep steaming as practised around Shizuoka",
-        "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
+        "scope": "effect of steaming time",
+        "text": "Steaming time is the maker's largest lever. An ordinary steam lasts under a minute, a deep steam, called fukamushi, up to about two. Longer steam softens the leaf so that rolling breaks it more, and broken cell walls give up their contents faster: the liquor turns deeper green and cloudier, the body richer, and the dry tea finer and more crumbled. Shorter steam keeps the needles whole, the liquor clear and the aroma stronger. Makers choose by the leaf in front of them: leaf that grew in strong sun and runs coarse or bitter is often given the longer steam.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both Global Tea Hut articles read in full; seconds and sunlight reason match",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
         "evidenceIds": [
-          "EVIDENCE-3C58E15D7ABA15724CD0D437",
-          "EVIDENCE-13BB81733103BA7A2C39480C"
+          "EVIDENCE-EE9A63A9E5CF894BCC849AAD",
+          "EVIDENCE-29EA1F2103C9E8E1C1EB3303"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizuoka:history",
-    "pageId": "shizuoka",
-    "sectionKey": "history",
-    "label": "Seeds, hand rolling and machines",
-    "axis": "place",
-    "basis": "sourced",
+    "claimId": "shai-hong:ageing",
+    "pageId": "shai-hong",
+    "sectionKey": "ageing",
+    "label": "Keeping Shai Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shizuoka"
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Shizuoka tea history",
-    "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "yabukita-snp-2019"
-    ],
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Shizuoka tea history",
-        "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-CFD13B9242429B60DFEA3804",
-          "EVIDENCE-A7A9D3117CABEC3419C580CD",
-          "EVIDENCE-AD05DC36C8E718E535D6F62A"
-        ]
+        "scope": "Red tea from Yunnan sold as Shai Hong",
+        "text": "Because it never sees high heat, Shai Hong is made with keeping in mind. Makers say it goes on changing in storage, while oven-dried Yunnan red is usually drunk in its first few years.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizuoka:plants",
-    "pageId": "shizuoka",
-    "sectionKey": "plants",
-    "label": "The home of Yabukita",
-    "axis": "place",
-    "basis": "sourced",
+    "claimId": "shai-hong:definition",
+    "pageId": "shai-hong",
+    "sectionKey": "definition",
+    "label": "What Shai Hong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shizuoka"
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
       ]
     },
     "terms": [
       {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "north of the bamboo grove"
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
       }
     ],
     "rev": 1,
-    "scope": "Tea plants of Shizuoka",
-    "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea from Yunnan sold as Shai Hong",
+        "text": "Shai Hong, sun-dried red, is red tea from Yunnan’s large-leaf trees whose last drying is done in the sun instead of in a hot drier. Shai means to dry in the sun. The name says how the tea was finished, not where in Yunnan it grew or how old the trees were.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shai-hong:making",
+    "pageId": "shai-hong",
+    "sectionKey": "making",
+    "label": "How Shai Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "shai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Red tea from Yunnan sold as Shai Hong",
+    "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Red tea from Yunnan sold as Shai Hong",
+        "text": "The leaf is withered, rolled and oxidised as for any red tea, and makers often oxidise it a little more lightly. Then, instead of being baked dry at high heat the way Dian Hong is, it is spread out and dried in the sun. There is no high-heat step to draw out aroma, and that is what sets it apart from oven-dried Yunnan red.",
+        "approvedAt": "2026-11-30",
+        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:altitude-why",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "altitude-why",
+    "label": "What height does to the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude chemistry from trials outside Taiwan",
+    "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
     "sourceIds": [
-      "global-tea-hut-2020-07-p13",
-      "yabukita-snp-2019"
+      "plants-altitude-2025",
+      "wang-altitude-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Tea plants of Shizuoka",
-        "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut article and 2019 SNP study opened; agrees with live Yabukita page",
+        "scope": "Altitude chemistry from trials outside Taiwan",
+        "text": "Two trials in China show what height changes in a tea leaf. In Fujian, a study of two cultivars grown at 86, 256 and 880 metres found flavonoids, catechins among them, falling as the gardens rose, while most amino acids climbed. The lowest garden's leaf had between two and 2.6 times as much of the compound catechin as the highest. A 2025 study of six oolong cultivars found more free amino acids in high grown leaf in five of them, while the separate catechins moved differently from one cultivar to the next. Catechins bring bitterness and amino acids a savoury sweetness, so height tends toward a softer tea, and the cultivar decides how far.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes, the 2.63 and 2.02 ratios and the five of six result checked in both studies",
         "evidenceIds": [
-          "EVIDENCE-AFF5E63C8DBA694D553D8DEC",
-          "EVIDENCE-6CAFAEE7DF5DFEE61A577B17"
+          "EVIDENCE-6CB0901C0A8B26E115A05AF9",
+          "EVIDENCE-0B506B1746ED07B6E488FCE6"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizuoka:where-it-is",
-    "pageId": "shizuoka",
-    "sectionKey": "where-it-is",
-    "label": "Where Shizuoka is",
+    "claimId": "shan-lin-xi-nantou:definition",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "definition",
+    "label": "The fir forest stream",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shizuoka"
+        "shan lin xi"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "杉林溪",
+        "pinyin": "Shan Lin Xi",
+        "gloss": "fir forest stream"
+      },
+      {
+        "original": "大鞍里",
+        "pinyin": "Da An Li",
+        "gloss": "Daan village of Zhushan"
+      }
+    ],
     "rev": 1,
-    "scope": "Shizuoka Prefecture",
-    "text": "Shizuoka is a prefecture on the Pacific side of Japan's main island, between Tokyo and Nagoya. It has more of the country's tea ground than any other prefecture, about 40 percent, and most of it makes sencha. It lies far north for tea, and frost is a regular visitor. In the fields, small fans on poles stir the air so that cold does not settle on the new buds. Since 2024 Kagoshima has made more tea by weight, from less ground.",
+    "scope": "Name, location, park against tea area",
+    "text": "Shan Lin Xi reads as the stream of the fir forest. It is a high valley in Zhushan Township, at the far end of the mountain road that climbs past Xitou. The name is used both for a forest park at about 1,600 metres and for the wider tea area on the slopes around, so a tea labelled Shan Lin Xi need not come from inside the park. It is a place name and says nothing about cultivar or roast.",
     "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
+      "wiki-slx-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Shizuoka Prefecture",
-        "text": "Shizuoka is a prefecture on the Pacific side of Japan's main island, between Tokyo and Nagoya. It has more of the country's tea ground than any other prefecture, about 40 percent, and most of it makes sencha. It lies far north for tea, and frost is a regular visitor. In the fields, small fans on poles stir the air so that cold does not settle on the new buds. Since 2024 Kagoshima has made more tea by weight, from less ground.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "scope": "Name, location, park against tea area",
+        "text": "Shan Lin Xi reads as the stream of the fir forest. It is a high valley in Zhushan Township, at the far end of the mountain road that climbs past Xitou. The name is used both for a forest park at about 1,600 metres and for the wider tea area on the slopes around, so a tea labelled Shan Lin Xi need not come from inside the park. It is a place name and says nothing about cultivar or roast.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location and height quoted from the refetched entry; tea area agreed on the live Nantou page",
         "evidenceIds": [
-          "EVIDENCE-66EBE653D90ECFB0CDED650B",
-          "EVIDENCE-A734975DC6EA85C989B91A35",
-          "EVIDENCE-3103E46DF544A6C98C6F6773"
+          "EVIDENCE-219337BDB2DD78F44F46F612",
+          "EVIDENCE-BCAB941435E46E17F38FE526"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:history",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "history",
+    "label": "Loggers first",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How the valley opened",
+    "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+    "sourceIds": [
+      "gth-mountain-pass-2019",
+      "wiki-slx-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the valley opened",
+        "text": "Before it was a name on tea, Shan Lin Xi was worked for timber. The valley had a work shed of the northern logging section of the Alishan forest, and hikers crossing between Xitou and Alishan camped there. In 1973 a company leased state land, widened the forest track from Xitou into a two lane road, and opened the park in 1979. From the 1970s Taiwan's oolong gardens were also moving uphill.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1973 and 1979 checked in the refetched entry",
+        "evidenceIds": [
+          "EVIDENCE-775887E8A185AD3EA61DA129",
+          "EVIDENCE-CA77A9A6CA6C47B2726BA27E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shan-lin-xi-nantou:land",
+    "pageId": "shan-lin-xi-nantou",
+    "sectionKey": "land",
+    "label": "Afternoon fog",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "shan lin xi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "高山茶",
+        "pinyin": "gao shan cha",
+        "gloss": "high mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Landform and weather",
+    "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
+    "sourceIds": [
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Landform and weather",
+        "text": "The valley is a small flat on the upper Jiazouliao stream, among cliffs of sandstone with waterfalls cut into the rock. The single road in runs deep into the mountains and often fogs over after midday. The gardens belong with Taiwan's high mountain tea, a name generally used for tea grown at 1,000 metres or above.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fog, sandstone and the 1,000 metre line quoted",
+        "evidenceIds": [
+          "EVIDENCE-D1B654EBD80FB678CF00A1F2",
+          "EVIDENCE-9477C29AAE53B2E722292B01"
         ]
       }
     ],

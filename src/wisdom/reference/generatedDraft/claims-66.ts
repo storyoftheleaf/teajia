@@ -5,956 +5,944 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "wangong-and-bohetang:leaf",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "leaf",
-    "label": "Mansa: tea from deep forest",
+    "claimId": "tongmu-village-wuyi:bushes-why",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "bushes-why",
+    "label": "What the DNA of the old bushes shows",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "wangong"
+        "tongmu"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha, vegetable tea"
+      },
+      {
+        "original": "星村",
+        "pinyin": "Xīngcūn",
+        "gloss": "Xingcun, a town on the rock tea side"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      }
+    ],
     "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p17"
+      "liu-2022-wuyi-snp"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+        "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: groups, sample count and the authors suggestion all found in the text",
         "evidenceIds": [
-          "EVIDENCE-042CEF5ED8BA6A3C6D9BD3AE",
-          "EVIDENCE-A769A8FFC5DA1017F9745B86"
+          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
+          "EVIDENCE-FE570DF1EA8401F8E060C0A5"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wangong-and-bohetang:story",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "story",
-    "label": "The mountain that lost its name to Yiwu",
+    "claimId": "tongmu-village-wuyi:forest",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "forest",
+    "label": "Tea inside a reserve",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Protected forest around the village",
+    "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33",
+      "wiki-wuyi-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Protected forest around the village",
+        "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Reserve area 56,527 ha and pine fires opened; the claim about the largest forest in the world removed",
+        "evidenceIds": [
+          "EVIDENCE-42CB94A7CD6BADD843CB76B5",
+          "EVIDENCE-223F80237A18639A88D328A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:new-tea",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "new-tea",
+    "label": "A village that changed its tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Smoked and unsmoked styles",
+    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+    "sourceIds": [
+      "lapsang-enwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Smoked and unsmoked styles",
+        "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia opened; early this century agrees with about 2005 on the live Lapsang page",
+        "evidenceIds": [
+          "EVIDENCE-8D9A0DDF752633A2EC575BBB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:weather",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "weather",
+    "label": "Cold, wet and short of sun",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and soil of the Tongmu growing area",
+    "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+    "sourceIds": [
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and soil of the Tongmu growing area",
+        "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened: rain, fog days, soil and tender shoots all in the same passage",
+        "evidenceIds": [
+          "EVIDENCE-9650FE1B0F923FB25203423B",
+          "EVIDENCE-6D2AE9DE17DD7A89624D9AF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:where-it-is",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "where-it-is",
+    "label": "Where Tongmu is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "正山小种",
+        "pinyin": "Zhèngshān Xiǎozhǒng",
+        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and setting",
+    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+    "sourceIds": [
+      "wiki-wuyi-en",
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and setting",
+        "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both encyclopedias opened; location agrees with the live Wuyi and Lapsang pages",
+        "evidenceIds": [
+          "EVIDENCE-3316A1755E4018757CB35FB9",
+          "EVIDENCE-568BA4019E212143F8CCE3CA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:antique-cakes",
+    "pageId": "tongqinghao",
+    "sectionKey": "antique-cakes",
+    "label": "Antique cakes and the price of the name",
     "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼撒",
-        "pinyin": "mànsā",
-        "gloss": "Mansa"
-      },
-      {
-        "original": "弯弓",
-        "pinyin": "wāngōng",
-        "gloss": "Wangong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
-        "evidenceIds": [
-          "EVIDENCE-4B793B68403427DAA377F67F",
-          "EVIDENCE-C5C481CF66B3903930A68928",
-          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6",
-          "EVIDENCE-1E7BD0662C240ACF65A732B6",
-          "EVIDENCE-A48CB6418FE17ED757A4E147"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:wangong-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "wangong-history",
-    "label": "",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Qing period Wangong village",
-    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing period Wangong village",
-        "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source; ethnic strife softened to unrest",
-        "evidenceIds": [
-          "EVIDENCE-4B793B68403427DAA377F67F",
-          "EVIDENCE-C5C481CF66B3903930A68928"
-        ]
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-12-29",
-      "reason": "Told in full by the story Adrian approved on 2026-12-29."
-    }
-  },
-  {
-    "claimId": "wangong-and-bohetang:where-they-are",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "where-they-are",
-    "label": "Two forest grounds of old Mansa",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弯弓",
-        "pinyin": "Wangong",
-        "gloss": "bent bow"
-      },
-      {
-        "original": "薄荷塘",
-        "pinyin": "Bohetang",
-        "gloss": "mint pond"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two forest tea grounds and who holds them",
-    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+    "scope": "standing of antique cakes",
+    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p17"
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The two forest tea grounds and who holds them",
-        "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+        "scope": "standing of antique cakes",
+        "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ownership and tree count read in the source",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
         "evidenceIds": [
-          "EVIDENCE-3DD9928B3374F6F88FD53F73",
-          "EVIDENCE-8D8847D9947FFF5EBA7578EC"
+          "EVIDENCE-E97C739B4CB7C3FFF7015C93",
+          "EVIDENCE-7DA84AAEDDE353CD9D32A80F"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wangong-and-bohetang:yao-story",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "yao-story",
-    "label": "The soybeans and the watermelon",
+    "claimId": "tongqinghao:bridge-story",
+    "pageId": "tongqinghao",
+    "sectionKey": "bridge-story",
+    "label": "The bridge that kept washing away",
     "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wangong"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [
       {
-        "original": "李志明",
-        "pinyin": "lǐ zhìmíng",
-        "gloss": "Li Zhiming"
+        "original": "永安桥",
+        "pinyin": "yǒng’ān qiáo",
+        "gloss": "the bridge of eternal peace"
       },
       {
-        "original": "瑶族",
-        "pinyin": "yáozú",
-        "gloss": "Yao people"
+        "original": "承天桥",
+        "pinyin": "chéngtiān qiáo",
+        "gloss": "the bridge that holds up the sky"
       }
     ],
     "rev": 1,
-    "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
-    "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+    "scope": "The three bridges over the Mozhe river.",
+    "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p17"
+      "global-tea-hut-2018-06-p43"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
-        "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+        "scope": "The three bridges over the Mozhe river.",
+        "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
         "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
         "evidenceIds": [
-          "EVIDENCE-C43CD113FBFF892D5C97C6CF",
-          "EVIDENCE-D15D854ECA129B35AA4F080B"
+          "EVIDENCE-9B754230E15C806C3D1308DE",
+          "EVIDENCE-5E540E45BADD46D8BF560D1A",
+          "EVIDENCE-5DA5EFA135E0007D277AFBE0",
+          "EVIDENCE-D9101D8094F0A23CD7D36045"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wazuka-town-kyoto:history",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "history",
-    "label": "Temple tea on the mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wazuka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "海住山寺",
-        "pinyin": "Kaijusen-ji",
-        "gloss": "the temple credited with the first planting"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wazuka tea history as told",
-    "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026",
-      "wikipedia-en-wazuka-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wazuka tea history as told",
-        "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; told as local tradition",
-        "evidenceIds": [
-          "EVIDENCE-648BC686E3805ABEA35CE893",
-          "EVIDENCE-54044108C4C58C287107B677"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wazuka-town-kyoto:known-for",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "known-for",
-    "label": "What Wazuka grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wazuka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wazuka's role in Kyoto tea",
-    "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
-    "sourceIds": [
-      "wikipedia-en-wazuka-2026",
-      "wikipedia-zh-wazuka-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wazuka's role in Kyoto tea",
-        "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-F1C91B2B0339E68D97C56B15",
-          "EVIDENCE-3EFB39C8F6009C29F70C4319"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wazuka-town-kyoto:where-it-is",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "where-it-is",
-    "label": "Where Wazuka is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wazuka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "和束茶",
-        "pinyin": "Wazuka-cha",
-        "gloss": "Wazuka tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wazuka town",
-    "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
-    "sourceIds": [
-      "wikipedia-en-wazuka-2026",
-      "wikipedia-zh-wazuka-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wazuka town",
-        "text": "Wazuka is a small hill town in Soraku District, in the southeast of Kyoto Prefecture, next to Shiga. It is not part of Uji city, but it is one of the main places where Uji tea is grown, and its leaf also goes under its own name, Wazuka tea. Fewer than 4,000 people live there, and roughly 300 families grow tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-A464FAB059D1BF49BA03DFB3",
-          "EVIDENCE-3944905A0520FA241959CC42"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:definition",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "definition",
-    "label": "The twisted oolong of the north",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "文山包种",
-        "pinyin": "Wenshan baozhong",
-        "gloss": "paper-wrapped tea of the Wenshan district"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity, area and shape",
-    "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "identity, area and shape",
-        "text": "Wenshan Baozhong is a lightly oxidised oolong from the hills south and east of Taipei, left as long twisted leaves where most Taiwanese oolong is rolled into balls. The Wenshan name covers a group of districts, among them Pinglin, Shiding, Xindian, Shenkeng, Xizhi and Nangang. One reference puts its oxidation at only 7 to 13 percent, the lightest of the oolongs. Striped Baozhong is still made here, while other districts turned to balled leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Districts and 7 to 13 percent read in the encyclopedia; striped leaf read in GTH",
-        "evidenceIds": [
-          "EVIDENCE-59173D3083A0B2E621B89948",
-          "EVIDENCE-9F115BC4203901F0952B6FBF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:floral-why",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "floral-why",
-    "label": "Where the flowers come from",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "aroma formation and catechin retention",
-    "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
-    "sourceIds": [
-      "hung-taiwan-native-teas-2026",
-      "jasmine-lactone-2018",
-      "oolong-wounding-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "aroma formation and catechin retention",
-        "text": "Shaking oolong leaf bruises its edges, and the leaf answers as to an injury. A 2021 study following turned-over leaves for 220 minutes found genes switching on within ten minutes of the wounding, and aroma compounds building through the rest that follows. Jasmine lactone, one of the sweet floral scents of tea, is made this way: continued mechanical damage drives an enzyme that works on the leaf's fatty acids. Light oxidation also spares the catechins. In a study of Taiwanese teas, Baozhong samples were among those that lost no more than about a fifth of them, against around 70 percent in black tea and Oriental Beauty.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three studies opened and matched",
-        "evidenceIds": [
-          "EVIDENCE-F35CC16F484E5CC9D92E059A",
-          "EVIDENCE-AF0502C1145F2A3A63AC3C50",
-          "EVIDENCE-83F32A53F77871047D582263"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:history",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "history",
-    "label": "From flower scent to leaf scent",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南港式制茶法",
-        "pinyin": "Nangang shi zhicha fa",
-        "gloss": "the Nangang way of making tea"
-      },
-      {
-        "original": "魏静时",
-        "pinyin": "Wei Jingshi",
-        "gloss": "tea maker of Nangang"
-      },
-      {
-        "original": "王水锦",
-        "pinyin": "Wang Shuijin",
-        "gloss": "tea maker of Nangang"
-      }
-    ],
-    "rev": 1,
-    "scope": "1873 to the 1920s",
-    "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-baozhong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "1873 to the 1920s",
-        "text": "Baozhong began in Taiwan as a rescue. When the island's oolong stopped selling in 1873, merchants sent it to Fuzhou to be scented with flowers, and by 1881 a Fujian merchant, Wu Fuyuan, was making such tea in Taipei. Around 1921 Wang Shuijin and Wei Jingshi, working at Nangang, worked out that careful withering and shaking brought out a flowery smell with no flowers at all. Tea seminars spread it from 1922. The colonial government engaged Wei to teach what became known as the Nangang method, which one account dates to 1916, so the years do not quite agree.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1873, 1881, 1921, 1922 and 1916 all read in the sources; the disagreement is stated",
-        "evidenceIds": [
-          "EVIDENCE-06D7E2A7CB2692AE580AE1F4",
-          "EVIDENCE-F2929439EC014C21C40DE690"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:making",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "making",
-    "label": "Less sun, gentler hands",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "processing differences",
-    "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "processing differences",
-        "text": "A description from the Japanese years sets out how it parts from the older Fujian-style oolong. The leaf is wilted in the sun only about half as much, rests longer indoors, and is tossed more gently, so it oxidises about half as far. It is then fired hotter and for a shorter time, which leaves a dark green leaf and a golden cup. The finished tea is a strip, green in colour, where balled oolongs are kneaded into pellets.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four differences read on GTH p54; last sentence rewritten to match its source",
-        "evidenceIds": [
-          "EVIDENCE-DBBDACF5E4DB351F1B6A0EF7",
-          "EVIDENCE-326714EABB7EC3907E07F295"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:name",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "name",
-    "label": "A tea named for its parcel",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包种",
-        "pinyin": "baozhong",
-        "gloss": "wrapped kind"
-      },
-      {
-        "original": "毛边纸",
-        "pinyin": "maobian zhi",
-        "gloss": "a rough bamboo writing paper"
-      }
-    ],
-    "rev": 1,
-    "scope": "the paper parcel and origin of the name",
-    "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-baozhong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the paper parcel and origin of the name",
-        "text": "Baozhong means wrapped kind. The finished tea was folded into two sheets of rough bamboo paper, four Chinese ounces at a time, in a square parcel stamped with the tea's name and the merchant's, to keep the scent in. A Japanese scholar traced the custom to a tea merchant from Anxi in Fujian named Wang Yicheng. The name was once wider than the shape. Balled tea from other districts has also been called Baozhong, though it is now sold as oolong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Parcel story verified; older wider use of the name added from GTH p56",
-        "evidenceIds": [
-          "EVIDENCE-525D32A589C0FE31FE3AF110",
-          "EVIDENCE-542DB3058A25800057CC4E33"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wenshan-baozhong:notice",
-    "pageId": "wenshan-baozhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "sensory_observation",
+    "claimId": "tongqinghao:cakes-history",
+    "pageId": "tongqinghao",
+    "sectionKey": "cakes-history",
+    "label": "Loose pressing, a white horse and two lions",
+    "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
-        "taiwan"
+        "yunnan"
       ],
       "name_any": [
-        "baozhong",
-        "pouchong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-    "sourceIds": [
-      "wikipedia-zh-wenshan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for long, loosely twisted dark green strips, a clear honey-green to golden liquor and a light, flowery scent. Tight round pellets point to one of the balled oolongs instead.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wrong advice on balled tea removed; wheel sentence dropped",
-        "evidenceIds": [
-          "EVIDENCE-F126FE90114F532F992A3DB6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:bushes",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "bushes",
-    "label": "Old mixed bushes and Number 43",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [
       {
-        "original": "群体种",
-        "pinyin": "qunti zhong",
-        "gloss": "seed grown population"
+        "original": "龙马同庆",
+        "pinyin": "long ma tong qing",
+        "gloss": "dragon horse mark"
       },
       {
-        "original": "龙井43",
-        "pinyin": "Longjing 43",
-        "gloss": "a clonal cultivar"
+        "original": "双狮旗图",
+        "pinyin": "shuang shi qi tu",
+        "gloss": "twin lions and flags mark"
+      },
+      {
+        "original": "刘葵光",
+        "pinyin": "Liu Kuiguang",
+        "gloss": "head of the house about 1920"
       }
     ],
-    "rev": 1,
-    "scope": "Plant material grown in West Lake",
-    "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
+    "rev": 2,
+    "scope": "pressing, inner slips, bridge",
+    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
     "sourceIds": [
-      "wiki-xihu-longjing-zh"
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Plant material grown in West Lake",
-        "text": "The traditional bush here is the Longjing population, a seed grown mix in which each plant differs a little. Beside it growers plant clones, every bush a copy of one parent, chiefly Longjing 43, which is ready to pick earlier in spring, and Longjing Changye. A tea labelled population type and one labelled 43 can come from the same hillside and still be different plants.",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three plant types cited",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
         "evidenceIds": [
-          "EVIDENCE-8590309E4715544E76FAE024"
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
+        "approvedAt": "2026-12-30",
+        "reason": "The story beside it now tells the line taken out.",
+        "evidenceIds": [
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "west-lake-hangzhou:emperor-and-spring-history",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "emperor-and-spring-history",
-    "label": "An emperor, eighteen bushes and a spring",
-    "axis": "place",
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "west lake"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "History and legends of the West Lake tea ground",
-    "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
     "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "History and legends of the West Lake tea ground",
-        "text": "Lu Yu's Tea Classic already places tea at two temples in these hills. The wide fame came in the Qing. Legend has the Qianlong emperor, visiting the Hugong temple below Lion Peak, raising eighteen bushes there to imperial rank. Those bushes are still shown, though many locals doubt they are the original plants. Visitors also pair the tea with water from the Tiger Pawing spring, named for a monk's dream of two tigers that came to his rescue when he had no water.",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legends told as legends; all three sources opened",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
         "evidenceIds": [
-          "EVIDENCE-B635ACBC0E8299B265A33B1B",
-          "EVIDENCE-F1D4E25B73163FDA4663DE50",
-          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
-          "EVIDENCE-E362F70CAF735337AB20B66D"
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "west-lake-hangzhou:origin-why",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "origin-why",
-    "label": "Can the leaf prove where it grew?",
-    "axis": "place",
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemical and isotope tracing of Longjing origin",
-    "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-    "sourceIds": [
-      "longjing-isotopes-2026",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chemical and isotope tracing of Longjing origin",
-        "text": "Partly. A 2026 study took 55 teas picked before Qingming from four West Lake areas, Shifeng, Yunqi, Hupao and Meijiawu, and found that their small molecules separated them within each grade. Three served as markers of place: theobromine, a flavonoid glycoside of luteolin, and the amino acid tyrosine. A second study read carbon and nitrogen isotopes, which carry traces of soil and farming, and told Hangzhou Longjing from Shengzhou Longjing about 81 times in 100. Both are research tools built on modest sample sets, not a test a drinker can run.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both studies opened; sample count added",
-        "evidenceIds": [
-          "EVIDENCE-4268DDFE25C3699D130C48E8",
-          "EVIDENCE-395AC0558A30BE6C12DC68B1",
-          "EVIDENCE-5541AC1FBDF207BBD0BD6258",
-          "EVIDENCE-017754F3A95B08838C15378D",
-          "EVIDENCE-85D2B25D11FDBC2F641BF615"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-name-rule",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-name-rule",
-    "label": "Who may use the name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Protected origin rule for West Lake Longjing",
-    "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Protected origin rule for West Lake Longjing",
-        "text": "Longjing is made well beyond these hills, but West Lake Longjing is a protected name. The firm must be registered inside the designated area and the tea grown there, and Hangzhou has since passed further protection rules. So a label that says only Longjing, or Dragon Well, names a kind of tea and not this ground.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rule cited on both pages",
-        "evidenceIds": [
-          "EVIDENCE-E7D5F589664AA69BAF74AF6B",
-          "EVIDENCE-54BDA285F02619FAC6C61EC7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "west-lake-hangzhou:the-villages",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "the-villages",
-    "label": "Lion, Dragon, Cloud, Tiger",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "west lake"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [
       {
-        "original": "狮峰",
-        "pinyin": "Shifeng",
-        "gloss": "Lion Peak"
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
       },
       {
-        "original": "云栖",
-        "pinyin": "Yunqi",
-        "gloss": "Cloud Rest"
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
       },
       {
-        "original": "虎跑",
-        "pinyin": "Hupao",
-        "gloss": "Tiger Pawing spring"
-      },
-      {
-        "original": "梅家坞",
-        "pinyin": "Meijiawu",
-        "gloss": "a tea village"
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
       }
     ],
     "rev": 1,
-    "scope": "Sub areas within West Lake",
-    "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
     "sourceIds": [
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en",
-      "xihu-longjing-origin-metabolites-2026"
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sub areas within West Lake",
-        "text": "Old usage divides the ground four ways. Lion is Shifeng and the hills round Longjing village. Dragon covers Wengjiashan and the Manjuelong valley. Cloud is Yunqi and Meijiawu, the largest producer. Tiger is the country round the Hupao spring. Lion Peak tea has the highest name of the four. Lists differ: some add Plum Flower, for Meijiawu, as a fifth, and a 2026 study gives the historic cores as Shifeng, Longjing, Yunqi, Hupao and Meijiawu.",
+        "scope": "family, founding, name",
+        "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: A study's introduction had been called a research standard; corrected",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and encyclopedia entry opened; both founding years confirmed",
         "evidenceIds": [
-          "EVIDENCE-6D2D41900968DA6F3E460E5A",
-          "EVIDENCE-214DBAF43036A4251A24339D",
-          "EVIDENCE-D707008C4C51E8575DF7B29B"
+          "EVIDENCE-3AD87BEDB1E56C436DB99E34",
+          "EVIDENCE-227D3244DFCD7A4FC06A76B8"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "west-lake-hangzhou:where-it-is",
-    "pageId": "west-lake-hangzhou",
-    "sectionKey": "where-it-is",
-    "label": "Hills beside a city lake",
-    "axis": "place",
+    "claimId": "tongqinghao:who-holds-the-name",
+    "pageId": "tongqinghao",
+    "sectionKey": "who-holds-the-name",
+    "label": "When the name is on a label",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "west lake"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
-    "terms": [
-      {
-        "original": "龙井",
-        "pinyin": "Longjing",
-        "gloss": "Dragon Well"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "The protected West Lake growing area",
-    "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+    "scope": "copies and reuse of the name",
+    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
     "sourceIds": [
-      "wiki-xihu-longjing-zh"
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The protected West Lake growing area",
-        "text": "The West Lake tea ground is the ring of low hills and valleys beside the lake in Hangzhou, the capital of Zhejiang. Tea grows inside the scenic area and on land around it, with Longjing, the Dragon Well village that gave the tea its name, among the hills. It is a small ground for so widely known a name: the protected area covers about 168 square kilometres, and just under 1,400 hectares of that is tea.",
+        "scope": "copies and reuse of the name",
+        "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Areas checked on the Chinese page",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Copies confirmed in the opened entry; reuse of the name in the article",
         "evidenceIds": [
-          "EVIDENCE-DAC4DFAFFD6D3A2871B213BA"
+          "EVIDENCE-5AFF157249E7095ED2861D60",
+          "EVIDENCE-B9ED84C4A941DFD11B8A813C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wet-stored:definition",
-    "pageId": "wet-stored",
-    "sectionKey": "definition",
-    "label": "Damp on purpose",
+    "claimId": "tribute-tea:burden-why",
+    "pageId": "tribute-tea",
+    "sectionKey": "burden-why",
+    "label": "Why an honour was a burden",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "wet-stored"
+      "grade": "tribute-tea"
     },
     "terms": [
       {
-        "original": "湿仓",
-        "pinyin": "shi cang",
-        "gloss": "wet store"
-      },
-      {
-        "original": "干仓",
-        "pinyin": "gan cang",
-        "gloss": "dry store"
+        "original": "斤",
+        "pinyin": "jin",
+        "gloss": "a Chinese weight unit"
       }
     ],
     "rev": 1,
-    "scope": "The terms and their limits",
-    "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+    "scope": "the burden of tribute as described in a Ming memorial",
+    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p49",
-      "wikipedia-puer"
+      "global-tea-hut-2017-04-p53"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The terms and their limits",
-        "text": "Wet storage, shi cang, keeps tea in a close, humid store so that it ages faster. Dry storage, gan cang, keeps it at ordinary, comfortable humidity, where it changes more slowly. Many people prefer to say traditional storage, since this is how most old pu'er was once kept. The words are relative. No agreed reading marks where dry ends and wet begins, and drinkers grade tea as mildly, moderately or heavily wet.",
+        "scope": "the burden of tribute as described in a Ming memorial",
+        "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2D3826A7FC32A3C87D22DFD3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:definition",
+    "pageId": "tribute-tea",
+    "sectionKey": "definition",
+    "label": "Tea sent to the court",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "the historical institution of tribute tea in China",
+    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the historical institution of tribute tea in China",
+        "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
         "evidenceIds": [
-          "EVIDENCE-9DFA3E2764577D75BFB99A09",
-          "EVIDENCE-C442124031FC564C8C9A9D8F"
+          "EVIDENCE-7CE77D4DF6E0A0E35D895F45",
+          "EVIDENCE-B6EE514DCDC4BB168E9443FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:ming-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "ming-history",
+    "label": "The order to stop the cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the Ming decrees of 1375 and 1391",
+    "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the Ming decrees of 1375 and 1391",
+        "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C92A6C310569C59313CAAAFC",
+          "EVIDENCE-D8DD87352A0FBD0D41E26D42"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:on-a-label",
+    "pageId": "tribute-tea",
+    "sectionKey": "on-a-label",
+    "label": "What the word on a label means now",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word on modern labels",
+    "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the word on modern labels",
+        "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-95418E710F24D6F4977DEB3F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:palace-story",
+    "pageId": "tribute-tea",
+    "sectionKey": "palace-story",
+    "label": "The emperor's leftover tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "王郁风",
+        "pinyin": "wáng yùfēng",
+        "gloss": "Wang Yufeng"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wang Yufeng's account, read as quoted; the original article was not seen.",
+    "text": "The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.\n\nWhen the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.\n\nOn 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.\n\nTea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.\n\nA few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan.",
+    "sourceIds": [
+      "sina-palace-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wang Yufeng's account, read as quoted; the original article was not seen.",
+        "text": "The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.\n\nWhen the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.\n\nOn 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.\n\nTea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.\n\nA few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-A8B4E4E1024285CC939A89C3",
+          "EVIDENCE-776E0BC98844A2E4B65EE878",
+          "EVIDENCE-A03AE41DAB2300CCD4D5D470",
+          "EVIDENCE-F56A5AFCD7E977A2C8BE859F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:puer-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "puer-history",
+    "label": "Pu'er on the road to Beijing",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "倚邦",
+        "pinyin": "Yi Bang",
+        "gloss": "Yibang mountain"
+      },
+      {
+        "original": "曹当斋",
+        "pinyin": "Cao Dangzhai",
+        "gloss": "local official put in charge in 1735"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+    "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing Pu'er tribute from the Six Great Tea Mountains",
+        "text": "Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. In the early and middle Qing most of it came from Yibang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-4E6B492DC641C28472DAA603",
+          "EVIDENCE-73CB6CDEFD26BC610E2F30A2",
+          "EVIDENCE-C98F546F24B16B2D5EE5AD7F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:song-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "song-history",
+    "label": "The cakes of Beiyuan",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "北苑",
+        "pinyin": "Bei Yuan",
+        "gloss": "North Park, the Song imperial tea gardens"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
+    "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Northern Song tribute cakes from Beiyuan, Fujian",
+        "text": "The Song court's tribute is tied to Beiyuan, the North Park gardens in northern Fujian, which began as a gift of land to the King of Min in 933. Its tea was small buds, washed, pressed, worked into a paste and set in decorated moulds, a process of more than two weeks. The cakes were so costly that a later Ming tea manual repeats a saying that gold was easier to come by than a dragon cake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-EC0F8D6F30194236F68C3BC5",
+          "EVIDENCE-40959DCD498F9B2592D8E106"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:ageing",
+    "pageId": "tuo-cha",
+    "sectionKey": "ageing",
+    "label": "How the dome ages",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compression and ageing of pressed pu'er.",
+    "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Compression and ageing of pressed pu'er.",
+        "text": "A small piece of tea normally ages faster than a large one, but the tuo is usually pressed tighter than a cake, and that slows it down. With less of its leaf open to the air, a dome changes more slowly than a flat cake. The direction of the change is the familiar one: over long storage the smell of a tuo moves from fresh, fruity and floral towards aged, woody and herbal. In the old days more buds went into the blend, which made tuo sweeter than other shapes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened sources agree on slower ageing; the small-ages-fast point on the live sheng page is reconciled",
+        "evidenceIds": [
+          "EVIDENCE-AC21893F933DA8D06BBAE7CB",
+          "EVIDENCE-AF851E9425CB8F0FA28A3073",
+          "EVIDENCE-D31AC69F0D475F09FB9FCC1D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:definition",
+    "pageId": "tuo-cha",
+    "sectionKey": "definition",
+    "label": "What a tuo cha is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "nest-shaped tea"
+      },
+      {
+        "original": "小沱茶",
+        "pinyin": "xiao tuo cha",
+        "gloss": "mini tuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Shape, sizes and makers.",
+    "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "liu-2019",
+      "luo-2025",
+      "wikipedia-compressed-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Shape, sizes and makers.",
+        "text": "A tuo cha is tea pressed into a dome with a hollow underneath, like a small nest or a cone-shaped steamed bun. Most weigh 100 grams, and traditional ones ran from about 75 to 250. The mini tuo, at 3 to 5 grams, is made to fill one pot. Yunnan is the main home of the shape and presses both raw and ripe pu'er this way, but the word names a form and not a kind of tea: Chongqing makes a tuo cha of its own.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All four sources opened; sizes match; class changed to any because Chongqing tuo is not pu'er",
+        "evidenceIds": [
+          "EVIDENCE-7A3237FD71B19CAFE5D4EE70",
+          "EVIDENCE-9A8E1B115C91709DDE224E47",
+          "EVIDENCE-E87E26A82789637CF7E8EF94",
+          "EVIDENCE-109075A8936A9FBEA78B77F1",
+          "EVIDENCE-E298AC2A2F28E6AE201C7CD2",
+          "EVIDENCE-E2248F7C67B5C901448A7B30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tuo-cha:drying-why",
+    "pageId": "tuo-cha",
+    "sectionKey": "drying-why",
+    "label": "Why the order of drying matters",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tuo-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study of Chongqing raw tuo cha.",
+    "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
+    "sourceIds": [
+      "luo-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One study of Chongqing raw tuo cha.",
+        "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; numbers match; claims about the hollow and trapped moisture removed",
+        "evidenceIds": [
+          "EVIDENCE-A9C6C08FEFC3E8B83985B27F"
         ]
       }
     ],

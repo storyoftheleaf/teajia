@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2014-08-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Spring 2014 Tsui Yu Oolong, Ming Jian, Taiwan",
+    "author": "",
+    "publishedDate": "2014-08",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2014-08-p7",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Taiwan Tea Varietals",
+    "author": "Wu De",
+    "publishedDate": "2014-08",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2014-09-p11",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea-growing Regions of Yunnan",
+    "author": "Wu De",
+    "publishedDate": "2014-09",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2014-09-p15",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -155,6 +182,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Ruby Red, Taiwan 18, Red Tea, Sun Moon Lake, Taiwan",
     "author": "",
     "publishedDate": "2016-03",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2016-04-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Moonlight White, White Tea, Daqing, Jinggu",
+    "author": "",
+    "publishedDate": "2016-04",
     "url": "https://globalteahut.org"
   },
   {
@@ -397,6 +433,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "Perspectives on Aging Puerh",
     "author": "Huang Haoran",
+    "publishedDate": "2017-05",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2017-05-p45",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Puerh Storage in Malaysia",
+    "author": "Qiu Jinquan",
     "publishedDate": "2017-05",
     "url": "https://globalteahut.org"
   },
@@ -857,51 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Inner Resolve, Aged Sheng Puerh",
     "author": "",
     "publishedDate": "2020-05",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2020-06-p3",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Shan Cha, Wild Red Tea, Nantou, Taiwan",
-    "author": "",
-    "publishedDate": "2020-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2020-07-p03",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Jade Sap, Sencha, Nara, Japan",
-    "author": "",
-    "publishedDate": "2020-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2020-07-p13",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Sencha: Terroir",
-    "author": "Tyas Sosen",
-    "publishedDate": "2020-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2020-07-p29",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Sencha: Processing",
-    "author": "Tyas Sosen",
-    "publishedDate": "2020-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2021-06-p17",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Dingjia Zhai",
-    "author": "Luo Yingyin",
-    "publishedDate": "2021-06",
     "url": "https://globalteahut.org"
   }
 ];

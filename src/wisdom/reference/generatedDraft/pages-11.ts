@@ -5,6 +5,280 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mengku-township-lincang",
+    "slug": "mengku-township-lincang",
+    "kind": "tea_area",
+    "label": "Mengku",
+    "visibility": "public",
+    "nativeName": "勐库",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "ancient-tea-plantations-2022",
+      "mengku-daye-zhwiki",
+      "netease-lincang-journey-2022",
+      "sohu-shuangjiang-tea-2020"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Mengku is",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      },
+      {
+        "key": "peng-kun-story",
+        "label": "Everyone came for the seed",
+        "sourceIds": [
+          "netease-lincang-journey-2022",
+          "sohu-shuangjiang-tea-2020"
+        ]
+      },
+      {
+        "key": "two-halves",
+        "label": "East half and west half",
+        "sourceIds": []
+      },
+      {
+        "key": "land",
+        "label": "Warmth, rain and soil",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      },
+      {
+        "key": "large-leaf",
+        "label": "The Mengku large leaf",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "old-gardens-why",
+        "label": "Why old gardens differ underground",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mengsong",
+    "slug": "mengsong",
+    "kind": "tea_area",
+    "label": "Mengsong",
+    "visibility": "public",
+    "nativeName": "勐宋",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p25",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "sections": [
+      {
+        "key": "three-sides",
+        "label": "Three sides of one mountain",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "height",
+        "label": "Bare rock above, gardens below",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "baotang",
+        "label": "Baotang, old and new",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p25"
+        ]
+      },
+      {
+        "key": "tree-picker-story",
+        "label": "The old man in the tea tree",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p25"
+        ]
+      },
+      {
+        "key": "people-history",
+        "label": "Traders and a wartime factory",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "Fragrance more than force",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "height-why",
+        "label": "What height does to the leaf",
+        "sourceIds": [
+          "wang-xishuangbanna-metabolomics-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mi-lan-xiang",
+    "slug": "mi-lan-xiang",
+    "kind": "cultivar",
+    "label": "Mi Lan Xiang",
+    "visibility": "public",
+    "nativeName": "蜜兰香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2022-06-p23",
+      "he-shaking-2026",
+      "li-anthracnose-2026",
+      "ma-rootstock-2026",
+      "pruning-dancong-2021",
+      "wang-lingtou-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Honey orchid, and which plant",
+        "sourceIds": [
+          "wang-lingtou-2022"
+        ]
+      },
+      {
+        "key": "name",
+        "label": "Honey orchid or rice orchid",
+        "sourceIds": [
+          "global-tea-hut-2018-07-p4",
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "sweet-potato-tree",
+        "label": "The sweet potato tree",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "A vigorous bush with a weak spot",
+        "sourceIds": [
+          "li-anthracnose-2026",
+          "ma-rootstock-2026",
+          "wang-lingtou-2022"
+        ]
+      },
+      {
+        "key": "honey-why",
+        "label": "Where the honey comes from",
+        "sourceIds": [
+          "he-shaking-2026",
+          "wang-lingtou-2022"
+        ]
+      },
+      {
+        "key": "pruning-why",
+        "label": "What leaving it unpruned does",
+        "sourceIds": [
+          "pruning-dancong-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "miaoli-county",
+    "slug": "miaoli-county",
+    "kind": "tea_area",
+    "label": "Miaoli",
+    "visibility": "public",
+    "nativeName": "苗栗",
+    "parentId": "taiwan",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-miaoli",
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Hills between range and strait",
+        "sourceIds": [
+          "wikipedia-zh-miaoli"
+        ]
+      },
+      {
+        "key": "tea-townships",
+        "label": "The white tip townships",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p17",
+          "wikipedia-zh-taiwan-tea"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "One tea district with Taipei",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mie-prefecture",
+    "slug": "mie-prefecture",
+    "kind": "tea_area",
+    "label": "Mie",
+    "visibility": "public",
+    "nativeName": "三重県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-zh-uji-tea-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Mie is",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "kabusecha",
+        "label": "Covered tea",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "old-name-and-uji",
+        "label": "An old name, and a place inside Uji tea",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026",
+          "wikipedia-zh-uji-tea-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mingjian-township-nantou",
     "slug": "mingjian-township-nantou",
     "kind": "tea_area",
@@ -152,6 +426,60 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-moc-chau"
         ]
+      }
+    ]
+  },
+  {
+    "id": "moonlight-white",
+    "slug": "moonlight-white",
+    "kind": "tea_type",
+    "label": "Moonlight White",
+    "visibility": "public",
+    "nativeName": "月光白",
+    "parentId": "white",
+    "madeIn": [
+      "jinggu"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "global-tea-hut-2016-04-p03",
+      "sina-moonlight-white-2019",
+      "sohu-moonlight-white-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Black on one side, white on the other",
+        "sourceIds": [
+          "sina-moonlight-white-2019",
+          "sohu-moonlight-white-2016"
+        ]
+      },
+      {
+        "key": "name-story",
+        "label": "The basket somebody forgot",
+        "sourceIds": [
+          "sohu-moonlight-white-2016"
+        ]
+      },
+      {
+        "key": "pu-er-years",
+        "label": "The years it was sold as pu’er",
+        "sourceIds": [
+          "sina-moonlight-white-2019"
+        ]
+      },
+      {
+        "key": "darker-cup",
+        "label": "Why some of it pours almost red",
+        "sourceIds": [
+          "global-tea-hut-2016-04-p03"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
       }
     ]
   },
@@ -642,330 +970,6 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2016-05-p41",
           "global-tea-hut-2020-07-p29",
           "wikipedia-tencha-en"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "northern-vietnam-highlands",
-    "slug": "northern-vietnam-highlands",
-    "kind": "major_region",
-    "label": "Northern Vietnam highlands",
-    "visibility": "public",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49",
-      "wikipedia-ha-giang-2026",
-      "wikipedia-lao-cai-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where the northern highlands are",
-        "sourceIds": [
-          "wikipedia-ha-giang-2026",
-          "wikipedia-lao-cai-2026"
-        ]
-      },
-      {
-        "key": "old-trees",
-        "label": "Shan Tuyet old trees",
-        "sourceIds": []
-      },
-      {
-        "key": "suoi-giang-story",
-        "label": "The trees at Suoi Giang",
-        "sourceIds": []
-      },
-      {
-        "key": "beside-yunnan",
-        "label": "Why it is set beside Yunnan",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "ripe-tea",
-        "label": "Ripe tea from the highlands",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "The pu'er name on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "oku-yutaka",
-    "slug": "oku-yutaka",
-    "kind": "cultivar",
-    "label": "Oku Yutaka",
-    "visibility": "public",
-    "nativeName": "おくゆたか",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Oku Yutaka is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "An early mother, a late child",
-        "sourceIds": []
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "okuhikari",
-    "slug": "okuhikari",
-    "kind": "cultivar",
-    "label": "Okuhikari",
-    "visibility": "public",
-    "nativeName": "おくひかり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Okuhikari is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "A Japanese mother, a Chinese father",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "In the garden",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "okumidori",
-    "slug": "okumidori",
-    "kind": "cultivar",
-    "label": "Okumidori",
-    "visibility": "public",
-    "nativeName": "おくみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Okumidori is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father on paper",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "old-tea-stems",
-    "slug": "old-tea-stems",
-    "kind": "leaf_grade",
-    "label": "Old tea stems",
-    "visibility": "public",
-    "nativeName": "老茶梗",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "fan-white-storage-2024",
-      "huang-stems-2024",
-      "liu-theanine-2017",
-      "wikipedia-kukicha",
-      "zhang-stems-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Stems as a tea of their own",
-        "sourceIds": [
-          "wikipedia-kukicha"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where they come from",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "stems-why",
-        "label": "The sweet part of the shoot",
-        "sourceIds": [
-          "fan-white-storage-2024",
-          "huang-stems-2024",
-          "liu-theanine-2017",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oolong",
-    "slug": "oolong",
-    "kind": "tea_family",
-    "label": "Oolong (wulong)",
-    "visibility": "public",
-    "nativeName": "乌龙茶",
-    "sourceIds": [
-      "oolong-shaking-2016",
-      "oolong-yunnan-fujian-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What shaking does",
-        "sourceIds": [
-          "oolong-shaking-2016"
-        ]
-      },
-      {
-        "key": "oxidation-and-roast",
-        "label": "Oxidation and roast",
-        "sourceIds": []
-      },
-      {
-        "key": "families",
-        "label": "The four families",
-        "sourceIds": []
-      },
-      {
-        "key": "families-why",
-        "label": "Same making, different leaf",
-        "sourceIds": [
-          "oolong-yunnan-fujian-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "organic",
-    "slug": "organic",
-    "kind": "leaf_grade",
-    "label": "Organic",
-    "visibility": "public",
-    "nativeName": "有机",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "dajianshan-organic-2025",
-      "global-tea-hut-2018-09-p17",
-      "global-tea-hut-2018-09-p61",
-      "li-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the word promises",
-        "sourceIds": [
-          "dajianshan-organic-2025"
-        ]
-      },
-      {
-        "key": "conversion",
-        "label": "The waiting years",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "global-tea-hut-2018-09-p61"
-        ]
-      },
-      {
-        "key": "testing-why",
-        "label": "What a test can and cannot show",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "li-2026"
-        ]
-      },
-      {
-        "key": "neighbour-words",
-        "label": "Ecological and old tree are other words",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p61"
         ]
       }
     ]

@@ -5,6 +5,138 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bai-ji-guan",
+    "slug": "bai-ji-guan",
+    "kind": "cultivar",
+    "label": "Bai Ji Guan",
+    "visibility": "public",
+    "nativeName": "白鸡冠",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "chen-2022-baijiguan-halfsibs",
+      "global-tea-hut-2015-06-p3",
+      "global-tea-hut-2019-09-p45",
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast",
+      "wikipedia-bai-jiguan",
+      "wu-2016-baijiguan-light"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A pale bush among the four",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "yellow-leaf-why",
+        "label": "Why the leaves turn yellow",
+        "sourceIds": [
+          "chen-2022-baijiguan-halfsibs",
+          "wu-2016-baijiguan-light"
+        ]
+      },
+      {
+        "key": "cup-why",
+        "label": "A pale leaf, a different chemistry",
+        "sourceIds": [
+          "chen-2018-wuyi-metabolites",
+          "chen-2022-baijiguan-halfsibs"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "Which cliff it came from",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Its family",
+        "sourceIds": [
+          "jiang-2024-fujian-snp",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "legend-history",
+        "label": "The rooster",
+        "sourceIds": [
+          "global-tea-hut-2015-06-p3",
+          "wikipedia-bai-jiguan"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2015-06-p3",
+          "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bai-mu-dan",
+    "slug": "bai-mu-dan",
+    "kind": "tea_type",
+    "label": "White Peony",
+    "visibility": "public",
+    "nativeName": "白牡丹",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "fujian-white-cultivars-2026",
+      "wikipedia-en-baimudan-2026",
+      "zhenghe-peony-storage-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bud with its leaves",
+        "sourceIds": [
+          "wikipedia-en-baimudan-2026"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "A long wither and a light hand",
+        "sourceIds": [
+          "wikipedia-en-baimudan-2026"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "What the leaves add to the bud",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "ageing-why",
+        "label": "What twelve years do to it",
+        "sourceIds": [
+          "zhenghe-peony-storage-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-en-baimudan-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bai-wen",
     "slug": "bai-wen",
     "kind": "cultivar",
@@ -314,6 +446,34 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "batabata-cha",
+    "slug": "batabata-cha",
+    "kind": "tea_type",
+    "label": "Batabata cha",
+    "visibility": "public",
+    "nativeName": "バタバタ茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tea named after a busy hand",
+        "sourceIds": []
+      },
+      {
+        "key": "birudani-story",
+        "label": "Come over, the tea is on",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
       }
@@ -808,165 +968,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "in-ripe-pu-er",
         "label": "Bulang in ripe pu’er",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "bullet-tuo",
-    "slug": "bullet-tuo",
-    "kind": "leaf_grade",
-    "label": "Bullet tuo and dragon pearls",
-    "visibility": "public",
-    "nativeName": "子弹沱",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p49",
-      "lin-compression-2025",
-      "wikipedia-puer",
-      "wikipedia-zh-tuocha"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Two small shapes",
-        "sourceIds": [
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How they are shaped",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Why tea was made small",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "wikipedia-zh-tuocha"
-        ]
-      },
-      {
-        "key": "shape-why",
-        "label": "Pressure, surface and time",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2014-09-p49",
-          "lin-compression-2025",
-          "wikipedia-puer"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "camphor-aroma",
-    "slug": "camphor-aroma",
-    "kind": "leaf_grade",
-    "label": "Camphor aroma",
-    "visibility": "public",
-    "nativeName": "樟香",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-12-p3",
-      "raw-puer-ageing-markers-2025",
-      "sina-deng-shihai-interview",
-      "wikipedia-camphor-2026",
-      "wikipedia-puer",
-      "zhou-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What camphor aroma means",
-        "sourceIds": [
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "teacher-story",
-        "label": "The teacher who said it was there",
-        "sourceIds": [
-          "sina-deng-shihai-interview"
-        ]
-      },
-      {
-        "key": "camphor-substance",
-        "label": "The smell it borrows",
-        "sourceIds": [
-          "wikipedia-camphor-2026"
-        ]
-      },
-      {
-        "key": "trees-and-leaf",
-        "label": "Trees, leaf or time",
-        "sourceIds": [
-          "global-tea-hut-2014-12-p3",
-          "wikipedia-puer",
-          "zhou-2026"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "Why it can grow with age",
-        "sourceIds": [
-          "raw-puer-ageing-markers-2025",
-          "zhou-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-puer"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cangwu",
-    "slug": "cangwu",
-    "kind": "major_region",
-    "label": "Cangwu",
-    "visibility": "public",
-    "nativeName": "苍梧",
-    "parentId": "guangxi",
-    "leaf": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Cangwu is",
-        "sourceIds": []
-      },
-      {
-        "key": "land-and-climate",
-        "label": "Why the mountains matter to the tea",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "The home of Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-boat-road",
-        "label": "The tea boat road",
-        "sourceIds": []
-      },
-      {
-        "key": "decline-and-return",
-        "label": "Decline and return",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Cangwu on a label",
         "sourceIds": []
       }
     ]

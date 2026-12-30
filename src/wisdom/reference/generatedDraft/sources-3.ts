@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2020-06-p3",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Shan Cha, Wild Red Tea, Nantou, Taiwan",
+    "author": "",
+    "publishedDate": "2020-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2020-07-p03",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Jade Sap, Sencha, Nara, Japan",
+    "author": "",
+    "publishedDate": "2020-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2020-07-p13",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Sencha: Terroir",
+    "author": "Tyas Sosen",
+    "publishedDate": "2020-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2020-07-p29",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Sencha: Processing",
+    "author": "Tyas Sosen",
+    "publishedDate": "2020-07",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2021-06-p17",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Dingjia Zhai",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-06-p21",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -464,6 +509,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437166/"
   },
   {
+    "sourceId": "japan-dark-tea-bacteria-2026",
+    "publisher": "Bioscience of Microbiota, Food and Health",
+    "publisherRoleLabel": "Original research",
+    "title": "Effect of tea catechins and lactic acid on Lactiplantibacillus species isolated from Japanese post-fermented teas",
+    "author": "Horie M and others",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13322773/"
+  },
+  {
     "sourceId": "japan-green-tea-compounds-2026",
     "publisher": "Molecules",
     "publisherRoleLabel": "Original research",
@@ -849,59 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lin Yanping, Huang Yibiao",
     "publishedDate": "2022-02",
     "url": "https://doaj.org/article/306b0e2b34b44250ac3a649b16fb4bd9"
-  },
-  {
-    "sourceId": "lincang-genomes-2022",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
-    "author": "Yahui Lei, Ling Yang and colleagues",
-    "publishedDate": "2022",
-    "url": "https://www.frontiersin.org/articles/10.3389/fpls.2022.984422/full"
-  },
-  {
-    "sourceId": "lincang-resequencing-frontiers-2022",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Whole-genome resequencing reveals the origin of tea in Lincang",
-    "author": "Yahui Lei et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520660/"
-  },
-  {
-    "sourceId": "liu-2012-taliensis",
-    "publisher": "BMC Evolutionary Biology",
-    "publisherRoleLabel": "Original research",
-    "title": "Phylogeography of Camellia taliensis inferred from chloroplast and nuclear DNA",
-    "author": "Liu Yang et al.",
-    "publishedDate": "2012-06",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3495649/"
-  },
-  {
-    "sourceId": "liu-2019",
-    "publisher": "Biomolecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Raw bowl tea (tuocha) polyphenol prevention of nonalcoholic fatty liver disease in mice",
-    "author": "Liu B",
-    "publishedDate": "2019-09",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6770140/"
-  },
-  {
-    "sourceId": "liu-2022-oolong-chloroplast",
-    "publisher": "Heliyon",
-    "publisherRoleLabel": "Original research",
-    "title": "Comparative phylogenetic analysis of oolong tea (Phoenix Dancong tea) using complete chloroplast genome sequences",
-    "author": "Yaqun Liu et al.",
-    "publishedDate": "2022-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9834756/"
-  },
-  {
-    "sourceId": "liu-2022-wuyi-snp",
-    "publisher": "Horticulturae (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic diversity and population structure of tea germplasm from Wuyi Mountain and adjacent areas based on SNP markers",
-    "author": "Liu Caiguo and colleagues",
-    "publishedDate": "2022",
-    "url": "https://www.mdpi.com/2311-7524/8/10/932"
   }
 ];
