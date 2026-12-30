@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, type PublicWisdomNodeState, type PublicWisdomNodeType } from '../../lib/api';
+import type { Found } from '../../wisdom/reference/wisdomSearch';
 import { PAGE } from './frame';
 
 export type { PublicWisdomNodeState } from '../../lib/api';
@@ -8,6 +9,15 @@ type WisdomEntry = { id: string; name: string };
 
 /** The owner has taken this page off the public reference. */
 export const isWithheld = (state: PublicWisdomNodeState) => state.public_state === 'hidden' || state.is_public === false;
+
+const PAGE_OF: Record<string, string[]> = { tea_type: ['type', 'family'], mark: ['mark', 'grade'], named_tea: ['named'] };
+
+/** A page an owner has hidden, and a bush whose plant page is hidden, are never found. */
+export function hiddenFrom(states: readonly PublicWisdomNodeState[]) {
+  const hidden = new Set(states.filter(isWithheld)
+    .flatMap(state => (PAGE_OF[state.node_type] ?? [state.node_type]).map(kind => `/wisdom/${kind}/${state.node_id}`)));
+  return (hit: Pick<Found, 'href' | 'at'>) => hidden.has(hit.href.split('?')[0]) || (hit.href.includes('?name=') && hidden.has(`/wisdom/cultivar/${hit.at}`));
+}
 
 export function filterPublicWisdomEntries<T extends WisdomEntry>(
   nodeType: PublicWisdomNodeType,

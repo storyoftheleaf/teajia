@@ -10,7 +10,9 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
+import { mentions } from '../../wisdom/reference/mentions';
 import { useFoldedStory } from './FoldedStory';
+import { NamedText, paragraphsOf } from './NamedText';
 import NamesZoom, { type ZoomName } from '../../components/shared/NamesZoom';
 import { CELL_CLASS, FACT, MEASURE, NAME_CLASS, QUIET_LINK, RULE_FULL, SPACE } from './frame';
 import type PhoenixThreads from './PhoenixThreads';
@@ -55,8 +57,11 @@ const BushName: React.FC<{ entry: StrainName }> = ({ entry }) => (
   </span>
 );
 
-const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
-  const { whole, story, readMore } = useFoldedStory(entry.story, entry.name);
+/** A bush's story in pieces, its names opening their pages, never the page it is on or its own plant's (linked under it). */
+const storyPieces = (entry: StrainStory, typeId: string) => mentions().cut(entry.story, entry.plant ? [typeId, entry.plant] : [typeId]);
+
+const StoryText: React.FC<{ entry: StrainStory; typeId: string }> = ({ entry, typeId }) => {
+  const { whole, story, readMore } = useFoldedStory(entry.story, entry.name, storyPieces(entry, typeId));
   return (
     <div className={`${MEASURE} pb-5`}>
       {entry.leaf && <p className={`${FACT} m-0 mb-3`}>{entry.leaf}</p>}
@@ -80,7 +85,7 @@ const StoryText: React.FC<{ entry: StrainStory }> = ({ entry }) => {
 };
 
 /** Names to open in place. Two columns on a laptop, each its own list, so opening one moves only its column. */
-const StoryFolds: React.FC<{ entries: StrainStory[] }> = ({ entries }) => {
+const StoryFolds: React.FC<{ entries: StrainStory[]; typeId: string }> = ({ entries, typeId }) => {
   const half = Math.ceil(entries.length / 2);
   return (
     <div className="lg:grid lg:grid-cols-2 lg:gap-x-12 lg:items-start">
@@ -97,7 +102,7 @@ const StoryFolds: React.FC<{ entries: StrainStory[] }> = ({ entries }) => {
                   </span>
                   <FoldMark className="group-open/story:rotate-180" />
                 </summary>
-                <StoryText entry={entry} />
+                <StoryText entry={entry} typeId={typeId} />
               </details>
             </li>
           ))}
@@ -110,7 +115,7 @@ const StoryFolds: React.FC<{ entries: StrainStory[] }> = ({ entries }) => {
 const idOf = (entry: StrainName) => bushId(entry.name);
 
 /** One bush's whole page inside the zoom: the leaf and the plant on the left, the story and its ties beside them. */
-const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => void): [React.ReactNode, React.ReactNode] => {
+const strainPage = (entry: StrainStory, typeId: string, lists: StrainLists, go: (id: string) => void): [React.ReactNode, React.ReactNode] => {
   const { metres } = entry, { Mountain } = lists, all = [...lists.common, ...(lists.rarer ?? [])];
   const ties = (lists.threads ?? []).filter(thread => entry.name in thread.names);
   return [
@@ -122,7 +127,7 @@ const strainPage = (entry: StrainStory, lists: StrainLists, go: (id: string) => 
     </>,
     <>
       <h3 className="font-display text-ui-26 font-normal text-tea-text m-0 mb-2 max-lg:mt-6">The story</h3>
-      {entry.story.split('\n\n').map(paragraph => <p key={paragraph} className={`${FACT} m-0 [&+p]:mt-3`}>{paragraph}</p>)}
+      {paragraphsOf(storyPieces(entry, typeId)).map((paragraph, index) => <p key={index} className={`${FACT} m-0 [&+p]:mt-3`}><NamedText pieces={paragraph} /></p>)}
       <p className={`${CELL_CLASS} text-tea-text-dim m-0 mt-3`}>From {entry.source}{entry.factsFrom && `. The leaf and the tree: ${entry.factsFrom}`}</p>
       {entry.plant && <Link to={`/wisdom/cultivar/${entry.plant}`} className={`${CELL_CLASS} ${QUIET_LINK} min-h-tap inline-flex items-center`}>{entry.name}, the plant</Link>}
       {ties.map(thread => (
@@ -179,9 +184,9 @@ const StrainNames: React.FC<{ typeId: string }> = ({ typeId }) => {
     <>
     <section id="bushes" className={`${SPACE.section} scroll-mt-20`} aria-labelledby="bushes-heading">
       <SectionHead id="bushes-heading" label={heading ?? `The ${word} you will meet`} count={common.length} />
-      {asList || few ? <StoryFolds entries={shown} /> : (
+      {asList || few ? <StoryFolds entries={shown} typeId={typeId} /> : (
         <NamesZoom items={items} kin={kin} label={heading ?? `The ${word} you will meet`} onMissing={id => { const known = !withRarer && rarer.some(entry => idOf(entry) === id); if (known) setWithRarer(true); return known; }}
-          page={(id, go) => strainPage(shown.find(entry => idOf(entry) === id) ?? shown[0], lists, go)} />
+          page={(id, go) => strainPage(shown.find(entry => idOf(entry) === id) ?? shown[0], typeId, lists, go)} />
       )}
       {!few && <div className={`${RULE_FULL} flex flex-wrap items-center gap-x-6`}>
         {rarer.length > 0 && (

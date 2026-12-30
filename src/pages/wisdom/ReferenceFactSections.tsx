@@ -8,6 +8,7 @@ import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImp
 import type { PublicTeaReferenceSource } from '../../wisdom/reference/types';
 import type { TeaReferenceFlagPage } from '../../wisdom/reference/issues';
 import { PAGE_LEADS, splitLead } from '../../wisdom/reference/pageLeads';
+import { mentions } from '../../wisdom/reference/mentions';
 import { useFoldedStory } from './FoldedStory';
 import FlagReferenceIssueSheet from './FlagReferenceIssueSheet';
 import {
@@ -77,7 +78,7 @@ const FactStatement: React.FC<{
   detail?: React.ReactNode;
 }> = ({ fact, detail }) => {
   const cited = linkedCitations(fact);
-  const { story, readMore } = useFoldedStory(fact.text, fact.label);
+  const { story, readMore } = useFoldedStory(fact.text, fact.label, mentions().pieces.get(fact.id));
   const anchor = /^[a-z0-9-]+:([a-z0-9-]+)$/.exec(fact.id)?.[1];
   const row = useRef<HTMLLIElement>(null);
   const { hash } = useLocation();
