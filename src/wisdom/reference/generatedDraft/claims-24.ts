@@ -5,6 +5,98 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gong-mei:shui-xian-white",
+    "pageId": "gong-mei",
+    "sectionKey": "shui-xian-white",
+    "label": "The oolong bush that became white tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "origin_includes": [
+        "jianyang",
+        "fujian"
+      ],
+      "name_any": [
+        "gong mei",
+        "gongmei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "水仙白",
+        "pinyin": "shuǐxiān bái",
+        "gloss": "Shui Xian white"
+      },
+      {
+        "original": "晾青樓",
+        "pinyin": "liàng qīng lóu",
+        "gloss": "the house for drying leaf in the shade"
+      },
+      {
+        "original": "黃秉倫",
+        "pinyin": "huáng bǐnglún",
+        "gloss": "Huang Binglun"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There’s another white tea in Jianyang, and it is made from Shui Xian, the oolong bush. The leaf is big, thick and full of water, and hard sun turns it red. The old tea villages had a tall house at one end, two or three floors high and open from north to south, and dried the leaf upstairs in the shade. Outside the south windows was a row of bamboo racks, and the leaf went out there only in the weak sun of early morning or evening.\n\nLin Jintuan asked about it in the 1980s. It was first made in 1911 or 1912, he found, by the generation before Huang Binglun, a grower who was eighty-four in 1988. He thinks it was the first White Peony of all.",
+    "sourceIds": [
+      "lin-jintuan-gong-mei",
+      "sohu-jianyang-white-wu-lin-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "There’s another white tea in Jianyang, and it is made from Shui Xian, the oolong bush. The leaf is big, thick and full of water, and hard sun turns it red. The old tea villages had a tall house at one end, two or three floors high and open from north to south, and dried the leaf upstairs in the shade. Outside the south windows was a row of bamboo racks, and the leaf went out there only in the weak sun of early morning or evening.\n\nLin Jintuan asked about it in the 1980s. It was first made in 1911 or 1912, he found, by the generation before Huang Binglun, a grower who was eighty-four in 1988. He thinks it was the first White Peony of all.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-CA3DA22FBF489918147765F4",
+          "EVIDENCE-ABAD7B89C6F0B67EDA5100F8",
+          "EVIDENCE-5984B40B00EFF24BB08998B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "gong-ting:appearance",
+    "pageId": "gong-ting",
+    "sectionKey": "appearance",
+    "label": "Reading the leaf",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gong-ting",
+      "form": "Loose"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "gong-ting",
+    "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "gong-ting",
+        "text": "Dry Gong Ting is tight, straight and fine, thick with golden down on the buds, and carries no stray stems. Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gong-ting:common-impressions",
     "pageId": "gong-ting",
     "sectionKey": "common-impressions",
@@ -868,108 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "Green tea family kit",
         "text": "Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:making",
-    "pageId": "green",
-    "sectionKey": "making",
-    "label": "How green tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "fixing, killing the green"
-      },
-      {
-        "original": "揉捻",
-        "pinyin": "róu niǎn",
-        "gloss": "rolling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the green tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "green:styles",
-    "pageId": "green",
-    "sectionKey": "styles",
-    "label": "The main styles",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green"
-    },
-    "terms": [
-      {
-        "original": "炒青",
-        "pinyin": "chǎo qīng",
-        "gloss": "pan-fired green tea"
-      },
-      {
-        "original": "蒸青",
-        "pinyin": "zhēng qīng",
-        "gloss": "steamed green tea"
-      },
-      {
-        "original": "烘青",
-        "pinyin": "hōng qīng",
-        "gloss": "oven-dried green tea"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-dried green tea"
-      },
-      {
-        "original": "西湖龙井",
-        "pinyin": "xī hú lóngjǐng",
-        "gloss": "West Lake Longjing"
-      },
-      {
-        "original": "碧螺春",
-        "pinyin": "bìluóchūn",
-        "gloss": "Biluochun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Green tea family kit",
-    "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Green tea family kit",
-        "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the green tea kit 2026-11-25",
         "evidenceIds": []

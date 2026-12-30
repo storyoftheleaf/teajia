@@ -3,6 +3,138 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "puer:crash-story",
+    "pageId": "puer",
+    "sectionKey": "crash-story",
+    "label": "2007, the year pu'er crashed",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [
+      {
+        "original": "思茅",
+        "pinyin": "sīmáo",
+        "gloss": "Simao, renamed Pu’er in 2007"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 2007 price crash, from two Chinese news reports.",
+    "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
+    "sourceIds": [
+      "china-news-puer-2010",
+      "china-securities-puer-2007"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:history",
+    "pageId": "puer",
+    "sectionKey": "history",
+    "label": "Trade and continuity",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:hong-kong-story",
+    "pageId": "puer",
+    "sectionKey": "hong-kong-story",
+    "label": "How Hong Kong made aged pu'er by accident",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [
+      {
+        "original": "嘆茶",
+        "pinyin": "taan3 caa4",
+        "gloss": "to sigh over tea, going out for tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong tea houses, raw cakes and storage, told by Chen Ganbang.",
+    "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:identity",
+    "pageId": "puer",
+    "sectionKey": "identity",
+    "label": "A tea rooted in Yunnan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Pu’er belongs to Yunnan’s long tea history. The name now gathers a family of teas whose identity is tied not only to manufacture, but also to material, place, and the traditions that developed around them.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "puer:modern-family",
+    "pageId": "puer",
+    "sectionKey": "modern-family",
+    "label": "The modern family",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu’er",
+    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
+    "sourceIds": [
+      "ctma-puer-history-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "purple-bud:colour-why",
+    "pageId": "purple-bud",
+    "sectionKey": "colour-why",
+    "label": "Sunscreen in the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "purple-bud"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pigment chemistry, light, and born against stress colour",
+    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p3",
+      "purple-leaf-multiomics-2024",
+      "ziyan-uv-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "purple-bud:definition",
     "pageId": "purple-bud",
     "sectionKey": "definition",
@@ -813,155 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Where Qimen County is, in Anhui near Huangshan and the Jiangxi border",
     "text": "Qimen is a county in the south of Anhui Province, in the hills near the Huangshan mountains and close to the border with Jiangxi. It belongs to Huangshan City. Tea is grown in other parts of the same hill country, but the name Qimen on a tea record points to the county itself.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:definition",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "definition",
-    "label": "What Qing Xin Da Mao is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "青心大冇",
-        "pinyin": "qing xin da mao",
-        "gloss": "green heart, with a last character meaning hollow, read mou in Taiwanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar",
-    "text": "Qing Xin Da Mao, also written Dapang or Dapan in English, is an old small-leaf bush of Taiwan's northwest and the one most tied to Oriental Beauty. The last character of its name means hollow, or not solid, and is often mistyped. It is a landrace, a strain farmers already grew before any breeding station.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:leafhopper-why",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "leafhopper-why",
-    "label": "What the making adds to a bitten leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lv ye chan",
-        "gloss": "the small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study on this cultivar during making",
-    "text": "When the tea leafhopper feeds, the leaf defends itself, and the making of the tea carries that further. A 2007 study followed bitten Qing Xin Da Mao leaf through the making of Oriental Beauty. Scented compounds rose along the way, among them linalool oxides, benzyl alcohol and 2-phenylethanol. Many of the genes switched on by the first tossing resembled genes that plants use under stress, and the stress hormone abscisic acid rose too. The authors conclude that the traditional method works by drawing on the plant's own defences to build the aroma of ripe fruit and honey.",
-    "sourceIds": [
-      "cho-2007"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:made-into",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "made-into",
-    "label": "Oriental Beauty and more",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "dong fang mei ren",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong, the same tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "The tea most tied to it is Oriental Beauty, the deeply oxidised summer oolong made from shoots that leafhoppers have bitten. The bush is more versatile than that link suggests: Taiwan's researchers list it for green tea, baozhong, oolong and black tea. Other bushes are used for Oriental Beauty as well, so the name of the tea does not tell you the cultivar.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:notice",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of Oriental Beauty from this bush",
-    "text": "Oriental Beauty made from Qing Xin Da Mao is noted for honey and ripe fruit in the aroma, a soft, sweet liquor, and a dry leaf of mixed white, brown and red with downy tips.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:origin-history",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "origin-history",
-    "label": "An old strain of the north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [
-      {
-        "original": "四大名种",
-        "pinyin": "si da ming zhong",
-        "gloss": "the four great cultivars"
-      }
-    ],
-    "rev": 1,
-    "scope": "History",
-    "text": "Like Taiwan's other old strains, Qing Xin Da Mao goes back to plants brought from Fujian or Guangdong, and no record names its parents. Under Japanese rule it was one of four bushes recommended to farmers, alongside Qing Xin, Da Ye Oolong and Ying Zhi Hong Xin. It is still planted in the hills of Taoyuan, Hsinchu and Miaoli.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-qing-xin"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qing-xin-da-mao:relatives",
-    "pageId": "qing-xin-da-mao",
-    "sectionKey": "relatives",
-    "label": "Not a form of Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qing-xin-da-mao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic position and offspring",
-    "text": "The shared opening words suggest a sister of Qing Xin oolong, but DNA does not bear that out. A 2014 study of 55 Taiwan teas placed Qing Xin on one branch of the Chinese-variety family, and Qing Xin Da Mao on another, together with Da Ye Oolong, Ying Zhi Hong Xin and the Sanxia green tea bush. Qing Xin Da Mao has also been a mother in breeding: TTES 1 is a cross of it with Kyang, a large-leaf tea from India.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
     "reviewState": "approved"
   }
 ];

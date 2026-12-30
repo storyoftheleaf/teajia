@@ -5,6 +5,302 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "oku-yutaka:uses",
+    "pageId": "oku-yutaka",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from it",
+    "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from it",
+        "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut May 2016 read in full and quoted",
+        "evidenceIds": [
+          "EVIDENCE-520CA8E6098B706D65C7D7C1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okuhikari:definition",
+    "pageId": "okuhikari",
+    "sectionKey": "definition",
+    "label": "What Okuhikari is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [
+      {
+        "original": "おくひかり",
+        "pinyin": "Okuhikari",
+        "gloss": "cultivar name; oku marks a late plant"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, station, year, season",
+        "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cultivar references and the prefecture agree on station, 1987 and lateness",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nWith hikari, light, the whole name is late light.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okuhikari:parentage",
+    "pageId": "okuhikari",
+    "sectionKey": "parentage",
+    "label": "A Japanese mother, a Chinese father",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [
+      {
+        "original": "ゆめするが",
+        "pinyin": "Yumesuruga",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "The recorded cross and a descendant",
+    "text": "Okuhikari is Yabukita crossed with a plant called Shizu Cy225, which was raised in Shizuoka from Chinese tea stock. That makes it half Japan’s standard cultivar and half a line from outside the usual Japanese breeding pool. It has gone on to be a parent itself: Shizuoka crossed it with Yabukita again to make the later cultivar Yumesuruga.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The recorded cross and a descendant",
+        "text": "Okuhikari is Yabukita crossed with a plant called Shizu Cy225, which was raised in Shizuoka from Chinese tea stock. That makes it half Japan’s standard cultivar and half a line from outside the usual Japanese breeding pool. It has gone on to be a parent itself: Shizuoka crossed it with Yabukita again to make the later cultivar Yumesuruga.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cultivar references agree on the cross; Yumesuruga in its breeding paper abstract",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okuhikari:plant",
+    "pageId": "okuhikari",
+    "sectionKey": "plant",
+    "label": "In the garden",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cold and disease",
+    "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cold and disease",
+        "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Two cultivar references agree on cold, anthracnose and shoot blight; disputed second blight dropped",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okumidori:definition",
+    "pageId": "okumidori",
+    "sectionKey": "definition",
+    "label": "What Okumidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "おくみどり",
+        "pinyin": "Okumidori",
+        "gloss": "late green"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, purpose, share",
+    "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, season, purpose, share",
+        "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Share and purpose quoted from the review; early 1970s from Global Tea Hut",
+        "evidenceIds": [
+          "EVIDENCE-FCD11C6B092F1D8D33EB9B71",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+          "EVIDENCE-5E36546363A7F9C2D8D9516A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okumidori:parentage-why",
+    "pageId": "okumidori",
+    "sectionKey": "parentage-why",
+    "label": "A father on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Recorded and tested parentage",
+    "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Recorded and tested parentage",
+        "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Recorded cross and the DNA doubt both quoted from opened papers",
+        "evidenceIds": [
+          "EVIDENCE-B7E024CF3EB5A22458FEA890",
+          "EVIDENCE-09C790DC33E4DC03982D19EB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okumidori:uses",
+    "pageId": "okumidori",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from it and what people notice",
+    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from it and what people notice",
+        "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources read and quoted",
+        "evidenceIds": [
+          "EVIDENCE-DD1FFB7D454E07FF0BA253B5",
+          "EVIDENCE-94C36CED1B880F5C0F4809D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "old-tea-stems:definition",
     "pageId": "old-tea-stems",
     "sectionKey": "definition",
@@ -661,285 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-CD02D31C7F1C0F1C7749B10A",
           "EVIDENCE-0988A71C286DC326AF76F59A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "organic:neighbour-words",
-    "pageId": "organic",
-    "sectionKey": "neighbour-words",
-    "label": "Ecological and old tree are other words",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [
-      {
-        "original": "生态",
-        "pinyin": "sheng tai",
-        "gloss": "ecological"
-      },
-      {
-        "original": "古树",
-        "pinyin": "gu shu",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "difference in meaning",
-    "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "difference in meaning",
-        "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; organic high yield plantation and ecological garden both described there",
-        "evidenceIds": [
-          "EVIDENCE-5C7FCB7547D5D2012FD6AB91"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "organic:testing-why",
-    "pageId": "organic",
-    "sectionKey": "testing-why",
-    "label": "What a test can and cannot show",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "limits of testing",
-    "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p17",
-      "li-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "limits of testing",
-        "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article and abstract opened; uncited farm inspection claim cut",
-        "evidenceIds": [
-          "EVIDENCE-1B64588C0F7EF831ACAFAAAE",
-          "EVIDENCE-17FECC2E0578A24CF493B079"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:beauty-history",
-    "pageId": "oriental-beauty",
-    "sectionKey": "beauty-history",
-    "label": "The queen in the name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "膨风茶",
-        "pinyin": "pengfeng cha",
-        "gloss": "braggart's tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The naming legends, told as legend.",
-    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-    "sourceIds": [
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The naming legends, told as legend.",
-        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
-        "evidenceIds": [
-          "EVIDENCE-5E6D6822C681B965BC51D407"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:definition",
-    "pageId": "oriental-beauty",
-    "sectionKey": "definition",
-    "label": "What Oriental Beauty is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "Dongfang Meiren",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wulong",
-        "gloss": "white-down oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity of the style and where it is made.",
-    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-    "sourceIds": [
-      "cho-2007",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Identity of the style and where it is made.",
-        "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Style, aroma and districts each quoted; entry refetched and read",
-        "evidenceIds": [
-          "EVIDENCE-E081A04317AE0384199AE881",
-          "EVIDENCE-A70DE53030151BB4DD9E36BD",
-          "EVIDENCE-598BAEE506CE4DF2AC3B0EBB",
-          "EVIDENCE-872AD2C2174B02AE243DA41A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-name",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-name",
-    "label": "One insect under three names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scientific naming of the tea green leafhopper.",
-    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-    "sourceIds": [
-      "cho-2007",
-      "qin-2015"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Scientific naming of the tea green leafhopper.",
-        "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three names and the conclusion quoted from the 2015 study",
-        "evidenceIds": [
-          "EVIDENCE-8A76E9BEC699A31CD7502961",
-          "EVIDENCE-BA9ED238938B4EA2788B5E12"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-why",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-why",
-    "label": "Why a bite makes it smell of honey",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lu yechan",
-        "gloss": "small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What three studies measured after leafhopper feeding and during making.",
-    "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-    "sourceIds": [
-      "cho-2007",
-      "mei-2017",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What three studies measured after leafhopper feeding and during making.",
-        "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three studies opened; threshold of 0.5 to 0.7 per leaf checked",
-        "evidenceIds": [
-          "EVIDENCE-6CB0E9C874C53481C92E00BD",
-          "EVIDENCE-0AD617202DD35D0FD79008A9",
-          "EVIDENCE-18589B94C6A7C230B3C605BF"
         ]
       }
     ],

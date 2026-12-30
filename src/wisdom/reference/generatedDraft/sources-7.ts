@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "taiwan-tea-news-dayuling-2014",
+    "publisher": "Taiwan Tea News",
+    "publisherRoleLabel": "Tea writer’s guide",
+    "title": "Is it really Da Yu Ling and Li Shan tea that people buy?",
+    "author": "Lin Zhihuang",
+    "publishedDate": "2014-06-15",
+    "url": "https://blog.udn.com/tea520/14197756"
+  },
+  {
     "sourceId": "taiwan-tea-news-tieguanyin-2025",
     "publisher": "Taiwan Tea News",
     "publisherRoleLabel": "Tea writer’s blog",
@@ -797,6 +806,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Bai_Jiguan_tea"
   },
   {
+    "sourceId": "wikipedia-bancha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Bancha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Bancha"
+  },
+  {
     "sourceId": "wikipedia-bao-loc",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Darjeeling_tea"
-  },
-  {
-    "sourceId": "wikipedia-dark-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Dark tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Dark_tea"
-  },
-  {
-    "sourceId": "wikipedia-doi-mae-salong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Doi Mae Salong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Doi_Mae_Salong"
   }
 ];

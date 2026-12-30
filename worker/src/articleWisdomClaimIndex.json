@@ -5257,6 +5257,17 @@
     ]
   },
   {
+    "id": "fukuoka-prefecture:yame-monk-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "A Japanese monk called Eirin Shuzui studied for years at a temple on Lingyan Mountain, outside Suzhou in China. When he came home he brought tea seeds with him.\n\nNear Yame he came to a hillside that looked just like the one he had left. He stopped there and built a temple, and he gave it the same name as the old one. The village headman, Matsuo Tarogoro, helped him pay for it. Eirin gave him the seeds and showed him how to make tea. Most people say that was in 1423. One account says 1406.\n\nThe temple is still there. On the eighty-eighth night of spring they offer the new tea there in his memory.\n\nIt didn’t always go well. In 1887 the United States stopped letting poor tea in, and some of Yame’s tea couldn’t be sold there any more. But from 2001 on its gyokuro was judged the best in Japan twelve years in a row. Then one from Uji beat it."
+      }
+    ]
+  },
+  {
     "id": "gaba:brewing",
     "public": true,
     "withdrawn": false,
@@ -9541,6 +9552,28 @@
     ]
   },
   {
+    "id": "kukicha:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "When sencha, gyokuro or matcha is made, the stems are sorted out. Kukicha is those stems. It’s light, a little nutty and a little creamy. The stems from gyokuro have a name of their own, karigane. In Kyushu they’re called shiraore.\n\nAnother name for stem tea is bōcha, stick tea. In Kaga, on the west coast, people roast it until it’s brown."
+      }
+    ]
+  },
+  {
+    "id": "kukicha:emperor-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Kukicha is made of tea stems, and in the town of Kaga roasted stems were always the cheap tea, the one you drank every day.\n\nIn 1983 Emperor Hirohito was coming to that part of Japan to plant trees. He was eighty-two, and he stayed away from strong drinks. The hotel asked a tea roaster in Kaga for the best roasted tea he could make.\n\nHe stayed with stems. But he took them from the first spring picking, all the way from Kagoshima, and worked out a new way of roasting just for them. The emperor liked it so much that he took some home to Tokyo.\n\nThe next year it went on sale. It was expensive for roasted stems, and for four years it sold badly. Then a magazine wrote about it, and in one month four hundred orders came in from all over Japan."
+      }
+    ]
+  },
+  {
     "id": "kunlu-mountain:common-impressions",
     "public": true,
     "withdrawn": false,
@@ -9658,6 +9691,28 @@
       {
         "rev": 1,
         "text": "Kunming is often named as the inventor of ripe pu'er, and the record does not go that far. Wet piling came from Guangdong, and Menghai had been running trials of its own in the 1960s. Ho King Shing, a Hong Kong merchant, recalls that Xiaguan got a pile right before Kunming did and chose not to go into production, which is why the credit went to Kunming. What is agreed is that Kunming was early in turning the lesson into ripe tea that shipped."
+      }
+    ]
+  },
+  {
+    "id": "kyobancha:complaints-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Kyoto is famous for fine green tea and matcha. At home many people there drink something else. It’s brown, made of big flat leaves and twigs, and it smells like a campfire. That’s kyobancha.\n\nSome people say it smells of cigarettes. They order it because it’s an old Kyoto tea, open the bag at home and get a shock. One Kyoto shop says it even gets complaints.\n\nNothing has gone wrong. The smoke comes from the roasting. The leaves go over such a strong fire that they’re smoked in their own smoke."
+      }
+    ]
+  },
+  {
+    "id": "kyobancha:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Kyobancha is made from what’s left on the bush. When the young leaves have been picked for matcha and gyokuro, the big old ones are still there, and so are the twigs. They’re cut, steamed and dried, and then roasted over a strong fire. Nobody rolls them, so they stay flat, like leaves off the ground in autumn.\n\nIt’s one of many kinds of bancha, Japan’s everyday tea, picked after the finer leaves, from the same bushes. Some bancha is smoked, some roasted, some fermented for years."
       }
     ]
   },
@@ -16556,6 +16611,28 @@
     ]
   },
   {
+    "id": "shincha:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Shincha means new tea. It’s the sencha made from the first leaves of spring. All winter the bush has been storing up what it needs, and it goes into those leaves. They smell fresh and taste sweet.\n\nThe picking starts in the warm south of Japan early in April and moves north, until late in May."
+      }
+    ]
+  },
+  {
+    "id": "shincha:night-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Tea growers in Japan used to count the nights. They started from the old first day of spring, early in February, and when they got to eighty-eight it was time to pick the new tea, shincha.\n\nIt was because of frost. One cold night can kill the young leaves, and after the eighty-eighth, around the second of May, there’s hardly ever frost any more. In 1656 the date was printed in an almanac that pilgrims brought home from the great shrine at Ise. Farmers all over the country knew it.\n\nWhy it’s a night, when the other dates in the calendar are days, nobody knows.\n\nThere’s a song about it. It came out in 1912, and children still learn it at school. Summer is nearly here, it says, and on the hills they’re picking tea."
+      }
+    ]
+  },
+  {
     "id": "shizu-7132:aroma-why",
     "public": true,
     "withdrawn": false,
@@ -19143,6 +19220,28 @@
       {
         "rev": 1,
         "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains."
+      }
+    ]
+  },
+  {
+    "id": "wakocha:definition",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Wakocha just means Japanese red tea. Many of the bushes were planted for green tea, and the red tea they give is mild and soft. The name is young. It was suggested in 2003, after farmers had begun to make red tea again."
+      }
+    ]
+  },
+  {
+    "id": "wakocha:snow-story",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "Red tea from Japan is called wakocha, and it’s older than you’d think. In 1875 the country’s green tea was selling badly abroad, and the government saw that Europe was buying red. It hired red tea makers from China to teach Japanese farmers how it’s done.\n\nMurakami is as far north as tea gardens go in Japan. In winter they lie under snow. Even there people made red tea, and it was sold to America and Russia. Then it stopped, and people forgot about it.\n\nA hundred years later a grower in Murakami started again. It’s called snow country red tea.\n\nAnother man brought tea seeds from India and planted them in Japan. You can read about him under Benifuki, the bush that came from them."
       }
     ]
   },

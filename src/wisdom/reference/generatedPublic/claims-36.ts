@@ -3,6 +3,119 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "naka:school-story",
+    "pageId": "naka",
+    "sectionKey": "school-story",
+    "label": "Six hours to school, with tea to trade",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhútǒng chá",
+        "gloss": "bamboo tube tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka schoolchildren and their tea, told in 2018.",
+    "text": "Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.\n\nWhen Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.\n\nAt bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.\n\nIn 2003 the tea from their village sold for more than Banzhang's.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:seed-why",
+    "pageId": "naka",
+    "sectionKey": "seed-why",
+    "label": "Why no two trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:trees",
+    "pageId": "naka",
+    "sectionKey": "trees",
+    "label": "Small leaves on rocky ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The tea trees of Naka.",
+    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:where-it-is",
+    "pageId": "naka",
+    "sectionKey": "where-it-is",
+    "label": "A Lahu village on Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "那卡",
+        "pinyin": "Naka",
+        "gloss": "a Chinese spelling of a Lahu name"
+      },
+      {
+        "original": "腊卡",
+        "pinyin": "Laka",
+        "gloss": "another spelling of the same village"
+      },
+      {
+        "original": "大曼吕",
+        "pinyin": "Da Manlü",
+        "gloss": "the village that administers Naka"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, name and soil of Naka.",
+    "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "nangang-district-taipei:coal-and-after",
     "pageId": "nangang-district-taipei",
     "sectionKey": "coal-and-after",
@@ -831,131 +944,6 @@ export const PART: readonly PublicClaim[] = [
       "wikipedia-chindians",
       "wikipedia-naduvattam",
       "wikipedia-nilgiris-district"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ninghong:chest-story",
-    "pageId": "ninghong",
-    "sectionKey": "chest-story",
-    "label": "Nobody opens a chest yet",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宁红不到庄，茶叶不开箱",
-        "pinyin": "níng hóng bù dào zhuāng, cháyè bù kāi xiāng",
-        "gloss": "until the Ninghong is here, no chest is opened"
-      },
-      {
-        "original": "龙须茶",
-        "pinyin": "lóng xū chá",
-        "gloss": "dragon’s beard tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There was a saying in the tea ports: until the Ninghong is here, no chest is opened.\n\nIt goes back to Mo Xuemin, one of four brothers in the trade. He was small and thin and walked with a limp, and he was a great talker. In the 1930s they made a tea called dragon’s beard, long strands of leaf tied into a little bundle with colored thread. They put five of them, or twenty four, on top of the tea in every chest, so it was the first thing a buyer saw.\n\nIn Hong Kong the teas of the other provinces would be there for days already. The buyers waited, and the chests stayed closed, until his came in.",
-    "sourceIds": [
-      "xunyang-evening-xiushui-2013"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ninghong:definition",
-    "pageId": "ninghong",
-    "sectionKey": "definition",
-    "label": "What Ninghong is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宁红",
-        "pinyin": "níng hóng",
-        "gloss": "Ning red"
-      },
-      {
-        "original": "修水",
-        "pinyin": "xiūshuǐ",
-        "gloss": "Xiushui"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The old red tea of Jiangxi, from the mountains of Xiushui in the north-west of the province. The county used to be called Ningzhou, so this is Ning red. It was being made in the first half of the nineteenth century, before Keemun and long before Dian Hong.\n\nThe leaf is thin, tight and dark with a red shine. It is a gentle tea, sweet and round.",
-    "sourceIds": [
-      "netease-ninghong-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ninghong:prince-story",
-    "pageId": "ninghong",
-    "sectionKey": "prince-story",
-    "label": "The firewood seller and the prince",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "罗坤化",
-        "pinyin": "luó kūnhuà",
-        "gloss": "Luo Kunhua"
-      },
-      {
-        "original": "太子茶",
-        "pinyin": "tàizǐ chá",
-        "gloss": "the prince’s tea"
-      },
-      {
-        "original": "茶盖中华，价高天下",
-        "pinyin": "chá gài zhōnghuá, jià gāo tiānxià",
-        "gloss": "the words on the board"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Luo Kunhua was born poor in 1845, in the hills of Xiushui. As a boy he worked for other people and sold firewood. At thirty he went to learn tea from a merchant from Guangdong, who was soon letting him help run the place. After forty he opened his own.\n\nIn 1891 he sent a hundred chests of his best down the river to Hankou, where the Russians bought their tea. The crown prince of Russia happened to be in town. He was twenty two, on a long tour of Asia, and three years later he would be Nicholas II, the last tsar.\n\nThey say he drank Luo’s tea and had a board made for him with gold letters. It said that this tea stood above all others in China and was worth more than any under heaven. After that the Russians paid a hundred taels of silver a chest. The usual price was fifty.\n\nThe prince really was in Hankou that April. The board is Xiushui’s own story. But people still call it the prince’s tea.",
-    "sourceIds": [
-      "xunyang-evening-xiushui-2013"
     ],
     "reviewState": "approved"
   }

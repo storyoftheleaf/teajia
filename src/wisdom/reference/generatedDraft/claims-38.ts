@@ -5,6 +5,58 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "junshan-yinzhen:tribute-history",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "tribute-history",
+    "label": "Tribute tips and downy tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贡尖",
+        "pinyin": "gongjian",
+        "gloss": "tribute tips"
+      },
+      {
+        "original": "茸茶",
+        "pinyin": "rongcha",
+        "gloss": "downy tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Qing grading, earlier tribute claim, heritage listing",
+    "text": "Under the Qing the island's tea was sorted in two. The pointed tea, buds like little swords under white down, went to court and was known as gongjian, tribute tips. The other kind was called the downy tea. Local tradition carries the tribute back to the Tang, when the tea went by another name, though an old tribute tea need not have been a yellow one. The making of Junshan Yinzhen joined China's national list of intangible heritage in 2021.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Qing grading, earlier tribute claim, heritage listing",
+        "text": "Under the Qing the island's tea was sorted in two. The pointed tea, buds like little swords under white down, went to court and was known as gongjian, tribute tips. The other kind was called the downy tea. Local tradition carries the tribute back to the Tang, when the tea went by another name, though an old tribute tea need not have been a yellow one. The making of Junshan Yinzhen joined China's national list of intangible heritage in 2021.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry; Tang claim told as tradition with the same caution as the live yellow page",
+        "evidenceIds": [
+          "EVIDENCE-A7AE179A354D71EFF70D7F12"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "junshan-yinzhen:yellow-why",
     "pageId": "junshan-yinzhen",
     "sectionKey": "yellow-why",
@@ -901,66 +953,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Refinement as the difference is cited and was read",
         "evidenceIds": [
           "EVIDENCE-416D2CA50A4D5A6AC56D1F2C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "keemun:shapes",
-    "pageId": "keemun",
-    "sectionKey": "shapes",
-    "label": "Congou, Hao Ya and the newer shapes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毫芽",
-        "pinyin": "hao ya",
-        "gloss": "fine downy bud"
-      },
-      {
-        "original": "香螺",
-        "pinyin": "xiang luo",
-        "gloss": "fragrant snail"
-      },
-      {
-        "original": "金针",
-        "pinyin": "jin zhen",
-        "gloss": "golden needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Grades and styles sold as Keemun",
-    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
-    "sourceIds": [
-      "xu-keemun-processing-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Grades and styles sold as Keemun",
-        "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three newer types cited; grades also on the English page",
-        "evidenceIds": [
-          "EVIDENCE-1EE6C01B9D2616C6FDDF0A53"
         ]
       }
     ],

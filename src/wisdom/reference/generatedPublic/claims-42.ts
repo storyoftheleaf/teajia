@@ -3,6 +3,148 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "red:definition",
+    "pageId": "red",
+    "sectionKey": "definition",
+    "label": "What red tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red"
+    },
+    "terms": [
+      {
+        "original": "红茶",
+        "pinyin": "hóng chá",
+        "gloss": "red tea"
+      },
+      {
+        "original": "发酵",
+        "pinyin": "fā jiào",
+        "gloss": "fermentation"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Red tea is the tea English calls black tea. The Chinese name follows the colour of the brewed cup, which is red; the English one follows the dry leaf, which is dark. It is the fully oxidised tea: once the leaf’s cells are broken, its own enzymes work on it until it has turned from green to reddish brown. The Chinese trade calls that step fermentation.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "red:history",
+    "pageId": "red",
+    "sectionKey": "history",
+    "label": "How red tea spread",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "By the trade’s own telling, red tea began in the Wuyi mountains of northern Fujian, around Tongmu, in the seventeenth century, though no record says exactly how or when it was first made. Dutch traders and then the British East India Company carried it to Europe under the names Bohea and Souchong. In the nineteenth century the craft spread to other Chinese provinces, among them Anhui, where Keemun began late in the Qing dynasty, and the British carried it to India, where Assam grew on its own native tea bush and Darjeeling mostly on plants from China. Taiwan’s red tea dates from the Japanese period, at Yuchi near Sun Moon Lake, and Yunnan’s Dian Hong from the late 1930s.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "red:making",
+    "pageId": "red",
+    "sectionKey": "making",
+    "label": "How red tea is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red"
+    },
+    "terms": [
+      {
+        "original": "萎凋",
+        "pinyin": "wěi diāo",
+        "gloss": "withering"
+      },
+      {
+        "original": "揉捻",
+        "pinyin": "róu niǎn",
+        "gloss": "rolling"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Red tea is made in four steps, each with a reason. The fresh leaf is withered, spread out until it loses water and goes soft enough to work. It is rolled, twisted and bruised so its juices and enzymes meet and the change can begin. It is left to oxidise in warmth and damp air, and the maker judges it by smell and colour, as the grassy smell turns floral or fruity and the leaf turns reddish brown. Then it is dried with hot air, which ends the change and makes the tea stable. Graded teas are then sorted and blended.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "red:old-method",
+    "pageId": "red",
+    "sectionKey": "old-method",
+    "label": "What old-method means on a red tea",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": 1,
+    "scope": "The word old-method (gu fa) on red tea; not a statement about any one lot",
+    "text": "Old-method, gu fa in Chinese, is written on a tea to say it was made the older way, with more hand work and fewer newer machine steps. The word is used on pu’er as well as red tea, and no agreed definition says which steps it takes. On a Yunnan red it usually points to the last drying being done in the sun instead of in a hot drier, the finish also sold as shai hong. It matters because that finish changes the cup. The word alone does not tell you how a particular tea was made.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "red:old-method-line",
+    "pageId": "red",
+    "sectionKey": "old-method-line",
+    "label": "Old-method in one line",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "process_in_name": [
+        "method",
+        "gufa"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古法",
+        "pinyin": "gǔ fǎ",
+        "gloss": "old method"
+      },
+      {
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
+      }
+    ],
+    "rev": 1,
+    "scope": "The seller's word old-method (gu fa) on a tea; the sun-drying sense is for Yunnan red only",
+    "text": "Old-method, gu fa, is a word with no fixed steps; on a Yunnan red it usually points to drying in the sun.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "red:whole-and-broken",
     "pageId": "red",
     "sectionKey": "whole-and-broken",
@@ -800,172 +942,6 @@ export const PART: readonly PublicClaim[] = [
       "japan-breeding-review-2026",
       "japan-ssr-parentage-2021"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "saemidori:plant",
-    "pageId": "saemidori",
-    "sectionKey": "plant",
-    "label": "Why growers take it up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "saemidori"
-    },
-    "terms": [
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use to growers, lookalike name",
-    "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "saitama-prefecture:cold",
-    "pageId": "saitama-prefecture",
-    "sectionKey": "cold",
-    "label": "Tea near its northern edge",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "saitama"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and leaf of Sayama",
-    "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
-    "sourceIds": [
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "saitama-prefecture:history",
-    "pageId": "saitama-prefecture",
-    "sectionKey": "history",
-    "label": "Lost and revived",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "saitama"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狭山火入れ",
-        "pinyin": "Sayama hiire",
-        "gloss": "the Sayama finishing fire"
-      },
-      {
-        "original": "吉川温恭",
-        "pinyin": "Yoshikawa Yoshizumi",
-        "gloss": "a reviver of Sayama tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sayama tea history",
-    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
-    "sourceIds": [
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "saitama-prefecture:where-it-is",
-    "pageId": "saitama-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Sayama tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "saitama"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狭山茶",
-        "pinyin": "Sayama-cha",
-        "gloss": "Sayama tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sayama tea area",
-    "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
-    "sourceIds": [
-      "wikipedia-en-iruma-2026",
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "samidori:definition",
-    "pageId": "samidori",
-    "sectionKey": "definition",
-    "label": "What Samidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "samidori"
-    },
-    "terms": [
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      }
-    ],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves.\n\nKoyama was the third head of the Uji tea house Yamamasa Koyamaen, and he picked the plant out together with a farmer, Hirano Jinnojo.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "samidori:notice",
-    "pageId": "samidori",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "samidori"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf colour and what people notice",
-    "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -3,6 +3,341 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zhudong:in-oriental-beauty",
+    "pageId": "zhudong",
+    "sectionKey": "in-oriental-beauty",
+    "label": "Zhudong and Oriental Beauty",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "北埔",
+        "pinyin": "bei pu",
+        "gloss": "Beipu"
+      },
+      {
+        "original": "峨眉",
+        "pinyin": "e mei",
+        "gloss": "Emei"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty in Zhudong",
+    "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhudong:where-it-is",
+    "pageId": "zhudong",
+    "sectionKey": "where-it-is",
+    "label": "Where Zhudong is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhudong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "樹杞林",
+        "pinyin": "shu qi lin",
+        "gloss": "old name of Zhudong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhudong Township geography and past",
+    "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
+    "sourceIds": [
+      "wikipedia-zh-zhudong"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhulan-scented:definition",
+    "pageId": "zhulan-scented",
+    "sectionKey": "definition",
+    "label": "The flower like a grain of millet",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhulan-scented"
+    },
+    "terms": [
+      {
+        "original": "珠蘭",
+        "pinyin": "zhūlán",
+        "gloss": "pearl orchid, Chloranthus spicatus"
+      },
+      {
+        "original": "香遠近聞無",
+        "pinyin": "xiāng yuǎn jìn wén wú",
+        "gloss": "you smell it from afar, and close up there is nothing"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Zhulan means pearl orchid, but it isn’t an orchid. It’s a small bush with leaves rather like a tea bush’s, and its flowers are yellow and no bigger than grains of millet, strung along a stalk like beads. Put your nose to it and there’s hardly anything. Stand back and you can smell it. The poet Yuan Mei noticed that in the 1700s.\n\nTea scented with it is mostly green tea from the hills around Huangshan in Anhui. The tiny flowers are left in, and in a glass they hang in the water like a bead curtain. It tastes fresh, with a light smell like orchids.",
+    "sourceIds": [
+      "cnr-voice-of-flowers-zhulan-2019",
+      "sohu-zhulan-huizhou-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhulan-scented:home-story",
+    "pageId": "zhulan-scented",
+    "sectionKey": "home-story",
+    "label": "What he brought home",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "zhulan-scented"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People in She county say that the flower came to them in an official’s luggage. A man had a post in Fujian. He lost it, or he left it, and went home, and he took some zhulan bushes with him because they were pretty. For a while they were just something nice to have about the place. Then somebody tried them with tea.\n\nSome say he was a Mr. Xiao from the village of Lincun, and some say a Mr. Jiang. Most tellings put it in the 1700s or the 1800s. But the stone with the flower clerks on it was cut in 1754, and by then there was enough zhulan about to pick sixty thousand stalks a year, so the flower may well have come earlier than people remember.\n\nMost of the tea went to the north of China, and some of it as far as Mongolia and Russia.",
+    "sourceIds": [
+      "paper-huizhou-steles-2023",
+      "sohu-zhulan-huizhou-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zhulan-scented:stone-story",
+    "pageId": "zhulan-scented",
+    "sectionKey": "stone-story",
+    "label": "A hundred stalks must weigh four ounces",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "zhulan-scented"
+    },
+    "terms": [
+      {
+        "original": "珠蘭貢茶",
+        "pinyin": "zhūlán gòng chá",
+        "gloss": "zhulan tribute tea"
+      },
+      {
+        "original": "地保",
+        "pinyin": "dìbǎo",
+        "gloss": "village headman"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There’s a stone in a village in Xiuning, in the hills of southern Anhui, dated 1754. It shows you how a tea for the emperor really got made.\n\nThe tea was scented with zhulan, a tiny yellow flower that grows in strings on a stalk. The court wanted some every year. It paid for it, and the officials were meant to buy the flowers from the people who grew them. The clerks had a better way. They gave the money to the village headmen and told them to go and find the flowers.\n\nWhen the headmen came, the clerks got out the scales. A hundred stalks had to weigh four Chinese ounces, they said, about 150 grams, on the treasury’s own scales. If they weighed less, the headman had to make up the difference. For every hundred, a headman ended up paying two or three tenths of an ounce of silver out of his own pocket.\n\nThe tea needed sixty thousand stalks a year at most. The clerks said they were running short, and called for another eighty thousand on top, so that people would have to buy their way out.\n\nHow could these poor men stand it? the stone asks. Then it forbids the whole thing.",
+    "sourceIds": [
+      "paper-huizhou-steles-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:colour-why",
+    "pageId": "zi-juan",
+    "sectionKey": "colour-why",
+    "label": "Why it is purple",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetics and chemistry of the purple colour",
+    "text": "The colour is anthocyanin, the pigment family of blueberries. Ordinary tea has the machinery to make it and mostly leaves it idle. A 2016 study traced Zi Juan’s purple to a single switch, a gene called CsAN1 that turns on the late steps of the pigment pathway. The stretch of DNA that controls the gene carries fewer methyl tags, the chemical marks that keep a gene quiet. Cool air and long hours of light stripped off more of them and deepened the colour, while at 28°C the new leaves showed only a slight blush. The two main pigments were cyanidin and delphinidin, each tied to the sugar galactose. As a leaf matures the tags build up again, and by the time it is full grown the purple has almost gone.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:definition",
+    "pageId": "zi-juan",
+    "sectionKey": "definition",
+    "label": "What Zi Juan is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [
+      {
+        "original": "紫娟",
+        "pinyin": "zi juan",
+        "gloss": "purple beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, type and registration",
+    "text": "Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute, and the first purple tea to be registered as a cultivar. It belongs to the large-leaf Assam variety, but its buds, young leaves and stems come up deep purple. The name is that of the plant and not of a way of making, so Zi Juan can be made into more than one kind of tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zijuan-metabolites-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:made-into",
+    "pageId": "zi-juan",
+    "sectionKey": "made-into",
+    "label": "In the leaf and the cup",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [
+      {
+        "original": "云抗",
+        "pinyin": "Yunkang",
+        "gloss": "a green-leaved Yunnan cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Uses, look and measured difference",
+    "text": "Zi Juan is made as green tea and pressed into pu’er cakes. The dry leaf is a glossy purple black that is easy to pick out, and the liquor can pour a pale purple. A 2021 study made green tea from it beside Yunkang, a green-leaved Yunnan plant from the same garden, picked and worked at the same time. Anthocyanins were the clearest difference between the two and were far higher in Zi Juan. The total of ordinary catechins was almost the same.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "zijuan-metabolites-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:notice",
+    "pageId": "zi-juan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly repeated impressions of Zi Juan teas",
+    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:origin",
+    "pageId": "zi-juan",
+    "sectionKey": "origin",
+    "label": "One plant among 600,000",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [
+      {
+        "original": "南糯山",
+        "pinyin": "Nannuo shan",
+        "gloss": "Nannuo Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Discovery and selection",
+    "text": "Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it.",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:purple-tip-story",
+    "pageId": "zi-juan",
+    "sectionKey": "purple-tip-story",
+    "label": "First it was called Purple Tip",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [
+      {
+        "original": "紫尖",
+        "pinyin": "zǐ jiān",
+        "gloss": "Purple Tip"
+      }
+    ],
+    "rev": 1,
+    "scope": "The finding of the plant, told by the China Tea Science Society.",
+    "text": "The buds, leaves and stems of this plant are all purple. Even the seed pods have a purple tinge.\n\nThe first person to notice the colour was Zhou Pengju, a tea researcher. In 1954 he saw some bushes with purplish shoots among the old tea on Nannuo Mountain. In the same years he and the botanist Cai Xitao found the huge old tree on Nannuo that became famous as the king of tea trees.\n\nThe purple bushes had to wait. Later two of his colleagues, Wang Chaoji and Wang Ping, took up what he had told them. They went through a garden that had been grown from Nannuo tea, and there was one plant that was purple all the way through. They called it Zi Jian, Purple Tip. Only afterwards did it become Zi Juan, Purple Beauty.\n\nThe king of tea trees died in 1994. The purple plant has been raised from cuttings ever since, and now grows in most of China's tea regions.",
+    "sourceIds": [
+      "thepaper-tea-mountains-2022",
+      "thepaper-zijuan-ctss-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "zi-juan:relatives",
+    "pageId": "zi-juan",
+    "sectionKey": "relatives",
+    "label": "Not every purple tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [
+      {
+        "original": "紫芽",
+        "pinyin": "zi ya",
+        "gloss": "purple bud"
+      },
+      {
+        "original": "野生紫",
+        "pinyin": "ye sheng zi",
+        "gloss": "wild purple"
+      },
+      {
+        "original": "福鼎大白",
+        "pinyin": "Fuding Da Bai",
+        "gloss": "a green-leaved Fujian plant"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zi Juan against purple bud and wild purple",
+    "text": "Zi Juan is often taken for the same thing as purple bud, zi ya. Purple bud is a trait that turns up here and there on old seed-grown trees, usually on a few shoots. Zi Juan is one selected plant, purple from bud to stem, grown as whole gardens. Yunnan’s wild purple, ye sheng zi, from Dehong, is a third thing, a type of forest tree. Zi Juan passes its colour on, but unevenly: crossed with the green Fuding Da Bai, its seedlings ranged from yellow-green to dark purple.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3",
+      "zijuan-f1-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zong-suo-xie:definition",
     "pageId": "zong-suo-xie",
     "sectionKey": "definition",

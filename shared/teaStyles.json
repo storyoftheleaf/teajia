@@ -464,6 +464,26 @@
     "nativeName": "녹차"
   },
   {
+    "id": "kukicha",
+    "parent": "green",
+    "word": "Kukicha",
+    "names": [
+      "Kukicha",
+      "kukicha"
+    ],
+    "nativeName": "茎茶"
+  },
+  {
+    "id": "kyobancha",
+    "parent": "green",
+    "word": "Kyobancha",
+    "names": [
+      "Kyobancha",
+      "kyobancha"
+    ],
+    "nativeName": "京番茶"
+  },
+  {
     "id": "lahijan-tea",
     "parent": "red",
     "word": "Lahijan tea",
@@ -802,6 +822,16 @@
     "nativeName": "生普洱"
   },
   {
+    "id": "shincha",
+    "parent": "green",
+    "word": "Shincha",
+    "names": [
+      "Shincha",
+      "shincha"
+    ],
+    "nativeName": "新茶"
+  },
+  {
     "id": "shou",
     "parent": "puer",
     "word": "Shou",
@@ -905,6 +935,16 @@
       "tieguanyin"
     ],
     "nativeName": "铁观音"
+  },
+  {
+    "id": "wakocha",
+    "parent": "red",
+    "word": "Wakocha",
+    "names": [
+      "Wakocha",
+      "wakocha"
+    ],
+    "nativeName": "和紅茶"
   },
   {
     "id": "weishan-maojian",

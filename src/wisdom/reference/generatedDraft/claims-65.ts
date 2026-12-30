@@ -5,6 +5,272 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "rui-xiang:aroma",
+    "pageId": "rui-xiang",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the cup",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rui-xiang"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "One comparison of finished teas",
+    "text": "One tea master made rock tea from 16 different bushes for a 2023 study. Five of them were modern ones bred from Huang Dan, Rui Xiang and Jin Mu Dan among them. Compared two by two, most of the scent compounds that differed were stronger in Rui Xiang than in its four relatives, though one of them, Huang Guan Yin, had more scent in all. Tasters scored Rui Xiang high for both flowers and fruit.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "One tea master made rock tea from 16 different bushes for a 2023 study. Five of them were modern ones bred from Huang Dan, Rui Xiang and Jin Mu Dan among them. Compared two by two, most of the scent compounds that differed were stronger in Rui Xiang than in its four relatives, though one of them, Huang Guan Yin, held more scent in all. Tasters scored Rui Xiang high for both flowers and fruit.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": [
+          "EVIDENCE-D34E1BFAEF4C615B3311C954",
+          "EVIDENCE-E2B6EBC211FE9ABA4E7DFE03",
+          "EVIDENCE-2B1C9736B88A0C5A3133C032"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "One tea master made rock tea from 16 different bushes for a 2023 study. Five of them were modern ones bred from Huang Dan, Rui Xiang and Jin Mu Dan among them. Compared two by two, most of the scent compounds that differed were stronger in Rui Xiang than in its four relatives, though one of them, Huang Guan Yin, had more scent in all. Tasters scored Rui Xiang high for both flowers and fruit.",
+        "approvedAt": "2026-12-29",
+        "reason": "Wording corrected against the sources after a separate reader, 2026-12-29.",
+        "evidenceIds": [
+          "EVIDENCE-D34E1BFAEF4C615B3311C954",
+          "EVIDENCE-E2B6EBC211FE9ABA4E7DFE03",
+          "EVIDENCE-2B1C9736B88A0C5A3133C032"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rui-xiang:definition",
+    "pageId": "rui-xiang",
+    "sectionKey": "definition",
+    "label": "Easy to grow, easy to like",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rui-xiang"
+    },
+    "terms": [
+      {
+        "original": "瑞香",
+        "pinyin": "ruì xiāng",
+        "gloss": "fragrance of good fortune"
+      }
+    ],
+    "rev": 1,
+    "scope": "What sets the plant apart",
+    "text": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What sets the plant apart",
+        "text": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "rui-xiang:story",
+    "pageId": "rui-xiang",
+    "sectionKey": "story",
+    "label": "The scent that woke a monk",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rui-xiang"
+    },
+    "terms": [
+      {
+        "original": "瑞香",
+        "pinyin": "ruì xiāng",
+        "gloss": "fragrance of good fortune"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story, told as a story, and who bred the plant",
+    "text": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The name story, told as a story, and who bred the plant",
+        "text": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:definition",
+    "pageId": "ruicaokui",
+    "sectionKey": "definition",
+    "label": "What Ruicaokui is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瑞草魁",
+        "pinyin": "rui cao kui",
+        "gloss": "chief of auspicious plants"
+      },
+      {
+        "original": "鸦山",
+        "pinyin": "Ya shan",
+        "gloss": "Crow Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named tea and its county",
+    "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
+    "sourceIds": [
+      "wiki-langxi-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named tea and its county",
+        "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County cited; mountain, look and name in four of five places",
+        "evidenceIds": [
+          "EVIDENCE-BBE79A71CBB6E2E5424E0004"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:making",
+    "pageId": "ruicaokui",
+    "sectionKey": "making",
+    "label": "The tea today",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "地理标志",
+        "pinyin": "dili biaozhi",
+        "gloss": "geographical indication"
+      }
+    ],
+    "rev": 1,
+    "scope": "Present day tea and its protected status",
+    "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Present day tea and its protected status",
+        "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on three independent places in the note, none opened by the researcher; plain facts only",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ruicaokui:name-history",
+    "pageId": "ruicaokui",
+    "sectionKey": "name-history",
+    "label": "A name borrowed from a poem",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "横纹茶",
+        "pinyin": "heng wen cha",
+        "gloss": "cross marked tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of the name; the link to the poem is unproven",
+    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
+    "sourceIds": [
+      "wiki-langxi-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of the name; the link to the poem is unproven",
+        "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute claim cited and given as the county's; doubt over the poem stated once",
+        "evidenceIds": [
+          "EVIDENCE-A83DC9CF63FF5295A0BCF354"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ruicaokui:old-record",
     "pageId": "ruicaokui",
     "sectionKey": "old-record",
@@ -709,270 +975,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-AEDB9F86CC043681D5AA7735",
           "EVIDENCE-5A42B40D3004267C273C17CB",
           "EVIDENCE-D7706B13A0199430490E0D3A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sanjiang:buyang-story",
-    "pageId": "sanjiang",
-    "sectionKey": "buyang-story",
-    "label": "The village no one would marry into",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "sanjiang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布央",
-        "pinyin": "bùyāng",
-        "gloss": "Buyang"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the 1970s there was a song about Buyang. If you have a daughter, it went, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare. No money, no grain, and in the end you go begging somewhere else.\n\nIn 1988 a person in Buyang lived on about 150 yuan a year. By then the village had begun to cut a road, clear the waste ground and plant tea. Thirty years later it was more than 15,000 yuan a head, and there were about 250 hectares of tea where the bare slopes had been.\n\nThe children of the first planters opened the gardens to visitors, and nearly a third of the village put money into guesthouses. Now people pay to come and see Buyang when the clouds lie below it in the morning.",
-    "sourceIds": [
-      "peoples-daily-buyang-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the 1970s there was a song about Buyang. If you have a daughter, it went, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare. No money, no grain, and in the end you go begging somewhere else.\n\nIn 1988 a person in Buyang lived on about 150 yuan a year. By then the village had begun to cut a road, clear the waste ground and plant tea. Thirty years later it was more than 15,000 yuan a head, and there were about 250 hectares of tea where the bare slopes had been.\n\nThe children of the first planters opened the gardens to visitors, and nearly a third of the village put money into guesthouses. Now people pay to come and see Buyang when the clouds lie below it in the morning.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-CDACE4BB022247023FC384E3",
-          "EVIDENCE-4EFC189549EAA767E98791C3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sanjiang:oil-tea-home",
-    "pageId": "sanjiang",
-    "sectionKey": "oil-tea-home",
-    "label": "What Sanjiang drinks at home",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "sanjiang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sanjiang:where-it-is",
-    "pageId": "sanjiang",
-    "sectionKey": "where-it-is",
-    "label": "Where Sanjiang is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "sanjiang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三江",
-        "pinyin": "sānjiāng",
-        "gloss": "three rivers"
-      },
-      {
-        "original": "侗",
-        "pinyin": "dòng",
-        "gloss": "the Dong people"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Sanjiang means three rivers. It is a Dong county in the far north of Guangxi, where it meets Hunan and Guizhou, a place of wooden villages, drum towers and covered bridges built without nails.\n\nWinter is short, and the tea wakes up early. In some years the first green tea is ready in February, a week or more ahead of the famous gardens further north, and that is what Sanjiang sells: the first taste of spring. It is small, green and brisk.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Sanjiang means three rivers. It is a Dong county in the far north of Guangxi, where it meets Hunan and Guizhou, a place of wooden villages, drum towers and covered bridges built without nails.\n\nWinter is short, and the tea wakes up early. In some years the first green tea is ready in February, a week or more ahead of the famous gardens further north, and that is what Sanjiang sells: the first taste of spring. It is small, green and brisk.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "se-zhong:definition",
-    "pageId": "se-zhong",
-    "sectionKey": "definition",
-    "label": "Everything that isn’t Tie Guan Yin",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi",
-        "fujian"
-      ],
-      "name_any": [
-        "se zhong",
-        "sezhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "色种",
-        "pinyin": "sè zhǒng",
-        "gloss": "assorted kinds"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Se zhong means something like assorted kinds. In the 1950s the tea trade sorted the oolong of Anxi into three heaps. One was Tie Guan Yin. One was Oolong, from the bush of that name. Everything else went into the third, and that was Se Zhong. There are more than fifty kinds of bush in Anxi, so it was a big heap.\n\nThe best known are Ben Shan, Mao Xie, Huang Jin Gui and Mei Zhan. A tea sold as Se Zhong is usually a blend. It is rolled into tight balls like Tie Guan Yin, and most of it is lighter.",
-    "sourceIds": [
-      "jianshu-se-zhong-2020",
-      "netease-anxi-four-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Se zhong means something like assorted kinds. In the 1950s the tea trade sorted the oolong of Anxi into three heaps. One was Tie Guan Yin. One was Oolong, from the bush of that name. Everything else went into the third, and that was Se Zhong. There are more than fifty kinds of bush in Anxi, so it was a big heap.\n\nThe best known are Ben Shan, Mao Xie, Huang Jin Gui and Mei Zhan. A tea sold as Se Zhong is usually a blend. It is rolled into tight balls like Tie Guan Yin, and most of it is lighter.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-B4E4464F2F07F9EC33869C3A",
-          "EVIDENCE-14F90CEF3F2C6DE257189D62"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "se-zhong:in-its-place",
-    "pageId": "se-zhong",
-    "sectionKey": "in-its-place",
-    "label": "Sold under a better name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi",
-        "fujian"
-      ],
-      "name_any": [
-        "se zhong",
-        "sezhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
-    "sourceIds": [
-      "jianshu-se-zhong-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-1E21431C89562E1DEFE80D58"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "se-zhong:singapore-story",
-    "pageId": "se-zhong",
-    "sectionKey": "singapore-story",
-    "label": "The tea the overseas Chinese drank",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi",
-        "fujian"
-      ],
-      "name_any": [
-        "se zhong",
-        "sezhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白新春",
-        "pinyin": "bái xīnchūn",
-        "gloss": "Pek Sin Choon"
-      },
-      {
-        "original": "侨销茶",
-        "pinyin": "qiáo xiāo chá",
-        "gloss": "tea for the Chinese overseas"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
-    "sourceIds": [
-      "mindu-overseas-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-01A97B0FDA844595BD1BB728",
-          "EVIDENCE-642B7191D66FBCF44D29FC49"
         ]
       }
     ],

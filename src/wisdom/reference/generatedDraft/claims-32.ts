@@ -5,6 +5,131 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huangshan:maofeng",
+    "pageId": "huangshan",
+    "sectionKey": "maofeng",
+    "label": "Maofeng, the downy peak",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛峰",
+        "pinyin": "maofeng",
+        "gloss": "fur peak"
+      },
+      {
+        "original": "谢正安",
+        "pinyin": "Xie Zhengan",
+        "gloss": "a Huizhou tea merchant"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangshan Maofeng and its history",
+    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Huangshan Maofeng and its history",
+        "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Merchant, year and village on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-646B8D89A65B083EEF1E1AD2",
+          "EVIDENCE-E80E0A08400881A67BF74E37"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:seed-why",
+    "pageId": "huangshan",
+    "sectionKey": "seed-why",
+    "label": "Why no two old bushes match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic variety of Huangshan landraces",
+    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic variety of Huangshan landraces",
+        "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; same numbers as the live Qimen bush page",
+        "evidenceIds": [
+          "EVIDENCE-E2087499FC7395C14B67CB95",
+          "EVIDENCE-88F36BB1DD4730BFE21BA12A",
+          "EVIDENCE-784F3ED4096B6DEB91C77E87",
+          "EVIDENCE-DEA2EEF2D1694846DA84C15C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:village-making",
+    "pageId": "huangshan",
+    "sectionKey": "village-making",
+    "label": "How a village does it",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One village account of hand making",
+    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One village account of hand making",
+        "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
+        "evidenceIds": [
+          "EVIDENCE-05D73E50102B1C27566725AD",
+          "EVIDENCE-ED48EEC913ED097111F7860D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huangshan:where-it-is",
     "pageId": "huangshan",
     "sectionKey": "where-it-is",
@@ -828,134 +953,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened: 23 markers, 392 samples, three groups",
         "evidenceIds": [
           "EVIDENCE-74E54CE907E55BACE5679B0A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "india:where-it-is",
-    "pageId": "india",
-    "sectionKey": "where-it-is",
-    "label": "Where India's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "States and regions that grow tea",
-    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "States and regions that grow tea",
-        "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: States and Tea Board read in the history article",
-        "evidenceIds": [
-          "EVIDENCE-7634D4D96DC15BBEC1D2DF05"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "insect-tea:definition",
-    "pageId": "insect-tea",
-    "sectionKey": "definition",
-    "label": "Yes, it is droppings",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "insect-tea"
-    },
-    "terms": [
-      {
-        "original": "虫茶",
-        "pinyin": "chóng chá",
-        "gloss": "insect tea"
-      },
-      {
-        "original": "虫屎茶",
-        "pinyin": "chóng shǐ chá",
-        "gloss": "insect shit tea"
-      },
-      {
-        "original": "龙珠茶",
-        "pinyin": "lóngzhū chá",
-        "gloss": "dragon pearl tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
-    "sourceIds": [
-      "insect-tea-hawk-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-0E08A42FD816484AF8FE5C16"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "insect-tea:liubao",
-    "pageId": "insect-tea",
-    "sectionKey": "liubao",
-    "label": "The one that is really tea",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "insect-tea"
-    },
-    "terms": [
-      {
-        "original": "六堡虫屎茶",
-        "pinyin": "liùbǎo chóng shǐ chá",
-        "gloss": "Liubao insect shit tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
-    "sourceIds": [
-      "liubao-insect-tea-2024",
-      "sina-lao-cha-po-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-5D4C6D11DCC90B0D016D2051",
-          "EVIDENCE-D7DC034336F5EEFF5E7F5E00"
         ]
       }
     ],

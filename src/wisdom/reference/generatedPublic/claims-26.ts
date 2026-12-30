@@ -326,6 +326,79 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "kukicha:definition",
+    "pageId": "kukicha",
+    "sectionKey": "definition",
+    "label": "The tea made of stems",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "kukicha",
+        "bocha",
+        "karigane",
+        "shiraore"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雁ヶ音",
+        "pinyin": "karigane",
+        "gloss": "stems from gyokuro"
+      },
+      {
+        "original": "棒茶",
+        "pinyin": "bōcha",
+        "gloss": "stick tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "When sencha, gyokuro or matcha is made, the stems are sorted out. Kukicha is those stems. It’s light, a little nutty and a little creamy. The stems from gyokuro have a name of their own, karigane. In Kyushu they’re called shiraore.\n\nAnother name for stem tea is bōcha, stick tea. In Kaga, on the west coast, people roast it until it’s brown.",
+    "sourceIds": [
+      "wikipedia-kukicha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kukicha:emperor-story",
+    "pageId": "kukicha",
+    "sectionKey": "emperor-story",
+    "label": "Stems for the emperor",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "kukicha",
+        "bocha",
+        "karigane",
+        "shiraore"
+      ]
+    },
+    "terms": [
+      {
+        "original": "加賀棒茶",
+        "pinyin": "kaga bōcha",
+        "gloss": "Kaga stick tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Kukicha is made of tea stems, and in the town of Kaga roasted stems were always the cheap tea, the one you drank every day.\n\nIn 1983 Emperor Hirohito was coming to that part of Japan to plant trees. He was eighty-two, and he stayed away from strong drinks. The hotel asked a tea roaster in Kaga for the best roasted tea he could make.\n\nHe stayed with stems. But he took them from the first spring picking, all the way from Kagoshima, and worked out a new way of roasting just for them. The emperor liked it so much that he took some home to Tokyo.\n\nThe next year it went on sale. It was expensive for roasted stems, and for four years it sold badly. Then a magazine wrote about it, and in one month four hundred orders came in from all over Japan.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "kunlu-mountain:common-impressions",
     "pageId": "kunlu-mountain",
     "sectionKey": "common-impressions",
@@ -630,6 +703,68 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "kyobancha:complaints-story",
+    "pageId": "kyobancha",
+    "sectionKey": "complaints-story",
+    "label": "The green tea that smells of a campfire",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan",
+        "kyoto"
+      ],
+      "name_any": [
+        "kyobancha",
+        "kyo bancha",
+        "iribancha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Kyoto is famous for fine green tea and matcha. At home many people there drink something else. It’s brown, made of big flat leaves and twigs, and it smells like a campfire. That’s kyobancha.\n\nSome people say it smells of cigarettes. They order it because it’s an old Kyoto tea, open the bag at home and get a shock. One Kyoto shop says it even gets complaints.\n\nNothing has gone wrong. The smoke comes from the roasting. The leaves go over such a strong fire that they’re smoked in their own smoke.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "kyobancha:definition",
+    "pageId": "kyobancha",
+    "sectionKey": "definition",
+    "label": "The smoky tea of Kyoto kitchens",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan",
+        "kyoto"
+      ],
+      "name_any": [
+        "kyobancha",
+        "kyo bancha",
+        "iribancha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "番茶",
+        "pinyin": "bancha",
+        "gloss": "everyday tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Kyobancha is made from what’s left on the bush. When the young leaves have been picked for matcha and gyokuro, the big old ones are still there, and so are the twigs. They’re cut, steamed and dried, and then roasted over a strong fire. Nobody rolls them, so they stay flat, like leaves off the ground in autumn.\n\nIt’s one of many kinds of bancha, Japan’s everyday tea, picked after the finer leaves, from the same bushes. Some bancha is smoked, some roasted, some fermented for years.",
+    "sourceIds": [
+      "wikipedia-bancha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lahijan-tea:definition",
     "pageId": "lahijan-tea",
     "sectionKey": "definition",
@@ -821,134 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
     "sourceIds": [
       "vietnam-wild-ancient-teas-molecules-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:where-it-is",
-    "pageId": "lam-dong-province",
-    "sectionKey": "where-it-is",
-    "label": "Where Lam Dong is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, 2025 merger and the tea plateaus",
-    "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
-    "sourceIds": [
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:against-neighbours",
-    "pageId": "lao-man-e",
-    "sectionKey": "against-neighbours",
-    "label": "Beside Banzhang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Comparison with Lao Banzhang.",
-    "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitter-and-sweet",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitter-and-sweet",
-    "label": "Bitter tea and sweet tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶",
-        "pinyin": "ku cha",
-        "gloss": "bitter tea"
-      },
-      {
-        "original": "甜茶",
-        "pinyin": "tian cha",
-        "gloss": "sweet tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two local categories of old garden tea.",
-    "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitterness-why",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitterness-why",
-    "label": "What bitterness is made of",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶碱",
-        "pinyin": "kucha jian",
-        "gloss": "theacrine, the bitter tea alkaloid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-    "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:history",
-    "pageId": "lao-man-e",
-    "sectionKey": "history",
-    "label": "The village the others paid",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement and land relations.",
-    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
     ],
     "reviewState": "approved"
   }

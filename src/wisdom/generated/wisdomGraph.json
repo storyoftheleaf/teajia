@@ -1541,6 +1541,17 @@
       "growsIn": "shizuoka"
     },
     {
+      "id": "kukicha",
+      "label": "Kukicha",
+      "kind": "tea_type",
+      "cn": "茎茶",
+      "leaf": "green-needle",
+      "parent": "green",
+      "madeIn": [
+        "japan"
+      ]
+    },
+    {
       "id": "kunlu-mountain",
       "label": "Kunlu Mountain",
       "kind": "tea_area",
@@ -1554,6 +1565,17 @@
       "kind": "producer",
       "cn": "昆明茶厂",
       "leaf": "shou"
+    },
+    {
+      "id": "kyobancha",
+      "label": "Kyobancha",
+      "kind": "tea_type",
+      "cn": "京番茶",
+      "leaf": "oolong-dark",
+      "parent": "green",
+      "madeIn": [
+        "japan"
+      ]
     },
     {
       "id": "lahijan-tea",
@@ -2648,6 +2670,17 @@
       "parent": "west-lake-hangzhou"
     },
     {
+      "id": "shincha",
+      "label": "Shincha",
+      "kind": "tea_type",
+      "cn": "新茶",
+      "leaf": "green-needle",
+      "parent": "green",
+      "madeIn": [
+        "japan"
+      ]
+    },
+    {
       "id": "shizu-7132",
       "label": "Shizu-7132",
       "kind": "cultivar",
@@ -3024,6 +3057,17 @@
       "cn": "考卡山谷省",
       "leaf": "red",
       "country": "colombia"
+    },
+    {
+      "id": "wakocha",
+      "label": "Wakocha",
+      "kind": "tea_type",
+      "cn": "和紅茶",
+      "leaf": "red",
+      "parent": "red",
+      "madeIn": [
+        "japan"
+      ]
     },
     {
       "id": "wangong-and-bohetang",

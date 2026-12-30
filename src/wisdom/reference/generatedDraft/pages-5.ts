@@ -740,7 +740,8 @@ export const PART: readonly DraftReferencePage[] = [
       "japan-green-tea-compounds-2026",
       "wikipedia-en-tea-in-japan-2026",
       "wikipedia-en-yame-2026",
-      "wikipedia-gyokuro"
+      "wikipedia-gyokuro",
+      "wikipedia-yamecha"
     ],
     "sections": [
       {
@@ -748,6 +749,13 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Where Yame is",
         "sourceIds": [
           "wikipedia-en-yame-2026"
+        ]
+      },
+      {
+        "key": "yame-monk-story",
+        "label": "The hill that looked like Suzhou",
+        "sourceIds": [
+          "wikipedia-yamecha"
         ]
       },
       {

@@ -3,6 +3,58 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "guangdong:phoenix-dancong",
+    "pageId": "guangdong",
+    "sectionKey": "phoenix-dancong",
+    "label": "Phoenix Mountain and dancong",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰单丛",
+        "pinyin": "Fènghuáng dāncóng",
+        "gloss": "Phoenix single-bush oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Mountain oolong as Guangdong's best known tea; details left to the phoenix-mountain page",
+    "text": "The oolong of Phoenix Mountain, in Chaozhou in the east, is the province's best known tea. It is valued for its strong scent, floral or fruity depending on the bush, and for old trees that give each tea its own character. The mountain, its villages and its trees have their own page, so this page does not repeat them. On a label, Guangdong alone says very little, and the mountain or village name is what points to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:storage",
+    "pageId": "guangdong",
+    "sectionKey": "storage",
+    "label": "Hong Kong and Guangdong storage",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "香港仓",
+        "pinyin": "Xiānggǎng cāng",
+        "gloss": "Hong Kong storage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong and Guangzhou as named places of traditional pu'er storage; not a guarantee about any labelled tea",
+    "text": "Hong Kong and Guangzhou are the places the trade names when it talks about traditionally stored pu'er. Both are hot and humid, which ages tea faster and darker than a dry climate does. Old pu'er sat for decades in the storerooms of Hong Kong teahouses and restaurants, and the \"Hong Kong storage\" label grew out of that. Whether a given tea sold under that name was really kept in Hong Kong, and how damp it was, is not something the label settles. See the pu'er pages for what storage does to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "guangdong:trade-hub",
     "pageId": "guangdong",
     "sectionKey": "trade-hub",
@@ -896,43 +948,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Zi sun means purple shoots. About 1,250 years ago Lu Yu wrote that a purple leaf is better than a green one, and a shoot better than a bud. The tea is named after that. It grows on Guzhu mountain in Changxing, by the great lake Taihu, in the broken stones beside the streams, where the shoots come up fat and downy.\n\nIn Lu Yu’s day the leaf was steamed and pounded and pressed into cakes with a hole in the middle, so that they could be strung together. A string weighed about a pound. The Guzhu Zisun you can buy now is a loose green tea.",
     "sourceIds": [
       "sohu-guzhu-tribute-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guzhu-zisun:express-story",
-    "pageId": "guzhu-zisun",
-    "sectionKey": "express-story",
-    "label": "Ten days to the capital",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guzhu",
-        "changxing",
-        "huzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "zisun",
-        "zi sun",
-        "guzhu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "急程茶",
-        "pinyin": "jí chéng chá",
-        "gloss": "the tea in a hurry"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The first tea of the year had to be in the capital, Chang’an, by the Qingming festival, because the emperor offered it to his ancestors. It was four thousand li away. Riders took it in ten days, changing horses on the way, each packet sealed with white clay and a red stamp. People called it jicheng cha, the tea in a hurry. The rest could go slowly, by boat. At its height the court took more than eighteen thousand strings, and thirty thousand people worked on it.\n\nAround 840 a governor asked for three to five more days. He got them.",
-    "sourceIds": [
-      "huzhou-guzhu-governors-2022"
     ],
     "reviewState": "approved"
   }

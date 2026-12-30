@@ -766,6 +766,54 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "fukuoka-prefecture:yame-monk-story",
+    "pageId": "fukuoka-prefecture",
+    "sectionKey": "yame-monk-story",
+    "label": "The hill that looked like Suzhou",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "fukuoka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "栄林周瑞",
+        "pinyin": "eirin shuzui",
+        "gloss": "Eirin Shuzui"
+      },
+      {
+        "original": "霊巌寺",
+        "pinyin": "reiganji",
+        "gloss": "the temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A Japanese monk called Eirin Shuzui studied for years at a temple on Lingyan Mountain, outside Suzhou in China. When he came home he brought tea seeds with him.\n\nNear Yame he came to a hillside that looked just like the one he had left. He stopped there and built a temple, and he gave it the same name as the old one. The village headman, Matsuo Tarogoro, helped him pay for it. Eirin gave him the seeds and showed him how to make tea. Most people say that was in 1423. One account says 1406.\n\nThe temple is still there. On the eighty-eighth night of spring they offer the new tea there in his memory.\n\nIt didn’t always go well. In 1887 the United States stopped letting poor tea in, and some of Yame’s tea couldn’t be sold there any more. But from 2001 on its gyokuro was judged the best in Japan twelve years in a row. Then one from Uji beat it.",
+    "sourceIds": [
+      "wikipedia-yamecha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A Japanese monk called Eirin Shuzui studied for years at a temple on Lingyan Mountain, outside Suzhou in China. When he came home he brought tea seeds with him.\n\nNear Yame he came to a hillside that looked just like the one he had left. He stopped there and built a temple, and he gave it the same name as the old one. The village headman, Matsuo Tarogoro, helped him pay for it. Eirin gave him the seeds and showed him how to make tea. Most people say that was in 1423. One account says 1406.\n\nThe temple is still there. On the eighty-eighth night of spring they offer the new tea there in his memory.\n\nIt didn’t always go well. In 1887 the United States stopped letting poor tea in, and some of Yame’s tea couldn’t be sold there any more. But from 2001 on its gyokuro was judged the best in Japan twelve years in a row. Then one from Uji beat it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EC58731F2FAE6000067FCB23",
+          "EVIDENCE-CD41761AC1D2D37841D79786"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gaba:brewing",
     "pageId": "gaba",
     "sectionKey": "brewing",
@@ -912,54 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the GABA oolong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gaba:making",
-    "pageId": "gaba",
-    "sectionKey": "making",
-    "label": "How GABA oolong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [
-      {
-        "original": "厭氧",
-        "pinyin": "yànyǎng",
-        "gloss": "without oxygen"
-      }
-    ],
-    "rev": 2,
-    "scope": "GABA oolong process kit",
-    "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "GABA oolong process kit",
-        "text": "The fresh leaf is held for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long hold.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the GABA oolong kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "GABA oolong process kit",
-        "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the GABA oolong kit 2026-11-25; one word changed after approval (held to kept, hold to spell) because held is barred from public text",
         "evidenceIds": []
       }
     ],

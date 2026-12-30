@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "zhao-2025",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Substrate-Mediated Raw Material Grade Affects Sensory Quality, Chemical Composition, and Fungal Community of Fu Brick Tea",
+    "author": "Zhao et al.",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12785393"
+  },
+  {
+    "sourceId": "zhaoan-baxian-turning-2026",
+    "publisher": "Food Research International",
+    "publisherRoleLabel": "Original research",
+    "title": "Enhancement of flavor quality in Zhao'an Baxian oolong tea through enhanced turning-over process",
+    "author": "Hu Y et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42680357"
+  },
+  {
+    "sourceId": "zheng-2019-heterosis",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptome and Metabolite Profiling Reveal Novel Insights into Volatile Heterosis in the Tea Plant (Camellia sinensis)",
+    "author": "Yucheng Zheng et al.",
+    "publishedDate": "2019",
+    "url": "https://www.mdpi.com/1420-3049/24/18/3380"
+  },
+  {
+    "sourceId": "zheng-2021",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Dynamic changes in the bioactive components of Chachi mandarin peel under different harvesting and drying conditions",
+    "author": "Zheng Guodong",
+    "publishedDate": "2021-06",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/33222189/"
+  },
+  {
     "sourceId": "zheng-aroma-types-2024",
     "publisher": "Scientific Reports",
     "publisherRoleLabel": "Original research",
