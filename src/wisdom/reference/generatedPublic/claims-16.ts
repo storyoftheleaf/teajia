@@ -3,6 +3,117 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "gong-ting:reference-samples-2004-history",
+    "pageId": "gong-ting",
+    "sectionKey": "reference-samples-2004-history",
+    "label": "How two fine grades were compared",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
+    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
+    "sourceIds": [
+      "food-science-puer-reference-grades-2008"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gongjian:among-three-tips",
+    "pageId": "gongjian",
+    "sectionKey": "among-three-tips",
+    "label": "Where it sits among the three tips",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贡尖",
+        "pinyin": "gòngjiān",
+        "gloss": "tribute tip; the middle grade of the three Anhua tips"
+      },
+      {
+        "original": "天尖",
+        "pinyin": "tiānjiān",
+        "gloss": "heavenly tip, the finest of the three"
+      },
+      {
+        "original": "生尖",
+        "pinyin": "shēngjiān",
+        "gloss": "the coarsest of the three tips"
+      }
+    ],
+    "rev": 1,
+    "scope": "Gongjian",
+    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gongjian:definition",
+    "pageId": "gongjian",
+    "sectionKey": "definition",
+    "label": "What Gongjian means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian"
+    },
+    "terms": [
+      {
+        "original": "贡尖",
+        "pinyin": "gòngjiān",
+        "gloss": "tribute tip, a grade of basket dark tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Gongjian",
+    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gongjian:on-an-cha",
+    "pageId": "gongjian",
+    "sectionKey": "on-an-cha",
+    "label": "Gongjian on An Cha",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gongjian",
+      "origin_includes": [
+        "qimen"
+      ]
+    },
+    "terms": [
+      {
+        "original": "特贡",
+        "pinyin": "tègòng",
+        "gloss": "special tribute, the grade above Gongjian on An Cha"
+      },
+      {
+        "original": "毛尖",
+        "pinyin": "máojiān",
+        "gloss": "the plain grade below Gongjian on An Cha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Gongjian",
+    "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "greater-yiwu:common-character",
     "pageId": "greater-yiwu",
     "sectionKey": "common-character",
@@ -838,120 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Hong Kong and Guangzhou as named places of traditional pu'er storage; not a guarantee about any labelled tea",
     "text": "Hong Kong and Guangzhou are the places the trade names when it talks about traditionally stored pu'er. Both are hot and humid, which ages tea faster and darker than a dry climate does. Old pu'er sat for decades in the storerooms of Hong Kong teahouses and restaurants, and the \"Hong Kong storage\" label grew out of that. Whether a given tea sold under that name was really kept in Hong Kong, and how damp it was, is not something the label settles. See the pu'er pages for what storage does to the tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangdong:trade-hub",
-    "pageId": "guangdong",
-    "sectionKey": "trade-hub",
-    "label": "A trading province",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芳村",
-        "pinyin": "Fāngcūn",
-        "gloss": "Fangcun, tea market in Guangzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "Guangzhou and Fangcun as a tea trading centre; not a statement about where tea is grown",
-    "text": "Guangdong's weight in tea comes as much from its ports and markets as from its gardens. Guangzhou has been a gateway for tea leaving China, and its Fangcun market is described as the largest tea trading centre in the south, with thousands of shops and merchants from many provinces, Hong Kong and Taiwan. Pu'er in particular moves through Guangzhou, and for most of the last century its main buyers were in Hong Kong and Taiwan. A tea sold in Guangzhou is therefore not a tea grown in Guangdong.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangdong:where-it-is",
-    "pageId": "guangdong",
-    "sectionKey": "where-it-is",
-    "label": "Where Guangdong is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "广东",
-        "pinyin": "Guǎngdōng",
-        "gloss": "Guangdong"
-      },
-      {
-        "original": "广州",
-        "pinyin": "Guǎngzhōu",
-        "gloss": "Guangzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "Guangdong as a province: position, climate, where tea is grown",
-    "text": "Guangdong is a large province on the south coast of China, built around the Pearl River Delta. Its capital is Guangzhou, the old Canton, and Hong Kong and Macao sit beside it. The climate is hot and humid, with a rainy season and a drier one. Tea is grown mostly in the hills of the east and the north, away from the delta.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangdong:yingde-black",
-    "pageId": "guangdong",
-    "sectionKey": "yingde-black",
-    "label": "Yingde black tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangdong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "英德红茶",
-        "pinyin": "Yīngdé hóngchá",
-        "gloss": "Yingde black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yingde black tea only; not Guangdong's other teas",
-    "text": "Yingde, north of Guangzhou, makes the province's black tea. It is a young style by Chinese standards: machine production began in the late 1950s, and much of it has been sold abroad. Writers describe it as sweet, with a cocoa or chocolate note, and a malty, slightly peppery finish. It is not a mountain tea in the way Phoenix oolong is, and it should not be read as a fact about the province's other teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guangxi:hengzhou-jasmine",
-    "pageId": "guangxi",
-    "sectionKey": "hengzhou-jasmine",
-    "label": "Hengzhou jasmine tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "横州",
-        "pinyin": "Héngzhōu",
-        "gloss": "Hengzhou"
-      },
-      {
-        "original": "茉莉花茶",
-        "pinyin": "mòlìhuā chá",
-        "gloss": "jasmine tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hengzhou jasmine scenting and flower growing; not Guangxi's other teas",
-    "text": "The other tea Guangxi is known for is jasmine tea from Hengzhou, a county-level city. Hengzhou is described as the largest jasmine growing area in China, and a very large part of the country's jasmine flowers are picked there, which is why so much scented tea starts from its flowers. This is a scented tea of a different kind from Liu Bao, and the two share nothing but the province.",
     "sourceIds": [],
     "reviewState": "approved"
   }

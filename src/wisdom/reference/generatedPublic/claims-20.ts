@@ -3,6 +3,282 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "hualien-county:honey-red",
+    "pageId": "hualien-county",
+    "sectionKey": "honey-red",
+    "label": "Honey scented red tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蜜香紅茶",
+        "pinyin": "mi xiang hong cha",
+        "gloss": "honey aroma black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Honey aroma black tea of Wuhe",
+    "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
+    "sourceIds": [
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hualien-county:where-it-is",
+    "pageId": "hualien-county",
+    "sectionKey": "where-it-is",
+    "label": "The long east coast county",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "舞鶴",
+        "pinyin": "wu he",
+        "gloss": "the Wuhe terrace"
+      },
+      {
+        "original": "瑞穗",
+        "pinyin": "rui sui",
+        "gloss": "Ruisui township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hualien geography and the Wuhe terrace",
+    "text": "Hualien lies on Taiwan's east side, long and narrow between the Central Range and the Pacific, with the lower Coastal Range running down it as well. It is the largest county on the island and nearly all of it is mountain, with flat land on only about a tenth. Its main tea ground is the Wuhe terrace in Ruisui township, a raised flat between two rivers in the long valley between the ranges.",
+    "sourceIds": [
+      "wikipedia-zh-hualien",
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hualien-county:wuhe-history",
+    "pageId": "hualien-county",
+    "sectionKey": "wuhe-history",
+    "label": "A tea terrace from 1973",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "天鶴茶",
+        "pinyin": "tian he cha",
+        "gloss": "Tianhe tea, heavenly crane"
+      },
+      {
+        "original": "錢天鶴",
+        "pinyin": "qian tian he",
+        "gloss": "Qian Tianhe, a researcher"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuhe terrace tea history",
+    "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
+    "sourceIds": [
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-guan-yin:aroma",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "aroma",
+    "label": "What it does as rock tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      }
+    ],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-guan-yin:definition",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "definition",
+    "label": "A modern cross with an old family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "黄观音",
+        "pinyin": "huáng guānyīn",
+        "gloss": "yellow Guanyin"
+      },
+      {
+        "original": "茗科2号",
+        "pinyin": "míngkē èr hào",
+        "gloss": "Ming Ke No. 2, the breeding name"
+      },
+      {
+        "original": "黄棪",
+        "pinyin": "huáng dàn",
+        "gloss": "Huang Dan, also called Huang Jin Gui"
+      },
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "Tie Guan Yin, iron Guanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "The registered cultivar",
+    "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-guan-yin:heterosis-why",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "heterosis-why",
+    "label": "When a child outsmells its parents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "杂种优势",
+        "pinyin": "zázhǒng yōushì",
+        "gloss": "hybrid vigour"
+      },
+      {
+        "original": "金观音",
+        "pinyin": "jīn guānyīn",
+        "gloss": "Jin Guan Yin, golden Guanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar against its parents",
+    "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
+    "sourceIds": [
+      "zheng-2019-heterosis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-guan-yin:notice",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-guan-yin:parentage",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "parentage",
+    "label": "Mother and father",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "Tie Guan Yin, iron Guanyin"
+      },
+      {
+        "original": "黄棪",
+        "pinyin": "huáng dàn",
+        "gloss": "Huang Dan, also called Huang Jin Gui"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huáng jīn guì",
+        "gloss": "Huang Jin Gui, golden osmanthus"
+      },
+      {
+        "original": "金观音",
+        "pinyin": "jīn guānyīn",
+        "gloss": "Jin Guan Yin, golden Guanyin"
+      },
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "Jin Mu Dan, golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage of the cultivar",
+    "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "zheng-2019-heterosis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-guan-yin:plant",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and uses of the cultivar",
+    "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huang-jin-gui:aroma-why",
     "pageId": "huang-jin-gui",
     "sectionKey": "aroma-why",
@@ -689,273 +965,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-07-p3",
       "wikipedia-huangshan-maofeng-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan:seed-why",
-    "pageId": "huangshan",
-    "sectionKey": "seed-why",
-    "label": "Why no two old bushes match",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic variety of Huangshan landraces",
-    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan:village-making",
-    "pageId": "huangshan",
-    "sectionKey": "village-making",
-    "label": "How a village does it",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One village account of hand making",
-    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan:where-it-is",
-    "pageId": "huangshan",
-    "sectionKey": "where-it-is",
-    "label": "A mountain and a city",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The mountain and the wider city named after it",
-    "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "wikipedia-huangshan-maofeng-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangdacha:basket-story",
-    "pageId": "huoshan-huangdacha",
-    "sectionKey": "basket-story",
-    "label": "The men who trod the baskets",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "huoshan",
-        "jinzhai",
-        "yuexi",
-        "lu'an",
-        "anhui"
-      ],
-      "name_any": [
-        "huangdacha",
-        "huang da cha",
-        "big yellow",
-        "large yellow"
-      ]
-    },
-    "terms": [
-      {
-        "original": "踩簍子",
-        "pinyin": "cǎi lǒuzi",
-        "gloss": "treading the baskets"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A man who grew up in Yuexi in the 1960s wrote down how it was done. Everyone picked together in the morning and worked the pans together in the afternoon, stirring with a brush of bamboo twigs a metre long. One woman, whom he called little grandmother, wasn’t much good at the pan. She dried the leaf over charcoal, and she was always the last to get home.\n\nThen it was sold to the state supply co-op, where it lay heaped up in a hot room for days and turned yellow.\n\nThe last fire was the hard one. It was June or July. The charcoal was burning with a flame, and two men lifted a big basket with twelve kilos of tea in it on and off the fire, turning the tea every few seconds. Sometimes it began to smoke, and they had to be quick, because nobody wants tea that tastes of smoke. While it was still hot they trod it down into bamboo baskets with their feet. It was baking inside and baking outside, and their faces were black. By the end of the season each of them had lost more than five kilos.\n\nIn 1985 the county brought out a green tea that sold for far more. The co-op was being reorganised as well, and it stopped buying the yellow. Young people there, he says, don’t know what it is any more.",
-    "sourceIds": [
-      "anqing-evening-huangdacha-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangdacha:definition",
-    "pageId": "huoshan-huangdacha",
-    "sectionKey": "definition",
-    "label": "Enough stalk to pole a boat",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "huoshan",
-        "jinzhai",
-        "yuexi",
-        "lu'an",
-        "anhui"
-      ],
-      "name_any": [
-        "huangdacha",
-        "huang da cha",
-        "big yellow",
-        "large yellow"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黃大茶",
-        "pinyin": "huáng dà chá",
-        "gloss": "big yellow tea"
-      },
-      {
-        "original": "鍋巴香",
-        "pinyin": "guōbā xiāng",
-        "gloss": "the smell of rice crust"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most teas are proud of how small they are. This one is a bud with four or five leaves and the whole stalk, ten centimetres long or more. The people who grow it have a joke about it. The stalk can pole a boat, they say, and the leaf can wrap your salt.\n\nIt is a yellow tea from the Dabie Mountains in the west of Anhui, and the last fire is what makes it. The stalks go gold, the leaves go brown with a pale bloom on them, and everything snaps when you bend it. It smells of the crust at the bottom of the rice pot.",
-    "sourceIds": [
-      "anqing-evening-huangdacha-2023",
-      "tea-society-yellow-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangdacha:laiwu-story",
-    "pageId": "huoshan-huangdacha",
-    "sectionKey": "laiwu-story",
-    "label": "“What tea is this?”",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "huoshan",
-        "jinzhai",
-        "yuexi",
-        "lu'an",
-        "anhui"
-      ],
-      "name_any": [
-        "huangdacha",
-        "huang da cha",
-        "big yellow",
-        "large yellow"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老乾烘",
-        "pinyin": "lǎo gān hōng",
-        "gloss": "old dry roast"
-      },
-      {
-        "original": "呂清梅",
-        "pinyin": "lǚ qīngméi",
-        "gloss": "Lü Qingmei"
-      },
-      {
-        "original": "煎餅",
-        "pinyin": "jiānbing",
-        "gloss": "thin griddle pancakes"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Many of the people who drank it lived far away, in Shandong. At the end of the Qing the Shandong merchants came down to buy it in the hill towns themselves. At home it was the tea for people who sweated at their work and ate salty food. When a family made its thin pancakes on the griddle, a clay jar stood beside it with a handful of the big leaves in, and they drank it when the pancakes were done.\n\nIn Laiwu they tell of a merchant named Lü Qingmei, two hundred years ago. One year he was bringing his tea north and it rained, day after day, and the damp got into the bales. So he put it all back over charcoal, a fire with no flame, and roasted it again and again until it came out brown and smelling of toast.\n\nHis customers liked it better than what he usually sold. What tea is this? they asked. He said the first thing that came into his head: old dry roast.\n\nLao gan hong is still what they drink in Laiwu. Later the Laiwu merchants took their way of roasting back to the mountains in Anhui and had it done there.",
-    "sourceIds": [
-      "sohu-lao-gan-hong-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangya:cousin",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "cousin",
-    "label": "Not the large leaf yellow",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄大茶",
-        "pinyin": "huang da cha",
-        "gloss": "large yellow tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Huangya against Huangdacha",
-    "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
-    "sourceIds": [
-      "zhai-twelve-yellow-teas-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangya:definition",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "definition",
-    "label": "Huoshan's yellow sprout",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雀舌",
-        "pinyin": "que she",
-        "gloss": "sparrow's tongue"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, picking and shape",
-    "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
-    "sourceIds": [
-      "wiki-huoshan-zh",
-      "wikipedia-huoshan-huangya-en"
     ],
     "reviewState": "approved"
   }

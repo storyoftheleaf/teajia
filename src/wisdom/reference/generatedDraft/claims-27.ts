@@ -5,6 +5,99 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "gushu:why-valued",
+    "pageId": "gushu",
+    "sectionKey": "why-valued",
+    "label": "Why the trade values it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gushu"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
+    "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
+        "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: low yield and the fuller, longer cup are in agreed point 5 (4 of 5 sources), and the cup is put as what drinkers describe, which matches the open dispute over whether the chemistry really differs. Tying price to the cup and to scarcity is common trade knowledge. It answers why people care (rule 1), avoids data-only numbers (rule 2), is clear without being thin (rule 3), has no em-dashes or superlatives, and speaks only of the grade.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guzhu-zisun:definition",
+    "pageId": "guzhu-zisun",
+    "sectionKey": "definition",
+    "label": "Purple is better than green",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guzhu",
+        "changxing",
+        "huzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "zisun",
+        "zi sun",
+        "guzhu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紫筍",
+        "pinyin": "zǐ sǔn",
+        "gloss": "purple shoots"
+      },
+      {
+        "original": "顧渚",
+        "pinyin": "gùzhǔ",
+        "gloss": "Guzhu, the mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Zi sun means purple shoots. About 1,250 years ago Lu Yu wrote that a purple leaf is better than a green one, and a shoot better than a bud. The tea is named after that. It grows on Guzhu mountain in Changxing, by the great lake Taihu, in the broken stones beside the streams, where the shoots come up fat and downy.\n\nIn Lu Yu’s day the leaf was steamed and pounded and pressed into cakes with a hole in the middle, so that they could be strung together. A string weighed about a pound. The Guzhu Zisun you can buy now is a loose green tea.",
+    "sourceIds": [
+      "sohu-guzhu-tribute-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Zi sun means purple shoots. About 1,250 years ago Lu Yu wrote that a purple leaf is better than a green one, and a shoot better than a bud. The tea is named after that. It grows on Guzhu mountain in Changxing, by the great lake Taihu, in the broken stones beside the streams, where the shoots come up fat and downy.\n\nIn Lu Yu’s day the leaf was steamed and pounded and pressed into cakes with a hole in the middle, so that they could be strung together. A string weighed about a pound. The Guzhu Zisun you can buy now is a loose green tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-61A70ED478A591C5395F94A1",
+          "EVIDENCE-D7F0651B7E6895412DEFAE51"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "guzhu-zisun:express-story",
     "pageId": "guzhu-zisun",
     "sectionKey": "express-story",
@@ -418,6 +511,213 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "hadong-tea:belly-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "belly-story",
+    "label": "“It wets my belly”",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "眞鑑",
+        "pinyin": "jingam",
+        "gloss": "Jingam"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
+    "sourceIds": [
+      "liu-mingshan-korea-tea-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-86AF72008FF4094458CD1BF7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:definition",
+    "pageId": "hadong-tea",
+    "sectionKey": "definition",
+    "label": "Korea’s half-wild tea valley",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "河東",
+        "pinyin": "hadong",
+        "gloss": "Hadong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "liu-mingshan-korea-tea-2021",
+      "peoples-daily-tea-landscapes-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-30FF824E9D9C21B568F749E3",
+          "EVIDENCE-E7B3329A692AC403E8CA5C16",
+          "EVIDENCE-F4688E62FD218201741096DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:infant-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "infant-story",
+    "label": "Tea like a baby’s milk",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孺茶",
+        "pinyin": "yucha",
+        "gloss": "infant’s tea"
+      },
+      {
+        "original": "李奎報",
+        "pinyin": "yi gyubo",
+        "gloss": "Yi Gyubo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
+    "sourceIds": [
+      "netease-yi-kyubo-2024",
+      "sina-jeonnam-tea-2013"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-8D06B9E32AF451E900558CF8",
+          "EVIDENCE-884ACA6DB55CCF8CDC3AA7EE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hadong-tea:left-alone-story",
+    "pageId": "hadong-tea",
+    "sectionKey": "left-alone-story",
+    "label": "Left alone for three hundred years",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "korea",
+        "south korea",
+        "hadong"
+      ],
+      "name_any": [
+        "hadong",
+        "hwagae",
+        "jirisan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
+    "sourceIds": [
+      "hadong-chloroplast-2024",
+      "peoples-daily-tea-landscapes-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-AD831ACB081E7487CF3EA29C",
+          "EVIDENCE-C998FBDA95F3E2ECB04DD357"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hai-di-lao-zhen:definition",
     "pageId": "hai-di-lao-zhen",
     "sectionKey": "definition",
@@ -668,308 +968,5 @@ export const PART: readonly DraftClaim[] = [
       }
     ],
     "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:lahu-story",
-    "pageId": "hekai",
-    "sectionKey": "lahu-story",
-    "label": "The people who came out of a gourd",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "厄莎",
-        "pinyin": "èshā",
-        "gloss": "Esha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lahu tradition, told as theirs.",
-    "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lahu tradition, told as theirs.",
-        "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-D3B63D2483F03274AB10FE99",
-          "EVIDENCE-D620AD9AAB518C5DA1640ACC",
-          "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens",
-    "label": "A forest you can walk into",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼弄",
-        "pinyin": "Manlong",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼迈",
-        "pinyin": "Manmai",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼囡",
-        "pinyin": "Mannan",
-        "gloss": "a Lahu settlement with old gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea area and its villages.",
-    "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The old tea area and its villages.",
-        "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Area and settlements checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-BD75E28AFF74045AB60E8B4A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens-why",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens-why",
-    "label": "What separates old garden leaf from terrace leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ancient garden against terrace samples, Yunnan wide.",
-    "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-    "sourceIds": [
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ancient garden against terrace samples, Yunnan wide.",
-        "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sample counts and theanine figures checked in the open paper.",
-        "evidenceIds": [
-          "EVIDENCE-C7783FA49FB190B61EA03BBF",
-          "EVIDENCE-30DDA06E28729E8104F63EAB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:people",
-    "pageId": "hekai",
-    "sectionKey": "people",
-    "label": "The Lahu and an older planting",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "拉祜",
-        "pinyin": "Lahu",
-        "gloss": "a mountain people of southwest Yunnan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Planting history and Lahu tea.",
-    "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Planting history and Lahu tea.",
-        "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources read and the wording follows them.",
-        "evidenceIds": [
-          "EVIDENCE-1A74A89C13C7856054872C33",
-          "EVIDENCE-B7A9B52EBDD2552F242420C8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:umbrella-trees",
-    "pageId": "hekai",
-    "sectionKey": "umbrella-trees",
-    "label": "Trees shaped by their pickers",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The form of Hekai's old trees.",
-    "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The form of Hekai's old trees.",
-        "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
-        "evidenceIds": [
-          "EVIDENCE-7A244E736BB93994C21395D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:where-it-is",
-    "pageId": "hekai",
-    "sectionKey": "where-it-is",
-    "label": "Where Hekai is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贺开",
-        "pinyin": "Hekai",
-        "gloss": "said to mean the source of water"
-      },
-      {
-        "original": "勐混",
-        "pinyin": "Menghun",
-        "gloss": "the town below the mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and administration of Hekai.",
-    "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and administration of Hekai.",
-        "text": "Hekai is a tea mountain southeast of Menghun town, with Pasha to the east and Bulang to the south, on the same range as Lao Banzhang. The road from Menghun toward the Banzhang villages reaches it first. Its name is said to mean the source of water. There is no village called Hekai: the name belongs to a village committee that gathers nine villages, six of them Lahu, two Dai and one Hani.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All of it checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-744B158254C884B30FAE42C9",
-          "EVIDENCE-A5FC15688301CAB9E22AE284"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hengfengyuan:golden-bull",
-    "pageId": "hengfengyuan",
-    "sectionKey": "golden-bull",
-    "label": "Golden Bull is a separate mark",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "name_any": [
-        "hengfengyuan",
-        "heng feng yuan"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金牛",
-        "pinyin": "jīnniú",
-        "gloss": "golden bull"
-      }
-    ],
-    "rev": 1,
-    "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
-    "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One line only: no place read links Golden Bull to Hengfengyuan; the link is the tea's title.",
-        "text": "Golden Bull is covered on its own page. None of the places read for this page name Golden Bull together with Hengfengyuan, so the link between them rests on the title of the tea alone.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "draft"
   }
 ];

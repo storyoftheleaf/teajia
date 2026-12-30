@@ -3,6 +3,356 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "japan:history",
+    "pageId": "japan",
+    "sectionKey": "history",
+    "label": "How tea came to Japan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永谷宗円",
+        "pinyin": "Nagatani Soen",
+        "gloss": "the Uji grower credited with the sencha method"
+      }
+    ],
+    "rev": 1,
+    "scope": "Early history of tea in Japan",
+    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-history-of-tea-in-japan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "japan:known-for",
+    "pageId": "japan",
+    "sectionKey": "known-for",
+    "label": "What Japan is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "steamed and rolled green leaf"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "shaded leaf dried flat, ground into matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Japanese tea types in general",
+    "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "japan:plants-why",
+    "pageId": "japan",
+    "sectionKey": "plants-why",
+    "label": "Why Uji and Shizuoka differ in their old bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "seed-grown local tea, not a named cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of Japanese seed-grown tea",
+    "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "yabukita-snp-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "japan:where-it-is",
+    "pageId": "japan",
+    "sectionKey": "where-it-is",
+    "label": "Where Japan's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea geography of Japan",
+    "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jasmine-tea:definition",
+    "pageId": "jasmine-tea",
+    "sectionKey": "definition",
+    "label": "Tea that has slept with flowers",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "茉莉花茶",
+        "pinyin": "mo li hua cha",
+        "gloss": "jasmine flower tea"
+      },
+      {
+        "original": "香片",
+        "pinyin": "xiang pian",
+        "gloss": "fragrant slices, a northern name"
+      }
+    ],
+    "rev": 1,
+    "scope": "What it is, its base teas and names",
+    "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea.",
+    "sourceIds": [
+      "wikipedia-en-jasmine-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jasmine-tea:history",
+    "pageId": "jasmine-tea",
+    "sectionKey": "history",
+    "label": "From a sealed jar to Fuzhou",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "福州",
+        "pinyin": "Fuzhou",
+        "gloss": "capital of Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Arrival of the plant, Ming recipe, Qing spread, listings",
+    "text": "Jasmine is a southern plant, believed to have reached China by way of India. A sixteenth century Ming tea manual lists it among the flowers to layer with tea, starting from three parts tea to one of blossom, picked before fully open. Jasmine tea became widespread only under the Qing, and Fuzhou grew into its great centre. The city's jasmine and tea system was named a Globally Important Agricultural Heritage System in 2014. Its scenting craft is part of the Chinese tea making traditions that UNESCO listed in 2022.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p21",
+      "jasmine-rounds-2023",
+      "wikipedia-en-jasmine-tea-2026",
+      "wikipedia-zh-jasmine-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jasmine-tea:night-why",
+    "pageId": "jasmine-tea",
+    "sectionKey": "night-why",
+    "label": "Why the work is done at night",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "含苞",
+        "pinyin": "han bao",
+        "gloss": "still in bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Flower opening and emission in one jasmine cultivar",
+    "text": "A jasmine flower opens once, usually between 6 and 8 in the evening, and lasts less than a day. Pickers gather closed buds in daylight and judge which will open that same night. A bud that has opened already is no use, and neither is one that never opens. A 2017 study in Fujian's most planted jasmine shows why. Closed buds gave off very little. As the petals began to move, linalool, a fresh floral compound also found in tea, jumped more than tenfold. Then, with the flower open, alpha farnesene and benzyl acetate reached their height, and by the time the petals faded all three had dropped. The scent is made as the flower opens and is not stored in the bud, so the tea has to be waiting when it happens.",
+    "sourceIds": [
+      "jasmine-stages-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jasmine-tea:notice",
+    "pageId": "jasmine-tea",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the kind",
+    "text": "In jasmine tea people often notice the scent before the first sip, then a soft, sweet finish under the flowers. A few dry petals are sometimes left in the leaf, and they say little about how well a tea was scented.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jasmine-tea:rounds",
+    "pageId": "jasmine-tea",
+    "sectionKey": "rounds",
+    "label": "Round after round",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "窨制",
+        "pinyin": "yin zhi",
+        "gloss": "scenting"
+      },
+      {
+        "original": "窨次",
+        "pinyin": "yin ci",
+        "gloss": "number of scenting rounds"
+      },
+      {
+        "original": "提花",
+        "pinyin": "ti hua",
+        "gloss": "the last, undried scenting round"
+      }
+    ],
+    "rev": 1,
+    "scope": "Layering, drying, repeated scenting and the final round",
+    "text": "Spring tea waits for the summer flowers. Leaf and blossom are laid together for about 12 hours, the spent flowers are sifted out, and the leaf is dried again before the next round with fresh flowers. A last, lighter round of 4 to 6 hours, called tihua, is left undried. A 2023 study in Fuzhou found the scent grew fresher, stronger, purer and longer lasting with each round. The biggest gain came in the first two, with smaller gains in the third and fourth, and tihua did most for freshness.",
+    "sourceIds": [
+      "jasmine-rounds-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jasmine-tea:two-homes",
+    "pageId": "jasmine-tea",
+    "sectionKey": "two-homes",
+    "label": "Fuzhou and Hengzhou",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jasmine-tea"
+    },
+    "terms": [
+      {
+        "original": "横州",
+        "pinyin": "Hengzhou",
+        "gloss": "city in Guangxi, formerly Heng County"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two centres and where base tea comes from",
+    "text": "Fuzhou lies in a river basin ringed by mountains, with jasmine planted near the rivers and tea on the slopes above. Most jasmine tea is now made farther southwest, in Hengzhou in Guangxi, which Chinese Wikipedia credits with about 80 percent of China's output. Hengzhou grows the flowers on a large scale and also scents tea brought in from other regions, so the garden that grew the leaf and the town that scented it can be far apart.",
+    "sourceIds": [
+      "hengzhou-zhwiki",
+      "wikipedia-en-jasmine-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jia-ji:blue-seal",
+    "pageId": "jia-ji",
+    "sectionKey": "blue-seal",
+    "label": "Grade A and B on early cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jia-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "grades on Blue Seal and Red Seal cakes",
+    "text": "The clearest case is the Blue Seal family of raw pu'er cakes of the 1950s, some printed grade A and some grade B. Buyers' prejudice between the two caused trouble, so the grades were stamped over with a dark blue block and the cakes sold mixed. Chen Zhitong, a long student of these cakes, finds little difference between them in the cup. Red Seal is another matter: the few cakes marked grade A he reads as blended with more buds. The same two words can mean almost nothing on one wrapper and something real on another.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jia-ji:definition",
+    "pageId": "jia-ji",
+    "sectionKey": "definition",
+    "label": "What the words mean",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jia-ji"
+    },
+    "terms": [
+      {
+        "original": "甲级",
+        "pinyin": "jia ji",
+        "gloss": "grade A"
+      },
+      {
+        "original": "乙级",
+        "pinyin": "yi ji",
+        "gloss": "grade B, a different word from the yi ji that means first grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "meaning and use of the word",
+    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jia-ji:tuo",
+    "pageId": "jia-ji",
+    "sectionKey": "tuo",
+    "label": "On the tuo from Xiaguan",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "jia-ji"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Xiaguan Jia Ji tuocha",
+    "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jian-ou-city-fujian:beiyuan-history",
     "pageId": "jian-ou-city-fujian",
     "sectionKey": "beiyuan-history",
@@ -604,352 +954,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The picking takes the single bud before any leaf opens, in early spring, from the small leaved bushes of the Tongmu mountains. It takes tens of thousands of buds, each nipped by hand, to make 500 grams of finished tea, which explains much of the price. The buds are withered, rolled gently enough to stay whole, oxidised and dried at modest heat. The related Yin Jun Mei, silver steed eyebrow, takes a bud with one leaf.",
     "sourceIds": [
       "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:common-impressions",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Unsmoked bud style",
-    "text": "People often notice a honeyed, floral and fruity smell, sometimes sweet potato or longan, a thick, sweet, smooth cup with very little bitterness, a golden orange to amber liquor, and small buds standing whole in the spent leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:definition",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "definition",
-    "label": "What Jin Jun Mei is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金骏眉",
-        "pinyin": "jin jun mei",
-        "gloss": "golden steed eyebrow"
-      },
-      {
-        "original": "芽头",
-        "pinyin": "ya tou",
-        "gloss": "single buds"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its home",
-    "text": "Jin Jun Mei is a red tea made of buds alone, first made in Tongmu in the Wuyi mountains of Fujian, the home of Zhengshan Xiaozhong. The name is usually rendered golden steed eyebrow, and the eyebrow is the small curved shape, which Chinese tea names often borrow. The dry leaf is fine, twisted and mixed black and gold. It is made the Lapsang way without pine smoke, so its sweetness comes from the leaf and the oxidation.",
-    "sourceIds": [
-      "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:history",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "history",
-    "label": "One yuan more for a kilo",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江元勋",
-        "pinyin": "Jiang Yuanxun",
-        "gloss": "Tongmu tea maker"
-      },
-      {
-        "original": "梁骏德",
-        "pinyin": "Liang Junde",
-        "gloss": "tea maker credited with the first batches"
-      }
-    ],
-    "rev": 2,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "In 1997 Jiang Yuanxun ran the village tea factory in Tongmu. He asked the export company to pay one yuan more for a kilo of tea, 23 instead of 22. They refused, and he resigned. The next year he opened his own factory, and found out how hard red tea was to sell. People were letting their fresh leaf go to be made into rock tea, the oolong of the Wuyi cliffs. He tried that too, and in 2001 he had 25 tons of it unsold in his warehouse and no money for wages.\n\nHe still had the red tea his family had made for generations. In 2005 guests from Beijing suggested making it from buds alone. He and his team worked it out that year, with the maker Liang Junde credited for the first batches, and they left out the pine smoke. It sold at prices red tea had not seen at home, and bud red teas were soon made in many other provinces.",
-    "sourceIds": [
-      "sanlian-tongmu-red-2014",
-      "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:name-ruling",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "name-ruling",
-    "label": "When a brand became a kind of tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "通用名称",
-        "pinyin": "tongyong mingcheng",
-        "gloss": "generic name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chinese trademark history",
-    "text": "Two Tongmu companies applied to register the name as a trademark in 2007, and others in the village argued that it belonged to all of them. The trademark office refused in 2009 on the ground that it was the name of a kind of red tea, and in December 2013 the Beijing High People's Court ruled it a generic name that cannot be registered. So the words on a packet describe a style. They do not show that the tea came from Tongmu or from buds picked there.",
-    "sourceIds": [
-      "wiki-jinjunmei-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-mu-dan:aroma",
-    "pageId": "jin-mu-dan",
-    "sectionKey": "aroma",
-    "label": "Flowers and fruit over the roast",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-mu-dan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-mu-dan:definition",
-    "pageId": "jin-mu-dan",
-    "sectionKey": "definition",
-    "label": "A glossy leaf with a purple bud",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-mu-dan"
-    },
-    "terms": [
-      {
-        "original": "金牡丹",
-        "pinyin": "jīn mǔdān",
-        "gloss": "golden peony"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the leaf looks",
-    "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-mu-dan:story",
-    "pageId": "jin-mu-dan",
-    "sectionKey": "story",
-    "label": "The flower that refused an empress",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-mu-dan"
-    },
-    "terms": [
-      {
-        "original": "金牡丹",
-        "pinyin": "jīn mǔdān",
-        "gloss": "golden peony"
-      }
-    ],
-    "rev": 1,
-    "scope": "The legend of the peony, told as a legend, and how the plant was bred",
-    "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:definition",
-    "pageId": "jin-xuan",
-    "sectionKey": "definition",
-    "label": "What Jin Xuan is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [
-      {
-        "original": "金萱",
-        "pinyin": "jin xuan",
-        "gloss": "golden daylily, a woman's name"
-      },
-      {
-        "original": "台茶12号",
-        "pinyin": "tai cha shi er hao",
-        "gloss": "Taiwan Tea No. 12"
-      },
-      {
-        "original": "吴振铎",
-        "pinyin": "Wu Zhenduo",
-        "gloss": "the breeder"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and name",
-    "text": "Jin Xuan is TTES 12, a small-leaf cultivar bred by Taiwan's national tea station and named in 1981. The breeder Wu Zhenduo named it after his grandmother; xuan is the daylily. Growers still call it number 27, from its trial code 2027. In a 2011 estimate it was the second most planted tea in Taiwan, after Qing Xin.",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "hu-tea-germplasm-2014",
-      "wikipedia-wu-zhenduo"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:made-into",
-    "pageId": "jin-xuan",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Most Jin Xuan becomes rolled, lightly oxidised oolong, from low gardens such as Ming Jian in Nantou up into the high mountain country. It is also made into Wenshan Baozhong, Dong Ding and red oolong. Farmers keep it for its yield and its ease in the garden as much as for its scent.",
-    "sourceIds": [
-      "hung-taiwan-native-teas-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:milk",
-    "pageId": "jin-xuan",
-    "sectionKey": "milk",
-    "label": "The milk note",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [
-      {
-        "original": "奶香",
-        "pinyin": "nai xiang",
-        "gloss": "milk fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The milky aroma and flavoured imitations",
-    "text": "The note people look for in Jin Xuan is a soft, creamy, milky scent, clear in some teas and faint in others. It belongs to the leaf, and no milk goes near it. In the unflavoured tea it is only a subtle hint in the aftertaste. Teas with milk flavouring added are also sold as milk oolong, and their scent is louder. Which compounds carry the natural note is not settled.",
-    "sourceIds": [
-      "global-tea-hut-2015-03-p3",
-      "wikipedia-jin-xuan-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:notice",
-    "pageId": "jin-xuan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of light Jin Xuan oolong",
-    "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-xuan:parentage-why",
-    "pageId": "jin-xuan",
-    "sectionKey": "parentage-why",
-    "label": "A grandchild of Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jin-xuan"
-    },
-    "terms": [
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard-stem red heart, the father"
-      },
-      {
-        "original": "黄柑",
-        "pinyin": "huang gan",
-        "gloss": "an old Taiwan strain, a grandparent"
-      },
-      {
-        "original": "台农8号",
-        "pinyin": "tai nong ba hao",
-        "gloss": "the mother line"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding record and DNA grouping",
-    "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
     ],
     "reviewState": "approved"
   }

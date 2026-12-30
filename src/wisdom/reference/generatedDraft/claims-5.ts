@@ -220,6 +220,42 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "assam:maniram-story",
+    "pageId": "assam",
+    "sectionKey": "maniram-story",
+    "label": "The man who showed them the tea, and was hanged",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "It was Maniram Dewan who told Robert Bruce to go and see the Singpho chief. He was an Assamese nobleman, and for years he worked with the British.\n\nIn 1839 the new tea company in Assam gave him a job, at two hundred rupees a month. He learned the business. Then he left and planted two gardens of his own. No Indian had grown tea to sell in Assam before him, and the European planters didn’t like it. In 1851 a British officer called Holroyd took away everything the government had given him, over a quarrel about a garden. There were 185 people in his family.\n\nHe wrote to a judge in Calcutta. The people of Assam, he said, had been brought to “the most abject and hopeless state of misery”. He asked for their old kings back. The judge called him clever but not to be trusted.\n\nIn 1857 soldiers rose against the British all over the north of India. Maniram was in Calcutta. He sent letters home in code, carried by men dressed up as holy beggars, and told the prince to join in.\n\nThe letters were caught. The man who tried him was Holroyd. Maniram was hanged in public on 26 February 1858.\n\nWorkers in the tea gardens went on strike. His gardens were sold at auction to an Englishman. People in Assam made songs about him.",
+    "sourceIds": [
+      "wikipedia-maniram-dewan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "It was Maniram Dewan who told Robert Bruce to go and see the Singpho chief. He was an Assamese nobleman, and for years he worked with the British.\n\nIn 1839 the new tea company in Assam gave him a job, at two hundred rupees a month. He learned the business. Then he left and planted two gardens of his own. No Indian had grown tea to sell in Assam before him, and the European planters didn’t like it. In 1851 a British officer called Holroyd took away everything the government had given him, over a quarrel about a garden. There were 185 people in his family.\n\nHe wrote to a judge in Calcutta. The people of Assam, he said, had been brought to “the most abject and hopeless state of misery”. He asked for their old kings back. The judge called him clever but not to be trusted.\n\nIn 1857 soldiers rose against the British all over the north of India. Maniram was in Calcutta. He sent letters home in code, carried by men dressed up as holy beggars, and told the prince to join in.\n\nThe letters were caught. The man who tried him was Holroyd. Maniram was hanged in public on 26 February 1858.\n\nWorkers in the tea gardens went on strike. His gardens were sold at auction to an Englishman. People in Assam made songs about him.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-BA3791E17EF0E10369095219",
+          "EVIDENCE-90ABCCBB9EFD997A1F388829",
+          "EVIDENCE-FB394C479A24CF18ED4A087F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "assam:mixing",
     "pageId": "assam",
     "sectionKey": "mixing",
@@ -925,50 +961,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each note is in the opened entry; matches live white page",
         "evidenceIds": [
           "EVIDENCE-4107EADDB82FB04F522D5AC1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:picking",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "picking",
-    "label": "A short window",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Plucking time, weather and withering",
-    "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Plucking time, weather and withering",
-        "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every step stated in the opened entry, which cites two Chinese tea reference books",
-        "evidenceIds": [
-          "EVIDENCE-FDE1CF10B352396098C1CF36"
         ]
       }
     ],

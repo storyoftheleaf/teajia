@@ -3,6 +3,273 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huangshan:seed-why",
+    "pageId": "huangshan",
+    "sectionKey": "seed-why",
+    "label": "Why no two old bushes match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic variety of Huangshan landraces",
+    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:village-making",
+    "pageId": "huangshan",
+    "sectionKey": "village-making",
+    "label": "How a village does it",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One village account of hand making",
+    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:where-it-is",
+    "pageId": "huangshan",
+    "sectionKey": "where-it-is",
+    "label": "A mountain and a city",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The mountain and the wider city named after it",
+    "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huoshan-huangdacha:basket-story",
+    "pageId": "huoshan-huangdacha",
+    "sectionKey": "basket-story",
+    "label": "The men who trod the baskets",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "huoshan",
+        "jinzhai",
+        "yuexi",
+        "lu'an",
+        "anhui"
+      ],
+      "name_any": [
+        "huangdacha",
+        "huang da cha",
+        "big yellow",
+        "large yellow"
+      ]
+    },
+    "terms": [
+      {
+        "original": "踩簍子",
+        "pinyin": "cǎi lǒuzi",
+        "gloss": "treading the baskets"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man who grew up in Yuexi in the 1960s wrote down how it was done. Everyone picked together in the morning and worked the pans together in the afternoon, stirring with a brush of bamboo twigs a metre long. One woman, whom he called little grandmother, wasn’t much good at the pan. She dried the leaf over charcoal, and she was always the last to get home.\n\nThen it was sold to the state supply co-op, where it lay heaped up in a hot room for days and turned yellow.\n\nThe last fire was the hard one. It was June or July. The charcoal was burning with a flame, and two men lifted a big basket with twelve kilos of tea in it on and off the fire, turning the tea every few seconds. Sometimes it began to smoke, and they had to be quick, because nobody wants tea that tastes of smoke. While it was still hot they trod it down into bamboo baskets with their feet. It was baking inside and baking outside, and their faces were black. By the end of the season each of them had lost more than five kilos.\n\nIn 1985 the county brought out a green tea that sold for far more. The co-op was being reorganised as well, and it stopped buying the yellow. Young people there, he says, don’t know what it is any more.",
+    "sourceIds": [
+      "anqing-evening-huangdacha-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huoshan-huangdacha:definition",
+    "pageId": "huoshan-huangdacha",
+    "sectionKey": "definition",
+    "label": "Enough stalk to pole a boat",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "huoshan",
+        "jinzhai",
+        "yuexi",
+        "lu'an",
+        "anhui"
+      ],
+      "name_any": [
+        "huangdacha",
+        "huang da cha",
+        "big yellow",
+        "large yellow"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黃大茶",
+        "pinyin": "huáng dà chá",
+        "gloss": "big yellow tea"
+      },
+      {
+        "original": "鍋巴香",
+        "pinyin": "guōbā xiāng",
+        "gloss": "the smell of rice crust"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Most teas are proud of how small they are. This one is a bud with four or five leaves and the whole stalk, ten centimetres long or more. The people who grow it have a joke about it. The stalk can pole a boat, they say, and the leaf can wrap your salt.\n\nIt is a yellow tea from the Dabie Mountains in the west of Anhui, and the last fire is what makes it. The stalks go gold, the leaves go brown with a pale bloom on them, and everything snaps when you bend it. It smells of the crust at the bottom of the rice pot.",
+    "sourceIds": [
+      "anqing-evening-huangdacha-2023",
+      "tea-society-yellow-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huoshan-huangdacha:laiwu-story",
+    "pageId": "huoshan-huangdacha",
+    "sectionKey": "laiwu-story",
+    "label": "“What tea is this?”",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "huoshan",
+        "jinzhai",
+        "yuexi",
+        "lu'an",
+        "anhui"
+      ],
+      "name_any": [
+        "huangdacha",
+        "huang da cha",
+        "big yellow",
+        "large yellow"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老乾烘",
+        "pinyin": "lǎo gān hōng",
+        "gloss": "old dry roast"
+      },
+      {
+        "original": "呂清梅",
+        "pinyin": "lǚ qīngméi",
+        "gloss": "Lü Qingmei"
+      },
+      {
+        "original": "煎餅",
+        "pinyin": "jiānbing",
+        "gloss": "thin griddle pancakes"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Many of the people who drank it lived far away, in Shandong. At the end of the Qing the Shandong merchants came down to buy it in the hill towns themselves. At home it was the tea for people who sweated at their work and ate salty food. When a family made its thin pancakes on the griddle, a clay jar stood beside it with a handful of the big leaves in, and they drank it when the pancakes were done.\n\nIn Laiwu they tell of a merchant named Lü Qingmei, two hundred years ago. One year he was bringing his tea north and it rained, day after day, and the damp got into the bales. So he put it all back over charcoal, a fire with no flame, and roasted it again and again until it came out brown and smelling of toast.\n\nHis customers liked it better than what he usually sold. What tea is this? they asked. He said the first thing that came into his head: old dry roast.\n\nLao gan hong is still what they drink in Laiwu. Later the Laiwu merchants took their way of roasting back to the mountains in Anhui and had it done there.",
+    "sourceIds": [
+      "sohu-lao-gan-hong-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huoshan-huangya:cousin",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "cousin",
+    "label": "Not the large leaf yellow",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄大茶",
+        "pinyin": "huang da cha",
+        "gloss": "large yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangya against Huangdacha",
+    "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
+    "sourceIds": [
+      "zhai-twelve-yellow-teas-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huoshan-huangya:definition",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "definition",
+    "label": "Huoshan's yellow sprout",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雀舌",
+        "pinyin": "que she",
+        "gloss": "sparrow's tongue"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity, picking and shape",
+    "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
+    "sourceIds": [
+      "wiki-huoshan-zh",
+      "wikipedia-huoshan-huangya-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huoshan-huangya:history",
     "pageId": "huoshan-huangya",
     "sectionKey": "history",
@@ -185,6 +452,94 @@ export const PART: readonly PublicClaim[] = [
     "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
     "sourceIds": [
       "wiki-huqiu-town-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ilam-tea:border-story",
+    "pageId": "ilam-tea",
+    "sectionKey": "border-story",
+    "label": "Tea that became Darjeeling",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "nepal",
+        "ilam"
+      ],
+      "name_any": [
+        "ilam",
+        "nepal",
+        "nepali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For more than a hundred years Ilam had tea gardens and no factory. The leaf was taken over the border and sold in Darjeeling. The bushes there were getting old, and the factories were glad to have it.\n\nSo some of what people drank as Darjeeling had grown in Nepal, and hardly anyone had heard of Ilam. It got its first factory in 1978.",
+    "sourceIds": [
+      "wikipedia-nepali-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ilam-tea:definition",
+    "pageId": "ilam-tea",
+    "sectionKey": "definition",
+    "label": "The other side of the hill from Darjeeling",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "nepal",
+        "ilam"
+      ],
+      "name_any": [
+        "ilam",
+        "nepal",
+        "nepali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ilam is in the east of Nepal, just over the border from Darjeeling, and the tea is a close relative. The first garden was planted at about 1,400 to 1,500 meters. The first picking starts at the end of March, light and delicate, with a yellow-green cup. The second, from May, is stronger. In the rains it turns dark and full. The autumn one tastes of musk.",
+    "sourceIds": [
+      "wikipedia-nepali-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ilam-tea:son-in-law-story",
+    "pageId": "ilam-tea",
+    "sectionKey": "son-in-law-story",
+    "label": "A cup of tea everywhere he went",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "nepal",
+        "ilam"
+      ],
+      "name_any": [
+        "ilam",
+        "nepal",
+        "nepali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Around 1873 Gajraj Singh Thapa went over to Darjeeling for a visit. He governed the east of Nepal, and he was married to the prime minister’s eldest daughter. Everywhere he went, somebody gave him a cup of tea. He liked it. He liked the look of the young bushes, too.\n\nHe went home and planted two gardens of his own, Ilam and Soktim. Those were the first in Nepal. Another account puts it ten years earlier.\n\nA signpost in Ilam tells it a little differently. It says that the first plants were a present from China to his father-in-law, the prime minister.",
+    "sourceIds": [
+      "wikipedia-gajraj-thapa",
+      "wikipedia-nepali-tea"
     ],
     "reviewState": "approved"
   },
@@ -592,356 +947,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "japan-dark-tea-bacteria-2026"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:history",
-    "pageId": "japan",
-    "sectionKey": "history",
-    "label": "How tea came to Japan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "the Uji grower credited with the sencha method"
-      }
-    ],
-    "rev": 1,
-    "scope": "Early history of tea in Japan",
-    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-en-history-of-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:known-for",
-    "pageId": "japan",
-    "sectionKey": "known-for",
-    "label": "What Japan is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "煎茶",
-        "pinyin": "sencha",
-        "gloss": "steamed and rolled green leaf"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Japanese tea types in general",
-    "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:plants-why",
-    "pageId": "japan",
-    "sectionKey": "plants-why",
-    "label": "Why Uji and Shizuoka differ in their old bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "seed-grown local tea, not a named cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of Japanese seed-grown tea",
-    "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:where-it-is",
-    "pageId": "japan",
-    "sectionKey": "where-it-is",
-    "label": "Where Japan's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea geography of Japan",
-    "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:definition",
-    "pageId": "jasmine-tea",
-    "sectionKey": "definition",
-    "label": "Tea that has slept with flowers",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "茉莉花茶",
-        "pinyin": "mo li hua cha",
-        "gloss": "jasmine flower tea"
-      },
-      {
-        "original": "香片",
-        "pinyin": "xiang pian",
-        "gloss": "fragrant slices, a northern name"
-      }
-    ],
-    "rev": 1,
-    "scope": "What it is, its base teas and names",
-    "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea.",
-    "sourceIds": [
-      "wikipedia-en-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:history",
-    "pageId": "jasmine-tea",
-    "sectionKey": "history",
-    "label": "From a sealed jar to Fuzhou",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "福州",
-        "pinyin": "Fuzhou",
-        "gloss": "capital of Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of the plant, Ming recipe, Qing spread, listings",
-    "text": "Jasmine is a southern plant, believed to have reached China by way of India. A sixteenth century Ming tea manual lists it among the flowers to layer with tea, starting from three parts tea to one of blossom, picked before fully open. Jasmine tea became widespread only under the Qing, and Fuzhou grew into its great centre. The city's jasmine and tea system was named a Globally Important Agricultural Heritage System in 2014. Its scenting craft is part of the Chinese tea making traditions that UNESCO listed in 2022.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "jasmine-rounds-2023",
-      "wikipedia-en-jasmine-tea-2026",
-      "wikipedia-zh-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:night-why",
-    "pageId": "jasmine-tea",
-    "sectionKey": "night-why",
-    "label": "Why the work is done at night",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "含苞",
-        "pinyin": "han bao",
-        "gloss": "still in bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Flower opening and emission in one jasmine cultivar",
-    "text": "A jasmine flower opens once, usually between 6 and 8 in the evening, and lasts less than a day. Pickers gather closed buds in daylight and judge which will open that same night. A bud that has opened already is no use, and neither is one that never opens. A 2017 study in Fujian's most planted jasmine shows why. Closed buds gave off very little. As the petals began to move, linalool, a fresh floral compound also found in tea, jumped more than tenfold. Then, with the flower open, alpha farnesene and benzyl acetate reached their height, and by the time the petals faded all three had dropped. The scent is made as the flower opens and is not stored in the bud, so the tea has to be waiting when it happens.",
-    "sourceIds": [
-      "jasmine-stages-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:notice",
-    "pageId": "jasmine-tea",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In jasmine tea people often notice the scent before the first sip, then a soft, sweet finish under the flowers. A few dry petals are sometimes left in the leaf, and they say little about how well a tea was scented.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:rounds",
-    "pageId": "jasmine-tea",
-    "sectionKey": "rounds",
-    "label": "Round after round",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting"
-      },
-      {
-        "original": "窨次",
-        "pinyin": "yin ci",
-        "gloss": "number of scenting rounds"
-      },
-      {
-        "original": "提花",
-        "pinyin": "ti hua",
-        "gloss": "the last, undried scenting round"
-      }
-    ],
-    "rev": 1,
-    "scope": "Layering, drying, repeated scenting and the final round",
-    "text": "Spring tea waits for the summer flowers. Leaf and blossom are laid together for about 12 hours, the spent flowers are sifted out, and the leaf is dried again before the next round with fresh flowers. A last, lighter round of 4 to 6 hours, called tihua, is left undried. A 2023 study in Fuzhou found the scent grew fresher, stronger, purer and longer lasting with each round. The biggest gain came in the first two, with smaller gains in the third and fourth, and tihua did most for freshness.",
-    "sourceIds": [
-      "jasmine-rounds-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:two-homes",
-    "pageId": "jasmine-tea",
-    "sectionKey": "two-homes",
-    "label": "Fuzhou and Hengzhou",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "横州",
-        "pinyin": "Hengzhou",
-        "gloss": "city in Guangxi, formerly Heng County"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two centres and where base tea comes from",
-    "text": "Fuzhou lies in a river basin ringed by mountains, with jasmine planted near the rivers and tea on the slopes above. Most jasmine tea is now made farther southwest, in Hengzhou in Guangxi, which Chinese Wikipedia credits with about 80 percent of China's output. Hengzhou grows the flowers on a large scale and also scents tea brought in from other regions, so the garden that grew the leaf and the town that scented it can be far apart.",
-    "sourceIds": [
-      "hengzhou-zhwiki",
-      "wikipedia-en-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jia-ji:blue-seal",
-    "pageId": "jia-ji",
-    "sectionKey": "blue-seal",
-    "label": "Grade A and B on early cakes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "grades on Blue Seal and Red Seal cakes",
-    "text": "The clearest case is the Blue Seal family of raw pu'er cakes of the 1950s, some printed grade A and some grade B. Buyers' prejudice between the two caused trouble, so the grades were stamped over with a dark blue block and the cakes sold mixed. Chen Zhitong, a long student of these cakes, finds little difference between them in the cup. Red Seal is another matter: the few cakes marked grade A he reads as blended with more buds. The same two words can mean almost nothing on one wrapper and something real on another.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p43",
-      "global-tea-hut-2018-12-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jia-ji:definition",
-    "pageId": "jia-ji",
-    "sectionKey": "definition",
-    "label": "What the words mean",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [
-      {
-        "original": "甲级",
-        "pinyin": "jia ji",
-        "gloss": "grade A"
-      },
-      {
-        "original": "乙级",
-        "pinyin": "yi ji",
-        "gloss": "grade B, a different word from the yi ji that means first grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "meaning and use of the word",
-    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jia-ji:tuo",
-    "pageId": "jia-ji",
-    "sectionKey": "tuo",
-    "label": "On the tuo from Xiaguan",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Xiaguan Jia Ji tuocha",
-    "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

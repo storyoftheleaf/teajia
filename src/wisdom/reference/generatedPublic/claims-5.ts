@@ -3,6 +3,45 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bailin-gongfu:leaf-gone-red-story",
+    "pageId": "bailin-gongfu",
+    "sectionKey": "leaf-gone-red-story",
+    "label": "A bad batch",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fuding"
+      ],
+      "name_any": [
+        "bailin",
+        "bai lin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "袁子卿",
+        "pinyin": "yuán zǐqīng",
+        "gloss": "Yuan Ziqing"
+      },
+      {
+        "original": "合茂智",
+        "pinyin": "hé mào zhì",
+        "gloss": "He Mao Zhi, the tea house"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Red tea in Bailin used to be made from small old bushes. It changed early in the twentieth century.\n\nThe story they tell is about Yuan Ziqing, a tea merchant in Bailin whose tea was struggling against Keemun. One day he met a man on the road with a load of picked leaf meant for white tea. It had been carried too far in the heat and had started to go red. Nobody wanted it. Yuan bought the lot, cheap, took it home and finished it as red tea.\n\nIt was better than what he had been making on purpose. So he used the white tea bush from then on, only the youngest leaf.\n\nThe man on the road may just be a good story. The bush is not. A family named Chen in the next town, Diantou, had begun making red tea from it, and the tea house He Mao Zhi, which people say was Yuan’s, made it famous.",
+    "sourceIds": [
+      "sohu-bailin-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bailin-gongfu:white-tea-town",
     "pageId": "bailin-gongfu",
     "sectionKey": "white-tea-town",
@@ -888,46 +927,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The accounts do not agree on the date or the hand. One has a farmer planting the cuttings in the 1970s. Others credit the Wuyi tea researcher Yao Yueming and place his work anywhere from the 1950s to the 1980s. The larger question is open too: some treat the bush as Da Hong Pao under another name, and others as a variety of its own that only shares the history.",
     "sourceIds": [
       "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "beigang-maojian:definition",
-    "pageId": "beigang-maojian",
-    "sectionKey": "definition",
-    "label": "The leaf that is patted till it sweats",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "origin_includes": [
-        "yueyang",
-        "beigang",
-        "hunan"
-      ],
-      "name_any": [
-        "beigang",
-        "bei gang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北港",
-        "pinyin": "běigǎng",
-        "gloss": "north harbor"
-      },
-      {
-        "original": "拍汗",
-        "pinyin": "pāi hàn",
-        "gloss": "patting till it sweats"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
-    "sourceIds": [
-      "sohu-hunan-small-yellow-2023"
     ],
     "reviewState": "approved"
   }

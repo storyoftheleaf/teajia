@@ -5,6 +5,416 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nantou",
+    "slug": "nantou",
+    "kind": "major_region",
+    "label": "Nantou",
+    "visibility": "public",
+    "nativeName": "南投",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nantou is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Nantou tea",
+        "sourceIds": []
+      },
+      {
+        "key": "altitude-bands",
+        "label": "Low, middle and high Nantou",
+        "sourceIds": []
+      },
+      {
+        "key": "lugu-dong-ding",
+        "label": "Lugu and Dong Ding",
+        "sourceIds": []
+      },
+      {
+        "key": "shan-lin-xi",
+        "label": "Shan Lin Xi",
+        "sourceIds": []
+      },
+      {
+        "key": "ren-ai-and-lishan",
+        "label": "Ren'ai Township and Lishan",
+        "sourceIds": []
+      },
+      {
+        "key": "sun-moon-lake",
+        "label": "Sun Moon Lake and Yuchi",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "nara-prefecture",
+    "slug": "nara-prefecture",
+    "kind": "tea_area",
+    "label": "Nara",
+    "visibility": "public",
+    "nativeName": "奈良県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p03",
+      "global-tea-hut-2020-07-p29",
+      "japan-ssr-parentage-2021",
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nara tea grows",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03"
+        ]
+      },
+      {
+        "key": "slow-spring",
+        "label": "A slower spring",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03",
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "old-customs",
+        "label": "Old ties to temple and household",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "yamatomidori",
+        "label": "Yamatomidori, Nara's bush",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nilgiri-tea",
+    "slug": "nilgiri-tea",
+    "kind": "tea_type",
+    "label": "Nilgiri tea",
+    "visibility": "public",
+    "nativeName": "尼爾吉里茶",
+    "parentId": "red",
+    "madeIn": [
+      "india"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-chindians",
+      "wikipedia-naduvattam",
+      "wikipedia-nilgiri-tea",
+      "wikipedia-nilgiris-district"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red tea from the hills of the far south",
+        "sourceIds": [
+          "wikipedia-nilgiri-tea"
+        ]
+      },
+      {
+        "key": "prisoners-story",
+        "label": "Twelve prisoners on a stormy night",
+        "sourceIds": [
+          "wikipedia-chindians",
+          "wikipedia-naduvattam",
+          "wikipedia-nilgiris-district"
+        ]
+      },
+      {
+        "key": "moscow-story",
+        "label": "Tea for Moscow",
+        "sourceIds": [
+          "wikipedia-nilgiri-tea"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ninghong",
+    "slug": "ninghong",
+    "kind": "tea_type",
+    "label": "Ninghong",
+    "visibility": "public",
+    "nativeName": "宁红",
+    "parentId": "red",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "netease-ninghong-2026",
+      "xunyang-evening-xiushui-2013"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ninghong is",
+        "sourceIds": [
+          "netease-ninghong-2026"
+        ]
+      },
+      {
+        "key": "prince-story",
+        "label": "The firewood seller and the prince",
+        "sourceIds": [
+          "xunyang-evening-xiushui-2013"
+        ]
+      },
+      {
+        "key": "chest-story",
+        "label": "Nobody opens a chest yet",
+        "sourceIds": [
+          "xunyang-evening-xiushui-2013"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nishio-city-aichi",
+    "slug": "nishio-city-aichi",
+    "kind": "tea_area",
+    "label": "Nishio",
+    "visibility": "public",
+    "nativeName": "西尾市",
+    "parentId": "japan",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-nishio-2026",
+      "wikipedia-tencha-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nishio is",
+        "sourceIds": [
+          "wikipedia-en-nishio-2026"
+        ]
+      },
+      {
+        "key": "matcha",
+        "label": "A matcha town",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-en-nishio-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "tencha-why",
+        "label": "Why the leaf is left flat",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "global-tea-hut-2020-07-p29",
+          "wikipedia-tencha-en"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "northern-vietnam-highlands",
+    "slug": "northern-vietnam-highlands",
+    "kind": "major_region",
+    "label": "Northern Vietnam highlands",
+    "visibility": "public",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49",
+      "wikipedia-ha-giang-2026",
+      "wikipedia-lao-cai-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where the northern highlands are",
+        "sourceIds": [
+          "wikipedia-ha-giang-2026",
+          "wikipedia-lao-cai-2026"
+        ]
+      },
+      {
+        "key": "old-trees",
+        "label": "Shan Tuyet old trees",
+        "sourceIds": []
+      },
+      {
+        "key": "suoi-giang-story",
+        "label": "The trees at Suoi Giang",
+        "sourceIds": []
+      },
+      {
+        "key": "beside-yunnan",
+        "label": "Why it is set beside Yunnan",
+        "sourceIds": [
+          "global-tea-hut-2017-11-p49"
+        ]
+      },
+      {
+        "key": "ripe-tea",
+        "label": "Ripe tea from the highlands",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "The pu'er name on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "oil-tea",
+    "slug": "oil-tea",
+    "kind": "leaf_grade",
+    "label": "Oil tea",
+    "visibility": "public",
+    "nativeName": "油茶",
+    "classOf": "own",
+    "leaf": "green",
+    "sourceIds": [
+      "economic-daily-sanjiang-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea you eat",
+        "sourceIds": []
+      },
+      {
+        "key": "one-chopstick",
+        "label": "One chopstick",
+        "sourceIds": []
+      },
+      {
+        "key": "gongcheng",
+        "label": "The hammer in the pan",
+        "sourceIds": []
+      },
+      {
+        "key": "other-oil-tea",
+        "label": "The other oil tea",
+        "sourceIds": [
+          "economic-daily-sanjiang-2020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oku-yutaka",
+    "slug": "oku-yutaka",
+    "kind": "cultivar",
+    "label": "Oku Yutaka",
+    "visibility": "public",
+    "nativeName": "おくゆたか",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Oku Yutaka is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "An early mother, a late child",
+        "sourceIds": []
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "okuhikari",
+    "slug": "okuhikari",
+    "kind": "cultivar",
+    "label": "Okuhikari",
+    "visibility": "public",
+    "nativeName": "おくひかり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Okuhikari is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "A Japanese mother, a Chinese father",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "In the garden",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "okumidori",
+    "slug": "okumidori",
+    "kind": "cultivar",
+    "label": "Okumidori",
+    "visibility": "public",
+    "nativeName": "おくみどり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Okumidori is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father on paper",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "old-tea-stems",
     "slug": "old-tea-stems",
     "kind": "leaf_grade",
@@ -378,6 +788,42 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "phalap",
+    "slug": "phalap",
+    "kind": "tea_type",
+    "label": "Phalap",
+    "visibility": "public",
+    "nativeName": "景頗竹筒茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "wikipedia-assam",
+      "wikipedia-singpho"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea smoked in bamboo",
+        "sourceIds": [
+          "wikipedia-singpho"
+        ]
+      },
+      {
+        "key": "what-leaf-story",
+        "label": "What leaf is this?",
+        "sourceIds": []
+      },
+      {
+        "key": "botanist-story",
+        "label": "The botanist who said it wasn’t tea",
+        "sourceIds": [
+          "wikipedia-assam",
+          "wikipedia-singpho"
+        ]
+      }
+    ]
+  },
+  {
     "id": "phoenix-mountain",
     "slug": "phoenix-mountain",
     "kind": "major_region",
@@ -532,415 +978,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "whole-trees",
         "label": "When buyers wanted the whole tree",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "pinghe-county-fujian",
-    "slug": "pinghe-county-fujian",
-    "kind": "tea_area",
-    "label": "Pinghe",
-    "visibility": "public",
-    "nativeName": "平和县",
-    "parentId": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hill county of south western Zhangzhou",
-        "sourceIds": [
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "the-teas",
-        "label": "An oolong county",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "grades-why",
-        "label": "What separates the grades",
-        "sourceIds": [
-          "baiyaqilan-grades-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pinglin-district-new-taipei",
-    "slug": "pinglin-district-new-taipei",
-    "kind": "tea_area",
-    "label": "Pinglin",
-    "visibility": "public",
-    "nativeName": "坪林",
-    "parentId": "taiwan",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "gth-north-2016",
-      "gth-tw-history-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pinglin is",
-        "sourceIds": [
-          "gth-north-2016",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Mist on acid slopes",
-        "sourceIds": [
-          "gth-north-2016",
-          "li-water-2024",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From indigo to tea",
-        "sourceIds": [
-          "gth-tw-history-2016",
-          "wiki-pinglin-zh"
-        ]
-      },
-      {
-        "key": "water",
-        "label": "Tea above the city's water",
-        "sourceIds": [
-          "gth-north-2016",
-          "hsieh-lowp-2014",
-          "li-water-2024"
-        ]
-      },
-      {
-        "key": "water-why",
-        "label": "Less phosphorus, same harvest",
-        "sourceIds": [
-          "hsieh-lowp-2014"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pingyang-huang-tang",
-    "slug": "pingyang-huang-tang",
-    "kind": "tea_type",
-    "label": "Pingyang Huang Tang",
-    "visibility": "public",
-    "nativeName": "平陽黃湯",
-    "parentId": "yellow",
-    "madeIn": [
-      "zhejiang"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "netease-pingyang-2022",
-      "sohu-pingyang-visit-2023",
-      "sohu-ten-yellow-teas-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Yellow three times",
-        "sourceIds": [
-          "netease-pingyang-2022",
-          "sohu-pingyang-visit-2023"
-        ]
-      },
-      {
-        "key": "mistake-story",
-        "label": "Two stories of a mistake",
-        "sourceIds": [
-          "netease-pingyang-2022",
-          "sohu-ten-yellow-teas-2020"
-        ]
-      },
-      {
-        "key": "teacher-story",
-        "label": "The teacher in the workshop",
-        "sourceIds": [
-          "sohu-pingyang-visit-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "po-tou",
-    "slug": "po-tou",
-    "kind": "cultivar",
-    "label": "Po Tou",
-    "visibility": "public",
-    "nativeName": "陂头",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Named for its village",
-        "sourceIds": []
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pre-qingming",
-    "slug": "pre-qingming",
-    "kind": "leaf_grade",
-    "label": "Pre-Qingming",
-    "visibility": "public",
-    "nativeName": "明前",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Pre-Qingming means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why the trade values it",
-        "sourceIds": []
-      },
-      {
-        "key": "where-used",
-        "label": "Where the word belongs",
-        "sourceIds": []
-      },
-      {
-        "key": "on-puer",
-        "label": "On pu’er and ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "grade-and-quality",
-        "label": "What it does and does not tell you",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "pu-er-city-yunnan",
-    "slug": "pu-er-city-yunnan",
-    "kind": "tea_area",
-    "label": "Pu'er City",
-    "visibility": "public",
-    "nativeName": "普洱市",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11",
-      "global-tea-hut-2021-06-p25",
-      "li-ancient-tea-trees-2024",
-      "wikipedia-en-puer-city-2026",
-      "zhwiki-puer-city-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pu'er City is",
-        "sourceIds": [
-          "wikipedia-en-puer-city-2026"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Simao that became Pu'er",
-        "sourceIds": [
-          "zhwiki-puer-city-2026"
-        ]
-      },
-      {
-        "key": "caravan-story",
-        "label": "168 days to Beijing",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25"
-        ]
-      },
-      {
-        "key": "name-on-a-label",
-        "label": "The city is not the tea",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p11"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "Why its old trees matter to geneticists",
-        "sourceIds": [
-          "li-ancient-tea-trees-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "puer",
-    "slug": "puer",
-    "kind": "tea_family",
-    "label": "Pu’er",
-    "visibility": "public",
-    "nativeName": "普洱茶",
-    "sourceIds": [
-      "china-news-puer-2010",
-      "china-securities-puer-2007",
-      "ctma-puer-history-2021",
-      "global-tea-hut-2017-11-p49"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "A tea rooted in Yunnan",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Trade and continuity",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "hong-kong-story",
-        "label": "How Hong Kong made aged pu'er by accident",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "crash-story",
-        "label": "2007, the year pu'er crashed",
-        "sourceIds": [
-          "china-news-puer-2010",
-          "china-securities-puer-2007"
-        ]
-      },
-      {
-        "key": "modern-family",
-        "label": "The modern family",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "purple-bud",
-    "slug": "purple-bud",
-    "kind": "leaf_grade",
-    "label": "Purple bud (zi ya)",
-    "visibility": "public",
-    "nativeName": "紫芽",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "zisun-zhwiki",
-      "ziyan-uv-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What purple bud means",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "A few shoots to a tree",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Sunscreen in the leaf",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016",
-          "global-tea-hut-2017-08-p3",
-          "purple-leaf-multiomics-2024",
-          "ziyan-uv-2020"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Three purples",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From nuisance to name",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zisun-zhwiki"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qi-dan",
-    "slug": "qi-dan",
-    "kind": "cultivar",
-    "label": "Qi Dan",
-    "visibility": "public",
-    "nativeName": "奇丹",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A bush that comes up red",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "The stand-in for Da Hong Pao",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma",
-        "label": "Flowers and fruit in the roast",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
       }
     ]
   }

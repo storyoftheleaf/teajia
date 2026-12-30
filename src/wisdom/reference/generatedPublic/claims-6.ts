@@ -3,6 +3,46 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "beigang-maojian:definition",
+    "pageId": "beigang-maojian",
+    "sectionKey": "definition",
+    "label": "The leaf that is patted till it sweats",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北港",
+        "pinyin": "běigǎng",
+        "gloss": "north harbor"
+      },
+      {
+        "original": "拍汗",
+        "pinyin": "pāi hàn",
+        "gloss": "patting till it sweats"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
+    "sourceIds": [
+      "sohu-hunan-small-yellow-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "beigang-maojian:king-story",
     "pageId": "beigang-maojian",
     "sectionKey": "king-story",
@@ -910,37 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The administrative village of five hamlets and the old village",
     "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:five-villages-line",
-    "pageId": "bingdao",
-    "sectionKey": "five-villages-line",
-    "label": "Five villages in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The administrative village of five hamlets and the old village",
-    "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -338,6 +338,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
   },
   {
+    "sourceId": "china-history-turkish-tea-2021",
+    "publisher": "China National History, on Sohu",
+    "publisherRoleLabel": "History essay",
+    "title": "How tea came to Turkey",
+    "author": "",
+    "publishedDate": "2021-06-03",
+    "url": "https://www.sohu.com/a/470313735_486911"
+  },
+  {
     "sourceId": "china-news-four-churns-2025",
     "publisher": "China News Service",
     "publisherRoleLabel": "News feature",
@@ -381,6 +390,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-05-13",
     "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml"
+  },
+  {
+    "sourceId": "china-pictorial-liu-tea-2016",
+    "publisher": "China Pictorial, on Sohu",
+    "publisherRoleLabel": "Photo essay",
+    "title": "The story of Liu’s tea",
+    "author": "Ma Jianwei",
+    "publishedDate": "2016-04-22",
+    "url": "https://www.sohu.com/a/70873450_117977"
   },
   {
     "sourceId": "china-securities-puer-2007",
@@ -471,6 +489,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Yang, Z. et al.",
     "publishedDate": "2009",
     "url": "https://europepmc.org/article/AGR/IND44149860"
+  },
+  {
+    "sourceId": "cppcc-liu-junzhou-2017",
+    "publisher": "CPPCC Daily",
+    "publisherRoleLabel": "Feature",
+    "title": "Across the sea to grow tea: Liu Junzhou, Georgia’s king of tea",
+    "author": "Li Ming",
+    "publishedDate": "2017-02-10",
+    "url": "https://www.rmzxw.com.cn/c/2017-02-10/1332264.shtml"
   },
   {
     "sourceId": "csan1-zijuan-scirep-2016",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896726/"
-  },
-  {
-    "sourceId": "fujian-yanhuang-jinping-2018",
-    "publisher": "Fujian Yanhuang magazine",
-    "publisherRoleLabel": "Travel essay",
-    "title": "Asking about tea in Jinping",
-    "author": "He Shaochuan",
-    "publishedDate": "2018-06-07",
-    "url": "https://fjsyhzh.com/zh/zjbm/352.html"
-  },
-  {
-    "sourceId": "fujian-yanhuang-qilan-2020",
-    "publisher": "Fujian Yanhuang magazine",
-    "publisherRoleLabel": "Essay",
-    "title": "Three years in the village, half a life with Bai Ya Qi Lan",
-    "author": "Zheng Qing",
-    "publishedDate": "2020-04-17",
-    "url": "https://fjsyhzh.com/zh/szyj/4718.html"
-  },
-  {
-    "sourceId": "gao-2008-taliensis",
-    "publisher": "Journal of Agricultural and Food Chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Phenolic antioxidants from green tea produced from Camellia taliensis",
-    "author": "Gao Da-Fang et al.",
-    "publishedDate": "2008",
-    "url": "https://europepmc.org/article/MED/18636681"
   }
 ];

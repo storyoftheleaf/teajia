@@ -5,6 +5,55 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "guzhu-zisun",
+    "slug": "guzhu-zisun",
+    "kind": "tea_type",
+    "label": "Guzhu Zisun",
+    "visibility": "public",
+    "nativeName": "顧渚紫筍",
+    "parentId": "green",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "huzhou-guzhu-governors-2022",
+      "sohu-guzhu-tribute-2021",
+      "yuan-gao-tea-mountain-poem"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Purple is better than green",
+        "sourceIds": [
+          "sohu-guzhu-tribute-2021"
+        ]
+      },
+      {
+        "key": "poem-story",
+        "label": "What the governor packed in with the tea",
+        "sourceIds": [
+          "huzhou-guzhu-governors-2022",
+          "yuan-gao-tea-mountain-poem"
+        ]
+      },
+      {
+        "key": "express-story",
+        "label": "Ten days to the capital",
+        "sourceIds": [
+          "huzhou-guzhu-governors-2022"
+        ]
+      },
+      {
+        "key": "party-story",
+        "label": "The party Bai Juyi missed",
+        "sourceIds": [
+          "huzhou-guzhu-governors-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gyokuro",
     "slug": "gyokuro",
     "kind": "tea_type",
@@ -69,6 +118,58 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "definition",
         "label": "The toad",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "hadong-tea",
+    "slug": "hadong-tea",
+    "kind": "tea_type",
+    "label": "Hadong tea",
+    "visibility": "public",
+    "nativeName": "河東茶",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "hadong-chloroplast-2024",
+      "liu-mingshan-korea-tea-2021",
+      "netease-yi-kyubo-2024",
+      "peoples-daily-tea-landscapes-2020",
+      "sina-jeonnam-tea-2013"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Korea’s half-wild tea valley",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p27",
+          "liu-mingshan-korea-tea-2021",
+          "peoples-daily-tea-landscapes-2020"
+        ]
+      },
+      {
+        "key": "belly-story",
+        "label": "“It wets my belly”",
+        "sourceIds": [
+          "liu-mingshan-korea-tea-2021"
+        ]
+      },
+      {
+        "key": "infant-story",
+        "label": "Tea like a baby’s milk",
+        "sourceIds": [
+          "netease-yi-kyubo-2024",
+          "sina-jeonnam-tea-2013"
+        ]
+      },
+      {
+        "key": "left-alone-story",
+        "label": "Left alone for three hundred years",
+        "sourceIds": [
+          "hadong-chloroplast-2024",
+          "peoples-daily-tea-landscapes-2020"
+        ]
       }
     ]
   },
@@ -836,90 +937,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "global-tea-hut-2018-08-p4"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huang-pian",
-    "slug": "huang-pian",
-    "kind": "leaf_grade",
-    "label": "Huang pian, yellow leaf",
-    "visibility": "public",
-    "nativeName": "黄片",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2015-05-p21",
-      "global-tea-hut-2019-04-p4",
-      "li-2016",
-      "sina-huang-pian-2017",
-      "sohu-huang-pian-2018"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What huang pian is",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where it comes from",
-        "sourceIds": [
-          "global-tea-hut-2015-05-p21",
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "shennong-story",
-        "label": "What fell into Shennong's pot",
-        "sourceIds": [
-          "sina-huang-pian-2017",
-          "sohu-huang-pian-2018"
-        ]
-      },
-      {
-        "key": "leaf-age-why",
-        "label": "What changes as a leaf grows old",
-        "sourceIds": [
-          "li-2016"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "huang-zhi-xiang",
-    "slug": "huang-zhi-xiang",
-    "kind": "cultivar",
-    "label": "Huang Zhi Xiang",
-    "visibility": "public",
-    "nativeName": "黄枝香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The gardenia scent",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "strains",
-        "label": "The largest of the families",
-        "sourceIds": [
-          "liu-isotope-2025"
         ]
       }
     ]

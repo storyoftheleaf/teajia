@@ -3,6 +3,42 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ba-xian:parentage-why",
+    "pageId": "ba-xian",
+    "sectionKey": "parentage-why",
+    "label": "What the mother line shows",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ba-xian"
+    },
+    "terms": [
+      {
+        "original": "雷扣柴",
+        "pinyin": "lei kou chai",
+        "gloss": "a Dancong strain"
+      },
+      {
+        "original": "陀富后",
+        "pinyin": "tuo fu hou",
+        "gloss": "a Dancong strain"
+      },
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "large black leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chloroplast results for the sampled plants only",
+    "text": "Growers tell of Ba Xian beginning as cuttings from a Da Wu Ye, or large black leaf, bush. If so, the two should share a chloroplast, the small loop of DNA passed down from the mother. A 2022 study read that loop in 30 Dancong kinds, Ba Xian and Da Wu Ye among them. Ba Xian paired with Lei Kou Chai, while its Da Wu Ye sample paired with another strain, Tuo Fu Hou. This does not disprove the story. Many bushes can go by a name like that, the sampled one need not be the parent, and all these loops differ very little. The authors ask for nuclear DNA before family lines are drawn.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ba-xian:plant",
     "pageId": "ba-xian",
     "sectionKey": "plant",
@@ -920,45 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "public Tea Wisdom page",
     "text": "Fuding is one of the two homes of Silver Needle, the white tea, and Bailin is one of its tea towns. The same downy bush makes this red tea. The down doesn’t vanish, it turns orange and gold, so the leaf is thin, curled and full of light threads. The tea is a bright, clear red, fresh and soft. A hundred years ago it had a name for that, ju hong, tangerine red.",
-    "sourceIds": [
-      "sohu-bailin-2018"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bailin-gongfu:leaf-gone-red-story",
-    "pageId": "bailin-gongfu",
-    "sectionKey": "leaf-gone-red-story",
-    "label": "A bad batch",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian",
-        "fuding"
-      ],
-      "name_any": [
-        "bailin",
-        "bai lin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "袁子卿",
-        "pinyin": "yuán zǐqīng",
-        "gloss": "Yuan Ziqing"
-      },
-      {
-        "original": "合茂智",
-        "pinyin": "hé mào zhì",
-        "gloss": "He Mao Zhi, the tea house"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Red tea in Bailin used to be made from small old bushes. It changed early in the twentieth century.\n\nThe story they tell is about Yuan Ziqing, a tea merchant in Bailin whose tea was struggling against Keemun. One day he met a man on the road with a load of picked leaf meant for white tea. It had been carried too far in the heat and had started to go red. Nobody wanted it. Yuan bought the lot, cheap, took it home and finished it as red tea.\n\nIt was better than what he had been making on purpose. So he used the white tea bush from then on, only the youngest leaf.\n\nThe man on the road may just be a good story. The bush is not. A family named Chen in the next town, Diantou, had begun making red tea from it, and the tea house He Mao Zhi, which people say was Yuan’s, made it famous.",
     "sourceIds": [
       "sohu-bailin-2018"
     ],

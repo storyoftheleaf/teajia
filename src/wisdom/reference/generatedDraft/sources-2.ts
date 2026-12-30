@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "fujian-yanhuang-jinping-2018",
+    "publisher": "Fujian Yanhuang magazine",
+    "publisherRoleLabel": "Travel essay",
+    "title": "Asking about tea in Jinping",
+    "author": "He Shaochuan",
+    "publishedDate": "2018-06-07",
+    "url": "https://fjsyhzh.com/zh/zjbm/352.html"
+  },
+  {
+    "sourceId": "fujian-yanhuang-qilan-2020",
+    "publisher": "Fujian Yanhuang magazine",
+    "publisherRoleLabel": "Essay",
+    "title": "Three years in the village, half a life with Bai Ya Qi Lan",
+    "author": "Zheng Qing",
+    "publishedDate": "2020-04-17",
+    "url": "https://fjsyhzh.com/zh/szyj/4718.html"
+  },
+  {
+    "sourceId": "gao-2008-taliensis",
+    "publisher": "Journal of Agricultural and Food Chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Phenolic antioxidants from green tea produced from Camellia taliensis",
+    "author": "Gao Da-Fang et al.",
+    "publishedDate": "2008",
+    "url": "https://europepmc.org/article/MED/18636681"
+  },
+  {
     "sourceId": "ge-2016",
     "publisher": "BMC Genomics",
     "publisherRoleLabel": "Original research",
@@ -875,33 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Masterpiece Era: Blue Mark",
     "author": "Chen Zhitong",
     "publishedDate": "2018-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-03-p17",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Lao Banzhang: The Prince of Yunnan",
-    "author": "Luo Yingyin",
-    "publishedDate": "2019-03",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-04-p33",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Story of Anhua and Qian Liang Tea",
-    "author": "Zeng Zhi Xian",
-    "publishedDate": "2019-04",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-04-p39",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Qian Liang Tea in Taiwan",
-    "author": "He Jian",
-    "publishedDate": "2019-04",
     "url": "https://globalteahut.org"
   }
 ];

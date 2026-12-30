@@ -649,6 +649,26 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "assam:maniram-story",
+    "pageId": "assam",
+    "sectionKey": "maniram-story",
+    "label": "The man who showed them the tea, and was hanged",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "It was Maniram Dewan who told Robert Bruce to go and see the Singpho chief. He was an Assamese nobleman, and for years he worked with the British.\n\nIn 1839 the new tea company in Assam gave him a job, at two hundred rupees a month. He learned the business. Then he left and planted two gardens of his own. No Indian had grown tea to sell in Assam before him, and the European planters didn’t like it. In 1851 a British officer called Holroyd took away everything the government had given him, over a quarrel about a garden. There were 185 people in his family.\n\nHe wrote to a judge in Calcutta. The people of Assam, he said, had been brought to “the most abject and hopeless state of misery”. He asked for their old kings back. The judge called him clever but not to be trusted.\n\nIn 1857 soldiers rose against the British all over the north of India. Maniram was in Calcutta. He sent letters home in code, carried by men dressed up as holy beggars, and told the prince to join in.\n\nThe letters were caught. The man who tried him was Holroyd. Maniram was hanged in public on 26 February 1858.\n\nWorkers in the tea gardens went on strike. His gardens were sold at auction to an Englishman. People in Assam made songs about him.",
+    "sourceIds": [
+      "wikipedia-maniram-dewan"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "assam:mixing",
     "pageId": "assam",
     "sectionKey": "mixing",
@@ -913,42 +933,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Ba Xian Dancong in general",
     "text": "Look for a clear orchid fragrance that stays in the mouth, a smooth, sweet liquor with a sweet return, and the lasting depth Dancong drinkers call mountain rhyme.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ba-xian:parentage-why",
-    "pageId": "ba-xian",
-    "sectionKey": "parentage-why",
-    "label": "What the mother line shows",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "雷扣柴",
-        "pinyin": "lei kou chai",
-        "gloss": "a Dancong strain"
-      },
-      {
-        "original": "陀富后",
-        "pinyin": "tuo fu hou",
-        "gloss": "a Dancong strain"
-      },
-      {
-        "original": "大乌叶",
-        "pinyin": "da wu ye",
-        "gloss": "large black leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chloroplast results for the sampled plants only",
-    "text": "Growers tell of Ba Xian beginning as cuttings from a Da Wu Ye, or large black leaf, bush. If so, the two should share a chloroplast, the small loop of DNA passed down from the mother. A 2022 study read that loop in 30 Dancong kinds, Ba Xian and Da Wu Ye among them. Ba Xian paired with Lei Kou Chai, while its Da Wu Ye sample paired with another strain, Tuo Fu Hou. This does not disprove the story. Many bushes can go by a name like that, the sampled one need not be the parent, and all these loops differ very little. The authors ask for nuclear DNA before family lines are drawn.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
     "reviewState": "approved"
   }
 ];

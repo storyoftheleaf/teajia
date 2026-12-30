@@ -854,6 +854,7 @@ export const PART: readonly DraftReferencePage[] = [
       "three-domestications-plos-2016",
       "wambulwa-africa-2017",
       "wikipedia-assam",
+      "wikipedia-maniram-dewan",
       "wikipedia-zh-assam"
     ],
     "sections": [
@@ -872,6 +873,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-assam",
           "wikipedia-zh-assam"
+        ]
+      },
+      {
+        "key": "maniram-story",
+        "label": "The man who showed them the tea, and was hanged",
+        "sourceIds": [
+          "wikipedia-maniram-dewan"
         ]
       },
       {

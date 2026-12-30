@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "keemun-drying-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Time-dependent changes of aroma and volatile compounds during drying of Keemun black tea",
+    "author": "Otgonbat Erdenechimeg",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13671055/"
+  },
+  {
+    "sourceId": "keemun-process-2023",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Manufacturing process differences give Keemun black teas their distinctive aromas",
+    "author": "Xu Yujie",
+    "publishedDate": "2023-09",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37780253/"
+  },
+  {
+    "sourceId": "kong-jinguanyin-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Impact of tea green leafhopper puncturing on the aroma profile of high-aroma oolong tea cultivars Jinguanyin and Jinmudan",
+    "author": "Kong and others",
+    "publishedDate": "2025-10",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12550191/"
+  },
+  {
+    "sourceId": "kuo-2011",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Changes in volatile compounds upon aging and drying in oolong tea production",
+    "author": "Kuo et al.",
+    "publishedDate": "2011",
+    "url": "https://europepmc.org/article/MED/20945506"
+  },
+  {
     "sourceId": "laibin-daily-bainiu-2020",
     "publisher": "Laibin Daily, on The Paper",
     "publisherRoleLabel": "News report",
@@ -282,6 +318,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wenwen Liu et al.",
     "publishedDate": "2025-05",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
+  },
+  {
+    "sourceId": "liu-mingshan-korea-tea-2021",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Academic essay",
+    "title": "How Tang and Song tea reached the Korean peninsula",
+    "author": "Liu Mingshan",
+    "publishedDate": "2021-08-21",
+    "url": "https://www.sohu.com/a/484710965_772510"
   },
   {
     "sourceId": "liu-theanine-2017",
@@ -858,50 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-02-14",
     "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html"
-  },
-  {
-    "sourceId": "netease-xishan-nuns-2025",
-    "publisher": "Xunzhoufu, on NetEase",
-    "publisherRoleLabel": "Local history feature",
-    "title": "Guiping Xishan: the nuns who changed how a convent lived",
-    "author": "",
-    "publishedDate": "2025-08-14",
-    "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
-  },
-  {
-    "sourceId": "ningde-tanyang-2022",
-    "publisher": "Ningde Radio and Television, on Sohu",
-    "publisherRoleLabel": "Local history feature",
-    "title": "Tanyang and the weight of its history",
-    "author": "Lin Haoyun, Qiu Shutian",
-    "publishedDate": "2022-06-28",
-    "url": "https://www.sohu.com/a/561801060_121087783"
-  },
-  {
-    "sourceId": "niu-three-black-teas-2022",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Characterization of the Key Aroma Compounds of Three Kinds of Chinese Representative Black Tea",
-    "author": "Niu Yunwei et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8911931/"
-  },
-  {
-    "sourceId": "oolong-multispectral-2023",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Oolong tea cultivars categorization and germination period classification based on multispectral information",
-    "author": "Cao Q and others",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10495989/"
-  },
-  {
-    "sourceId": "oolong-shaking-2016",
-    "publisher": "Journal of Food and Drug Analysis",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Effect of shaking process on correlations between catechins and volatiles in oolong tea (Lin, Lo, Chen, Chen)",
-    "author": "",
-    "publishedDate": "2016-04-12",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9336668/"
   }
 ];

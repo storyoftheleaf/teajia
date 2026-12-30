@@ -5,6 +5,215 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "keemun",
+    "slug": "keemun",
+    "kind": "tea_type",
+    "label": "Keemun (Qimen red tea)",
+    "visibility": "public",
+    "nativeName": "祁门红茶",
+    "parentId": "red",
+    "madeIn": [
+      "qimen"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3",
+      "global-tea-hut-2017-06-p37",
+      "netease-keemun-origins",
+      "wiki-keemun-en",
+      "wiki-qihong-zh",
+      "xinhua-keemun-2023",
+      "xu-keemun-processing-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Keemun is",
+        "sourceIds": [
+          "wiki-keemun-en"
+        ]
+      },
+      {
+        "key": "leaf",
+        "label": "Many mountains and little sun",
+        "sourceIds": [
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The two men behind Keemun",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p37",
+          "netease-keemun-origins",
+          "wiki-qihong-zh",
+          "xinhua-keemun-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Why it is called gongfu",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3"
+        ]
+      },
+      {
+        "key": "shapes",
+        "label": "Congou, Hao Ya and the newer shapes",
+        "sourceIds": [
+          "xu-keemun-processing-2023"
+        ]
+      },
+      {
+        "key": "shapes-why",
+        "label": "Same leaf, different scent",
+        "sourceIds": [
+          "xu-keemun-processing-2023"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "kirari-31",
+    "slug": "kirari-31",
+    "kind": "cultivar",
+    "label": "Kirari 31",
+    "visibility": "public",
+    "nativeName": "きらり31",
+    "growsIn": "miyazaki-prefecture",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Kirari 31 is",
+        "sourceIds": []
+      },
+      {
+        "key": "family",
+        "label": "Three generations of southern breeding",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "komakage",
+    "slug": "komakage",
+    "kind": "cultivar",
+    "label": "Komakage",
+    "visibility": "public",
+    "nativeName": "こまかげ",
+    "growsIn": "uji",
+    "leaf": "green",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Komakage is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "Tea seeds in a horse’s hoofprints",
+        "sourceIds": []
+      },
+      {
+        "key": "kyoto-list-history",
+        "label": "On the Kyoto list of 1954",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "korean-coin-tea",
+    "slug": "korean-coin-tea",
+    "kind": "tea_type",
+    "label": "Korean coin tea",
+    "visibility": "public",
+    "nativeName": "靑苔錢",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "liu-mingshan-korea-tea-2021",
+      "wikipedia-korean-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea you can string like coins",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p27",
+          "wikipedia-korean-tea"
+        ]
+      },
+      {
+        "key": "wages-story",
+        "label": "Three months’ pay for a parcel of tea",
+        "sourceIds": [
+          "liu-mingshan-korea-tea-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "korean-green-tea",
+    "slug": "korean-green-tea",
+    "kind": "tea_type",
+    "label": "Korean green tea",
+    "visibility": "public",
+    "nativeName": "녹차",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "wikipedia-cho-ui",
+      "wikipedia-chong-yagyong",
+      "wikipedia-korean-tea",
+      "wikipedia-korean-tea-ceremony"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Korean green tea is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p27"
+        ]
+      },
+      {
+        "key": "forgotten",
+        "label": "A tea a king did not know",
+        "sourceIds": [
+          "wikipedia-korean-tea",
+          "wikipedia-korean-tea-ceremony"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The man who begged for tea in a poem",
+        "sourceIds": [
+          "wikipedia-cho-ui",
+          "wikipedia-chong-yagyong"
+        ]
+      }
+    ]
+  },
+  {
     "id": "koshun",
     "slug": "koshun",
     "kind": "cultivar",
@@ -151,6 +360,37 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p29",
           "wikipedia-zh-kunming-factory-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lahijan-tea",
+    "slug": "lahijan-tea",
+    "kind": "tea_type",
+    "label": "Lahijan tea",
+    "visibility": "public",
+    "nativeName": "拉希詹茶",
+    "parentId": "red",
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-kashef",
+      "wikipedia-lahijan"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red tea from the Caspian side of Iran",
+        "sourceIds": [
+          "wikipedia-lahijan"
+        ]
+      },
+      {
+        "key": "prince-story",
+        "label": "The prince who said he was French",
+        "sourceIds": [
+          "wikipedia-kashef",
+          "wikipedia-lahijan"
         ]
       }
     ]
@@ -626,330 +866,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liu-an",
-    "slug": "liu-an",
-    "kind": "tea_type",
-    "label": "Liu An",
-    "visibility": "public",
-    "nativeName": "六安篓茶",
-    "parentId": "dark",
-    "madeIn": [
-      "qimen"
-    ],
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41",
-      "peoples-daily-an-cha-2019",
-      "sohu-an-cha-2017",
-      "wikipedia-ionone-2026",
-      "yao-2022",
-      "ye-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Liu An basket tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Liu An is made",
-        "sourceIds": []
-      },
-      {
-        "key": "parcel-story",
-        "label": "The basket that came in the post",
-        "sourceIds": [
-          "peoples-daily-an-cha-2019",
-          "sohu-an-cha-2017"
-        ]
-      },
-      {
-        "key": "dew-legend",
-        "label": "The leaf she forgot",
-        "sourceIds": [
-          "sohu-an-cha-2017"
-        ]
-      },
-      {
-        "key": "basket",
-        "label": "The basket and its tickets",
-        "sourceIds": []
-      },
-      {
-        "key": "southern-trade",
-        "label": "The southern trade",
-        "sourceIds": []
-      },
-      {
-        "key": "old-stock",
-        "label": "Old baskets",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Liu An",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Liu An",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in Liu An kept for years",
-        "sourceIds": []
-      },
-      {
-        "key": "an-cha-grades",
-        "label": "The grades on an An Cha basket",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35"
-        ]
-      },
-      {
-        "key": "an-cha-wild",
-        "label": "What wild means on An Cha",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35"
-        ]
-      },
-      {
-        "key": "an-cha-dew",
-        "label": "The night in the dew",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-03-p3"
-        ]
-      },
-      {
-        "key": "an-cha-sun-why",
-        "label": "Why the drying of the rough tea matters",
-        "sourceIds": [
-          "ye-2025"
-        ]
-      },
-      {
-        "key": "an-cha-why",
-        "label": "Why an old basket smells different",
-        "sourceIds": [
-          "wikipedia-ionone-2026",
-          "yao-2022"
-        ]
-      },
-      {
-        "key": "an-cha-history",
-        "label": "The old firms and their papers",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2017-03-p41"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "liu-bao",
-    "slug": "liu-bao",
-    "kind": "tea_type",
-    "label": "Liu Bao",
-    "visibility": "public",
-    "nativeName": "六堡茶",
-    "parentId": "dark",
-    "madeIn": [
-      "cangwu"
-    ],
-    "sourceIds": [
-      "global-tea-hut-2017-12-p29",
-      "liupao-piling-du-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Liu Bao is",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade",
-        "label": "Who drank it, and why",
-        "sourceIds": []
-      },
-      {
-        "key": "nanyang-trade-history",
-        "label": "Tea for the tin mines",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "making-traditional",
-        "label": "The farmhouse way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory",
-        "label": "The factory way",
-        "sourceIds": []
-      },
-      {
-        "key": "making-factory-why",
-        "label": "What piling does to the taste",
-        "sourceIds": [
-          "liupao-piling-du-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and returned",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "age-settling",
-        "label": "Five to ten years",
-        "sourceIds": []
-      },
-      {
-        "key": "age-aged",
-        "label": "Ten years and more",
-        "sourceIds": []
-      },
-      {
-        "key": "old-stock",
-        "label": "Old stock",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Liu Bao",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liubao-town",
-    "slug": "liubao-town",
-    "kind": "tea_area",
-    "label": "Liubao town",
-    "visibility": "public",
-    "nativeName": "六堡镇",
-    "parentId": "cangwu",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p17",
-      "global-tea-hut-2016-12-p43",
-      "global-tea-hut-2017-12-p15",
-      "global-tea-hut-2017-12-p29",
-      "wiki-liubao-town-zh",
-      "xiangcun-zhu-xuelan-2026",
-      "yao-liupao-2025"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A town of many villages",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15",
-          "wiki-liubao-town-zh"
-        ]
-      },
-      {
-        "key": "black-stone-story",
-        "label": "The two trees at Black Stone",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p17"
-        ]
-      },
-      {
-        "key": "shanping-history",
-        "label": "The girl who was not meant to learn",
-        "sourceIds": [
-          "xiangcun-zhu-xuelan-2026"
-        ]
-      },
-      {
-        "key": "king-tree-story",
-        "label": "The man who cut down the king",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "fifty-catties-story",
-        "label": "Fifty catties by morning",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Fog, sandy slopes and streams",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15"
-        ]
-      },
-      {
-        "key": "named-places",
-        "label": "The names on old baskets",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p15",
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "old-population",
-        "label": "The original Liubao bush",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p17",
-          "global-tea-hut-2017-12-p15"
-        ]
-      },
-      {
-        "key": "old-population-why",
-        "label": "A borrowed set of genes",
-        "sourceIds": [
-          "yao-liupao-2025"
-        ]
-      },
-      {
-        "key": "boats-history",
-        "label": "Thirteen boats, and a road with robbers",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p29"
-        ]
-      },
-      {
-        "key": "tea-street-history",
-        "label": "Hekou Street",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p43",
-          "global-tea-hut-2017-12-p29"
-        ]
       }
     ]
   }

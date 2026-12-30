@@ -924,6 +924,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "three-domestications-plos-2016",
         "wambulwa-africa-2017",
         "wikipedia-assam",
+        "wikipedia-maniram-dewan",
         "wikipedia-zh-assam"
       ],
       "sections": [
@@ -944,6 +945,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "wikipedia-assam",
             "wikipedia-zh-assam"
+          ]
+        },
+        {
+          "key": "maniram-story",
+          "label": "The man who showed them the tea, and was hanged",
+          "text": "It was Maniram Dewan who told Robert Bruce to go and see the Singpho chief. He was an Assamese nobleman, and for years he worked with the British.\n\nIn 1839 the new tea company in Assam gave him a job, at two hundred rupees a month. He learned the business. Then he left and planted two gardens of his own. No Indian had grown tea to sell in Assam before him, and the European planters didn’t like it. In 1851 a British officer called Holroyd took away everything the government had given him, over a quarrel about a garden. There were 185 people in his family.\n\nHe wrote to a judge in Calcutta. The people of Assam, he said, had been brought to “the most abject and hopeless state of misery”. He asked for their old kings back. The judge called him clever but not to be trusted.\n\nIn 1857 soldiers rose against the British all over the north of India. Maniram was in Calcutta. He sent letters home in code, carried by men dressed up as holy beggars, and told the prince to join in.\n\nThe letters were caught. The man who tried him was Holroyd. Maniram was hanged in public on 26 February 1858.\n\nWorkers in the tea gardens went on strike. His gardens were sold at auction to an Englishman. People in Assam made songs about him.",
+          "sourceIds": [
+            "wikipedia-maniram-dewan"
           ]
         },
         {
@@ -5082,6 +5091,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "georgian-tea",
+      "slug": "georgian-tea",
+      "kind": "tea_type",
+      "label": "Georgian tea",
+      "nativeName": "格魯吉亞紅茶",
+      "parentId": "red",
+      "leaf": "red",
+      "sourceIds": [
+        "china-history-turkish-tea-2021",
+        "china-pictorial-liu-tea-2016",
+        "cppcc-liu-junzhou-2017",
+        "shanxi-daily-georgia-tea-2017"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea from the Black Sea",
+          "text": "Georgia grows red tea along its Black Sea coast and in the hills behind it, where it’s warm and rains a lot. The bushes came from China. The old ones grew from seed.\n\nPeople there still call the tea after the man who brought it, Liu’s tea. At one time Georgia grew more than nine tenths of all the tea in the Soviet Union.",
+          "sourceIds": [
+            "cppcc-liu-junzhou-2017",
+            "shanxi-daily-georgia-tea-2017"
+          ]
+        },
+        {
+          "key": "liu-story",
+          "label": "The Chinese house by the sea",
+          "text": "In 1893 a Russian tea merchant called Popov wanted to grow tea of his own in Georgia, on the Black Sea. He asked a young man in China who knew how, Liu Junzhou, twenty-three years old.\n\nLiu came with twelve tea workers and a great load of seeds and young plants. They were at sea for more than three months. Two of the twelve died of malaria while they were still building the factory. After three years they had tea.\n\nIn 1900 it won a gold medal at the world’s fair in Paris. The czar’s government gave Liu a medal, and after the revolution the Soviet government gave him another. People kept asking him to become a citizen. He kept saying no. In 1925 he took his whole family home to China, and he died in Harbin in 1939.\n\nHis house is still there, in Chakvi. The neighbors call it the Chinese house. You can still see him, too. In 1910 the Russian photographer Sergei Prokudin-Gorsky took a picture of him among his young tea plants. He had brought the bamboo behind him from China too.",
+          "sourceIds": [
+            "china-pictorial-liu-tea-2016",
+            "cppcc-liu-junzhou-2017"
+          ]
+        },
+        {
+          "key": "ferns-story",
+          "label": "Under the ferns",
+          "text": "When the Soviet Union fell apart, hardly anybody bought Georgian tea any more. The gardens were left alone. Wild ferns grew over them.\n\nIn 2016 a tea maker from China, Zhang Wanhu, came to bring some of them back. In one of them he could hardly see a tea bush. Most people who lived around it didn’t know what one looked like. He pushed the tall ferns aside, and there they were, full of green leaves.\n\nFor a while people had thought of digging the old bushes out and planting new ones. Then they saw the tea he made from them. Soon farmers were bringing him leaf from gardens fifteen and twenty kilometers away.\n\nBefore the pandemic, thirty or forty thousand Georgians went over the border every year to pick tea in Turkey. A hundred years earlier it was the Turks who came to Georgia for work. Turkey’s tea bushes came from Georgia. The page on Rize tea has that story.",
+          "sourceIds": [
+            "china-history-turkish-tea-2021",
+            "shanxi-daily-georgia-tea-2017"
+          ]
+        }
+      ]
+    },
+    {
       "id": "ginseng-oolong",
       "slug": "ginseng-oolong",
       "kind": "tea_type",
@@ -6153,6 +6206,61 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The toad",
           "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "hadong-tea",
+      "slug": "hadong-tea",
+      "kind": "tea_type",
+      "label": "Hadong tea",
+      "nativeName": "河東茶",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p27",
+        "hadong-chloroplast-2024",
+        "liu-mingshan-korea-tea-2021",
+        "netease-yi-kyubo-2024",
+        "peoples-daily-tea-landscapes-2020",
+        "sina-jeonnam-tea-2013"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Korea’s half-wild tea valley",
+          "text": "Hadong is in the south of Korea, at the foot of a mountain called Jirisan. Tea came here from Tang China. In one side valley, Hwagae, the bushes don’t stand in rows. They grow among other trees and out of cracks in the rock, wherever there’s room.\n\nThe best known tea from here is green, fired by hand in an iron cauldron.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p27",
+            "liu-mingshan-korea-tea-2021",
+            "peoples-daily-tea-landscapes-2020"
+          ]
+        },
+        {
+          "key": "belly-story",
+          "label": "“It wets my belly”",
+          "text": "Above the tea valley of Hadong, in the south of Korea, there is a temple called Ssanggyesa. A monk named Jingam lived there in the 800s, and people came to him with presents. Some brought tea from China.\n\nIn those days you ground tea to powder before you boiled it. Jingam put it in a stone pot whole and boiled it like that.\n\n“I don’t know what it tastes like,” he said. “It wets my belly.”\n\nThey carved that on his memorial stone.",
+          "sourceIds": [
+            "liu-mingshan-korea-tea-2021"
+          ]
+        },
+        {
+          "key": "infant-story",
+          "label": "Tea like a baby’s milk",
+          "text": "Later the kings of Korea had their own tea garden in the valley. It was miles across. The tea was soft and thick, like the milk a baby drinks, and so they called it infant’s tea.\n\nYi Gyubo, one of the great poets of the time, once saw some fresh spring tea and thought about the people who had picked it. They had pushed their way through vines, with wild animals about. And the first picking always went to the king.\n\nBurn the hills, he wrote, burn the fields, and stop the tax on tea.",
+          "sourceIds": [
+            "netease-yi-kyubo-2024",
+            "sina-jeonnam-tea-2013"
+          ]
+        },
+        {
+          "key": "left-alone-story",
+          "label": "Left alone for three hundred years",
+          "text": "From the late 1600s Korea’s rulers had little time for Buddhism. The temples emptied, and the tea gardens had belonged to the temples. The bushes were left to themselves.\n\nMonks came back in the 1960s and began to make tea again. By then the bushes had been growing as they liked for a very long time. Nobody had pulled them out to plant neat rows for machines, so the old way of growing was still there. In 2017 the United Nations put it on its list of the world’s important farming heritage.\n\nOne tree in Hadong is said to be more than eight hundred years old, the oldest tea tree in Korea. People call it the thousand year tea.",
+          "sourceIds": [
+            "hadong-chloroplast-2024",
+            "peoples-daily-tea-landscapes-2020"
+          ]
         }
       ]
     },
@@ -7365,6 +7473,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
           "sourceIds": [
             "wang-anxi-six-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ilam-tea",
+      "slug": "ilam-tea",
+      "kind": "tea_type",
+      "label": "Ilam tea",
+      "nativeName": "伊拉姆茶",
+      "parentId": "red",
+      "leaf": "red",
+      "sourceIds": [
+        "wikipedia-gajraj-thapa",
+        "wikipedia-nepali-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The other side of the hill from Darjeeling",
+          "text": "Ilam is in the east of Nepal, just over the border from Darjeeling, and the tea is a close relative. The first garden was planted at about 1,400 to 1,500 meters. The first picking starts at the end of March, light and delicate, with a yellow-green cup. The second, from May, is stronger. In the rains it turns dark and full. The autumn one tastes of musk.",
+          "sourceIds": [
+            "wikipedia-nepali-tea"
+          ]
+        },
+        {
+          "key": "son-in-law-story",
+          "label": "A cup of tea everywhere he went",
+          "text": "Around 1873 Gajraj Singh Thapa went over to Darjeeling for a visit. He governed the east of Nepal, and he was married to the prime minister’s eldest daughter. Everywhere he went, somebody gave him a cup of tea. He liked it. He liked the look of the young bushes, too.\n\nHe went home and planted two gardens of his own, Ilam and Soktim. Those were the first in Nepal. Another account puts it ten years earlier.\n\nA signpost in Ilam tells it a little differently. It says that the first plants were a present from China to his father-in-law, the prime minister.",
+          "sourceIds": [
+            "wikipedia-gajraj-thapa",
+            "wikipedia-nepali-tea"
+          ]
+        },
+        {
+          "key": "border-story",
+          "label": "Tea that became Darjeeling",
+          "text": "For more than a hundred years Ilam had tea gardens and no factory. The leaf was taken over the border and sold in Darjeeling. The bushes there were getting old, and the factories were glad to have it.\n\nSo some of what people drank as Darjeeling had grown in Nepal, and hardly anyone had heard of Ilam. It got its first factory in 1978.",
+          "sourceIds": [
+            "wikipedia-nepali-tea"
           ]
         }
       ]
@@ -8798,6 +8946,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "kamairicha",
+      "slug": "kamairicha",
+      "kind": "tea_type",
+      "label": "Kamairicha",
+      "nativeName": "釜炒り茶",
+      "parentId": "green",
+      "madeIn": [
+        "japan"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "sina-japanese-tea-places",
+        "sohu-oura-kei-2018",
+        "wikipedia-tamaryokucha"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Japanese green tea from a hot pan",
+          "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
+          "sourceIds": [
+            "sina-japanese-tea-places",
+            "wikipedia-tamaryokucha"
+          ]
+        },
+        {
+          "key": "oura-story",
+          "label": "The oil seller’s daughter",
+          "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
+          "sourceIds": [
+            "sohu-oura-kei-2018"
+          ]
+        }
+      ]
+    },
+    {
       "id": "kanayamidori",
       "slug": "kanayamidori",
       "kind": "cultivar",
@@ -9017,6 +9201,39 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "korean-coin-tea",
+      "slug": "korean-coin-tea",
+      "kind": "tea_type",
+      "label": "Korean coin tea",
+      "nativeName": "靑苔錢",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p27",
+        "liu-mingshan-korea-tea-2021",
+        "wikipedia-korean-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea you can string like coins",
+          "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p27",
+            "wikipedia-korean-tea"
+          ]
+        },
+        {
+          "key": "wages-story",
+          "label": "Three months’ pay for a parcel of tea",
+          "text": "More than a thousand years ago all tea in Korea came in cakes, and the best came from China.\n\nChoe Chiwon was a Korean who had been in China for many years. He worked in the office of a general in Yangzhou. One day a ship from home came in. He hadn’t seen his parents for eighteen years, and it was a long time since there had been anybody to carry a letter.\n\nHe wanted to send them tea and medicine, and he had no money. So he wrote to the general about his next three months’ pay. It’s a very elegant letter, and we still have it.",
+          "sourceIds": [
+            "liu-mingshan-korea-tea-2021"
+          ]
+        }
+      ]
+    },
+    {
       "id": "korean-green-tea",
       "slug": "korean-green-tea",
       "kind": "tea_type",
@@ -9219,6 +9436,38 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p29",
             "wikipedia-zh-kunming-factory-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lahijan-tea",
+      "slug": "lahijan-tea",
+      "kind": "tea_type",
+      "label": "Lahijan tea",
+      "nativeName": "拉希詹茶",
+      "parentId": "red",
+      "leaf": "red",
+      "sourceIds": [
+        "wikipedia-kashef",
+        "wikipedia-lahijan"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea from the Caspian side of Iran",
+          "text": "Lahijan is a town in the north of Iran, in green, rainy country by the Caspian Sea. It was the first place in Iran where tea grew well. Someone had tried with seeds from India in 1882, and nothing came of it. The plants that did take came from Kangra, in the north of India. It’s a red tea.",
+          "sourceIds": [
+            "wikipedia-lahijan"
+          ]
+        },
+        {
+          "key": "prince-story",
+          "label": "The prince who said he was French",
+          "text": "Mohammad Mirza was an Iranian prince who wanted his country to have a parliament. The shah ordered his arrest. He fled to Russia, then to the Ottomans, then to France, and stayed there until the shah was murdered. He had learned French at school and studied law in Paris.\n\nThe next government sent him to India as its consul, in 1898. More than four fifths of the tea that Iranians drank came from there. He wanted to see how it was grown. But people from countries like his weren’t allowed to study it.\n\nSo he said he was a French merchant. Another telling makes him a French laborer.\n\nHe learned what he needed and went home with tea seeds and four thousand young plants. There was coffee, pepper and cardamom as well as tea. Another account says three thousand, and that nobody looked too closely, because he was a diplomat.\n\nBy 1903 there were 300,000 tea plants at Lahijan. He was given a new name, Kashef as-Saltaneh, the royal discoverer. Later he became the first mayor of Tehran. In 1929 he died in a car accident, and he was buried in Lahijan. The building over his grave is now the tea museum.",
+          "sourceIds": [
+            "wikipedia-kashef",
+            "wikipedia-lahijan"
           ]
         }
       ]
@@ -12884,6 +13133,52 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "nilgiri-tea",
+      "slug": "nilgiri-tea",
+      "kind": "tea_type",
+      "label": "Nilgiri tea",
+      "nativeName": "尼爾吉里茶",
+      "parentId": "red",
+      "madeIn": [
+        "india"
+      ],
+      "leaf": "red",
+      "sourceIds": [
+        "wikipedia-chindians",
+        "wikipedia-naduvattam",
+        "wikipedia-nilgiri-tea",
+        "wikipedia-nilgiris-district"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea from the hills of the far south",
+          "text": "The Nilgiris are high hills near the southern tip of India, up to 2,500 meters. Most of the bushes are the small-leaf kind from China. The tea is red, light and lively, with something of flowers and citrus.\n\nIt stays clear when it goes cold, where other red teas turn cloudy, so it’s often used for iced tea. Most of the rest goes into blends. The first picking of the year, from January to March, is called frost tea. The weather is cold and damp then, and the bushes have just had their short winter rest.",
+          "sourceIds": [
+            "wikipedia-nilgiri-tea"
+          ]
+        },
+        {
+          "key": "prisoners-story",
+          "label": "Twelve prisoners on a stormy night",
+          "text": "In the 1860s the British jails in Singapore and Malaya were full, so Chinese prisoners were shipped to India. Some of them were set to building in the Nilgiri hills.\n\nOne night in July, in a storm, twelve of them broke out. Parties of armed police went after them. One party of four didn’t come back. The prisoners were caught two weeks later, with police weapons on them.\n\nIt was September before the four policemen were found, in the jungle. They were laid out neatly in a row, and their heads had been cut off and put back on their shoulders. The prisoners had pretended to give up. Then they had taken the policemen’s own weapons.\n\nOther Chinese prisoners served their time and stayed. They married Tamil women and grew vegetables and coffee. Later an English scientist came by, who went around India measuring people. He offered them money for it, as he always did. They sent back a polite message. They didn’t want his money. They would like copies of their photographs.\n\nYou may hear that these prisoners planted the first tea here. The accounts we read don’t say so. They do say that one of the first tea gardens, Allport’s, was made by a woman called Margaret Cockburn and a Chinese gardener. It opened in 1863. Nobody gives his name.",
+          "sourceIds": [
+            "wikipedia-chindians",
+            "wikipedia-naduvattam",
+            "wikipedia-nilgiris-district"
+          ]
+        },
+        {
+          "key": "moscow-story",
+          "label": "Tea for Moscow",
+          "text": "From the 1970s to the 1990s, about eighty percent of the tea from these hills went to the Soviet Union and the countries around it. They wanted a lot of it, and cheap. So the factories changed to machines that crush and tear the leaf into small bits.\n\nThen the Soviet Union fell apart. The growers had to win other people over, and some of them began to roll whole leaves again. Most of the tea is still cut small.",
+          "sourceIds": [
+            "wikipedia-nilgiri-tea"
+          ]
+        }
+      ]
+    },
+    {
       "id": "ninghong",
       "slug": "ninghong",
       "kind": "tea_type",
@@ -13569,6 +13864,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
           "sourceIds": [
             "wang-xishuangbanna-metabolomics-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phalap",
+      "slug": "phalap",
+      "kind": "tea_type",
+      "label": "Phalap",
+      "nativeName": "景頗竹筒茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [
+        "wikipedia-assam",
+        "wikipedia-singpho"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea smoked in bamboo",
+          "text": "Phalap is the tea of the Singpho, who live where India meets Burma. In China the same people are called Jingpo.\n\nThey pick the young leaves and leave them out for three days and three nights, in the sun by day and in the dew by night. Then the leaf is packed into a tube of bamboo and hung in the smoke of the fire. It keeps for years.",
+          "sourceIds": [
+            "wikipedia-singpho"
+          ]
+        },
+        {
+          "key": "what-leaf-story",
+          "label": "What leaf is this?",
+          "text": "The Singpho live where India meets Burma. They tell a story about two brothers who went hunting in the forest and found nothing. They walked until they had no food left. In the end they pulled some leaves off a small tree and chewed them.\n\nThey weren’t hungry any more. They weren’t even tired.\n\nThey took some home and asked everybody what leaf it was. In Singpho that’s pha lap, and it has been called that ever since.",
+          "sourceIds": []
+        },
+        {
+          "key": "botanist-story",
+          "label": "The botanist who said it wasn’t tea",
+          "text": "In 1823 the Singpho showed a Scottish trader, Robert Bruce, the plant they made their drink from. Leaves went to Calcutta, to the head of the botanical garden there. He said it was a camellia, but not tea. The British went on trying to grow Chinese tea in Assam, and it did badly.\n\nIt took them more than ten years to see that the Singpho had been right. The big tea gardens of Assam grew from their bushes, and from crosses of those with Chinese ones.\n\nThe man who had told Bruce where to go was Maniram Dewan. The British later hanged him. That story is with Assam.",
+          "sourceIds": [
+            "wikipedia-assam",
+            "wikipedia-singpho"
           ]
         }
       ]
@@ -14899,6 +15232,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2018-12-p43",
             "wikipedia-zh-yinji"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rize-tea",
+      "slug": "rize-tea",
+      "kind": "tea_type",
+      "label": "Rize tea",
+      "nativeName": "里澤茶",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "china-history-turkish-tea-2021",
+        "wikipedia-turkish-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea that winters under snow",
+          "text": "Rize is a wet, steep stretch of Turkey’s Black Sea coast, close to Georgia. The bushes spend the winter under snow. About two thirds of Turkey’s tea is grown here, nearly all of it red.\n\nIt is made strong in a small pot that sits on top of a bigger one full of hot water, and thinned with that water in the glass. When it comes out a bright golden red, people call it rabbit’s blood.",
+          "sourceIds": [
+            "china-history-turkish-tea-2021"
+          ]
+        },
+        {
+          "key": "string-story",
+          "label": "The lump of fat on a string",
+          "text": "A hundred years ago Rize, on the Black Sea coast, was one of the poorest places in Turkey. Women walked to market barefoot, washed their feet at the fountain in town and only then put on their shoes. Most families had one lump of fat. It hung on a string by the stove. They dipped it in the soup a few times and hung it up again.\n\nBoys left at twelve to look for work, many of them in Russia. Then the First World War closed the border.\n\nA man called Zihni Derin was sent from Ankara to find these people something to live on. He read an old report that nobody had listened to. In 1918 a botanist had gone over to Batumi, in what is now Georgia, and seen tea growing. The soil and the weather were much like Rize’s, he wrote. Tea should grow there too.\n\nIn 1924 Derin went to Batumi himself and came back with tea plants, seeds and bamboo. The farmers weren’t interested. A few years later the government tried again, and that failed too. It took until 1937 to make the first 138 kilos.\n\nIn 1941 some of it was sent to Istanbul to be judged. The foreign expert said it was a fake. He didn’t believe that Turkey could grow tea. Then he looked again and had to admit that it was real, and good.",
+          "sourceIds": [
+            "china-history-turkish-tea-2021"
+          ]
+        },
+        {
+          "key": "coffee-story",
+          "label": "How Turkey changed from coffee to tea",
+          "text": "Turkish coffee is famous, but the beans came from Yemen, and Yemen belonged to the Ottoman Empire. After the First World War it didn’t any more. Coffee was suddenly foreign and expensive. Tea could be grown at home.\n\nNow nobody drinks more tea per person than the Turks. The word for it is çay. Two towns on the Black Sea liked it so much that they changed their names to Çayeli and Çaykara. The control tower at Rize airport is shaped like a tea glass.",
+          "sourceIds": [
+            "wikipedia-turkish-tea"
           ]
         }
       ]
@@ -22268,6 +22640,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
     },
     {
+      "sourceId": "china-history-turkish-tea-2021",
+      "publisher": "China National History, on Sohu",
+      "publisherRoleLabel": "History essay",
+      "title": "How tea came to Turkey",
+      "author": "",
+      "publishedDate": "2021-06-03",
+      "url": "https://www.sohu.com/a/470313735_486911"
+    },
+    {
       "sourceId": "china-news-four-churns-2025",
       "publisher": "China News Service",
       "publisherRoleLabel": "News feature",
@@ -22311,6 +22692,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-05-13",
       "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml"
+    },
+    {
+      "sourceId": "china-pictorial-liu-tea-2016",
+      "publisher": "China Pictorial, on Sohu",
+      "publisherRoleLabel": "Photo essay",
+      "title": "The story of Liu’s tea",
+      "author": "Ma Jianwei",
+      "publishedDate": "2016-04-22",
+      "url": "https://www.sohu.com/a/70873450_117977"
     },
     {
       "sourceId": "china-securities-puer-2007",
@@ -22401,6 +22791,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Yang, Z. et al.",
       "publishedDate": "2009",
       "url": "https://europepmc.org/article/AGR/IND44149860"
+    },
+    {
+      "sourceId": "cppcc-liu-junzhou-2017",
+      "publisher": "CPPCC Daily",
+      "publisherRoleLabel": "Feature",
+      "title": "Across the sea to grow tea: Liu Junzhou, Georgia’s king of tea",
+      "author": "Li Ming",
+      "publishedDate": "2017-02-10",
+      "url": "https://www.rmzxw.com.cn/c/2017-02-10/1332264.shtml"
     },
     {
       "sourceId": "csan1-zijuan-scirep-2016",
@@ -24086,6 +24485,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6446291/"
     },
     {
+      "sourceId": "hadong-chloroplast-2024",
+      "publisher": "Current Issues in Molecular Biology",
+      "publisherRoleLabel": "Original research",
+      "title": "Comparative phylogenetic analysis of ancient Korean tea ‘Hadong Cheon-Nyeon Cha’ using complete chloroplast genome sequences",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10888334/"
+    },
+    {
       "sourceId": "hangzhou-gongmei-2025",
       "publisher": "Foods",
       "publisherRoleLabel": "Original research",
@@ -24806,6 +25214,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
     },
     {
+      "sourceId": "liu-mingshan-korea-tea-2021",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Academic essay",
+      "title": "How Tang and Song tea reached the Korean peninsula",
+      "author": "Liu Mingshan",
+      "publishedDate": "2021-08-21",
+      "url": "https://www.sohu.com/a/484710965_772510"
+    },
+    {
       "sourceId": "liu-theanine-2017",
       "publisher": "PubMed Central",
       "publisherRoleLabel": "Original research",
@@ -25364,6 +25781,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
     },
     {
+      "sourceId": "netease-yi-kyubo-2024",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Literary essay",
+      "title": "Yi Gyubo, who wrote poems for the people",
+      "author": "",
+      "publishedDate": "2024-03-11",
+      "url": "https://www.163.com/dy/article/IT17N70805563FPE.html"
+    },
+    {
       "sourceId": "ningde-tanyang-2022",
       "publisher": "Ningde Radio and Television, on Sohu",
       "publisherRoleLabel": "Local history feature",
@@ -25641,6 +26067,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-06-08",
       "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+    },
+    {
+      "sourceId": "peoples-daily-tea-landscapes-2020",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Heritage feature",
+      "title": "Tea gardens of the East",
+      "author": "Xie Li",
+      "publishedDate": "2020-09-14",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2020-09/14/content_2008620.htm"
     },
     {
       "sourceId": "peoples-daily-yibang-steles-2022",
@@ -26003,6 +26438,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
     },
     {
+      "sourceId": "shanxi-daily-georgia-tea-2017",
+      "publisher": "Shanxi Daily, on NetEase",
+      "publisherRoleLabel": "News report",
+      "title": "Zhang Wanhu grows tea in Georgia",
+      "author": "Zhang Xiaomin",
+      "publishedDate": "2017-06-21",
+      "url": "https://www.163.com/news/article/CNEAECQF00018AOP.html"
+    },
+    {
       "sourceId": "shimen-taihehe-2020",
       "publisher": "Shimen county media, on Sohu",
       "publisherRoleLabel": "Local history essay",
@@ -26136,6 +26580,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2017-12-21",
       "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
+    },
+    {
+      "sourceId": "sina-japanese-tea-places",
+      "publisher": "Sina",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Yame tea, and the other tea places of Japan",
+      "author": "",
+      "publishedDate": "2009-09-18",
+      "url": "https://blog.sina.com.cn/s/blog_4b222c0f0100f6b7.html"
+    },
+    {
+      "sourceId": "sina-jeonnam-tea-2013",
+      "publisher": "South Jeolla travel notes, on Sina",
+      "publisherRoleLabel": "Travel essay",
+      "title": "Understanding Korea through tea",
+      "author": "",
+      "publishedDate": "2013-01-09",
+      "url": "https://blog.sina.com.cn/s/blog_7f09352f0101cvq8.html"
     },
     {
       "sourceId": "sina-jiangcheng-houses-2014",
@@ -26739,6 +27201,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-12-18",
       "url": "https://www.sohu.com/a/744919220_99926623"
+    },
+    {
+      "sourceId": "sohu-oura-kei-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Biographical essay",
+      "title": "One of the three great women of Nagasaki",
+      "author": "",
+      "publishedDate": "2018-05-24",
+      "url": "https://www.sohu.com/a/232711859_115867"
     },
     {
       "sourceId": "sohu-pasha-2019",
@@ -27893,6 +28364,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
     },
     {
+      "sourceId": "wikipedia-chindians",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chinese in India",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Chindians"
+    },
+    {
       "sourceId": "wikipedia-cho-ui",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -28154,6 +28634,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-gajraj-thapa",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gajraj Singh Thapa",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Gajraj_Singh_Thapa"
+    },
+    {
       "sourceId": "wikipedia-genmaicha-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -28289,6 +28778,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
     },
     {
+      "sourceId": "wikipedia-kashef",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Kashef as-Saltaneh",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Kashef_as-Saltaneh"
+    },
+    {
       "sourceId": "wikipedia-korean-tea",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -28323,6 +28821,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
+    },
+    {
+      "sourceId": "wikipedia-lahijan",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Lahijan",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Lahijan"
     },
     {
       "sourceId": "wikipedia-lahpet-2026",
@@ -28388,6 +28895,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea"
     },
     {
+      "sourceId": "wikipedia-maniram-dewan",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Maniram Dewan",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Maniram_Dewan"
+    },
+    {
       "sourceId": "wikipedia-matcha-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -28424,6 +28940,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/M%E1%BB%99c_Ch%C3%A2u_district"
     },
     {
+      "sourceId": "wikipedia-naduvattam",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Naduvattam",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Naduvattam,_Tamil_Nadu"
+    },
+    {
+      "sourceId": "wikipedia-nepali-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Nepali tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Nepali_tea"
+    },
+    {
       "sourceId": "wikipedia-nilgiri-tea",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -28431,6 +28965,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Nilgiri_tea"
+    },
+    {
+      "sourceId": "wikipedia-nilgiris-district",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Nilgiris district",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Nilgiris_district"
     },
     {
       "sourceId": "wikipedia-nuwara-eliya",
@@ -28487,6 +29030,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Sencha"
     },
     {
+      "sourceId": "wikipedia-singpho",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Jingpo people",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Singpho_people"
+    },
+    {
       "sourceId": "wikipedia-son-la",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -28512,6 +29064,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026-12",
       "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E7%8C%B4%E9%AD%81"
+    },
+    {
+      "sourceId": "wikipedia-tamaryokucha",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Tamaryokucha",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Tamaryokucha"
     },
     {
       "sourceId": "wikipedia-tea-sri-lanka",
@@ -28557,6 +29118,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E8%8C%B618%E8%99%9F"
+    },
+    {
+      "sourceId": "wikipedia-turkish-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Tea in Turkey",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Turkish_tea"
     },
     {
       "sourceId": "wikipedia-valle-del-cauca",

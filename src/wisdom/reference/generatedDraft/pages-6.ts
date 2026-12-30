@@ -5,6 +5,88 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "georgian-tea",
+    "slug": "georgian-tea",
+    "kind": "tea_type",
+    "label": "Georgian tea",
+    "visibility": "public",
+    "nativeName": "格魯吉亞紅茶",
+    "parentId": "red",
+    "leaf": "red",
+    "sourceIds": [
+      "china-history-turkish-tea-2021",
+      "china-pictorial-liu-tea-2016",
+      "cppcc-liu-junzhou-2017",
+      "shanxi-daily-georgia-tea-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red tea from the Black Sea",
+        "sourceIds": [
+          "cppcc-liu-junzhou-2017",
+          "shanxi-daily-georgia-tea-2017"
+        ]
+      },
+      {
+        "key": "liu-story",
+        "label": "The Chinese house by the sea",
+        "sourceIds": [
+          "china-pictorial-liu-tea-2016",
+          "cppcc-liu-junzhou-2017"
+        ]
+      },
+      {
+        "key": "ferns-story",
+        "label": "Under the ferns",
+        "sourceIds": [
+          "china-history-turkish-tea-2021",
+          "shanxi-daily-georgia-tea-2017"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ginseng-oolong",
+    "slug": "ginseng-oolong",
+    "kind": "tea_type",
+    "label": "Ginseng oolong",
+    "visibility": "public",
+    "nativeName": "人参乌龙",
+    "parentId": "oolong",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "sandasi-2016",
+      "stavrianidi-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ginseng oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "coating",
+        "label": "The coating",
+        "sourceIds": []
+      },
+      {
+        "key": "sweetness-why",
+        "label": "Why the sweetness lasts",
+        "sourceIds": [
+          "stavrianidi-2018"
+        ]
+      },
+      {
+        "key": "ginseng-name",
+        "label": "Which ginseng",
+        "sourceIds": [
+          "sandasi-2016"
+        ]
+      }
+    ]
+  },
+  {
     "id": "goishi-cha",
     "slug": "goishi-cha",
     "kind": "tea_type",
@@ -895,55 +977,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "selling-word",
         "label": "A word sellers use",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "guzhu-zisun",
-    "slug": "guzhu-zisun",
-    "kind": "tea_type",
-    "label": "Guzhu Zisun",
-    "visibility": "public",
-    "nativeName": "顧渚紫筍",
-    "parentId": "green",
-    "madeIn": [
-      "zhejiang"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "huzhou-guzhu-governors-2022",
-      "sohu-guzhu-tribute-2021",
-      "yuan-gao-tea-mountain-poem"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Purple is better than green",
-        "sourceIds": [
-          "sohu-guzhu-tribute-2021"
-        ]
-      },
-      {
-        "key": "poem-story",
-        "label": "What the governor packed in with the tea",
-        "sourceIds": [
-          "huzhou-guzhu-governors-2022",
-          "yuan-gao-tea-mountain-poem"
-        ]
-      },
-      {
-        "key": "express-story",
-        "label": "Ten days to the capital",
-        "sourceIds": [
-          "huzhou-guzhu-governors-2022"
-        ]
-      },
-      {
-        "key": "party-story",
-        "label": "The party Bai Juyi missed",
-        "sourceIds": [
-          "huzhou-guzhu-governors-2022"
-        ]
       }
     ]
   }
