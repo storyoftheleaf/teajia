@@ -18,7 +18,7 @@ import { INSTAGRAM_URL } from '../../lib/siteMeta';
 
 type FooterLinkItem = { label: string; to?: string; href?: string };
 
-const PHOTO = '/read/essay/cup-in-hands.jpg';
+const PHOTO = '/photos/table/cup-in-hands.jpg';
 const LINE = 'Every culture brings wisdom to the table.';
 
 /** The four sections with the pages inside each, in bar order (docs/SECTIONS.md). */

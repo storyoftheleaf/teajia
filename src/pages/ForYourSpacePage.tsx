@@ -275,7 +275,7 @@ export const ForYourSpacePage: React.FC = () => {
       </BandRun>
 
       <ActionBand
-        src="/read/essay/stained-table.jpg"
+        src="/photos/table/stained-table.jpg"
         position="50% 36%"
         title="Ask for a"
         italic="tasting"

@@ -402,7 +402,7 @@ const AdviseIndex: React.FC = () => {
             rather than navigating. Its accessible name is fixed at "Start a
             conversation", matched exactly by tests/inquiry-delivery.spec.ts. */}
         <ActionBand
-          src="/read/essay/sharing.jpg"
+          src="/photos/table/sharing.jpg"
           kicker="Start here"
           title="Start a"
           italic="conversation"
