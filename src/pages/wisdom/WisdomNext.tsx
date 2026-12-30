@@ -6,6 +6,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ThumbImage } from '../../components/shared/ThumbImage';
+import '../../wisdom/reference/wisdomDataEager';
 import { endings, type Door } from '../../wisdom/reference/nextStory';
 import { brushName, chainOf, teasUnder, type Web } from '../../wisdom/web';
 import { museumCard, museumClays } from '../../wisdom/yixingClayGuide';
@@ -37,10 +38,11 @@ const Chinese: React.FC<{ door: Door }> = ({ door }) => {
 export const WisdomNext: React.FC<{ id: string }> = ({ id }) => {
   const web = useWebData();
   const settled = usePicturesSettled();
-  const { states } = usePublicWisdomVisibility();
+  const { status, states } = usePublicWisdomVisibility();
   const isHidden = useMemo(() => hiddenFrom(states), [states]);
   const ending = endings().get(id);
-  if (!ending) return null;
+  // Nothing is shown of another page until what the owner has hidden is known.
+  if (!ending || status !== 'ready') return null;
   const seen = (door: Door) => !isHidden({ href: door.href, at: door.id });
   const next = ending.next.find(seen);
   if (!next) return null;

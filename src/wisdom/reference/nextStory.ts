@@ -8,7 +8,7 @@
  */
 import { buildWeb, chainOf, type Web } from '../web';
 import type { DraftReferencePage, PublicClaim } from './claims';
-import { mentions, type Mentions } from './mentions';
+import { labelNames, mentions, type Mentions } from './mentions';
 import { wisdomPageHref } from './pageHref';
 import { PAGE_LEADS, splitLead } from './pageLeads';
 import { GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from './wisdomData';
@@ -37,11 +37,31 @@ const TEA_OF_HOME: Record<string, string> = { 'phoenix-mountain': 'dancong', 'wu
 /** Pages that name no other and are named by none. */
 const LONELY: Record<string, string> = { wild: 'da-li-cha', 'valle-del-cauca': 'darjeeling' };
 
-const nameOf = (page: Page) => page.label.replace(/^"|"$/g, '').replace(/\s*\([^)]*\)/g, '').split(', ')[0];
+const nameOf = (page: Page) => labelNames(page.label)[0];
+
+/** Pages whose own line only makes sense once you are reading them: the sentence of theirs that opens them from outside. */
+export const FROM_OUTSIDE: Record<string, string> = {
+  'gong-ting': 'Because so little of a batch qualifies, it is the scarcest and usually the dearest ripe grade.',
+  mahei: 'The village stands inside the forest, with old tea trees among the other trees.',
+  'malaysian-returned-liu-bao': 'Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.',
+  'liu-bao': 'After about ten years the trade counts a Liu Bao as aged.',
+  dali: 'In 1639 the tea at Gantong temple, on the mountain above Dali, came out rather dark.',
+  cangwu: 'Cangwu is known for one tea, Liu Bao, and for being where it began.',
+  'bi-luo-chun-qunti': 'The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.',
+  mansong: 'Mansong tea is so sweet that people compare it to water with honey in it.',
+  jianyang: 'At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls.',
+  kanayamidori: 'Its place in the family tree is larger than its place in the fields.',
+  benifuki: 'Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993.',
+  koshun: 'The name is the fragrance of Suruga.',
+  'yi-bang-village-yunnan': 'Most old tea in southern Yunnan has big leaves. Yibang is known for small ones.',
+  'phoenix-mountain': 'The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite.',
+};
 
 const LONGEST = 170;
 /** The page's own line, else the first sentence of the story it opens on, where that is short enough to stand alone. */
 function lineOf(page: Page, claims: readonly Claim[]): string | undefined {
+  const outside = FROM_OUTSIDE[page.id];
+  if (outside && claims.some(claim => claim.text.includes(outside))) return outside;
   const line = PAGE_LEADS[page.id]?.line;
   if (line) return line;
   const { lead } = splitLead(page.id, claims.map(claim => ({ ...claim, id: claim.claimId })));
@@ -64,7 +84,7 @@ export function buildEndings(pages: readonly Page[], claims: readonly Claim[], s
   const tied = new Map<string, Set<string>>();
   for (const { a, b } of web.E) for (const [from, to] of [[a, b], [b, a]]) tied.set(from, (tied.get(from) ?? new Set()).add(to));
   const chains = new Map(pages.map(page => [page.id, chainOf(web, page.id)]));
-  const threads = (id: string) => [...names.get(id)!].filter(name => name.startsWith('thread:'));
+  const threads = new Map(pages.map(page => [page.id, [...names.get(page.id)!].filter(name => name.startsWith('thread:'))]));
 
   /** How much one page has to do with another. */
   const near = (from: string, to: string): number => {
@@ -79,7 +99,7 @@ export function buildEndings(pages: readonly Page[], claims: readonly Claim[], s
     if (tied.get(from)?.has(to)) score += 2;
     if (above[0] && above[0] === over[0]) score += 3;
     else if (above.some(id => over.includes(id) && !id.startsWith('c:'))) score += 1;
-    score += 2 * threads(from).filter(name => theirs.has(name)).length;
+    score += 2 * threads.get(from)!.filter(name => theirs.has(name)).length;
     return score;
   };
   const isStory = (id: string) => Boolean(PAGE_LEADS[id]?.line);
