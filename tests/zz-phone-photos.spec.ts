@@ -27,6 +27,8 @@ for (const theme of ['dark', 'light'] as const) {
   test(`photos ${theme}`, async ({ page }, info) => {
     test.skip(info.project.name !== 'Mobile Chrome');
     test.setTimeout(120_000);
+    page.on('pageerror', error => console.log('PAGEERROR', error.stack));
+    page.on('console', message => { if (message.type() === 'error' && !/404/.test(message.text())) console.log('CONSOLE', message.text().slice(0, 900)); });
     await openPhoneShop(page, { theme });
     await page.goto('/account');
     await page.getByTestId('ledger-starts').waitFor();
@@ -40,7 +42,7 @@ for (const theme of ['dark', 'light'] as const) {
     await page.goto('/admin/activity?tab=orders&qi=1');
     await page.getByTestId('tea-pick-row').first().waitFor();
     await shoot(page, `${theme}-invoice`);
-    await page.getByTestId('tea-pick-row').first().getByRole('button', { name: /add/i }).first().click();
+    for (const row of [0, 1, 2]) await page.getByTestId('tea-pick-row').nth(row).getByRole('button', { name: /add/i }).first().click();
     await shoot(page, `${theme}-invoice-one`);
     await page.getByTestId('invoice-review').click();
     await shoot(page, `${theme}-invoice-review`);

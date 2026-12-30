@@ -19,9 +19,12 @@ export const NEEDS = {
 
 export async function openPhoneShop(page: Page, { width = IPHONE.width, height = IPHONE.height, theme = 'dark' }: { width?: number; height?: number; theme?: 'dark' | 'light' } = {}) {
   await page.setViewportSize({ width, height });
+  // Anything not answered below is a read that failed, which every part of
+  // these screens leaves out; an empty answer of the wrong shape breaks them.
   await page.context().route('**/api/**', route => {
-    const path = new URL(route.request().url()).pathname;
-    return route.fulfill({ json: path.startsWith('/api/me/') || path.startsWith('/api/accounts/') ? {} : [] });
+    // The suite's own stubs for photographs and the reader keep their answers.
+    if (/\/api\/(media\/|public\/read\/publish-state$|read\/session$)/.test(route.request().url())) return route.fallback();
+    return route.fulfill({ status: 404, json: { error: 'Not found' } });
   });
   await injectAuth(page);
   await page.addInitScript(({ theme }) => {
