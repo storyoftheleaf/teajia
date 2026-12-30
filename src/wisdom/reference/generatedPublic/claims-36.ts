@@ -3,6 +3,232 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "sheng:history-modern",
+    "pageId": "sheng",
+    "sectionKey": "history-modern",
+    "label": "Collectors and mountains",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu'er in general",
+    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sheng:identity",
+    "pageId": "sheng",
+    "sectionKey": "identity",
+    "label": "What sheng means",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
+    "sourceIds": [
+      "teaguardian-raw-cooked-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sheng:making",
+    "pageId": "sheng",
+    "sectionKey": "making",
+    "label": "How raw pu’er is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "杀青",
+        "pinyin": "shā qīng",
+        "gloss": "kill-green"
+      },
+      {
+        "original": "晒青",
+        "pinyin": "shài qīng",
+        "gloss": "sun-drying"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "máo chá",
+        "gloss": "rough tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sheng:notice-aged",
+    "pageId": "sheng",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged raw pu’er",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "樟香",
+        "pinyin": "zhāng xiāng",
+        "gloss": "camphor aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aged raw pu'er",
+    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sheng:pressing",
+    "pageId": "sheng",
+    "sectionKey": "pressing",
+    "label": "Pressing",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuó chá",
+        "gloss": "tuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu'er in general",
+    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sheng:processing",
+    "pageId": "sheng",
+    "sectionKey": "processing",
+    "label": "From maocha to finished tea",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sheng Pu’er",
+    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
+    "sourceIds": [
+      "teaguardian-raw-cooked-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sheng:storage",
+    "pageId": "sheng",
+    "sectionKey": "storage",
+    "label": "Storage",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Sheng"
+    },
+    "terms": [
+      {
+        "original": "干仓",
+        "pinyin": "gān cāng",
+        "gloss": "dry storage"
+      },
+      {
+        "original": "湿仓",
+        "pinyin": "shī cāng",
+        "gloss": "humid storage"
+      }
+    ],
+    "rev": 2,
+    "scope": "Raw pu'er in general",
+    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shi-da-cha:aroma-why",
+    "pageId": "shi-da-cha",
+    "sectionKey": "aroma-why",
+    "label": "Where its flower comes from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shi-da-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made in one study; aroma compounds and gene activity.",
+    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
+    "sourceIds": [
+      "zhou-2023-shidacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shi-da-cha:definition",
+    "pageId": "shi-da-cha",
+    "sectionKey": "definition",
+    "label": "What Shi Da Cha is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shi-da-cha"
+    },
+    "terms": [
+      {
+        "original": "柿大茶",
+        "pinyin": "shi da cha",
+        "gloss": "persimmon large tea"
+      },
+      {
+        "original": "太平猴魁",
+        "pinyin": "tai ping hou kui",
+        "gloss": "the green tea made from it"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nature of the plant and its main use.",
+    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
+    "sourceIds": [
+      "zhou-2023-shidacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "shi-da-cha:strains",
     "pageId": "shi-da-cha",
     "sectionKey": "strains",
@@ -641,6 +867,37 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "shou:fair-hall-story",
+    "pageId": "shou",
+    "sectionKey": "fair-hall-story",
+    "label": "The tea that dried in the trade fair hall",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [
+      {
+        "original": "张成",
+        "pinyin": "zhāng chéng",
+        "gloss": "Zhang Cheng"
+      },
+      {
+        "original": "寿星茶",
+        "pinyin": "shòuxīng chá",
+        "gloss": "longevity tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
+    "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
+    "sourceIds": [
+      "ifeng-guangdong-puer-2015"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "shou:hong-kong-cellars-history",
     "pageId": "shou",
     "sectionKey": "hong-kong-cellars-history",
@@ -699,246 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The aged ripe style, not any lot",
     "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:piling-1973",
-    "pageId": "shou",
-    "sectionKey": "piling-1973",
-    "label": "Yunnan learns the pile",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan state factories, 1973 to 1975",
-    "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:piling-history",
-    "pageId": "shou",
-    "sectionKey": "piling-history",
-    "label": "The first attempts at piling",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Trade history before 1973",
-    "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:piling-today",
-    "pageId": "shou",
-    "sectionKey": "piling-today",
-    "label": "Piling today",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Current factory practice in general",
-    "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:rice-scent",
-    "pageId": "shou",
-    "sectionKey": "rice-scent",
-    "label": "A sticky rice scent",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Shou (ripe pu’er)",
-    "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:rice-scent-why",
-    "pageId": "shou",
-    "sectionKey": "rice-scent-why",
-    "label": "Why it smells of sticky rice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Shou",
-      "grade": "sticky-rice"
-    },
-    "terms": [
-      {
-        "original": "糯米香",
-        "pinyin": "nuòmǐ xiāng",
-        "gloss": "sticky rice scent"
-      }
-    ],
-    "rev": 2,
-    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
-    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
-    "sourceIds": [
-      "pu-erh-pile-microbiome-2025",
-      "two-ap-foods-review-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:wet-piling",
-    "pageId": "shou",
-    "sectionKey": "wet-piling",
-    "label": "Wet piling",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "wet piling"
-      }
-    ],
-    "rev": 2,
-    "scope": "The wet-pile process in general",
-    "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
-    "sourceIds": [
-      "white2tea-ripe-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shou:wet-piling-why",
-    "pageId": "shou",
-    "sectionKey": "wet-piling-why",
-    "label": "What happens in the pile",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Shou"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Who lives in the pile",
-    "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
-    "sourceIds": [
-      "pu-erh-microbiome-metabolites-2016",
-      "pu-erh-pile-multiomics-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:definition",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "definition",
-    "label": "The Golden Water Turtle",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "磊石寺",
-        "pinyin": "Lěishí Sì",
-        "gloss": "Leishi temple"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi cultivar, the oolong made from it and its name",
-    "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "wikipedia-zh-shuijingui"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:leaf-why",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "leaf-why",
-    "label": "A lively leaf on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [
-      {
-        "original": "可可碱",
-        "pinyin": "kěkě jiǎn",
-        "gloss": "theobromine"
-      },
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shui-jin-gui:notice",
-    "pageId": "shui-jin-gui",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shui-jin-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
     "reviewState": "approved"
   }
 ];

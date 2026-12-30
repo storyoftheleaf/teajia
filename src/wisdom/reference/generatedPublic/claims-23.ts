@@ -3,6 +3,111 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "liu-an:common-impressions",
+    "pageId": "liu-an",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liu-an:definition",
+    "pageId": "liu-an",
+    "sectionKey": "definition",
+    "label": "What Liu An basket tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安篓茶",
+        "pinyin": "liù ān lǒu chá",
+        "gloss": "Liu An basket tea"
+      },
+      {
+        "original": "安茶",
+        "pinyin": "ān chá",
+        "gloss": "An tea"
+      },
+      {
+        "original": "祁门",
+        "pinyin": "qímén",
+        "gloss": "Qimen"
+      },
+      {
+        "original": "六安瓜片",
+        "pinyin": "liù ān guāpiàn",
+        "gloss": "Liu An Gua Pian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Liu An basket tea is a dark tea packed into small bamboo baskets and kept for years. Despite its name it is made in Qimen County in southern Anhui, around Luxi and Rongkou, not in Lu'an, from the local small-leaf Qimen bush that Keemun red tea also comes from. In the south it was sold as Liu An, and sellers today use Liu An, Lu An, Lao Liu An and An tea for the same basket tea; the name is said to come from its following the Liu An way of making and trading. It is not Liu An Gua Pian, a green tea from the Lu'an area that only shares part of the name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liu-an:making",
+    "pageId": "liu-an",
+    "sectionKey": "making",
+    "label": "How Liu An is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "夜露",
+        "pinyin": "yè lù",
+        "gloss": "night dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "liu-an:notice-aged",
     "pageId": "liu-an",
     "sectionKey": "notice-aged",
@@ -848,99 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. That fits what each plant is, a mixed crowd beside a single bush.",
     "sourceIds": [
       "longjing-peptides-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "long-jing-43:plant",
-    "pageId": "long-jing-43",
-    "sectionKey": "plant",
-    "label": "Why gardens plant it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-43"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Agronomic traits reported in a 2020 study.",
-    "text": "Growers value it first for waking early, a week or more ahead of the old mixed gardens, in a tea whose first picking earns the most. Its shoots also come evenly, which makes picking and shaping in the pan more regular. The team that chose it for genome work counts it among the most widely grown tea cultivars in China, and lists cold resistance, early sprouting and ready adaptation to different plantations.",
-    "sourceIds": [
-      "wang-2020-longjing43-genome"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "long-jing-qunti-zhong:definition",
-    "pageId": "long-jing-qunti-zhong",
-    "sectionKey": "definition",
-    "label": "What Qunti means",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-qunti-zhong"
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term and its place at West Lake.",
-    "text": "Qunti zhong means a population variety: not one plant but many, raised from seed and kept as a mixed local stock. For West Lake Longjing this is the traditional bush, the one the single clones were later chosen from. The word says how the plants were bred and nothing about age, so a Qunti tea is not by that name an old bush tea.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "long-jing-qunti-zhong:leaf",
-    "pageId": "long-jing-qunti-zhong",
-    "sectionKey": "leaf",
-    "label": "Beside Number 43",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-qunti-zhong"
-    },
-    "terms": [
-      {
-        "original": "龙井长叶",
-        "pinyin": "long jing chang ye",
-        "gloss": "Longjing long leaf, another clone"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two studies comparing the population with Longjing 43.",
-    "text": "Set beside its widely planted child, the old population shows a shared base and real differences. A 2025 study found similar amounts of catechins in both, more theanine and glutamine in Longjing 43, and far more kinds of small peptides in the Qunti leaf, 865 against 497. A 2024 study picked both at 80 and at 500 metres. Green tea from the higher leaf had more flavonoids, amino acids and sugars.",
-    "sourceIds": [
-      "longjing-altitude-2024",
-      "longjing-peptides-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "long-jing-qunti-zhong:seed-why",
-    "pageId": "long-jing-qunti-zhong",
-    "sectionKey": "seed-why",
-    "label": "Why no two bushes match",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "long-jing-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Seed propagation in tea and its effect on a population garden.",
-    "text": "A tea flower as a rule will not set seed with its own pollen, so every seed has two different parents and comes up as a new combination. A garden grown this way is a family, not a row of copies. That is why its shoots open at different times and differ in size and colour, and why the finished leaf looks less even than that of a clone. It is also a store of variety: Longjing 43 was one plant found in it, and there is no telling what else it holds until someone goes bush by bush.",
-    "sourceIds": [
-      "lei-biluochun-gwas-2023"
     ],
     "reviewState": "approved"
   }

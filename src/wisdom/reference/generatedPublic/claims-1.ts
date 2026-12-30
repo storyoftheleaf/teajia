@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "7572:before-numbers-story",
+    "pageId": "7572",
+    "sectionKey": "before-numbers-story",
+    "label": "Before the numbers",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "7572"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Blending before and after the numbered recipes.",
+    "text": "A cake of 7572 should taste like the last one: dark, smooth and sweet. That sounds ordinary now. Before the numbers it was unusual.\n\nIn the years of Red Seal, the blend changed with whoever was ordering. Hong Kong's old merchants remembered that a buyer's wishes could decide what went into a cake. One order was made to taste like Blue Label Song Pin, an old private brand. Two cakes in the same wrapper could be full of buds or full of big leaves.\n\nIn the middle of the 1970s the factories began to write their recipes down and give them numbers. 7572 was one of the first, with the raw cakes 7532 and 7542. From then on you could ask for a tea by its number and expect to know what you would get.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "7572:definition",
     "pageId": "7572",
     "sectionKey": "definition",
@@ -928,38 +948,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Anhua dark tea style kit",
     "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anhua-dark:making",
-    "pageId": "anhua-dark",
-    "sectionKey": "making",
-    "label": "How Anhua tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黑毛茶",
-        "pinyin": "hēi máochá",
-        "gloss": "dark raw tea"
-      },
-      {
-        "original": "松烟香",
-        "pinyin": "sōngyān xiāng",
-        "gloss": "pine-smoke aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
     "sourceIds": [],
     "reviewState": "approved"
   }

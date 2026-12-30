@@ -3,6 +3,26 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bai-wen:distance-why",
+    "pageId": "bai-wen",
+    "sectionKey": "distance-why",
+    "label": "Why it stands apart from Qing Xin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-wen"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic distance of TTES 17 in one 2014 study",
+    "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bai-wen:parentage",
     "pageId": "bai-wen",
     "sectionKey": "parentage",

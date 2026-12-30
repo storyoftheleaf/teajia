@@ -354,6 +354,7 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "puer",
     "sourceIds": [
       "flagstaff-puer-hong-kong-2022",
+      "ifeng-guangdong-puer-2015",
       "mofcom-menghai-dayi-history",
       "pu-erh-microbiome-metabolites-2016",
       "pu-erh-pile-microbiome-2025",
@@ -388,6 +389,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "piling-history",
         "label": "The first attempts at piling",
         "sourceIds": []
+      },
+      {
+        "key": "fair-hall-story",
+        "label": "The tea that dried in the trade fair hall",
+        "sourceIds": [
+          "ifeng-guangdong-puer-2015"
+        ]
       },
       {
         "key": "piling-1973",

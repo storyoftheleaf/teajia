@@ -417,6 +417,13 @@ export const PART: readonly DraftReferencePage[] = [
         ]
       },
       {
+        "key": "grade-a-story",
+        "label": "The words somebody cut out",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p43"
+        ]
+      },
+      {
         "key": "reading-the-name",
         "label": "Red Seal on a label",
         "sourceIds": [

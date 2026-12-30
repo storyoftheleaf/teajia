@@ -3,6 +3,112 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dong-ding:definition",
+    "pageId": "dong-ding",
+    "sectionKey": "definition",
+    "label": "A hill's oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冻顶乌龙",
+        "pinyin": "Dongding wulong",
+        "gloss": "Dong Ding oolong"
+      },
+      {
+        "original": "青心乌龙",
+        "pinyin": "qingxin wulong",
+        "gloss": "Green Heart oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity and bushes",
+    "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:name",
+    "pageId": "dong-ding",
+    "sectionKey": "name",
+    "label": "Frozen peak, or just the top",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "崠顶",
+        "pinyin": "dongding",
+        "gloss": "mountain summit, older spelling"
+      },
+      {
+        "original": "冻脚",
+        "pinyin": "dongjiao",
+        "gloss": "frozen feet"
+      }
+    ],
+    "rev": 1,
+    "scope": "the place name and its early spelling",
+    "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:notice",
+    "pageId": "dong-ding",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dong-ding:roast-why",
     "pageId": "dong-ding",
     "sectionKey": "roast-why",
@@ -840,124 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The leaf and the name story, legends told as legends.",
     "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fu-brick:definition",
-    "pageId": "fu-brick",
-    "sectionKey": "definition",
-    "label": "What sets Fu brick apart",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [
-      {
-        "original": "茯砖",
-        "pinyin": "fu zhuan",
-        "gloss": "Fu brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fu brick as a style",
-    "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
-    "sourceIds": [
-      "xiang-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fu-brick:notice",
-    "pageId": "fu-brick",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fu brick in general; flower notes are on the golden flower page",
-    "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
-    "sourceIds": [
-      "xiao-2022",
-      "yan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fu-brick:raw-leaf-why",
-    "pageId": "fu-brick",
-    "sectionKey": "raw-leaf-why",
-    "label": "Why the raw leaf matters to the flower",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "one controlled 2025 experiment",
-    "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
-    "sourceIds": [
-      "zhao-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fu-brick:where-made",
-    "pageId": "fu-brick",
-    "sectionKey": "where-made",
-    "label": "Not only one province",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "comparison of bricks from five provinces",
-    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
-    "sourceIds": [
-      "xiao-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:da-hao",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "da-hao",
-    "label": "Its neighbour, Fuding Da Hao",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福鼎大毫茶",
-        "pinyin": "Fuding Da Hao Cha",
-        "gloss": "Fuding big down tea"
-      },
-      {
-        "original": "汪家洋村",
-        "pinyin": "Wangjiayang cun",
-        "gloss": "Wangjiayang village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fuding Da Hao, chromosome sets and origin",
-    "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
-    "sourceIds": [
-      "fddh-genome-2026"
-    ],
     "reviewState": "approved"
   }
 ];

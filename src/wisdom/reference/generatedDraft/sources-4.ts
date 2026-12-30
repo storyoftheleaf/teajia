@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "liu-isotope-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of harvest season and altitude on the traceability of Fenghuang Dancong tea",
+    "author": "Wenwen Liu et al.",
+    "publishedDate": "2025-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
+  },
+  {
+    "sourceId": "liu-theanine-2017",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "L-Theanine Content and Related Gene Expression among Different Tea Plant Tissues and Cultivars",
+    "author": "Liu Zhi-Wei and colleagues",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+  },
+  {
+    "sourceId": "liubao-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Liupao tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
+  },
+  {
     "sourceId": "liupao-aging-2026",
     "publisher": "Foods",
     "publisherRoleLabel": "Peer reviewed study",
@@ -264,6 +291,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2012-01-17",
     "url": "https://www.moa.gov.tw/ws.php?id=2444926"
+  },
+  {
+    "sourceId": "moa-suan-gan-cha-2014",
+    "publisher": "Ministry of Agriculture, Taiwan",
+    "publisherRoleLabel": "Government knowledge site",
+    "title": "Taiwan’s only pressed tea, Hakka suan gan cha",
+    "author": "Wu Deliang",
+    "publishedDate": "2014-07-15",
+    "url": "https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=variety&id=54073"
   },
   {
     "sourceId": "mofcom-menghai-dayi-history",
@@ -833,6 +869,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
   },
   {
+    "sourceId": "sina-mansong-tears-2017",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Prince Mountain at Mansong, the sweetness of tears",
+    "author": "",
+    "publishedDate": "2017-06-28",
+    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
+  },
+  {
+    "sourceId": "sina-mansong-village-2018",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Interview",
+    "title": "The head of Mansong village talks about its tea",
+    "author": "",
+    "publishedDate": "2018-03-21",
+    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
+  },
+  {
     "sourceId": "sina-menghai-factory-history",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -849,59 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "The 1996 Zhen Chun Ya cakes",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya-lin",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
-  },
-  {
-    "sourceId": "six-tea-mountains-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "six-tea-mountains-names-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "sohu-fengqing-tree-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "News report",
-    "title": "The 3,200 year old tea king",
-    "author": "",
-    "publishedDate": "2016-09-29",
-    "url": "https://m.sohu.com/n/469374250/"
-  },
-  {
-    "sourceId": "sohu-four-factories-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Yunnan’s four state tea factories",
-    "author": "",
-    "publishedDate": "2016-11-08",
-    "url": "https://m.sohu.com/n/472610334/"
   }
 ];

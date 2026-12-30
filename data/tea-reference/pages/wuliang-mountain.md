@@ -7,6 +7,9 @@ native_name: 无量山
 parent: yunnan
 leaf: sheng
 visibility: public
+source_ids:
+  - sohu-wuliang-2016
+  - thepaper-tea-mountains-2022
 ---
 
 ## Where Wuliang Mountain is {#where}
@@ -20,6 +23,16 @@ The range has a monsoon climate: a warm, rainy summer and a drier, misty winter,
 ## Old trees, wild and planted {#trees}
 
 Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.
+
+## Boiled with pepper and ginger {#pepper-tea-story}
+
+Wuliang tea is known today for being fragrant and soft. In one of the oldest accounts of it, tea from these mountains was boiled with pepper, ginger and cinnamon.
+
+That was in 864. A Chinese official named Fan Chuo was writing a book about the peoples of the south, and he gave their tea one short passage. It came from the mountains around Yinsheng, he said. It was picked loose, with no special way of making it. The Mengshe people cooked it with the spices and drank it.
+
+Yinsheng was a seat of the Nanzhao kingdom, where the town of Jingdong is now. Wuliang rises on one side of the valley and Ailao on the other.
+
+The Yi who live on Wuliang keep count in families. They say they have been there for fifty-seven generations. [cite:sohu-wuliang-2016] [cite:thepaper-tea-mountains-2022]
 
 ## What the name means {#name}
 

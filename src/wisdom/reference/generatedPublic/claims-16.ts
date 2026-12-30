@@ -3,6 +3,131 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "hsinchu:tea-townships",
+    "pageId": "hsinchu",
+    "sectionKey": "tea-townships",
+    "label": "The tea townships",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "峨眉",
+        "pinyin": "Éméi",
+        "gloss": "Emei Township"
+      },
+      {
+        "original": "北埔",
+        "pinyin": "Běipǔ",
+        "gloss": "Beipu Township"
+      },
+      {
+        "original": "橫山",
+        "pinyin": "Héngshān",
+        "gloss": "Hengshan Township"
+      },
+      {
+        "original": "竹東",
+        "pinyin": "Zhúdōng",
+        "gloss": "Zhudong Township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
+    "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:where-it-is",
+    "pageId": "hsinchu",
+    "sectionKey": "where-it-is",
+    "label": "Where Hsinchu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新竹",
+        "pinyin": "Xīnzhú",
+        "gloss": "Hsinchu; new bamboo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
+    "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:why-people-value-it",
+    "pageId": "hsinchu",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Hsinchu tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "東方美人",
+        "pinyin": "Dōngfāng měirén",
+        "gloss": "Oriental Beauty; Eastern Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
+    "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hua-juan:definition",
+    "pageId": "hua-juan",
+    "sectionKey": "definition",
+    "label": "What a hua juan is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "花卷",
+        "pinyin": "hua juan",
+        "gloss": "flower roll"
+      },
+      {
+        "original": "千两茶",
+        "pinyin": "qian liang cha",
+        "gloss": "thousand tael tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The form, its sizes and the two readings of the name.",
+    "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p33",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hua-juan:making",
     "pageId": "hua-juan",
     "sectionKey": "making",
@@ -812,130 +937,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak.",
     "sourceIds": [
       "wikipedia-huangshan-maofeng-zh-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:making",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "making",
-    "label": "Dried over heat, left in its own shape",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "烘青",
-        "pinyin": "hong qing",
-        "gloss": "baked green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hand making as recorded in one village, and the general baked green method",
-    "text": "Maofeng is dried with gentle heat and is not pressed against a pan the way Longjing is, so the shoot keeps much of the shape it grew in. In one village where it was still made by hand in 2017, two charcoal fires did all the work. A strong one stopped the leaf from oxidising and began the drying, and a mild one finished it in bamboo baskets. The small bud sets there were not rolled at all, since a thick, juicy bud breaks when it is forced.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:decline",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "decline",
-    "label": "Giving way to clones",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Decline of landraces and conservation.",
-    "text": "These local bushes have been losing ground to clones, which bud early and evenly. In 2020 the tea institute of Anhui's academy of agricultural sciences set up a store for them and has gathered more than 90,000 seeds from 27 tea growing counties and districts. A clone can always be planted again from a cutting. A seed garden, once it is dug up, cannot be made a second time.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:definition",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "definition",
-    "label": "What the Qunti is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [
-      {
-        "original": "黄山种",
-        "pinyin": "huang shan zhong",
-        "gloss": "Huangshan variety"
-      },
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "population variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nature of the population and use.",
-    "text": "The Huangshan Qunti is the mixed stock of local tea bushes raised from seed in the hills of southern Anhui. Growers and researchers often write Huangshan Zhong, the Huangshan variety. It is one of the traditional sources of leaf for Huangshan Maofeng. Unlike the plants of a clone garden, its bushes are relatives that differ one from the next.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:genetics-why",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "genetics-why",
-    "label": "Two groups, much in common",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "292 accessions, ten SSR markers.",
-    "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:place-why",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "place-why",
-    "label": "The same plant moved north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of two sites.",
-    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
-    "sourceIds": [
-      "huangshanzhong-translocation-2025"
     ],
     "reviewState": "approved"
   }

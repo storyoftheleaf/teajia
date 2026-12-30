@@ -3,6 +3,99 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "long-jing-43:plant",
+    "pageId": "long-jing-43",
+    "sectionKey": "plant",
+    "label": "Why gardens plant it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Agronomic traits reported in a 2020 study.",
+    "text": "Growers value it first for waking early, a week or more ahead of the old mixed gardens, in a tea whose first picking earns the most. Its shoots also come evenly, which makes picking and shaping in the pan more regular. The team that chose it for genome work counts it among the most widely grown tea cultivars in China, and lists cold resistance, early sprouting and ready adaptation to different plantations.",
+    "sourceIds": [
+      "wang-2020-longjing43-genome"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-qunti-zhong:definition",
+    "pageId": "long-jing-qunti-zhong",
+    "sectionKey": "definition",
+    "label": "What Qunti means",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-qunti-zhong"
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term and its place at West Lake.",
+    "text": "Qunti zhong means a population variety: not one plant but many, raised from seed and kept as a mixed local stock. For West Lake Longjing this is the traditional bush, the one the single clones were later chosen from. The word says how the plants were bred and nothing about age, so a Qunti tea is not by that name an old bush tea.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-qunti-zhong:leaf",
+    "pageId": "long-jing-qunti-zhong",
+    "sectionKey": "leaf",
+    "label": "Beside Number 43",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-qunti-zhong"
+    },
+    "terms": [
+      {
+        "original": "龙井长叶",
+        "pinyin": "long jing chang ye",
+        "gloss": "Longjing long leaf, another clone"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two studies comparing the population with Longjing 43.",
+    "text": "Set beside its widely planted child, the old population shows a shared base and real differences. A 2025 study found similar amounts of catechins in both, more theanine and glutamine in Longjing 43, and far more kinds of small peptides in the Qunti leaf, 865 against 497. A 2024 study picked both at 80 and at 500 metres. Green tea from the higher leaf had more flavonoids, amino acids and sugars.",
+    "sourceIds": [
+      "longjing-altitude-2024",
+      "longjing-peptides-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-qunti-zhong:seed-why",
+    "pageId": "long-jing-qunti-zhong",
+    "sectionKey": "seed-why",
+    "label": "Why no two bushes match",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation in tea and its effect on a population garden.",
+    "text": "A tea flower as a rule will not set seed with its own pollen, so every seed has two different parents and comes up as a new combination. A garden grown this way is a family, not a row of copies. That is why its shoots open at different times and differ in size and colour, and why the finished leaf looks less even than that of a clone. It is also a store of variety: Longjing 43 was one plant found in it, and there is no telling what else it holds until someone goes bush by bush.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "longjing:bushes",
     "pageId": "longjing",
     "sectionKey": "bushes",
@@ -857,118 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-03-p19",
       "global-tea-hut-2017-03-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:where-it-is",
-    "pageId": "luxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Luxi is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芦溪乡",
-        "pinyin": "Luxi xiang",
-        "gloss": "reed stream township"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "an cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi township, Qimen County",
-    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:history",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "history",
-    "label": "The army that stayed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement of the Nationalist soldiers",
-    "text": "The village was built by soldiers. Nationalist Chinese troops who would not surrender in 1949 fought their way out of Yunnan into Burma, and in 1961 General Tuan Shi-wen led some 4,000 of them across to this mountain. Thailand let them stay in return for guarding the frontier against communist insurgency, and in time granted most of them citizenship. For years the opium trade paid for much of their life here.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:tea",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "tea",
-    "label": "Tea from Taiwan in place of opium",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Introduction of Taiwanese tea and the present trade",
-    "text": "Tea came as part of the answer to opium. Under Kriangsak Chamanan, a general who became prime minister, a project from 1973 brought tea plants from Taiwan, and crop substitution later spread tea, coffee and fruit where poppies had grown. Today the village is known above all for oolong made in the Taiwanese manner from hill-grown leaf, and tea shops line its streets.",
-    "sourceIds": [
-      "wikipedia-doi-mae-salong",
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mae-salong-chiang-rai:where-it-is",
-    "pageId": "mae-salong-chiang-rai",
-    "sectionKey": "where-it-is",
-    "label": "A Chinese village on a Thai ridge",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mae salong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "美斯乐",
-        "pinyin": "Meisile",
-        "gloss": "Chinese name of Mae Salong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, names, height and people",
-    "text": "Mae Salong is a village on Doi Mae Salong, a mountain of the Daen Lao range in Mae Fa Luang district of Chiang Rai, near Myanmar. Its official Thai name, Santikhiri, means hill of peace. Tea gardens cover slopes at about 1,200 to 1,400 metres, and many villagers are of Yunnanese Chinese descent.",
-    "sourceIds": [
-      "wikipedia-santikhiri"
     ],
     "reviewState": "approved"
   }

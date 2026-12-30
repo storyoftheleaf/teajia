@@ -5,6 +5,78 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yabukita",
+    "slug": "yabukita",
+    "kind": "cultivar",
+    "label": "Yabukita",
+    "visibility": "public",
+    "nativeName": "薮北",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021",
+      "yabukita-snp-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Yabukita is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "global-tea-hut-2020-07-p13",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "first-bush-history",
+        "label": "The bush beside the bamboo",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A Shizuoka seedling with an unusual ancestry",
+        "sourceIds": [
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "spread",
+        "label": "Why growers took it up",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13",
+          "japan-breeding-review-2026",
+          "yabukita-snp-2019"
+        ]
+      },
+      {
+        "key": "weakness",
+        "label": "The cost of one bush everywhere",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Its family",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yancha",
     "slug": "yancha",
     "kind": "tea_type",
@@ -878,81 +950,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "zhaoan-baxian-turning-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "zhejiang",
-    "slug": "zhejiang",
-    "kind": "major_region",
-    "label": "Zhejiang",
-    "visibility": "public",
-    "nativeName": "浙江",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-en-anji-bai-cha-2026",
-      "wikipedia-en-zhejiang-2026",
-      "wikipedia-longjing-en",
-      "wikipedia-zh-zhejiang-2026",
-      "zisun-zhwiki"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hills behind a long coast",
-        "sourceIds": [
-          "wikipedia-en-zhejiang-2026"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "A green tea province",
-        "sourceIds": [
-          "wikipedia-en-anji-bai-cha-2026",
-          "wikipedia-longjing-en"
-        ]
-      },
-      {
-        "key": "lu-yu-history",
-        "label": "Where the first book of tea was finished",
-        "sourceIds": [
-          "wikipedia-zh-zhejiang-2026",
-          "zisun-zhwiki"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhen-pin",
-    "slug": "zhen-pin",
-    "kind": "leaf_grade",
-    "label": "Zhen Pin",
-    "visibility": "draft",
-    "nativeName": "珍品",
-    "parentId": "tieguanyin",
-    "classOf": "tieguanyin",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhen Pin means",
-        "sourceIds": []
-      },
-      {
-        "key": "how-graded",
-        "label": "How Tieguanyin is graded",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-sits",
-        "label": "Where Zhen Pin sits",
-        "sourceIds": []
-      },
-      {
-        "key": "names-vary",
-        "label": "Grade names vary by seller",
-        "sourceIds": []
       }
     ]
   }

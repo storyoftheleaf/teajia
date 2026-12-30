@@ -3,6 +3,167 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mi-lan-xiang:sweet-potato-tree",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "sweet-potato-tree",
+    "label": "The sweet potato tree",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "香番薯",
+        "pinyin": "xiang fan shu",
+        "gloss": "fragrant sweet potato"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story of one old tree, told as a story",
+    "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "miaoli-county:history",
+    "pageId": "miaoli-county",
+    "sectionKey": "history",
+    "label": "One tea district with Taipei",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [
+      {
+        "original": "膨風茶",
+        "pinyin": "peng feng cha",
+        "gloss": "bragger's tea, a name for Oriental Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Northern tea district history including Miaoli",
+    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "miaoli-county:tea-townships",
+    "pageId": "miaoli-county",
+    "sectionKey": "tea-townships",
+    "label": "The white tip townships",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "頭份",
+        "pinyin": "tou fen",
+        "gloss": "Toufen"
+      },
+      {
+        "original": "頭屋",
+        "pinyin": "tou wu",
+        "gloss": "Touwu"
+      },
+      {
+        "original": "老田寮",
+        "pinyin": "lao tian liao",
+        "gloss": "Laotianliao"
+      },
+      {
+        "original": "三灣",
+        "pinyin": "san wan",
+        "gloss": "Sanwan"
+      },
+      {
+        "original": "南庄",
+        "pinyin": "nan zhuang",
+        "gloss": "Nanzhuang"
+      },
+      {
+        "original": "獅潭",
+        "pinyin": "shi tan",
+        "gloss": "Shitan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty townships in Miaoli",
+    "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "miaoli-county:where-it-is",
+    "pageId": "miaoli-county",
+    "sectionKey": "where-it-is",
+    "label": "Hills between range and strait",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miaoli County geography",
+    "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+    "sourceIds": [
+      "wikipedia-zh-miaoli"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mie-prefecture:kabusecha",
+    "pageId": "mie-prefecture",
+    "sectionKey": "kabusecha",
+    "label": "Covered tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "かぶせ茶",
+        "pinyin": "kabusecha",
+        "gloss": "covered tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kabusecha as made in Mie",
+    "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mie-prefecture:old-name-and-uji",
     "pageId": "mie-prefecture",
     "sectionKey": "old-name-and-uji",
@@ -801,168 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "assamica-ancient-trees-plant-diversity-2024",
       "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:trees",
-    "pageId": "naka",
-    "sectionKey": "trees",
-    "label": "Small leaves on rocky ground",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The tea trees of Naka.",
-    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04",
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "naka:where-it-is",
-    "pageId": "naka",
-    "sectionKey": "where-it-is",
-    "label": "A Lahu village on Mengsong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "naka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "那卡",
-        "pinyin": "Naka",
-        "gloss": "a Chinese spelling of a Lahu name"
-      },
-      {
-        "original": "腊卡",
-        "pinyin": "Laka",
-        "gloss": "another spelling of the same village"
-      },
-      {
-        "original": "大曼吕",
-        "pinyin": "Da Manlü",
-        "gloss": "the village that administers Naka"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, name and soil of Naka.",
-    "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p04"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:coal-and-after",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "coal-and-after",
-    "label": "Coal took the gardens",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包種",
-        "pinyin": "bao zhong",
-        "gloss": "the wrapped kind, a lightly oxidised striped oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and survival of Nangang tea",
-    "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:first-bushes",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "first-bushes",
-    "label": "Camphor camp to tea hills",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王水錦",
-        "pinyin": "wang shui jin",
-        "gloss": "Wang Shuijin"
-      },
-      {
-        "original": "魏靜時",
-        "pinyin": "wei jing shi",
-        "gloss": "Wei Jingshi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of tea planting in Nangang",
-    "text": "In 1885 two men from Anxi, Wang Shuijin and Wei Jingshi, came to a camphor camp at Dakeng. They judged the warmth, rain and soil right for tea and planted it, and Nangang is counted as the birthplace of Taiwan's Baozhong. Some thirty five years on, the same two men worked out how to bring a flower scent from the leaf alone.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nangang-district-taipei:where-it-is",
-    "pageId": "nangang-district-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Taipei's eastern hills",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nangang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大坑",
-        "pinyin": "da keng",
-        "gloss": "Dakeng, the great ravine"
-      },
-      {
-        "original": "舊莊",
-        "pinyin": "jiu zhuang",
-        "gloss": "Jiuzhuang"
-      },
-      {
-        "original": "文山",
-        "pinyin": "wen shan",
-        "gloss": "Wenshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nangang District geography",
-    "text": "Nangang is a district at the eastern edge of the Taipei basin. Its northern half is a small plain along the Keelung River where most people live, and its southern half is hills of a few hundred metres, which run on into Shenkeng and Shiding. The tea belonged to those hills, around Dakeng and what is now Jiuzhuang, inside the wider Wenshan Baozhong country.",
-    "sourceIds": [
-      "wikipedia-zh-nangang"
     ],
     "reviewState": "approved"
   }

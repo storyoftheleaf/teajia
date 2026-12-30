@@ -807,7 +807,9 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2021-06-p25",
       "global-tea-hut-2021-06-p31",
       "huangshan-landraces-2025",
-      "leaf-size-gwas-2020"
+      "leaf-size-gwas-2020",
+      "sina-mansong-tears-2017",
+      "sina-mansong-village-2018"
     ],
     "sections": [
       {
@@ -821,6 +823,14 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2021-06-p25",
           "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "burned-garden-story",
+        "label": "The village that burned its own tea",
+        "sourceIds": [
+          "sina-mansong-tears-2017",
+          "sina-mansong-village-2018"
         ]
       },
       {

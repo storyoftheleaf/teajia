@@ -3,6 +3,27 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "assam:cambod-why",
+    "pageId": "assam",
+    "sectionKey": "cambod-why",
+    "label": "Why Cambod is a mixture",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genetic make-up of Cambod type tea",
+    "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
+    "sourceIds": [
+      "three-domestications-plos-2016",
+      "wambulwa-africa-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "assam:definition",
     "pageId": "assam",
     "sectionKey": "definition",
@@ -933,26 +954,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The cultivar TTES 17",
     "text": "Bai Lu, Egret, is number 17 among the tea plants bred by Taiwan's tea research station. It is a cross with both Chinese small leaf and Assam large leaf ancestry, and the station lists it for oolong and green tea. The name is the white egret of the paddy fields. The autumn term White Dew is also spelled Bai Lu in English, and it is a harvest date, not a plant.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-wen:distance-why",
-    "pageId": "bai-wen",
-    "sectionKey": "distance-why",
-    "label": "Why it stands apart from Qing Xin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-wen"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic distance of TTES 17 in one 2014 study",
-    "text": "Taiwan's gardens are close to one another in blood. Qing Xin alone covered more than half the tea land in 2011, and it is the father of numbers 19 and 20 as well. Bai Lu sits at the other end. A 2014 study compared 55 teas at 39 points in their DNA and gave each pair a distance. Among the 37 plants of Chinese type or mixed Chinese and Assam type, the widest gap of all, 0.62, lay between Qing Xin and Bai Lu, against an average of 0.44. For a breeder that distance is useful: when a garden is planted with near relatives, one disease or one bad season can reach all of them.",
     "sourceIds": [
       "hu-tea-germplasm-2014"
     ],

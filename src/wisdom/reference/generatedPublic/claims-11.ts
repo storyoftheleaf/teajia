@@ -3,6 +3,124 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fu-brick:definition",
+    "pageId": "fu-brick",
+    "sectionKey": "definition",
+    "label": "What sets Fu brick apart",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [
+      {
+        "original": "茯砖",
+        "pinyin": "fu zhuan",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fu brick as a style",
+    "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
+    "sourceIds": [
+      "xiang-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:notice",
+    "pageId": "fu-brick",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fu brick in general; flower notes are on the golden flower page",
+    "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
+    "sourceIds": [
+      "xiao-2022",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:raw-leaf-why",
+    "pageId": "fu-brick",
+    "sectionKey": "raw-leaf-why",
+    "label": "Why the raw leaf matters to the flower",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "one controlled 2025 experiment",
+    "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
+    "sourceIds": [
+      "zhao-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-brick:where-made",
+    "pageId": "fu-brick",
+    "sectionKey": "where-made",
+    "label": "Not only one province",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "fu-brick"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "comparison of bricks from five provinces",
+    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
+    "sourceIds": [
+      "xiao-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:da-hao",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "da-hao",
+    "label": "Its neighbour, Fuding Da Hao",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福鼎大毫茶",
+        "pinyin": "Fuding Da Hao Cha",
+        "gloss": "Fuding big down tea"
+      },
+      {
+        "original": "汪家洋村",
+        "pinyin": "Wangjiayang cun",
+        "gloss": "Wangjiayang village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fuding Da Hao, chromosome sets and origin",
+    "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
+    "sourceIds": [
+      "fddh-genome-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fuding-da-bai:definition",
     "pageId": "fuding-da-bai",
     "sectionKey": "definition",
@@ -840,128 +958,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Why Fujian makes many distinct styles: climate and separated mountain pockets, as sellers explain it",
     "text": "Fujian is warm and wet, with a subtropical monsoon climate, mist on the hills and mild winters. Its mountains and valleys cut the province into pockets with their own weather, and before modern roads the makers in each pocket worked on their own. Over centuries each area settled on its own plant varieties and its own way of making tea. That is the reason sellers give for Fujian making more distinct styles than any other Chinese province, and it is why Fujian on its own says little about what a tea is.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:word-tea",
-    "pageId": "fujian",
-    "sectionKey": "word-tea",
-    "label": "The word tea",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶",
-        "pinyin": "chá",
-        "gloss": "tea; the Mandarin word"
-      },
-      {
-        "original": "茶",
-        "pinyin": "tê",
-        "gloss": "tea; the southern Fujian pronunciation"
-      }
-    ],
-    "rev": 1,
-    "scope": "The southern Fujian origin of the English word tea",
-    "text": "The English word tea comes from the southern Fujian pronunciation of the Chinese word, close to te, which Dutch traders carried home from the coast around Xiamen. Languages that received tea by sea mostly say some form of tea, and those that received it overland say some form of cha. It is a small reason people link Fujian with the early overseas tea trade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fukuoka-prefecture:finishing",
-    "pageId": "fukuoka-prefecture",
-    "sectionKey": "finishing",
-    "label": "A warmer finishing fire",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fukuoka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "火入れ",
-        "pinyin": "hiire",
-        "gloss": "the finishing fire"
-      }
-    ],
-    "rev": 1,
-    "scope": "Regional finishing style",
-    "text": "Japanese makers give finished leaf a last drying heat, called hiire, and regions differ in how far they take it. Around Kyoto it is kept moderate and discreet. Around Yame it is meant to be clearly noticed, adding a toasted, nutty, sweet note over the green of the leaf. It is a regional habit more than a rule, and each maker decides.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fukuoka-prefecture:shaded-teas",
-    "pageId": "fukuoka-prefecture",
-    "sectionKey": "shaded-teas",
-    "label": "A home of shaded tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fukuoka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      },
-      {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gyokuro and kabusecha in Fukuoka",
-    "text": "Yame is the largest home of gyokuro, the shaded leaf rolled into needles: more than 40 percent of Japan's comes from here, and Uji is the other great name for it. Fukuoka is also one of the two chief prefectures, with Mie, for kabusecha, which is shaded for a shorter time and less heavily. Both rest on the same idea: less light before picking keeps more of the sweet amino acids in the leaf and checks the catechins.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-gyokuro"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fukuoka-prefecture:where-it-is",
-    "pageId": "fukuoka-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Yame is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fukuoka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "八女茶",
-        "pinyin": "Yame-cha",
-        "gloss": "Yame tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yame and Fukuoka",
-    "text": "Fukuoka is the northern prefecture of Kyushu, and its tea name is Yame, a city in the mountainous south of the prefecture. Yame tea is grown in the city and the land around it and is known throughout Japan. On a label the word Yame usually says more than the word Fukuoka.",
-    "sourceIds": [
-      "wikipedia-en-yame-2026"
-    ],
     "reviewState": "approved"
   }
 ];

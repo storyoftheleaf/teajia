@@ -12,6 +12,8 @@ source_ids:
   - global-tea-hut-2021-06-p31
   - huangshan-landraces-2025
   - leaf-size-gwas-2020
+  - sina-mansong-tears-2017
+  - sina-mansong-village-2018
 ---
 
 ## A village on Yibang {#where-it-is}
@@ -21,6 +23,18 @@ Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming 
 ## Tea for the court {#tribute-history}
 
 Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record. [cite:global-tea-hut-2021-06-p31] [cite:global-tea-hut-2021-06-p25]
+
+## The village that burned its own tea {#burned-garden-story}
+
+Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.
+
+The emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.
+
+So the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.
+
+That is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.
+
+Since 2006 the village has been planting again, with cuttings taken from the old trees. [cite:sina-mansong-village-2018] [cite:sina-mansong-tears-2017]
 
 ## The small leaf {#small-leaf}
 

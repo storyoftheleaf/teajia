@@ -155,6 +155,8 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p41",
+      "sina-pasha-visit-2011",
+      "sohu-pasha-2019",
       "wang-xishuangbanna-metabolomics-2026"
     ],
     "sections": [
@@ -177,6 +179,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "gardens-and-people",
         "label": "Hani gardens around the villages",
         "sourceIds": []
+      },
+      {
+        "key": "tied-branches-story",
+        "label": "They tied the branches down",
+        "sourceIds": [
+          "sina-pasha-visit-2011",
+          "sohu-pasha-2019"
+        ]
       },
       {
         "key": "against-neighbours",

@@ -5,6 +5,94 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "asatsuyu:offspring-why",
+    "pageId": "asatsuyu",
+    "sectionKey": "offspring-why",
+    "label": "A parent of the southern cultivars",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "asatsuyu"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "つゆひかり",
+        "pinyin": "Tsuyuhikari",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Asatsuyu",
+    "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars descended from Asatsuyu",
+        "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Review quotes opened: 6.0 plus 4.4 percent; Tsuyuhikari cross also in Shizuoka prefecture papers",
+        "evidenceIds": [
+          "EVIDENCE-F3F64F09456821987A88B6C2",
+          "EVIDENCE-64FE829AD01038493CACB0B1",
+          "EVIDENCE-23B8FE23A282226533821B67",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "assam:africa",
+    "pageId": "assam",
+    "sectionKey": "africa",
+    "label": "The seed that went to Africa",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "assam"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "African cultivars",
+    "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
+    "sourceIds": [
+      "wambulwa-africa-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "African cultivars",
+        "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1904 to 1912 removed: only one modelled scenario; shares taken from the study",
+        "evidenceIds": [
+          "EVIDENCE-2A9F08CE68F23276306A6F32"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "assam:cambod-why",
     "pageId": "assam",
     "sectionKey": "cambod-why",
@@ -850,98 +938,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-B68FEA992BFE1B4D37F5F902",
           "EVIDENCE-83FA4CF9143413AB78F7045B",
           "EVIDENCE-D2EEB35C184E92EF6EBAD882"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-ji-guan:definition",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "definition",
-    "label": "A pale bush among the four",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      },
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      },
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi cultivar and the oolong made from it",
-    "text": "Bai Ji Guan, White Cockscomb, is one of Wuyi's four famous bushes, with Da Hong Pao, Tie Luo Han and Shui Jin Gui, and it is the one you can pick out by eye. Its buds come up bright yellow among the dark green of its neighbours, and in the sun the older leaves can look almost white. Together they recall a rooster's comb, which is where the name comes from. It is a medium-sized bush, grown from cuttings and made into rock oolong.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi cultivar and the oolong made from it",
-        "text": "Bai Ji Guan, White Cockscomb, is one of Wuyi's four famous bushes, with Da Hong Pao, Tie Luo Han and Shui Jin Gui, and it is the one you can pick out by eye. Its buds come up bright yellow among the dark green of its neighbours, and in the sun the older leaves can look almost white. Together they recall a rooster's comb, which is where the name comes from. It is a medium-sized bush, grown from cuttings and made into rock oolong.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut 2019 article opened and read; small leaf wording replaced by its medium-sized bush",
-        "evidenceIds": [
-          "EVIDENCE-75A49EB47634F1E4489D0C27",
-          "EVIDENCE-6DF8AE61B3696B66B813CCB1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bai-ji-guan:legend-history",
-    "pageId": "bai-ji-guan",
-    "sectionKey": "legend-history",
-    "label": "The rooster",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "bai-ji-guan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Legend of the name",
-    "text": "The name comes with a legend. A rooster fought off an eagle to save a child, and died of its wounds. It was buried with honour, by a monk in one telling and by a village in the other, and a tea bush with pale leaves grew where it lay.",
-    "sourceIds": [
-      "global-tea-hut-2015-06-p3",
-      "wikipedia-bai-jiguan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Legend of the name",
-        "text": "The name comes with a legend. A rooster fought off an eagle to save a child, and died of its wounds. It was buried with honour, by a monk in one telling and by a village in the other, and a tea bush with pale leaves grew where it lay.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two tellings opened; told once as legend; unsupported Ming date removed",
-        "evidenceIds": [
-          "EVIDENCE-14E88D0353F1A5A0B149AE0E",
-          "EVIDENCE-67ECE6DAC41A927D34B2D55A"
         ]
       }
     ],

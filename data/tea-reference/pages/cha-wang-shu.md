@@ -9,6 +9,7 @@ class: any
 leaf: sheng
 visibility: public
 source_ids:
+  - global-tea-hut-2021-06-p21
 ---
 
 ## What it is, in one line {#definition-line}
@@ -34,3 +35,11 @@ Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh lea
 ## Tree or garden {#on-a-label}
 
 On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.
+
+## A king you could mistake for a bush {#burned-roots-story}
+
+The forest called Tea King Tree, in the hills behind Guafengzhai, gives a tea that people love for being sweet, fresh and lively. You would expect giants.
+
+Getting there used to mean the back of a motorbike, on a path along the cliffs. One visitor was told beforehand that when stones fell there you could hear them rattle for five minutes. After the path ended there was a river to cross and a climb. Then the guides stopped beside some clumps of thin branches with no trunk at all.
+
+The trunks had been there once. The forest had burned several times, in troubled years or when fields were being cleared, and the old trees burned with it. The roots lived. Each clump is one old tree that came up again from under the ground. [cite:global-tea-hut-2021-06-p21]

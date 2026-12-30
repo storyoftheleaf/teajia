@@ -515,6 +515,8 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2014-09-p29",
       "global-tea-hut-2017-11-p19",
       "global-tea-hut-2017-11-p23",
+      "sohu-chuncheng-factory-2024",
+      "sohu-kunming-ripe-tea-2025",
       "wikipedia-zh-kunming-factory-2026"
     ],
     "sections": [
@@ -532,6 +534,14 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2017-11-p19",
           "global-tea-hut-2017-11-p23",
           "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "chen-peiren-story",
+        "label": "The man they left off the list",
+        "sourceIds": [
+          "sohu-chuncheng-factory-2024",
+          "sohu-kunming-ripe-tea-2025"
         ]
       },
       {

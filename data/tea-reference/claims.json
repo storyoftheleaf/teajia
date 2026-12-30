@@ -60943,6 +60943,626 @@
       "withdrawn": null
     },
     {
+      "claim_id": "shou:fair-hall-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Shou"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "张成",
+          "pinyin": "zhāng chéng",
+          "gloss": "Zhang Cheng"
+        },
+        {
+          "original": "寿星茶",
+          "pinyin": "shòuxīng chá",
+          "gloss": "longevity tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
+          "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-129431432E8C55DB7C1350DF",
+            "EVIDENCE-9F2A0FBD23F54E6BF1CF8BD7",
+            "EVIDENCE-9383709CE8D93B2A2CC916F7",
+            "EVIDENCE-6B93FA65AC4FF41859674E4F",
+            "EVIDENCE-12BF7F0848B1424A5B521FBE"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "kunming-tea-factory:chen-peiren-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "kunming"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "陈佩仁",
+          "pinyin": "chén pèirén",
+          "gloss": "Chen Peiren"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Told by a later factory where Chen worked, with a second account beside it.",
+          "text": "People who drink a lot of ripe pu'er talk about two old tastes, Menghai's and Kunming's. Kunming's first tonne was made by a man who wasn't allowed to go and learn how.\n\nChen Peiren grew up in his father's tea shop in Kunming. In the 1940s they noticed another shop selling a strange red tea that the city's Cantonese loved. It looked like tea that had been rained on. The Chens bought some, decided somebody had done it on purpose, and worked out how to make it themselves. But they had nobody to sell it to.\n\nIn 1956 the shop was folded into the state factory. The father went to the warehouse and the son to the tasting room.\n\nIn 1973 the province chose people to go to Guangdong and learn wet piling. The Kunming factory put Chen on its list. The company crossed him off, because his family had owned a shop and that made him a capitalist.\n\nSo he asked the factory for a tonne of old, coarse leaf that had gone damp in storage, and he did what he had done as a young man. It worked, and the tea was sold to Hong Kong. The people who had made the trip came home and failed several times, until they changed the warm water for cold.\n\nThe story of the list comes from a later Kunming factory where Chen was chief tea maker. A second account agrees that he went first, and that the group went to Guangdong because one man's tonne wasn't enough.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-A9B4B367DA46E75647B07226",
+            "EVIDENCE-A8EAFEE06880B85DDB94AC3E",
+            "EVIDENCE-1BAF0A496EE87371B987FFB6",
+            "EVIDENCE-E2D8E9CFC77267359F61CB1B",
+            "EVIDENCE-EE9BC6A39FC66DBD2CD254DD"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "red-seal:grade-a-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "red-seal"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "甲级",
+          "pinyin": "jiǎjí",
+          "gloss": "Grade A"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Grade A wrappers, as Hong Kong tea house owners remembered them.",
+          "text": "The best Red Seal is packed with buds. It is thick and strong, with a scent of orchid. When it was new it was so harsh that Hong Kong drinkers didn't want it.\n\nTwo small words were printed on those wrappers, under the ring: Grade A. You would think that helped to sell them. But old Hong Kong tea house owners remember cakes where the seller had cut the two words out and pasted plain white paper over the hole. Perhaps the tea wouldn't sell, or it was going to a different buyer.\n\nThe patched cakes and the whole ones went into the same bamboo tubes. Today a case of twelve tubes may have ten or fifteen cakes with the words still there. It is the same tea inside, but those are the ones that cost the most, and their owners don't like to let them go.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-080C5A72F0BC7E02D6F0DA5F",
+            "EVIDENCE-C1CFE3998A378067A0712C25",
+            "EVIDENCE-8E00A9414AD7064DC467AC88"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wet-stored:year-unknown-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "wet-stored"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "不知年",
+          "pinyin": "bù zhī nián",
+          "gloss": "Year Unknown"
+        },
+        {
+          "original": "珍藏",
+          "pinyin": "zhēncáng",
+          "gloss": "Collector’s Treasure"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Small Hong Kong tea shops since the 1970s.",
+          "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-F9127B6785A4F9A53551E127",
+            "EVIDENCE-40B247C73E2E232E0ACDA76A",
+            "EVIDENCE-DD69146B8CBF1BAA43E62473",
+            "EVIDENCE-D2CB7C4FB41EE762F9087186"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tea-heads:tea-monk-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Shou",
+        "process_in_name": [
+          "heads",
+          "head"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶头",
+          "pinyin": "chátóu",
+          "gloss": "the monk who makes the tea"
+        },
+        {
+          "original": "粒粒香",
+          "pinyin": "lìlì xiāng",
+          "gloss": "fragrant in every grain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "How Li Wenhua explained the name he gave.",
+          "text": "Tea heads don't open like other leaf. They stay in hard little lumps and give thick, sweet tea for a long time, and they are very good boiled.\n\nFor about thirty years nobody sold them as a tea of their own. They were the lumps left over from a ripe pile, and they were chopped up and mixed into cheap tea.\n\nAround 2005 a tea maker called Li Wenhua thought that was a waste. He had them cut, sieved and picked clean, steamed them longer than usual and pressed them into cakes. Then he needed a name. One idea was Li Li Xiang, which means fragrant in every grain.\n\nHe chose an older word. In the great temples of the past, the monk who made the tea for everyone was called the cha tou, the tea head, and he made it by boiling. Li added lao, old, out of respect, because he pictured an elderly monk who had been doing it for years. So the old in the name belongs to the monk. The tea can be quite young.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-373E43A2A7E31C001F686DD8",
+            "EVIDENCE-73E7E1CFD2BC8C58CD32EEA1",
+            "EVIDENCE-CCB3758E40CA57554CD6F643"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zi-juan:purple-tip-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "zi-juan"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "紫尖",
+          "pinyin": "zǐ jiān",
+          "gloss": "Purple Tip"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The finding of the plant, told by the China Tea Science Society.",
+          "text": "The buds, leaves and stems of this plant are all purple. Even the seed pods have a purple tinge.\n\nThe first person to notice the colour was Zhou Pengju, a tea researcher. In 1954 he saw some bushes with purplish shoots among the old tea on Nannuo Mountain. In the same years he and the botanist Cai Xitao found the huge old tree on Nannuo that became famous as the king of tea trees.\n\nThe purple bushes had to wait. Later two of his colleagues, Wang Chaoji and Wang Ping, took up what he had told them. They went through a garden that had been grown from Nannuo tea, and there was one plant that was purple all the way through. They called it Zi Jian, Purple Tip. Only afterwards did it become Zi Juan, Purple Beauty.\n\nThe king of tea trees died in 1994. The purple plant has been raised from cuttings ever since, and now grows in most of China's tea regions.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-49D1772A567C374BCA97CB82",
+            "EVIDENCE-0E45A8657949427F2F0E95D6",
+            "EVIDENCE-6787750B38AF023408972BFB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "da-xue-shan:dry-year-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "da xue shan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "大户赛",
+          "pinyin": "dàhùsài",
+          "gloss": "Dahusai"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Mengku mountain in 1997, and a wartime story told of the Yongde one.",
+          "text": "The wild tea on Da Xue Shan grows high and in thick forest, and until 1997 hardly anyone knew how much of it there was.\n\nBamboo was the reason. It grew so densely across the mountain above Mengku that it worked like a wall. In 1997 there was a drought. The bamboo dried up and died, and gaps opened. People from Dahusai, the village below, began to go up through them. Behind the bamboo they found wild tea trees, and more behind those, across about 850 hectares. Scientists who came to see it said it was the highest, largest and densest wild tea forest then known.\n\nIt is hot country, with mangoes and walnuts in the valleys, so a big snow mountain sounds like a joke. But the tops are over 3,000 metres and in winter they turn white. People were wary of going up. In Yongde, on another of the mountains with this name, they tell of an American Flying Tigers plane that was shot down in the war. Everyone on board lived through the crash, the story says, and nobody ever walked out of the forest.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-10C9978AC4A16F4EC5BECA4E",
+            "EVIDENCE-55B359C646199649ED7BC1E7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mansong:burned-garden-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "mansong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "王子山",
+          "pinyin": "wángzǐ shān",
+          "gloss": "Prince Mountain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The village’s own telling; no Qing record of the burning is cited.",
+          "text": "Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.\n\nThe emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.\n\nSo the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.\n\nThat is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.\n\nSince 2006 the village has been planting again, with cuttings taken from the old trees.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-2084B8DB571268F622435A37",
+            "EVIDENCE-F32764169A5A7C4F9939DBE0",
+            "EVIDENCE-D60A63B4AF85D414BE65AB8F",
+            "EVIDENCE-9321DB3F52AF2D5ABA1368E1",
+            "EVIDENCE-44D6DF2BFDFEAD43365B7659"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pasha:tied-branches-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "pasha"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Local telling on the old trees and villages of Pasha.",
+          "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-14D31A8BEA849649E4EB717F",
+            "EVIDENCE-42A1E2AD139EAD723A190662",
+            "EVIDENCE-3214D2508A7067EB49635924"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "tai-di-cha:salt-officer-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "tai-di-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "白孟愚",
+          "pinyin": "bái mèngyú",
+          "gloss": "Bai Mengyu"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Bai Mengyu’s planting of 1938 and what followed.",
+          "text": "Rows of clipped bushes look like the oldest way to grow tea. In Yunnan they are newer than the radio.\n\nIn 1932 the province sent a man called Bai Mengyu to its far south to look after salt and taxes. He looked around and decided that the place should live from tea. He went to Hunan and Hubei to see how it was grown there, then to Japan to study. In 1938 he planted 100,000 tea plants on Nannuo Mountain, most of them in level rows along the slope. The old trees of Nannuo stood scattered in the forest. His are said to be the first tea rows in Yunnan.\n\nThe rows spread twenty years later. In 1958 Mao Zedong visited a commune in Anhui, pointed at the hills and said that more tea should be planted on the slopes. After that it was planted everywhere. At first about a thousand bushes went into one mu, a plot of about 670 square metres. Later it was three to five thousand.\n\nNow some of that is being undone. On Jingmai Mountain, from 2010, farmers cut out every second bush or more, planted shade trees between the rest and let them grow up.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-3B2697636A8D75877148E327",
+            "EVIDENCE-B77D35DDDDFED3CEC949ABB6",
+            "EVIDENCE-D3922D5B08B76590AAF75AB8",
+            "EVIDENCE-64FB85B62A10C32F749DF3B0"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dali:flowering-tea-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "dali"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "感通寺",
+          "pinyin": "gǎntōng sì",
+          "gloss": "Gantong temple"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Xu Xiake’s own diary; the horse and the flower are a legend he retells.",
+          "text": "In 1639 the tea at Gantong temple, on the mountain above Dali, came out rather dark. The monks fired it and then dried it in the sun. The traveller Xu Xiake drank it there and thought it tasted very good.\n\nHe had walked in while it was being picked. The tea trees in the courtyard stood among tall pines and bamboo and were about ten metres high, and every picker was up a ladder.\n\nIn front of the hall was a stone pavilion with twelve poems in it. They had been written by an emperor. Some 250 years before, when the first Ming emperor had just taken Yunnan, a monk from this temple travelled to the capital with two presents, a white horse and a tea tree. The emperor came out to look at them. At that moment, the story goes, the horse neighed and the tea tree burst into flower.\n\nThe emperor was delighted. When the monk went home by river, he wrote him a poem for each place the boat would pass, and he told his scholars to write some too. By Xu Xiake's time the emperor's own handwriting was lost, but the poems were still there, cut in stone.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-370936FAF4F6D4BA0F1B204F",
+            "EVIDENCE-E0F8FDB6D495ECAFA015CB5D",
+            "EVIDENCE-768B3C1CC8FC4F20E769B517"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "suan-gan-cha:altar-fruit-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "suan-gan-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "虎头柑",
+          "pinyin": "hǔtóu gān",
+          "gloss": "tiger head citrus"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Hakka tea of Miaoli, told in 2014.",
+          "text": "This tea is black and as hard as a rock. You need a hammer to get a piece off. In the cup it is mellow, a little sour, and it smells of orange peel.\n\nIt starts with the most handsome fruit on the New Year altar. Tiger head citrus is huge, thick-skinned and bright orange, and it can sit in front of the ancestors for a month without going bad. It is also so sour that nobody can eat it. When the holiday was over most families threw it away.\n\nHakka families couldn't bear to. They also had a pile of broken leaf left from making tea. So they put one inside the other, and steamed it, pressed it and dried it again and again until it would keep for ten years.\n\nThen people had money for medicine from a shop, and the tea was nearly forgotten. Xu Shiwen of Toufen hadn't forgotten it. When he was a boy with a cough, his mother used to make him a cup. He went round asking the old tea makers how it was done. His takes three months and nine steamings. Each fruit is tied up in wire, and the wire has to be taken off and tied again each time, because the fruit keeps getting smaller.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-37C66AC9D9F23E1B8D8759C7",
+            "EVIDENCE-1659A9AD532EC572E342D05B",
+            "EVIDENCE-C860AAC9DA774C4631044668",
+            "EVIDENCE-0847D7D0BA753742613F9AC5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "sticky-rice:beside-the-house-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "sticky-rice"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Dai use of the herb.",
+          "text": "The smell of fresh cooked rice in this tea comes from a small plant that likes deep shade and puts out only a few leaves.\n\nIn Xishuangbanna the Dai used to pick it in the forest. They dried the leaves, stored them at home and dropped a few into the tea bowl. They liked it so much that they planted it around their bamboo houses, so that they only had to step outside.\n\nIt doesn't need rolling or firing. The leaves are dried in the shade and mixed in, one part to ten parts of tea, and everything is shut up together until the tea smells of rice.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-BAC79EA106261CBD93BFF1DA",
+            "EVIDENCE-828D8D4D4E0DC76B4C7B0140"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "wuliang-mountain:pepper-tea-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "wuliang mountain"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "银生",
+          "pinyin": "yínshēng",
+          "gloss": "Yinsheng"
+        },
+        {
+          "original": "蛮书",
+          "pinyin": "mán shū",
+          "gloss": "Fan Chuo’s book on the south"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "One passage of the Man Shu, and what the Yi of Wuliang say.",
+          "text": "Wuliang tea is known today for being fragrant and soft. In one of the oldest accounts of it, tea from these mountains was boiled with pepper, ginger and cinnamon.\n\nThat was in 864. A Chinese official named Fan Chuo was writing a book about the peoples of the south, and he gave their tea one short passage. It came from the mountains around Yinsheng, he said. It was picked loose, with no special way of making it. The Mengshe people cooked it with the spices and drank it.\n\nYinsheng was a seat of the Nanzhao kingdom, where the town of Jingdong is now. Wuliang rises on one side of the valley and Ailao on the other.\n\nThe Yi who live on Wuliang keep count in families. They say they have been there for fifty-seven generations.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-B7A967225E5229E847A1CBF0",
+            "EVIDENCE-403A23EB88795A12F03F8F64",
+            "EVIDENCE-98E362294795C77960D84ADB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "cha-wang-shu:burned-roots-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "cha-wang-shu"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The Guafengzhai forest called Tea King Tree.",
+          "text": "The forest called Tea King Tree, in the hills behind Guafengzhai, gives a tea that people love for being sweet, fresh and lively. You would expect giants.\n\nGetting there used to mean the back of a motorbike, on a path along the cliffs. One visitor was told beforehand that when stones fell there you could hear them rattle for five minutes. After the path ended there was a river to cross and a climb. Then the guides stopped beside some clumps of thin branches with no trunk at all.\n\nThe trunks had been there once. The forest had burned several times, in troubled years or when fields were being cleared, and the old trees burned with it. The roots lived. Each clump is one old tree that came up again from under the ground.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-1D205DDA2BCF0602DA27E872",
+            "EVIDENCE-6B879E279799885F6BD3AA61"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "7572:before-numbers-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "7572"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Blending before and after the numbered recipes.",
+          "text": "A cake of 7572 should taste like the last one: dark, smooth and sweet. That sounds ordinary now. Before the numbers it was unusual.\n\nIn the years of Red Seal, the blend changed with whoever was ordering. Hong Kong's old merchants remembered that a buyer's wishes could decide what went into a cake. One order was made to taste like Blue Label Song Pin, an old private brand. Two cakes in the same wrapper could be full of buds or full of big leaves.\n\nIn the middle of the 1970s the factories began to write their recipes down and give them numbers. 7572 was one of the first, with the raw cakes 7532 and 7542. From then on you could ask for a tea by its number and expect to know what you would get.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-E5D1AA3E577F2C8BB4F76FC0",
+            "EVIDENCE-F2CD6E2F2B9D915E2B43E052"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhong-cha-pai:one-character-story",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "zhong-cha-pai"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶叶",
+          "pinyin": "cháyè",
+          "gloss": "tea leaf"
+        },
+        {
+          "original": "茶业",
+          "pinyin": "cháyè",
+          "gloss": "the tea trade"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The company’s first years, told by Xinhua.",
+          "text": "The mark on the wrapper is a green tea in a ring of red. It is meant to be read as a picture: eight times the character zhong, for China, around the character cha, for tea, so the tea goes out in every direction.\n\nThe company behind it began in November 1949, when the new People's Republic was a few weeks old. Its first manager was Wu Juenong, whom many tea people still call the tea sage of modern times. It was approved as the China Tea Leaf Company. But it was going to run everything, from planting and buying to making and selling, and leaf seemed too small a word. In Chinese, leaf and trade are both pronounced ye. So one character on the sign was changed, and it opened as the China Tea Trade Company.\n\nThe mark came in 1951, the first tea trademark of the new country. In about ten years the tea sold abroad under it had earned 140 million US dollars.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+          "evidence_ids": [
+            "EVIDENCE-1F0D56B7CA2B618D4E2DB52C",
+            "EVIDENCE-83A490707692316EC9EE5776",
+            "EVIDENCE-C391798E053495AA9F2AF4BC"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
       "claim_id": "shizu-7132:name-history",
       "basis": "trade_knowledge",
       "axis": "plant",

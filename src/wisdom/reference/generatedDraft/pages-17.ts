@@ -5,6 +5,110 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "wuyi-cai-cha",
+    "slug": "wuyi-cai-cha",
+    "kind": "cultivar",
+    "label": "Wuyi Cai Cha",
+    "visibility": "public",
+    "nativeName": "武夷菜茶",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "global-tea-hut-2019-09-p45",
+      "global-tea-hut-2019-09-p55",
+      "japan-ssr-parentage-2021",
+      "jiang-2024-fujian-snp",
+      "lapsang-longan-2026",
+      "liu-2022-wuyi-snp",
+      "tea-self-incompatibility-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The old seed-grown bushes of Wuyi",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p29",
+          "lapsang-longan-2026"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Where the named bushes came from",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p29",
+          "jiang-2024-fujian-snp"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why every seedling differs",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45",
+          "japan-ssr-parentage-2021",
+          "tea-self-incompatibility-2016"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "What the DNA says",
+        "sourceIds": [
+          "liu-2022-wuyi-snp"
+        ]
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "lapsang-longan-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wuyi-mountains",
+    "slug": "wuyi-mountains",
+    "kind": "major_region",
+    "label": "Wuyi Mountains",
+    "visibility": "public",
+    "nativeName": "武夷山",
+    "parentId": "fujian",
+    "photo": "/photos/wisdom/wuyi-mountains.webp",
+    "sourceIds": [
+      "rougui-origin-2023"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where the Wuyi Mountains are",
+        "sourceIds": []
+      },
+      {
+        "key": "nature",
+        "label": "Why tea grows well here",
+        "sourceIds": []
+      },
+      {
+        "key": "zones",
+        "label": "The core, the edge and the river banks",
+        "sourceIds": []
+      },
+      {
+        "key": "two-teas",
+        "label": "Two kinds of tea, two parts of the mountain",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Wuyi on a label",
+        "sourceIds": [
+          "rougui-origin-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "wuzhou",
     "slug": "wuzhou",
     "kind": "major_region",
@@ -804,78 +908,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why the roots under it matter",
         "sourceIds": [
           "ma-rootstock-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yabukita",
-    "slug": "yabukita",
-    "kind": "cultivar",
-    "label": "Yabukita",
-    "visibility": "public",
-    "nativeName": "薮北",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021",
-      "yabukita-snp-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yabukita is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "global-tea-hut-2020-07-p13",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "first-bush-history",
-        "label": "The bush beside the bamboo",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A Shizuoka seedling with an unusual ancestry",
-        "sourceIds": [
-          "yabukita-snp-2019"
-        ]
-      },
-      {
-        "key": "spread",
-        "label": "Why growers took it up",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p13",
-          "japan-breeding-review-2026",
-          "yabukita-snp-2019"
-        ]
-      },
-      {
-        "key": "weakness",
-        "label": "The cost of one bush everywhere",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Its family",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
         ]
       },
       {

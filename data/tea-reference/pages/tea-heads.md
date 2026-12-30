@@ -7,6 +7,7 @@ native_name: 老茶头
 parent: puer
 visibility: public
 source_ids:
+  - jiemian-tea-heads-2017
 ---
 
 ## What tea heads are {#definition}
@@ -16,6 +17,16 @@ Tea heads are dense clumps of leaf that stick together while ripe pu’er is wet
 ## How they form {#formation}
 
 Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.
+
+## Named after the monk who boiled the tea {#tea-monk-story}
+
+Tea heads don't open like other leaf. They stay in hard little lumps and give thick, sweet tea for a long time, and they are very good boiled.
+
+For about thirty years nobody sold them as a tea of their own. They were the lumps left over from a ripe pile, and they were chopped up and mixed into cheap tea.
+
+Around 2005 a tea maker called Li Wenhua thought that was a waste. He had them cut, sieved and picked clean, steamed them longer than usual and pressed them into cakes. Then he needed a name. One idea was Li Li Xiang, which means fragrant in every grain.
+
+He chose an older word. In the great temples of the past, the monk who made the tea for everyone was called the cha tou, the tea head, and he made it by boiling. Li added lao, old, out of respect, because he pictured an elderly monk who had been doing it for years. So the old in the name belongs to the monk. The tea can be quite young. [cite:jiemian-tea-heads-2017]
 
 ## Why "old" {#old}
 

@@ -13,7 +13,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "茶王树",
     "classOf": "any",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "global-tea-hut-2021-06-p21"
+    ],
     "sections": [
       {
         "key": "definition-line",
@@ -44,6 +46,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Tree or garden",
         "sourceIds": []
+      },
+      {
+        "key": "burned-roots-story",
+        "label": "A king you could mistake for a bush",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p21"
+        ]
       }
     ]
   },
@@ -552,7 +561,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "大雪山",
     "parentId": "yunnan",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "jiemian-lincang-2017",
+      "thepaper-tea-mountains-2022"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -568,6 +580,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "wild-trees",
         "label": "Wild trees in the forest",
         "sourceIds": []
+      },
+      {
+        "key": "dry-year-story",
+        "label": "The year the bamboo died",
+        "sourceIds": [
+          "jiemian-lincang-2017",
+          "thepaper-tea-mountains-2022"
+        ]
       },
       {
         "key": "wild-and-old",
@@ -692,7 +712,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "大理",
     "parentId": "yunnan",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "xu-xiake-diary-dian-8"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -713,6 +735,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "grown-in-dali",
         "label": "Tea grown in Dali",
         "sourceIds": []
+      },
+      {
+        "key": "flowering-tea-story",
+        "label": "The horse that neighed and the tree that flowered",
+        "sourceIds": [
+          "xu-xiake-diary-dian-8"
+        ]
       }
     ]
   },

@@ -13,7 +13,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "糯米香",
     "classOf": "any",
     "leaf": "shou",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-sticky-rice-herb-2017"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -24,6 +26,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "the-herb",
         "label": "The herb",
         "sourceIds": []
+      },
+      {
+        "key": "beside-the-house-story",
+        "label": "Growing beside the house",
+        "sourceIds": [
+          "sohu-sticky-rice-herb-2017"
+        ]
       },
       {
         "key": "common-impressions",
@@ -41,7 +50,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "酸柑茶",
     "classOf": "own",
     "leaf": "oolong-dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "moa-suan-gan-cha-2014"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -52,6 +63,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "how-made",
         "label": "How it is made",
         "sourceIds": []
+      },
+      {
+        "key": "altar-fruit-story",
+        "label": "The fruit nobody could eat",
+        "sourceIds": [
+          "moa-suan-gan-cha-2014"
+        ]
       },
       {
         "key": "what-it-tells",
@@ -74,12 +92,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "台地茶",
     "classOf": "any",
     "leaf": "sheng",
-    "sourceIds": [],
+    "sourceIds": [
+      "sohu-terrace-tea-2017"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What garden bushes means",
         "sourceIds": []
+      },
+      {
+        "key": "salt-officer-story",
+        "label": "The salt officer who planted tea in rows",
+        "sourceIds": [
+          "sohu-terrace-tea-2017"
+        ]
       },
       {
         "key": "reading",
@@ -405,7 +432,9 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "老茶头",
     "parentId": "puer",
-    "sourceIds": [],
+    "sourceIds": [
+      "jiemian-tea-heads-2017"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -416,6 +445,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "formation",
         "label": "How they form",
         "sourceIds": []
+      },
+      {
+        "key": "tea-monk-story",
+        "label": "Named after the monk who boiled the tea",
+        "sourceIds": [
+          "jiemian-tea-heads-2017"
+        ]
       },
       {
         "key": "old",
@@ -903,69 +939,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the DNA of the old bushes shows",
         "sourceIds": [
           "liu-2022-wuyi-snp"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tongqinghao",
-    "slug": "tongqinghao",
-    "kind": "producer",
-    "label": "Tongqinghao",
-    "visibility": "public",
-    "nativeName": "同慶號",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "sections": [
-      {
-        "key": "who",
-        "label": "A Yiwu house of the Liu family",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "cakes-history",
-        "label": "Loose pressing, a white horse and two lions",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "bridge-story",
-        "label": "The bridge that kept washing away",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "old-and-new",
-        "label": "The old house and the name today",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "wikipedia-tongqinghao-zh"
-        ]
-      },
-      {
-        "key": "antique-cakes",
-        "label": "Antique cakes and the price of the name",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "who-holds-the-name",
-        "label": "When the name is on a label",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43",
-          "wikipedia-tongqinghao-zh"
         ]
       }
     ]

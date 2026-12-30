@@ -13,7 +13,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "\"\"",
     "parentId": "shou",
     "classOf": "shou",
-    "sourceIds": [],
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -24,6 +26,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "reading-the-number",
         "label": "How to read the four digits",
         "sourceIds": []
+      },
+      {
+        "key": "before-numbers-story",
+        "label": "Before the numbers",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p43"
+        ]
       },
       {
         "key": "what-it-does-not-say",

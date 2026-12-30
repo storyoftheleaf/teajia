@@ -12,6 +12,8 @@ source_ids:
   - csan1-zijuan-scirep-2016
   - global-tea-hut-2017-08-p15
   - global-tea-hut-2017-08-p3
+  - thepaper-tea-mountains-2022
+  - thepaper-zijuan-ctss-2021
   - zijuan-f1-2022
   - zijuan-metabolites-2021
 ---
@@ -23,6 +25,16 @@ Zi Juan, purple beauty, is a tea plant bred at the Yunnan tea research institute
 ## One plant among 600,000 {#origin}
 
 Researchers had noticed purple shoots among the tea on Nannuo Mountain and let them be. Then, as the story is usually told, in 1985 they came upon a single tree in a large-leaf plantation of 600,000 whose buds, leaves and stems were purple all over, and from the next year they began to raise more from it. Some writers suggest it was a cross with a purple bush from Wuyi. The genetic papers describe something simpler: a mutant that arose on a Yunnan large-leaf plant and was selected from it. [cite:global-tea-hut-2017-08-p15] [cite:global-tea-hut-2017-08-p3] [cite:csan1-zijuan-scirep-2016]
+
+## First it was called Purple Tip {#purple-tip-story}
+
+The buds, leaves and stems of this plant are all purple. Even the seed pods have a purple tinge.
+
+The first person to notice the colour was Zhou Pengju, a tea researcher. In 1954 he saw some bushes with purplish shoots among the old tea on Nannuo Mountain. In the same years he and the botanist Cai Xitao found the huge old tree on Nannuo that became famous as the king of tea trees.
+
+The purple bushes had to wait. Later two of his colleagues, Wang Chaoji and Wang Ping, took up what he had told them. They went through a garden that had been grown from Nannuo tea, and there was one plant that was purple all the way through. They called it Zi Jian, Purple Tip. Only afterwards did it become Zi Juan, Purple Beauty.
+
+The king of tea trees died in 1994. The purple plant has been raised from cuttings ever since, and now grows in most of China's tea regions. [cite:thepaper-zijuan-ctss-2021] [cite:thepaper-tea-mountains-2022]
 
 ## Why it is purple {#colour-why}
 

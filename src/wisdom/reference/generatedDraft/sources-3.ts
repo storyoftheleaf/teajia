@@ -428,6 +428,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
   },
   {
+    "sourceId": "ifeng-guangdong-puer-2015",
+    "publisher": "Phoenix News",
+    "publisherRoleLabel": "News report",
+    "title": "The forgotten past of Guangdong pu’er",
+    "author": "",
+    "publishedDate": "2015-07-01",
+    "url": "https://news.ifeng.com/c/7fqFf7ACqLz"
+  },
+  {
     "sourceId": "ihchina-enshi-yulu",
     "publisher": "China Intangible Cultural Heritage",
     "publisherRoleLabel": "National list of living heritage",
@@ -527,6 +536,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.jianshu.com/p/039920f9df2f"
   },
   {
+    "sourceId": "jiemian-lincang-2017",
+    "publisher": "Jiemian News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Lincang beyond Bingdao and Xigui",
+    "author": "",
+    "publishedDate": "2017-04-21",
+    "url": "https://www.jiemian.com/article/1263239.html"
+  },
+  {
     "sourceId": "jiemian-lincang-tea",
     "publisher": "Jiemian",
     "publisherRoleLabel": "Tea writer",
@@ -543,6 +561,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-09-02",
     "url": "https://www.jiemian.com/article/1594587.html"
+  },
+  {
+    "sourceId": "jiemian-tea-heads-2017",
+    "publisher": "Jiemian News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What tea heads really are",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.jiemian.com/article/1803139.html"
   },
   {
     "sourceId": "jingdong-market-plants-2025",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Liu et al.",
     "publishedDate": "2026",
     "url": "https://europepmc.org/article/MED/42563210"
-  },
-  {
-    "sourceId": "liu-isotope-2025",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Effects of harvest season and altitude on the traceability of Fenghuang Dancong tea",
-    "author": "Wenwen Liu et al.",
-    "publishedDate": "2025-05",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12145680/"
-  },
-  {
-    "sourceId": "liu-theanine-2017",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "L-Theanine Content and Related Gene Expression among Different Tea Plant Tissues and Cultivars",
-    "author": "Liu Zhi-Wei and colleagues",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
-  },
-  {
-    "sourceId": "liubao-zhwiki",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Liupao tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
   }
 ];
