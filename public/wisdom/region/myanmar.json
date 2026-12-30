@@ -1,0 +1,12 @@
+{
+  "id": "myanmar",
+  "name": "Myanmar",
+  "country": "Myanmar",
+  "province": null,
+  "altitude": null,
+  "climate": null,
+  "description": "The country west of Yunnan where tea is fermented and eaten as lahpet as well as drunk.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}
