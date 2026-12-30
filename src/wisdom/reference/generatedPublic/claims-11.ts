@@ -3,6 +3,86 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dry-stored:director-story",
+    "pageId": "dry-stored",
+    "sectionKey": "director-story",
+    "label": "The maker who met her own tea again",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "dry-stored"
+    },
+    "terms": [
+      {
+        "original": "董国艳",
+        "pinyin": "dǒng guóyàn",
+        "gloss": "Dong Guoyan"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Dong Guoyan had spent years in charge at tea factories in Yunnan when some tea friends brought her a few cakes to drink. She had pressed those cakes herself. They had been growing old in Malaysia.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dry-stored:notice",
+    "pageId": "dry-stored",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "dry-stored"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In dry stored tea people often notice a clean smell with no cellar in it, tight leaf with some shine, a clear cup that is lighter in colour than its age suggests, and more bite and more scent than a damp stored tea of the same year.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dry-stored:storeroom-story",
+    "pageId": "dry-stored",
+    "sectionKey": "storeroom-story",
+    "label": "The customers who didn’t mind the dust",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "dry-stored"
+    },
+    "terms": [
+      {
+        "original": "宋聘",
+        "pinyin": "sòngpìn",
+        "gloss": "Songpin"
+      },
+      {
+        "original": "同昌",
+        "pinyin": "tóngchāng",
+        "gloss": "Tongchang"
+      },
+      {
+        "original": "敬昌",
+        "pinyin": "jìngchāng",
+        "gloss": "Jingchang"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dry-stored:too-dry",
     "pageId": "dry-stored",
     "sectionKey": "too-dry",
@@ -882,67 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "fddb-genome-2026",
       "tea-self-incompatibility-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:notice",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "white tea from Fuding Da Bai, not one lot",
-    "text": "In white tea from Fuding Da Bai people often notice a pale yellow liquor, a floral and fruity smell, and a sweet, savoury cup, with the budded grades the sweetest.",
-    "sourceIds": [
-      "fujian-white-cultivars-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:parentage",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "parentage",
-    "label": "Parents and children",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "what DNA says about its parents and offspring",
-    "text": "The parents of Fuding Da Bai are not known. One clue comes from the chloroplast, the small set of genes a tea plant normally takes from its mother. In a 2023 study that set was identical in Fuding Da Bai and in a tea from Anhua in Hunan, so the authors think the two may share a maternal line. Its children are easier to trace. DNA work on Chinese cultivars finds it to be one of the parents breeders have used most often.",
-    "sourceIds": [
-      "fddb-genome-2026",
-      "fuding-chloroplast-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fuding-da-bai:plant",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "plant",
-    "label": "How it grows and where it went",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "plant habit, budding, spread and uses",
-    "text": "It is a small tree with medium-sized leaves, and it wakes early. Around Fuding the buds open in the first half of March, and by early April the shoots carry a bud and three leaves, plump, yellow-green and thick with down. It was spread through eastern Fujian from 1950 and into eight more provinces from 1960, from Zhejiang to Sichuan and Guizhou. It suits green and red tea as well as white. In Guizhou in 2000 it was the leaf behind 17 of the province's 36 named teas, so the cultivar on its own does not place a tea in Fuding.",
-    "sourceIds": [
-      "wikipedia-fuding-dabai-2026"
     ],
     "reviewState": "approved"
   }

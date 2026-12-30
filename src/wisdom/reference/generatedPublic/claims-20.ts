@@ -3,6 +3,186 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jin-jun-mei:history",
+    "pageId": "jin-jun-mei",
+    "sectionKey": "history",
+    "label": "One yuan more for a kilo",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian"
+      ],
+      "name_any": [
+        "jinjunmei",
+        "jun",
+        "junmei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "江元勋",
+        "pinyin": "Jiang Yuanxun",
+        "gloss": "Tongmu tea maker"
+      },
+      {
+        "original": "梁骏德",
+        "pinyin": "Liang Junde",
+        "gloss": "tea maker credited with the first batches"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "In 1997 Jiang Yuanxun ran the village tea factory in Tongmu. He asked the export company to pay one yuan more for a kilo of tea, 23 instead of 22. They refused, and he resigned. The next year he opened his own factory, and found out how hard red tea was to sell. People were letting their fresh leaf go to be made into rock tea, the oolong of the Wuyi cliffs. He tried that too, and in 2001 he had 25 tons of it unsold in his warehouse and no money for wages.\n\nHe still had the red tea his family had made for generations. In 2005 guests from Beijing suggested making it from buds alone. He and his team worked it out that year, with the maker Liang Junde credited for the first batches, and they left out the pine smoke. It sold at prices red tea had not seen at home, and bud red teas were soon made in many other provinces.",
+    "sourceIds": [
+      "sanlian-tongmu-red-2014",
+      "wiki-jinjunmei-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-jun-mei:name-ruling",
+    "pageId": "jin-jun-mei",
+    "sectionKey": "name-ruling",
+    "label": "When a brand became a kind of tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian"
+      ],
+      "name_any": [
+        "jinjunmei",
+        "jun",
+        "junmei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "通用名称",
+        "pinyin": "tongyong mingcheng",
+        "gloss": "generic name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chinese trademark history",
+    "text": "Two Tongmu companies applied to register the name as a trademark in 2007, and others in the village argued that it belonged to all of them. The trademark office refused in 2009 on the ground that it was the name of a kind of red tea, and in December 2013 the Beijing High People's Court ruled it a generic name that cannot be registered. So the words on a packet describe a style. They do not show that the tea came from Tongmu or from buds picked there.",
+    "sourceIds": [
+      "wiki-jinjunmei-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-mu-dan:aroma",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit over the roast",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-mu-dan:definition",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "definition",
+    "label": "A glossy leaf with a purple bud",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the leaf looks",
+    "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-mu-dan:story",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "story",
+    "label": "The flower that refused an empress",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-mu-dan"
+    },
+    "terms": [
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "The legend of the peony, told as a legend, and how the plant was bred",
+    "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jin-xuan:definition",
+    "pageId": "jin-xuan",
+    "sectionKey": "definition",
+    "label": "What Jin Xuan is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [
+      {
+        "original": "金萱",
+        "pinyin": "jin xuan",
+        "gloss": "golden daylily, a woman's name"
+      },
+      {
+        "original": "台茶12号",
+        "pinyin": "tai cha shi er hao",
+        "gloss": "Taiwan Tea No. 12"
+      },
+      {
+        "original": "吴振铎",
+        "pinyin": "Wu Zhenduo",
+        "gloss": "the breeder"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Jin Xuan is TTES 12, a small-leaf cultivar bred by Taiwan's national tea station and named in 1981. The breeder Wu Zhenduo named it after his grandmother; xuan is the daylily. Growers still call it number 27, from its trial code 2027. In a 2011 estimate it was the second most planted tea in Taiwan, after Qing Xin.",
+    "sourceIds": [
+      "global-tea-hut-2015-03-p3",
+      "hu-tea-germplasm-2014",
+      "wikipedia-wu-zhenduo"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jin-xuan:made-into",
     "pageId": "jin-xuan",
     "sectionKey": "made-into",
@@ -773,193 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2021-06-p39",
       "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:orchids-why",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "orchids-why",
-    "label": "Why orchids grow on old tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "附生植物",
-        "pinyin": "fùshēng zhíwù",
-        "gloss": "epiphytes"
-      },
-      {
-        "original": "兰科",
-        "pinyin": "lánkē",
-        "gloss": "the orchid family"
-      }
-    ],
-    "rev": 1,
-    "scope": "A survey of three old tea gardens, Jinuo among them",
-    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
-    "sourceIds": [
-      "wu-tea-garden-orchids-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:people",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "people",
-    "label": "Why the name stayed quiet",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "基诺族",
-        "pinyin": "Jīnuò zú",
-        "gloss": "the Jino people"
-      },
-      {
-        "original": "凉拌茶",
-        "pinyin": "liángbàn chá",
-        "gloss": "fresh tea leaf salad"
-      }
-    ],
-    "rev": 2,
-    "scope": "The Jino people and tea",
-    "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:story",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "story",
-    "label": "The people who were left behind",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "攸乐",
-        "pinyin": "yōulè",
-        "gloss": "Youle"
-      },
-      {
-        "original": "操腰",
-        "pinyin": "cāoyāo",
-        "gloss": "Caoyao"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
-    "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p41",
-      "jino-people-zhwiki",
-      "sina-jino-mountain"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinuo-mountain:where-it-is",
-    "pageId": "jinuo-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Youle, now Jinuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "基诺山",
-        "pinyin": "Jīnuò shān",
-        "gloss": "Jinuo Mountain"
-      },
-      {
-        "original": "攸乐山",
-        "pinyin": "Yōulè shān",
-        "gloss": "Youle Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The mountain and its two names",
-    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:guapian-ground",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "guapian-ground",
-    "label": "Core ground of Guapian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六安瓜片",
-        "pinyin": "Lu'an Guapian",
-        "gloss": "Lu'an melon seed slices"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place of Jinzhai in Guapian production.",
-    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinzhai-county-lu-an:local-bushes-why",
-    "pageId": "jinzhai-county-lu-an",
-    "sectionKey": "local-bushes-why",
-    "label": "Why the local bushes matter",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
-    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
-    "sourceIds": [
-      "guapian-germplasm-2025"
     ],
     "reviewState": "approved"
   }

@@ -3,6 +3,244 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "moc-chau-son-la:tea-and-people",
+    "pageId": "moc-chau-son-la",
+    "sectionKey": "tea-and-people",
+    "label": "Green hills and their people",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "moc chau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea landscape and communities",
+    "text": "Tea hills are one of the sights Moc Chau is visited for, along with dairy farming and waterfalls, and green tea is the tea most tied to them. The area is home to Tai and Muong communities, among others. Its old name comes from the Black Tai language.",
+    "sourceIds": [
+      "wikipedia-moc-chau"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moc-chau-son-la:where-it-is",
+    "pageId": "moc-chau-son-la",
+    "sectionKey": "where-it-is",
+    "label": "Where Moc Chau is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "moc chau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location and administrative status",
+    "text": "Moc Chau is an upland area of Son La province in north western Vietnam, about 200 kilometres from Hanoi by road. Son La is large, hilly country of plateaus and valleys that shares a long border with Laos. Moc Chau was long a district of its own, and the plateau still goes by its name.",
+    "sourceIds": [
+      "wikipedia-moc-chau",
+      "wikipedia-son-la"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:common-impressions",
+    "pageId": "moonlight-white",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice honey, apricot or other ripe fruit, flowers and a little hay, in a soft, full cup with very little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:darker-cup",
+    "pageId": "moonlight-white",
+    "sectionKey": "darker-cup",
+    "label": "Why some of it pours almost red",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "How long the leaf is left to wither decides the colour of the cup. A batch left longer comes out darker and redder, somewhere between a white tea and a red one.",
+    "sourceIds": [
+      "global-tea-hut-2016-04-p03"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:definition",
+    "pageId": "moonlight-white",
+    "sectionKey": "definition",
+    "label": "Black on one side, white on the other",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "月光白",
+        "pinyin": "yuèguāng bái",
+        "gloss": "moonlight white"
+      },
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà báichá",
+        "gloss": "Jinggu big white tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Turn over a leaf of Moonlight White and it changes colour. The face is nearly black and the back is covered in silver down.\n\nIt comes from Yunnan, first of all from Jinggu and its big white tea trees. The leaf is laid out indoors, in the shade, and left until it is dry. It is never fired and never rolled. The cup is golden and sweet, with honey, flowers and ripe fruit.",
+    "sourceIds": [
+      "sina-moonlight-white-2019",
+      "sohu-moonlight-white-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:name-story",
+    "pageId": "moonlight-white",
+    "sectionKey": "name-story",
+    "label": "The basket somebody forgot",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "月光美人",
+        "pinyin": "yuèguāng měirén",
+        "gloss": "Moonlight Beauty"
+      },
+      {
+        "original": "白龙茶厂",
+        "pinyin": "báilóng cháchǎng",
+        "gloss": "White Dragon tea factory"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The best loved story has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty.\n\nAnother story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.\n\nNeither story can be checked. The second at least explains how the tea is made, which is by leaving it alone.",
+    "sourceIds": [
+      "sohu-moonlight-white-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "moonlight-white:pu-er-years",
+    "pageId": "moonlight-white",
+    "sectionKey": "pu-er-years",
+    "label": "The years it was sold as pu’er",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "moonlight"
+      ],
+      "origin_includes": [
+        "yunnan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "From about 2000 to 2008 anything from Yunnan sold if it was called pu’er, and hardly anyone was asking for white tea. So Moonlight White went out as raw pu’er. That is why people still argue about which one it is. It has the leaf of a pu’er and the making of a white tea.",
+    "sourceIds": [
+      "sina-moonlight-white-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mother-tree:definition",
+    "pageId": "mother-tree",
+    "sectionKey": "definition",
+    "label": "What mother tree means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mother-tree"
+    },
+    "terms": [
+      {
+        "original": "母树",
+        "pinyin": "mǔshù",
+        "gloss": "mother tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "What mother tree means",
+    "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mother-tree:where",
+    "pageId": "mother-tree",
+    "sectionKey": "where",
+    "label": "Where the word is used",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mother-tree"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Where the word is used",
+    "text": "Two teas use it most. In Phoenix Dancong, each named strain goes back to one chosen bush on Phoenix Mountain, and a few of those first trees, some of them hundreds of years old, are still picked and made on their own. In Wuyi, Da Hong Pao began with six old bushes on a cliff at Jiulongke; picking from them stopped in 2006, so a tea sold as from those mother trees today deserves doubt.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mother-tree:why-valued",
     "pageId": "mother-tree",
     "sectionKey": "why-valued",
@@ -702,258 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-03-p15"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nannuo-mountain:people",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "people",
-    "label": "The Hani of Nannuo",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "僾尼",
-        "pinyin": "Aini",
-        "gloss": "a branch of the Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Hani tea customs and recent change in Nannuo villages.",
-    "text": "Most of the tea here is tended by the Aini, a branch of the Hani, and the Bulang are said to have planted the first trees. For the Hani, tea belongs to the whole of life. It is offered in rituals and at funerals, it marks the first days of a new house, and at a wedding both families bring it. As pu'er prices rose after 2000, villas took the place of the older houses on Nannuo.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p13"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nannuo-mountain:where-it-is",
-    "pageId": "nannuo-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Nannuo is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nannuo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "格朗和",
-        "pinyin": "Gelanghe",
-        "gloss": "the Hani township the mountain sits in"
-      },
-      {
-        "original": "半坡",
-        "pinyin": "Banpo",
-        "gloss": "mid slope, the village of the old trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and named villages of Nannuo Mountain.",
-    "text": "Nannuo is a tea mountain in Gelanghe township, in the Hani country of Menghai County. It looks across the Liusha river to the Mengsong mountains. It is a whole mountain with many villages on it, so the name is wider than any one garden. Banpo is the village most often named, for its old cultivated trees.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanqiao-ruigong-brick:malaysian-tea-fair",
-    "pageId": "nanqiao-ruigong-brick",
-    "sectionKey": "malaysian-tea-fair",
-    "label": "A brick on the Malaysian tea market",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "nanqiao-ruigong-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A 2008 Ruigong product shown at the 2022 fair.",
-    "text": "In the catalogue for a Malaysian tea fair in 2022, a dark rectangle of pressed tea sits among four cream wrappers printed in red. The exhibitor, Quanyuxuan, offered five Ruigong bricks together at stall 27. The caption identifies that particular offering as ripe tea from 2008, with 250 grams in each brick.",
-    "sourceIds": [
-      "dahonghua-ruigong-brick"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanqiao-ruigong-brick:nanqiao-name",
-    "pageId": "nanqiao-ruigong-brick",
-    "sectionKey": "nanqiao-name",
-    "label": "Where the Nanqiao name comes from",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "nanqiao-ruigong-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Nanqiao company and its trade.",
-    "text": "Nanqiao was once the name of the county around Mengzhe in southern Yunnan. Menghai County Nanqiao Tea Company, founded in February 2004, kept that old place name. The China Tea Marketing Association identifies Che Fo Nan as the company’s brand and records that it sold teas in Hong Kong, Taiwan and Southeast Asia.",
-    "sourceIds": [
-      "ctma-nanqiao-company"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:common-impressions",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice lotus or a light flower scent, a fresh green taste and a clean, cool finish.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:definition",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "definition",
-    "label": "White hair tea from the jasmine town",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南山白毛茶",
-        "pinyin": "nánshān bái máo chá",
-        "gloss": "South Hill white hair tea"
-      },
-      {
-        "original": "横州",
-        "pinyin": "héngzhōu",
-        "gloss": "Hengzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Hengzhou, in the south of Guangxi, is where China grows most of its jasmine. It has an older tea of its own, and this is it. The leaf is small and curled, with white down on the back, and people find lotus in its scent.\n\nIt grows on Nanshan, South Hill, around a temple.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:emperor-story",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "emperor-story",
-    "label": "The emperor who may have got away",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "建文",
-        "pinyin": "jiànwén",
-        "gloss": "the emperor Jianwen"
-      },
-      {
-        "original": "应天寺",
-        "pinyin": "yìngtiān sì",
-        "gloss": "Yingtian Temple"
-      },
-      {
-        "original": "圣种",
-        "pinyin": "shèng zhǒng",
-        "gloss": "sacred seed"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1402 the Ming emperor Jianwen lost his throne to his uncle. The uncle’s army came into Nanjing and the palace burned down. Three bodies were found, and people were told they were the emperor, his wife and their son. But the rumours began at once, and for centuries there were stories that he had slipped out, dressed as a monk, and was living quietly somewhere far away.\n\nHengzhou says it was here. The story goes that he lived fifteen years in the temple on Nanshan and planted seven tea bushes he had carried with him. The temple is named Yingtian, answering heaven, and the tea is still called the sacred seed.\n\nEarly this century there were six or seven old trees beside the temple, with trunks as thick as a bowl. Nobody seems to have tested how old they were. In 2003 the county’s farm office sawed the trunks down, hoping that new shoots would give it young plants to grow.",
-    "sourceIds": [
-      "wikipedia-jianwen"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:medal",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "medal",
-    "label": "The medal from a fair that wasn’t there",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:altitude-bands",
-    "pageId": "nantou",
-    "sectionKey": "altitude-bands",
-    "label": "Low, middle and high Nantou",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
-    "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -268,8 +268,10 @@ export const PART: readonly DraftReferencePage[] = [
     "parentId": "yunnan",
     "leaf": "sheng",
     "sourceIds": [
+      "netease-lincang-journey-2022",
       "puerh-origin-isotopes-foods-2024",
       "puerh-origin-isotopes-sites-2024",
+      "sohu-tuo-caravan-2020",
       "teadb-lincang"
     ],
     "sections": [
@@ -278,6 +280,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Northern Pu’er country",
         "sourceIds": [
           "teadb-lincang"
+        ]
+      },
+      {
+        "key": "nameless-story",
+        "label": "The tea inside everybody else's tea",
+        "sourceIds": [
+          "netease-lincang-journey-2022",
+          "sohu-tuo-caravan-2020"
         ]
       },
       {

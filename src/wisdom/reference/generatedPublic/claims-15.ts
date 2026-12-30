@@ -3,6 +3,141 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "guangdong:phoenix-dancong",
+    "pageId": "guangdong",
+    "sectionKey": "phoenix-dancong",
+    "label": "Phoenix Mountain and dancong",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰单丛",
+        "pinyin": "Fènghuáng dāncóng",
+        "gloss": "Phoenix single-bush oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Mountain oolong as Guangdong's best known tea; details left to the phoenix-mountain page",
+    "text": "The oolong of Phoenix Mountain, in Chaozhou in the east, is the province's best known tea. It is valued for its strong scent, floral or fruity depending on the bush, and for old trees that give each tea its own character. The mountain, its villages and its trees have their own page, so this page does not repeat them. On a label, Guangdong alone says very little, and the mountain or village name is what points to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:storage",
+    "pageId": "guangdong",
+    "sectionKey": "storage",
+    "label": "Hong Kong and Guangdong storage",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "香港仓",
+        "pinyin": "Xiānggǎng cāng",
+        "gloss": "Hong Kong storage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong and Guangzhou as named places of traditional pu'er storage; not a guarantee about any labelled tea",
+    "text": "Hong Kong and Guangzhou are the places the trade names when it talks about traditionally stored pu'er. Both are hot and humid, which ages tea faster and darker than a dry climate does. Old pu'er sat for decades in the storerooms of Hong Kong teahouses and restaurants, and the \"Hong Kong storage\" label grew out of that. Whether a given tea sold under that name was really kept in Hong Kong, and how damp it was, is not something the label settles. See the pu'er pages for what storage does to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:trade-hub",
+    "pageId": "guangdong",
+    "sectionKey": "trade-hub",
+    "label": "A trading province",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芳村",
+        "pinyin": "Fāngcūn",
+        "gloss": "Fangcun, tea market in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangzhou and Fangcun as a tea trading centre; not a statement about where tea is grown",
+    "text": "Guangdong's weight in tea comes as much from its ports and markets as from its gardens. Guangzhou has been a gateway for tea leaving China, and its Fangcun market is described as the largest tea trading centre in the south, with thousands of shops and merchants from many provinces, Hong Kong and Taiwan. Pu'er in particular moves through Guangzhou, and for most of the last century its main buyers were in Hong Kong and Taiwan. A tea sold in Guangzhou is therefore not a tea grown in Guangdong.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:where-it-is",
+    "pageId": "guangdong",
+    "sectionKey": "where-it-is",
+    "label": "Where Guangdong is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "广东",
+        "pinyin": "Guǎngdōng",
+        "gloss": "Guangdong"
+      },
+      {
+        "original": "广州",
+        "pinyin": "Guǎngzhōu",
+        "gloss": "Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangdong as a province: position, climate, where tea is grown",
+    "text": "Guangdong is a large province on the south coast of China, built around the Pearl River Delta. Its capital is Guangzhou, the old Canton, and Hong Kong and Macao sit beside it. The climate is hot and humid, with a rainy season and a drier one. Tea is grown mostly in the hills of the east and the north, away from the delta.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:yingde-black",
+    "pageId": "guangdong",
+    "sectionKey": "yingde-black",
+    "label": "Yingde black tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "英德红茶",
+        "pinyin": "Yīngdé hóngchá",
+        "gloss": "Yingde black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yingde black tea only; not Guangdong's other teas",
+    "text": "Yingde, north of Guangzhou, makes the province's black tea. It is a young style by Chinese standards: machine production began in the late 1950s, and much of it has been sold abroad. Writers describe it as sweet, with a cocoa or chocolate note, and a malty, slightly peppery finish. It is not a mountain tea in the way Phoenix oolong is, and it should not be read as a fact about the province's other teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "guangxi:hengzhou-jasmine",
     "pageId": "guangxi",
     "sectionKey": "hengzhou-jasmine",
@@ -818,148 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Name and what is not agreed",
     "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hai-di-lao-zhen:definition",
-    "pageId": "hai-di-lao-zhen",
-    "sectionKey": "definition",
-    "label": "A needle from the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "hai-di-lao-zhen"
-    },
-    "terms": [
-      {
-        "original": "海底捞针",
-        "pinyin": "hai di lao zhen",
-        "gloss": "to fish a needle from the bottom of the sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name story and scent family",
-    "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hekai:banpen",
-    "pageId": "hekai",
-    "sectionKey": "banpen",
-    "label": "Banpen, the corner that leans to Bulang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "班盆",
-        "pinyin": "Banpen",
-        "gloss": "also written Bangpen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Banpen village and its tea.",
-    "text": "Banpen, also written Bangpen, belongs to Hekai but sits closer to Bulang, two or three kilometres from Lao Banzhang. The old gardens of the two villages run into each other. Its tea is counted as stronger and richer than the rest of Hekai, nearer the Bulang manner, and it fetches the highest prices in the Hekai area.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p45"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hekai:lahu-story",
-    "pageId": "hekai",
-    "sectionKey": "lahu-story",
-    "label": "The people who came out of a gourd",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "厄莎",
-        "pinyin": "èshā",
-        "gloss": "Esha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lahu tradition, told as theirs.",
-    "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hekai:old-gardens",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens",
-    "label": "A forest you can walk into",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼弄",
-        "pinyin": "Manlong",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼迈",
-        "pinyin": "Manmai",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼囡",
-        "pinyin": "Mannan",
-        "gloss": "a Lahu settlement with old gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea area and its villages.",
-    "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hekai:old-gardens-why",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens-why",
-    "label": "What separates old garden leaf from terrace leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ancient garden against terrace samples, Yunnan wide.",
-    "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-    "sourceIds": [
-      "zhang-puerh-raw-material-2022"
-    ],
     "reviewState": "approved"
   }
 ];

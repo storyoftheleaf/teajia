@@ -49,7 +49,9 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "lincang-resequencing-frontiers-2022",
-      "mengku-daye-zhwiki"
+      "mengku-daye-zhwiki",
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
     ],
     "sections": [
       {
@@ -71,6 +73,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The Bingdao gardens",
         "sourceIds": [
           "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "carrying-pole-story",
+        "label": "Seeds inside a carrying pole",
+        "sourceIds": [
+          "sina-bingdao-origins",
+          "sohu-tea-notes-bingdao-2023"
         ]
       },
       {
@@ -103,7 +113,9 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "ancient-tea-plantations-2022",
-      "mengku-daye-zhwiki"
+      "mengku-daye-zhwiki",
+      "netease-lincang-journey-2022",
+      "sohu-shuangjiang-tea-2020"
     ],
     "sections": [
       {
@@ -111,6 +123,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Where Mengku is",
         "sourceIds": [
           "ancient-tea-plantations-2022"
+        ]
+      },
+      {
+        "key": "peng-kun-story",
+        "label": "Everyone came for the seed",
+        "sourceIds": [
+          "netease-lincang-journey-2022",
+          "sohu-shuangjiang-tea-2020"
         ]
       },
       {

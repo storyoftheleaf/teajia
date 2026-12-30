@@ -5,6 +5,83 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yi-bang-village-yunnan",
+    "slug": "yi-bang-village-yunnan",
+    "kind": "tea_area",
+    "label": "Yibang",
+    "visibility": "public",
+    "nativeName": "倚邦",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31",
+      "global-tea-hut-2021-06-p9",
+      "ma-zhefeng-yibang-2022",
+      "peoples-daily-yibang-steles-2022"
+    ],
+    "sections": [
+      {
+        "key": "leaf",
+        "label": "The small leaf",
+        "sourceIds": [
+          "global-tea-hut-2018-06-p19",
+          "global-tea-hut-2021-06-p31",
+          "ma-zhefeng-yibang-2022"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Where the rules were carved in stone",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31",
+          "peoples-daily-yibang-steles-2022"
+        ]
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Yibang is",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p31",
+          "global-tea-hut-2021-06-p9"
+        ]
+      },
+      {
+        "key": "history-history",
+        "label": "The capital of the tea mountains",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "forest-gardens",
+        "label": "Gardens in the forest",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "What Yibang is known for",
+        "sourceIds": [
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "Why no two old trees match",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "yi-ji",
     "slug": "yi-ji",
     "kind": "leaf_grade",
@@ -229,6 +306,9 @@ export const PART: readonly DraftReferencePage[] = [
       "assamica-ancient-trees-plant-diversity-2024",
       "lincang-resequencing-frontiers-2022",
       "liu-2012-taliensis",
+      "sina-yongde-tasting",
+      "sohu-mangfei-name-2018",
+      "sohu-mangfei-village-2022",
       "wikipedia-zh-yongde-2026"
     ],
     "sections": [
@@ -237,6 +317,15 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Where Yongde is",
         "sourceIds": [
           "wikipedia-zh-yongde-2026"
+        ]
+      },
+      {
+        "key": "three-friends-story",
+        "label": "Three friends sent away to die",
+        "sourceIds": [
+          "sina-yongde-tasting",
+          "sohu-mangfei-name-2018",
+          "sohu-mangfei-village-2022"
         ]
       },
       {
@@ -867,101 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2019-09-p19",
           "global-tea-hut-2019-09-p37"
         ]
-      }
-    ]
-  },
-  {
-    "id": "zhi-lan-xiang",
-    "slug": "zhi-lan-xiang",
-    "kind": "cultivar",
-    "label": "Zhi Lan Xiang",
-    "visibility": "public",
-    "nativeName": "芝兰香",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "dancong-aroma-2020",
-      "global-tea-hut-2022-06-p23",
-      "he-shaking-2026",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A scent, not one bush",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "strains",
-        "label": "The strains behind it",
-        "sourceIds": [
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "relatives-why",
-        "label": "What the DNA does and does not show",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
-        ]
-      },
-      {
-        "key": "orchid-why",
-        "label": "What makes the orchid",
-        "sourceIds": [
-          "dancong-aroma-2020",
-          "he-shaking-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhong-cha-pai",
-    "slug": "zhong-cha-pai",
-    "kind": "leaf_grade",
-    "label": "Zhong Cha Pai",
-    "visibility": "public",
-    "nativeName": "中茶牌",
-    "parentId": "shou",
-    "classOf": "any",
-    "sourceIds": [
-      "xinhua-zhongcha-75-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhong Cha Pai means on a cake",
-        "sourceIds": []
-      },
-      {
-        "key": "one-character-story",
-        "label": "A company that changed one character",
-        "sourceIds": [
-          "xinhua-zhongcha-75-2024"
-        ]
-      },
-      {
-        "key": "era",
-        "label": "Ask when it was made",
-        "sourceIds": []
-      },
-      {
-        "key": "ripe-cakes",
-        "label": "Ripe tea under the mark",
-        "sourceIds": []
-      },
-      {
-        "key": "reading-the-label",
-        "label": "Look past the wrapper",
-        "sourceIds": []
       }
     ]
   }

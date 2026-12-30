@@ -307,6 +307,7 @@ export const PART: readonly DraftReferencePage[] = [
       "aw-puerh-storage-2026",
       "global-tea-hut-2014-09-p15",
       "ma-storage-2026",
+      "sohu-kunming-iron-cake-2024",
       "wikipedia-puer"
     ],
     "sections": [
@@ -324,6 +325,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p15",
           "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "closed-factory-story",
+        "label": "The factory that closed and kept working",
+        "sourceIds": [
+          "sohu-kunming-iron-cake-2024"
         ]
       },
       {
@@ -817,6 +825,8 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2014-09-p15",
       "liu-2019",
       "luo-2025",
+      "sina-tuo-origins-2017",
+      "sohu-tuo-caravan-2020",
       "wikipedia-compressed-tea-2026",
       "wikipedia-puer",
       "wikipedia-zh-tuocha",
@@ -832,6 +842,14 @@ export const PART: readonly DraftReferencePage[] = [
           "liu-2019",
           "luo-2025",
           "wikipedia-compressed-tea-2026"
+        ]
+      },
+      {
+        "key": "sorting-story",
+        "label": "A thousand people picking over leaves",
+        "sourceIds": [
+          "sina-tuo-origins-2017",
+          "sohu-tuo-caravan-2020"
         ]
       },
       {

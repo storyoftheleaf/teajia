@@ -10,11 +10,21 @@ visibility: public
 source_ids:
   - ancient-tea-plantations-2022
   - mengku-daye-zhwiki
+  - netease-lincang-journey-2022
+  - sohu-shuangjiang-tea-2020
 ---
 
 ## Where Mengku is {#where}
 
 Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. [cite:ancient-tea-plantations-2022] It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.
+
+## Everyone came for the seed {#peng-kun-story}
+
+Mengku tea is big in the leaf and thick in the cup, and the sweetness stays a long time.
+
+Its name was made by a man in charge of the district, Peng Kun. Growing tea on a large scale began there around 1900, in his time, and he pushed it for some twenty years. Between 1908 and 1923 officials and local people came from Fengqing, Lincang, Zhenkang, Yunxian, Baoshan and Tengchong, one after another, to take tea seed home. [cite:sohu-shuangjiang-tea-2020] By about 1930 the whole province knew Mengku. [cite:netease-lincang-journey-2022]
+
+There is an old way of picking there that takes a lifetime to show. When the spring shoots come, only two buds are left at the end of each branch, and everything else is rubbed off. The branch grows about ten centimetres a year. After ten or twenty years it is long, thin and twisted like a vine, with two fat buds at the tip. It gives little tea, and the tea it gives is all young bud and leaf. [cite:sohu-shuangjiang-tea-2020]
 
 ## East half and west half {#two-halves}
 

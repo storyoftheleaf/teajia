@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2020-05-p5",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: Inner Resolve, Aged Sheng Puerh",
+    "author": "",
+    "publishedDate": "2020-05",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2020-06-p3",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lin Shaoxiong et al.",
     "publishedDate": "2026-07",
     "url": "https://www.mdpi.com/2311-7524/12/8/939"
-  },
-  {
-    "sourceId": "lin-meizhan-2022",
-    "publisher": "Science and Technology of Food Industry",
-    "publisherRoleLabel": "Original research",
-    "title": "Quality Difference Analysis of Meizhan Black Tea and Meizhan White Tea",
-    "author": "Lin Yanping, Huang Yibiao",
-    "publishedDate": "2022-02",
-    "url": "https://doaj.org/article/306b0e2b34b44250ac3a649b16fb4bd9"
   }
 ];

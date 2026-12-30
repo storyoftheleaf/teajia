@@ -141,8 +141,9 @@ export function buildEndings(pages: readonly Page[], claims: readonly Claim[], s
   for (const [id, list] of ranked) {
     const chosen = next.get(id);
     const rest = list.map(entry => entry.id).filter(other => other !== chosen);
-    // The end of a walk goes on to another one before it turns back on itself.
-    const order = chosen ? [chosen, ...rest] : [...rest.filter(other => !comesBack(other, id)), ...rest.filter(other => comesBack(other, id))];
+    // The end of a walk goes on to another one before it turns back on itself, and to the page just left last of all.
+    const turnsBack = (other: string) => (next.get(other) === id ? 2 : Number(comesBack(other, id)));
+    const order = chosen ? [chosen, ...rest] : [...rest].sort((a, b) => turnsBack(a) - turnsBack(b));
     const [first, ...others] = order;
     if (first) next.set(id, first);
     const parent = chains.get(id)![0];

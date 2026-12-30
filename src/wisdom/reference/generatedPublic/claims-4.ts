@@ -399,6 +399,34 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "bamboo-tube:girls-tea-story",
+    "pageId": "bamboo-tube",
+    "sectionKey": "girls-tea-story",
+    "label": "The girls' tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [
+      {
+        "original": "姑娘茶",
+        "pinyin": "gūniang chá",
+        "gloss": "girls’ tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The girls’ tea of Guangnan, and the Lahu use of the name.",
+    "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
+    "sourceIds": [
+      "sina-girls-tea-2020",
+      "sohu-bamboo-tea-2016",
+      "sohu-wenshan-tea-customs-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bamboo-tube:history",
     "pageId": "bamboo-tube",
     "sectionKey": "history",
@@ -931,27 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
     "sourceIds": [
       "global-tea-hut-2017-03-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "basket-tea:history",
-    "pageId": "basket-tea",
-    "sectionKey": "history",
-    "label": "Packed for the boat",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao's move to pressed baskets and river trade",
-    "text": "Loose leaf broke on the road and took up room. Liu Bao makers found that steaming the leaf and pressing it in fitted two and a half to five times as much into the same basket and saved it from crushing on the way to Guangdong, Hong Kong and Southeast Asia. The first stage was by raft along the river. Splashing water and hot sun kept the baskets damp and warm, and one Liu Bao writer credits that journey with starting the ageing.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-12-p41"
     ],
     "reviewState": "approved"
   }

@@ -185,6 +185,9 @@ export const PART: readonly DraftReferencePage[] = [
       "dixu-aroma-2025",
       "global-tea-hut-2017-08-p21",
       "global-tea-hut-2018-12-p19",
+      "sina-girls-tea-2020",
+      "sohu-bamboo-tea-2016",
+      "sohu-wenshan-tea-customs-2020",
       "wikipedia-puer"
     ],
     "sections": [
@@ -202,6 +205,15 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Fill, roast, tamp, fill",
         "sourceIds": [
           "dixu-aroma-2025"
+        ]
+      },
+      {
+        "key": "girls-tea-story",
+        "label": "The girls' tea",
+        "sourceIds": [
+          "sina-girls-tea-2020",
+          "sohu-bamboo-tea-2016",
+          "sohu-wenshan-tea-customs-2020"
         ]
       },
       {

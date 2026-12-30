@@ -5,6 +5,67 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xiao-qing-gan",
+    "slug": "xiao-qing-gan",
+    "kind": "leaf_grade",
+    "label": "Xiao Qing Gan, ripe pu-erh in a green mandarin",
+    "visibility": "public",
+    "nativeName": "小青柑",
+    "classOf": "shou",
+    "sourceIds": [
+      "deng-2023",
+      "sina-ganpu-doubts-2022",
+      "sohu-ganpu-luo-tianchi-2018",
+      "xiao-2021",
+      "zheng-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Xiao Qing Gan is",
+        "sourceIds": [
+          "deng-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How it is made",
+        "sourceIds": [
+          "deng-2023",
+          "xiao-2021"
+        ]
+      },
+      {
+        "key": "popularity-history",
+        "label": "An old pairing in a new shape",
+        "sourceIds": [
+          "xiao-2021"
+        ]
+      },
+      {
+        "key": "cold-in-autumn-story",
+        "label": "The wrong water in the pot",
+        "sourceIds": [
+          "sina-ganpu-doubts-2022",
+          "sohu-ganpu-luo-tianchi-2018"
+        ]
+      },
+      {
+        "key": "peel-why",
+        "label": "What a green peel has more of",
+        "sourceIds": [
+          "xiao-2021",
+          "zheng-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "xiao-ye-zhong",
     "slug": "xiao-ye-zhong",
     "kind": "cultivar",
@@ -18,13 +79,21 @@ export const PART: readonly DraftReferencePage[] = [
       "chen-2005-yunnan",
       "global-tea-hut-2018-06-p19",
       "global-tea-hut-2021-06-p31",
-      "jingmai-ancient-teagardens-jee-2023"
+      "jingmai-ancient-teagardens-jee-2023",
+      "sohu-standing-tea-2025"
     ],
     "sections": [
       {
         "key": "definition",
         "label": "What small leaf means in Yunnan",
         "sourceIds": []
+      },
+      {
+        "key": "standing-bud-story",
+        "label": "The bud that stood up in the jug",
+        "sourceIds": [
+          "sohu-standing-tea-2025"
+        ]
       },
       {
         "key": "plant",
@@ -484,13 +553,21 @@ export const PART: readonly DraftReferencePage[] = [
     "classOf": "own",
     "leaf": "sheng",
     "sourceIds": [
-      "camellia-purine-alkaloids-foods-2022"
+      "camellia-purine-alkaloids-foods-2022",
+      "sina-bud-tea-brewing"
     ],
     "sections": [
       {
         "key": "definition",
         "label": "What Ya Bao is",
         "sourceIds": []
+      },
+      {
+        "key": "used-buds-story",
+        "label": "The buds that were sold twice",
+        "sourceIds": [
+          "sina-bud-tea-brewing"
+        ]
       },
       {
         "key": "how-made-and-sold",
@@ -905,83 +982,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "definition",
         "label": "What Yellow Label means",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yi-bang-village-yunnan",
-    "slug": "yi-bang-village-yunnan",
-    "kind": "tea_area",
-    "label": "Yibang",
-    "visibility": "public",
-    "nativeName": "倚邦",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31",
-      "global-tea-hut-2021-06-p9",
-      "ma-zhefeng-yibang-2022",
-      "peoples-daily-yibang-steles-2022"
-    ],
-    "sections": [
-      {
-        "key": "leaf",
-        "label": "The small leaf",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19",
-          "global-tea-hut-2021-06-p31",
-          "ma-zhefeng-yibang-2022"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Where the rules were carved in stone",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31",
-          "peoples-daily-yibang-steles-2022"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Yibang is",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p31",
-          "global-tea-hut-2021-06-p9"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The capital of the tea mountains",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25",
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "forest-gardens",
-        "label": "Gardens in the forest",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Yibang is known for",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "Why no two old trees match",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024"
-        ]
       }
     ]
   }

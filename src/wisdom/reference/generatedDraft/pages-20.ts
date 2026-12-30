@@ -5,6 +5,101 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhi-lan-xiang",
+    "slug": "zhi-lan-xiang",
+    "kind": "cultivar",
+    "label": "Zhi Lan Xiang",
+    "visibility": "public",
+    "nativeName": "芝兰香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p23",
+      "he-shaking-2026",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A scent, not one bush",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "The strains behind it",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "What the DNA does and does not show",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "orchid-why",
+        "label": "What makes the orchid",
+        "sourceIds": [
+          "dancong-aroma-2020",
+          "he-shaking-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhong-cha-pai",
+    "slug": "zhong-cha-pai",
+    "kind": "leaf_grade",
+    "label": "Zhong Cha Pai",
+    "visibility": "public",
+    "nativeName": "中茶牌",
+    "parentId": "shou",
+    "classOf": "any",
+    "sourceIds": [
+      "xinhua-zhongcha-75-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhong Cha Pai means on a cake",
+        "sourceIds": []
+      },
+      {
+        "key": "one-character-story",
+        "label": "A company that changed one character",
+        "sourceIds": [
+          "xinhua-zhongcha-75-2024"
+        ]
+      },
+      {
+        "key": "era",
+        "label": "Ask when it was made",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-cakes",
+        "label": "Ripe tea under the mark",
+        "sourceIds": []
+      },
+      {
+        "key": "reading-the-label",
+        "label": "Look past the wrapper",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "zhu-ye-dancong",
     "slug": "zhu-ye-dancong",
     "kind": "cultivar",

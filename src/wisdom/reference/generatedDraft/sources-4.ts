@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "lin-meizhan-2022",
+    "publisher": "Science and Technology of Food Industry",
+    "publisherRoleLabel": "Original research",
+    "title": "Quality Difference Analysis of Meizhan Black Tea and Meizhan White Tea",
+    "author": "Lin Yanping, Huang Yibiao",
+    "publishedDate": "2022-02",
+    "url": "https://doaj.org/article/306b0e2b34b44250ac3a649b16fb4bd9"
+  },
+  {
     "sourceId": "lincang-genomes-2022",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",
@@ -419,6 +428,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
   },
   {
+    "sourceId": "netease-fu-brick-2025",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Fu brick, Jingyang or Anhua?",
+    "author": "",
+    "publishedDate": "2025-07-16",
+    "url": "https://www.163.com/dy/article/K4K8ROQ10514CN0M.html"
+  },
+  {
     "sourceId": "netease-fuding-white-2022",
     "publisher": "Guo’ang, on NetEase",
     "publisherRoleLabel": "Tea company article",
@@ -435,6 +453,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
+  },
+  {
+    "sourceId": "netease-lincang-journey-2022",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "A tea journey through Lincang, 2022",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://www.163.com/dy/article/H59HBCV005428KWP.html"
   },
   {
     "sourceId": "netease-manzhuan-2021",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Liao Jinliang",
     "publishedDate": "2021-08-20",
     "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
-  },
-  {
-    "sourceId": "roast-volatiles-2023",
-    "publisher": "Current Research in Food Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Comparative study of the volatile fingerprints of roasted and unroasted oolong tea by sensory profiling and HS-SPME-GC-MS",
-    "author": "Wang and others",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9852928/"
-  },
-  {
-    "sourceId": "rougui-cinnamon-sensomics-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi Rock Tea: core odorants, perceptual masking, and thermal modulation (Deng, Luo, Tao)",
-    "author": "",
-    "publishedDate": "2026-07-22",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487601/"
-  },
-  {
-    "sourceId": "rougui-origin-2023",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomics integrated with machine learning to discriminate the geographic origin of Rougui Wuyi rock tea",
-    "author": "Peng Y et al.",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
   }
 ];

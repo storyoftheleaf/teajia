@@ -433,7 +433,9 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2018-12-p19",
-      "li-pile-aroma-2024"
+      "li-pile-aroma-2024",
+      "sina-golden-needle-2013",
+      "sohu-human-puer-2019"
     ],
     "sections": [
       {
@@ -445,6 +447,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "two-names",
         "label": "Two orders of the same words",
         "sourceIds": []
+      },
+      {
+        "key": "swapped-name-story",
+        "label": "The name that was the wrong way round",
+        "sourceIds": [
+          "sina-golden-needle-2013",
+          "sohu-human-puer-2019"
+        ]
       },
       {
         "key": "lotus",
@@ -916,57 +926,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-zh-xiaguan-tuocha-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "xiao-qing-gan",
-    "slug": "xiao-qing-gan",
-    "kind": "leaf_grade",
-    "label": "Xiao Qing Gan, ripe pu-erh in a green mandarin",
-    "visibility": "public",
-    "nativeName": "小青柑",
-    "classOf": "shou",
-    "sourceIds": [
-      "deng-2023",
-      "xiao-2021",
-      "zheng-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Xiao Qing Gan is",
-        "sourceIds": [
-          "deng-2023"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How it is made",
-        "sourceIds": [
-          "deng-2023",
-          "xiao-2021"
-        ]
-      },
-      {
-        "key": "popularity-history",
-        "label": "An old pairing in a new shape",
-        "sourceIds": [
-          "xiao-2021"
-        ]
-      },
-      {
-        "key": "peel-why",
-        "label": "What a green peel has more of",
-        "sourceIds": [
-          "xiao-2021",
-          "zheng-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }
