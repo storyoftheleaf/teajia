@@ -158,7 +158,7 @@ export const PART: readonly PublicClaim[] = [
     "claimId": "yunnan-white:moonlight-white",
     "pageId": "yunnan-white",
     "sectionKey": "moonlight-white",
-    "label": "Moonlight White",
+    "label": "The tree behind Moonlight White",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
@@ -178,9 +178,9 @@ export const PART: readonly PublicClaim[] = [
         "gloss": "Moonlight White"
       }
     ],
-    "rev": 1,
-    "scope": "All white tea; Yunnan white where the origin is Yunnan, Moonlight White and Yabao only on teas named for them",
-    "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too.",
     "sourceIds": [],
     "reviewState": "approved"
   },

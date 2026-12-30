@@ -23,7 +23,7 @@ It comes from Yunnan, first of all from Jinggu and its big white tea trees. The 
 
 ## The basket somebody forgot {#name-story}
 
-The story sellers like best has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty. [cite:sohu-moonlight-white-2016]
+The best loved story has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty. [cite:sohu-moonlight-white-2016]
 
 Another story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.
 

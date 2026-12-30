@@ -260,7 +260,7 @@ export const PART: readonly DraftReferencePage[] = [
       },
       {
         "key": "moonlight-white",
-        "label": "Moonlight White",
+        "label": "The tree behind Moonlight White",
         "sourceIds": []
       },
       {
