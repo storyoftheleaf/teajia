@@ -3,6 +3,146 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dong-ding:competition-history",
+    "pageId": "dong-ding",
+    "sectionKey": "competition-history",
+    "label": "The contest that set the taste",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红水",
+        "pinyin": "hongshui",
+        "gloss": "red water"
+      }
+    ],
+    "rev": 1,
+    "scope": "competitions and changing style",
+    "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "global-tea-hut-2022-12-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:definition",
+    "pageId": "dong-ding",
+    "sectionKey": "definition",
+    "label": "A hill's oolong",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冻顶乌龙",
+        "pinyin": "Dongding wulong",
+        "gloss": "Dong Ding oolong"
+      },
+      {
+        "original": "青心乌龙",
+        "pinyin": "qingxin wulong",
+        "gloss": "Green Heart oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "identity and bushes",
+    "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:name",
+    "pageId": "dong-ding",
+    "sectionKey": "name",
+    "label": "Frozen peak, or just the top",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "崠顶",
+        "pinyin": "dongding",
+        "gloss": "mountain summit, older spelling"
+      },
+      {
+        "original": "冻脚",
+        "pinyin": "dongjiao",
+        "gloss": "frozen feet"
+      }
+    ],
+    "rev": 1,
+    "scope": "the place name and its early spelling",
+    "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
+    "sourceIds": [
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:notice",
+    "pageId": "dong-ding",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "recognition",
+    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-dongding"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dong-ding:roast-why",
     "pageId": "dong-ding",
     "sectionKey": "roast-why",
@@ -350,6 +490,83 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p49",
       "global-tea-hut-2017-05-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "duyun-maojian:definition",
+    "pageId": "duyun-maojian",
+    "sectionKey": "definition",
+    "label": "The fish hook",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "duyun",
+        "guizhou"
+      ],
+      "name_any": [
+        "duyun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "都勻毛尖",
+        "pinyin": "dūyún máojiān",
+        "gloss": "Duyun Maojian"
+      },
+      {
+        "original": "魚鉤茶",
+        "pinyin": "yúgōu chá",
+        "gloss": "fish hook tea"
+      },
+      {
+        "original": "三綠三黃",
+        "pinyin": "sān lǜ sān huáng",
+        "gloss": "three greens, three yellows"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Before it was Duyun Maojian it was fish hook tea, because each leaf dries into a thin little hook. It’s green, with white down on it, and it comes from the mountains round Duyun in the south of Guizhou, some of them above 1,600 meters. Half a kilo takes about 66,000 buds.\n\nPeople there describe it by its yellows: a yellow in the green of the dry leaf, a yellow in the green of the cup, and a yellow in the green of the wet leaf. The taste is full and comes back sweet.",
+    "sourceIds": [
+      "paper-duyun-hetou-2020",
+      "paper-guizhou-teas-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "duyun-maojian:letter-story",
+    "pageId": "duyun-maojian",
+    "sectionKey": "letter-story",
+    "label": "Tea in the post",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "duyun",
+        "guizhou"
+      ],
+      "name_any": [
+        "duyun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "譚修楷",
+        "pinyin": "tán xiūkǎi",
+        "gloss": "Tan Xiukai"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In April 1956 five people who worked for the township in the hills outside Duyun, in Guizhou, had an idea. They would send some of their tea to Chairman Mao.\n\nEight young women went up and picked from the wild bushes. It was made into a kilo and a half of the local tea, called fish hook tea for its shape, as good as they could make it. Tan Xiukai carried it to the post office and sent it to Beijing.\n\nAn answer came. The tea was very good, it said. Plant more of it on the slopes. You could call it Maojian.\n\nThe name stuck, and people have told the story ever since.\n\nIn April 2017 Tan Xiukai was eighty-eight. His children took him by the arms and helped him down the front steps, and four generations of them walked up to the tea together. He told them how to pick it. His son and one daughter took turns at the pan, and another daughter minded the fire.",
+    "sourceIds": [
+      "sina-duyun-tan-xiukai-2017"
     ],
     "reviewState": "approved"
   },
@@ -716,244 +933,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The county has its own large-leaf tea, a tree with very large leaves, grown from seed and early to bud. Spring buds open in early March, and it stands cold better than the Mengku and Menghai large leaves. It is used for red, green and pu'er tea and is now planted in other southern provinces too.",
     "sourceIds": [
       "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:where",
-    "pageId": "fengqing",
-    "sectionKey": "where",
-    "label": "Where Fengqing is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤庆",
-        "pinyin": "Fèngqìng",
-        "gloss": "Fengqing County"
-      },
-      {
-        "original": "顺宁",
-        "pinyin": "Shùnníng",
-        "gloss": "Shunning, the older name"
-      },
-      {
-        "original": "滇红",
-        "pinyin": "Diān Hóng",
-        "gloss": "Yunnan red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county and its older name.",
-    "text": "Fengqing is a county of Lincang, in western Yunnan, crossed by the Lancang. South of the river the mountains belong to the Nu range, north of it to the Yunling range. The county was called Shunning until 1954. Tea and walnuts are its chief crops. It is known above all as the home of Dian Hong, Yunnan's red tea.",
-    "sourceIds": [
-      "zhwiki-fengqing-county-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fengqing:xu-xiake-story",
-    "pageId": "fengqing",
-    "sectionKey": "xu-xiake-story",
-    "label": "The innkeeper who made tea for a stranger",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fengqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "太华茶",
-        "pinyin": "tàihuá chá",
-        "gloss": "Taihua tea"
-      },
-      {
-        "original": "徐霞客",
-        "pinyin": "xú xiákè",
-        "gloss": "Xu Xiake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Xu Xiake’s own diary for the 14th and 15th of the eighth month, 1639.",
-    "text": "The tea in this story was called Taihua, after a mountain beside Kunming. Nobody in it says how it tasted, only that it was made with care.\n\nIn 1639 Xu Xiake, the great traveller of the Ming dynasty, was walking across Yunnan. On the night before the Mid-Autumn Festival he was still on the road after dark. He came to a small place above the Lancang river, in what is now Fengqing, and found a bed.\n\nHe wrote in his diary: the innkeeper, an old man named Mei, was very good at comforting a guest, and he made Taihua tea specially for me to drink.\n\nAt first light he went down to the river. It ran muddy and fast. The ferry was just coming in, so he crossed without waiting for his pack horses. He had to keep moving. But he had stopped to write down the tea, and the old man's name.",
-    "sourceIds": [
-      "xu-xiake-diary-dian-12"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:definition",
-    "pageId": "fo-shou",
-    "sectionKey": "definition",
-    "label": "The big leaf named for a citron",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [
-      {
-        "original": "佛手",
-        "pinyin": "fo shou",
-        "gloss": "Buddha's hand"
-      },
-      {
-        "original": "香橼种",
-        "pinyin": "xiang yuan zhong",
-        "gloss": "citron strain, another name for the bush"
-      },
-      {
-        "original": "永春",
-        "pinyin": "Yongchun",
-        "gloss": "the home county, in Quanzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home and kind of plant",
-    "text": "Fo Shou, Buddha's Hand, is an oolong cultivar whose home is Yongchun County in southern Fujian. Its name comes from the Buddha's hand citron, a fragrant fruit that splits into lobes like fingers. The leaf is very large, but large leaf here describes the look of the plant: botanically it belongs to the Chinese variety of tea, not to the Assam kind. It is also grown in the Wuyi mountains and in Taiwan.",
-    "sourceIds": [
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:history",
-    "pageId": "fo-shou",
-    "sectionKey": "history",
-    "label": "The grafting monk",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Origin legend and unknown parentage",
-    "text": "The story told in Yongchun is that a monk grafted a tea shoot onto a Buddha's hand citron, and the leaves took on the fruit's shape and scent. It is a legend. Tea and citron belong to unrelated plant families, so the story explains a name and not a pedigree. Where the cultivar first arose, and from which parents, is not known.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:lookalikes",
-    "pageId": "fo-shou",
-    "sectionKey": "lookalikes",
-    "label": "The fruit that is also called tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [
-      {
-        "original": "佛手柑",
-        "pinyin": "fo shou gan",
-        "gloss": "Buddha's hand citron"
-      }
-    ],
-    "rev": 1,
-    "scope": "The citron fruit preparation",
-    "text": "Fo shou is also the Chinese name of the citron itself, and its sliced, dried fruit is sold under the name Fo Shou tea as a herbal preparation. That is a citrus, with no tea leaf in it and a different smell. An oolong labelled Buddha's Hand is made from the leaf of the tea bush, and the name does not mean that fruit was added.",
-    "sourceIds": [
-      "doaj-foshou-fruit-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:making",
-    "pageId": "fo-shou",
-    "sectionKey": "making",
-    "label": "Two homes, two shapes of tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [
-      {
-        "original": "坪林",
-        "pinyin": "Pinglin",
-        "gloss": "a tea district in the hills of northern Taiwan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Regional makings",
-    "text": "In Yongchun the leaf is made into an oolong under a protected place name. In Taiwan it is grown around Pinglin, where one winter tea of 2014 was roasted for sixty hours to bring out its nutty, fruity and lasting floral notes. Wuyi growers make it as a twisted rock oolong. The same bush therefore reaches the cup in quite different forms, and the place and the roast are worth reading along with the name.",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p3",
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:notice",
-    "pageId": "fo-shou",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Commonly noticed traits of Fo Shou oolong",
-    "text": "Very large opened leaves, an orange yellow liquor, a mellow taste, and a strong, lasting fragrance of flowers and fruit.",
-    "sourceIds": [
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:plant",
-    "pageId": "fo-shou",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits",
-    "text": "The bush spreads wide, and its leaves can approach the size of a palm. They are thick, with a wavy surface, very unlike the small narrow leaves of most oolong bushes around it. Growers raise it from cuttings, which keeps each bush the same as its parent. The hand shaped leaf sets it apart at a glance, both in the garden and when the finished tea opens.",
-    "sourceIds": [
-      "zheng-foshou-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fo-shou:season-why",
-    "pageId": "fo-shou",
-    "sectionKey": "season-why",
-    "label": "Spring flowers, autumn flowers",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fo-shou"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chemistry of 40 competition teas from Yongchun",
-    "text": "A 2025 study took 40 Yongchun Fo Shou teas from the county's spring and autumn championships of 2023 and measured what was in them. Season drove most of the compounds more than competition grade did, while grade mattered most for free amino acids, part of the savoury sweet side of a tea. The floral note itself changed hands. In spring teas it was marked by linalool. In autumn teas it was marked by alpha-ionone, which smells of violets and wood. So two honest teas from one garden can carry different flowers, and the reason is the time of picking.",
-    "sourceIds": [
-      "zheng-foshou-2025"
     ],
     "reviewState": "approved"
   }

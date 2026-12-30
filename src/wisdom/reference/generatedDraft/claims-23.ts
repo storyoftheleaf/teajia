@@ -5,6 +5,303 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "goko:definition",
+    "pageId": "goko",
+    "sectionKey": "definition",
+    "label": "What Goko is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [
+      {
+        "original": "ごこう",
+        "pinyin": "Goko",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "うじひかり",
+        "pinyin": "Ujihikari",
+        "gloss": "cultivar name; can be read as light of Uji"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin and use",
+        "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace selection quoted; institute and 1954 list in several Kyoto Prefecture papers",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-DB1157711512F4CDD607829C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goko:landrace",
+    "pageId": "goko",
+    "sectionKey": "landrace",
+    "label": "Out of the seed gardens",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the Uji selections were made",
+    "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the Uji selections were made",
+        "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Outcrossing and landrace make-up quoted from the study introduction",
+        "evidenceIds": [
+          "EVIDENCE-6F1CB8DF67BA832C21AF32D5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "goko:notice",
+    "pageId": "goko",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "goko"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common tasting notes for shaded Goko",
+    "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common tasting notes for shaded Goko",
+        "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places agree on aroma and savoury depth",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-bull:maker",
+    "pageId": "golden-bull",
+    "sectionKey": "maker",
+    "label": "Who Hengfengyuan is",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-bull"
+    },
+    "terms": [
+      {
+        "original": "恒丰源",
+        "pinyin": "héng fēng yuán",
+        "gloss": "Hengfengyuan, Changtai's ripe tea brand"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Hengfengyuan is the ripe tea brand of the Changtai group in Yunnan. It is sold mainly as ripe cakes, bricks and tuo, and many of its teas are named by recipe number or by a place or line name. Changtai also trades under other brands, so Hengfengyuan on a label tells you the maker, not the grade of the leaf.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Hengfengyuan is the ripe tea brand of the Changtai group in Yunnan. It is sold mainly as ripe cakes, bricks and tuo, and many of its teas are named by recipe number or by a place or line name. Changtai also trades under other brands, so Hengfengyuan on a label tells you the maker, not the grade of the leaf.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "golden-bull:what-it-is",
+    "pageId": "golden-bull",
+    "sectionKey": "what-it-is",
+    "label": "A product name, not a grade",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "golden-bull"
+    },
+    "terms": [
+      {
+        "original": "金牛",
+        "pinyin": "jīn niú",
+        "gloss": "golden ox or bull; used here as a product name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Golden Bull, Jin Niu in Chinese, is the name of a ripe pu’er from Hengfengyuan. No ripe pu’er grade scale includes it, and no maker or seller describes it as a leaf grade. Read it as a name the maker chose for a tea, like a brand line, and not as a statement about leaf size or quality. What the name stands for beyond that has not been established.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Golden Bull, Jin Niu in Chinese, is the name of a ripe pu’er from Hengfengyuan. No ripe pu’er grade scale includes it, and no maker or seller describes it as a leaf grade. Read it as a name the maker chose for a tea, like a brand line, and not as a statement about leaf size or quality. What the name stands for beyond that has not been established.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "golden-flower:chemistry-why",
+    "pageId": "golden-flower",
+    "sectionKey": "chemistry-why",
+    "label": "Why it changes the tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "菌花香",
+        "pinyin": "jūn huā xiāng",
+        "gloss": "fungal flower aroma"
+      },
+      {
+        "original": "茶多酚",
+        "pinyin": "chá duōfēn",
+        "gloss": "tea polyphenols"
+      }
+    ],
+    "rev": 1,
+    "scope": "Studies of Fu brick, not other flowered teas",
+    "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
+    "sourceIds": [
+      "hu-2024",
+      "ma-2026",
+      "yan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Studies of Fu brick, not other flowered teas",
+        "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened; every figure checked in the text",
+        "evidenceIds": [
+          "EVIDENCE-53F3B6654907E6EA78E13E72",
+          "EVIDENCE-13F89A6A0B9DB595A4B5DDB3",
+          "EVIDENCE-8DDF9C697367A8DED5B8DD6A",
+          "EVIDENCE-F1173EB89A0E210FDD106B09"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "golden-flower:definition",
+    "pageId": "golden-flower",
+    "sectionKey": "definition",
+    "label": "What golden flowers are",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "金花",
+        "pinyin": "jīn huā",
+        "gloss": "golden flower"
+      },
+      {
+        "original": "茯砖",
+        "pinyin": "fú zhuān",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the specks are and which teas carry them",
+    "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
+    "sourceIds": [
+      "ge-2016",
+      "global-tea-hut-2015-12-p11"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the specks are and which teas carry them",
+        "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quotes checked in both sources",
+        "evidenceIds": [
+          "EVIDENCE-01207AA399B716850A0879E2",
+          "EVIDENCE-1573C6DF9BF72C524B8C6194"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "golden-flower:flowering",
     "pageId": "golden-flower",
     "sectionKey": "flowering",
@@ -662,313 +959,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:name-on-the-label",
-    "pageId": "gong-ting",
-    "sectionKey": "name-on-the-label",
-    "label": "A grade, and a selling word",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Gong Ting is a modern market name, not an old court grade: the trade dates it to Menghai in the late 1990s, and ripe tea itself only began in the 1970s. The Menghai standard grades loose ripe tea only, so Gong Ting printed on a cake or brick is a selling word, not a grade.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:other-names",
-    "pageId": "gong-ting",
-    "sectionKey": "other-names",
-    "label": "Other names and other teas",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gong-ting",
-      "form": "Loose"
-    },
-    "terms": [
-      {
-        "original": "宫廷",
-        "pinyin": "gōngtíng",
-        "gloss": "palace; Palace Grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "gong-ting",
-    "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "gong-ting",
-        "text": "Gong Ting is also written Gongting and sold in English as Palace Grade. The older record of the word notes that it is also used for the finest bud and leaf of aged Taiwanese oolong, so the name is not limited to ripe pu’er. That oolong use rests on one record and has not been checked against other places.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gong-ting:reference-samples-2004-history",
-    "pageId": "gong-ting",
-    "sectionKey": "reference-samples-2004-history",
-    "label": "How two fine grades were compared",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
-    "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
-    "sourceIds": [
-      "food-science-puer-reference-grades-2008"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A 2004 reference set assessed in a 2008 paper; not the listed lot or a universal grade rule.",
-        "text": "The researchers distinguished Gong Ting from Special Grade in their 2004 reference set, though both entries describe fine, evenly sized leaf.",
-        "approvedAt": "2026-12-20",
-        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
-        "evidenceIds": [
-          "EVIDENCE-1B17B0DF47562408D9CD2351"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:among-three-tips",
-    "pageId": "gongjian",
-    "sectionKey": "among-three-tips",
-    "label": "Where it sits among the three tips",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip; the middle grade of the three Anhua tips"
-      },
-      {
-        "original": "天尖",
-        "pinyin": "tiānjiān",
-        "gloss": "heavenly tip, the finest of the three"
-      },
-      {
-        "original": "生尖",
-        "pinyin": "shēngjiān",
-        "gloss": "the coarsest of the three tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "On Anhua tea, Gongjian is the middle one of the three traditional teas known together as the three tips. Tianjian takes the most tender leaf, Shengjian the coarsest, and Gongjian the leaf in between, made mostly from second grade leaf.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim (Gongjian as the middle of Anhua's three tips, made mainly from second grade leaf, with Tianjian more tender and Shengjian coarser) is in the research note's agreed list (point 3, 3 of 3 sources) and is common trade knowledge; it ties the grade to Anhua tea rather than mixing it with An Cha, and it contains no em-dashes or hype.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:definition",
-    "pageId": "gongjian",
-    "sectionKey": "definition",
-    "label": "What Gongjian means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian"
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gòngjiān",
-        "gloss": "tribute tip, a grade of basket dark tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Gongjian",
-    "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it turns up in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list or is common trade knowledge: Gongjian means tribute tip, it is a tenderness grade on both Anhua and Qimen An Cha basket teas, and its rank differs between the two. Type, place and grade stay separate, the section matches class: any, and it follows the house voice with no em dashes.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "Gongjian, usually rendered \"tribute tip\", is a grade word used for loose teas packed in baskets. It names how tender the leaf is, and it is met mostly in two places: on the basket teas of Anhua in Hunan, and on An Cha, the basket tea of Qimen in southern Anhui. The rank it gives is not the same in both, so read the grade against the tea it is on. It is also written Gong Jian and sold in English as Tribute Tip.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gongjian:on-an-cha",
-    "pageId": "gongjian",
-    "sectionKey": "on-an-cha",
-    "label": "Gongjian on An Cha",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gongjian",
-      "origin_includes": [
-        "qimen"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特贡",
-        "pinyin": "tègòng",
-        "gloss": "special tribute, the grade above Gongjian on An Cha"
-      },
-      {
-        "original": "毛尖",
-        "pinyin": "máojiān",
-        "gloss": "the plain grade below Gongjian on An Cha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Gongjian",
-    "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Gongjian",
-        "text": "On An Cha, the basket tea of Qimen, the grade tells a buyer how fine the leaf in the basket is. Gongjian ranks above Maojian and below Tegong, special tribute, which is made from more tender leaf still. How the grades below it are ordered is not settled between sellers.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every claim is in the research note's agreed list: Gongjian is a grade on Qimen An Cha (3 of 3 full reads), it sits above Maojian (Chawang full read plus one educator snippet) and below Tegong, special tribute, which is made from more tender leaf (white2tea and Weee full reads), and the closing line honestly matches the note's finding that the order of the lower grades is unsettled; it keeps An Cha's ranking apart from Anhua's and follows the page rules and house voice.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:common-character",
-    "pageId": "greater-yiwu",
-    "sectionKey": "common-character",
-    "label": "Shared reputation, varied tea",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-greater-yiwu",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Greater Yiwu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Greater Yiwu is often associated with a softer opening and a persistent sweet return when compared with the more forceful profiles linked to western Xishuangbanna. The area contains many growing places, however, and their material can vary substantially; this is a regional tendency, not a tasting promise for an individual tea.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-063C59A9C3026FEBF80765F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "greater-yiwu:history",
-    "pageId": "greater-yiwu",
-    "sectionKey": "history",
-    "label": "Trade history",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Greater Yiwu",
-    "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-    "sourceIds": [
-      "teadb-greater-yiwu"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Greater Yiwu",
-        "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-A856667D478345A121C24FD6"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -3,6 +3,143 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "beigang-maojian:king-story",
+    "pageId": "beigang-maojian",
+    "sectionKey": "king-story",
+    "label": "The king’s tea shelf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贊普",
+        "pinyin": "zànpǔ",
+        "gloss": "tsenpo, the king of Tibet"
+      },
+      {
+        "original": "常魯公",
+        "pinyin": "cháng lǔ gōng",
+        "gloss": "Lord Chang Lu"
+      },
+      {
+        "original": "灉湖含膏",
+        "pinyin": "yōnghú hán gāo",
+        "gloss": "the tea of Yonghu lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
+    "sourceIds": [
+      "rmzxw-yonghu-2018",
+      "tang-guoshi-bu"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beigang-maojian:monks-story",
+    "pageId": "beigang-maojian",
+    "sectionKey": "monks-story",
+    "label": "What the monks sold as leftovers",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貢餘茶",
+        "pinyin": "gòng yú chá",
+        "gloss": "tea left over from the tribute"
+      },
+      {
+        "original": "君山",
+        "pinyin": "jūnshān",
+        "gloss": "Junshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
+    "sourceIds": [
+      "rmzxw-yonghu-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beipu:in-hsinchu",
+    "pageId": "beipu",
+    "sectionKey": "in-hsinchu",
+    "label": "Beipu and the rest of Hsinchu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How Beipu relates to other Oriental Beauty areas and what a Beipu label does and does not say.",
+    "text": "Beipu is one place among several that make Oriental Beauty. Emei and Zhudong in Hsinchu, the Toufen area in Miaoli and parts of Taoyuan and New Taipei all grow it. A label that says Beipu names a township. A label that says Oriental Beauty names a style, which is not limited to Beipu.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beipu:known-for",
+    "pageId": "beipu",
+    "sectionKey": "known-for",
+    "label": "Oriental Beauty, the tea Beipu is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "東方美人",
+        "pinyin": "Dōngfāng Měirén",
+        "gloss": "Oriental Beauty"
+      },
+      {
+        "original": "膨風茶",
+        "pinyin": "Péngfēng chá",
+        "gloss": "bragging tea, a local name for Oriental Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
+    "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "beipu:leafhopper",
     "pageId": "beipu",
     "sectionKey": "leafhopper",
@@ -804,164 +941,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The administrative village of five hamlets and the old village",
     "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:known-for",
-    "pageId": "bingdao",
-    "sectionKey": "known-for",
-    "label": "The tea Bingdao is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:known-for-line",
-    "pageId": "bingdao",
-    "sectionKey": "known-for-line",
-    "label": "Bingdao in the cup",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
-    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:old-trees",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees",
-    "label": "The chief’s private garden",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 2,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief.\n\nSeed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-    "sourceIds": [
-      "china-newsweek-bingdao-2021",
-      "jiemian-lincang-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:old-trees-line",
-    "pageId": "bingdao",
-    "sectionKey": "old-trees-line",
-    "label": "Old trees in one line",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bingdao old tea gardens; the planting account is as usually told",
-    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bingdao:on-a-label",
-    "pageId": "bingdao",
-    "sectionKey": "on-a-label",
-    "label": "Bingdao on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "bingdao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "冰岛",
-        "pinyin": "bīng dǎo",
-        "gloss": "Bingdao, village name"
-      },
-      {
-        "original": "老寨",
-        "pinyin": "lǎo zhài",
-        "gloss": "old village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas labelled Bingdao",
-    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
     "sourceIds": [],
     "reviewState": "approved"
   }

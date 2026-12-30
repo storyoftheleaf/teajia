@@ -71219,6 +71219,1464 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "anji-bai-cha:family-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "anji-bai-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "桂",
+          "pinyin": "guì",
+          "gloss": "Gui, osmanthus"
+        },
+        {
+          "original": "分家不分茶",
+          "pinyin": "fēn jiā bù fēn chá",
+          "gloss": "divide the family, not the tea"
+        },
+        {
+          "original": "石女茶",
+          "pinyin": "shí nǚ chá",
+          "gloss": "stone maiden tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "There’s one old white tea bush in the hills of Anji, and a family who lived beside it. Their story goes like this.\n\nIn the 1700s or a little before, their people were called Zhao and lived in Huizhou, over the mountains. One of them was an official and fell from favor, and everybody was to be punished for it. One man was away from home that day, so he lived. He ran. On the road some officers stopped him and asked his name. He didn’t dare say Zhao. There was an osmanthus tree beside the road, in flower. The word for osmanthus is gui. My name is Gui, he said.\n\nHe hid in the hills above Daxi. In spring he saw that two of the wild tea bushes behind his house had come up white as jade, a big one and a small one. He married up there and had children, and the family has been called Gui for more than ten generations.\n\nThey had one rule: we can divide the family, but we don’t divide the tea. There was never much of it, so it was for guests. They tried to grow more. The bush flowered but hardly ever set seed, and when it did, the seedlings came up green. So people called it shi nü cha, stone maiden tea, after the old word for a woman who can’t have children.\n\nThen somebody dug up the small one to plant it somewhere else, and it died. That left one.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-35F44AFCE378EBE1B202E4BC",
+            "EVIDENCE-F782F1F0B2BBE60CC82E8516",
+            "EVIDENCE-65FADC3854EDD052BD414C93"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "anji-bai-cha:cuttings-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "anji-bai-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "劉益民",
+          "pinyin": "liú yìmín",
+          "gloss": "Liu Yimin"
+        },
+        {
+          "original": "盛振乾",
+          "pinyin": "shèng zhènqián",
+          "gloss": "Sheng Zhenqian"
+        },
+        {
+          "original": "黃杜村",
+          "pinyin": "huángdù cūn",
+          "gloss": "Huangdu village"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1980 Liu Yimin, from the county’s forestry institute, was going round Anji writing down every kind of tea bush. An old villager, said to be a hundred, told Liu there was one up the mountain with white buds. Liu climbed over ridge after ridge to see it. That autumn Liu took some of its seed down the hill and sowed it. It came up green.\n\nThe next year they tried twigs. Sheng Zhenqian, a farmer from Huangdu village who knew how to root cuttings, cut one bunch off the old bush. Half went to Liu and half went into Sheng’s own tea patch. A year later thirty-four were alive.\n\nSheng grew ten, then a hundred, then a thousand. By 1990 it was still less than half a hectare. Then the head of the township, Ye Haizhen, came to the house and was given a cup, and went from door to door asking everybody to plant it. Whether I grow tea is my business, one of them said. What’s it got to do with you?\n\nThey came round. Huangdu had been one of the poorest villages in Anji. In 2018 it offered fifteen million young plants to villages that were still poor, and over five years it gave away nearly twice that.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-18139482DED24D2F3353B621",
+            "EVIDENCE-96C83BF7FD9C86ED15EAEFF5",
+            "EVIDENCE-DD66CF64E403B9747C51E9FF",
+            "EVIDENCE-DCCF8E6334418F94182A4FE3"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "anji-bai-cha:wang-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "cultivar": "anji-bai-cha"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "王大詔",
+          "pinyin": "wáng dàzhào",
+          "gloss": "Wang Dazhao"
+        },
+        {
+          "original": "蔡襄",
+          "pinyin": "cài xiāng",
+          "gloss": "Cai Xiang"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "White tea bushes turned up long before this one. In the 1000s there was one in Jian’an in Fujian, and it belonged to a man called Wang Dazhao. In a year it gave five to seven little cakes, each the size of a coin. One cake cost a thousand coins, and unless you were a relative or a friend you couldn’t get one at all.\n\nThe other growers were jealous, and found a way to make the tree wither. When the official Cai Xiang came through, Wang wept telling him about it.\n\nThen the dead tree put out one branch. Wang made one cake from it, smaller than a coin, and came four thousand li to the capital to put it in Cai Xiang’s hand. He was beaming, Cai Xiang wrote. I do love tea, but to come all this way. He must have thought I wouldn’t understand what it meant.\n\nThat was another bush in another province. Nobody has shown that the one above Daxi has anything to do with it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-58CB7DD803D1603CED1A3241",
+            "EVIDENCE-87DBB9C249B47D760285A199"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guzhu-zisun:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guzhu",
+          "changxing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "zisun",
+          "zi sun",
+          "guzhu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "紫筍",
+          "pinyin": "zǐ sǔn",
+          "gloss": "purple shoots"
+        },
+        {
+          "original": "顧渚",
+          "pinyin": "gùzhǔ",
+          "gloss": "Guzhu, the mountain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Zi sun means purple shoots. About 1,250 years ago Lu Yu wrote that a purple leaf is better than a green one, and a shoot better than a bud. The tea is named after that. It grows on Guzhu mountain in Changxing, by the great lake Taihu, in the broken stones beside the streams, where the shoots come up fat and downy.\n\nIn Lu Yu’s day the leaf was steamed and pounded and pressed into cakes with a hole in the middle, so that they could be strung together. A string weighed about a pound. The Guzhu Zisun you can buy now is a loose green tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-61A70ED478A591C5395F94A1",
+            "EVIDENCE-D7F0651B7E6895412DEFAE51"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guzhu-zisun:poem-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guzhu",
+          "changxing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "zisun",
+          "zi sun",
+          "guzhu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "袁高",
+          "pinyin": "yuán gāo",
+          "gloss": "Yuan Gao"
+        },
+        {
+          "original": "茶山詩",
+          "pinyin": "chá shān shī",
+          "gloss": "Poem of the Tea Mountain"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the 780s the governor of Huzhou was a man called Yuan Gao. Every spring the governor had to go up Guzhu mountain himself and see to it that the emperor got his tea. It had just gone up to 3,600 strings.\n\nHe wrote down what he saw there. When one person was called up to pick, the whole household had to come. They pulled themselves up the cliffs on vines, and went into the thorns with their hair in tangles. They picked all morning and didn’t have a handful. Their hands and feet were cracked like fish scales. The buds on the shady side weren’t even out, and the messengers had already come, one after another, to ask where the tea was. All night long you could hear the pounding.\n\nAnd when the emperor has had his, he wrote, who gets to share what’s left?\n\nThen he packed the poem in with the tea and sent them both to the emperor. The story goes that the emperor was moved, and gave them a little longer.\n\nA few years later there was a new governor, and he had Yuan Gao’s poem cut into stone again. The words that Yuan Gao left on the rock in 784, to record that he had been there, are still on the mountain.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4B3AE82CEE4C686171F42B31",
+            "EVIDENCE-2E3426E2DBFDE802816B1182",
+            "EVIDENCE-628D1AC5D855DF5679CFDEF7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guzhu-zisun:express-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guzhu",
+          "changxing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "zisun",
+          "zi sun",
+          "guzhu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "急程茶",
+          "pinyin": "jí chéng chá",
+          "gloss": "the tea in a hurry"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The first tea of the year had to be in the capital, Chang’an, by the Qingming festival, because the emperor offered it to his ancestors. It was four thousand li away. Riders took it in ten days, changing horses on the way, each packet sealed with white clay and a red stamp. People called it jicheng cha, the tea in a hurry. The rest could go slowly, by boat. At its height the court took more than eighteen thousand strings, and thirty thousand people worked on it.\n\nAround 840 a governor asked for three to five more days. He got them.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-0E72E16ACCA0C67B8AD044E4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guzhu-zisun:party-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guzhu",
+          "changxing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "zisun",
+          "zi sun",
+          "guzhu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "境會亭",
+          "pinyin": "jìng huì tíng",
+          "gloss": "the pavilion where the borders meet"
+        },
+        {
+          "original": "白居易",
+          "pinyin": "bái jūyì",
+          "gloss": "Bai Juyi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The tea grew on both sides of a ridge, and the ridge was the border between two prefectures. Every spring the two governors met on top. There was a pavilion for it. They tasted each other’s tea to see whose was better, and there was music and dancing.\n\nIn the 820s the poet Bai Juyi was governor of Suzhou, not far away. The governor of Huzhou was a good friend of his. Bai Juyi was ill that spring and couldn’t go. So he lay by the north window with his medicine wine and wrote them a poem about the party: the dancers, the two governors’ tea side by side, everybody one family under the lamps. And here I am, it ends, asleep and sick, with the flowers out.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-667FC826A3D1DAF1CF974323"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jingshan-tea:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "jingshan",
+          "yuhang",
+          "hangzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "jingshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "徑山茶",
+          "pinyin": "jìngshān chá",
+          "gloss": "Jingshan tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Jingshan is a mountain with an old temple on it, north west of Hangzhou. The leaf is thin and downy and bright green. In the cup it smells of young shoots and tastes fresh, and the wet leaves open out like little flowers.\n\nMost green tea floats for a while. This one goes straight to the bottom, even when the water is poured first and the tea dropped in after.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-E936053EE8B7A588A5B22EFB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jingshan-tea:whisk-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "jingshan",
+          "yuhang",
+          "hangzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "jingshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "茶筅",
+          "pinyin": "chá xiǎn",
+          "gloss": "tea whisk"
+        },
+        {
+          "original": "陳金信",
+          "pinyin": "chén jīnxìn",
+          "gloss": "Chen Jinxin"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One day a buyer from Japan came to Jingshan, a tea mountain near Hangzhou, with a little bamboo whisk, the kind you beat powdered tea with. He showed it to an old bamboo weaver called Chen. Could Chen make one?\n\nChen had been working bamboo for decades and could see nothing hard about it. Of course, he said.\n\nIt took him six years. He gave it to the buyer, and the buyer shook his head.\n\nHis son, Chen Jinxin, worked on it with him. In all it took the two of them more than ten years to make a whisk that was right. Each of its bamboo hairs is thin enough for the light to come through. Tea people all over the world now want one of Chen Jinxin’s.\n\nThe odd thing is that the whisk had come from China in the first place. Eight hundred years ago whisked tea was what people drank on Jingshan. Then China went over to loose leaf, and it was Japan that kept the whisk.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-0ABD24C4B53AB63D0D9CA9DC",
+            "EVIDENCE-99ADAAD341BA5B5572C976ED"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "jingshan-tea:path-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "jingshan",
+          "yuhang",
+          "hangzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "jingshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "法欽",
+          "pinyin": "fǎqīn",
+          "gloss": "Faqin"
+        },
+        {
+          "original": "遇徑而止",
+          "pinyin": "yù jìng ér zhǐ",
+          "gloss": "when you meet a path, stop"
+        },
+        {
+          "original": "南浦紹明",
+          "pinyin": "nánpǔ shàomíng",
+          "gloss": "Nanpo Jomyo"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "A monk called Faqin had been told: go down with the stream, and when you meet a path, stop. He came to a mountain called Jingshan. Jing means path. He stopped.\n\nThat was more than twelve hundred years ago. He planted a few tea bushes by the temple to have something to offer the Buddha. After a year or more they’d spread all over the valley.\n\nIt became one of the great temples of China, and in the 1200s Japanese monks came to study there. The names of twenty-six are known. They sat, they learned, and they drank tea the way the monks did, whisked, with incense and a drum and every step in its order. When they went home they did it there too. One of them, Nanpo Jomyo, took back a whole tea stand with its bowls and tools, and seven Chinese books about tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-C8764EDF21F68FC4FFC9E03E",
+            "EVIDENCE-482D17C1D284814CE1039201",
+            "EVIDENCE-4D763DE50CB6008320303F6A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "songluo:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "xiuning",
+          "songluo",
+          "huizhou",
+          "anhui",
+          "huangshan"
+        ],
+        "name_any": [
+          "songluo",
+          "song luo"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "松蘿",
+          "pinyin": "sōngluó",
+          "gloss": "Songluo"
+        },
+        {
+          "original": "有性而無韻",
+          "pinyin": "yǒu xìng ér wú yùn",
+          "gloss": "it has force and no grace"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Songluo is a green tea from Xiuning in the south of Anhui. It smells strong and it tastes strong. People in the Ming dynasty agreed about that. They didn’t agree on whether it was a good thing.\n\nOne of them wrote that it does smell strong for a moment, just when the water goes in, but that isn’t what’s good about tea. It has force and no grace. It isn’t fit to be a slave to Tianchi, a tea from Suzhou that he thought much finer.\n\nPlenty of people drank it anyway. It was easy to brew and it smelled strong.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-23ED57740E8453EC7B7D479B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "songluo:monk-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "xiuning",
+          "songluo",
+          "huizhou",
+          "anhui",
+          "huangshan"
+        ],
+        "name_any": [
+          "songluo",
+          "song luo"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "大方",
+          "pinyin": "dàfāng",
+          "gloss": "Dafang"
+        },
+        {
+          "original": "虎丘",
+          "pinyin": "hǔqiū",
+          "gloss": "Tiger Hill in Suzhou"
+        },
+        {
+          "original": "琅源",
+          "pinyin": "lángyuán",
+          "gloss": "Langyuan, the hill at its foot where tea did grow"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "There was a monk called Dafang who had lived a long time at Tiger Hill in Suzhou, and learned there how the famous tea of that hill was made. In about 1570 he moved to Songluo, a mountain in Xiuning covered in pine trees, and built himself a hut.\n\nNo tea grew on it. So he gathered leaf from the hills round about and made it in his hut. People came from near and far and fought over it, and the price shot up. They called it Songluo, after the mountain, though none of it came from there.\n\nThen the monk stopped being a monk and went back to ordinary life. The customers kept coming. They wanted Songluo tea from Songluo mountain, and there wasn’t any. The local officials had nothing to give them, so more often than not they were sold something else.\n\nTea was planted up there in the end. A hundred years later a writer from Xiuning said that one patch on the top was truly sweet and fragrant, and that all the rest was other people’s tea using the name. West of the ruins of the temple there are still eight old bushes.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-CF149F0850803D420070A320",
+            "EVIDENCE-4D8E55B7E9A6B34CF957B1B7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "songluo:fan-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "xiuning",
+          "songluo",
+          "huizhou",
+          "anhui",
+          "huangshan"
+        ],
+        "name_any": [
+          "songluo",
+          "song luo"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "松蘿法",
+          "pinyin": "sōngluó fǎ",
+          "gloss": "the Songluo way"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "You need two people. One stirs the leaf in the hot pan with a bare hand, fast, over a fire of pine twigs. The other stands beside the pan with a fan and drives the steam away.\n\nWen Long, who lived then, tried it both ways to see if it mattered. With the fan the tea came out green. Without the fan it came out yellow.\n\nIt’s close to how most green tea in China is made today: hot pan, cool it, roll it, dry it. People often call Songluo the first. It probably wasn’t. Longjing and the tea of Tiger Hill were already made in a pan.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-8A07AD250422777432324356"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhu-ye-qing:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "emei",
+          "sichuan",
+          "leshan"
+        ],
+        "name_any": [
+          "zhu ye qing",
+          "zhuyeqing",
+          "bamboo leaf"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "竹葉青",
+          "pinyin": "zhú yè qīng",
+          "gloss": "green bamboo leaf"
+        },
+        {
+          "original": "峨眉山",
+          "pinyin": "éméi shān",
+          "gloss": "Mount Emei"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The name means green bamboo leaf, and it looks like one: flat, smooth, pointed at both ends. It’s nothing but buds, picked before Qingming on Mount Emei in Sichuan, from gardens between about 800 and 1,500 meters. Half a kilo takes something like 35,000 to 45,000. It tastes fresh and a little of chestnuts.\n\nIn a glass the buds stand on end, then go up and down. They’re dried so far that there’s air inside them, and it takes the water a while to get in.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-AD9253C525F4C808EDC10E7A",
+            "EVIDENCE-DFFEAD91B56A8A3D07890E18"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhu-ye-qing:name-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "emei",
+          "sichuan",
+          "leshan"
+        ],
+        "name_any": [
+          "zhu ye qing",
+          "zhuyeqing",
+          "bamboo leaf"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "陳毅",
+          "pinyin": "chén yì",
+          "gloss": "Chen Yi"
+        },
+        {
+          "original": "萬年寺",
+          "pinyin": "wànnián sì",
+          "gloss": "Wannian temple"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In April 1964 Chen Yi, one of the ten marshals of the army and then China’s foreign minister, was on his way through Sichuan. Halfway up Mount Emei he stopped to rest at the Wannian temple. An old monk brought him some of that spring’s tea.\n\nIt was good. Where is it from? he asked. From here, said the monk. We make it ourselves.\n\nWhat’s it called?\n\nIt hasn’t got a name, said the monk. Would you give it one?\n\nChen Yi had to be asked more than once. Then he looked at the leaf. It’s like a bamboo leaf, he said. Call it Zhu Ye Qing.\n\nThat’s how the tea company on the mountain tells it. After that the name was anybody’s, and all kinds of growers used it. In 1999 the trademark office gave it to that one company. The monks’ tea with no name now has a name that only one seller may use.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-2D0F173D39F588095F2D4014",
+            "EVIDENCE-E0778D4898EDBC43DE761D0A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "duyun-maojian:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "duyun",
+          "guizhou"
+        ],
+        "name_any": [
+          "duyun"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "都勻毛尖",
+          "pinyin": "dūyún máojiān",
+          "gloss": "Duyun Maojian"
+        },
+        {
+          "original": "魚鉤茶",
+          "pinyin": "yúgōu chá",
+          "gloss": "fish hook tea"
+        },
+        {
+          "original": "三綠三黃",
+          "pinyin": "sān lǜ sān huáng",
+          "gloss": "three greens, three yellows"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Before it was Duyun Maojian it was fish hook tea, because each leaf dries into a thin little hook. It’s green, with white down on it, and it comes from the mountains round Duyun in the south of Guizhou, some of them above 1,600 meters. Half a kilo takes about 66,000 buds.\n\nPeople there describe it by its yellows: a yellow in the green of the dry leaf, a yellow in the green of the cup, and a yellow in the green of the wet leaf. The taste is full and comes back sweet.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-1E08E064AC439DD29EEB01C1",
+            "EVIDENCE-56C7D14E94563BE50E4679DD"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "duyun-maojian:letter-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "duyun",
+          "guizhou"
+        ],
+        "name_any": [
+          "duyun"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "譚修楷",
+          "pinyin": "tán xiūkǎi",
+          "gloss": "Tan Xiukai"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In April 1956 five people who worked for the township in the hills outside Duyun, in Guizhou, had an idea. They would send some of their tea to Chairman Mao.\n\nEight young women went up and picked from the wild bushes. It was made into a kilo and a half of the local tea, called fish hook tea for its shape, as good as they could make it. Tan Xiukai carried it to the post office and sent it to Beijing.\n\nAn answer came. The tea was very good, it said. Plant more of it on the slopes. You could call it Maojian.\n\nThe name stuck, and people have told the story ever since.\n\nIn April 2017 Tan Xiukai was eighty-eight. His children took him by the arms and helped him down the front steps, and four generations of them walked up to the tea together. He told them how to pick it. His son and one daughter took turns at the pan, and another daughter minded the fire.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-06B920FC8D7E0790688CCF75",
+            "EVIDENCE-DF2E849DF37A20A8FC9D8E90"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "meitan-cuiya:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "meitan",
+          "guizhou",
+          "zunyi"
+        ],
+        "name_any": [
+          "meitan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "湄潭翠芽",
+          "pinyin": "méitán cuìyá",
+          "gloss": "Meitan Cuiya"
+        },
+        {
+          "original": "翠芽",
+          "pinyin": "cuì yá",
+          "gloss": "kingfisher green buds"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Each leaf is flat, smooth and full, the size and shape of a sunflower seed. It’s bright green. In hot water it smells of chestnuts and flowers. Cui ya means kingfisher green buds, and Meitan is a county in the north of Guizhou.\n\nIf it makes you think of Longjing, that’s no accident.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-F0AAAAE351C48093B11AFAC4",
+            "EVIDENCE-5ADDDD5CB896286885FF337F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "meitan-cuiya:university-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "meitan",
+          "guizhou",
+          "zunyi"
+        ],
+        "name_any": [
+          "meitan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "浙江大學",
+          "pinyin": "zhèjiāng dàxué",
+          "gloss": "Zhejiang University"
+        },
+        {
+          "original": "中央實驗茶場",
+          "pinyin": "zhōngyāng shíyàn cháchǎng",
+          "gloss": "the national experimental tea station"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1937 the war came to Hangzhou, and Zhejiang University had to leave. It packed up and went west, from town to town, for more than two years. The head of Meitan county, Yan Puquan, came from that side of the country himself, and wrote to say they would be welcome.\n\nIn 1939 the government set up a national tea station there too, the first in China. So a small county in the mountains found itself with the country’s tea scientists and a university full of people from Hangzhou.\n\nHangzhou is where Longjing comes from. The tea experts among them showed the makers in Meitan how it’s pressed flat in the pan. The war ended and the university went home. The flat tea stayed.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-A8926F0001089B6B03BE18A2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "meitan-cuiya:wooden-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "meitan",
+          "guizhou",
+          "zunyi"
+        ],
+        "name_any": [
+          "meitan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "There’s an old tea factory in Meitan, up in the north of Guizhou, that once sent red tea as far as Brazil and North Africa. You can still walk through it. It looks as though everyone has just gone home.\n\nThe whole long line of machines is made of wood. The sieves are wood, the cutter is wood, the machine that blows out the dust is wood, and so is the one that takes out the stalks. They’re joined up overhead and underfoot, room after room, so that the tea ran from one end to the other without being carried.\n\nIt was very loud and it was always breaking down somewhere. They say more than a hundred carpenters worked there to keep it going. The tea never had to stop.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-AB2D0477450C2CBC4F41ABF9"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yuhua:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "nanjing",
+          "jiangsu"
+        ],
+        "name_any": [
+          "yuhua",
+          "yu hua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "雨花茶",
+          "pinyin": "yǔhuā chá",
+          "gloss": "Yuhua tea"
+        },
+        {
+          "original": "松針",
+          "pinyin": "sōngzhēn",
+          "gloss": "pine needle"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "It’s bright green, thin, round and straight, with sharp ends, and it looks like a pine needle. It’s made in and around Nanjing. The leaves are rubbed between the hands and drawn out in the hot pan until they’re as tight as that, so a lot of the leaf comes out into the cup and the taste is full. Half a kilo takes 60,000 to 80,000 buds.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-BF1779A7A92319FD02E33616",
+            "EVIDENCE-54080993B339E78D40146ACA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yuhua:needle-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "nanjing",
+          "jiangsu"
+        ],
+        "name_any": [
+          "yuhua",
+          "yu hua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "雨花台",
+          "pinyin": "yǔhuā tái",
+          "gloss": "Yuhuatai, the terrace where flowers rained"
+        },
+        {
+          "original": "俞庸器",
+          "pinyin": "yú yōngqì",
+          "gloss": "Yu Yongqi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Yuhuatai is a hill in the south of Nanjing. The name means the terrace where flowers rained. Before 1949 it was where the Nationalist government shot communists.\n\nIn 1958 the province wanted a new tea to remember them by. It had to be ready for the tenth birthday of the People’s Republic, the next year. Tea experts and makers from all over Jiangsu were called together on the slopes outside the city, and in March 1959 they sat down to decide what the tea should look like.\n\nA hammer and sickle, said some. Flower petals, said others, or beads of jade. They tried. You can’t make a tea leaf into a hammer and sickle.\n\nOne of them remembers what happened next. Yu Yongqi, who was in charge, was cycling home and saw that the rain had knocked a lot of needles off the pine trees. Pine trees stay green all winter. In China they stand for people who don’t give in.\n\nPine needles! he told the others. Everyone agreed at once. That spring they had it, and it was called Yuhua.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-6646EDA9EF96D73D632D1DF1",
+            "EVIDENCE-FFF0A9E9E6756C497C7D1070"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yuhua:dark-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "nanjing",
+          "jiangsu"
+        ],
+        "name_any": [
+          "yuhua",
+          "yu hua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "陳盛峰",
+          "pinyin": "chén shèngfēng",
+          "gloss": "Chen Shengfeng"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Chen Shengfeng read about tea in Nanjing in a book when he was at farm school in the 1990s, and went to work at the tea factory where Yuhua began. Each of the old makers did it a little differently, so he learned from all of them.\n\nFor a while he turned off the lights in the room and made the tea in the dark, to train his body and his mind to work as one. The pan is close to 180 degrees.\n\nOne pan takes more than an hour and gives about 120 grams. His son, Chen Luyu, stands next to him and watches.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-E467EB8116464CBE3000245B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yongxi-huoqing:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "jing county",
+          "jingxian",
+          "yongxi",
+          "xuancheng",
+          "anhui"
+        ],
+        "name_any": [
+          "huo qing",
+          "huoqing",
+          "yongxi"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "湧溪火青",
+          "pinyin": "yǒngxī huǒ qīng",
+          "gloss": "Yongxi Huo Qing"
+        },
+        {
+          "original": "老鼠屎",
+          "pinyin": "lǎoshǔ shǐ",
+          "gloss": "mouse droppings"
+        },
+        {
+          "original": "掰老鍋",
+          "pinyin": "bāi lǎo guō",
+          "gloss": "the long turning in the old pan"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "They’re tiny, hard, dark green beads. They ring when you drop them in a cup, and they sink. In hot water each one opens into two leaves and a bud, like an orchid. The cup is a bright apricot yellow, and it smells of orchids. People there call it lao shu shi, mouse droppings.\n\nIt takes about twenty hours. For twelve to fourteen of them, someone presses, pushes and rolls the leaf round a warm pan by hand. The growers have a line for it: work all day, then add the whole night, till your muscles ache and there’s nothing left in you.\n\nHuo qing looks as if it means fire green. That word huo used to be another one, xia, for this slow turning in the pan. In the dialect of Jing county they sound the same.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-5DC7EF8AB6127A76871758A9",
+            "EVIDENCE-88FD108E2CCE71096B2FF11A",
+            "EVIDENCE-BF9AA6119D4554F35D66D38C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yongxi-huoqing:hill-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "jing county",
+          "jingxian",
+          "yongxi",
+          "xuancheng",
+          "anhui"
+        ],
+        "name_any": [
+          "huo qing",
+          "huoqing",
+          "yongxi"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "劉奎",
+          "pinyin": "liú kuí",
+          "gloss": "Liu Kui"
+        },
+        {
+          "original": "雲霧罩",
+          "pinyin": "yún wù zhào",
+          "gloss": "the cloud cover"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Liu Kui was called the man who couldn’t be killed. In the 1940s he led a band of guerrillas in the hills of southern Anhui. He was wounded several times, and each time the villagers nursed him.\n\nWhile he was up there he got a taste for their tea, and for one tea most of all. It grew wild halfway up a cliff in Yongxi, where there were monkeys and no path. People let themselves down on ropes to pick it. They called it Yun Wu Zhao, the cloud cover.\n\nAfter the war he was a general, and nearly every spring he bought some. He could tell the real one by looking. Once he asked the two people who made it to come and eat with him, poured them his own Maotai and stood up to drink to them. We’ve drunk with Commander Liu, they told everybody afterwards.\n\nIn 1979 he was in hospital in Shanghai and couldn’t go. Somebody bought him two packets, and his son brought him one. He got out of bed, made a cup and took a sip.\n\nThis isn’t the cloud cover, he said. It’s the wrong hill. Don’t try to fool me.\n\nThey looked into it. There had been only one packet of the real one to be had that year. The other was from the next hill.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-405927D61F57476091D2DFA8",
+            "EVIDENCE-167DC56B34F0E182D01A5DCB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "kaihua-longding:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "kaihua",
+          "quzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "longding",
+          "kaihua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "開化龍頂",
+          "pinyin": "kāihuà lóngdǐng",
+          "gloss": "Kaihua Longding"
+        },
+        {
+          "original": "杯中森林",
+          "pinyin": "bēi zhōng sēnlín",
+          "gloss": "a forest in a cup"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-A8B654E985CF1070A12BCF4D",
+            "EVIDENCE-6C99C5F102AF35B24C1535BB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "kaihua-longding:general-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "kaihua",
+          "quzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "longding",
+          "kaihua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "劉伯溫",
+          "pinyin": "liú bówēn",
+          "gloss": "Liu Bowen"
+        },
+        {
+          "original": "明處士茶園",
+          "pinyin": "míng chǔshì cháyuán",
+          "gloss": "the tea garden of a Ming gentleman who never took office"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B92FEABB89D7CE520E614439",
+            "EVIDENCE-D0CDD1C447D0C56798216DDB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "laoshan-green:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "laoshan",
+          "qingdao",
+          "shandong"
+        ],
+        "name_any": [
+          "laoshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "嶗山",
+          "pinyin": "láoshān",
+          "gloss": "Laoshan"
+        },
+        {
+          "original": "豌豆香",
+          "pinyin": "wāndòu xiāng",
+          "gloss": "the smell of peas"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Laoshan is a mountain on the sea at Qingdao in Shandong, a long way north for tea. It’s cold, so the leaf grows slowly and comes thick. Dried, it’s short, dark green and not very tidy. The cup smells of fresh peas, and by the third pour it smells of them more.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-58A4DA57C11311F76FC2084A",
+            "EVIDENCE-71B62D8D4C211BC3F28B953B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "laoshan-green:mother-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "laoshan",
+          "qingdao",
+          "shandong"
+        ],
+        "name_any": [
+          "laoshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "魯琦",
+          "pinyin": "lǔ qí",
+          "gloss": "Lu Qi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Lu Qi grew up in a tea garden in Laoshan, by the sea in Shandong. When she was small she went out picking with her parents, with a basket on her arm, and thought that tea must be very precious, because in a whole day you only got a little.\n\nHer mother had made up her mind that tea would pay better than grain. Hardly anyone there grew it. In 1992 her parents went round the neighbors and scraped together a thousand yuan, and bought seed.\n\nIt died. They sowed again the next year and it died, and the year after that it died too. In the fourth year it grew.\n\nThen the neighbors wanted to grow tea as well. Her mother showed everybody how, for nothing. Then she went away to learn how to make the leaf into tea, and when she came back she showed them that too. Her father built the first tea machine in Laoshan himself.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-FB03061EED25484A2D046913",
+            "EVIDENCE-C40CCC1CC08A1E9257931344"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "laoshan-green:north-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "laoshan",
+          "qingdao",
+          "shandong"
+        ],
+        "name_any": [
+          "laoshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "南茶北引",
+          "pinyin": "nán chá běi yǐn",
+          "gloss": "bringing the southern tea north"
+        },
+        {
+          "original": "太清宮",
+          "pinyin": "tàiqīng gōng",
+          "gloss": "the Taiqing Palace"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Until the 1950s nobody grew tea here. It was too far north, everyone said. Then Mao, on a visit to Qingdao, asked whether it might be a place for tea. The province went looking in old books, found that there had once been tea and bamboo along the Yellow River, and decided to try.\n\nIn 1956 five thousand young plants came from Huangshan, two years old, and went into a nursery in a park in Qingdao. They’d been sent at the wrong time and their roots were badly damaged. By the next spring every one was dead.\n\nIn 1959 they tried again, more than fifty thousand this time, in front of the old Daoist temple by the sea, the Taiqing Palace. Something between five and ten thousand lived. It was enough to show that it could be done.\n\nThere’s another story, that Daoist masters brought tea here from the south hundreds of years ago and kept it to themselves. No old book mentions it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-88808F981A403BC8248AF459",
+            "EVIDENCE-F50065B51D2099BCF46B9D05",
+            "EVIDENCE-F7FA2EDBCAEA5EBA2CAD9453"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yunnan-green:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "yunnan green",
+          "dian lu",
+          "dianlu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "滇綠",
+          "pinyin": "diān lǜ",
+          "gloss": "Yunnan green"
+        },
+        {
+          "original": "滇青",
+          "pinyin": "diān qīng",
+          "gloss": "sun dried green tea of Yunnan"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "It can be the same leaf from the same bush. The difference is in the last step. Leaf for raw pu’er is dried in the sun. Yunnan green, dian lü, is dried by machine, at more than 130 degrees, in six or seven minutes.\n\nWhen it’s new, the green tea wins. It’s brighter, it smells better, and it’s fresh and sweet, though a little thin, where the sun dried leaf is grassy, bitter and strong.\n\nThen you wait. The great heat has stopped most of what could go on changing in the leaf. The sun hasn’t. After a year or two the green tea starts to go flat. After five the sun dried leaf is turning into old tea, and the green tea, says the tea exchange in Yunnan, is rubbish.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-2F02939B8E6B012989EC0B07",
+            "EVIDENCE-985225950A35C12DFA4BE7F4",
+            "EVIDENCE-3B4449EDA2379324C30CE3BA"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

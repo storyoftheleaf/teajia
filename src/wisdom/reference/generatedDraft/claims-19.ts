@@ -5,6 +5,253 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "farmhouse-liu-bao:chicken-story",
+    "pageId": "farmhouse-liu-bao",
+    "sectionKey": "chicken-story",
+    "label": "White chicken and soy sauce chicken",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "farmhouse-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "白切鸡",
+        "pinyin": "báiqiējī",
+        "gloss": "white cut chicken"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qúntǐ zhǒng",
+        "gloss": "bushes grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
+    "sourceIds": [
+      "sohu-farmhouse-market-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E7AA1C065DBDAD02AF314CDD",
+          "EVIDENCE-A1ACA742E5675443CF7959E4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "farmhouse-liu-bao:common-impressions",
+    "pageId": "farmhouse-liu-bao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "farmhouse-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "farmhouse-liu-bao:definition",
+    "pageId": "farmhouse-liu-bao",
+    "sectionKey": "definition",
+    "label": "Liu Bao that never went to a factory",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "farmhouse-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "农家茶",
+        "pinyin": "nóngjiā chá",
+        "gloss": "farmhouse tea"
+      },
+      {
+        "original": "堆闷",
+        "pinyin": "duī mèn",
+        "gloss": "leaving the warm leaf in a heap"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
+    "sourceIds": [
+      "sohu-farmhouse-market-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-A4DB5D2A00346E230FC1C193"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "farmhouse-liu-bao:kitchen-smoke",
+    "pageId": "farmhouse-liu-bao",
+    "sectionKey": "kitchen-smoke",
+    "label": "Smoke from the stove",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "farmhouse-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
+    "sourceIds": [
+      "sohu-farmhouse-liubao-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-6A43960ED00934F047A49C56"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "farmhouse-liu-bao:old-tea-wife",
+    "pageId": "farmhouse-liu-bao",
+    "sectionKey": "old-tea-wife",
+    "label": "The old tea wife",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "farmhouse-liu-bao"
+    },
+    "terms": [
+      {
+        "original": "老茶婆",
+        "pinyin": "lǎo chá pó",
+        "gloss": "old tea wife"
+      },
+      {
+        "original": "霜降",
+        "pinyin": "shuāngjiàng",
+        "gloss": "Frost’s Descent, late October"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
+    "sourceIds": [
+      "sina-lao-cha-po-2018",
+      "sohu-farmhouse-liubao-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EBFB579AE5F6D0AE4F799686",
+          "EVIDENCE-68017D59DA4E7A3BD578D282"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fengqing:genes-why",
+    "pageId": "fengqing",
+    "sectionKey": "genes-why",
+    "label": "What the genomes say about Fengqing",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fengqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "锦秀",
+        "pinyin": "Jǐnxiù",
+        "gloss": "Jinxiu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "One genetic study of Lincang tea.",
+    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
+    "sourceIds": [
+      "lincang-genomes-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One genetic study of Lincang tea.",
+        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang and 115 of those from Fengqing. It sorted the Lincang tea into three genetic groups and named Jinxiu village in Fengqing as the likely birthplace of one of them. It also traced a large exchange of genes between Fengqing and Zhenkang, running in both directions, and found the groups widely mixed across Lincang. So the county looks like a long-used crossing point for tea plants, carried by people or crossing on their own. The birthplace is inferred from living plants and does not date any tree.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected the sample count; both-way gene flow confirmed in the results.",
+        "evidenceIds": [
+          "EVIDENCE-50093EFC6DEE5A038797DF7F",
+          "EVIDENCE-7BABFE5D26182ED1A732E728",
+          "EVIDENCE-33EAAC226BAC6EB85C320434",
+          "EVIDENCE-12AFB987A33D2A26BE0BAF8D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "fengqing:history",
     "pageId": "fengqing",
     "sectionKey": "history",
@@ -704,271 +951,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-879B213657AD06FECB65C3EE",
           "EVIDENCE-27948CBAD921AA33E54AC7BF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-an-da-bai:definition",
-    "pageId": "fu-an-da-bai",
-    "sectionKey": "definition",
-    "label": "Few buds, and fat ones",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fu-an-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福安大白茶",
-        "pinyin": "fú'ān dà bái chá",
-        "gloss": "the big white of Fu’an"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the name story, legends told as legends.",
-    "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the name story, legends told as legends.",
-        "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-an-da-bai:story",
-    "pageId": "fu-an-da-bai",
-    "sectionKey": "story",
-    "label": "Once called emperor tea",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fu-an-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福安大白茶",
-        "pinyin": "fú'ān dà bái chá",
-        "gloss": "the big white of Fu’an"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the name story, legends told as legends.",
-    "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the name story, legends told as legends.",
-        "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-brick:definition",
-    "pageId": "fu-brick",
-    "sectionKey": "definition",
-    "label": "What sets Fu brick apart",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [
-      {
-        "original": "茯砖",
-        "pinyin": "fu zhuan",
-        "gloss": "Fu brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fu brick as a style",
-    "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
-    "sourceIds": [
-      "xiang-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fu brick as a style",
-        "text": "Fu brick is the dark tea brick in which one fungus is raised on purpose. A 2022 study followed the making from fresh leaf to finished brick. Many microbes were at work early on, and after piling a different set of bacteria came to the front. By the time the golden flower had bloomed, one species, Aspergillus cristatus, made up more than 98% of all the fungi present. It has long gone to China's border lands, where herding peoples take it in milk tea or butter tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Quote opened; 98 percent and border use both in the paper",
-        "evidenceIds": [
-          "EVIDENCE-2F62F9BE7AEE404361CDC9AF",
-          "EVIDENCE-8259E8071E517E11F926ADE7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-brick:notice",
-    "pageId": "fu-brick",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fu brick in general; flower notes are on the golden flower page",
-    "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
-    "sourceIds": [
-      "xiao-2022",
-      "yan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fu brick in general; flower notes are on the golden flower page",
-        "text": "In Fu brick people often notice dried mushroom and herbs from the golden flower , a sweet and rounded cup, and, in some bricks from Hunan, a trace of pine wood.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Matches the live golden flower page and its source; pine note opened",
-        "evidenceIds": [
-          "EVIDENCE-7AA4822C3F56ED053298E43E",
-          "EVIDENCE-3B69463935ADDBA32B8D4C0F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-brick:raw-leaf-why",
-    "pageId": "fu-brick",
-    "sectionKey": "raw-leaf-why",
-    "label": "Why the raw leaf matters to the flower",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "one controlled 2025 experiment",
-    "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
-    "sourceIds": [
-      "zhao-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "one controlled 2025 experiment",
-        "text": "The fungus lives on what the leaf gives it, so the leaf helps decide how well it takes hold. A 2025 study made three grades of raw dark tea into Fu brick under the same conditions. The highest grade began with more soluble matter, polyphenols and free amino acids, and Aspergillus reached 96% of its fungi, against 66% in the second grade and 55% in the third. The tea from the highest grade also poured brighter, with more body and smoothness. The authors found these things rising together, which is a link and not yet proof of cause. It is one experiment, but it shows that the warm room is only half the story: the same conditions gave different communities on different leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; all numbers match; cause softened to association as authors state",
-        "evidenceIds": [
-          "EVIDENCE-657147638809E5303D4C8C01",
-          "EVIDENCE-5B2367C78988D38EAD7D20E3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fu-brick:where-made",
-    "pageId": "fu-brick",
-    "sectionKey": "where-made",
-    "label": "Not only one province",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "fu-brick"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "comparison of bricks from five provinces",
-    "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
-    "sourceIds": [
-      "xiao-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "comparison of bricks from five provinces",
-        "text": "Fu brick is a method, and more than one place practises it. A 2022 study compared bricks made in five provinces, one maker from each, and found clearly different smells. The Shaanxi brick was strongly floral and fruity. The Hunan brick was floral and grassy with a note of pine wood. Guizhou's was grassy and herbal, Guangxi's sweet and minty, and Zhejiang's full of fruit. One maker cannot speak for a province, but the name on a brick tells you the style, and where it was made is a separate thing to ask.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract and sample list opened; one maker per province now said",
-        "evidenceIds": [
-          "EVIDENCE-180E54DE057993DE0858AFA3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fuding-da-bai:da-hao",
-    "pageId": "fuding-da-bai",
-    "sectionKey": "da-hao",
-    "label": "Its neighbour, Fuding Da Hao",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "fuding-da-bai"
-    },
-    "terms": [
-      {
-        "original": "福鼎大毫茶",
-        "pinyin": "Fuding Da Hao Cha",
-        "gloss": "Fuding big down tea"
-      },
-      {
-        "original": "汪家洋村",
-        "pinyin": "Wangjiayang cun",
-        "gloss": "Wangjiayang village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fuding Da Hao, chromosome sets and origin",
-    "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
-    "sourceIds": [
-      "fddh-genome-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fuding Da Hao, chromosome sets and origin",
-        "text": "Fuding Da Hao, the big down of Fuding, is the other white tea bush of the city and easily taken for the same plant. It is a separate one. Its leaf is larger, its buds are even more thickly haired, and it has three sets of chromosomes, 45 in all, where most tea has two sets and 30. The 2026 study that read its genome collected it in Wangjiayang, the Fuding village that is its home. Both bushes go into white tea, and the names alone say nothing about how closely they are related.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Open genome study read; ploidy, village and leaf class are in it",
-        "evidenceIds": [
-          "EVIDENCE-25DDFB2FFF069792EF05FC74",
-          "EVIDENCE-3AC856F5DF7BC1B3F4170823",
-          "EVIDENCE-F2F913ECA3B0170D81F6E361"
         ]
       }
     ],

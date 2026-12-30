@@ -5,6 +5,34 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "goishi-cha",
+    "slug": "goishi-cha",
+    "kind": "tea_type",
+    "label": "Goishi cha",
+    "visibility": "public",
+    "nativeName": "碁石茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The black stones on the mat",
+        "sourceIds": []
+      },
+      {
+        "key": "salt-story",
+        "label": "The tea its own village didn’t drink",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "goko",
     "slug": "goko",
     "kind": "cultivar",
@@ -871,91 +899,50 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
-    "id": "gyokuro",
-    "slug": "gyokuro",
+    "id": "guzhu-zisun",
+    "slug": "guzhu-zisun",
     "kind": "tea_type",
-    "label": "Gyokuro",
+    "label": "Guzhu Zisun",
     "visibility": "public",
-    "nativeName": "玉露",
+    "nativeName": "顧渚紫筍",
     "parentId": "green",
     "madeIn": [
-      "uji",
-      "fukuoka-prefecture"
+      "zhejiang"
     ],
-    "leaf": "green-needle",
+    "leaf": "green",
     "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-green-tea-compounds-2026",
-      "wikipedia-gyokuro",
-      "wikipedia-matcha-en"
+      "huzhou-guzhu-governors-2022",
+      "sohu-guzhu-tribute-2021",
+      "yuan-gao-tea-mountain-poem"
     ],
     "sections": [
       {
         "key": "definition",
-        "label": "What gyokuro is",
+        "label": "Purple is better than green",
         "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-gyokuro"
+          "sohu-guzhu-tribute-2021"
         ]
       },
       {
-        "key": "history",
-        "label": "From frost cover to a named tea",
+        "key": "poem-story",
+        "label": "What the governor packed in with the tea",
         "sourceIds": [
-          "wikipedia-gyokuro",
-          "wikipedia-matcha-en"
+          "huzhou-guzhu-governors-2022",
+          "yuan-gao-tea-mountain-poem"
         ]
       },
       {
-        "key": "shade-why",
-        "label": "What the dark does",
+        "key": "express-story",
+        "label": "Ten days to the capital",
         "sourceIds": [
-          "japan-green-tea-compounds-2026"
+          "huzhou-guzhu-governors-2022"
         ]
       },
       {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ha-gu-lao",
-    "slug": "ha-gu-lao",
-    "kind": "cultivar",
-    "label": "Ha Gu Lao",
-    "visibility": "public",
-    "nativeName": "蛤古捞",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The toad",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "hai-di-lao-zhen",
-    "slug": "hai-di-lao-zhen",
-    "kind": "cultivar",
-    "label": "Hai Di Lao Zhen",
-    "visibility": "public",
-    "nativeName": "海底捞针",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A needle from the sea",
+        "key": "party-story",
+        "label": "The party Bai Juyi missed",
         "sourceIds": [
-          "global-tea-hut-2022-06-p23"
+          "huzhou-guzhu-governors-2022"
         ]
       }
     ]

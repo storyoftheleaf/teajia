@@ -151,6 +151,15 @@
     "nativeName": "冻顶"
   },
   {
+    "id": "duyun-maojian",
+    "parent": "green",
+    "word": "Duyun Maojian",
+    "names": [
+      "Duyun Maojian"
+    ],
+    "nativeName": "都勻毛尖"
+  },
+  {
     "id": "enshi-yulu",
     "parent": "green",
     "word": "Enshi Yulu",
@@ -244,6 +253,15 @@
     "nativeName": "珠茶"
   },
   {
+    "id": "guzhu-zisun",
+    "parent": "green",
+    "word": "Guzhu Zisun",
+    "names": [
+      "Guzhu Zisun"
+    ],
+    "nativeName": "顧渚紫筍"
+  },
+  {
     "id": "gyokuro",
     "parent": "green",
     "word": "Gyokuro",
@@ -327,6 +345,15 @@
     "nativeName": "金骏眉"
   },
   {
+    "id": "jingshan-tea",
+    "parent": "green",
+    "word": "Jingshan",
+    "names": [
+      "Jingshan"
+    ],
+    "nativeName": "徑山茶"
+  },
+  {
     "id": "jingyang-fu",
     "parent": "dark",
     "word": "Jingyang Fu tea",
@@ -354,6 +381,15 @@
     "nativeName": "君山银针"
   },
   {
+    "id": "kaihua-longding",
+    "parent": "green",
+    "word": "Kaihua Longding",
+    "names": [
+      "Kaihua Longding"
+    ],
+    "nativeName": "開化龍頂"
+  },
+  {
     "id": "keemun",
     "parent": "red",
     "word": "Keemun",
@@ -372,6 +408,15 @@
       "Korean green tea"
     ],
     "nativeName": "녹차"
+  },
+  {
+    "id": "laoshan-green",
+    "parent": "green",
+    "word": "Laoshan green",
+    "names": [
+      "Laoshan green"
+    ],
+    "nativeName": "嶗山綠茶"
   },
   {
     "id": "lapsang",
@@ -459,6 +504,15 @@
       "matcha"
     ],
     "nativeName": "抹茶"
+  },
+  {
+    "id": "meitan-cuiya",
+    "parent": "green",
+    "word": "Meitan Cuiya",
+    "names": [
+      "Meitan Cuiya"
+    ],
+    "nativeName": "湄潭翠芽"
   },
   {
     "id": "mengding-ganlu-green",
@@ -648,6 +702,16 @@
     "nativeName": "南路边茶"
   },
   {
+    "id": "songluo",
+    "parent": "green",
+    "word": "Songluo",
+    "names": [
+      "Songluo",
+      "songluo"
+    ],
+    "nativeName": "松蘿"
+  },
+  {
     "id": "sun-moon-lake-red",
     "parent": "red",
     "word": "Sun Moon Lake red",
@@ -784,6 +848,15 @@
     "nativeName": "永春佛手"
   },
   {
+    "id": "yongxi-huoqing",
+    "parent": "green",
+    "word": "Yongxi Huo Qing",
+    "names": [
+      "Yongxi Huo Qing"
+    ],
+    "nativeName": "湧溪火青"
+  },
+  {
     "id": "yuan-an-luyuan",
     "parent": "yellow",
     "word": "Luyuan Maojian",
@@ -791,6 +864,25 @@
       "Luyuan Maojian"
     ],
     "nativeName": "遠安鹿苑"
+  },
+  {
+    "id": "yuhua",
+    "parent": "green",
+    "word": "Yuhua",
+    "names": [
+      "Yuhua",
+      "yuhua"
+    ],
+    "nativeName": "雨花茶"
+  },
+  {
+    "id": "yunnan-green",
+    "parent": "green",
+    "word": "Yunnan green",
+    "names": [
+      "Yunnan green"
+    ],
+    "nativeName": "滇綠"
   },
   {
     "id": "yunnan-white",
@@ -818,5 +910,14 @@
       "Zhenghe Gongfu"
     ],
     "nativeName": "政和工夫"
+  },
+  {
+    "id": "zhu-ye-qing",
+    "parent": "green",
+    "word": "Zhu Ye Qing",
+    "names": [
+      "Zhu Ye Qing"
+    ],
+    "nativeName": "竹葉青"
   }
 ]

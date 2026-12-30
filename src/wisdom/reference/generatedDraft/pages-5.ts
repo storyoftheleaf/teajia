@@ -97,6 +97,38 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "duyun-maojian",
+    "slug": "duyun-maojian",
+    "kind": "tea_type",
+    "label": "Duyun Maojian",
+    "visibility": "public",
+    "nativeName": "都勻毛尖",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "paper-duyun-hetou-2020",
+      "paper-guizhou-teas-2019",
+      "sina-duyun-tan-xiukai-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The fish hook",
+        "sourceIds": [
+          "paper-duyun-hetou-2020",
+          "paper-guizhou-teas-2019"
+        ]
+      },
+      {
+        "key": "letter-story",
+        "label": "Tea in the post",
+        "sourceIds": [
+          "sina-duyun-tan-xiukai-2017"
+        ]
+      }
+    ]
+  },
+  {
     "id": "enshi-yulu",
     "slug": "enshi-yulu",
     "kind": "tea_type",
@@ -949,34 +981,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "sandasi-2016"
         ]
-      }
-    ]
-  },
-  {
-    "id": "goishi-cha",
-    "slug": "goishi-cha",
-    "kind": "tea_type",
-    "label": "Goishi cha",
-    "visibility": "public",
-    "nativeName": "碁石茶",
-    "parentId": "dark",
-    "leaf": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The black stones on the mat",
-        "sourceIds": []
-      },
-      {
-        "key": "salt-story",
-        "label": "The tea its own village didn’t drink",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

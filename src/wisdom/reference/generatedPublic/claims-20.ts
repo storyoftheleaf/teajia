@@ -3,6 +3,409 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huang-jin-gui:aroma-why",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "aroma-why",
+    "label": "Why it smells so strongly",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic and measured basis of fragrance",
+    "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-jin-gui:definition",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "definition",
+    "label": "One bush, two names",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "the cultivar, also written with a rarer second character"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huang jin gui",
+        "gloss": "golden osmanthus"
+      },
+      {
+        "original": "虎邱",
+        "pinyin": "Huqiu",
+        "gloss": "the township of origin in Anxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Names, home, habit and approval",
+    "text": "Huang Dan is the cultivar, and Huang Jin Gui, golden osmanthus, is the name its oolong goes by, although the two are often used as one. The leaf is thinner and more delicate than Tie Guan Yin's. The bush comes from Anxi County, from Huqiu township, and wakes early in spring, ahead of Tie Guan Yin. It was approved as a national variety in 1985 and is made into oolong, green and black tea.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "wang-2021-huangdan-genome"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-jin-gui:history",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "history",
+    "label": "A bride's seedling, or a farmer's find",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "王淡",
+        "pinyin": "Wang Dan",
+        "gloss": "the bride of one account"
+      },
+      {
+        "original": "魏珍",
+        "pinyin": "Wei Zhen",
+        "gloss": "the farmer of the other"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends and the trade name",
+    "text": "Two legends explain the bush, both set around the middle of the 1800s. In one, a bride named Wang Dan brings a seedling to her husband's village, and the plant takes a name that sounds like hers. In the other a farmer, Wei Zhen, spots an unusual golden bush and takes it home. Each story has its own mother bush, in villages that were once one. Golden osmanthus is a later trade name, chosen to help the tea sell.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-jin-gui:notice",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly noticed traits",
+    "text": "Huang Jin Gui is noted for a yellow cast to the leaf, a distinct osmanthus fragrance, and a lighter body than Tie Guan Yin.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-jin-gui:offspring",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "offspring",
+    "label": "Parent of newer oolong bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Bred descendants",
+    "text": "Huang Dan has had a second life in breeding. Crosses of it with Tie Guan Yin gave Jin Guan Yin, Huang Guan Yin and Jin Mu Dan, all approved as national varieties. In Jin Guan Yin and Jin Mu Dan, Tie Guan Yin was the mother and Huang Dan the father. DNA markers also bear out its place as a parent of Huang Mei Gui and Chun Gui. Its own parents are not known.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "wang-2021-huangdan-genome",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-jin-gui:relatives",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "relatives",
+    "label": "Beside Tie Guan Yin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lookalikes and name confusion",
+    "text": "Huang Jin Gui is rolled into balls like Tie Guan Yin and is one of the teas offered in its place, but it is a little easier than the others to pick out, because its colour leans clearly yellow. The word gui in its name means osmanthus here. It is not Rou Gui, the cinnamon named bush of Wuyi.",
+    "sourceIds": [
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-pian:definition",
+    "pageId": "huang-pian",
+    "sectionKey": "definition",
+    "label": "What huang pian is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [
+      {
+        "original": "黄片",
+        "pinyin": "huang pian",
+        "gloss": "yellow piece"
+      },
+      {
+        "original": "老黄片",
+        "pinyin": "lao huang pian",
+        "gloss": "old yellow piece"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the term and its two uses.",
+    "text": "Huang pian means yellow piece. It is the name for the bigger, older leaves set apart from the rest of a tea when the rough leaf is sorted. The word covers two things: leaf that stayed on the tree until it was mature, and leaf that came out too yellow in the making. Both are judged against the tea in hand, so what one region sorts out, another picks on purpose, as Hunan does for its dark tea. It is most familiar from pu'er, where the sorted leaf is also pressed and sold as a tea of its own.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-pian:leaf-age-why",
+    "pageId": "huang-pian",
+    "sectionKey": "leaf-age-why",
+    "label": "What changes as a leaf grows old",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Chemistry of fresh leaf by position on the shoot; not a test of finished huang pian.",
+    "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
+    "sourceIds": [
+      "li-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-pian:notice",
+    "pageId": "huang-pian",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-pian:shennong-story",
+    "pageId": "huang-pian",
+    "sectionKey": "shennong-story",
+    "label": "What fell into Shennong's pot",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [
+      {
+        "original": "神农",
+        "pinyin": "shénnóng",
+        "gloss": "Shennong"
+      }
+    ],
+    "rev": 1,
+    "scope": "A joke told among pu’er drinkers, and what farmers did with the leaf.",
+    "text": "These are the big, loose, yellowish leaves that won't roll up. They are sweet and hardly bitter at all.\n\nThey are picked out of the good tea one by one with chopsticks, because they spoil the look of it. They never sold for much. Tea farmers put a handful in their own big mugs every day and drank it themselves.\n\nThere is a joke about them in the pu'er world, and a Taiwanese tea man is supposed to have started it. Everyone knows how tea was discovered. Shennong, who tasted every plant to find out what it did, had poisoned himself. He drank from a pot of water where some leaves had blown in from a tree, and he got better.\n\nSo which leaves were they? Nobody had picked them. They had come down by themselves, and young buds don't do that. The first tea anyone ever drank, he said, must have been huang pian.",
+    "sourceIds": [
+      "sina-huang-pian-2017",
+      "sohu-huang-pian-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-pian:sorting",
+    "pageId": "huang-pian",
+    "sectionKey": "sorting",
+    "label": "Where it comes from",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "huang-pian"
+    },
+    "terms": [
+      {
+        "original": "毛茶",
+        "pinyin": "maocha",
+        "gloss": "rough, unpressed leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sorting, household use and blending.",
+    "text": "A grown leaf is stretched thin, less juicy than a shoot and more brittle once dry, and it tends to turn yellow in the making. Pickers are usually paid by weight, so more of these leaves reach the basket than were asked for, and sorters take them out afterwards. Farmers often keep them for the household pot. They are not always left out: one ripe brick from Mengku blended them with smaller grades for depth and balance.",
+    "sourceIds": [
+      "global-tea-hut-2015-05-p21",
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-zhi-xiang:definition",
+    "pageId": "huang-zhi-xiang",
+    "sectionKey": "definition",
+    "label": "The gardenia scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-zhi-xiang"
+    },
+    "terms": [
+      {
+        "original": "黄枝香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "yellow branch fragrance"
+      },
+      {
+        "original": "黄栀香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "gardenia fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, meaning and what the group covers",
+    "text": "Huang Zhi Xiang is the gardenia scent of Phoenix Dancong, one of the ten the trade counts. Huang zhi is the mountain's name for the gardenia bush, and written with other characters it reads as yellow sprig, the English name it often goes by. It is a family of plants and not one plant: the bushes in it differ in leaf, in season and in strength of scent, and a tea usually carries the bush or the village first and Huang Zhi Xiang after.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huang-zhi-xiang:strains",
+    "pageId": "huang-zhi-xiang",
+    "sectionKey": "strains",
+    "label": "The largest of the families",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-zhi-xiang"
+    },
+    "terms": [
+      {
+        "original": "宋种",
+        "pinyin": "song zhong",
+        "gloss": "Song variety"
+      },
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "big dark leaf"
+      },
+      {
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "dark leaf"
+      }
+    ],
+    "rev": 2,
+    "scope": "Which strains are placed in the group",
+    "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck shit tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+    "sourceIds": [
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan-maofeng:aroma-why",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "aroma-why",
+    "label": "What rises with the grade",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "对映体",
+        "pinyin": "dui ying ti",
+        "gloss": "mirror image molecules"
+      }
+    ],
+    "rev": 1,
+    "scope": "Volatile compounds in the samples of one study",
+    "text": "Many aroma molecules come in two mirror image forms, and the two can smell different. A 2025 study compared Huangshan Maofeng with baked green teas from Zhejiang and found that each had its own balance of mirror forms in linalool and jasmine lactone, among others. Within Maofeng, four readings climbed with the grade: hexanal, which smells of cut grass; a leafy green ester; geraniol, which smells of rose; and the share of one mirror form of terpineol. So the grade of these samples showed in their chemistry and not only in the look of the leaf.",
+    "sourceIds": [
+      "hsmf-volatiles-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan-maofeng:common-impressions",
+    "pageId": "huangshan-maofeng",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "maofeng",
+        "feng"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice a clean, fresh smell with a light flowery or nutty side, a clear pale liquor and a sweet, mellow taste that lingers.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "hsmf-volatiles-2025",
+      "wikipedia-huangshan-maofeng-zh-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huangshan-maofeng:definition",
     "pageId": "huangshan-maofeng",
     "sectionKey": "definition",
@@ -553,399 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wiki-huoshan-zh",
       "wikipedia-huoshan-huangya-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangya:history",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "history",
-    "label": "An old name, a later tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Early records of the name",
-    "text": "Li Zhao, writing in the Tang, lists the yellow buds of Huoshan among the noted tribute teas, and a Ming book of plants praises them again. Those are records of a name. Yellow in an old tea name may describe pale shoots, and neither mention tells us that the leaf was smothered to yellow it, the step that makes the tea a yellow tea today.",
-    "sourceIds": [
-      "wiki-huoshan-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangya:notice",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common sensory notes",
-    "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow.",
-    "sourceIds": [
-      "wiki-huoshan-zh",
-      "wikipedia-huoshan-huangya-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangya:yellowing-why",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "yellowing-why",
-    "label": "Warmer, damper, shorter",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
-    "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
-    "sourceIds": [
-      "pingyang-yellowing-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "huang-jin-gui-history",
-    "label": "Where Huang Jin Gui began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "the cultivar"
-      },
-      {
-        "original": "黄金桂",
-        "pinyin": "huang jin gui",
-        "gloss": "golden osmanthus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin legends of the cultivar.",
-    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
-    "sourceIds": [
-      "wikipedia-en-huangjin-gui-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huqiu-township-anxi:one-garden-why",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "one-garden-why",
-    "label": "One garden, six bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "本山",
-        "pinyin": "ben shan",
-        "gloss": "Ben Shan"
-      },
-      {
-        "original": "梅占",
-        "pinyin": "mei zhan",
-        "gloss": "Mei Zhan"
-      },
-      {
-        "original": "大叶乌龙",
-        "pinyin": "da ye wu long",
-        "gloss": "Big Leaf Oolong"
-      },
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "Mao Xie"
-      }
-    ],
-    "rev": 1,
-    "scope": "Design of the six cultivar study.",
-    "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
-    "sourceIds": [
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huqiu-township-anxi:where-it-is",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "where-it-is",
-    "label": "The town called Huqiu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湖邱",
-        "pinyin": "Hu Qiu",
-        "gloss": "lake mound"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and make-up.",
-    "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
-    "sourceIds": [
-      "wiki-huqiu-town-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:history",
-    "pageId": "india",
-    "sectionKey": "history",
-    "label": "How an industry was built",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Colonial founding of the industry and its labour",
-    "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:known-for",
-    "pageId": "india",
-    "sectionKey": "known-for",
-    "label": "Three names, three landscapes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Character of Assam, Darjeeling and Nilgiri",
-    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
-    "sourceIds": [
-      "wikipedia-history-tea-india",
-      "wikipedia-nilgiri-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:two-teas-why",
-    "pageId": "india",
-    "sectionKey": "two-teas-why",
-    "label": "Two teas domesticated apart",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA of sampled cultivated tea in China and India",
-    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-    "sourceIds": [
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:where-it-is",
-    "pageId": "india",
-    "sectionKey": "where-it-is",
-    "label": "Where India's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "States and regions that grow tea",
-    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "insect-tea:definition",
-    "pageId": "insect-tea",
-    "sectionKey": "definition",
-    "label": "Yes, it is droppings",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "insect-tea"
-    },
-    "terms": [
-      {
-        "original": "虫茶",
-        "pinyin": "chóng chá",
-        "gloss": "insect tea"
-      },
-      {
-        "original": "虫屎茶",
-        "pinyin": "chóng shǐ chá",
-        "gloss": "insect shit tea"
-      },
-      {
-        "original": "龙珠茶",
-        "pinyin": "lóngzhū chá",
-        "gloss": "dragon pearl tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
-    "sourceIds": [
-      "insect-tea-hawk-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "insect-tea:liubao",
-    "pageId": "insect-tea",
-    "sectionKey": "liubao",
-    "label": "The one that is really tea",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "insect-tea"
-    },
-    "terms": [
-      {
-        "original": "六堡虫屎茶",
-        "pinyin": "liùbǎo chóng shǐ chá",
-        "gloss": "Liubao insect shit tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
-    "sourceIds": [
-      "liubao-insect-tea-2024",
-      "sina-lao-cha-po-2018"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "insect-tea:making-story",
-    "pageId": "insect-tea",
-    "sectionKey": "making-story",
-    "label": "A basket nobody opened",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "insect-tea"
-    },
-    "terms": [
-      {
-        "original": "城步",
-        "pinyin": "chéngbù",
-        "gloss": "Chengbu, in Hunan"
-      },
-      {
-        "original": "三叶海棠",
-        "pinyin": "sānyè hǎitáng",
-        "gloss": "the crab apple whose leaves are used"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "It is a tea of the hill peoples of southern China, the Miao, the Dong and the Yao, where Hunan, Guizhou and Guangxi meet.\n\nIn the mountains of Chengbu, in Hunan, they don’t use tea leaves at all. They fill a basket or a barrel with the leaves of wild trees, a crab apple most of all, wet it with rice water and shut it away somewhere warm. Moths find it. Their eggs hatch, and the caterpillars eat until only the ribs of the leaves are left. What lies at the bottom is sieved, dried in the sun and roasted.\n\nNobody knows who first poured water on it. The usual guess is a family who opened an old basket, found the leaves gone and only black grains in their place, and couldn’t afford to throw them away. Chengbu says its tea was later sent to the emperor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "insect-tea:science-why",
-    "pageId": "insect-tea",
-    "sectionKey": "science-why",
-    "label": "Fifty days of eating",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "insect-tea"
-    },
-    "terms": [
-      {
-        "original": "老鹰茶",
-        "pinyin": "lǎoyīng chá",
-        "gloss": "hawk tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 2026 researchers raised one of these caterpillars on hawk tea, the leaf of a wild laurel from the south-west. It needed fifty two or fifty three days to grow up, whatever it was given.\n\nBut it was fussy. They had made the same leaf four ways, like green tea, oolong, red tea and the old local way. On the green one more than a quarter of the caterpillars died in their first days, and the rest left much less behind. On the other three about nine in ten lived through that first stage.",
-    "sourceIds": [
-      "insect-tea-hawk-tea-2026"
     ],
     "reviewState": "approved"
   }

@@ -5,6 +5,96 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gyokuro",
+    "slug": "gyokuro",
+    "kind": "tea_type",
+    "label": "Gyokuro",
+    "visibility": "public",
+    "nativeName": "玉露",
+    "parentId": "green",
+    "madeIn": [
+      "uji",
+      "fukuoka-prefecture"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-green-tea-compounds-2026",
+      "wikipedia-gyokuro",
+      "wikipedia-matcha-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What gyokuro is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "wikipedia-gyokuro"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From frost cover to a named tea",
+        "sourceIds": [
+          "wikipedia-gyokuro",
+          "wikipedia-matcha-en"
+        ]
+      },
+      {
+        "key": "shade-why",
+        "label": "What the dark does",
+        "sourceIds": [
+          "japan-green-tea-compounds-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ha-gu-lao",
+    "slug": "ha-gu-lao",
+    "kind": "cultivar",
+    "label": "Ha Gu Lao",
+    "visibility": "public",
+    "nativeName": "蛤古捞",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The toad",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "hai-di-lao-zhen",
+    "slug": "hai-di-lao-zhen",
+    "kind": "cultivar",
+    "label": "Hai Di Lao Zhen",
+    "visibility": "public",
+    "nativeName": "海底捞针",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A needle from the sea",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hei-brick",
     "slug": "hei-brick",
     "kind": "tea_type",
@@ -830,132 +920,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The largest of the families",
         "sourceIds": [
           "liu-isotope-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huangshan",
-    "slug": "huangshan",
-    "kind": "tea_area",
-    "label": "Huangshan",
-    "visibility": "public",
-    "nativeName": "黄山",
-    "parentId": "anhui",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p17",
-      "global-tea-hut-2017-07-p3",
-      "huangshan-landraces-2025",
-      "taiping-houkui-regions-2024",
-      "wikipedia-huangshan-en",
-      "wikipedia-huangshan-maofeng-zh",
-      "wikipedia-taiping-houkui-en"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A mountain and a city",
-        "sourceIds": [
-          "global-tea-hut-2017-07-p3",
-          "wikipedia-huangshan-maofeng-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Cloud, pine and granite",
-        "sourceIds": [
-          "global-tea-hut-2017-07-p17",
-          "wikipedia-huangshan-en"
-        ]
-      },
-      {
-        "key": "maofeng",
-        "label": "Maofeng, the downy peak",
-        "sourceIds": [
-          "global-tea-hut-2017-07-p3",
-          "wikipedia-huangshan-maofeng-zh"
-        ]
-      },
-      {
-        "key": "houkui",
-        "label": "Houkui, from the Taiping side",
-        "sourceIds": [
-          "taiping-houkui-regions-2024",
-          "wikipedia-taiping-houkui-en"
-        ]
-      },
-      {
-        "key": "village-making",
-        "label": "How a village does it",
-        "sourceIds": [
-          "global-tea-hut-2017-07-p3"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why no two old bushes match",
-        "sourceIds": [
-          "huangshan-landraces-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "huangshan-maofeng",
-    "slug": "huangshan-maofeng",
-    "kind": "tea_type",
-    "label": "Huangshan Maofeng",
-    "visibility": "public",
-    "nativeName": "黄山毛峰",
-    "parentId": "green",
-    "madeIn": [
-      "huangshan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "hsmf-volatiles-2025",
-      "wikipedia-huangshan-maofeng-en",
-      "wikipedia-huangshan-maofeng-zh-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Huangshan Maofeng is",
-        "sourceIds": [
-          "wikipedia-huangshan-maofeng-en",
-          "wikipedia-huangshan-maofeng-zh-zh"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Sparrow tongues sent to Shanghai",
-        "sourceIds": [
-          "wikipedia-huangshan-maofeng-zh-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Dried over heat, left in its own shape",
-        "sourceIds": [
-          "global-tea-hut-2017-07-p3"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "What rises with the grade",
-        "sourceIds": [
-          "hsmf-volatiles-2025"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2017-07-p3",
-          "hsmf-volatiles-2025",
-          "wikipedia-huangshan-maofeng-zh-zh"
         ]
       }
     ]

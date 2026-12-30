@@ -3,6 +3,141 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-ye-zhong:relatives",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "relatives",
+    "label": "Look-alikes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
+    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-06-p19",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yeh-oolong:breeding-history",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "breeding-history",
+    "label": "A mother of the station plants",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Da Yeh Oolong in Taiwan tea breeding",
+    "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yeh-oolong:definition",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "definition",
+    "label": "Big leaf, small leaf family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉烏龍",
+        "pinyin": "da ye wu long",
+        "gloss": "big leaf oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The landrace Da Yeh Oolong in Taiwan",
+    "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yeh-oolong:names",
+    "pageId": "da-yeh-oolong",
+    "sectionKey": "names",
+    "label": "One name, several bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-yeh-oolong"
+    },
+    "terms": [
+      {
+        "original": "大葉",
+        "pinyin": "da ye",
+        "gloss": "big leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Plants sharing the big leaf name in Taiwan",
+    "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7",
+      "lee-its2-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yu-ling:garden-105-story",
+    "pageId": "da-yu-ling",
+    "sectionKey": "garden-105-story",
+    "label": "The garden at kilometre 105",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陳金地",
+        "pinyin": "chén jīndì",
+        "gloss": "Chen Jindi"
+      },
+      {
+        "original": "林聰明",
+        "pinyin": "lín cōngmíng",
+        "gloss": "Lin Congming"
+      },
+      {
+        "original": "德基水庫",
+        "pinyin": "déjī shuǐkù",
+        "gloss": "the Deji reservoir"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
+    "sourceIds": [
+      "pts-dayuling-2015",
+      "taiwan-tea-news-105k"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-yu-ling:name-story",
     "pageId": "da-yu-ling",
     "sectionKey": "name-story",
@@ -806,152 +941,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Phoenix Dancong style kit",
     "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:strain-count",
-    "pageId": "dancong",
-    "sectionKey": "strain-count",
-    "label": "How many there are",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Counts of names and trees",
-    "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:strain-names",
-    "pageId": "dancong",
-    "sectionKey": "strain-names",
-    "label": "How the bushes got their names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "娘仔伞",
-        "pinyin": "niang zai san",
-        "gloss": "a bride's umbrella, a tree name"
-      },
-      {
-        "original": "竹叶",
-        "pinyin": "zhu ye",
-        "gloss": "bamboo leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Dancong strains are named",
-    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:ya-shi-xiang",
-    "pageId": "dancong",
-    "sectionKey": "ya-shi-xiang",
-    "label": "Ya Shi Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_any": [
-        "ya",
-        "duck"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鸭屎香",
-        "pinyin": "yā shǐ xiāng",
-        "gloss": "duck shit aroma"
-      },
-      {
-        "original": "银花香",
-        "pinyin": "yínhuā xiāng",
-        "gloss": "silver flower aroma"
-      }
-    ],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:zhi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "zhi-lan-xiang",
-    "label": "Zhi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "zhi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhīlánxiāng",
-        "gloss": "orchid aroma"
-      },
-      {
-        "original": "八仙",
-        "pinyin": "bāxiān",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "jīlóngkān",
-        "gloss": "chicken-coop cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
-    "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -3,6 +3,145 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "cangwu:on-a-label",
+    "pageId": "cangwu",
+    "sectionKey": "on-a-label",
+    "label": "Cangwu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
+      },
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Cangwu does and does not show about a tea's leaf on a label",
+    "text": "Cangwu on a label names a county, and Liubao names a town inside it. They tell a buyer more than Wuzhou or Guangxi do, because the protected Liu Bao name covers the wider Wuzhou area and the leaf there does not all come from Cangwu. A label that says Cangwu is still not proof of leaf from the Liubao mountains, so a named village or a named maker backs it up better than the county word alone.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "cangwu:tea-boat-road",
+    "pageId": "cangwu",
+    "sectionKey": "tea-boat-road",
+    "label": "The tea boat road",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶船古道",
+        "pinyin": "chá chuán gǔdào",
+        "gloss": "tea boat ancient road"
+      },
+      {
+        "original": "合口",
+        "pinyin": "Hékǒu",
+        "gloss": "Hekou, river landing"
+      }
+    ],
+    "rev": 1,
+    "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
+    "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "cangwu:where-it-is",
+    "pageId": "cangwu",
+    "sectionKey": "where-it-is",
+    "label": "Where Cangwu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "cangwu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
+      },
+      {
+        "original": "六堡镇",
+        "pinyin": "Liùbǎo zhèn",
+        "gloss": "Liubao town"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where Cangwu County lies and its link to the town of Liubao",
+    "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ceylon:highland-and-low",
+    "pageId": "ceylon",
+    "sectionKey": "highland-and-low",
+    "label": "High country and low country",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ceylon"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Highland against lowland growing",
+    "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
+    "sourceIds": [
+      "wikipedia-nuwara-eliya",
+      "wikipedia-tea-sri-lanka"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ceylon:history",
+    "pageId": "ceylon",
+    "sectionKey": "history",
+    "label": "The coffee that failed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "ceylon"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Shift from coffee to tea",
+    "text": "Ceylon was coffee country first. James Taylor, a Scot who had arrived in 1852, planted about 8 hectares of tea at Loolecondera near Kandy in 1867 and set up a factory there in 1872. From 1869 a fungus, coffee leaf rust, devastated the island's coffee, and planters turned to tea in large numbers. The estates drew their labour largely from Tamil workers, and since the 1970s smallholders have become an important part of the crop.",
+    "sourceIds": [
+      "wikipedia-james-taylor-ceylon",
+      "wikipedia-tea-sri-lanka"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ceylon:where-it-is",
     "pageId": "ceylon",
     "sectionKey": "where-it-is",
@@ -803,147 +942,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p29",
       "wikipedia-zh-chinatea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chuanhong:debt-story",
-    "pageId": "chuanhong",
-    "sectionKey": "debt-story",
-    "label": "Tea to pay a debt",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "sichuan",
-        "yibin"
-      ],
-      "name_any": [
-        "chuanhong",
-        "chuan hong",
-        "sichuan red",
-        "zao bai jian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "筠连",
-        "pinyin": "jūnlián",
-        "gloss": "Junlian"
-      },
-      {
-        "original": "早白尖",
-        "pinyin": "zǎo bái jiān",
-        "gloss": "early white tip"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "This one has no legend about an emperor. It was made to pay back a loan.\n\nIn 1950 China had borrowed from the Soviet Union to build itself up, and had little to pay with. The Soviets drank red tea. Sichuan made mostly green tea and dark tea for Tibet. So in March 1951 a station was opened in Junlian, in the hills south of Yibin, to teach farmers a tea most of them had never made. By the end of the same year the first of it was sent. The Soviets liked it, and it had a name.\n\nIt got very good. In 1978 one of its teas, an early picking called Zao Bai Jian, was priced at 12,000 dollars a tonne at the trade fair in Guangzhou, and the whole hall talked about it.\n\nThen the customer disappeared. The Soviet Union broke up in 1991. In 1996 the factory in Junlian stopped. It was sold in 2000, and the tea is being made again.",
-    "sourceIds": [
-      "sohu-chuanhong-2023",
-      "sohu-chuanhong-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chuanhong:definition",
-    "pageId": "chuanhong",
-    "sectionKey": "definition",
-    "label": "What Sichuan red is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "sichuan",
-        "yibin"
-      ],
-      "name_any": [
-        "chuanhong",
-        "chuan hong",
-        "sichuan red",
-        "zao bai jian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "川红",
-        "pinyin": "chuān hóng",
-        "gloss": "Sichuan red"
-      },
-      {
-        "original": "宜宾",
-        "pinyin": "yíbīn",
-        "gloss": "Yibin"
-      },
-      {
-        "original": "橘糖香",
-        "pinyin": "jú táng xiāng",
-        "gloss": "the scent of candied orange"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Chuan Hong is the gongfu red tea of Yibin, in the south of Sichuan, where the Yangtze begins to be called by that name. The mountains keep the cold out, and the bushes wake up about forty days before those in the west of the province. So the red tea is early too.\n\nThe leaf is thin and long with gold tips. What people love in it is a smell between orange peel and caramel.",
-    "sourceIds": [
-      "sohu-chuanhong-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cui-yu:definition",
-    "pageId": "cui-yu",
-    "sectionKey": "definition",
-    "label": "What Cui Yu is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [
-      {
-        "original": "翠玉",
-        "pinyin": "cui yu",
-        "gloss": "kingfisher jade"
-      },
-      {
-        "original": "台茶13号",
-        "pinyin": "tai cha shi san hao",
-        "gloss": "Taiwan Tea No. 13"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and name",
-    "text": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3",
-      "wikipedia-wu-zhenduo"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cui-yu:made-into",
-    "pageId": "cui-yu",
-    "sectionKey": "made-into",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "cui-yu"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made from this cultivar",
-    "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3",
-      "hu-tea-germplasm-2014"
     ],
     "reviewState": "approved"
   }

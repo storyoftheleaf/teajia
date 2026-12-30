@@ -3,6 +3,147 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "chuanhong:debt-story",
+    "pageId": "chuanhong",
+    "sectionKey": "debt-story",
+    "label": "Tea to pay a debt",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "sichuan",
+        "yibin"
+      ],
+      "name_any": [
+        "chuanhong",
+        "chuan hong",
+        "sichuan red",
+        "zao bai jian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "筠连",
+        "pinyin": "jūnlián",
+        "gloss": "Junlian"
+      },
+      {
+        "original": "早白尖",
+        "pinyin": "zǎo bái jiān",
+        "gloss": "early white tip"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This one has no legend about an emperor. It was made to pay back a loan.\n\nIn 1950 China had borrowed from the Soviet Union to build itself up, and had little to pay with. The Soviets drank red tea. Sichuan made mostly green tea and dark tea for Tibet. So in March 1951 a station was opened in Junlian, in the hills south of Yibin, to teach farmers a tea most of them had never made. By the end of the same year the first of it was sent. The Soviets liked it, and it had a name.\n\nIt got very good. In 1978 one of its teas, an early picking called Zao Bai Jian, was priced at 12,000 dollars a tonne at the trade fair in Guangzhou, and the whole hall talked about it.\n\nThen the customer disappeared. The Soviet Union broke up in 1991. In 1996 the factory in Junlian stopped. It was sold in 2000, and the tea is being made again.",
+    "sourceIds": [
+      "sohu-chuanhong-2023",
+      "sohu-chuanhong-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chuanhong:definition",
+    "pageId": "chuanhong",
+    "sectionKey": "definition",
+    "label": "What Sichuan red is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "sichuan",
+        "yibin"
+      ],
+      "name_any": [
+        "chuanhong",
+        "chuan hong",
+        "sichuan red",
+        "zao bai jian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "川红",
+        "pinyin": "chuān hóng",
+        "gloss": "Sichuan red"
+      },
+      {
+        "original": "宜宾",
+        "pinyin": "yíbīn",
+        "gloss": "Yibin"
+      },
+      {
+        "original": "橘糖香",
+        "pinyin": "jú táng xiāng",
+        "gloss": "the scent of candied orange"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chuan Hong is the gongfu red tea of Yibin, in the south of Sichuan, where the Yangtze begins to be called by that name. The mountains keep the cold out, and the bushes wake up about forty days before those in the west of the province. So the red tea is early too.\n\nThe leaf is thin and long with gold tips. What people love in it is a smell between orange peel and caramel.",
+    "sourceIds": [
+      "sohu-chuanhong-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "cui-yu:definition",
+    "pageId": "cui-yu",
+    "sectionKey": "definition",
+    "label": "What Cui Yu is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [
+      {
+        "original": "翠玉",
+        "pinyin": "cui yu",
+        "gloss": "kingfisher jade"
+      },
+      {
+        "original": "台茶13号",
+        "pinyin": "tai cha shi san hao",
+        "gloss": "Taiwan Tea No. 13"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Cui Yu is TTES 13, a small-leaf cultivar named in 1981 alongside Jin Xuan. Growers call it number 29, after its trial code 2029. Its breeder, Wu Zhenduo, gave it his mother's name, as he had given Jin Xuan his grandmother's. Cui is the blue green of a kingfisher's feathers and yu is jade, a fair description of the cast on the bushes.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p3",
+      "wikipedia-wu-zhenduo"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "cui-yu:made-into",
+    "pageId": "cui-yu",
+    "sectionKey": "made-into",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "cui-yu"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from this cultivar",
+    "text": "Cui Yu is usually made as a lightly oxidised, rolled oolong with only a drying roast, which leaves its scent forward. Growers keep it for that scent, strongly floral with fruit behind. It also suits Baozhong, the lightly oxidised strip oolong of the north.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p3",
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "cui-yu:notice",
     "pageId": "cui-yu",
     "sectionKey": "notice",
@@ -808,141 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Left alone, it is a tree with a single main trunk. The mature leaf is what earns the name: left on the tree it can grow bigger than a person's hand. Leaf size says nothing about a tree's age, and the thickness of the trunk tells more. Grown from seed, each tree differs a little from the next, while a field of cuttings is lower and more even.",
     "sourceIds": [
       "global-tea-hut-2017-05-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-ye-zhong:relatives",
-    "pageId": "da-ye-zhong",
-    "sectionKey": "relatives",
-    "label": "Look-alikes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Indian Assam, Camellia taliensis and Yunnan small-leaf tea",
-    "text": "Three things get folded into this name. Indian Assam is the same botanical variety from a separate genetic line. Camellia taliensis is a different species, a wild tea tree of Yunnan that crosses with it. And not all Yunnan tea is large leaf: Yibang, one of the old tea mountains, is probably home to more small-leaf tea than any of its neighbours.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-06-p19",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-yeh-oolong:breeding-history",
-    "pageId": "da-yeh-oolong",
-    "sectionKey": "breeding-history",
-    "label": "A mother of the station plants",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-yeh-oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Da Yeh Oolong in Taiwan tea breeding",
-    "text": "Under Japanese rule it was one of four local bushes recommended to farmers, beside Qing Xin, Qing Xin Da Mao and Ying Zhi Hong Xin. From 1945 it served as a mother plant in crossing. With the Indian tea Jaipuri as father it gave station numbers 2 and 11, both listed for black tea among other kinds. It also stands further back in the family of Bai Lu, number 17, and Ying Xiang, number 20.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-yeh-oolong:definition",
-    "pageId": "da-yeh-oolong",
-    "sectionKey": "definition",
-    "label": "Big leaf, small leaf family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-yeh-oolong"
-    },
-    "terms": [
-      {
-        "original": "大葉烏龍",
-        "pinyin": "da ye wu long",
-        "gloss": "big leaf oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The landrace Da Yeh Oolong in Taiwan",
-    "text": "Da Ye Oolong, Big Leaf Oolong, is one of Taiwan's old tea plants. It was brought from Fujian or Guangdong and grows in the north and east of the island. The big leaf of its name is relative: botanically it belongs to the Chinese small leaf variety and not to the large leaf Assam type. The research station lists it for oolong and green tea.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-yeh-oolong:names",
-    "pageId": "da-yeh-oolong",
-    "sectionKey": "names",
-    "label": "One name, several bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-yeh-oolong"
-    },
-    "terms": [
-      {
-        "original": "大葉",
-        "pinyin": "da ye",
-        "gloss": "big leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Plants sharing the big leaf name in Taiwan",
-    "text": "The words big leaf travel. The station collection holds two separate plants filed as Da Ye Oolong, and others named big leaf oolong after Ruisui, Wenshan and Linkou. The Wuyi bush grown in the north is also sometimes called Da Ye, though it is a different plant and only its leaf is larger than its neighbours'. A label that says only Da Ye has not said which.",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p7",
-      "lee-its2-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-yu-ling:garden-105-story",
-    "pageId": "da-yu-ling",
-    "sectionKey": "garden-105-story",
-    "label": "The garden at kilometre 105",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "da yu ling",
-        "dayuling"
-      ]
-    },
-    "terms": [
-      {
-        "original": "陳金地",
-        "pinyin": "chén jīndì",
-        "gloss": "Chen Jindi"
-      },
-      {
-        "original": "林聰明",
-        "pinyin": "lín cōngmíng",
-        "gloss": "Lin Congming"
-      },
-      {
-        "original": "德基水庫",
-        "pinyin": "déjī shuǐkù",
-        "gloss": "the Deji reservoir"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
-    "sourceIds": [
-      "pts-dayuling-2015",
-      "taiwan-tea-news-105k"
     ],
     "reviewState": "approved"
   }

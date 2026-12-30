@@ -655,6 +655,14 @@
       "open": "any"
     },
     {
+      "id": "duyun-maojian",
+      "label": "Duyun Maojian",
+      "kind": "tea_type",
+      "cn": "都勻毛尖",
+      "leaf": "green",
+      "parent": "green"
+    },
+    {
       "id": "enshi-yulu",
       "label": "Enshi Yulu",
       "kind": "tea_type",
@@ -952,6 +960,17 @@
         "sheng",
         "shou",
         "yunnan-white"
+      ]
+    },
+    {
+      "id": "guzhu-zisun",
+      "label": "Guzhu Zisun",
+      "kind": "tea_type",
+      "cn": "顧渚紫筍",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "zhejiang"
       ]
     },
     {
@@ -1324,6 +1343,17 @@
       "parent": "yunnan"
     },
     {
+      "id": "jingshan-tea",
+      "label": "Jingshan",
+      "kind": "tea_type",
+      "cn": "徑山茶",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "zhejiang"
+      ]
+    },
+    {
       "id": "jingyang-fu",
       "label": "Jingyang Fu tea",
       "kind": "tea_type",
@@ -1389,6 +1419,17 @@
       "cn": "鹿児島県",
       "leaf": "green-needle",
       "parent": "japan"
+    },
+    {
+      "id": "kaihua-longding",
+      "label": "Kaihua Longding",
+      "kind": "tea_type",
+      "cn": "開化龍頂",
+      "leaf": "green-needle",
+      "parent": "green",
+      "madeIn": [
+        "zhejiang"
+      ]
     },
     {
       "id": "kanayamidori",
@@ -1487,6 +1528,14 @@
       "cn": "老仙翁",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "laoshan-green",
+      "label": "Laoshan green",
+      "kind": "tea_type",
+      "cn": "嶗山綠茶",
+      "leaf": "green",
+      "parent": "green"
     },
     {
       "id": "lapsang",
@@ -1732,6 +1781,14 @@
       "cn": "めいりょく",
       "leaf": "green-needle",
       "growsIn": "shizuoka"
+    },
+    {
+      "id": "meitan-cuiya",
+      "label": "Meitan Cuiya",
+      "kind": "tea_type",
+      "cn": "湄潭翠芽",
+      "leaf": "green-needle",
+      "parent": "green"
     },
     {
       "id": "mengding-ganlu-green",
@@ -2561,6 +2618,17 @@
       "growsIn": "phoenix-mountain"
     },
     {
+      "id": "songluo",
+      "label": "Songluo",
+      "kind": "tea_type",
+      "cn": "松蘿",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "anhui"
+      ]
+    },
+    {
       "id": "sticky-rice",
       "label": "Sticky rice",
       "kind": "leaf_grade",
@@ -3168,6 +3236,17 @@
       "parent": "lincang"
     },
     {
+      "id": "yongxi-huoqing",
+      "label": "Yongxi Huo Qing",
+      "kind": "tea_type",
+      "cn": "湧溪火青",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "anhui"
+      ]
+    },
+    {
       "id": "yu-lan-xiang",
       "label": "Yu Lan Xiang",
       "kind": "cultivar",
@@ -3192,12 +3271,31 @@
       "parent": "nantou"
     },
     {
+      "id": "yuhua",
+      "label": "Yuhua",
+      "kind": "tea_type",
+      "cn": "雨花茶",
+      "leaf": "green-needle",
+      "parent": "green"
+    },
+    {
       "id": "yunnan",
       "label": "Yunnan Pu’er Regions",
       "kind": "major_region",
       "cn": "云南",
       "leaf": "sheng",
       "country": "china"
+    },
+    {
+      "id": "yunnan-green",
+      "label": "Yunnan green",
+      "kind": "tea_type",
+      "cn": "滇綠",
+      "leaf": "green",
+      "parent": "green",
+      "madeIn": [
+        "yunnan"
+      ]
     },
     {
       "id": "yunnan-white",
@@ -3307,6 +3405,14 @@
       "cn": "竹叶单丛",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "zhu-ye-qing",
+      "label": "Zhu Ye Qing",
+      "kind": "tea_type",
+      "cn": "竹葉青",
+      "leaf": "green-needle",
+      "parent": "green"
     },
     {
       "id": "zhuangyuan-hong",

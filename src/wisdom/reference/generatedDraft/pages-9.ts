@@ -5,6 +5,153 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jin-xuan",
+    "slug": "jin-xuan",
+    "kind": "cultivar",
+    "label": "Jin Xuan (TTES 12)",
+    "visibility": "public",
+    "nativeName": "金萱",
+    "growsIn": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2015-03-p3",
+      "hu-taiwan-ssr-2023",
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026",
+      "wikipedia-jin-xuan-en",
+      "wikipedia-wu-zhenduo"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Jin Xuan is",
+        "sourceIds": [
+          "global-tea-hut-2015-03-p3",
+          "hu-tea-germplasm-2014",
+          "wikipedia-wu-zhenduo"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A grandchild of Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "global-tea-hut-2015-03-p3",
+          "hu-taiwan-ssr-2023"
+        ]
+      },
+      {
+        "key": "milk",
+        "label": "The milk note",
+        "sourceIds": [
+          "global-tea-hut-2015-03-p3",
+          "wikipedia-jin-xuan-en"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "What it is made into",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "jinggu",
+    "slug": "jinggu",
+    "kind": "tea_area",
+    "label": "Jinggu",
+    "visibility": "public",
+    "nativeName": "景谷",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "jinggu-white-aroma-2024",
+      "puerh-origin-isotopes-foods-2024",
+      "sohu-li-guzhuang-2022",
+      "wikipedia-zh-jinggu-2026",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Jinggu is",
+        "sourceIds": [
+          "wikipedia-zh-jinggu-2026"
+        ]
+      },
+      {
+        "key": "yang-ta-white",
+        "label": "The big white bush of Yangta",
+        "sourceIds": [
+          "jinggu-white-aroma-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Why Jinggu white smells of fruit and honey",
+        "sourceIds": [
+          "jinggu-white-aroma-2024"
+        ]
+      },
+      {
+        "key": "kuzhushan",
+        "label": "Kuzhushan and Xiaojinggu",
+        "sourceIds": []
+      },
+      {
+        "key": "mooncake-story",
+        "label": "The tea that stopped rolling away",
+        "sourceIds": [
+          "sohu-li-guzhuang-2022",
+          "wikipedia-zh-xiaguan-tuocha-2026"
+        ]
+      },
+      {
+        "key": "soil-mark",
+        "label": "A mark in the leaf",
+        "sourceIds": [
+          "puerh-origin-isotopes-foods-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jinggu-da-bai",
+    "slug": "jinggu-da-bai",
+    "kind": "cultivar",
+    "label": "Jinggu Da Bai",
+    "visibility": "public",
+    "nativeName": "景谷大白茶",
+    "growsIn": "jinggu",
+    "leaf": "white",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Night on one side, moon on the other",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "One family’s trees",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "jingmai",
     "slug": "jingmai",
     "kind": "tea_area",
@@ -100,6 +247,48 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "jingmai-ancient-teagardens-jee-2023",
           "meng-forest-tea-arthropods-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "jingshan-tea",
+    "slug": "jingshan-tea",
+    "kind": "tea_type",
+    "label": "Jingshan",
+    "visibility": "public",
+    "nativeName": "徑山茶",
+    "parentId": "green",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "peoples-daily-jingshan-2024",
+      "sohu-jingshan-2022",
+      "sohu-jingshan-ye-guang-bei-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tea that sinks at once",
+        "sourceIds": [
+          "sohu-jingshan-2022"
+        ]
+      },
+      {
+        "key": "whisk-story",
+        "label": "More than ten years on one whisk",
+        "sourceIds": [
+          "peoples-daily-jingshan-2024"
+        ]
+      },
+      {
+        "key": "path-story",
+        "label": "Stop when you meet a path",
+        "sourceIds": [
+          "sohu-jingshan-2022",
+          "sohu-jingshan-ye-guang-bei-2017"
         ]
       }
     ]
@@ -488,6 +677,41 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "kaihua-longding",
+    "slug": "kaihua-longding",
+    "kind": "tea_type",
+    "label": "Kaihua Longding",
+    "visibility": "public",
+    "nativeName": "開化龍頂",
+    "parentId": "green",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "green-needle",
+    "sourceIds": [
+      "paper-longding-2024",
+      "sohu-longding-craft-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A forest in a glass",
+        "sourceIds": [
+          "paper-longding-2024",
+          "sohu-longding-craft-2022"
+        ]
+      },
+      {
+        "key": "general-story",
+        "label": "Tea from a camp on the mountain",
+        "sourceIds": [
+          "paper-longding-2024",
+          "sohu-longding-craft-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kanayamidori",
     "slug": "kanayamidori",
     "kind": "cultivar",
@@ -732,195 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-cho-ui",
           "wikipedia-chong-yagyong"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "koshun",
-    "slug": "koshun",
-    "kind": "cultivar",
-    "label": "Koshun",
-    "visibility": "public",
-    "nativeName": "香駿",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Koshun is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A pedigree that passed the test",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "cherry-leaf",
-        "label": "A trace of cherry leaf",
-        "sourceIds": [
-          "coumarin-japan-green-tea-2009"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kunlu-mountain",
-    "slug": "kunlu-mountain",
-    "kind": "tea_area",
-    "label": "Kunlu Mountain",
-    "visibility": "public",
-    "nativeName": "困鹿山",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "china-news-li-xingchang-2010"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Kunlu Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "trees",
-        "label": "The trees",
-        "sourceIds": []
-      },
-      {
-        "key": "tribute-history",
-        "label": "Tribute tea",
-        "sourceIds": []
-      },
-      {
-        "key": "mother-story",
-        "label": "The mother who bought the emperor's tea garden",
-        "sourceIds": [
-          "china-news-li-xingchang-2010"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "kunming-tea-factory",
-    "slug": "kunming-tea-factory",
-    "kind": "producer",
-    "label": "Kunming Tea Factory",
-    "visibility": "public",
-    "nativeName": "昆明茶厂",
-    "leaf": "shou",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "sohu-chuncheng-factory-2024",
-      "sohu-kunming-ripe-tea-2025",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "sections": [
-      {
-        "key": "maker-history",
-        "label": "A city factory that is gone",
-        "sourceIds": [
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "ripe-pu-er",
-        "label": "Ripe pu'er at Kunming",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p19",
-          "global-tea-hut-2017-11-p23",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "chen-peiren-story",
-        "label": "The man they left off the list",
-        "sourceIds": [
-          "sohu-chuncheng-factory-2024",
-          "sohu-kunming-ripe-tea-2025"
-        ]
-      },
-      {
-        "key": "who-first",
-        "label": "Who was first, and why people argue",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p19",
-          "global-tea-hut-2017-11-p23"
-        ]
-      },
-      {
-        "key": "piling-why",
-        "label": "Why copying Guangzhou was not enough",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p23",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      },
-      {
-        "key": "reading-the-name",
-        "label": "Reading 7581",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "wikipedia-zh-kunming-factory-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lam-dong-province",
-    "slug": "lam-dong-province",
-    "kind": "major_region",
-    "label": "Lam Dong",
-    "visibility": "public",
-    "nativeName": "林同省",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "vietnam-wild-ancient-teas-molecules-2023",
-      "wikipedia-bao-loc",
-      "wikipedia-lam-dong"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lam Dong is",
-        "sourceIds": [
-          "wikipedia-lam-dong"
-        ]
-      },
-      {
-        "key": "bao-loc",
-        "label": "Bao Loc and the name B'Lao",
-        "sourceIds": [
-          "wikipedia-bao-loc",
-          "wikipedia-lam-dong"
-        ]
-      },
-      {
-        "key": "green-and-oolong",
-        "label": "Green tea and Taiwanese oolong",
-        "sourceIds": [
-          "vietnam-wild-ancient-teas-molecules-2023"
         ]
       }
     ]

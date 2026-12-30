@@ -608,6 +608,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
   },
   {
+    "sourceId": "huzhou-guzhu-governors-2022",
+    "publisher": "Huzhou city news, on The Paper",
+    "publisherRoleLabel": "Local history essay",
+    "title": "The governors of Huzhou and their springs on Guzhu mountain",
+    "author": "Pan Linrong",
+    "publishedDate": "2022-08-06",
+    "url": "https://m.thepaper.cn/baijiahao_19351144"
+  },
+  {
     "sourceId": "huzhou-mogan-shen-2022",
     "publisher": "Huzhou news pictures, on The Paper",
     "publisherRoleLabel": "News feature",
@@ -732,6 +741,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Lele Jiang et al.",
     "publishedDate": "2024",
     "url": "https://www.mdpi.com/2223-7747/13/1/100"
+  },
+  {
+    "sourceId": "jiangnan-times-yuhua-2022",
+    "publisher": "Jiangnan Times, on The Paper",
+    "publisherRoleLabel": "News feature",
+    "title": "Yuhua, a calling card of Nanjing",
+    "author": "Zhang Yaqian, Zhang Ruitian",
+    "publishedDate": "2022-03-28",
+    "url": "https://m.thepaper.cn/baijiahao_17337168"
   },
   {
     "sourceId": "jianshu-88-green",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wu Qingwen, Chen Qianli",
     "publishedDate": "2020-06-13",
     "url": "https://m.thepaper.cn/newsDetail_forward_7823926"
-  },
-  {
-    "sourceId": "lapsang-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lapsang souchong",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Lapsang_souchong"
-  },
-  {
-    "sourceId": "lapsang-longan-2026",
-    "publisher": "Food Chemistry: X (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Key aroma contributors and perceptual interactions of dried longan-like aroma in Lapsang Souchong black tea with different natural aging times",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587905/"
   }
 ];

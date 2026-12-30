@@ -607,7 +607,11 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2019-07-p31",
       "li-anji-metabolites-2015",
       "li-white-leaf-proteome-2011",
+      "peoples-daily-anji-2013",
+      "sina-anji-bao-yang-2019",
+      "sohu-anji-white-story-2018",
       "wikipedia-en-anji-bai-cha-2026",
+      "xinhua-huangdu-2023",
       "xu-anji-acetylome-2017"
     ],
     "sections": [
@@ -626,6 +630,28 @@ export const PART: readonly DraftReferencePage[] = [
           "anji-bai-cha-wikipedia-zh",
           "global-tea-hut-2019-07-p31",
           "wikipedia-en-anji-bai-cha-2026"
+        ]
+      },
+      {
+        "key": "family-story",
+        "label": "Divide the family, not the tea",
+        "sourceIds": [
+          "sohu-anji-white-story-2018"
+        ]
+      },
+      {
+        "key": "cuttings-story",
+        "label": "Thirty-four plants",
+        "sourceIds": [
+          "peoples-daily-anji-2013",
+          "xinhua-huangdu-2023"
+        ]
+      },
+      {
+        "key": "wang-story",
+        "label": "The man whose tree was killed",
+        "sourceIds": [
+          "sina-anji-bao-yang-2019"
         ]
       },
       {

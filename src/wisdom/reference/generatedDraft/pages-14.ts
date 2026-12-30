@@ -5,6 +5,266 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "oolong",
+    "slug": "oolong",
+    "kind": "tea_family",
+    "label": "Oolong (wulong)",
+    "visibility": "public",
+    "nativeName": "乌龙茶",
+    "sourceIds": [
+      "oolong-shaking-2016",
+      "oolong-yunnan-fujian-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How oolong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What shaking does",
+        "sourceIds": [
+          "oolong-shaking-2016"
+        ]
+      },
+      {
+        "key": "oxidation-and-roast",
+        "label": "Oxidation and roast",
+        "sourceIds": []
+      },
+      {
+        "key": "families",
+        "label": "The four families",
+        "sourceIds": []
+      },
+      {
+        "key": "families-why",
+        "label": "Same making, different leaf",
+        "sourceIds": [
+          "oolong-yunnan-fujian-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How oolong began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged oolong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "organic",
+    "slug": "organic",
+    "kind": "leaf_grade",
+    "label": "Organic",
+    "visibility": "public",
+    "nativeName": "有机",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "dajianshan-organic-2025",
+      "global-tea-hut-2018-09-p17",
+      "global-tea-hut-2018-09-p61",
+      "li-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the word promises",
+        "sourceIds": [
+          "dajianshan-organic-2025"
+        ]
+      },
+      {
+        "key": "conversion",
+        "label": "The waiting years",
+        "sourceIds": [
+          "global-tea-hut-2018-09-p17",
+          "global-tea-hut-2018-09-p61"
+        ]
+      },
+      {
+        "key": "testing-why",
+        "label": "What a test can and cannot show",
+        "sourceIds": [
+          "global-tea-hut-2018-09-p17",
+          "li-2026"
+        ]
+      },
+      {
+        "key": "neighbour-words",
+        "label": "Ecological and old tree are other words",
+        "sourceIds": [
+          "global-tea-hut-2018-09-p61"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oriental-beauty",
+    "slug": "oriental-beauty",
+    "kind": "tea_type",
+    "label": "Oriental Beauty",
+    "visibility": "public",
+    "nativeName": "东方美人",
+    "parentId": "oolong",
+    "madeIn": [
+      "hsinchu"
+    ],
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "cho-2007",
+      "global-tea-hut-2012-06-p1",
+      "mei-2017",
+      "qin-2015",
+      "scott-2020",
+      "wikipedia-dongfang-meiren-2026",
+      "wikipedia-zh-oriental-beauty-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Oriental Beauty is",
+        "sourceIds": [
+          "cho-2007",
+          "wikipedia-dongfang-meiren-2026",
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How it is made",
+        "sourceIds": [
+          "global-tea-hut-2012-06-p1",
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      },
+      {
+        "key": "leafhopper-why",
+        "label": "Why a bite makes it smell of honey",
+        "sourceIds": [
+          "cho-2007",
+          "mei-2017",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "leafhopper-name",
+        "label": "One insect under three names",
+        "sourceIds": [
+          "cho-2007",
+          "qin-2015"
+        ]
+      },
+      {
+        "key": "beauty-history",
+        "label": "The queen in the name",
+        "sourceIds": [
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-dongfang-meiren-2026",
+          "wikipedia-zh-oriental-beauty-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "osmanthus-scented",
+    "slug": "osmanthus-scented",
+    "kind": "leaf_grade",
+    "label": "Osmanthus scented tea",
+    "visibility": "public",
+    "nativeName": "桂花茶",
+    "classOf": "any",
+    "leaf": "oolong",
+    "sourceIds": [
+      "beta-ionone-2021",
+      "global-tea-hut-2017-04-p21",
+      "osmanthus-black-2026",
+      "osmanthus-longjing-2024",
+      "osmanthus-moisture-2026",
+      "wikipedia-zh-huacha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Flowers lending their scent",
+        "sourceIds": [
+          "osmanthus-longjing-2024",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Scenting, yin zhi",
+        "sourceIds": [
+          "osmanthus-black-2026",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Ming recipe",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "living-flower-why",
+        "label": "The flower is still working",
+        "sourceIds": [
+          "osmanthus-moisture-2026"
+        ]
+      },
+      {
+        "key": "natural-why",
+        "label": "Osmanthus smell without osmanthus",
+        "sourceIds": [
+          "beta-ionone-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "osmanthus-black-2026",
+          "osmanthus-longjing-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pasha",
     "slug": "pasha",
     "kind": "tea_area",
@@ -690,268 +950,6 @@ export const PART: readonly DraftReferencePage[] = [
           "baiyaqilan-grades-2026",
           "wikipedia-qilan"
         ]
-      }
-    ]
-  },
-  {
-    "id": "qi-men-zhong",
-    "slug": "qi-men-zhong",
-    "kind": "cultivar",
-    "label": "Qimen Zhong",
-    "visibility": "public",
-    "nativeName": "祁门种",
-    "growsIn": "qimen",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21",
-      "global-tea-hut-2017-06-p3",
-      "global-tea-hut-2017-06-p37",
-      "huangshan-landraces-2025",
-      "keemun-drying-2026",
-      "keemun-process-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the Qimen bush is",
-        "sourceIds": []
-      },
-      {
-        "key": "origin-history",
-        "label": "Older than the red tea",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p21",
-          "global-tea-hut-2017-06-p37"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "What the DNA says",
-        "sourceIds": [
-          "huangshan-landraces-2025"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The leaf",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "One leaf, three teas",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p21"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not the only Keemun bush",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3",
-          "keemun-process-2023"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "What makes the Keemun scent",
-        "sourceIds": [
-          "keemun-drying-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p3"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qi-zi-bing",
-    "slug": "qi-zi-bing",
-    "kind": "leaf_grade",
-    "label": "Seven-son cake",
-    "visibility": "public",
-    "nativeName": "七子饼",
-    "classOf": "puer",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2015-10-p03",
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-05-p35",
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2020-05-p5",
-      "sohu-fuyuanchang-auction-2",
-      "sohu-fuyuanchang-auction-2019",
-      "wikipedia-puer",
-      "wikipedia-zh-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Seven cakes, one name",
-        "sourceIds": [
-          "wikipedia-puer",
-          "wikipedia-zh-puer",
-          "wikipedia-zh-qizi-bing"
-        ]
-      },
-      {
-        "key": "tong",
-        "label": "The tong and the case",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2017-05-p35",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "auction-story",
-        "label": "The most expensive pot of pu'er",
-        "sourceIds": [
-          "global-tea-hut-2015-10-p03",
-          "global-tea-hut-2018-12-p19",
-          "sohu-fuyuanchang-auction-2",
-          "sohu-fuyuanchang-auction-2019"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From round tea to seven sons",
-        "sourceIds": [
-          "global-tea-hut-2020-05-p5",
-          "wikipedia-zh-qizi-bing"
-        ]
-      },
-      {
-        "key": "weight-why",
-        "label": "Why 357 grams",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "wikipedia-puer",
-          "wikipedia-zh-qizi-bing"
-        ]
-      },
-      {
-        "key": "papers",
-        "label": "What travels with a cake",
-        "sourceIds": [
-          "global-tea-hut-2020-05-p5"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qimen",
-    "slug": "qimen",
-    "kind": "major_region",
-    "label": "Qimen",
-    "visibility": "public",
-    "nativeName": "祁门",
-    "parentId": "anhui",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Qimen is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "Why people know Qimen",
-        "sourceIds": []
-      },
-      {
-        "key": "how-keemun-began",
-        "label": "How Keemun began",
-        "sourceIds": [
-          "global-tea-hut-2017-06-p21"
-        ]
-      },
-      {
-        "key": "on-a-label",
-        "label": "Keemun on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin",
-    "slug": "qing-xin",
-    "kind": "cultivar",
-    "label": "Qing Xin",
-    "visibility": "public",
-    "nativeName": "青心乌龙",
-    "growsIn": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "chen-tea-ppo-2022",
-      "global-tea-hut-2016-09-p29",
-      "global-tea-hut-2018-09-p45",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-qing-xin"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing Xin is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "How it reached Taiwan",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "A delicate bush",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "global-tea-hut-2018-09-p45"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Names that look alike",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "Why the cold matters",
-        "sourceIds": [
-          "chen-tea-ppo-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

@@ -854,6 +854,43 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "anji-bai-cha:cuttings-story",
+    "pageId": "anji-bai-cha",
+    "sectionKey": "cuttings-story",
+    "label": "Thirty-four plants",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "anji-bai-cha"
+    },
+    "terms": [
+      {
+        "original": "劉益民",
+        "pinyin": "liú yìmín",
+        "gloss": "Liu Yimin"
+      },
+      {
+        "original": "盛振乾",
+        "pinyin": "shèng zhènqián",
+        "gloss": "Sheng Zhenqian"
+      },
+      {
+        "original": "黃杜村",
+        "pinyin": "huángdù cūn",
+        "gloss": "Huangdu village"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1980 Liu Yimin, from the county’s forestry institute, was going round Anji writing down every kind of tea bush. An old villager, said to be a hundred, told Liu there was one up the mountain with white buds. Liu climbed over ridge after ridge to see it. That autumn Liu took some of its seed down the hill and sowed it. It came up green.\n\nThe next year they tried twigs. Sheng Zhenqian, a farmer from Huangdu village who knew how to root cuttings, cut one bunch off the old bush. Half went to Liu and half went into Sheng’s own tea patch. A year later thirty-four were alive.\n\nSheng grew ten, then a hundred, then a thousand. By 1990 it was still less than half a hectare. Then the head of the township, Ye Haizhen, came to the house and was given a cup, and went from door to door asking everybody to plant it. Whether I grow tea is my business, one of them said. What’s it got to do with you?\n\nThey came round. Huangdu had been one of the poorest villages in Anji. In 2018 it offered fifteen million young plants to villages that were still poor, and over five years it gave away nearly twice that.",
+    "sourceIds": [
+      "peoples-daily-anji-2013",
+      "xinhua-huangdu-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anji-bai-cha:definition",
     "pageId": "anji-bai-cha",
     "sectionKey": "definition",
@@ -881,87 +918,38 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
-    "claimId": "anji-bai-cha:notice",
+    "claimId": "anji-bai-cha:family-story",
     "pageId": "anji-bai-cha",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
+    "sectionKey": "family-story",
+    "label": "Divide the family, not the tea",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "cultivar": "anji-bai-cha"
     },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory character and amino acids",
-    "text": "People often notice a pale green liquor and a brisk, savoury cup, the side of green tea that the white leaf's extra amino acids favour.",
-    "sourceIds": [
-      "li-anji-metabolites-2015"
+    "terms": [
+      {
+        "original": "桂",
+        "pinyin": "guì",
+        "gloss": "Gui, osmanthus"
+      },
+      {
+        "original": "分家不分茶",
+        "pinyin": "fēn jiā bù fēn chá",
+        "gloss": "divide the family, not the tea"
+      },
+      {
+        "original": "石女茶",
+        "pinyin": "shí nǚ chá",
+        "gloss": "stone maiden tea"
+      }
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-bai-cha:origin-history",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "origin-history",
-    "label": "One wild bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "Discovery and mother tree",
-    "text": "The plant goes back to a single wild bush with white shoots, found by local farm workers in Daxi village, Tianhuangping, in the hills of Anji, and multiplied from there. Accounts put the find in the 1970s or in 1982. Visitors are still taken to a mother tree above the valley, which local people say is more than 1,000 years old. That age is a local claim and not a measurement.",
+    "scope": "public Tea Wisdom page",
+    "text": "There’s one old white tea bush in the hills of Anji, and a family who lived beside it. Their story goes like this.\n\nIn the 1700s or a little before, their people were called Zhao and lived in Huizhou, over the mountains. One of them was an official and fell from favor, and everybody was to be punished for it. One man was away from home that day, so he lived. He ran. On the road some officers stopped him and asked his name. He didn’t dare say Zhao. There was an osmanthus tree beside the road, in flower. The word for osmanthus is gui. My name is Gui, he said.\n\nHe hid in the hills above Daxi. In spring he saw that two of the wild tea bushes behind his house had come up white as jade, a big one and a small one. He married up there and had children, and the family has been called Gui for more than ten generations.\n\nThey had one rule: we can divide the family, but we don’t divide the tea. There was never much of it, so it was for guests. They tried to grow more. The bush flowered but hardly ever set seed, and when it did, the seedlings came up green. So people called it shi nü cha, stone maiden tea, after the old word for a woman who can’t have children.\n\nThen somebody dug up the small one to plant it somewhere else, and it died. That left one.",
     "sourceIds": [
-      "anji-bai-cha-wikipedia-zh",
-      "global-tea-hut-2019-07-p31",
-      "wikipedia-en-anji-bai-cha-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-bai-cha:season",
-    "pageId": "anji-bai-cha",
-    "sectionKey": "season",
-    "label": "A short white spring",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "anji-bai-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Temperature and picking window",
-    "text": "The colour follows the weather. When the buds open in early spring below about 20 degrees Celsius, the leaves pale from light green to white. They stay that way for about two weeks, and once it is warmer than about 22 degrees they turn as green as any other tea. The pale leaf is what makers want, so the picking season is short, about a month in spring.",
-    "sourceIds": [
-      "anji-bai-cha-wikipedia-zh",
-      "li-white-leaf-proteome-2011"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-county-zhejiang:gardens-and-birds-why",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "gardens-and-birds-why",
-    "label": "What the land around a garden does",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bird diversity in 30 Anji tea plantations.",
-    "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. ",
-    "sourceIds": [
-      "anji-birds-2023"
+      "sohu-anji-white-story-2018"
     ],
     "reviewState": "approved"
   }
