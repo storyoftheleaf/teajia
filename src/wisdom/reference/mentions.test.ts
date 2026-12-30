@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import './wisdomDataEager';
 import { GENERATED_CLAIMS } from './wisdomData';
 import { loadBushStories } from './wisdomSearchData';
-import { mentions, namesOf, THREADS, type Piece } from './mentions';
+import { YIXING_CLAY_WORDS } from '../yixingClayWords';
+import { clayMention, mentions, namesOf, THREADS, type Piece } from './mentions';
 
 const ids = (pieces: readonly Piece[] = []) => pieces.flatMap(piece => (piece.to ? [piece.to.id] : []));
 const all = [...mentions().pieces.entries()];
@@ -33,6 +34,13 @@ describe('how the Wisdom pages speak of each other', () => {
     expect(cut('West Lake Longjing is a green tea.')).toEqual(['longjing', 'green']);
     expect(cut("Fujian's Rou Gui Xiang")).toEqual(['fujian', 'rou-gui-xiang']);
     expect(cut('Fo shou is a citron, and Longjing 43 a clone.')).toEqual(['long-jing-43']);
+  });
+
+  it('opens a clay by its name, and leaves Da Hong Pao to the tea except on the clays\' own pages', () => {
+    const teas = YIXING_CLAY_WORDS['zhu-ni'].teas!.map(tea => tea.text);
+    expect(mentions().cutAll(teas, [clayMention('zhu-ni'), 'da-hong-pao']).flatMap(ids)).toEqual(expect.arrayContaining(['dancong', 'yancha', 'oolong', 'clay:zi-ni']));
+    expect(ids(mentions().cut('Da Hong Pao in a zhuni pot.', []))).toEqual(['da-hong-pao', 'clay:zhu-ni']);
+    expect(ids(mentions().cut('Da Hong Pao is a red clay.', ['da-hong-pao']))).toEqual([]);
   });
 
   it('has a page behind every name that opens the search, told in two places or more', async () => {

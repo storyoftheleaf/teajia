@@ -11,6 +11,7 @@
  */
 import { escapeTerm, splitTerms, type TermIndex } from '../../lib/glossaryTerms';
 import type { DraftReferencePage, PublicClaim } from './claims';
+import { YIXING_CLAYS, yixingClayHref } from '../yixingClays';
 import { splitLead } from './pageLeads';
 import { wisdomPageHref } from './pageHref';
 import { GENERATED_CLAIMS, GENERATED_TEA_REFERENCE_PAGES, wisdomDerived } from './wisdomData';
@@ -44,6 +45,12 @@ export const THREADS = [
   'Zhuge Liang', 'Li Zai Ping', 'Wu Zhenduo', 'Zhang Tianfu', 'Cao Dangzhai', 'Wu Lizhen', 'Zhang Naimiao', 'Wang Dan', 'Robert Fortune', 'Lin Fengchi',
   'Yu Ganchen', 'Wu Juenong', 'Xie Zhengan', 'Wang Shuijin', 'Wei Jingshi', 'Tea Horse Road', 'Six Great Tea Mountains',
 ];
+/** The Yixing clays, which have their own page beside the tea pages. The clay called Da Hong Pao gives its name up to the tea. */
+export const clayMention = (id: string) => `clay:${id}`;
+const CLAYS = YIXING_CLAYS.filter(clay => clay.id !== 'da-hong-pao').map(clay => ({
+  id: clayMention(clay.id), href: yixingClayHref(clay.id),
+  names: [clay.name, clay.stockName, clay.id === 'zi-ni' && 'Purple clay'].flatMap(name => (name ? [name, name.toLowerCase(), name.charAt(0) + name.slice(1).toLowerCase()] : [])),
+}));
 export const threadHref = (name: string) => `/wisdom?q=${encodeURIComponent(name)}`;
 
 /** A name followed by one of these is another thing's name: the Taiwan Strait, Shifeng temple in Yongchun. */
@@ -88,6 +95,10 @@ function namesIn(pages: readonly Page[], threads: readonly string[]): Names {
     byForm.set(same(name), `thread:${name}`);
     href.set(`thread:${name}`, threadHref(name));
   }
+  for (const clay of CLAYS) {
+    for (const name of clay.names) byForm.set(name, clay.id);
+    href.set(clay.id, clay.href);
+  }
   const longestFirst = [...byForm.keys()].sort((a, b) => b.length - a.length).map(escapeTerm);
   const regex = new RegExp(`(?<![\\p{L}\\p{N}’'-]|\\b(?:${OTHER_BEFORE}) )(${longestFirst.join('|')})(?![\\p{L}\\p{N}-]|['’](?!s\\b)\\p{L}| (?:${OTHER_THING})\\b)`, 'gu');
   return { byForm, href, regex, key: same };
@@ -105,6 +116,8 @@ export interface Mentions {
   pieces: Map<string, Piece[]>;
   /** Any other text in pieces, such as a bush's story; `own` are the pages it stands on. */
   cut: (text: string, own: readonly string[]) => Piece[];
+  /** The same for texts read one after another: a name opens in the first that says it. */
+  cutAll: (texts: readonly string[], own: readonly string[]) => Piece[][];
   /** The pages a page names, in the order it names them. */
   names: Map<string, string[]>;
 }
@@ -115,7 +128,11 @@ export function buildMentions(pages: readonly Page[], claims: readonly Claim[]):
   const written = pages.filter(page => said.has(page.id));
   const names = namesIn(written, THREADS);
   const notHere = (ids: readonly string[]) => ids.flatMap(id => NOT_HERE[id] ?? []);
-  const out: Mentions = { pieces: new Map(), cut: (text, own) => cut(text, names, new Set([...own, ...notHere(own)])), names: new Map() };
+  const cutAll: Mentions['cutAll'] = (texts, own) => {
+    const seen = new Set([...own, ...notHere(own)]);
+    return texts.map(text => cut(text, names, seen));
+  };
+  const out: Mentions = { pieces: new Map(), cut: (text, own) => cutAll([text], own)[0], cutAll, names: new Map() };
 
   for (const page of written) {
     const skip = new Set([page.id, ...notHere([page.id])]);
