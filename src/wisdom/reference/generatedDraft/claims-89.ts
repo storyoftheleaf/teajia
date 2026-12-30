@@ -5,6 +5,544 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zairai:seed-why",
+    "pageId": "zairai",
+    "sectionKey": "seed-why",
+    "label": "Why no two bushes match",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zairai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Outcrossing",
+    "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Outcrossing",
+        "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Self-incompatibility quoted from the study; yield and taste from Global Tea Hut",
+        "evidenceIds": [
+          "EVIDENCE-6F1CB8DF67BA832C21AF32D5",
+          "EVIDENCE-75C1708B5258BD3F0362F65B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhangping-shui-xian:common-impressions",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhangping-shui-xian:definition",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "definition",
+    "label": "The oolong in a paper packet",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "漳平水仙",
+        "pinyin": "zhāngpíng shuǐxiān",
+        "gloss": "Zhangping Shui Xian"
+      },
+      {
+        "original": "纸包茶",
+        "pinyin": "zhǐ bāo chá",
+        "gloss": "paper-wrapped tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
+    "sourceIds": [
+      "fujian-daily-zhangping-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-EE61C192C954D013C942D74A",
+          "EVIDENCE-CAD0EE2D9E5DA82489A362E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhangping-shui-xian:half-day-sun",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "half-day-sun",
+    "label": "Half a day of sun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Deng left a description of where the bush likes to live. He wanted a slope with sun for half the day and shade for the other half, trees around it to break the wind, cloud to keep the soil from drying, and loose earth that holds water without drowning the roots.\n\nOn a mountain above Zhongcun there are a few dozen old Shui Xian trees. The tallest is over seven metres.",
+    "sourceIds": [
+      "fujian-daily-zhangping-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Deng left a description of where the bush likes to live. He wanted a slope with sun for half the day and shade for the other half, trees around it to break the wind, cloud to keep the soil from drying, and loose earth that holds water without drowning the roots.\n\nOn a mountain above Zhongcun there are a few dozen old Shui Xian trees. The tallest is over seven metres.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-22741B52B219E09FA066378F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhangping-shui-xian:two-villages-story",
+    "pageId": "zhangping-shui-xian",
+    "sectionKey": "two-villages-story",
+    "label": "Two villages, one square",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "name_any": [
+        "zhangping"
+      ],
+      "origin_includes": [
+        "fujian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "刘永发",
+        "pinyin": "liú yǒngfā",
+        "gloss": "Liu Yongfa"
+      },
+      {
+        "original": "邓观金",
+        "pinyin": "dèng guānjīn",
+        "gloss": "Deng Guanjin"
+      },
+      {
+        "original": "中村",
+        "pinyin": "zhōngcūn",
+        "gloss": "Zhongcun"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the last years of the Qing, Liu Yongfa brought Shui Xian plants home from northern Fujian to his village, Dahui. A man from the next village, Deng Guanjin, heard about them. He came over, bought some plants and learned how to make the tea. In time his was nearly as good as his teacher’s.\n\nThe tea was long, loose and bulky, and it took up damp on the road. So somebody began squeezing it into balls, and then pressing it in a mould.\n\nDahui says it was Liu. Zhongcun says it was Deng, and so does the museum in the city, which gives the year as 1934. Other accounts give other years, from 1914 to 1920.\n\nNobody disputes what Deng did next. He settled the size, six centimetres by six, and sold the packets to Zhangzhou, Chaozhou and Shantou, and some went on to Taiwan and South East Asia.",
+    "sourceIds": [
+      "fujian-daily-zhangping-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the last years of the Qing, Liu Yongfa brought Shui Xian plants home from northern Fujian to his village, Dahui. A man from the next village, Deng Guanjin, heard about them. He came over, bought some plants and learned how to make the tea. In time his was nearly as good as his teacher’s.\n\nThe tea was long, loose and bulky, and it took up damp on the road. So somebody began squeezing it into balls, and then pressing it in a mould.\n\nDahui says it was Liu. Zhongcun says it was Deng, and so does the museum in the city, which gives the year as 1934. Other accounts give other years, from 1914 to 1920.\n\nNobody disputes what Deng did next. He settled the size, six centimetres by six, and sold the packets to Zhangzhou, Chaozhou and Shantou, and some went on to Taiwan and South East Asia.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4FDC6569369D49F1287B9902",
+          "EVIDENCE-4590ECEDFA37DD672F0D5DD2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhao-an-county-fujian:baxian-bush-history",
+    "pageId": "zhao-an-county-fujian",
+    "sectionKey": "baxian-bush-history",
+    "label": "Home of the Ba Xian bush",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhaoan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "八仙茶",
+        "pinyin": "ba xian cha",
+        "gloss": "Eight Immortals tea"
+      },
+      {
+        "original": "秀篆",
+        "pinyin": "xiu zhuan",
+        "gloss": "Xiuzhuan town"
+      },
+      {
+        "original": "寨坪",
+        "pinyin": "zhai ping",
+        "gloss": "Zhaiping village"
+      },
+      {
+        "original": "汀洋大叶黄棪",
+        "pinyin": "ting yang da ye huang dan",
+        "gloss": "its former name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Selection of the Baxian cultivar.",
+    "text": "The county's own tea plant is Ba Xian, Eight Immortals. It was selected, one plant at a time, from the bushes of Zhaiping village in Xiuzhuan town between 1965 and 1986, was first called the big leaf Huang Dan of Tingyang, and was passed as a national variety in 1994. It grows as a tree with large leaves and buds extremely early in spring, and it is widely planted across the oolong areas of Fujian and Guangdong. The Phoenix Dancong that is also called Ba Xian is a different plant.",
+    "sourceIds": [
+      "wiki-baxian-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Selection of the Baxian cultivar.",
+        "text": "The county's own tea plant is Ba Xian, Eight Immortals. It was selected, one plant at a time, from the bushes of Zhaiping village in Xiuzhuan town between 1965 and 1986, was first called the big leaf Huang Dan of Tingyang, and was passed as a national variety in 1994. It grows as a tree with large leaves and buds extremely early in spring, and it is widely planted across the oolong areas of Fujian and Guangdong. The Phoenix Dancong that is also called Ba Xian is a different plant.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Selection dates and approval opened; the namesake Dancong agrees with the live Ba Xian page",
+        "evidenceIds": [
+          "EVIDENCE-D7D44E075D89C6D67D61E960",
+          "EVIDENCE-AB0B36AB3CC4D5B344B0125B",
+          "EVIDENCE-BA4F29652EE1F9C752DA062F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhao-an-county-fujian:turning-why",
+    "pageId": "zhao-an-county-fujian",
+    "sectionKey": "turning-why",
+    "label": "What harder turning does",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhaoan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "做青",
+        "pinyin": "zuo qing",
+        "gloss": "turning and resting the leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Light against heavy turning of Zhao'an Baxian oolong.",
+    "text": "Oolong's scent is made largely in the turning, when leaves are tossed, bruised and left to rest. A 2026 study made Zhao'an Baxian two ways, turned lightly and turned hard. Harder turning cut the catechins and flavonol glycosides that taste bitter and drying, raised amino acids that taste savoury, and built more of the floral and fruity volatiles, among them ocimene, geraniol and jasmone. The authors read this as the leaf answering a long stretch of wounding and stress with its own enzymes.",
+    "sourceIds": [
+      "zhaoan-baxian-turning-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Light against heavy turning of Zhao'an Baxian oolong.",
+        "text": "Oolong's scent is made largely in the turning, when leaves are tossed, bruised and left to rest. A 2026 study made Zhao'an Baxian two ways, turned lightly and turned hard. Harder turning cut the catechins and flavonol glycosides that taste bitter and drying, raised amino acids that taste savoury, and built more of the floral and fruity volatiles, among them ocimene, geraniol and jasmone. The authors read this as the leaf answering a long stretch of wounding and stress with its own enzymes.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; each compound group named there",
+        "evidenceIds": [
+          "EVIDENCE-0A69DD889D27A3095A09578A",
+          "EVIDENCE-CA15EC5561DA1266FE103538"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhao-an-county-fujian:where-it-is",
+    "pageId": "zhao-an-county-fujian",
+    "sectionKey": "where-it-is",
+    "label": "The southern tip of Fujian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhaoan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Position and terrain.",
+    "text": "Zhao'an is the southernmost county of Fujian, in Zhangzhou, against the Guangdong border, with Pinghe to the north and the sea of the Taiwan Strait to the south. It is mountain and coast together: the high point is 1,152 metres, valleys run down to a broken shoreline, and forest covers much of the land.",
+    "sourceIds": [
+      "wiki-zhaoan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and terrain.",
+        "text": "Zhao'an is the southernmost county of Fujian, in Zhangzhou, against the Guangdong border, with Pinghe to the north and the sea of the Taiwan Strait to the south. It is mountain and coast together: the high point is 1,152 metres, valleys run down to a broken shoreline, and forest covers much of the land.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, height and forest read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-2A96EA65F7AA5AD6D9A6B4BD",
+          "EVIDENCE-8ADE0BFBE2464D28685F97B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhejiang:known-for",
+    "pageId": "zhejiang",
+    "sectionKey": "known-for",
+    "label": "A green tea province",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhejiang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The best known teas of the province",
+    "text": "Zhejiang is known above all for green tea. Its most famous name is Longjing, the flat, pan-fired leaf from the hills around West Lake in Hangzhou. Anji, in the north west, grows a bush whose first spring leaves come up almost white and turn green as the weather warms, so its tea is called Anji white although it is made as a green tea.",
+    "sourceIds": [
+      "wikipedia-en-anji-bai-cha-2026",
+      "wikipedia-longjing-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The best known teas of the province",
+        "text": "Zhejiang is known above all for green tea. Its most famous name is Longjing, the flat, pan-fired leaf from the hills around West Lake in Hangzhou. Anji, in the north west, grows a bush whose first spring leaves come up almost white and turn green as the weather warms, so its tea is called Anji white although it is made as a green tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Written from the pages cited; every quoted line checked word for word.",
+        "evidenceIds": [
+          "EVIDENCE-59CF842A4F894CEB7E1FB0EB",
+          "EVIDENCE-B8D255053F308A0F3B666400"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhejiang:lu-yu-history",
+    "pageId": "zhejiang",
+    "sectionKey": "lu-yu-history",
+    "label": "Where the first book of tea was finished",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhejiang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紫笋",
+        "pinyin": "zisun",
+        "gloss": "purple bamboo shoot"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tang dynasty tea in the north of the province",
+    "text": "Lu Yu finished the Classic of Tea in Huzhou, in the north of the province, in the 700s. Nearby Changxing grew the Zisun tea of Guzhu, sent to the Tang court, and its garden is counted as the earliest imperial tea garden. Zisun means purple bamboo shoot, after buds with a purple cast whose leaves hold close around them.",
+    "sourceIds": [
+      "wikipedia-zh-zhejiang-2026",
+      "zisun-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tang dynasty tea in the north of the province",
+        "text": "Lu Yu finished the Classic of Tea in Huzhou, in the north of the province, in the 700s. Nearby Changxing grew the Zisun tea of Guzhu, sent to the Tang court, and its garden is counted as the earliest imperial tea garden. Zisun means purple bamboo shoot, after buds with a purple cast whose leaves hold close around them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Written from the pages cited; every quoted line checked word for word.",
+        "evidenceIds": [
+          "EVIDENCE-22AE87A5D5D0875789C2AFEF",
+          "EVIDENCE-7C9E67461979329089511B1D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhejiang:where-it-is",
+    "pageId": "zhejiang",
+    "sectionKey": "where-it-is",
+    "label": "Hills behind a long coast",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhejiang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The province and its land",
+    "text": "Zhejiang is a province on China's east coast, just south of the mouth of the Yangtze, with Hangzhou as its capital. Plains lie in the north, but hills cover about 70 percent of the land and rise towards the south and west. Winters are short and cold, spring comes in March with rain, and the first tea is picked soon after.",
+    "sourceIds": [
+      "wikipedia-en-zhejiang-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The province and its land",
+        "text": "Zhejiang is a province on China's east coast, just south of the mouth of the Yangtze, with Hangzhou as its capital. Plains lie in the north, but hills cover about 70 percent of the land and rise towards the south and west. Winters are short and cold, spring comes in March with rain, and the first tea is picked soon after.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Written from the pages cited; every quoted line checked word for word.",
+        "evidenceIds": [
+          "EVIDENCE-E02EE029099866A16A143995",
+          "EVIDENCE-286C8C4BBFE25F21155379BB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhen-pin:definition",
+    "pageId": "zhen-pin",
+    "sectionKey": "definition",
+    "label": "What Zhen Pin means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhen-pin"
+    },
+    "terms": [
+      {
+        "original": "珍品",
+        "pinyin": "zhēnpǐn",
+        "gloss": "precious item; used as a grade name"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Zhen Pin means \"precious item\" or \"treasure\". On a Tieguanyin it is a word a seller puts on a tea to say it is a cut above the ordinary, much as English labels say \"premium\" or \"reserve\". It is also written Zhenpin and sold in English as Precious or Treasure Grade.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Zhen Pin means \"precious item\" or \"treasure\". On a Tieguanyin it is a word a seller puts on a tea to say it is a cut above the ordinary, much as English labels say \"premium\" or \"reserve\". It is also written Zhenpin and sold in English as Precious or Treasure Grade.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
+    "claimId": "zhen-pin:how-graded",
+    "pageId": "zhen-pin",
+    "sectionKey": "how-graded",
+    "label": "How Tieguanyin is graded",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "zhen-pin"
+    },
+    "terms": [
+      {
+        "original": "特级",
+        "pinyin": "tèjí",
+        "gloss": "special grade"
+      },
+      {
+        "original": "一级",
+        "pinyin": "yījí",
+        "gloss": "first grade"
+      }
+    ],
+    "rev": null,
+    "scope": "",
+    "text": "Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf looks and how the liquor drinks: how full and heavy the rolled balls are, how clean the colour, how long the fragrance lasts, and how clear and sweet the taste is. The standard grades the light-fragrance and strong-fragrance styles separately. It names its grades special grade (tejí), then first, second and third grade, with a fourth grade for the strong-fragrance style. Zhen Pin is not one of the grade names in it.",
+    "sourceIds": [],
+    "reviewState": "draft",
+    "pendingText": "Anxi Tieguanyin has a national standard that sorts the tea by how the dry leaf looks and how the liquor drinks: how full and heavy the rolled balls are, how clean the colour, how long the fragrance lasts, and how clear and sweet the taste is. The standard grades the light-fragrance and strong-fragrance styles separately. It names its grades special grade (tejí), then first, second and third grade, with a fourth grade for the strong-fragrance style. Zhen Pin is not one of the grade names in it.",
+    "previousRevisions": [],
+    "pageVisibility": "draft"
+  },
+  {
     "claimId": "zhen-pin:names-vary",
     "pageId": "zhen-pin",
     "sectionKey": "names-vary",
@@ -421,562 +959,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-4A91D66F18D9E4E337AA1047"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe-gongfu:water-story",
-    "pageId": "zhenghe-gongfu",
-    "sectionKey": "water-story",
-    "label": "A bowl of plain water",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian",
-        "zhenghe"
-      ],
-      "name_any": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "遂应场",
-        "pinyin": "suìyìng chǎng",
-        "gloss": "Suiyingchang, now called Jinping"
-      },
-      {
-        "original": "仙岩茶",
-        "pinyin": "xiān yán chá",
-        "gloss": "the tea of the Immortal’s Rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Suiyingchang was a silver mine before it was a tea village. They dug there for more than three hundred and fifty years, from the Song into the Ming, and the hill is still hollow.\n\nOne day in those years a silver merchant stopped at the Fan family’s house and asked for tea. They brought him a bowl of hot water. He thought that was mean, until he saw that the family were drinking hot water too. They had never heard of tea.\n\nAnd it was growing behind the village. He had seen it on his way in. He took them to the rocks at the foot of the hill, showed them which leaves to pick, and made some back at the house.\n\nNot long after, he left without a word and never came back. The bushes stood in cracks in the rock where nobody would have planted them. So people began to wonder who he had been. They called the hill the Immortal’s Rock, and the tea after it.",
-    "sourceIds": [
-      "fujian-yanhuang-jinping-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Suiyingchang was a silver mine before it was a tea village. They dug there for more than three hundred and fifty years, from the Song into the Ming, and the hill is still hollow.\n\nOne day in those years a silver merchant stopped at the Fan family’s house and asked for tea. They brought him a bowl of hot water. He thought that was mean, until he saw that the family were drinking hot water too. They had never heard of tea.\n\nAnd it was growing behind the village. He had seen it on his way in. He took them to the rocks at the foot of the hill, showed them which leaves to pick, and made some back at the house.\n\nNot long after, he left without a word and never came back. The bushes stood in cracks in the rock where nobody would have planted them. So people began to wonder who he had been. They called the hill the Immortal’s Rock, and the tea after it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-AFDDB336403D097B47C1185C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:history",
-    "pageId": "zhenghe",
-    "sectionKey": "history",
-    "label": "How Zhenghe's tea story is told",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      }
-    ],
-    "rev": 2,
-    "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-    "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
-    "sourceIds": [
-      "wikipedia-zh-zhenghe-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-        "text": "Zhenghe is an old tea county, and its name is part of the story. The usual telling says the emperor of the Song period renamed it after his reign title because he liked its tea. The tale is widely repeated, but it is copied from one page to the next and not checked against a record, so it is a story and not a fact on this page. What is better supported is the later one: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "How Zhenghe's tea story is told. The county-name story is marked as unverified.",
-        "text": "Zhenghe is an old tea county, and its name is part of the story. In 1115, under the Song, the county was given the name of the reign, Zhenghe. The usual telling adds that the emperor did it because he liked its tea, and that part is a story. The later history is better supported: the Da Bai bush was found and spread from Tieshan in the late nineteenth century, and Zhenghe white tea and black tea were both made for sale from about then.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-8CF82DB21426ECA6AF01BDF0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:known-for",
-    "pageId": "zhenghe",
-    "sectionKey": "known-for",
-    "label": "What Zhenghe is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "政和大白茶",
-        "pinyin": "Zhènghé Dàbáichá",
-        "gloss": "Zhenghe Da Bai (Zhenghe big white tea)"
-      },
-      {
-        "original": "铁山",
-        "pinyin": "Tiěshān",
-        "gloss": "Tieshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
-    "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
-        "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:where-it-is",
-    "pageId": "zhenghe",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhenghe is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "铁山",
-        "pinyin": "Tiěshān",
-        "gloss": "Tieshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
-    "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
-        "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:zhenghe-and-fuding",
-    "pageId": "zhenghe",
-    "sectionKey": "zhenghe-and-fuding",
-    "label": "Zhenghe and Fuding",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和",
-        "pinyin": "Zhènghé",
-        "gloss": "Zhenghe"
-      },
-      {
-        "original": "福鼎",
-        "pinyin": "Fúdǐng",
-        "gloss": "Fuding"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
-    "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
-        "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhenghe:zhenghe-gongfu",
-    "pageId": "zhenghe",
-    "sectionKey": "zhenghe-gongfu",
-    "label": "Zhenghe Gongfu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhenghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "政和工夫",
-        "pinyin": "Zhènghé Gōngfū",
-        "gloss": "Zhenghe gongfu black tea"
-      },
-      {
-        "original": "闽红",
-        "pinyin": "Mǐnhóng",
-        "gloss": "Fujian black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
-    "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
-        "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:definition",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "definition",
-    "label": "What Zhengyan means",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock, the core area"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bàn yán",
-        "gloss": "half rock"
-      },
-      {
-        "original": "洲茶",
-        "pinyin": "zhōu chá",
-        "gloss": "river flat tea"
-      },
-      {
-        "original": "外山",
-        "pinyin": "wài shān",
-        "gloss": "outer mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The meaning of the word",
-    "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p37",
-      "ye-rock-zones-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The meaning of the word",
-        "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2024 study opened; superlative about price replaced by the figure",
-        "evidenceIds": [
-          "EVIDENCE-E6A1B672577057AAFA145A70",
-          "EVIDENCE-208C7DB32E87F955B15EF264"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:pits-and-gullies",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "pits-and-gullies",
-    "label": "Three pits and two streams",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三坑两涧",
-        "pinyin": "sān kēng liǎng jiàn",
-        "gloss": "three pits and two streams"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      },
-      {
-        "original": "牛栏坑",
-        "pinyin": "Niúlán Kēng",
-        "gloss": "cattle pen ravine"
-      },
-      {
-        "original": "倒水坑",
-        "pinyin": "Dàoshuǐ Kēng",
-        "gloss": "pouring water ravine"
-      },
-      {
-        "original": "流香涧",
-        "pinyin": "Liúxiāng Jiàn",
-        "gloss": "flowing fragrance stream"
-      },
-      {
-        "original": "悟源涧",
-        "pinyin": "Wùyuán Jiàn",
-        "gloss": "awakening to the source stream"
-      },
-      {
-        "original": "竹窠",
-        "pinyin": "Zhú Kē",
-        "gloss": "bamboo hollow"
-      },
-      {
-        "original": "九龙窠",
-        "pinyin": "Jiǔlóng Kē",
-        "gloss": "Jiulongke, nine dragons hollow"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named sites inside the core",
-    "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The named sites inside the core",
-        "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut geography article opened for the list; matches the live Wuyi page",
-        "evidenceIds": [
-          "EVIDENCE-F0BD2813971DE29078BEA6F6",
-          "EVIDENCE-F40F8BA54036CC821E047C68"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:same-hand-why",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "same-hand-why",
-    "label": "The same maker, four places",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "One study of two cultivars across four areas",
-    "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
-    "sourceIds": [
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study of two cultivars across four areas",
-        "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: one maker, order of areas and 680 compounds checked",
-        "evidenceIds": [
-          "EVIDENCE-E61D6DB65C1F1EA6B23BA4CE",
-          "EVIDENCE-98487BD272491308D522A212"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:soil-why",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "soil-why",
-    "label": "What the soil studies find",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil and leaf chemistry by zone",
-    "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
-    "sourceIds": [
-      "jia-rhizosphere-2025",
-      "lin-elements-2026",
-      "ye-rock-zones-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Soil and leaf chemistry by zone",
-        "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three opened; the disagreement is real and told once; wrong title of the 2025 paper corrected",
-        "evidenceIds": [
-          "EVIDENCE-94C252C1FBAC5E13F8113DA7",
-          "EVIDENCE-42F2B769BBEE78BF2F0D2F5C",
-          "EVIDENCE-F37E4AE7ACF35B845CC52FF2",
-          "EVIDENCE-93B65EE7F27B4FA175857C7B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhengyan-area-wuyi:the-ground",
-    "pageId": "zhengyan-area-wuyi",
-    "sectionKey": "the-ground",
-    "label": "Cliffs, gravel and shade",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhengyan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "坑",
-        "pinyin": "keng",
-        "gloss": "ravine"
-      },
-      {
-        "original": "涧",
-        "pinyin": "jian",
-        "gloss": "gully stream"
-      }
-    ],
-    "rev": 1,
-    "scope": "Landform, soil, light and water of the core",
-    "text": "What people value here is how the land looks after a bush. The soil is so loose and gravelly that many gardens had to be built up on rock terraces. The cliffs shield the bushes from wind and hard sun, keep mist in the ravines, and give back the day's warmth through the night. Water running down the rock on both sides carries minerals to the roots and keeps the soil open.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p19",
-      "global-tea-hut-2019-09-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Landform, soil, light and water of the core",
-        "text": "What people value here is how the land looks after a bush. The soil is so loose and gravelly that many gardens had to be built up on rock terraces. The cliffs shield the bushes from wind and hard sun, keep mist in the ravines, and give back the day's warmth through the night. Water running down the rock on both sides carries minerals to the roots and keeps the soil open.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut articles opened; wording kept to what they say",
-        "evidenceIds": [
-          "EVIDENCE-40D7823E50CBE7E65E343E3A",
-          "EVIDENCE-479604E9E7E4A4B4013D927C"
         ]
       }
     ],

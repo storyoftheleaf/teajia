@@ -5,6 +5,58 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "old-tea-stems",
+    "slug": "old-tea-stems",
+    "kind": "leaf_grade",
+    "label": "Old tea stems",
+    "visibility": "public",
+    "nativeName": "老茶梗",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "wikipedia-kukicha",
+      "zhang-stems-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Stems as a tea of their own",
+        "sourceIds": [
+          "wikipedia-kukicha"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where they come from",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "stems-why",
+        "label": "The sweet part of the shoot",
+        "sourceIds": [
+          "fan-white-storage-2024",
+          "huang-stems-2024",
+          "liu-theanine-2017",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "oolong",
     "slug": "oolong",
     "kind": "tea_family",
@@ -888,67 +940,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Flowers and fruit in the roast",
         "sourceIds": [
           "yue-2023-wuyi-aroma"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qi-lan",
-    "slug": "qi-lan",
-    "kind": "cultivar",
-    "label": "Qi Lan",
-    "visibility": "public",
-    "nativeName": "奇兰",
-    "growsIn": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "global-tea-hut-2018-08-p23",
-      "minnan-varieties-2026",
-      "plants-altitude-2025",
-      "qilan-wuyi-hainan-2026",
-      "wikipedia-qilan",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A southern Fujian orchid",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "white-bud",
-        "label": "The white-budded Pinghe one",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "minnan-varieties-2026"
-        ]
-      },
-      {
-        "key": "travels",
-        "label": "Up into Wuyi and south to Hainan",
-        "sourceIds": [
-          "qilan-wuyi-hainan-2026",
-          "wikipedia-qilan"
-        ]
-      },
-      {
-        "key": "place-why",
-        "label": "The same bush, higher up",
-        "sourceIds": [
-          "plants-altitude-2025",
-          "qilan-wuyi-hainan-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "wikipedia-qilan"
         ]
       }
     ]

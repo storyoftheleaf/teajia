@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "laibin-daily-bainiu-2020",
+    "publisher": "Laibin Daily, on The Paper",
+    "publisherRoleLabel": "News report",
+    "title": "The mystery of Bainiu tea",
+    "author": "Wu Qingwen, Chen Qianli",
+    "publishedDate": "2020-06-13",
+    "url": "https://m.thepaper.cn/newsDetail_forward_7823926"
+  },
+  {
     "sourceId": "lapsang-enwiki",
     "publisher": "English Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -779,6 +788,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
   },
   {
+    "sourceId": "netease-old-peel-2024",
+    "publisher": "Xinhui peel research notes, on NetEase",
+    "publisherRoleLabel": "Trade research notes",
+    "title": "Old peel: the story is often better than the peel",
+    "author": "",
+    "publishedDate": "2024-09-15",
+    "url": "https://m.163.com/dy/article/JC4QIS2G0528W24I.html"
+  },
+  {
     "sourceId": "netease-old-rock-tea-2025",
     "publisher": "Shenzhou Chayun, on NetEase",
     "publisherRoleLabel": "Specialist editorial",
@@ -786,6 +804,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-10-10",
     "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
+  },
+  {
+    "sourceId": "netease-peel-boom-2025",
+    "publisher": "Xinhui peel research notes, on NetEase",
+    "publisherRoleLabel": "Trade research notes",
+    "title": "Those who put their money into peel, have they made any?",
+    "author": "",
+    "publishedDate": "2025-01-12",
+    "url": "https://m.163.com/dy/article/JLN8TKF30528W24I.html"
   },
   {
     "sourceId": "netease-pingyang-2022",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2016-04-12",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9336668/"
-  },
-  {
-    "sourceId": "oolong-storage-2021",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Widely Targeted Metabolomics Analysis Reveals Great Changes in Nonvolatile Metabolites of Oolong Teas during Long-Term Storage",
-    "author": "",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8658923/"
-  },
-  {
-    "sourceId": "oolong-wounding-2021",
-    "publisher": "Frontiers in Plant Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Architecture and Dynamics of the Wounding-Induced Gene Regulatory Network During the Oolong Tea Manufacturing Process",
-    "author": "",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8829136/"
-  },
-  {
-    "sourceId": "oolong-yunnan-fujian-2016",
-    "publisher": "SpringerPlus",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Oolong tea made from tea plants from different locations in Yunnan and Fujian, China showed similar aroma but different taste characteristics (Wang, Lv, Wu, Gao et al.)",
-    "author": "",
-    "publishedDate": "2016-05-10",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4864747/"
   }
 ];

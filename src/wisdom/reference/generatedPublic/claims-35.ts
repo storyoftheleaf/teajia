@@ -3,6 +3,241 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "naka:against-neighbours",
+    "pageId": "naka",
+    "sectionKey": "against-neighbours",
+    "label": "The fragrant one",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reputation of Naka tea.",
+    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:history",
+    "pageId": "naka",
+    "sectionKey": "history",
+    "label": "Bamboo tubes and tribute",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhutong cha",
+        "gloss": "tea packed and dried in a bamboo tube"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tribute tradition and recent market history.",
+    "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:mengsong-mountain",
+    "pageId": "naka",
+    "sectionKey": "mengsong-mountain",
+    "label": "Mengsong, and which Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Mengsong",
+        "gloss": "the Menghai township and its mountain"
+      },
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the smooth bamboo ridge, the high peak"
+      },
+      {
+        "original": "小勐宋",
+        "pinyin": "Xiao Mengsong",
+        "gloss": "Little Mengsong, in Jinghong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Mengsong mountain and the two places named Mengsong.",
+    "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:school-story",
+    "pageId": "naka",
+    "sectionKey": "school-story",
+    "label": "Six hours to school, with tea to trade",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhútǒng chá",
+        "gloss": "bamboo tube tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka schoolchildren and their tea, told in 2018.",
+    "text": "Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.\n\nWhen Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.\n\nAt bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.\n\nIn 2003 the tea from their village sold for more than Banzhang's.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:seed-why",
+    "pageId": "naka",
+    "sectionKey": "seed-why",
+    "label": "Why no two trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:trees",
+    "pageId": "naka",
+    "sectionKey": "trees",
+    "label": "Small leaves on rocky ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The tea trees of Naka.",
+    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "naka:where-it-is",
+    "pageId": "naka",
+    "sectionKey": "where-it-is",
+    "label": "A Lahu village on Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "那卡",
+        "pinyin": "Naka",
+        "gloss": "a Chinese spelling of a Lahu name"
+      },
+      {
+        "original": "腊卡",
+        "pinyin": "Laka",
+        "gloss": "another spelling of the same village"
+      },
+      {
+        "original": "大曼吕",
+        "pinyin": "Da Manlü",
+        "gloss": "the village that administers Naka"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, name and soil of Naka.",
+    "text": "Naka is a Lahu village on the Mengsong mountains in the north of Menghai County, about five kilometres from Da Manlü, the village that administers it. Its name is a Lahu word written in Chinese by sound, which is why it also appears as Laka. The old tea grows at about 1740 metres, on well drained yellow sandy soil.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "nangang-district-taipei:coal-and-after",
+    "pageId": "nangang-district-taipei",
+    "sectionKey": "coal-and-after",
+    "label": "Coal took the gardens",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nangang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "包種",
+        "pinyin": "bao zhong",
+        "gloss": "the wrapped kind, a lightly oxidised striped oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and survival of Nangang tea",
+    "text": "Nangang's tea did not last as a large trade. Late in Japanese rule it faded as coal mining and brickmaking boomed, with the mines in Dakeng and Jiuzhuang, the very ground the bushes had started on. Later industry and the city took more. What stayed is small: striped Baozhong, still skilfully made here when most districts went over to balled leaf, and a tea demonstration house in Jiuzhuang.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-nangang"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "nangang-district-taipei:first-bushes",
     "pageId": "nangang-district-taipei",
     "sectionKey": "first-bushes",
@@ -710,241 +945,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2020-07-p03",
       "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ninghong:chest-story",
-    "pageId": "ninghong",
-    "sectionKey": "chest-story",
-    "label": "Nobody opens a chest yet",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宁红不到庄，茶叶不开箱",
-        "pinyin": "níng hóng bù dào zhuāng, cháyè bù kāi xiāng",
-        "gloss": "until the Ninghong is here, no chest is opened"
-      },
-      {
-        "original": "龙须茶",
-        "pinyin": "lóng xū chá",
-        "gloss": "dragon’s beard tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There was a saying in the tea ports: until the Ninghong is here, no chest is opened.\n\nIt goes back to Mo Xuemin, one of four brothers in the trade. He was small and thin and walked with a limp, and he was a great talker. In the 1930s they made a tea called dragon’s beard, long strands of leaf tied into a little bundle with colored thread. They put five of them, or twenty four, on top of the tea in every chest, so it was the first thing a buyer saw.\n\nIn Hong Kong the teas of the other provinces would be there for days already. The buyers waited, and the chests stayed closed, until his came in.",
-    "sourceIds": [
-      "xunyang-evening-xiushui-2013"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ninghong:definition",
-    "pageId": "ninghong",
-    "sectionKey": "definition",
-    "label": "What Ninghong is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宁红",
-        "pinyin": "níng hóng",
-        "gloss": "Ning red"
-      },
-      {
-        "original": "修水",
-        "pinyin": "xiūshuǐ",
-        "gloss": "Xiushui"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The old red tea of Jiangxi, from the mountains of Xiushui in the north-west of the province. The county used to be called Ningzhou, so this is Ning red. It was being made in the first half of the nineteenth century, before Keemun and long before Dian Hong.\n\nThe leaf is thin, tight and dark with a red shine. It is a gentle tea, sweet and round.",
-    "sourceIds": [
-      "netease-ninghong-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ninghong:prince-story",
-    "pageId": "ninghong",
-    "sectionKey": "prince-story",
-    "label": "The firewood seller and the prince",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "jiangxi",
-        "xiushui"
-      ],
-      "name_any": [
-        "ninghong",
-        "ning hong",
-        "xiushui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "罗坤化",
-        "pinyin": "luó kūnhuà",
-        "gloss": "Luo Kunhua"
-      },
-      {
-        "original": "太子茶",
-        "pinyin": "tàizǐ chá",
-        "gloss": "the prince’s tea"
-      },
-      {
-        "original": "茶盖中华，价高天下",
-        "pinyin": "chá gài zhōnghuá, jià gāo tiānxià",
-        "gloss": "the words on the board"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Luo Kunhua was born poor in 1845, in the hills of Xiushui. As a boy he worked for other people and sold firewood. At thirty he went to learn tea from a merchant from Guangdong, who was soon letting him help run the place. After forty he opened his own.\n\nIn 1891 he sent a hundred chests of his best down the river to Hankou, where the Russians bought their tea. The crown prince of Russia happened to be in town. He was twenty two, on a long tour of Asia, and three years later he would be Nicholas II, the last tsar.\n\nThey say he drank Luo’s tea and had a board made for him with gold letters. It said that this tea stood above all others in China and was worth more than any under heaven. After that the Russians paid a hundred taels of silver a chest. The usual price was fifty.\n\nThe prince really was in Hankou that April. The board is Xiushui’s own story. But people still call it the prince’s tea.",
-    "sourceIds": [
-      "xunyang-evening-xiushui-2013"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nishio-city-aichi:matcha",
-    "pageId": "nishio-city-aichi",
-    "sectionKey": "matcha",
-    "label": "A matcha town",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nishio"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西尾の抹茶",
-        "pinyin": "Nishio no matcha",
-        "gloss": "Nishio matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nishio matcha",
-    "text": "Nishio is one of the old names in Japanese matcha, beside Uji. The work here is specialised: bushes are shaded, the leaf is steamed and dried flat into tencha, stems and veins are taken out, and the flakes are ground slowly between granite stones. Uji has the longer history. Nishio built its name on doing this one thing, and it did so before the recent rush for matcha turned Kagoshima into the largest grower of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-en-nishio-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nishio-city-aichi:tencha-why",
-    "pageId": "nishio-city-aichi",
-    "sectionKey": "tencha-why",
-    "label": "Why the leaf is left flat",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nishio"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "flat shaded leaf for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tencha processing generally",
-    "text": "Sencha is rolled hard to break the cells, so that the juices come to the surface and the leaf gives up its flavour quickly to water. Tencha skips all of that. It is going to be milled and the whole leaf drunk, so nothing needs to be pressed out in advance. After steaming, the leaves are blown upward in the air, which cools them and parts any that have folded or stuck together, and then they dry open and flat. The stems and tougher veins can then be separated from the thin blade, and only the blade goes to the stone.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nishio-city-aichi:where-it-is",
-    "pageId": "nishio-city-aichi",
-    "sectionKey": "where-it-is",
-    "label": "Where Nishio is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nishio"
-      ]
-    },
-    "terms": [
-      {
-        "original": "矢作川",
-        "pinyin": "Yahagi-gawa",
-        "gloss": "the Yahagi river"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nishio city",
-    "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
-    "sourceIds": [
-      "wikipedia-en-nishio-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "northern-vietnam-highlands:beside-yunnan",
-    "pageId": "northern-vietnam-highlands",
-    "sectionKey": "beside-yunnan",
-    "label": "Why it is set beside Yunnan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "northern vietnam highlands"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
-    "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
     ],
     "reviewState": "approved"
   }

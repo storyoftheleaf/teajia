@@ -1693,12 +1693,31 @@
       "parent": "qimen"
     },
     {
+      "id": "lychee-red",
+      "label": "Lychee red",
+      "kind": "tea_type",
+      "cn": "荔枝紅茶",
+      "leaf": "red",
+      "parent": "red",
+      "madeIn": [
+        "guangdong"
+      ]
+    },
+    {
       "id": "mae-salong-chiang-rai",
       "label": "Mae Salong",
       "kind": "tea_area",
       "cn": "美斯乐",
       "leaf": "oolong-rolled",
       "parent": "chiang-rai-province"
+    },
+    {
+      "id": "magnolia-scented",
+      "label": "Magnolia scented tea",
+      "kind": "leaf_grade",
+      "cn": "白蘭花茶",
+      "leaf": "green",
+      "open": "any"
     },
     {
       "id": "mahei",
@@ -2363,6 +2382,17 @@
       "kindOf": "sheng"
     },
     {
+      "id": "rose-red",
+      "label": "Rose red",
+      "kind": "tea_type",
+      "cn": "玫瑰紅茶",
+      "leaf": "red",
+      "parent": "red",
+      "madeIn": [
+        "guangdong"
+      ]
+    },
+    {
       "id": "rou-gui",
       "label": "Rou Gui",
       "kind": "cultivar",
@@ -2719,6 +2749,13 @@
       "cn": "高千穂",
       "leaf": "green",
       "growsIn": "miyazaki-prefecture"
+    },
+    {
+      "id": "tangerine-peel",
+      "label": "Tangerine peel",
+      "kind": "leaf_grade",
+      "cn": "陳皮",
+      "open": "any"
     },
     {
       "id": "tanyang-gongfu",
@@ -3429,6 +3466,14 @@
       "cn": "竹東",
       "leaf": "oolong-tippy",
       "parent": "hsinchu"
+    },
+    {
+      "id": "zhulan-scented",
+      "label": "Zhulan scented tea",
+      "kind": "leaf_grade",
+      "cn": "珠蘭花茶",
+      "leaf": "green",
+      "open": "any"
     },
     {
       "id": "zi-juan",

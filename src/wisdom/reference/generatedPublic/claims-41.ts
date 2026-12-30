@@ -3,6 +3,334 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "red:whole-and-broken",
+    "pageId": "red",
+    "sectionKey": "whole-and-broken",
+    "label": "Whole leaf and broken leaf",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red"
+    },
+    "terms": [
+      {
+        "original": "工夫红茶",
+        "pinyin": "gōng fu hóng chá",
+        "gloss": "gongfu red tea"
+      },
+      {
+        "original": "红碎茶",
+        "pinyin": "hóng suì chá",
+        "gloss": "broken red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Red tea is made in two families. Whole-leaf strip tea, called gongfu in Chinese and orthodox in English, is rolled with care and is the choice for slow, attentive brewing. Broken-leaf tea, cut or crushed, gives its colour and strength fast, which is why it fills tea bags and suits milk tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rose-red:definition",
+    "pageId": "rose-red",
+    "sectionKey": "definition",
+    "label": "Red tea and fresh roses",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "rose red",
+        "rose black",
+        "meigui hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "玫瑰紅茶",
+        "pinyin": "méiguī hóngchá",
+        "gloss": "rose red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Fresh rose petals are mixed into finished red tea, left to give it their scent and taken out again. Then the tea is dried once more. The liquor is red and mild and smells strongly of roses. The one from Guangdong was worked out in the 1950s, and it went to Hong Kong and Macau and to Southeast Asia. Zhejiang scents its Jiu Qu Hong Mei the same way, and Fujian does it with green tea.",
+    "sourceIds": [
+      "sohu-tea-terms-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rose-red:linger-story",
+    "pageId": "rose-red",
+    "sectionKey": "linger-story",
+    "label": "The flower that keeps you hanging about",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "rose red",
+        "rose black",
+        "meigui hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "徘徊花",
+        "pinyin": "páihuái huā",
+        "gloss": "the flower that keeps you hanging about"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the Song dynasty people in the palace mixed these flowers with musk and camphor to make scent bags. The scent hung about and wouldn’t go. So they called the flower paihuai, which is what you do when you walk up and down and can’t make yourself leave.\n\nPeople were already putting it in tea by the Ming. Pick the flower half open, says the recipe. A layer of flowers, a layer of tea, a layer of flowers. Steam it over water and dry it by the fire.",
+    "sourceIds": [
+      "sohu-suzhou-rose-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rose-red:snob-story",
+    "pageId": "rose-red",
+    "sectionKey": "snob-story",
+    "label": "A flower for eating, not for wearing",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "rose red",
+        "rose black",
+        "meigui hong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "玫瑰",
+        "pinyin": "méiguī",
+        "gloss": "the scented rose, Rosa rugosa"
+      },
+      {
+        "original": "文震亨",
+        "pinyin": "wén zhènhēng",
+        "gloss": "Wen Zhenheng"
+      },
+      {
+        "original": "李漁",
+        "pinyin": "lǐ yú",
+        "gloss": "Li Yu"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The rose that goes into rose red tea isn’t the one you buy in a flower shop. It’s called meigui, a low bush covered in thorns, with a purplish red flower that is out once a year. It isn’t much to look at, but the smell is very strong.\n\nIn the 1600s not every gentleman approved of it. Wen Zhenheng of Suzhou wrote that its thorny stalks were not elegant and its color was a little vulgar. Put it in food, he said. Don’t wear it. He did admit that people near Suzhou grew it by the field and made a great deal of money.\n\nAnother writer, Li Yu, had a better idea. Its color is too loud, he said, so press it under your bun and don’t let the whole flower show. That way only someone who comes very close will know it’s there.",
+    "sourceIds": [
+      "sohu-suzhou-rose-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui-xiang:definition",
+    "pageId": "rou-gui-xiang",
+    "sectionKey": "definition",
+    "label": "The cinnamon scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui-xiang"
+    },
+    "terms": [
+      {
+        "original": "肉桂香",
+        "pinyin": "rou gui xiang",
+        "gloss": "cinnamon fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and how it differs from Wuyi Rou Gui",
+    "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui-xiang:dna-why",
+    "pageId": "rou-gui-xiang",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:aroma-why",
+    "pageId": "rou-gui",
+    "sectionKey": "aroma-why",
+    "label": "Where the cinnamon comes from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Aroma chemistry of the cultivar",
+    "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
+    "sourceIds": [
+      "deng-rougui-2026",
+      "wu-rougui-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:definition",
+    "pageId": "rou-gui",
+    "sectionKey": "definition",
+    "label": "A Wuyi bush named for a spice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and place among Wuyi teas",
+    "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
+    "sourceIds": [
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:history",
+    "pageId": "rou-gui",
+    "sectionKey": "history",
+    "label": "From one rock to the whole mountain",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "慧苑",
+        "pinyin": "Huìyuàn",
+        "gloss": "Huiyuan, a rock and temple site"
+      },
+      {
+        "original": "马枕峰",
+        "pinyin": "Mǎzhěn Fēng",
+        "gloss": "Mazhen Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin and spread",
+    "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
+    "sourceIds": [
+      "global-tea-hut-2013-09-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:lookalikes",
+    "pageId": "rou-gui",
+    "sectionKey": "lookalikes",
+    "label": "Not to be confused with",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "肉桂香",
+        "pinyin": "ròu guì xiāng",
+        "gloss": "cinnamon fragrance, a Dancong"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Confusable names",
+    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:notice",
+    "pageId": "rou-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General impressions across teas of the cultivar",
+    "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "rou-gui:parentage",
     "pageId": "rou-gui",
     "sectionKey": "parentage",
@@ -634,312 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
     "sourceIds": [
       "china-coop-san-he-baskets"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "san-he-liu-bao:cold-water-piling",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "cold-water-piling",
-    "label": "Water and the Wuzhou pile",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory’s documented processing history.",
-    "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
-    "sourceIds": [
-      "mofcom-three-cranes"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "san-he-liu-bao:export-buyers",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "export-buyers",
-    "label": "What buyers wanted from the leaf",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Cangwu County export trade in 1959.",
-    "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
-    "sourceIds": [
-      "guangxi-archives-liubao"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "san-he-liu-bao:three-cranes",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "three-cranes",
-    "label": "The three cranes",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
-    "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
-    "sourceIds": [
-      "mofcom-three-cranes"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sanjiang:buyang-story",
-    "pageId": "sanjiang",
-    "sectionKey": "buyang-story",
-    "label": "The village no one would marry into",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "sanjiang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布央",
-        "pinyin": "bùyāng",
-        "gloss": "Buyang"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the 1970s there was a song about Buyang. If you have a daughter, it went, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare. No money, no grain, and in the end you go begging somewhere else.\n\nIn 1988 a person in Buyang lived on about 150 yuan a year. By then the village had begun to cut a road, clear the waste ground and plant tea. Thirty years later it was more than 15,000 yuan a head, and there were about 250 hectares of tea where the bare slopes had been.\n\nThe children of the first planters opened the gardens to visitors, and nearly a third of the village put money into guesthouses. Now people pay to come and see Buyang when the clouds lie below it in the morning.",
-    "sourceIds": [
-      "peoples-daily-buyang-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sanjiang:oil-tea-home",
-    "pageId": "sanjiang",
-    "sectionKey": "oil-tea-home",
-    "label": "What Sanjiang drinks at home",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "sanjiang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sanjiang:where-it-is",
-    "pageId": "sanjiang",
-    "sectionKey": "where-it-is",
-    "label": "Where Sanjiang is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "sanjiang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三江",
-        "pinyin": "sānjiāng",
-        "gloss": "three rivers"
-      },
-      {
-        "original": "侗",
-        "pinyin": "dòng",
-        "gloss": "the Dong people"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Sanjiang means three rivers. It is a Dong county in the far north of Guangxi, where it meets Hunan and Guizhou, a place of wooden villages, drum towers and covered bridges built without nails.\n\nWinter is short, and the tea wakes up early. In some years the first green tea is ready in February, a week or more ahead of the famous gardens further north, and that is what Sanjiang sells: the first taste of spring. It is small, green and brisk.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "se-zhong:definition",
-    "pageId": "se-zhong",
-    "sectionKey": "definition",
-    "label": "Everything that isn’t Tie Guan Yin",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi",
-        "fujian"
-      ],
-      "name_any": [
-        "se zhong",
-        "sezhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "色种",
-        "pinyin": "sè zhǒng",
-        "gloss": "assorted kinds"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Se zhong means something like assorted kinds. In the 1950s the tea trade sorted the oolong of Anxi into three heaps. One was Tie Guan Yin. One was Oolong, from the bush of that name. Everything else went into the third, and that was Se Zhong. There are more than fifty kinds of bush in Anxi, so it was a big heap.\n\nThe best known are Ben Shan, Mao Xie, Huang Jin Gui and Mei Zhan. A tea sold as Se Zhong is usually a blend. It is rolled into tight balls like Tie Guan Yin, and most of it is lighter.",
-    "sourceIds": [
-      "jianshu-se-zhong-2020",
-      "netease-anxi-four-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "se-zhong:in-its-place",
-    "pageId": "se-zhong",
-    "sectionKey": "in-its-place",
-    "label": "Sold under a better name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi",
-        "fujian"
-      ],
-      "name_any": [
-        "se zhong",
-        "sezhong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
-    "sourceIds": [
-      "jianshu-se-zhong-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "se-zhong:singapore-story",
-    "pageId": "se-zhong",
-    "sectionKey": "singapore-story",
-    "label": "The tea the overseas Chinese drank",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi",
-        "fujian"
-      ],
-      "name_any": [
-        "se zhong",
-        "sezhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白新春",
-        "pinyin": "bái xīnchūn",
-        "gloss": "Pek Sin Choon"
-      },
-      {
-        "original": "侨销茶",
-        "pinyin": "qiáo xiāo chá",
-        "gloss": "tea for the Chinese overseas"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
-    "sourceIds": [
-      "mindu-overseas-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sencha:definition",
-    "pageId": "sencha",
-    "sectionKey": "definition",
-    "label": "What sencha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "sencha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "煎茶",
-        "pinyin": "sencha",
-        "gloss": "simmered or infused tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "name, process family, share of production, difference from matcha and gyokuro",
-    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-sencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sencha:history",
-    "pageId": "sencha",
-    "sectionKey": "history",
-    "label": "A way of rolling from 1738",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "sencha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "Uji tea maker credited with the method"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of the rolling method and mechanisation",
-    "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
     ],
     "reviewState": "approved"
   }

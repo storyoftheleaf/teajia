@@ -10532,6 +10532,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "lychee-red",
+      "slug": "lychee-red",
+      "kind": "tea_type",
+      "label": "Lychee red",
+      "nativeName": "荔枝紅茶",
+      "parentId": "red",
+      "madeIn": [
+        "guangdong"
+      ],
+      "leaf": "red",
+      "sourceIds": [
+        "sina-lychee-tea-siyi-2015"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Dried with the shells",
+          "text": "Lychee red is red tea that has been dried with lychee shells. The fruit is taken out for something else. The shells, still wet with juice, go in with the leaf over a low fire, and when it’s dry somebody picks them all out again. What stays is a thick, sweet lychee smell and no sugar.\n\nIt’s a lot of work. Lately some makers just add lychee flavoring instead, which is quicker.",
+          "sourceIds": [
+            "sina-lychee-tea-siyi-2015"
+          ]
+        },
+        {
+          "key": "empress-story",
+          "label": "The empress who never drank it",
+          "text": "Yang Guifei was the great love of a Tang emperor, and she loved lychees. A lychee turns color in one day and loses its taste in three, so riders galloped them to the capital for her.\n\nLychee red is red tea dried with lychee shells, and sellers like to say that it began with her. In one story the fruit came north by boat along the Grand Canal with the tribute tea on board. Somebody dried them together, and she loved it. In another, broken tea and lychee shells got hot together in the hold, the boatmen drank it, and that was the first lychee tea.\n\nA collector of old tea took both of them apart. Her lychees most likely came from Sichuan, on horseback, and no canal goes there. Red tea wasn’t made for another nine hundred years or so.\n\nThe earliest sign of it that he gives is a newspaper of 1929, with a Hong Kong tea shop selling lychee red. Merchants in the south seem to have made it for foreigners, who like fruit in their tea. The empress came later, to help it sell.",
+          "sourceIds": [
+            "sina-lychee-tea-siyi-2015"
+          ]
+        },
+        {
+          "key": "garden-story",
+          "label": "Two hundred and twenty lychees",
+          "text": "A thousand years after her, an emperor in Beijing still couldn’t get a fresh lychee. So they sent him the trees.\n\nIn Fujian, when the lychees flowered, whole trees were dug up, put in tubs and loaded on boats. It took about forty days to get to Beijing, and by then the fruit was ripe, if there was any.\n\nThe palace kept count. In the summer of 1760 fifty-eight trees arrived. They had two hundred and twenty lychees on them between them, and some of those never ripened. Some were set in front of the Buddha. The emperor’s mother got two or three. Most of his consorts and the princes got one each.\n\nOne of those went to a lady who had been in the palace for only four months. She wasn’t of a rank to expect it. He must have liked her very much.",
+          "sourceIds": [
+            "sina-lychee-tea-siyi-2015"
+          ]
+        }
+      ]
+    },
+    {
       "id": "mae-salong-chiang-rai",
       "slug": "mae-salong-chiang-rai",
       "kind": "tea_area",
@@ -10567,6 +10608,56 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "wikipedia-doi-mae-salong",
             "wikipedia-santikhiri"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "magnolia-scented",
+      "slug": "magnolia-scented",
+      "kind": "leaf_grade",
+      "label": "Magnolia scented tea",
+      "nativeName": "白蘭花茶",
+      "classOf": "any",
+      "leaf": "green",
+      "sourceIds": [
+        "paper-shen-jialu-flowers-2021",
+        "sohu-tea-terms-2023",
+        "sohu-tiger-hill-growers-2019"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The white flower on a button",
+          "text": "Bai lan is a white magnolia with a strong sweet smell. In Suzhou women wore it on a button of their blouse. Tea scented with it is often sold as yulan tea, which is the name of another magnolia. The leaf is mostly green tea of the middle and cheaper sort. China makes a lot of it, and only jasmine tea is made in bigger amounts. The smell is thick and heavy.",
+          "sourceIds": [
+            "sohu-tea-terms-2023",
+            "sohu-tiger-hill-growers-2019"
+          ]
+        },
+        {
+          "key": "minister-story",
+          "label": "The flower growers of Tiger Hill",
+          "text": "Magnolia tea takes its smell from bai lan, a white flower that used to be grown for tea at Tiger Hill in Suzhou. Around 1910 the writer Xu Ke was walking there and got talking to one of the flower growers. His name was Zhu, and he said his family came down from a great official of the Song dynasty.\n\nXu Ke didn’t believe a word of it. But when he got home he looked it up in an old book about the hill, and there it was.\n\nThe official was Zhu Mian. The emperor he served was mad about gardens, and Zhu Mian collected rare plants and strange rocks for him and shipped them north. The story goes that he was put to death for ruining the country, and that his children’s children were shut out, and weren’t allowed to make a living the way other people did.\n\nThey had to live on something. So they grew flowers. Eight hundred years later there was a Zhu at Tiger Hill still doing it. By then the hill’s flowers were going into tea.",
+          "sourceIds": [
+            "paper-shen-jialu-flowers-2021",
+            "sohu-tiger-hill-growers-2019"
+          ]
+        },
+        {
+          "key": "zhulan-lost-story",
+          "label": "The year the pearl orchids didn’t come",
+          "text": "In the autumn of 1947 a Suzhou writer, Fan Yanqiao, went to see the growers. There were some four thousand families of them within a few miles of the hill, and most of the flowers went to the tea shops: jasmine, bitter orange blossom and zhulan.\n\nZhulan was the hard one. An old bush doesn’t flower well, so you needed new ones, and those came from Fujian. In the last few years so little had been getting through that they had almost stopped coming.\n\nSo the growers tried bai lan. It had only ever been something for women to wear. It worked, and it took zhulan’s place.",
+          "sourceIds": [
+            "paper-shen-jialu-flowers-2021"
+          ]
+        },
+        {
+          "key": "sell-story",
+          "label": "Sell flowers now, be beautiful next time",
+          "text": "The growers were up before the sun to pick the bai lan. When it got hot they went on to the jasmine, and they didn’t stop until it was too dark to see. All of it had to be with the buyers while it was still fresh. If there was any left over, the girls took it into the city and sold it in the lanes for pocket money. The growers had a saying: sell flowers in this life and you’ll be beautiful in the next.\n\nIn winter every bush went indoors, into long glass houses. In spring they were all carried out again.\n\nIn the 1980s the city needed the land and the tea works stopped buying. Now a few old women still sell bai lan by the gates of the gardens, threaded on fine wire, in the lid of a lunch box. The flowers mostly come from Guangdong, Fujian and Yunnan. There’s a village called Tea Flower, after the flowers it grew for tea. It hasn’t got any now.",
+          "sourceIds": [
+            "sohu-tiger-hill-growers-2019"
           ]
         }
       ]
@@ -14813,6 +14904,48 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "rose-red",
+      "slug": "rose-red",
+      "kind": "tea_type",
+      "label": "Rose red",
+      "nativeName": "玫瑰紅茶",
+      "parentId": "red",
+      "madeIn": [
+        "guangdong"
+      ],
+      "leaf": "red",
+      "sourceIds": [
+        "sohu-suzhou-rose-2024",
+        "sohu-tea-terms-2023"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea and fresh roses",
+          "text": "Fresh rose petals are mixed into finished red tea, left to give it their scent and taken out again. Then the tea is dried once more. The liquor is red and mild and smells strongly of roses. The one from Guangdong was worked out in the 1950s, and it went to Hong Kong and Macau and to Southeast Asia. Zhejiang scents its Jiu Qu Hong Mei the same way, and Fujian does it with green tea.",
+          "sourceIds": [
+            "sohu-tea-terms-2023"
+          ]
+        },
+        {
+          "key": "snob-story",
+          "label": "A flower for eating, not for wearing",
+          "text": "The rose that goes into rose red tea isn’t the one you buy in a flower shop. It’s called meigui, a low bush covered in thorns, with a purplish red flower that is out once a year. It isn’t much to look at, but the smell is very strong.\n\nIn the 1600s not every gentleman approved of it. Wen Zhenheng of Suzhou wrote that its thorny stalks were not elegant and its color was a little vulgar. Put it in food, he said. Don’t wear it. He did admit that people near Suzhou grew it by the field and made a great deal of money.\n\nAnother writer, Li Yu, had a better idea. Its color is too loud, he said, so press it under your bun and don’t let the whole flower show. That way only someone who comes very close will know it’s there.",
+          "sourceIds": [
+            "sohu-suzhou-rose-2024"
+          ]
+        },
+        {
+          "key": "linger-story",
+          "label": "The flower that keeps you hanging about",
+          "text": "In the Song dynasty people in the palace mixed these flowers with musk and camphor to make scent bags. The scent hung about and wouldn’t go. So they called the flower paihuai, which is what you do when you walk up and down and can’t make yourself leave.\n\nPeople were already putting it in tea by the Ming. Pick the flower half open, says the recipe. A layer of flowers, a layer of tea, a layer of flowers. Steam it over water and dry it by the fire.",
+          "sourceIds": [
+            "sohu-suzhou-rose-2024"
+          ]
+        }
+      ]
+    },
+    {
       "id": "rou-gui",
       "slug": "rou-gui",
       "kind": "cultivar",
@@ -17043,6 +17176,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "A parent of Unkai",
           "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "tangerine-peel",
+      "slug": "tangerine-peel",
+      "kind": "leaf_grade",
+      "label": "Tangerine peel",
+      "nativeName": "陳皮",
+      "classOf": "any",
+      "sourceIds": [
+        "netease-old-peel-2024",
+        "netease-peel-boom-2025",
+        "paper-pan-huajin-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The fruit is what they throw away",
+          "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
+          "sourceIds": [
+            "netease-old-peel-2024",
+            "paper-pan-huajin-2021"
+          ]
+        },
+        {
+          "key": "collapse-story",
+          "label": "From 136,000 to 700",
+          "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
+          "sourceIds": [
+            "paper-pan-huajin-2021"
+          ]
+        },
+        {
+          "key": "house-story",
+          "label": "The house full of peel",
+          "text": "Old Liu has grown mandarins near Xinhui for decades. When he couldn’t sell the peel he kept it. It piled up for ten years in a three-story house in town, about ten tons of it.\n\nIn 2021 everybody suddenly wanted peel. Liu sold what he had, and most of that year’s fruit as well. It was the first big money he had ever made. He and another grower put it into a new orchard, three times as big as the old one.\n\nIn 2024 the new trees bore, and it was a wonderful harvest. It was a wonderful harvest for everyone else too, and the price fell through the floor.\n\nWell, he said, if it doesn’t sell I’ll just keep it, like before.",
+          "sourceIds": [
+            "netease-peel-boom-2025"
+          ]
+        },
+        {
+          "key": "emperor-story",
+          "label": "Peel from the emperor’s day",
+          "text": "A man who writes about the peel trade was sent a picture of some peel said to be from 1753, the time of the Qianlong emperor. The owner wanted to know if it was real. For a joke, he passed it on to somebody who was always asking him for old peel. Back came the answer: how much? I’ll pay well.\n\nLeft to itself, he says, a fruit skin doesn’t last a hundred years. And there can’t be much from the 1990s either, because for years after the trees died there was hardly any fruit. What was kept is in small lots in people’s houses.\n\nThe old medicine firm Chen Li Ji does have a peel said to be a hundred years old. That one was treated with honey and smoke. The story is that it was stored upstairs, over a room where pots of honey were kept boiling day and night. The steam came up through the slatted floor for years and years, and soaked in.",
+          "sourceIds": [
+            "netease-old-peel-2024"
+          ]
         }
       ]
     },
@@ -21611,6 +21792,48 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "zhulan-scented",
+      "slug": "zhulan-scented",
+      "kind": "leaf_grade",
+      "label": "Zhulan scented tea",
+      "nativeName": "珠蘭花茶",
+      "classOf": "any",
+      "leaf": "green",
+      "sourceIds": [
+        "cnr-voice-of-flowers-zhulan-2019",
+        "paper-huizhou-steles-2023",
+        "sohu-zhulan-huizhou-2023"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The flower like a grain of millet",
+          "text": "Zhulan means pearl orchid, but it isn’t an orchid. It’s a small bush with leaves rather like a tea bush’s, and its flowers are yellow and no bigger than grains of millet, strung along a stalk like beads. Put your nose to it and there’s hardly anything. Stand back and you can smell it. The poet Yuan Mei noticed that in the 1700s.\n\nTea scented with it is mostly green tea from the hills around Huangshan in Anhui. The tiny flowers are left in, and in a glass they hang in the water like a bead curtain. It tastes fresh, with a light smell like orchids.",
+          "sourceIds": [
+            "cnr-voice-of-flowers-zhulan-2019",
+            "sohu-zhulan-huizhou-2023"
+          ]
+        },
+        {
+          "key": "stone-story",
+          "label": "A hundred stalks must weigh four ounces",
+          "text": "There’s a stone in a village in Xiuning, in the hills of southern Anhui, dated 1754. It shows you how a tea for the emperor really got made.\n\nThe tea was scented with zhulan, a tiny yellow flower that grows in strings on a stalk. The court wanted some every year. It paid for it, and the officials were meant to buy the flowers from the people who grew them. The clerks had a better way. They gave the money to the village headmen and told them to go and find the flowers.\n\nWhen the headmen came, the clerks got out the scales. A hundred stalks had to weigh four Chinese ounces, they said, about 150 grams, on the treasury’s own scales. If they weighed less, the headman had to make up the difference. For every hundred, a headman ended up paying two or three tenths of an ounce of silver out of his own pocket.\n\nThe tea needed sixty thousand stalks a year at most. The clerks said they were running short, and called for another eighty thousand on top, so that people would have to buy their way out.\n\nHow could these poor men stand it? the stone asks. Then it forbids the whole thing.",
+          "sourceIds": [
+            "paper-huizhou-steles-2023"
+          ]
+        },
+        {
+          "key": "home-story",
+          "label": "What he brought home",
+          "text": "People in She county say that the flower came to them in an official’s luggage. A man had a post in Fujian. He lost it, or he left it, and went home, and he took some zhulan bushes with him because they were pretty. For a while they were just something nice to have about the place. Then somebody tried them with tea.\n\nSome say he was a Mr. Xiao from the village of Lincun, and some say a Mr. Jiang. Most tellings put it in the 1700s or the 1800s. But the stone with the flower clerks on it was cut in 1754, and by then there was enough zhulan about to pick sixty thousand stalks a year, so the flower may well have come earlier than people remember.\n\nMost of the tea went to the north of China, and some of it as far as Mongolia and Russia.",
+          "sourceIds": [
+            "paper-huizhou-steles-2023",
+            "sohu-zhulan-huizhou-2023"
+          ]
+        }
+      ]
+    },
+    {
       "id": "zi-juan",
       "slug": "zi-juan",
       "kind": "cultivar",
@@ -22142,6 +22365,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Li X and others",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12841396/"
+    },
+    {
+      "sourceId": "cnr-voice-of-flowers-zhulan-2019",
+      "publisher": "China National Radio, on Sohu",
+      "publisherRoleLabel": "Radio essay",
+      "title": "The voice of flowers: zhulan",
+      "author": "",
+      "publishedDate": "2019-06-09",
+      "url": "https://www.sohu.com/a/319403293_162281"
     },
     {
       "sourceId": "cns-malaysia-liubao-trade",
@@ -25051,6 +25283,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
     },
     {
+      "sourceId": "netease-old-peel-2024",
+      "publisher": "Xinhui peel research notes, on NetEase",
+      "publisherRoleLabel": "Trade research notes",
+      "title": "Old peel: the story is often better than the peel",
+      "author": "",
+      "publishedDate": "2024-09-15",
+      "url": "https://m.163.com/dy/article/JC4QIS2G0528W24I.html"
+    },
+    {
       "sourceId": "netease-old-rock-tea-2025",
       "publisher": "Shenzhou Chayun, on NetEase",
       "publisherRoleLabel": "Specialist editorial",
@@ -25058,6 +25299,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2025-10-10",
       "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
+    },
+    {
+      "sourceId": "netease-peel-boom-2025",
+      "publisher": "Xinhui peel research notes, on NetEase",
+      "publisherRoleLabel": "Trade research notes",
+      "title": "Those who put their money into peel, have they made any?",
+      "author": "",
+      "publishedDate": "2025-01-12",
+      "url": "https://m.163.com/dy/article/JLN8TKF30528W24I.html"
     },
     {
       "sourceId": "netease-pingyang-2022",
@@ -25249,6 +25499,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://m.thepaper.cn/newsDetail_forward_3273848"
     },
     {
+      "sourceId": "paper-huizhou-steles-2023",
+      "publisher": "Shanghai Review of Books, The Paper",
+      "publisherRoleLabel": "History essay",
+      "title": "History cut into stone: the steles of Huizhou",
+      "author": "Wang Zhenzhong",
+      "publishedDate": "2023",
+      "url": "https://www.thepaper.cn/newsDetail_forward_21777080"
+    },
+    {
       "sourceId": "paper-laoshan-spring-2020",
       "publisher": "Laoshan district news, on The Paper",
       "publisherRoleLabel": "News feature",
@@ -25283,6 +25542,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024",
       "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+    },
+    {
+      "sourceId": "paper-pan-huajin-2021",
+      "publisher": "Xinhui district news, on The Paper",
+      "publisherRoleLabel": "Profile",
+      "title": "The tangerine peel man",
+      "author": "",
+      "publishedDate": "2021-12-28",
+      "url": "https://m.thepaper.cn/baijiahao_16049762"
+    },
+    {
+      "sourceId": "paper-shen-jialu-flowers-2021",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Essay",
+      "title": "Flowers and tea lean on each other",
+      "author": "Shen Jialu",
+      "publishedDate": "2021-09-25",
+      "url": "https://www.thepaper.cn/newsDetail_forward_14657226"
     },
     {
       "sourceId": "paper-tongmu-park-2019",
@@ -25886,6 +26163,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2018-10-09",
       "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
+    },
+    {
+      "sourceId": "sina-lychee-tea-siyi-2015",
+      "publisher": "Siyi Tea House blog, on Sina",
+      "publisherRoleLabel": "Tea history essay",
+      "title": "Fruit and tea: a few things about lychee red",
+      "author": "",
+      "publishedDate": "2015-05-18",
+      "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vpav.html"
     },
     {
       "sourceId": "sina-mansong-tears-2017",
@@ -26518,6 +26804,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/209016070_100075945"
     },
     {
+      "sourceId": "sohu-suzhou-rose-2024",
+      "publisher": "Museum of Wu, on Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Suzhou’s rose story",
+      "author": "Ban Yuan Jun",
+      "publishedDate": "2024-10-14",
+      "url": "https://m.sohu.com/a/816323772_121276577/"
+    },
+    {
       "sourceId": "sohu-tea-notes-bingdao-2023",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -26525,6 +26820,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2023-06-09",
       "url": "https://www.sohu.com/a/683692175_121123898"
+    },
+    {
+      "sourceId": "sohu-tea-terms-2023",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea reference list",
+      "title": "Tea knowledge: a list of teas",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://www.sohu.com/a/675502284_120818171"
     },
     {
       "sourceId": "sohu-ten-yellow-teas-2020",
@@ -26552,6 +26856,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2020-10-18",
       "url": "https://www.sohu.com/a/425496692_120064958"
+    },
+    {
+      "sourceId": "sohu-tiger-hill-growers-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "The flower growers of Tiger Hill who disappeared",
+      "author": "Liang Guoxiao",
+      "publishedDate": "2019-04-19",
+      "url": "https://www.sohu.com/a/308986803_799644"
     },
     {
       "sourceId": "sohu-tuo-caravan-2020",
@@ -26687,6 +27000,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2018-04-16",
       "url": "https://www.sohu.com/a/228380558_99926623"
+    },
+    {
+      "sourceId": "sohu-zhulan-huizhou-2023",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Tea in China: zhulan",
+      "author": "",
+      "publishedDate": "2023-03-31",
+      "url": "https://www.sohu.com/a/661500200_121124406"
     },
     {
       "sourceId": "song-zhong-legend",

@@ -437,6 +437,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12841396/"
   },
   {
+    "sourceId": "cnr-voice-of-flowers-zhulan-2019",
+    "publisher": "China National Radio, on Sohu",
+    "publisherRoleLabel": "Radio essay",
+    "title": "The voice of flowers: zhulan",
+    "author": "",
+    "publishedDate": "2019-06-09",
+    "url": "https://www.sohu.com/a/319403293_162281"
+  },
+  {
     "sourceId": "cns-malaysia-liubao-trade",
     "publisher": "China News Service",
     "publisherRoleLabel": "Interview with Lin Hengyi",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Gao Da-Fang et al.",
     "publishedDate": "2008",
     "url": "https://europepmc.org/article/MED/18636681"
-  },
-  {
-    "sourceId": "ge-2016",
-    "publisher": "BMC Genomics",
-    "publisherRoleLabel": "Original research",
-    "title": "Comparative genomic and transcriptomic analyses of the Fuzhuan brick tea-fermentation fungus Aspergillus cristatus",
-    "author": "Ge Y",
-    "publishedDate": "2016-06",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4895823/"
   }
 ];

@@ -411,6 +411,45 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "lychee-red",
+    "slug": "lychee-red",
+    "kind": "tea_type",
+    "label": "Lychee red",
+    "visibility": "public",
+    "nativeName": "荔枝紅茶",
+    "parentId": "red",
+    "madeIn": [
+      "guangdong"
+    ],
+    "leaf": "red",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Dried with the shells",
+        "sourceIds": [
+          "sina-lychee-tea-siyi-2015"
+        ]
+      },
+      {
+        "key": "empress-story",
+        "label": "The empress who never drank it",
+        "sourceIds": [
+          "sina-lychee-tea-siyi-2015"
+        ]
+      },
+      {
+        "key": "garden-story",
+        "label": "Two hundred and twenty lychees",
+        "sourceIds": [
+          "sina-lychee-tea-siyi-2015"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mae-salong-chiang-rai",
     "slug": "mae-salong-chiang-rai",
     "kind": "tea_area",
@@ -444,6 +483,53 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-doi-mae-salong",
           "wikipedia-santikhiri"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "magnolia-scented",
+    "slug": "magnolia-scented",
+    "kind": "leaf_grade",
+    "label": "Magnolia scented tea",
+    "visibility": "public",
+    "nativeName": "白蘭花茶",
+    "classOf": "any",
+    "leaf": "green",
+    "sourceIds": [
+      "paper-shen-jialu-flowers-2021",
+      "sohu-tea-terms-2023",
+      "sohu-tiger-hill-growers-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The white flower on a button",
+        "sourceIds": [
+          "sohu-tea-terms-2023",
+          "sohu-tiger-hill-growers-2019"
+        ]
+      },
+      {
+        "key": "minister-story",
+        "label": "The flower growers of Tiger Hill",
+        "sourceIds": [
+          "paper-shen-jialu-flowers-2021",
+          "sohu-tiger-hill-growers-2019"
+        ]
+      },
+      {
+        "key": "zhulan-lost-story",
+        "label": "The year the pearl orchids didn’t come",
+        "sourceIds": [
+          "paper-shen-jialu-flowers-2021"
+        ]
+      },
+      {
+        "key": "sell-story",
+        "label": "Sell flowers now, be beautiful next time",
+        "sourceIds": [
+          "sohu-tiger-hill-growers-2019"
         ]
       }
     ]
@@ -878,102 +964,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mei-zhan",
-    "slug": "mei-zhan",
-    "kind": "cultivar",
-    "label": "Mei Zhan",
-    "visibility": "public",
-    "nativeName": "梅占",
-    "growsIn": "anxi",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "he-suitability-2022",
-      "lin-meizhan-2022",
-      "ou-meizhan-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush, many teas",
-        "sourceIds": [
-          "he-suitability-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name read off a doorway",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Upright, with long joints",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Where it shows up",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "lin-meizhan-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A scent that follows the bush",
-        "sourceIds": [
-          "he-suitability-2022",
-          "ou-meizhan-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "ou-meizhan-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "meiryoku",
-    "slug": "meiryoku",
-    "kind": "cultivar",
-    "label": "Meiryoku",
-    "visibility": "public",
-    "nativeName": "めいりょく",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Meiryoku is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "What growers see in it",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father who may not be the one on record",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
       }
     ]
   }

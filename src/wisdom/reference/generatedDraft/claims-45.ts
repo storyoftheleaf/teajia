@@ -609,6 +609,158 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "lychee-red:definition",
+    "pageId": "lychee-red",
+    "sectionKey": "definition",
+    "label": "Dried with the shells",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "lychee",
+        "lizhi",
+        "li zhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "荔枝紅茶",
+        "pinyin": "lìzhī hóngchá",
+        "gloss": "lychee red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lychee red is red tea that has been dried with lychee shells. The fruit is taken out for something else. The shells, still wet with juice, go in with the leaf over a low fire, and when it’s dry somebody picks them all out again. What stays is a thick, sweet lychee smell and no sugar.\n\nIt’s a lot of work. Lately some makers just add lychee flavoring instead, which is quicker.",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Lychee red is red tea that has been dried with lychee shells. The fruit is taken out for something else. The shells, still wet with juice, go in with the leaf over a low fire, and when it’s dry somebody picks them all out again. What stays is a thick, sweet lychee smell and no sugar.\n\nIt’s a lot of work. Lately some makers just add lychee flavoring instead, which is quicker.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-8FDD3562775DA2954DDFA2E1",
+          "EVIDENCE-FD381CDE88360D571D5E88B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lychee-red:empress-story",
+    "pageId": "lychee-red",
+    "sectionKey": "empress-story",
+    "label": "The empress who never drank it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "lychee",
+        "lizhi",
+        "li zhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "楊貴妃",
+        "pinyin": "yáng guìfēi",
+        "gloss": "Yang Guifei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Yang Guifei was the great love of a Tang emperor, and she loved lychees. A lychee turns color in one day and loses its taste in three, so riders galloped them to the capital for her.\n\nLychee red is red tea dried with lychee shells, and sellers like to say that it began with her. In one story the fruit came north by boat along the Grand Canal with the tribute tea on board. Somebody dried them together, and she loved it. In another, broken tea and lychee shells got hot together in the hold, the boatmen drank it, and that was the first lychee tea.\n\nA collector of old tea took both of them apart. Her lychees most likely came from Sichuan, on horseback, and no canal goes there. Red tea wasn’t made for another nine hundred years or so.\n\nThe earliest sign of it that he gives is a newspaper of 1929, with a Hong Kong tea shop selling lychee red. Merchants in the south seem to have made it for foreigners, who like fruit in their tea. The empress came later, to help it sell.",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Yang Guifei was the great love of a Tang emperor, and she loved lychees. A lychee turns color in one day and loses its taste in three, so riders galloped them to the capital for her.\n\nLychee red is red tea dried with lychee shells, and sellers like to say that it began with her. In one story the fruit came north by boat along the Grand Canal with the tribute tea on board. Somebody dried them together, and she loved it. In another, broken tea and lychee shells got hot together in the hold, the boatmen drank it, and that was the first lychee tea.\n\nA collector of old tea took both of them apart. Her lychees most likely came from Sichuan, on horseback, and no canal goes there. Red tea wasn’t made for another nine hundred years or so.\n\nThe earliest sign of it that he gives is a newspaper of 1929, with a Hong Kong tea shop selling lychee red. Merchants in the south seem to have made it for foreigners, who like fruit in their tea. The empress came later, to help it sell.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-D9A61CFD57C1892D66051546",
+          "EVIDENCE-A02CF79E4F95F26F85C2E78B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lychee-red:garden-story",
+    "pageId": "lychee-red",
+    "sectionKey": "garden-story",
+    "label": "Two hundred and twenty lychees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "lychee",
+        "lizhi",
+        "li zhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乾隆",
+        "pinyin": "qiánlóng",
+        "gloss": "the Qianlong emperor"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A thousand years after her, an emperor in Beijing still couldn’t get a fresh lychee. So they sent him the trees.\n\nIn Fujian, when the lychees flowered, whole trees were dug up, put in tubs and loaded on boats. It took about forty days to get to Beijing, and by then the fruit was ripe, if there was any.\n\nThe palace kept count. In the summer of 1760 fifty-eight trees arrived. They had two hundred and twenty lychees on them between them, and some of those never ripened. Some were set in front of the Buddha. The emperor’s mother got two or three. Most of his consorts and the princes got one each.\n\nOne of those went to a lady who had been in the palace for only four months. She wasn’t of a rank to expect it. He must have liked her very much.",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A thousand years after her, an emperor in Beijing still couldn’t get a fresh lychee. So they sent him the trees.\n\nIn Fujian, when the lychees flowered, whole trees were dug up, put in tubs and loaded on boats. It took about forty days to get to Beijing, and by then the fruit was ripe, if there was any.\n\nThe palace kept count. In the summer of 1760 fifty-eight trees arrived. They had two hundred and twenty lychees on them between them, and some of those never ripened. Some were set in front of the Buddha. The emperor’s mother got two or three. Most of his consorts and the princes got one each.\n\nOne of those went to a lady who had been in the palace for only four months. She wasn’t of a rank to expect it. He must have liked her very much.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-450F2F430110DB28A4D620E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mae-salong-chiang-rai:history",
     "pageId": "mae-salong-chiang-rai",
     "sectionKey": "history",
@@ -725,228 +877,99 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "mahei-gushu-red:tea-name",
-    "pageId": "mahei-gushu-red",
-    "sectionKey": "tea-name",
-    "label": "Reading the tea’s name",
-    "axis": "named_tea_history",
+    "claimId": "magnolia-scented:definition",
+    "pageId": "magnolia-scented",
+    "sectionKey": "definition",
+    "label": "The white flower on a button",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "named_tea": "mahei-gushu-red"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-    "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The recorded name and its meaning. It supplies no tree measurement.",
-        "text": "Mahei names the village in Yiwu. Gushu means “old tree,” the description on this tea’s label. Hong cha, the last two words, means “red tea.” Together the words give a place, a description of the trees and a style of tea.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-D2D75741CFD44DE469A12F65"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei:leaf",
-    "pageId": "mahei",
-    "sectionKey": "leaf",
-    "label": "Yiwu at its clearest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
-    "sourceIds": [
-      "sohu-yiwu-villages-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-2033B00AE6D879BFFA25E760"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mahei:story",
-    "pageId": "mahei",
-    "sectionKey": "story",
-    "label": "The village that came from Shiping",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "mahei"
-      ]
+      "grade": "magnolia-scented"
     },
     "terms": [
       {
-        "original": "石屏",
-        "pinyin": "shípíng",
-        "gloss": "Shiping"
+        "original": "白蘭花",
+        "pinyin": "bái lán huā",
+        "gloss": "white champaca, Magnolia alba"
       },
       {
-        "original": "何金成",
-        "pinyin": "hé jīnchéng",
-        "gloss": "He Jincheng"
+        "original": "玉蘭花茶",
+        "pinyin": "yùlán huāchá",
+        "gloss": "yulan flower tea, the other name"
       }
     ],
     "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
+    "scope": "public Tea Wisdom page",
+    "text": "Bai lan is a white magnolia with a strong sweet smell. In Suzhou women wore it on a button of their blouse. Tea scented with it is often sold as yulan tea, which is the name of another magnolia. The leaf is mostly green tea of the middle and cheaper sort. China makes a lot of it, and only jasmine tea is made in bigger amounts. The smell is thick and heavy.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p43"
+      "sohu-tea-terms-2023",
+      "sohu-tiger-hill-growers-2019"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "scope": "public Tea Wisdom page",
+        "text": "Bai lan is a white magnolia with a strong sweet smell. In Suzhou women wore it on a button of their blouse. Tea scented with it is often sold as yulan tea, which is the name of another magnolia. The leaf is mostly green tea of the middle and cheaper sort. China makes a lot of it, and only jasmine tea is made in bigger amounts. The smell is thick and heavy.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-9BDBBBC9789DF4401B8141AA"
+          "EVIDENCE-6113147BD59B30F9836D2DE0",
+          "EVIDENCE-18D5CDE8144CB18B9DEE2A60"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mahei:village-road-and-harvest",
-    "pageId": "mahei",
-    "sectionKey": "village-road-and-harvest",
-    "label": "The road through Mahei",
-    "axis": "place",
+    "claimId": "magnolia-scented:minister-story",
+    "pageId": "magnolia-scented",
+    "sectionKey": "minister-story",
+    "label": "The flower growers of Tiger Hill",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "mahei",
-        "yiwu"
-      ]
+      "grade": "magnolia-scented"
     },
-    "terms": [],
-    "rev": 1,
-    "scope": "The documented Mahei road and one grower’s 2024 field account.",
-    "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-    "sourceIds": [
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
+    "terms": [
       {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The documented Mahei road and one grower’s 2024 field account.",
-        "text": "A section of the old Tea Horse Road passes through Mahei. Ma Zhefeng photographed it while tracing the route through Yiwu. In April 2024, local reporters met Mahei farmer Ding Wanchun picking spring tea with his crew. He said his family needed more than twenty pickers a day.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-44151BAAF5BCA58F985D91EE",
-          "EVIDENCE-80742578E49E9441F6CC59CF",
-          "EVIDENCE-7D86F61C923CB5E76CC2CCD4"
-        ]
+        "original": "朱勔",
+        "pinyin": "zhū miǎn",
+        "gloss": "Zhu Mian"
+      },
+      {
+        "original": "花石綱",
+        "pinyin": "huā shí gāng",
+        "gloss": "the convoys of flowers and stones"
+      },
+      {
+        "original": "虎丘",
+        "pinyin": "hǔqiū",
+        "gloss": "Tiger Hill"
       }
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:returned",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "returned",
-    "label": "Why the tea is called “returned”",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "Meaning of the trade name.",
-    "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
+    "scope": "public Tea Wisdom page",
+    "text": "Magnolia tea takes its smell from bai lan, a white flower that used to be grown for tea at Tiger Hill in Suzhou. Around 1910 the writer Xu Ke was walking there and got talking to one of the flower growers. His name was Zhu, and he said his family came down from a great official of the Song dynasty.\n\nXu Ke didn’t believe a word of it. But when he got home he looked it up in an old book about the hill, and there it was.\n\nThe official was Zhu Mian. The emperor he served was mad about gardens, and Zhu Mian collected rare plants and strange rocks for him and shipped them north. The story goes that he was put to death for ruining the country, and that his children’s children were shut out, and weren’t allowed to make a living the way other people did.\n\nThey had to live on something. So they grew flowers. Eight hundred years later there was a Zhu at Tiger Hill still doing it. By then the hill’s flowers were going into tea.",
     "sourceIds": [
-      "cns-malaysia-liubao-trade",
-      "teajia-malaysian-returned"
+      "paper-shen-jialu-flowers-2021",
+      "sohu-tiger-hill-growers-2019"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Meaning of the trade name.",
-        "text": "Huiliu means “returned.” On a Malaysian Returned Liu Bao label, Malaysia names a stop in the life of the tea. Liu Bao made in Guangxi travelled overseas, and older tea later found buyers back in China.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
+        "scope": "public Tea Wisdom page",
+        "text": "Magnolia tea takes its smell from bai lan, a white flower that used to be grown for tea at Tiger Hill in Suzhou. Around 1910 the writer Xu Ke was walking there and got talking to one of the flower growers. His name was Zhu, and he said his family came down from a great official of the Song dynasty.\n\nXu Ke didn’t believe a word of it. But when he got home he looked it up in an old book about the hill, and there it was.\n\nThe official was Zhu Mian. The emperor he served was mad about gardens, and Zhu Mian collected rare plants and strange rocks for him and shipped them north. The story goes that he was put to death for ruining the country, and that his children’s children were shut out, and weren’t allowed to make a living the way other people did.\n\nThey had to live on something. So they grew flowers. Eight hundred years later there was a Zhu at Tiger Hill still doing it. By then the hill’s flowers were going into tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-25C675AC1B3373D804FFE518",
-          "EVIDENCE-3D052B7C680B4561B8BEB047"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "malaysian-returned-liu-bao:river-trade",
-    "pageId": "malaysian-returned-liu-bao",
-    "sectionKey": "river-trade",
-    "label": "The river route to Malaya",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "malaysian-returned-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The commercial route in the 1951 trade account.",
-    "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
-    "sourceIds": [
-      "guangxi-archives-liubao"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The commercial route in the 1951 trade account.",
-        "text": "A trade account published in 1951 follows Liu Bao downstream. At Libu the tea changed to a larger wooden boat for Fengkai, then to a powered vessel for Guangzhou. The account names Ipoh and Kuala Lumpur among its final markets.",
-        "approvedAt": "2026-11-23",
-        "reason": "Reviewed the Stock identity and citations at their recorded scope.",
-        "evidenceIds": [
-          "EVIDENCE-94FBED6771030379C4352AC1",
-          "EVIDENCE-374E11CAC771CEE17ACA52B9"
+          "EVIDENCE-0E2C20495981CE4694F97F44",
+          "EVIDENCE-E623399BF2E0A087EEFC85C0"
         ]
       }
     ],

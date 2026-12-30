@@ -5,6 +5,69 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-zhen-chun-ya-lin",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
+  },
+  {
+    "sourceId": "six-tea-mountains-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "six-tea-mountains-names-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Six Great Tea Mountains)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "sohu-an-cha-2017",
+    "publisher": "Kuanggu Culture, on Sohu",
+    "publisherRoleLabel": "History feature",
+    "title": "Looking for forgotten An Cha",
+    "author": "",
+    "publishedDate": "2017-01-04",
+    "url": "https://www.sohu.com/a/123407756_559413"
+  },
+  {
+    "sourceId": "sohu-anji-white-story-2018",
+    "publisher": "Aijuyou, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "The long story of Anji white tea",
+    "author": "",
+    "publishedDate": "2018-08-16",
+    "url": "https://www.sohu.com/a/247560012_100058763"
+  },
+  {
+    "sourceId": "sohu-bailin-2018",
+    "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Where Bailin Gongfu comes from",
+    "author": "",
+    "publishedDate": "2018-12-05",
+    "url": "https://www.sohu.com/a/279933785_99921346"
+  },
+  {
+    "sourceId": "sohu-baishaxi-qianliang-2021",
+    "publisher": "Baishaxi tea factory, on Sohu",
+    "publisherRoleLabel": "Factory history",
+    "title": "The thousand tael roll at Baishaxi",
+    "author": "",
+    "publishedDate": "2021-08-31",
+    "url": "https://www.sohu.com/a/486753228_99926623"
+  },
+  {
     "sourceId": "sohu-bamboo-tea-2016",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -455,6 +518,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/209016070_100075945"
   },
   {
+    "sourceId": "sohu-suzhou-rose-2024",
+    "publisher": "Museum of Wu, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Suzhou’s rose story",
+    "author": "Ban Yuan Jun",
+    "publishedDate": "2024-10-14",
+    "url": "https://m.sohu.com/a/816323772_121276577/"
+  },
+  {
     "sourceId": "sohu-tea-notes-bingdao-2023",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -462,6 +534,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023-06-09",
     "url": "https://www.sohu.com/a/683692175_121123898"
+  },
+  {
+    "sourceId": "sohu-tea-terms-2023",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea reference list",
+    "title": "Tea knowledge: a list of teas",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://www.sohu.com/a/675502284_120818171"
   },
   {
     "sourceId": "sohu-ten-yellow-teas-2020",
@@ -489,6 +570,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2020-10-18",
     "url": "https://www.sohu.com/a/425496692_120064958"
+  },
+  {
+    "sourceId": "sohu-tiger-hill-growers-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "The flower growers of Tiger Hill who disappeared",
+    "author": "Liang Guoxiao",
+    "publishedDate": "2019-04-19",
+    "url": "https://www.sohu.com/a/308986803_799644"
   },
   {
     "sourceId": "sohu-tuo-caravan-2020",
@@ -624,6 +714,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2018-04-16",
     "url": "https://www.sohu.com/a/228380558_99926623"
+  },
+  {
+    "sourceId": "sohu-zhulan-huizhou-2023",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Tea in China: zhulan",
+    "author": "",
+    "publishedDate": "2023-03-31",
+    "url": "https://www.sohu.com/a/661500200_121124406"
   },
   {
     "sourceId": "song-zhong-legend",
@@ -804,104 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9696345/"
-  },
-  {
-    "sourceId": "tea-shoot-angle-2021",
-    "publisher": "BMC Plant Biology (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "CsLAZY1 mediates shoot gravitropism and branch angle in tea plants",
-    "author": "",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
-  },
-  {
-    "sourceId": "tea-society-enshi-yulu-2020",
-    "publisher": "China Tea Science Society",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Enshi Yulu and Japanese gyokuro",
-    "author": "",
-    "publishedDate": "2020",
-    "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
-  },
-  {
-    "sourceId": "tea-society-lushan-2021",
-    "publisher": "China Tea Science Society",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Lushan Yunwu, a famous tea of history",
-    "author": "Huang Jigang",
-    "publishedDate": "2021",
-    "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
-  },
-  {
-    "sourceId": "tea-society-yellow-2021",
-    "publisher": "China Tea Science Society, on The Paper",
-    "publisherRoleLabel": "Specialist overview",
-    "title": "Yellow tea, the small family: where it comes from and its kinds",
-    "author": "Du Xiao",
-    "publishedDate": "2021-08-30",
-    "url": "https://m.thepaper.cn/newsDetail_forward_14283644"
-  },
-  {
-    "sourceId": "tea-ssr-map-2014",
-    "publisher": "PLOS ONE",
-    "publisherRoleLabel": "Original research",
-    "title": "Construction of a SSR-based genetic map and identification of QTLs for catechins content in tea plant",
-    "author": "Ma, J.-Q. et al.",
-    "publishedDate": "2014",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3968092/"
-  },
-  {
-    "sourceId": "teadb-greater-yiwu",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Eastern Xishuangbanna, Mengla County, Yiwu and Youle",
-    "author": "James",
-    "publishedDate": "2014-09-13",
-    "url": "https://teadb.org/mengla-county-yiwu/"
-  },
-  {
-    "sourceId": "teadb-lincang",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Lincang",
-    "author": "James",
-    "publishedDate": "2015-02-07",
-    "url": "https://teadb.org/lincang/"
-  },
-  {
-    "sourceId": "teadb-menghai-county",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Western Xishuangbanna, Menghai County",
-    "author": "James",
-    "publishedDate": "2014-10-11",
-    "url": "https://teadb.org/menghai-county/"
-  },
-  {
-    "sourceId": "teadb-yunnan-overview",
-    "publisher": "TeaDB",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Pu'erh Regions: Yunnan Overview",
-    "author": "James",
-    "publishedDate": "2014-12-27",
-    "url": "https://teadb.org/yunnan/"
-  },
-  {
-    "sourceId": "teaguardian-raw-cooked-puer",
-    "publisher": "Tea Guardian",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Raw Puer or Cooked Puer?",
-    "author": "Leo Kwan",
-    "publishedDate": "",
-    "url": "https://www.teaguardian.com/what-is-tea/raw-puer-or-cooked-puer/"
-  },
-  {
-    "sourceId": "teajia-mahei-red",
-    "publisher": "Teajia",
-    "publisherRoleLabel": "Shop collection record",
-    "title": "Mahei Gushu Red",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://www.teajia.com/shop/product/mahei-gushu-red"
   }
 ];

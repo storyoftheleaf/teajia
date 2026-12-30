@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "ge-2016",
+    "publisher": "BMC Genomics",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative genomic and transcriptomic analyses of the Fuzhuan brick tea-fermentation fungus Aspergillus cristatus",
+    "author": "Ge Y",
+    "publishedDate": "2016-06",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4895823/"
+  },
+  {
     "sourceId": "genomic-barcodes-thea-2025",
     "publisher": "Peer-reviewed article",
     "publisherRoleLabel": "Original research",
@@ -892,15 +901,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "Qian Liang Tea in Taiwan",
     "author": "He Jian",
-    "publishedDate": "2019-04",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-04-p4",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: Pagoda, 2007 Qian Liang, Anhua, Hunan",
-    "author": "",
     "publishedDate": "2019-04",
     "url": "https://globalteahut.org"
   }

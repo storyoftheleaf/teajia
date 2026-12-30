@@ -5,6 +5,85 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shui-xian",
+    "slug": "shui-xian",
+    "kind": "cultivar",
+    "label": "Shui Xian",
+    "visibility": "public",
+    "nativeName": "水仙",
+    "growsIn": "fujian",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "li-cp-2021",
+      "liu-2022-oolong-chloroplast",
+      "wiki-shuixian-zh",
+      "zhang-wuyi-2024",
+      "zheng-laocong-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A big-leafed bush from northern Fujian",
+        "sourceIds": [
+          "wiki-shuixian-zh",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The tree by the temple",
+        "sourceIds": [
+          "wiki-shuixian-zh"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "li-cp-2021"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "A small tree left unpruned",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "li-cp-2021"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "One bush, several teas",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "wiki-shuixian-zh"
+        ]
+      },
+      {
+        "key": "old-bush-why",
+        "label": "What the old bushes smell of",
+        "sourceIds": [
+          "zheng-laocong-2025"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "Phoenix Shui Xian is another plant",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "zheng-laocong-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "si-ji-chun",
     "slug": "si-ji-chun",
     "kind": "cultivar",
@@ -806,6 +885,51 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "tangerine-peel",
+    "slug": "tangerine-peel",
+    "kind": "leaf_grade",
+    "label": "Tangerine peel",
+    "visibility": "public",
+    "nativeName": "陳皮",
+    "classOf": "any",
+    "sourceIds": [
+      "netease-old-peel-2024",
+      "netease-peel-boom-2025",
+      "paper-pan-huajin-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The fruit is what they throw away",
+        "sourceIds": [
+          "netease-old-peel-2024",
+          "paper-pan-huajin-2021"
+        ]
+      },
+      {
+        "key": "collapse-story",
+        "label": "From 136,000 to 700",
+        "sourceIds": [
+          "paper-pan-huajin-2021"
+        ]
+      },
+      {
+        "key": "house-story",
+        "label": "The house full of peel",
+        "sourceIds": [
+          "netease-peel-boom-2025"
+        ]
+      },
+      {
+        "key": "emperor-story",
+        "label": "Peel from the emperor’s day",
+        "sourceIds": [
+          "netease-old-peel-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tanyang-gongfu",
     "slug": "tanyang-gongfu",
     "kind": "tea_type",
@@ -845,130 +969,6 @@ export const PART: readonly DraftReferencePage[] = [
           "fujian-daily-tanyang-2023",
           "ningde-tanyang-2022"
         ]
-      }
-    ]
-  },
-  {
-    "id": "tay-con-linh",
-    "slug": "tay-con-linh",
-    "kind": "tea_area",
-    "label": "Tay Con Linh",
-    "visibility": "public",
-    "nativeName": "Tây Côn Lĩnh",
-    "parentId": "northern-vietnam-highlands",
-    "leaf": "sheng",
-    "sourceIds": [
-      "wikipedia-mac-dang-dung-2026"
-    ],
-    "sections": [
-      {
-        "key": "mac-tea-legend",
-        "label": "The fisherman who followed a fish",
-        "sourceIds": [
-          "wikipedia-mac-dang-dung-2026"
-        ]
-      },
-      {
-        "key": "tree-001-story",
-        "label": "Tree number 001",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Tay Con Linh is",
-        "sourceIds": []
-      },
-      {
-        "key": "kept-over-the-fire",
-        "label": "The bamboo tube over the fire",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tea-heads",
-    "slug": "tea-heads",
-    "kind": "tea_type",
-    "label": "Tea heads",
-    "visibility": "public",
-    "nativeName": "老茶头",
-    "parentId": "puer",
-    "sourceIds": [
-      "jiemian-tea-heads-2017"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tea heads are",
-        "sourceIds": []
-      },
-      {
-        "key": "formation",
-        "label": "How they form",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-monk-story",
-        "label": "Named after the monk who boiled the tea",
-        "sourceIds": [
-          "jiemian-tea-heads-2017"
-        ]
-      },
-      {
-        "key": "old",
-        "label": "Why \"old\"",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tender-bud",
-    "slug": "tender-bud",
-    "kind": "leaf_grade",
-    "label": "Tender bud",
-    "visibility": "public",
-    "nativeName": "嫩芽",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "catechin-stages-2017",
-      "shoot-metabolism-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tender bud means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-bud-is-valued",
-        "label": "Why the trade values bud",
-        "sourceIds": [
-          "cao-trichomes-2020",
-          "catechin-stages-2017",
-          "shoot-metabolism-2026"
-        ]
-      },
-      {
-        "key": "on-pu-er",
-        "label": "What it means on pu'er",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-tells-you",
-        "label": "What the word does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

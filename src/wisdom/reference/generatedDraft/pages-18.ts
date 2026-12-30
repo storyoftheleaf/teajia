@@ -5,6 +5,130 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tay-con-linh",
+    "slug": "tay-con-linh",
+    "kind": "tea_area",
+    "label": "Tay Con Linh",
+    "visibility": "public",
+    "nativeName": "Tây Côn Lĩnh",
+    "parentId": "northern-vietnam-highlands",
+    "leaf": "sheng",
+    "sourceIds": [
+      "wikipedia-mac-dang-dung-2026"
+    ],
+    "sections": [
+      {
+        "key": "mac-tea-legend",
+        "label": "The fisherman who followed a fish",
+        "sourceIds": [
+          "wikipedia-mac-dang-dung-2026"
+        ]
+      },
+      {
+        "key": "tree-001-story",
+        "label": "Tree number 001",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Tay Con Linh is",
+        "sourceIds": []
+      },
+      {
+        "key": "kept-over-the-fire",
+        "label": "The bamboo tube over the fire",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tea-heads",
+    "slug": "tea-heads",
+    "kind": "tea_type",
+    "label": "Tea heads",
+    "visibility": "public",
+    "nativeName": "老茶头",
+    "parentId": "puer",
+    "sourceIds": [
+      "jiemian-tea-heads-2017"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tea heads are",
+        "sourceIds": []
+      },
+      {
+        "key": "formation",
+        "label": "How they form",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-monk-story",
+        "label": "Named after the monk who boiled the tea",
+        "sourceIds": [
+          "jiemian-tea-heads-2017"
+        ]
+      },
+      {
+        "key": "old",
+        "label": "Why \"old\"",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "tender-bud",
+    "slug": "tender-bud",
+    "kind": "leaf_grade",
+    "label": "Tender bud",
+    "visibility": "public",
+    "nativeName": "嫩芽",
+    "classOf": "any",
+    "leaf": "shou",
+    "sourceIds": [
+      "cao-trichomes-2020",
+      "catechin-stages-2017",
+      "shoot-metabolism-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What tender bud means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-bud-is-valued",
+        "label": "Why the trade values bud",
+        "sourceIds": [
+          "cao-trichomes-2020",
+          "catechin-stages-2017",
+          "shoot-metabolism-2026"
+        ]
+      },
+      {
+        "key": "on-pu-er",
+        "label": "What it means on pu'er",
+        "sourceIds": []
+      },
+      {
+        "key": "what-it-tells-you",
+        "label": "What the word does and does not tell you",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "three-cranes",
     "slug": "three-cranes",
     "kind": "leaf_grade",
@@ -801,154 +925,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-chicoral",
           "wikipedia-la-cumbre"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wangong-and-bohetang",
-    "slug": "wangong-and-bohetang",
-    "kind": "tea_area",
-    "label": "Wangong and Bohetang",
-    "visibility": "public",
-    "nativeName": "弯弓与薄荷塘",
-    "parentId": "greater-yiwu",
-    "leaf": "sheng",
-    "sourceIds": [
-      "forest-terrace-tea-sandu-2026",
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p17"
-    ],
-    "sections": [
-      {
-        "key": "where-they-are",
-        "label": "Two forest grounds of old Mansa",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p17"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Mansa: tea from deep forest",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p17"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "The mountain that lost its name to Yiwu",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p17"
-        ]
-      },
-      {
-        "key": "found-again-history",
-        "label": "Who picks it now",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p17"
-        ]
-      },
-      {
-        "key": "yao-story",
-        "label": "The soybeans and the watermelon",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p17"
-        ]
-      },
-      {
-        "key": "forest-and-cup",
-        "label": "Slow trees, small harvests",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p37"
-        ]
-      },
-      {
-        "key": "forest-and-cup-why",
-        "label": "What forest changes in the leaf",
-        "sourceIds": [
-          "forest-terrace-tea-sandu-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wazuka-town-kyoto",
-    "slug": "wazuka-town-kyoto",
-    "kind": "tea_area",
-    "label": "Wazuka",
-    "visibility": "public",
-    "nativeName": "和束町",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026",
-      "wikipedia-en-wazuka-2026",
-      "wikipedia-zh-wazuka-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Wazuka is",
-        "sourceIds": [
-          "wikipedia-en-wazuka-2026",
-          "wikipedia-zh-wazuka-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Temple tea on the mountain",
-        "sourceIds": [
-          "wikipedia-en-uji-tea-2026",
-          "wikipedia-en-wazuka-2026"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Wazuka grows",
-        "sourceIds": [
-          "wikipedia-en-wazuka-2026",
-          "wikipedia-zh-wazuka-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "weishan-maojian",
-    "slug": "weishan-maojian",
-    "kind": "tea_type",
-    "label": "Weishan Maojian",
-    "visibility": "public",
-    "nativeName": "溈山毛尖",
-    "parentId": "yellow",
-    "leaf": "yellow",
-    "sourceIds": [
-      "sohu-guishan-lingyou-2018",
-      "sohu-hunan-small-yellow-2023",
-      "sohu-weishan-ningxiang-2016",
-      "sohu-yellow-tea-family-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Yellow, and smoked",
-        "sourceIds": [
-          "sohu-hunan-small-yellow-2023",
-          "sohu-yellow-tea-family-2019"
-        ]
-      },
-      {
-        "key": "koan-story",
-        "label": "Shaking the tea bush",
-        "sourceIds": [
-          "sohu-guishan-lingyou-2018",
-          "sohu-weishan-ningxiang-2016"
-        ]
-      },
-      {
-        "key": "temple-story",
-        "label": "The bushes in the temple yard",
-        "sourceIds": [
-          "sohu-weishan-ningxiang-2016"
         ]
       }
     ]

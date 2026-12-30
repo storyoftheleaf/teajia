@@ -58621,6 +58621,685 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "sina-lychee-tea-siyi-2015",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Siyi Tea House blog, on Sina",
+        "publisher_role_label": "Tea history essay",
+        "title": "Fruit and tea: a few things about lychee red",
+        "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vpav.html",
+        "published_date": "2015-05-18"
+      },
+      "original_title": "果与茶的懈逅与传说--关於荔枝红茶的一些事儿",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8FDD3562775DA2954DDFA2E1",
+          "locator": {
+            "heading": "The shells",
+            "section": "The shells",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8fdd3562775da2954ddfa2e15a5eb1b151816ee384bce66fbb03f763ff968d36",
+          "uses": [
+            {
+              "page_id": "lychee-red",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FD381CDE88360D571D5E88B0",
+          "locator": {
+            "heading": "Flavoring",
+            "section": "Flavoring",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fd381cde88360d571d5e88b0094a15764bf33b013da083549f31a6453c10ecf5",
+          "uses": [
+            {
+              "page_id": "lychee-red",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D9A61CFD57C1892D66051546",
+          "locator": {
+            "heading": "The empress",
+            "section": "The empress",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d9a61cfd57c1892d66051546bba17f9412dbd748d7e6d8df5d56614e9d795926",
+          "uses": [
+            {
+              "page_id": "lychee-red",
+              "section_key": "empress-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A02CF79E4F95F26F85C2E78B",
+          "locator": {
+            "heading": "1929",
+            "section": "1929",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a02cf79e4f95f26f85c2e78bcb40337d675f59acfb461662abb081e8f239e7ff",
+          "uses": [
+            {
+              "page_id": "lychee-red",
+              "section_key": "empress-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-450F2F430110DB28A4D620E6",
+          "locator": {
+            "heading": "The count",
+            "section": "The count",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "450f2f430110db28a4d620e67e5d1463146a89066627db9ee5bffe01c74dc850",
+          "uses": [
+            {
+              "page_id": "lychee-red",
+              "section_key": "garden-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-suzhou-rose-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Museum of Wu, on Sohu",
+        "publisher_role_label": "Local history essay",
+        "title": "Suzhou’s rose story",
+        "url": "https://m.sohu.com/a/816323772_121276577/",
+        "author": "Ban Yuan Jun",
+        "published_date": "2024-10-14"
+      },
+      "original_title": "苏州的“玫瑰的故事”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B41C353A284C639D75E02A08",
+          "locator": {
+            "heading": "Not elegant",
+            "section": "Not elegant",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b41c353a284c639d75e02a08188161eab560beb94331210d99d7f622fce895f1",
+          "uses": [
+            {
+              "page_id": "rose-red",
+              "section_key": "snob-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-02F496FD91D6FF8CA4A855B8",
+          "locator": {
+            "heading": "Under the bun",
+            "section": "Under the bun",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "02f496fd91d6ff8ca4a855b85b8de9d5280ad40b8f3a90e656dee5b45477d5f9",
+          "uses": [
+            {
+              "page_id": "rose-red",
+              "section_key": "snob-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4B9C9F67384315CA00A479F2",
+          "locator": {
+            "heading": "Paihuai",
+            "section": "Paihuai",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4b9c9f67384315ca00a479f26e1d052cb0de36fd8f5daef6fa744dbbae4dbbd4",
+          "uses": [
+            {
+              "page_id": "rose-red",
+              "section_key": "linger-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-tea-terms-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea reference list",
+        "title": "Tea knowledge: a list of teas",
+        "url": "https://www.sohu.com/a/675502284_120818171",
+        "published_date": "2023"
+      },
+      "original_title": "茶知识",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DB811C7F5A9A02232B9A0B8A",
+          "locator": {
+            "heading": "Rose red",
+            "section": "Rose red",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "db811c7f5a9a02232b9a0b8a8523c0b2105279745d2c9dad2080dde421ffa5cd",
+          "uses": [
+            {
+              "page_id": "rose-red",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6113147BD59B30F9836D2DE0",
+          "locator": {
+            "heading": "Second to jasmine",
+            "section": "Second to jasmine",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6113147bd59b30f9836d2de0168434537945b675a5ef6d3bb0c5c98fb85105e6",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "paper-huizhou-steles-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shanghai Review of Books, The Paper",
+        "publisher_role_label": "History essay",
+        "title": "History cut into stone: the steles of Huizhou",
+        "url": "https://www.thepaper.cn/newsDetail_forward_21777080",
+        "author": "Wang Zhenzhong",
+        "published_date": "2023"
+      },
+      "original_title": "王振忠︱镌刻在青石上的历史记忆",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B5CF1121AA6E2DD69102367C",
+          "locator": {
+            "heading": "Four ounces",
+            "section": "Four ounces",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b5cf1121aa6e2dd69102367c8d24f1f61459ff040996666e17580ffa0168a85c",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "stone-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B54E898F82030A6F94EED0F7",
+          "locator": {
+            "heading": "Eighty thousand more",
+            "section": "Eighty thousand more",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b54e898f82030a6f94eed0f72ca92665959fd8a6214d82f4f277396f1f7c631c",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "stone-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-400A5B60C0DF79AB64A834EC",
+          "locator": {
+            "heading": "Earlier than that",
+            "section": "Earlier than that",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "400a5b60c0df79ab64a834ecc4248064b466473365224a92555d367c5e35fa0f",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "home-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-zhulan-huizhou-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea guide",
+        "title": "Tea in China: zhulan",
+        "url": "https://www.sohu.com/a/661500200_121124406",
+        "published_date": "2023-03-31"
+      },
+      "original_title": "茶香中国 | 珠兰花茶：韵香袭人，清新淡雅",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DC64802DA23435359AA1C94A",
+          "locator": {
+            "heading": "Bead curtain",
+            "section": "Bead curtain",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dc64802da23435359aa1c94a418b2039a9c067ec6c598cdd2a5733406a1f19d2",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E197975BE736025E3B8D3EB7",
+          "locator": {
+            "heading": "Brought home",
+            "section": "Brought home",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e197975be736025e3b8d3eb75ed4c682049315055a08b97a7115a6f828e54148",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "home-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cnr-voice-of-flowers-zhulan-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China National Radio, on Sohu",
+        "publisher_role_label": "Radio essay",
+        "title": "The voice of flowers: zhulan",
+        "url": "https://www.sohu.com/a/319403293_162281",
+        "published_date": "2019-06-09"
+      },
+      "original_title": "花之声 | 珠兰",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-7C32967B069D5CC82B776BD3",
+          "locator": {
+            "heading": "From afar",
+            "section": "From afar",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7c32967b069d5cc82b776bd3792287d17b68a619b1f398cc2819a151f7bb7ddb",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BFEEDD454EE9C6231D6DE0A4",
+          "locator": {
+            "heading": "Like millet",
+            "section": "Like millet",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bfeedd454ee9c6231d6de0a4c41abb6773277202822f6d9d963e82c39a8fb9f0",
+          "uses": [
+            {
+              "page_id": "zhulan-scented",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "paper-shen-jialu-flowers-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "Essay",
+        "title": "Flowers and tea lean on each other",
+        "url": "https://www.thepaper.cn/newsDetail_forward_14657226",
+        "author": "Shen Jialu",
+        "published_date": "2021-09-25"
+      },
+      "original_title": "花魂茶侣两相依",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0E2C20495981CE4694F97F44",
+          "locator": {
+            "heading": "The old book",
+            "section": "The old book",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0e2c20495981ce4694f97f44ef2af3e4d0ca5d463d8a17e90ea83cc1dd79df46",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "minister-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C9BB762DF0A08BFECD1B01A4",
+          "locator": {
+            "heading": "Took its place",
+            "section": "Took its place",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c9bb762df0a08bfecd1b01a428aa10ca74cf13b3369f208292ed4867c9550f95",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "zhulan-lost-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-tiger-hill-growers-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Local history essay",
+        "title": "The flower growers of Tiger Hill who disappeared",
+        "url": "https://www.sohu.com/a/308986803_799644",
+        "author": "Liang Guoxiao",
+        "published_date": "2019-04-19"
+      },
+      "original_title": "晓说姑苏|消失的虎丘花农",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-18D5CDE8144CB18B9DEE2A60",
+          "locator": {
+            "heading": "On a button",
+            "section": "On a button",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "18d5cde8144cb18b9dee2a601386feed2c0fd34499d749fe779af3e726e7e8cf",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E623399BF2E0A087EEFC85C0",
+          "locator": {
+            "heading": "Zhu Mian",
+            "section": "Zhu Mian",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e623399bf2e0a087eefc85c02524177b68d9ece02dd2de95142cdfb74196f834",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "minister-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-59302B56A98BEB4CA33BC30E",
+          "locator": {
+            "heading": "The saying",
+            "section": "The saying",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "59302b56a98beb4ca33bc30ee034d667c381f0bee99b56baf1bc672f3d6fb470",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "sell-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CA5343F7195E5C88D506D52C",
+          "locator": {
+            "heading": "No tea flowers",
+            "section": "No tea flowers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca5343f7195e5c88d506d52cdf3999f40139053c4feadb815aaf8fa3a0ab0ca9",
+          "uses": [
+            {
+              "page_id": "magnolia-scented",
+              "section_key": "sell-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "paper-pan-huajin-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhui district news, on The Paper",
+        "publisher_role_label": "Profile",
+        "title": "The tangerine peel man",
+        "url": "https://m.thepaper.cn/baijiahao_16049762",
+        "published_date": "2021-12-28"
+      },
+      "original_title": "听！这位“陈皮人”，全面解读新会陈皮！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-95ACF33772EAC5233EC15C1A",
+          "locator": {
+            "heading": "The fall",
+            "section": "The fall",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "95acf33772eac5233ec15c1a170b19eb708542ea21231a574f8f6581e5162588",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "collapse-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FD1DDAC197D599647D1A752B",
+          "locator": {
+            "heading": "1988",
+            "section": "1988",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fd1ddac197d599647d1a752b4ed612d5efc5036f29efb7fef0a65186b5aba22a",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "collapse-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-96C1A5B8A67E48C5EE04C134",
+          "locator": {
+            "heading": "Three petals, three years",
+            "section": "Three petals, three years",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "96c1a5b8a67e48c5ee04c1348e0b8057285e5b3cff0259aeaea7149e60ab5e6f",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-old-peel-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhui peel research notes, on NetEase",
+        "publisher_role_label": "Trade research notes",
+        "title": "Old peel: the story is often better than the peel",
+        "url": "https://m.163.com/dy/article/JC4QIS2G0528W24I.html",
+        "published_date": "2024-09-15"
+      },
+      "original_title": "新会陈皮：所谓“老陈皮”，往往都是“故事”比“陈皮”更吸引人",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-05C3F0F9B1E213F89609D8F9",
+          "locator": {
+            "heading": "How the smell changes",
+            "section": "How the smell changes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "05c3f0f9b1e213f89609d8f9f83e24db2ef8bc2c177c0907f17b510d6b4c40f3",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-46915FB0A93D407B773F4CBF",
+          "locator": {
+            "heading": "A hundred years",
+            "section": "A hundred years",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "46915fb0a93d407b773f4cbf0fbe55073a54808c7b79ce593fb9530e85584302",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "emperor-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2680A7CB00FC6E55CA250F8E",
+          "locator": {
+            "heading": "The honey",
+            "section": "The honey",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2680a7cb00fc6e55ca250f8e6b3096124842b6bd248829e6cc784bfaefbf4058",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "emperor-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-peel-boom-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhui peel research notes, on NetEase",
+        "publisher_role_label": "Trade research notes",
+        "title": "Those who put their money into peel, have they made any?",
+        "url": "https://m.163.com/dy/article/JLN8TKF30528W24I.html",
+        "published_date": "2025-01-12"
+      },
+      "original_title": "新会陈皮：在“风口期”投资新会陈皮的老板们，至今赚到钱了吗？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-10AE1A3BCB7ACB14965477C1",
+          "locator": {
+            "heading": "Keep it",
+            "section": "Keep it",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "10ae1a3bcb7acb14965477c1dea4d18faa0e0da7e98eb0ddb9716d61c895adc3",
+          "uses": [
+            {
+              "page_id": "tangerine-peel",
+              "section_key": "house-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -73545,6 +74224,516 @@
       },
       "original": "待到5年以上，滇青变成沉香浓郁的老茶，而滇绿已经是废品了",
       "english": "After five years or more the sun dried tea has become a deep, fragrant old tea, and the oven dried one is waste.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8FDD3562775DA2954DDFA2E1",
+      "source_id": "sina-lychee-tea-siyi-2015",
+      "locator": {
+        "heading": "The shells",
+        "section": "The shells",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "将果肉取出另用後所馀下的荔枝壳拌入茶叶共同焙火熏乾，之後再将荔枝壳另行挑除",
+      "english": "The flesh is taken out for other uses, and the shells left over are mixed into the tea and dried with it over the fire. Then the shells are picked out.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FD381CDE88360D571D5E88B0",
+      "source_id": "sina-lychee-tea-siyi-2015",
+      "locator": {
+        "heading": "Flavoring",
+        "section": "Flavoring",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "近来改采直接添加荔枝味的香精省时省事",
+      "english": "Lately lychee flavoring is added straight in, to save time and trouble.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-D9A61CFD57C1892D66051546",
+      "source_id": "sina-lychee-tea-siyi-2015",
+      "locator": {
+        "heading": "The empress",
+        "section": "The empress",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "唐朝杨妃是不可能喝到红茶的",
+      "english": "Yang Guifei of the Tang cannot have drunk red tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A02CF79E4F95F26F85C2E78B",
+      "source_id": "sina-lychee-tea-siyi-2015",
+      "locator": {
+        "heading": "1929",
+        "section": "1929",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在 1929 年的报纸已见有香港茶庄贩售荔枝红茶的新闻讯息",
+      "english": "A newspaper of 1929 already has news of a Hong Kong tea shop selling lychee red.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-450F2F430110DB28A4D620E6",
+      "source_id": "sina-lychee-tea-siyi-2015",
+      "locator": {
+        "heading": "The count",
+        "section": "The count",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "闽省运北京荔枝树共计 58 桶，成果之荔枝共计 220 颗",
+      "english": "Fujian sent 58 tubs of lychee trees to Beijing, with 220 lychees in all.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DB811C7F5A9A02232B9A0B8A",
+      "source_id": "sohu-tea-terms-2023",
+      "locator": {
+        "heading": "Rose red",
+        "section": "Rose red",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用红条茶与玫瑰鲜花窨制而成的花茶。产于广州地区。20世纪50年代研制",
+      "english": "A flower tea made by scenting red leaf tea with fresh roses. Made around Guangzhou. Worked out in the 1950s.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B41C353A284C639D75E02A08",
+      "source_id": "sohu-suzhou-rose-2024",
+      "locator": {
+        "heading": "Not elegant",
+        "section": "Not elegant",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "嫩条丛刺，不甚雅观，花色亦微俗，宜充食品，不宜簪带",
+      "english": "Its young stems are thick with thorns and not very elegant, and the color of the flower is a little vulgar. It is fit to be used as food and not to be worn.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-02F496FD91D6FF8CA4A855B8",
+      "source_id": "sohu-suzhou-rose-2024",
+      "locator": {
+        "heading": "Under the bun",
+        "section": "Under the bun",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "止宜压在髻下，暗受其香，勿使花形全露",
+      "english": "It should only be pressed under the bun, to take its scent in secret. Do not let the whole flower show.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4B9C9F67384315CA00A479F2",
+      "source_id": "sohu-suzhou-rose-2024",
+      "locator": {
+        "heading": "Paihuai",
+        "section": "Paihuai",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "宋时宫院多采之，杂脑麝以为香囊，芬氤袅袅不絶，故又名徘徊花",
+      "english": "In the Song it was often picked in the palace and mixed it with camphor and musk for scent bags. The fragrance went on and on, and so it is also called the lingering flower.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7C32967B069D5CC82B776BD3",
+      "source_id": "cnr-voice-of-flowers-zhulan-2019",
+      "locator": {
+        "heading": "From afar",
+        "section": "From afar",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "香远近闻无",
+      "english": "Its scent carries far, and close up there is nothing.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BFEEDD454EE9C6231D6DE0A4",
+      "source_id": "cnr-voice-of-flowers-zhulan-2019",
+      "locator": {
+        "heading": "Like millet",
+        "section": "Like millet",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因为其花型小、黄色如粟米、清香似兰而得名",
+      "english": "It is named for its small flowers, yellow like millet, with a clear scent like orchids.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DC64802DA23435359AA1C94A",
+      "source_id": "sohu-zhulan-huizhou-2023",
+      "locator": {
+        "heading": "Bead curtain",
+        "section": "Bead curtain",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "花如珠帘，水中悬挂",
+      "english": "The flowers hang in the water like a bead curtain.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E197975BE736025E3B8D3EB7",
+      "source_id": "sohu-zhulan-huizhou-2023",
+      "locator": {
+        "heading": "Brought home",
+        "section": "Brought home",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清道光，琳村肖氏在闽为官，返里后始栽珠兰，初为观赏，后以窨花",
+      "english": "In the Daoguang reign a Mr Xiao of Lincun held office in Fujian. When he came home he began to grow zhulan, at first to look at and later to scent tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B5CF1121AA6E2DD69102367C",
+      "source_id": "paper-huizhou-steles-2023",
+      "locator": {
+        "heading": "Four ounces",
+        "section": "Four ounces",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "缴花之时，辄用库戥秤收，务要称重四两作算一百枝",
+      "english": "When the flowers were handed in they were weighed on the treasury scales, and had to weigh four liang to be counted as a hundred stalks.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B54E898F82030A6F94EED0F7",
+      "source_id": "paper-huizhou-steles-2023",
+      "locator": {
+        "heading": "Eighty thousand more",
+        "section": "Eighty thousand more",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "常额之外，复又长派捌万，穷苦地保何堪如此赔累",
+      "english": "Beyond the usual number they called for another eighty thousand. How can the poor headmen bear such losses?",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-400A5B60C0DF79AB64A834EC",
+      "source_id": "paper-huizhou-steles-2023",
+      "locator": {
+        "heading": "Earlier than that",
+        "section": "Earlier than that",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "显然说明珠兰花引入徽州的历史应当相当之长，可能远在乾隆时代以前",
+      "english": "It clearly shows that zhulan came to Huizhou long ago, perhaps well before the Qianlong reign.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6113147BD59B30F9836D2DE0",
+      "source_id": "sohu-tea-terms-2023",
+      "locator": {
+        "heading": "Second to jasmine",
+        "section": "Second to jasmine",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "是仅次于茉莉花茶的大宗产品，香味浓郁",
+      "english": "It is made in bulk, second only to jasmine tea, and its scent is thick.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0E2C20495981CE4694F97F44",
+      "source_id": "paper-shen-jialu-flowers-2021",
+      "locator": {
+        "heading": "The old book",
+        "section": "The old book",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "相传“宋朱勔以花石纲误国，子孙屏斥不与民之列，因业种花，今其遗风也",
+      "english": "It is said that Zhu Mian of the Song ruined the country with his convoys of flowers and stones. His descendants were shut out from the ranks of the people and so took to growing flowers, and their ways are still alive today.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C9BB762DF0A08BFECD1B01A4",
+      "source_id": "paper-shen-jialu-flowers-2021",
+      "locator": {
+        "heading": "Took its place",
+        "section": "Took its place",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "于是改用白兰花，本来白兰花只用于女子的插戴，今乃成为饮品之辅助，夺珠兰之席",
+      "english": "So they changed to bai lan. It had only been for women to wear. Now it helps to make a drink, and has taken zhulan’s seat.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-18D5CDE8144CB18B9DEE2A60",
+      "source_id": "sohu-tiger-hill-growers-2019",
+      "locator": {
+        "heading": "On a button",
+        "section": "On a button",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "女孩子会把白兰花戴在胸前第二粒钮扣上",
+      "english": "Girls wore white magnolia on the second button at the breast.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E623399BF2E0A087EEFC85C0",
+      "source_id": "sohu-tiger-hill-growers-2019",
+      "locator": {
+        "heading": "Zhu Mian",
+        "section": "Zhu Mian",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因迎合宋徽宗搜集奇花异石的“花石纲”祸国被诛杀，其后人被官府限制职业于士农工商",
+      "english": "Put to death for harming the country with the flower and stone convoys he gathered to please Emperor Huizong; the authorities then limited what work his descendants could do.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-59302B56A98BEB4CA33BC30E",
+      "source_id": "sohu-tiger-hill-growers-2019",
+      "locator": {
+        "heading": "The saying",
+        "section": "The saying",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "今生卖花，来世漂亮",
+      "english": "Sell flowers in this life, be beautiful in the next.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-CA5343F7195E5C88D506D52C",
+      "source_id": "sohu-tiger-hill-growers-2019",
+      "locator": {
+        "heading": "No tea flowers",
+        "section": "No tea flowers",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶花村里无茶花",
+      "english": "no tea flowers in Tea Flower village",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-95ACF33772EAC5233EC15C1A",
+      "source_id": "paper-pan-huajin-2021",
+      "locator": {
+        "heading": "The fall",
+        "section": "The fall",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从13.6万亩到700亩",
+      "english": "from 136,000 mu to 700 mu",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FD1DDAC197D599647D1A752B",
+      "source_id": "paper-pan-huajin-2021",
+      "locator": {
+        "heading": "1988",
+        "section": "1988",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "目睹了新会柑果卖不出而果贱伤农、干部职工全员买“支农柑”、黄龙病大爆发",
+      "english": "He saw Xinhui’s fruit go unsold and the low price hurt the farmers, all the officials and workers buying mandarins to help them, and the great outbreak of yellow dragon disease.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-96C1A5B8A67E48C5EE04C134",
+      "source_id": "paper-pan-huajin-2021",
+      "locator": {
+        "heading": "Three petals, three years",
+        "section": "Three petals, three years",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "三时采收、三种货式、三瓣开皮、三年陈化、三等分级",
+      "english": "three times to pick, three kinds, peel opened in three petals, three years to age, three grades",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-05C3F0F9B1E213F89609D8F9",
+      "source_id": "netease-old-peel-2024",
+      "locator": {
+        "heading": "How the smell changes",
+        "section": "How the smell changes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清新的甜橙香减弱至消失、花香和淡柑橘味逐渐消失",
+      "english": "The fresh sweet orange smell weakens until it is gone, and the flowers and light citrus slowly go.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-46915FB0A93D407B773F4CBF",
+      "source_id": "netease-old-peel-2024",
+      "locator": {
+        "heading": "A hundred years",
+        "section": "A hundred years",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "如果没有经过特殊处理，一个果皮是不可能长久保存百年以上",
+      "english": "Without special treatment, a fruit skin cannot be kept for more than a hundred years.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2680A7CB00FC6E55CA250F8E",
+      "source_id": "netease-old-peel-2024",
+      "locator": {
+        "heading": "The honey",
+        "section": "The honey",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "相传，陈李济在存放果皮的仓楼底下摆设数口煮蜜锅，夜以继日炼蜜泛丸，蜜糖长年累月透过栅状楼板，徐徐渗入陈皮之中",
+      "english": "It is said that Chen Li Ji set several honey pots under the loft where the peel was stored and boiled honey day and night to make pills. Year after year the honey came through the slatted floor and slowly soaked into the peel.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-10AE1A3BCB7ACB14965477C1",
+      "source_id": "netease-peel-boom-2025",
+      "locator": {
+        "heading": "Keep it",
+        "section": "Keep it",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "大不了就跟过去一样，卖不掉的皮就自己存吧",
+      "english": "At worst it is the same as before. The peel I can’t sell, I’ll keep.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",
