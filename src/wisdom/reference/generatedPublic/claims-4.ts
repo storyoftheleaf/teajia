@@ -3,6 +3,42 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bai-hao-yin-zhen:history",
+    "pageId": "bai-hao-yin-zhen",
+    "sectionKey": "history",
+    "label": "Older than its big buds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "needle",
+        "yinzhen",
+        "zhen"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "cai cha",
+        "gloss": "seed grown local bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin date as tradition and the change of bush",
+    "text": "The usual account puts the first Silver Needle in Fuding in 1796, early in the Jiaqing reign, and makes it from cai cha, the small local bushes grown from seed. That date is a tradition repeated in reference books, and other tellings of how white tea began disagree on the year and the county. The change that followed is clearer. From the late nineteenth century Fuding and Zhenghe turned to their own large white bushes, whose buds are far plumper, and the needle took the shape people know today.",
+    "sourceIds": [
+      "wikipedia-en-baihao-yinzhen-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bai-hao-yin-zhen:notice",
     "pageId": "bai-hao-yin-zhen",
     "sectionKey": "notice",
@@ -917,47 +953,6 @@ export const PART: readonly PublicClaim[] = [
       "sina-girls-tea-2020",
       "sohu-bamboo-tea-2016",
       "sohu-wenshan-tea-customs-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:history",
-    "pageId": "bamboo-tube",
-    "sectionKey": "history",
-    "label": "An old use of a handy vessel",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Early bamboo teas of southwest Yunnan",
-    "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p21",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bamboo-tube:making",
-    "pageId": "bamboo-tube",
-    "sectionKey": "making",
-    "label": "Fill, roast, tamp, fill",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Household method and a laboratory version",
-    "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
-    "sourceIds": [
-      "dixu-aroma-2025"
     ],
     "reviewState": "approved"
   }

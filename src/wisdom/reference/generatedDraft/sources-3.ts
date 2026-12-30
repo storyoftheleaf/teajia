@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2019-04-p51",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The Dark Horse of the Old Tea Road",
+    "author": "Luo Ying Yin",
+    "publishedDate": "2019-04",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2019-07-p31",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Anji and Jing Mountain",
+    "author": "Mascha Coetzee, Katrine Friis Olsen",
+    "publishedDate": "2019-07",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2019-07-p49",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -572,6 +590,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://doaj.org/article/f5ee052d875048fa8ef8c7872d8647ee"
   },
   {
+    "sourceId": "hubei-daily-luyuan-2025",
+    "publisher": "Hubei Daily",
+    "publisherRoleLabel": "News report",
+    "title": "Luyuan village in Yuan’an",
+    "author": "Jia Jinghua, Wang Yan, Fu Weiwei",
+    "publishedDate": "2025-06-24",
+    "url": "https://www.163.com/dy/article/K2RKOTPQ0534B3RV.html"
+  },
+  {
     "sourceId": "hung-taiwan-native-teas-2026",
     "publisher": "PubMed Central",
     "publisherRoleLabel": "Original research",
@@ -579,6 +606,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wei-Ting Hung, Chih-Chun Kuo, Jheng-Jhe Lu",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
+  },
+  {
+    "sourceId": "huzhou-mogan-shen-2022",
+    "publisher": "Huzhou news pictures, on The Paper",
+    "publisherRoleLabel": "News feature",
+    "title": "Shen Yunhe of Mogan and the yellow bud over the fire",
+    "author": "Wu Jianxun",
+    "publishedDate": "2022-04-26",
+    "url": "https://www.thepaper.cn/newsDetail_forward_17791118"
   },
   {
     "sourceId": "ifeng-guangdong-puer-2015",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13587905/"
-  },
-  {
-    "sourceId": "leaf-size-gwas-2020",
-    "publisher": "PeerJ",
-    "publisherRoleLabel": "Original research",
-    "title": "Development of core-collections for Guizhou tea genetic resources and GWAS of leaf size using SNP developed by genotyping-by-sequencing",
-    "author": "Niu Suzhen and others",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7075365/"
-  },
-  {
-    "sourceId": "lee-its2-2017",
-    "publisher": "Journal of Food and Drug Analysis",
-    "publisherRoleLabel": "Original research",
-    "title": "DNA barcode and identification of the varieties and provenances of Taiwan domestic and imported made teas using ribosomal internal transcribed spacer 2 sequences",
-    "author": "Lee SC et al.",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9332525/"
-  },
-  {
-    "sourceId": "lei-biluochun-gwas-2023",
-    "publisher": "Plants",
-    "publisherRoleLabel": "Original research",
-    "title": "Genome-Wide Association Studies of Biluochun Tea Plant Populations in Dongting Mountain",
-    "author": "Lei Xiaogang et al.",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10650078/"
-  },
-  {
-    "sourceId": "li-2016",
-    "publisher": "Plant Physiology and Biochemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Developmental changes in carbon and nitrogen metabolism affect tea quality in different leaf position",
-    "author": "Li Zhi-Xin",
-    "publishedDate": "2016-09",
-    "url": "https://pubmed.ncbi.nlm.nih.gov/27380366/"
   }
 ];

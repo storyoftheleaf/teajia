@@ -3,6 +3,47 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "bamboo-tube:history",
+    "pageId": "bamboo-tube",
+    "sectionKey": "history",
+    "label": "An old use of a handy vessel",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Early bamboo teas of southwest Yunnan",
+    "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p21",
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bamboo-tube:making",
+    "pageId": "bamboo-tube",
+    "sectionKey": "making",
+    "label": "Fill, roast, tamp, fill",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Household method and a laboratory version",
+    "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
+    "sourceIds": [
+      "dixu-aroma-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "bamboo-tube:notice",
     "pageId": "bamboo-tube",
     "sectionKey": "notice",
@@ -747,6 +788,132 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "beigang-maojian:definition",
+    "pageId": "beigang-maojian",
+    "sectionKey": "definition",
+    "label": "The leaf that is patted till it sweats",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北港",
+        "pinyin": "běigǎng",
+        "gloss": "north harbor"
+      },
+      {
+        "original": "拍汗",
+        "pinyin": "pāi hàn",
+        "gloss": "patting till it sweats"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
+    "sourceIds": [
+      "sohu-hunan-small-yellow-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beigang-maojian:king-story",
+    "pageId": "beigang-maojian",
+    "sectionKey": "king-story",
+    "label": "The king’s tea shelf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "贊普",
+        "pinyin": "zànpǔ",
+        "gloss": "tsenpo, the king of Tibet"
+      },
+      {
+        "original": "常魯公",
+        "pinyin": "cháng lǔ gōng",
+        "gloss": "Lord Chang Lu"
+      },
+      {
+        "original": "灉湖含膏",
+        "pinyin": "yōnghú hán gāo",
+        "gloss": "the tea of Yonghu lake"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
+    "sourceIds": [
+      "rmzxw-yonghu-2018",
+      "tang-guoshi-bu"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "beigang-maojian:monks-story",
+    "pageId": "beigang-maojian",
+    "sectionKey": "monks-story",
+    "label": "What the monks sold as leftovers",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "yueyang",
+        "beigang",
+        "hunan"
+      ],
+      "name_any": [
+        "beigang",
+        "bei gang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貢餘茶",
+        "pinyin": "gòng yú chá",
+        "gloss": "tea left over from the tribute"
+      },
+      {
+        "original": "君山",
+        "pinyin": "jūnshān",
+        "gloss": "Junshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
+    "sourceIds": [
+      "rmzxw-yonghu-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "beipu:in-hsinchu",
     "pageId": "beipu",
     "sectionKey": "in-hsinchu",
@@ -795,166 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
     "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "beipu:leafhopper",
-    "pageId": "beipu",
-    "sectionKey": "leafhopper",
-    "label": "Why a leafhopper makes the tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "beipu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小綠葉蟬",
-        "pinyin": "xiǎo lǜ yèchán",
-        "gloss": "small green leafhopper"
-      },
-      {
-        "original": "青心大冇",
-        "pinyin": "Qīngxīn Dàmǎo",
-        "gloss": "Qingxin Dapang, a tea cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
-    "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "beipu:where-it-is",
-    "pageId": "beipu",
-    "sectionKey": "where-it-is",
-    "label": "Where Beipu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "beipu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北埔",
-        "pinyin": "Běibù",
-        "gloss": "Beipu, a Hakka township in Hsinchu County"
-      }
-    ],
-    "rev": 1,
-    "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
-    "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:definition",
-    "pageId": "ben-shan",
-    "sectionKey": "definition",
-    "label": "Ben Shan, the close relative",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "本山",
-        "pinyin": "ben shan",
-        "gloss": "this mountain, or original mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019",
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:making",
-    "pageId": "ben-shan",
-    "sectionKey": "making",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use and what is valued",
-    "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:notice",
-    "pageId": "ben-shan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Ben Shan oolong is noted for flowers and fruit in the aroma, a close likeness to Tie Guan Yin, and a finish without Guanyin rhyme.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "hong-benshan-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ben-shan:parentage",
-    "pageId": "ben-shan",
-    "sectionKey": "parentage",
-    "label": "A child of Tie Guan Yin",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ben-shan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA parentage and the dissent",
-    "text": "A 2022 DNA study of 117 Chinese cultivars found that Ben Shan matched Tie Guan Yin as parent and child at every one of its 45 markers, a link the breeding records do not give. The authors think Ben Shan most likely arose from a natural cross. The other parent is unknown. An older opinion runs the other way: that Ben Shan came from elsewhere in Fujian and may even be the older of the two.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "wang-snp-pedigree-2022"
-    ],
     "reviewState": "approved"
   }
 ];

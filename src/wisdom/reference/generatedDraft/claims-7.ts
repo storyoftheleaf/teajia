@@ -5,6 +5,88 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bailin-gongfu:white-tea-town",
+    "pageId": "bailin-gongfu",
+    "sectionKey": "white-tea-town",
+    "label": "When red was the famous one",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "fujian",
+        "fuding"
+      ],
+      "name_any": [
+        "bailin",
+        "bai lin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红改绿",
+        "pinyin": "hóng gǎi lǜ",
+        "gloss": "changing red to green, the order of the 1970s"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Today people come to Bailin for white tea, and most of them have never heard of the red. It used to be the other way round. In the late nineteenth century Fuding sent out twenty thousand chests of red tea. Later it went by sea to Yingkou in the north-east, and on through the border town of Manzhouli to the Soviet Union. At the end of the 1950s buyers abroad began to want less of it. In the early 1970s the district changed over to other tea, and the red was nearly forgotten.",
+    "sourceIds": [
+      "sohu-bailin-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Today people come to Bailin for white tea, and most of them have never heard of the red. It used to be the other way round. In the late nineteenth century Fuding sent out twenty thousand chests of red tea. Later it went by sea to Yingkou in the north-east, and on through the border town of Manzhouli to the Soviet Union. At the end of the 1950s buyers abroad began to want less of it. In the early 1970s the district changed over to other tea, and the red was nearly forgotten.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-7015B2E23AB175769C2C9C8A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bamboo-tube:aroma-why",
+    "pageId": "bamboo-tube",
+    "sectionKey": "aroma-why",
+    "label": "Why it smells of wood",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "bamboo-tube"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Aroma of one experimental bamboo tea",
+    "text": "A 2025 study took leaf from one village in Guangnan and made it four ways: white, red, green and bamboo tube tea. The tube version was packed in bamboo and roasted over charcoal for 18 hours, and its distinctive note to the tasting panel was woody. It carried less than a quarter of the total aroma of the white and red teas from the same leaf, and only a little more than the green. Among its compounds the authors pointed to anethole, which smells spicy and woody. The study did not separate what came from the bamboo from what came from the long fire, so how much of the scent is cane and how much is charcoal stays open.",
+    "sourceIds": [
+      "dixu-aroma-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma of one experimental bamboo tea",
+        "text": "A 2025 study took leaf from one village in Guangnan and made it four ways: white, red, green and bamboo tube tea. The tube version was packed in bamboo and roasted over charcoal for 18 hours, and its distinctive note to the tasting panel was woody. It carried less than a quarter of the total aroma of the white and red teas from the same leaf, and only a little more than the green. Among its compounds the authors pointed to anethole, which smells spicy and woody. The study did not separate what came from the bamboo from what came from the long fire, so how much of the scent is cane and how much is charcoal stays open.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-481F1146745FF76FE2C9CD50"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bamboo-tube:definition",
     "pageId": "bamboo-tube",
     "sectionKey": "definition",
@@ -881,92 +963,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-26",
         "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:basket-why",
-    "pageId": "basket-tea",
-    "sectionKey": "basket-why",
-    "label": "Why the weave matters",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How a breathing package may affect ageing",
-    "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
-    "sourceIds": [
-      "puerh-containers-2026",
-      "wikipedia-zh-an-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How a breathing package may affect ageing",
-        "text": "A basket is not a jar. Air and moisture can pass through the weave, so the tea follows the room it sits in, while a lining of bamboo leaf, standard in An tea, and a tight press slow the exchange. Containers do steer ageing. A 2026 study kept raw pu'er for three years in a pottery jar, an iron can, a carton, a wooden box and its own wrapping, and traced the differences in flavour mainly to the small climate inside each one. That trial had no basket in it, so the effect of the weave itself is still a reasonable guess and not a measurement.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BE8E332C2E77AA5609478327",
-          "EVIDENCE-79B26FC6B92315B6C23D634C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "basket-tea:definition",
-    "pageId": "basket-tea",
-    "sectionKey": "definition",
-    "label": "A package that is also the mould",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "basket-tea"
-    },
-    "terms": [
-      {
-        "original": "篓装",
-        "pinyin": "lou zhuang",
-        "gloss": "basket packed"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liu Bao",
-        "gloss": "dark tea of Guangxi"
-      },
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An",
-        "gloss": "basket tea of Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark teas sold and aged in their baskets",
-    "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark teas sold and aged in their baskets",
-        "text": "Basket tea, lou zhuang, is dark tea pressed into a woven bamboo basket and kept in it. The basket shapes the tea, carries it and stays around it while it ages. Liu Bao from Guangxi and Liu An from Qimen are the two met most often, and Anhua in Hunan packs some of its dark tea this way too. The word names the package, so it says nothing about the age or quality of what is inside.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-241EE9980F87FFB5D4BA6E43"
-        ]
       }
     ],
     "pageVisibility": "public"

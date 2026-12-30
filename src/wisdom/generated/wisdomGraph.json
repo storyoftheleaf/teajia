@@ -313,6 +313,14 @@
       "growsIn": "wuyi-mountains"
     },
     {
+      "id": "beigang-maojian",
+      "label": "Beigang Maojian",
+      "kind": "tea_type",
+      "cn": "北港毛尖",
+      "leaf": "yellow",
+      "parent": "yellow"
+    },
+    {
       "id": "beipu",
       "label": "Beipu",
       "kind": "tea_area",
@@ -386,6 +394,14 @@
       "foundOn": [
         "sheng"
       ]
+    },
+    {
+      "id": "butter-tea",
+      "label": "Tibetan butter tea",
+      "kind": "leaf_grade",
+      "cn": "酥油茶",
+      "leaf": "dark",
+      "open": "own"
     },
     {
       "id": "camphor-aroma",
@@ -508,6 +524,17 @@
       "cn": "大雪山",
       "leaf": "sheng",
       "parent": "yunnan"
+    },
+    {
+      "id": "da-ye-qing",
+      "label": "Da Ye Qing",
+      "kind": "tea_type",
+      "cn": "廣東大葉青",
+      "leaf": "yellow",
+      "parent": "yellow",
+      "madeIn": [
+        "guangdong"
+      ]
     },
     {
       "id": "da-ye-zhong",
@@ -795,6 +822,17 @@
       "open": "any"
     },
     {
+      "id": "gong-mei",
+      "label": "Gong Mei",
+      "kind": "tea_type",
+      "cn": "貢眉",
+      "leaf": "white",
+      "parent": "white",
+      "madeIn": [
+        "jianyang"
+      ]
+    },
+    {
       "id": "gong-ting",
       "label": "Gong Ting",
       "kind": "leaf_grade",
@@ -945,6 +983,17 @@
       "growsIn": "phoenix-mountain"
     },
     {
+      "id": "hei-brick",
+      "label": "Hei brick",
+      "kind": "tea_type",
+      "cn": "黑磚",
+      "leaf": "dark",
+      "parent": "dark",
+      "madeIn": [
+        "anhua"
+      ]
+    },
+    {
       "id": "hekai",
       "label": "Hekai",
       "kind": "tea_area",
@@ -1092,6 +1141,17 @@
       "cn": "黄山群体种",
       "leaf": "green",
       "growsIn": "huangshan"
+    },
+    {
+      "id": "huoshan-huangdacha",
+      "label": "Huoshan Huangdacha",
+      "kind": "tea_type",
+      "cn": "霍山黃大茶",
+      "leaf": "yellow",
+      "parent": "yellow",
+      "madeIn": [
+        "anhui"
+      ]
     },
     {
       "id": "huoshan-huangya",
@@ -1743,6 +1803,14 @@
       "parent": "menghai-county"
     },
     {
+      "id": "mi-brick",
+      "label": "Mi brick",
+      "kind": "tea_type",
+      "cn": "米磚",
+      "leaf": "red",
+      "parent": "red"
+    },
+    {
       "id": "mi-lan-xiang",
       "label": "Mi Lan Xiang",
       "kind": "cultivar",
@@ -1797,6 +1865,17 @@
       "cn": "木州",
       "leaf": "green",
       "parent": "northern-vietnam-highlands"
+    },
+    {
+      "id": "mogan-huangya",
+      "label": "Mogan Huangya",
+      "kind": "tea_type",
+      "cn": "莫干黃芽",
+      "leaf": "yellow",
+      "parent": "yellow",
+      "madeIn": [
+        "zhejiang"
+      ]
     },
     {
       "id": "moonlight-white",
@@ -2064,6 +2143,17 @@
       "cn": "坪林",
       "leaf": "oolong-twisted",
       "parent": "taiwan"
+    },
+    {
+      "id": "pingyang-huang-tang",
+      "label": "Pingyang Huang Tang",
+      "kind": "tea_type",
+      "cn": "平陽黃湯",
+      "leaf": "yellow",
+      "parent": "yellow",
+      "madeIn": [
+        "zhejiang"
+      ]
     },
     {
       "id": "po-tou",
@@ -2739,6 +2829,14 @@
       "parent": "japan"
     },
     {
+      "id": "weishan-maojian",
+      "label": "Weishan Maojian",
+      "kind": "tea_type",
+      "cn": "溈山毛尖",
+      "leaf": "yellow",
+      "parent": "yellow"
+    },
+    {
       "id": "wenshan-baozhong",
       "label": "Wenshan Baozhong",
       "kind": "tea_type",
@@ -3076,6 +3174,14 @@
       "cn": "玉兰香",
       "leaf": "oolong-dark",
       "growsIn": "phoenix-mountain"
+    },
+    {
+      "id": "yuan-an-luyuan",
+      "label": "Luyuan Maojian",
+      "kind": "tea_type",
+      "cn": "遠安鹿苑",
+      "leaf": "yellow",
+      "parent": "yellow"
     },
     {
       "id": "yuchi",

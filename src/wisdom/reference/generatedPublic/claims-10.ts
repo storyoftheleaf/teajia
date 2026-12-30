@@ -3,6 +3,361 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-yu-ling:name-story",
+    "pageId": "da-yu-ling",
+    "sectionKey": "name-story",
+    "label": "The ridge of Yu the Great",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大禹治水",
+        "pinyin": "dà yǔ zhì shuǐ",
+        "gloss": "Yu the Great tames the waters"
+      },
+      {
+        "original": "蔣經國",
+        "pinyin": "jiǎng jīngguó",
+        "gloss": "Chiang Ching-kuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Yu the Great is the hero of China’s great flood story. The whole country was under water. His father had tried to stop it with walls, and failed. Yu dug channels and led the water to the sea. It took him thirteen years, and they say that three times he passed his own front door, heard his child crying inside, and didn’t go in. Afterwards they made him king.\n\nIn the 1950s the government of Taiwan set old soldiers to building a road across the mountains, mostly by hand. On 2 November 1958 Chiang Kai-shek came up to look at the hardest part. The place had a name that was awkward to say. His son Chiang Ching-kuo, who was in charge of the soldiers, gave it a new one. What these men were doing, he thought, was no easier than what Yu did.",
+    "sourceIds": [
+      "wikipedia-zh-dayuling"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yu-ling:what-is-left",
+    "pageId": "da-yu-ling",
+    "sectionKey": "what-is-left",
+    "label": "What is still sold",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There are a few gardens left lower down the road. Together they make about 10,000 jin a year, some six tonnes, by one tea writer’s count.\n\nIf a packet says 105K and the year on it is later than 2015, it isn’t from there. The kilometre stones have been counted again since, so today’s numbers are about two lower than the old ones.",
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yu-ling:where-it-is",
+    "pageId": "da-yu-ling",
+    "sectionKey": "where-it-is",
+    "label": "The top of the road",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大禹嶺",
+        "pinyin": "dà yǔ lǐng",
+        "gloss": "Da Yu Ling"
+      },
+      {
+        "original": "雪烏龍",
+        "pinyin": "xuě wūlóng",
+        "gloss": "snow oolong, what the 105K garden called its tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Da Yu Ling is a pass, the place where Taiwan’s Central Cross-Island Highway goes over the spine of the island. The pass itself is at 2,636 metres, and the road goes through it in a tunnel just below. Tea grows on the slopes beside the road, and its top garden used to be the highest in Taiwan.\n\nIt is so cold that the leaf hardly grows, and it comes out thick and tender. The tea is soft, sweet and clean, gold with some green in it. Gardens here are named by the kilometre stones on the highway. 105K was the famous one.",
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014",
+      "wikipedia-zh-dayuling"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:flowering-tea-story",
+    "pageId": "dali",
+    "sectionKey": "flowering-tea-story",
+    "label": "The horse that neighed and the tree that flowered",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "感通寺",
+        "pinyin": "gǎntōng sì",
+        "gloss": "Gantong temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xu Xiake’s own diary; the horse and the flower are a legend he retells.",
+    "text": "In 1639 the tea at Gantong temple, on the mountain above Dali, came out rather dark. The monks fired it and then dried it in the sun. The traveller Xu Xiake drank it there and thought it tasted very good.\n\nHe had walked in while it was being picked. The tea trees in the courtyard stood among tall pines and bamboo and were about ten metres high, and every picker was up a ladder.\n\nIn front of the hall was a stone pavilion with twelve poems in it. They had been written by an emperor. Some 250 years before, when the first Ming emperor had just taken Yunnan, a monk from this temple travelled to the capital with two presents, a white horse and a tea tree. The emperor came out to look at them. At that moment, the story goes, the horse neighed and the tea tree burst into flower.\n\nThe emperor was delighted. When the monk went home by river, he wrote him a poem for each place the boat would pass, and he told his scholars to write some too. By Xu Xiake's time the emperor's own handwriting was lost, but the poems were still there, cut in stone.",
+    "sourceIds": [
+      "xu-xiake-diary-dian-8"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:grown-in-dali",
+    "pageId": "dali",
+    "sectionKey": "grown-in-dali",
+    "label": "Tea grown in Dali",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea grown within Dali Prefecture, mainly Cang mountains and Nanjian.",
+    "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:on-a-label",
+    "pageId": "dali",
+    "sectionKey": "on-a-label",
+    "label": "Pressed in Dali, grown elsewhere",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "A Dali or Xiaguan name on pressed pu'er; not a statement about any one maker's blends.",
+    "text": "Dali on a tuocha or cake says where the tea was pressed, not where the leaf grew. The Xiaguan trade has long blended leaf brought in from other parts of Yunnan, with Lincang counties such as Fengqing often named among them. Reading a Xiaguan tuocha as Dali leaf is a mistake. It is better read as a Dali pressing of Yunnan leaf, and the maker is a separate question from the place.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:tuocha-trade",
+    "pageId": "dali",
+    "sectionKey": "tuocha-trade",
+    "label": "The tuocha trade at Xiaguan",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "沱茶",
+        "pinyin": "tuóchá",
+        "gloss": "bowl tea, a bowl shaped compressed tea"
+      },
+      {
+        "original": "下关",
+        "pinyin": "Xiàguān",
+        "gloss": "Xiaguan, the tea town of Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xiaguan as a compressed tea trading and pressing town; the tuocha tied to it. Not the factory's own history, which has its own page.",
+    "text": "Xiaguan stood on the old caravan routes that carried Yunnan tea north to Sichuan and Tibet, and from the early twentieth century it was a gathering and pressing town for compressed tea. The bowl shaped tuocha is tied to Xiaguan: trading houses there are credited with developing it, and it is pressed there still. Sources give different years for when the shape first appeared, so no date is settled here. The trade at Xiaguan is the reason the name Dali shows up on pu’er at all.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dali:where-it-is",
+    "pageId": "dali",
+    "sectionKey": "where-it-is",
+    "label": "Where Dali is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dali"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理",
+        "pinyin": "Dàlǐ",
+        "gloss": "Dali"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dali Prefecture as a place in tea; Xiaguan's position.",
+    "text": "Dali is a prefecture in western Yunnan, north of Lincang and well north of the pu’er mountains of Xishuangbanna. Its best known tea place is the town of Xiaguan, which sits between the Cang mountains and Erhai lake. Dali is a place in tea mostly because of what was pressed and traded there, and much less because of what grows there.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:aged",
+    "pageId": "dancong",
+    "sectionKey": "aged",
+    "label": "Aged Dancong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陈年",
+        "pinyin": "chénnián",
+        "gloss": "aged, kept for years"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chen nian, aged Dancong",
+    "text": "Chen nian, aged, on a Dancong means tea kept for years after it was made, not sold in its first season. Dancong is roasted well enough to keep. Over the years the high flower scent settles, the cup turns rounder and sweeter, and an aged aroma, chen xiang, comes in. How many years that takes is not agreed.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:aged-tcm",
+    "pageId": "dancong",
+    "sectionKey": "aged-tcm",
+    "label": "Warmer with age",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What Chinese medicine says of aged oolong",
+    "text": "Chinese medicine sorts tea by how it sits in the body, from cooling to warming, judged by long use rather than measured. By that tradition, roasting and years move an oolong toward the warm side, which is why aged oolong is the one reached for in the cold months.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:aged-why",
+    "pageId": "dancong",
+    "sectionKey": "aged-why",
+    "label": "What the years change in the leaf",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What the years change in oolong leaf: the 2021 storage study.",
+    "text": "A 2021 study measured the compounds in oolong kept for different lengths of time. As the years went on, most of the plain catechins fell, along with tannins, flavonols and amino acids, while fatty acids and organic acids rose; the gallated catechins and caffeine stayed much as they were. Less of what grips and dries the mouth, and a little more soft acidity, is what a drinker meets as a rounder, mellower cup.",
+    "sourceIds": [
+      "oolong-storage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:ageing",
+    "pageId": "dancong",
+    "sectionKey": "ageing",
+    "label": "Keeping Dancong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:aromas",
     "pageId": "dancong",
     "sectionKey": "aromas",
@@ -598,347 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
     "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "daping-anxi:mao-xie-home",
-    "pageId": "daping-anxi",
-    "sectionKey": "mao-xie-home",
-    "label": "Home of Mao Xie",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "village"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Maoxie cultivar and its home.",
-    "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wiki-maoxie-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "daping-anxi:where-it-is",
-    "pageId": "daping-anxi",
-    "sectionKey": "where-it-is",
-    "label": "A township of Anxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Administrative make-up.",
-    "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
-    "sourceIds": [
-      "wiki-daping-anxi-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:flushes",
-    "pageId": "darjeeling",
-    "sectionKey": "flushes",
-    "label": "Four flushes and the muscatel",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The seasonal pluckings as usually described",
-    "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:history",
-    "pageId": "darjeeling",
-    "sectionKey": "history",
-    "label": "China bushes on a Himalayan slope",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Founding of the gardens and the planting stock",
-    "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:season-why",
-    "pageId": "darjeeling",
-    "sectionKey": "season-why",
-    "label": "What the season changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Six samples from two gardens in one study",
-    "text": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. ",
-    "sourceIds": [
-      "de-darjeeling-seasons-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "darjeeling:where-it-is",
-    "pageId": "darjeeling",
-    "sectionKey": "where-it-is",
-    "label": "Where Darjeeling is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, height, climate and protected name",
-    "text": "Darjeeling tea comes from the hill country of Darjeeling and Kalimpong in the north of West Bengal, on the Himalayan slopes between Nepal, Bhutan and Sikkim. The gardens lie between about 600 and 2,000 metres. Winters are cool and dry, the monsoon is heavy, cloud often hangs on the slopes and the steep ground drains fast. The name is a registered geographical indication, India's first, granted in 2004.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:ageing",
-    "pageId": "dark",
-    "sectionKey": "ageing",
-    "label": "Dark tea and age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:brewing",
-    "pageId": "dark",
-    "sectionKey": "brewing",
-    "label": "Brewing dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:brewing-pressed",
-    "pageId": "dark",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:common-impressions",
-    "pageId": "dark",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:definition",
-    "pageId": "dark",
-    "sectionKey": "definition",
-    "label": "What dark tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "黑茶",
-        "pinyin": "hēi chá",
-        "gloss": "dark tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:history",
-    "pageId": "dark",
-    "sectionKey": "history",
-    "label": "How the trade grew",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:making",
-    "pageId": "dark",
-    "sectionKey": "making",
-    "label": "How dark tea is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "渥堆",
-        "pinyin": "wò duī",
-        "gloss": "piling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dark:why",
-    "pageId": "dark",
-    "sectionKey": "why",
-    "label": "Why it was made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "边销茶",
-        "pinyin": "biān xiāo chá",
-        "gloss": "border tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dayao-mountain:cliff-tea",
-    "pageId": "dayao-mountain",
-    "sectionKey": "cliff-tea",
-    "label": "The cliff tea that isn’t tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "dayao",
-        "jinxiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "石崖茶",
-        "pinyin": "shí yá chá",
-        "gloss": "stone cliff tea"
-      },
-      {
-        "original": "亮叶杨桐",
-        "pinyin": "liàng yè yángtóng",
-        "gloss": "Adinandra nitida"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The other famous leaf here is shiya cha, stone cliff tea. It grows on rock faces so steep that, the story goes, monkeys were once trained to pick it. It is thick, pale green and sweet.\n\nIt isn’t tea, though. The bush is Adinandra nitida, from a different plant family, and it has almost no caffeine.",
-    "sourceIds": [
-      "adinandra-nitida-2024",
-      "sina-shiya-tea-2019"
-    ],
     "reviewState": "approved"
   }
 ];

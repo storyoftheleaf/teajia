@@ -5,6 +5,195 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-guiping-xishan-2020",
+    "publisher": "Guiping Jiefang, on Sohu",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan tea and its thousand years",
+    "author": "",
+    "publishedDate": "2020-11-12",
+    "url": "https://www.sohu.com/a/431402720_120053185"
+  },
+  {
+    "sourceId": "sohu-guishan-lingyou-2018",
+    "publisher": "A Buddhist reader, on Sohu",
+    "publisherRoleLabel": "Extract from the lamp records",
+    "title": "The Chan master Lingyou of Weishan",
+    "author": "",
+    "publishedDate": "2018-12-10",
+    "url": "https://www.sohu.com/a/280967215_99944394"
+  },
+  {
+    "sourceId": "sohu-hankou-tea-port-2026",
+    "publisher": "Chu Tian Shu, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Hankou: a hundred years of the great tea port of the East",
+    "author": "",
+    "publishedDate": "2026-08-28",
+    "url": "https://www.sohu.com/a/1068696795_121106908"
+  },
+  {
+    "sourceId": "sohu-huang-pian-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Yellow leaf from old trees",
+    "author": "",
+    "publishedDate": "2018-12-28",
+    "url": "https://www.sohu.com/a/775856882_121894856"
+  },
+  {
+    "sourceId": "sohu-human-puer-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Book extract",
+    "title": "A tea light in taste and scented like lotus",
+    "author": "",
+    "publishedDate": "2019-01-05",
+    "url": "https://m.sohu.com/a/286925641_99926724/"
+  },
+  {
+    "sourceId": "sohu-hunan-small-yellow-2023",
+    "publisher": "A tea writer on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Small leaf yellow teas: Beigang Maojian and Weishan Maojian",
+    "author": "",
+    "publishedDate": "2023-07-14",
+    "url": "https://www.sohu.com/a/700177924_121708533"
+  },
+  {
+    "sourceId": "sohu-jianyang-white-wu-lin-2020",
+    "publisher": "A Jianyang tea writer, on Sohu",
+    "publisherRoleLabel": "Specialist essay",
+    "title": "The history of Jianyang’s white tea",
+    "author": "Wu Lin",
+    "publishedDate": "2020-07-24",
+    "url": "https://www.sohu.com/a/409591650_120051137"
+  },
+  {
+    "sourceId": "sohu-jiuqu-2020",
+    "publisher": "Hanlin Tea House, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Jiu Qu Hong Mei, the red tea of the Republic years",
+    "author": "",
+    "publishedDate": "2020-05-21",
+    "url": "https://www.sohu.com/a/396642099_99909821"
+  },
+  {
+    "sourceId": "sohu-kunming-iron-cake-2024",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The Kunming iron cake",
+    "author": "",
+    "publishedDate": "2024-07-31",
+    "url": "https://m.sohu.com/a/797437355_563023/"
+  },
+  {
+    "sourceId": "sohu-kunming-ripe-tea-2025",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The first ripe tea, a taste from Kunming",
+    "author": "",
+    "publishedDate": "2025-03-04",
+    "url": "https://m.sohu.com/a/866519030_121124791/"
+  },
+  {
+    "sourceId": "sohu-lao-gan-hong-2026",
+    "publisher": "Studies in Lu’an Tea, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "How the big yellow tea of west Anhui became Laiwu’s old dry roast",
+    "author": "Gao Yong",
+    "publishedDate": "2026-12-24",
+    "url": "https://www.sohu.com/a/1119189757_121106832"
+  },
+  {
+    "sourceId": "sohu-li-guzhuang-2022",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea producer",
+    "title": "1900, the year Li Ji Gu Zhuang began",
+    "author": "",
+    "publishedDate": "2022-08-03",
+    "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
+    "sourceId": "sohu-lingyun-2022",
+    "publisher": "Guangxi Haoye, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lingyun white down",
+    "author": "",
+    "publishedDate": "2022-05-13",
+    "url": "https://www.sohu.com/a/546717401_120077001"
+  },
+  {
+    "sourceId": "sohu-mangfei-name-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Mangfei, the story of an odd name",
+    "author": "",
+    "publishedDate": "2018-06-12",
+    "url": "https://www.sohu.com/a/235222372_822855"
+  },
+  {
+    "sourceId": "sohu-mangfei-village-2022",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Mangfei, one of the four small dragons of Lincang",
+    "author": "",
+    "publishedDate": "2022-06-15",
+    "url": "https://www.sohu.com/a/557353040_121394196"
+  },
+  {
+    "sourceId": "sohu-mi-brick-2021",
+    "publisher": "A tea writer on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Mi brick",
+    "author": "",
+    "publishedDate": "2021-09-25",
+    "url": "https://www.sohu.com/a/492035054_100202955"
+  },
+  {
+    "sourceId": "sohu-moonlight-white-2016",
+    "publisher": "Qijian Tea, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Yunnan’s odd white teas: Moonlight White and dragon pearls",
+    "author": "Lao Yang",
+    "publishedDate": "2016-10-25",
+    "url": "https://www.sohu.com/a/117167897_388929"
+  },
+  {
+    "sourceId": "sohu-old-tie-guan-yin-2023",
+    "publisher": "Shenzhou Chayun, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is old Tie Guan Yin?",
+    "author": "",
+    "publishedDate": "2023-12-18",
+    "url": "https://www.sohu.com/a/744919220_99926623"
+  },
+  {
+    "sourceId": "sohu-pasha-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The Pasha tea mountain",
+    "author": "",
+    "publishedDate": "2019-10-19",
+    "url": "https://www.sohu.com/a/348173654_275941"
+  },
+  {
+    "sourceId": "sohu-peng-xianze",
+    "publisher": "China Dark Tea Net, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Peng Xianze and the dark tea of Anhua",
+    "author": "Peng Yisha",
+    "publishedDate": "2019-09-12",
+    "url": "https://www.sohu.com/a/340442166_274923"
+  },
+  {
+    "sourceId": "sohu-pingyang-visit-2023",
+    "publisher": "Anran Guancha, on Sohu",
+    "publisherRoleLabel": "Travel report",
+    "title": "Three days among the makers of Pingyang Huang Tang",
+    "author": "",
+    "publishedDate": "2023-04-30",
+    "url": "https://m.sohu.com/a/671813759_381828/"
+  },
+  {
     "sourceId": "sohu-shuangjiang-tea-2020",
     "publisher": "Sohu",
     "publisherRoleLabel": "Local history",
@@ -41,6 +230,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/683692175_121123898"
   },
   {
+    "sourceId": "sohu-ten-yellow-teas-2020",
+    "publisher": "A Cup of Green Tea, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Ten well-known yellow teas, where they come from and what is told about them",
+    "author": "",
+    "publishedDate": "2020-05-25",
+    "url": "https://www.sohu.com/a/397503791_100148576"
+  },
+  {
     "sourceId": "sohu-terrace-tea-2017",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -48,6 +246,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-07-19",
     "url": "https://www.sohu.com/a/158445345_259312"
+  },
+  {
+    "sourceId": "sohu-three-bricks-2020",
+    "publisher": "A tea writer on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Fu brick, hua brick and black brick: what is the difference?",
+    "author": "",
+    "publishedDate": "2020-10-18",
+    "url": "https://www.sohu.com/a/425496692_120064958"
   },
   {
     "sourceId": "sohu-tuo-caravan-2020",
@@ -59,6 +266,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/364999732_482413"
   },
   {
+    "sourceId": "sohu-weishan-ningxiang-2016",
+    "publisher": "Cunyou Net, on Sohu",
+    "publisherRoleLabel": "Local guide",
+    "title": "Weishan of Hunan",
+    "author": "",
+    "publishedDate": "2016-01-11",
+    "url": "https://www.sohu.com/a/53898363_365298"
+  },
+  {
     "sourceId": "sohu-wenshan-tea-customs-2020",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -66,6 +282,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2020-10-08",
     "url": "https://www.sohu.com/a/423267250_680727"
+  },
+  {
+    "sourceId": "sohu-white-tea-cakes-2017",
+    "publisher": "A tea seller’s notes, on Sohu",
+    "publisherRoleLabel": "Tea seller’s memoir",
+    "title": "Old white tea cakes you may not know",
+    "author": "",
+    "publishedDate": "2017-03-13",
+    "url": "https://www.sohu.com/a/128684978_394552"
   },
   {
     "sourceId": "sohu-wuliang-2016",
@@ -84,6 +309,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-11-12",
     "url": "https://m.sohu.com/a/203964407_712541/"
+  },
+  {
+    "sourceId": "sohu-yellow-tea-family-2019",
+    "publisher": "Tea Travel World, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "The yellow tea family, close cousins of green tea",
+    "author": "",
+    "publishedDate": "2019-04-10",
+    "url": "https://www.sohu.com/a/307046269_369603"
+  },
+  {
+    "sourceId": "sohu-yichang-yuanan-2016",
+    "publisher": "Yichang Tourism, on Sohu",
+    "publisherRoleLabel": "Travel guide",
+    "title": "What to eat and drink in Yuan’an",
+    "author": "",
+    "publishedDate": "2016-08-15",
+    "url": "https://www.sohu.com/a/110497198_377134"
   },
   {
     "sourceId": "sohu-yiwu-villages-2016",
@@ -111,6 +354,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-10-21",
     "url": "https://www.sohu.com/a/199275563_488807"
+  },
+  {
+    "sourceId": "sohu-zhangdun-revival-2023",
+    "publisher": "A local report, on Sohu",
+    "publisherRoleLabel": "Local report",
+    "title": "Looking for the way back for Zhangdun’s small white tea",
+    "author": "",
+    "publishedDate": "2023-05-22",
+    "url": "https://www.sohu.com/a/677925108_121117481"
+  },
+  {
+    "sourceId": "sohu-zhangdun-small-white-2020",
+    "publisher": "Shuo Cha, on Sohu",
+    "publisherRoleLabel": "Local essay",
+    "title": "The small white tea of Zhangdun",
+    "author": "Chen Xueli",
+    "publishedDate": "2020-07-02",
+    "url": "https://www.sohu.com/a/405277700_100071536"
   },
   {
     "sourceId": "song-zhong-legend",
@@ -194,6 +455,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.udn.com/tea520/183170811"
   },
   {
+    "sourceId": "tang-guoshi-bu",
+    "publisher": "Wikisource, after Li Zhao",
+    "publisherRoleLabel": "Tang dynasty book of notes",
+    "title": "Supplement to the History of the Tang",
+    "author": "Li Zhao",
+    "publishedDate": "800s",
+    "url": "https://zh.wikisource.org/wiki/%E5%94%90%E5%9C%8B%E5%8F%B2%E8%A3%9C"
+  },
+  {
     "sourceId": "tang-shaping-2025",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",
@@ -257,6 +527,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
   },
   {
+    "sourceId": "tea-museum-mogan-2020",
+    "publisher": "China National Tea Museum",
+    "publisherRoleLabel": "Museum article",
+    "title": "Learning Chinese tea with the Tea Museum: Mogan Huangya",
+    "author": "Zixi",
+    "publishedDate": "2020-06-19",
+    "url": "https://www.sohu.com/a/403068973_349225"
+  },
+  {
     "sourceId": "tea-self-incompatibility-2016",
     "publisher": "Scientific Reports (PMC)",
     "publisherRoleLabel": "Original research",
@@ -300,6 +579,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Huang Jigang",
     "publishedDate": "2021",
     "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
+  },
+  {
+    "sourceId": "tea-society-yellow-2021",
+    "publisher": "China Tea Science Society, on The Paper",
+    "publisherRoleLabel": "Specialist overview",
+    "title": "Yellow tea, the small family: where it comes from and its kinds",
+    "author": "Du Xiao",
+    "publishedDate": "2021-08-30",
+    "url": "https://m.thepaper.cn/newsDetail_forward_14283644"
   },
   {
     "sourceId": "tea-ssr-map-2014",
@@ -615,293 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wang Xin",
     "publishedDate": "2016-07-12",
     "url": "https://blog.sina.com.cn/s/blog_731019dd0102wfmo.html"
-  },
-  {
-    "sourceId": "wang-xishuangbanna-metabolomics-2026",
-    "publisher": "Foods (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomic Characterization of Sun-Dried Green Tea from Different Regions of Xishuangbanna",
-    "author": "Longhao Wang and others",
-    "publishedDate": "2026-07",
-    "url": "https://www.mdpi.com/2304-8158/15/14/2503"
-  },
-  {
-    "sourceId": "white-tea-storage-years-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomics investigation of the chemical variations in white teas with different producing areas and storage durations",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10825419/"
-  },
-  {
-    "sourceId": "white2tea-ripe-puer",
-    "publisher": "white2tea",
-    "publisherRoleLabel": "Tea producer",
-    "title": "Ripe Puer Tea: A Beginner's Guide to Appreciating Shou",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://white2tea.com/blogs/blog/ripe-puer-tea-a-beginners-guide-to-appreciating-shou"
-  },
-  {
-    "sourceId": "wiki-anji-county-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Anji County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Anji_County"
-  },
-  {
-    "sourceId": "wiki-anji-county-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Anji County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E5%90%89%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-baxian-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Baxian Tea",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AB%E4%BB%99%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-biluochun-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Biluochun",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Biluochun"
-  },
-  {
-    "sourceId": "wiki-biluochun-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Biluochun (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A2%A7%E8%9E%BA%E6%98%A5"
-  },
-  {
-    "sourceId": "wiki-daping-anxi-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Daping Township, Anxi",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9D%AA%E4%B9%A1_%28%E5%AE%89%E6%BA%AA%E5%8E%BF%29"
-  },
-  {
-    "sourceId": "wiki-fuan-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Fu'an City",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%AE%89%E5%B8%82"
-  },
-  {
-    "sourceId": "wiki-huangcha-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yellow tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-huangshan-district-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan District",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E5%8C%BA"
-  },
-  {
-    "sourceId": "wiki-huoshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%9C%8D%E5%B1%B1%E9%BB%84%E8%8A%BD"
-  },
-  {
-    "sourceId": "wiki-huqiu-town-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huqiu Town",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%99%8E%E9%82%B1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-jianou-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jian'ou City",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E7%93%AF%E5%B8%82"
-  },
-  {
-    "sourceId": "wiki-jinjunmei-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Jun Mei (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E9%AA%8F%E7%9C%89"
-  },
-  {
-    "sourceId": "wiki-jinzhai-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jinzhai County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%AF%A8%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-junshan-island-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Junshan Island",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Junshan_Island"
-  },
-  {
-    "sourceId": "wiki-junshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Junshan Yinzhen (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%9B%E5%B1%B1%E9%93%B6%E9%92%88"
-  },
-  {
-    "sourceId": "wiki-keemun-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Keemun",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Keemun"
-  },
-  {
-    "sourceId": "wiki-langxi-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Langxi County (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%83%8E%E6%BA%AA%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-liubao-town-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Liubao town",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-longjing-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Longjing tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E4%BA%95%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-maoxie-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9_%28%E8%8C%B6%29"
-  },
-  {
-    "sourceId": "wiki-mengding-huangya-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mengding Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%92%99%E9%A1%B6%E9%BB%84%E8%8A%BD"
-  },
-  {
-    "sourceId": "wiki-pinglin-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pinglin District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%9D%AA%E6%9E%97%E5%8D%80"
-  },
-  {
-    "sourceId": "wiki-qihong-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Qimen red tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A5%81%E9%97%A8%E7%BA%A2%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-shuixian-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Xian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E4%BB%99%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-slx-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sun Link Sea Forest and Nature Resort",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%9D%89%E6%9E%97%E6%BA%AA"
-  },
-  {
-    "sourceId": "wiki-taiwan-tea-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Taiwanese_tea"
-  },
-  {
-    "sourceId": "wiki-wuyi-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wuyi Mountains",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
-  },
-  {
-    "sourceId": "wiki-xiaozhong-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhengshan Xiaozhong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%B1%B1%E5%B0%8F%E7%A8%AE"
   }
 ];

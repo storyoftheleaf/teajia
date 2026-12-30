@@ -12,6 +12,7 @@ source_ids:
   - aged-new-white-mice-2026
   - netease-fuding-white-2022
   - sina-old-shoumei-2014
+  - sohu-white-tea-cakes-2017
   - white-tea-storage-years-2024
   - xu-white-tea-storage-2019
 ---
@@ -33,6 +34,14 @@ With that much coming in, some of it got left at the back for years, and nobody 
 Then people learned to pay for old pu’er, and buyers began to wonder what else might have got better while no one was looking. Most white tea had been sent abroad, so there was hardly any old stock in China. The price went up several times over.
 
 A collector who tells this story used to buy Shou Mei as an everyday summer tea. When the fakes came in, the collector stopped. What is left, some of it in yellow boxes from about the 1990s, gets drunk slowly. [cite:sina-old-shoumei-2014]
+
+## The first cakes nobody wanted {#cake-story}
+
+White tea used to be sold loose. In the later 1990s somebody in Guangdong had a warehouse full that wasn’t moving, and pressed some of it into cakes, the way pu’er is pressed. The cakes didn’t move either. A tea company in Fuding took them off their hands in about 2000, cheap.
+
+Somebody else who liked old tea had bought leaf from about 2003 from the same company, and in 2007 had eleven thousand cakes pressed from it in Yunnan. Some of them grew golden flowers, which nobody had planned. Soon after, the Fuding company pressed cakes of its own from White Peony it had kept since 1994, and wrote on the wrapper: China’s first white tea cake.
+
+It wasn’t, quite. But it was the first that shops could sell, and it sold out. That is how someone who later worked for the company tells it. [cite:sohu-white-tea-cakes-2017]
 
 ## A vat for whoever was walking past {#road-pavilions}
 

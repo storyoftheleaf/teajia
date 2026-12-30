@@ -69468,6 +69468,1757 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "pingyang-huang-tang:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "pingyang",
+          "wenzhou"
+        ],
+        "name_any": [
+          "huang tang",
+          "pingyang"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "平陽黃湯",
+          "pinyin": "píngyáng huáng tāng",
+          "gloss": "Pingyang yellow soup"
+        },
+        {
+          "original": "九烘九悶",
+          "pinyin": "jiǔ hōng jiǔ mèn",
+          "gloss": "nine warmings, nine closings"
+        },
+        {
+          "original": "悶黃",
+          "pinyin": "mèn huáng",
+          "gloss": "closing the leaf up warm until it yellows"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-463F72EC4780D2C43A023DA7",
+            "EVIDENCE-CEE477EE4634EEE8F29E7577"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pingyang-huang-tang:mistake-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "pingyang",
+          "wenzhou"
+        ],
+        "name_any": [
+          "huang tang",
+          "pingyang"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-5D0B3DC51B23BE72710AE93C",
+            "EVIDENCE-5890FDD238505EA3BC784A8A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "pingyang-huang-tang:teacher-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "pingyang",
+          "wenzhou"
+        ],
+        "name_any": [
+          "huang tang",
+          "pingyang"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "盧立浣",
+          "pinyin": "lú lìhuàn",
+          "gloss": "Lu Lihuan"
+        },
+        {
+          "original": "鍾維標",
+          "pinyin": "zhōng wéibiāo",
+          "gloss": "Zhong Weibiao"
+        },
+        {
+          "original": "為人作嫁",
+          "pinyin": "wèi rén zuò jià",
+          "gloss": "to make the wedding dress for somebody else"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-5E238C706564C83C1E444044",
+            "EVIDENCE-282ABA56F901B0FE35F3B948"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mogan-huangya:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "mogan",
+          "deqing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "mogan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "莫干黃芽",
+          "pinyin": "mògān huángyá",
+          "gloss": "Mogan yellow bud"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Mogan Mountain is in the north of Zhejiang and covered in bamboo. Its tea is small and curled, with a pale yellow cup and a mild, sweet taste. As a yellow tea it smells like soft, sticky corn.\n\nBut look at what you are buying, because two teas are sold under this name. One is yellow, closed up warm until it turns. The other is green. In the 1990s people who didn’t know yellow tea took it for old green tea that had been lying about, so many growers left out the yellowing and kept the name. The green one gives a clear green cup, the yellow one a yellow cup and a yellow leaf.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-AE277B7B0EEDA7231ACF2A56"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mogan-huangya:swords-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "mogan",
+          "deqing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "mogan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "干將",
+          "pinyin": "gān jiāng",
+          "gloss": "Gan Jiang"
+        },
+        {
+          "original": "莫邪",
+          "pinyin": "mò yé",
+          "gloss": "Mo Ye"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The mountain is named after a husband and wife. Gan Jiang was a swordsmith and Mo Ye was his wife, and the king of Wu ordered a sword from them. They built the fire, and the iron wouldn’t melt.\n\nMo Ye asked what could be done. When this happened to the old master Ou Yezi, said Gan Jiang, he gave a woman to the god of the furnace, and then the iron ran. In the gentler telling, Mo Ye cut off her hair and her nails and threw them in. In the other one she jumped. The iron ran, and it made two swords. They were called Gan Jiang and Mo Ye.\n\nIn some tellings he gave the king one and hid the other, and the king had him killed for it.\n\nThe mountain’s name, Mogan, is Mo Ye and Gan Jiang put together.\n\nPeople on the mountain say this is where they built the fire.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-3977C467AAEE95F96D15DECB",
+            "EVIDENCE-A0062B583E872B0752303B12"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mogan-huangya:seller-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "mogan",
+          "deqing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "mogan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "莊晚芳",
+          "pinyin": "zhuāng wǎnfāng",
+          "gloss": "Zhuang Wanfang"
+        },
+        {
+          "original": "張堂恒",
+          "pinyin": "zhāng tánghéng",
+          "gloss": "Zhang Tangheng"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1956 the tea professor Zhuang Wanfang came up the mountain for a rest. In the street he found somebody selling a tea that smelled wonderful, as good as any famous tea he knew. He wrote a poem about it. Where is the old tea of Tashan now, it asks at the end, and where did the seller come from? I still don’t know.\n\nTwenty-two years later he came back with another professor, Zhang Tangheng. This time they noticed that the leaf and the cup were a little yellow. That is a yellow tea, they thought. The next spring, in 1979, they helped the growers work out how to make it again.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-746944520824BA8119FCB217",
+            "EVIDENCE-18FE2EF4686CB4897C4D0E1A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mogan-huangya:cloth-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "mogan",
+          "deqing",
+          "huzhou",
+          "zhejiang"
+        ],
+        "name_any": [
+          "mogan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "沈雲鶴",
+          "pinyin": "shěn yúnhè",
+          "gloss": "Shen Yunhe"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Shen Yunhe’s father made tea in a state factory. In the 1980s Shen took over a hilltop on Mogan Mountain and made his own garden there.\n\nHe does the yellowing by hand. The leaf is wrapped in cotton cloth and set over charcoal, and every ten minutes he opens the bundle and turns it. That goes on for five hours or more. A maker who is good at it can finish fifteen kilos in a day. The pan before that is over 200 degrees and he uses no gloves, so his hands are all calluses and scars.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-67736A39E85B62CCB97BBB3F",
+            "EVIDENCE-42173443370A257F197DA73F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yuan-an-luyuan:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "yuan'an",
+          "yuan’an",
+          "yuanan",
+          "hubei",
+          "yichang"
+        ],
+        "name_any": [
+          "luyuan",
+          "lu yuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "環子腳",
+          "pinyin": "huánzi jiǎo",
+          "gloss": "ring feet"
+        },
+        {
+          "original": "魚子泡",
+          "pinyin": "yúzǐ pào",
+          "gloss": "fish roe blisters"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Each leaf dries into a little hook or ring. The shape is known as huanzi jiao, ring feet. The color is a dark green with gold in it, and the surface has tiny blisters like fish roe. It is picked as a bud with one or two leaves, heated in the pan, and left in a closed heap to yellow.\n\nIt smells of cooked chestnuts, and the taste is fresh and thick and turns sweet.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-5731F500C125CB22976C1806",
+            "EVIDENCE-4C3CB6389F12CB57F3710F69",
+            "EVIDENCE-75F5C14E385E8CD252D4DA5E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yuan-an-luyuan:deer-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "yuan'an",
+          "yuan’an",
+          "yuanan",
+          "hubei",
+          "yichang"
+        ],
+        "name_any": [
+          "luyuan",
+          "lu yuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "鹿苑寺",
+          "pinyin": "lùyuàn sì",
+          "gloss": "the Deer Garden temple"
+        },
+        {
+          "original": "鹿溪",
+          "pinyin": "lù xī",
+          "gloss": "Deer Stream"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Luyuan means deer garden. In Yuan’an, in the west of Hubei, a stream runs down through red cliffs, and herds of deer used to live there. People say the place was never quiet for the sound of them.\n\nIn 1225 a temple was built by the stream and took the name, and the tea took its name from the temple. It was a good name for a temple anyway. The Buddha gave his first teaching in a deer park.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-989A2702F6925E4B279E48CA",
+            "EVIDENCE-8DA21D6F52AFF43FE192443D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "yuan-an-luyuan:sleep-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "yuan'an",
+          "yuan’an",
+          "yuanan",
+          "hubei",
+          "yichang"
+        ],
+        "name_any": [
+          "luyuan",
+          "lu yuan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "金田",
+          "pinyin": "jīntián",
+          "gloss": "Jintian"
+        },
+        {
+          "original": "睡魔軍",
+          "pinyin": "shuì mó jūn",
+          "gloss": "the army of the sleep demon"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1883 a monk named Jintian came to the temple to teach. They gave him the tea, and he wrote a poem about it.\n\nIt is the spirit of the mountain and the juice of the rock, he says. One smell of it fills your whole face. It clears the heart and brightens the eyes. And when you sit down to meditate, it beats back the army of sleep.\n\nA monk would see the joke. Mara sent an army of demons to pull the Buddha off his seat. What most people have to fight is their own eyelids.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-7820D2222B1F35D4EB413BCA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "huoshan-huangdacha:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "huoshan",
+          "jinzhai",
+          "yuexi",
+          "lu'an",
+          "anhui"
+        ],
+        "name_any": [
+          "huangdacha",
+          "huang da cha",
+          "big yellow",
+          "large yellow"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "黃大茶",
+          "pinyin": "huáng dà chá",
+          "gloss": "big yellow tea"
+        },
+        {
+          "original": "鍋巴香",
+          "pinyin": "guōbā xiāng",
+          "gloss": "the smell of rice crust"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Most teas are proud of how small they are. This one is a bud with four or five leaves and the whole stalk, ten centimetres long or more. The people who grow it have a joke about it. The stalk can pole a boat, they say, and the leaf can wrap your salt.\n\nIt is a yellow tea from the Dabie Mountains in the west of Anhui, and the last fire is what makes it. The stalks go gold, the leaves go brown with a pale bloom on them, and everything snaps when you bend it. It smells of the crust at the bottom of the rice pot.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-74EC20B283C1E0C7EE699362",
+            "EVIDENCE-070EF6DA3664372338A35ACB"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "huoshan-huangdacha:basket-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "huoshan",
+          "jinzhai",
+          "yuexi",
+          "lu'an",
+          "anhui"
+        ],
+        "name_any": [
+          "huangdacha",
+          "huang da cha",
+          "big yellow",
+          "large yellow"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "踩簍子",
+          "pinyin": "cǎi lǒuzi",
+          "gloss": "treading the baskets"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "A man who grew up in Yuexi in the 1960s wrote down how it was done. Everyone picked together in the morning and worked the pans together in the afternoon, stirring with a brush of bamboo twigs a metre long. One woman, whom he called little grandmother, wasn’t much good at the pan. She dried the leaf over charcoal, and she was always the last to get home.\n\nThen it was sold to the state supply co-op, where it lay heaped up in a hot room for days and turned yellow.\n\nThe last fire was the hard one. It was June or July. The charcoal was burning with a flame, and two men lifted a big basket with twelve kilos of tea in it on and off the fire, turning the tea every few seconds. Sometimes it began to smoke, and they had to be quick, because nobody wants tea that tastes of smoke. While it was still hot they trod it down into bamboo baskets with their feet. It was baking inside and baking outside, and their faces were black. By the end of the season each of them had lost more than five kilos.\n\nIn 1985 the county brought out a green tea that sold for far more. The co-op was being reorganised as well, and it stopped buying the yellow. Young people there, he says, don’t know what it is any more.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B3D3CB76488E50FF8598D048",
+            "EVIDENCE-DE6F496DE0F67AB36A2FA44C",
+            "EVIDENCE-A8BD9B5CA527E4ECCD670E82"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "huoshan-huangdacha:laiwu-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "huoshan",
+          "jinzhai",
+          "yuexi",
+          "lu'an",
+          "anhui"
+        ],
+        "name_any": [
+          "huangdacha",
+          "huang da cha",
+          "big yellow",
+          "large yellow"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "老乾烘",
+          "pinyin": "lǎo gān hōng",
+          "gloss": "old dry roast"
+        },
+        {
+          "original": "呂清梅",
+          "pinyin": "lǚ qīngméi",
+          "gloss": "Lü Qingmei"
+        },
+        {
+          "original": "煎餅",
+          "pinyin": "jiānbing",
+          "gloss": "thin griddle pancakes"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Many of the people who drank it lived far away, in Shandong. At the end of the Qing the Shandong merchants came down to buy it in the hill towns themselves. At home it was the tea for people who sweated at their work and ate salty food. When a family made its thin pancakes on the griddle, a clay jar stood beside it with a handful of the big leaves in, and they drank it when the pancakes were done.\n\nIn Laiwu they tell of a merchant named Lü Qingmei, two hundred years ago. One year he was bringing his tea north and it rained, day after day, and the damp got into the bales. So he put it all back over charcoal, a fire with no flame, and roasted it again and again until it came out brown and smelling of toast.\n\nHis customers liked it better than what he usually sold. What tea is this? they asked. He said the first thing that came into his head: old dry roast.\n\nLao gan hong is still what they drink in Laiwu. Later the Laiwu merchants took their way of roasting back to the mountains in Anhui and had it done there.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-1B31F496C029D712017BB588",
+            "EVIDENCE-850BD4055610D8A0452FABA1",
+            "EVIDENCE-650CC13672FAC0A757B28C41"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "weishan-maojian:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "ningxiang",
+          "weishan",
+          "hunan"
+        ],
+        "name_any": [
+          "weishan",
+          "wei shan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "溈山",
+          "pinyin": "wéishān",
+          "gloss": "Weishan"
+        },
+        {
+          "original": "熏煙",
+          "pinyin": "xūn yān",
+          "gloss": "smoking the leaf"
+        },
+        {
+          "original": "松煙香",
+          "pinyin": "sōngyān xiāng",
+          "gloss": "the smell of pine smoke"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Weishan is a high basin in the mountains of Ningxiang in Hunan, and it is nearly always in cloud. The tea is a bud with one or two leaves. They stay joined and open out, with the edges just curling, so a dry leaf looks a little like an orchid flower.\n\nWhat nobody expects is the smoke. It is warmed and closed up to yellow like other yellow teas, and right at the end it is smoked. That is what sets it apart from the other yellow teas. The cup is orange yellow, sweet, and smells of pine.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-74EE0DA9722D6B0AB817C471",
+            "EVIDENCE-896CA9D993C613D140CF578F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "weishan-maojian:koan-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "ningxiang",
+          "weishan",
+          "hunan"
+        ],
+        "name_any": [
+          "weishan",
+          "wei shan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "溈山靈祐",
+          "pinyin": "wéishān língyòu",
+          "gloss": "Lingyou of Weishan, called Guishan in many English books"
+        },
+        {
+          "original": "仰山慧寂",
+          "pinyin": "yǎngshān huìjì",
+          "gloss": "Huiji of Yangshan"
+        },
+        {
+          "original": "溈仰宗",
+          "pinyin": "wéiyǎng zōng",
+          "gloss": "the Weiyang school"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the ninth century the Chan master Lingyou lived on this mountain, and the monks picked their own tea. One day he was out picking with his student Huiji.\n\nAll day long I have heard your voice, said the master, and I haven’t seen you. Show yourself.\n\nHuiji shook a tea bush.\n\nYou have shown me what it does, said the master. You haven’t shown me what it is.\n\nAnd you, Master? asked Huiji.\n\nThe master said nothing for a long time.\n\nYou have shown me what it is, said Huiji, and not what it does.\n\nI’ll let you off thirty blows, said the master.\n\nHuiji later taught on a mountain called Yangshan. One of the five schools of Chan is named after the two mountains, Wei and Yang.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-7EA8D85F8A0D02200A865AB6",
+            "EVIDENCE-C50E148401A47CD1FFD9A83B",
+            "EVIDENCE-CC11A04AA42C67F6B9B70A19"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "weishan-maojian:temple-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "ningxiang",
+          "weishan",
+          "hunan"
+        ],
+        "name_any": [
+          "weishan",
+          "wei shan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "密印寺",
+          "pinyin": "mìyìn sì",
+          "gloss": "Miyin temple"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Lingyou’s temple is called Miyin, and it’s still there. A gazetteer from before 1949 says the tea of Weishan gives nothing away to Wuyi or Longjing, and that the best of it comes from a few bushes inside the temple yard.\n\nThe same book says where it was sold: in Gansu and Xinjiang, far away in the north west, and it earned good money for a long time. People there thought of it as the best tea to give as a present.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-83FAE59F774BFEFEC4103967"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "beigang-maojian:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "yueyang",
+          "beigang",
+          "hunan"
+        ],
+        "name_any": [
+          "beigang",
+          "bei gang"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "北港",
+          "pinyin": "běigǎng",
+          "gloss": "north harbor"
+        },
+        {
+          "original": "拍汗",
+          "pinyin": "pāi hàn",
+          "gloss": "patting till it sweats"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-56B853E34D8C45F1B72DC958"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "beigang-maojian:king-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "yueyang",
+          "beigang",
+          "hunan"
+        ],
+        "name_any": [
+          "beigang",
+          "bei gang"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "贊普",
+          "pinyin": "zànpǔ",
+          "gloss": "tsenpo, the king of Tibet"
+        },
+        {
+          "original": "常魯公",
+          "pinyin": "cháng lǔ gōng",
+          "gloss": "Lord Chang Lu"
+        },
+        {
+          "original": "灉湖含膏",
+          "pinyin": "yōnghú hán gāo",
+          "gloss": "the tea of Yonghu lake"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-176833038716EE16542C7976",
+            "EVIDENCE-4DD3D77D39992D22C7204990",
+            "EVIDENCE-DE870F335888AE5A02864B0C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "beigang-maojian:monks-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "yueyang",
+          "beigang",
+          "hunan"
+        ],
+        "name_any": [
+          "beigang",
+          "bei gang"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "貢餘茶",
+          "pinyin": "gòng yú chá",
+          "gloss": "tea left over from the tribute"
+        },
+        {
+          "original": "君山",
+          "pinyin": "jūnshān",
+          "gloss": "Junshan"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-C54B6D69DC6049EA845FE0EA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "da-ye-qing:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Yellow",
+        "origin_includes": [
+          "guangdong",
+          "shaoguan",
+          "zhaoqing",
+          "zhanjiang"
+        ],
+        "name_any": [
+          "da ye qing",
+          "dayeqing"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "大葉青",
+          "pinyin": "dà yè qīng",
+          "gloss": "big leaf green"
+        },
+        {
+          "original": "萎凋",
+          "pinyin": "wěidiāo",
+          "gloss": "withering"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The name means big leaf green, and it’s a yellow tea. It comes from Shaoguan, Zhaoqing and Zhanjiang in Guangdong, and is made from big leaves, so the dry tea is fat, tight and heavy, dark green going yellow. The cup is orange and strong and turns sweet.\n\nOne thing sets it apart. Most yellow teas go more or less straight to the heat. This one is left to wither first, the way you would begin a red tea or an oolong, and only then heated, rolled and heaped up to yellow.\n\nWe looked for its story and didn’t find one. One guide says it was first made around 1570 and doesn’t say how it knows.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-540EE88EA8285B5A5CBEF1F2",
+            "EVIDENCE-0516100109BB1CD339817092"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mi-brick:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "hubei",
+          "chibi",
+          "zhaoliqiao"
+        ],
+        "name_any": [
+          "mi brick",
+          "mi zhuan",
+          "rice brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "米磚",
+          "pinyin": "mǐ zhuān",
+          "gloss": "rice brick"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-96D45E4647DBCD5617E3CB8F",
+            "EVIDENCE-267995EEE7DCDAFC83ECA640"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mi-brick:hankou-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "hubei",
+          "chibi",
+          "zhaoliqiao"
+        ],
+        "name_any": [
+          "mi brick",
+          "mi zhuan",
+          "rice brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "羊樓洞",
+          "pinyin": "yánglóudòng",
+          "gloss": "Yangloudong"
+        },
+        {
+          "original": "新泰磚茶廠",
+          "pinyin": "xīntài zhuānchá chǎng",
+          "gloss": "the Xintai brick tea factory"
+        },
+        {
+          "original": "梁理臣",
+          "pinyin": "liáng lǐchén",
+          "gloss": "Liang Lichen"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "These bricks were first made in the hill town of Yangloudong, pressed by hand with a wooden lever. The best customers were a long way off, in Mongolia and Siberia. In the 1860s Russian merchants came to the town and set up brick works of their own.\n\nAbout 1874 three of the works moved down to the port of Hankou on the Yangtze and put in steam engines and presses. At one of these, Xintai, the people who pressed the bricks worked in three shifts, day and night. On paper it was Russian. The one who actually ran it was a Chinese manager, Liang Lichen, and if anything went wrong the manager paid.\n\nIn April 1891 Xintai gave a party for its twenty-fifth year. The guest was the crown prince of Russia, twenty-two years old, who was on a long trip round the East. He was the one who became Nicholas II, the last tsar.\n\nIn 1917 there was a revolution in Russia, and the brick factories closed one after another. An English firm took over Xintai. Only its water tower is left, in the middle of a housing estate.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-3AF49024B15D02998B06BA38",
+            "EVIDENCE-90F583B5CCBDDDF738497D97",
+            "EVIDENCE-68EA4F3A2EEF7CE384C3B7A0",
+            "EVIDENCE-B9DAE635CFF470E58161F181"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mi-brick:money-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "hubei",
+          "chibi",
+          "zhaoliqiao"
+        ],
+        "name_any": [
+          "mi brick",
+          "mi zhuan",
+          "rice brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Beyond Lake Baikal, one old account says, people would rather be paid in brick tea than in cash, because they knew that anyone, anywhere, would take it from them. They drank it with bread in the morning and didn’t go to work without it. Some had it five times a day, and some people got through ten or fifteen cups.\n\nFurther south it was the same. In Mongolia a brick could buy a sheep.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4885C246C5EADF044CE4677E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mi-brick:flea-market-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Red",
+        "origin_includes": [
+          "hubei",
+          "chibi",
+          "zhaoliqiao"
+        ],
+        "name_any": [
+          "mi brick",
+          "mi zhuan",
+          "rice brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "趙李橋",
+          "pinyin": "zhàolǐqiáo",
+          "gloss": "Zhaoliqiao, the town of the brick factory"
+        },
+        {
+          "original": "牌坊",
+          "pinyin": "páifāng",
+          "gloss": "a memorial archway"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4E244C77ACE79C649BDB06C9",
+            "EVIDENCE-24D9A92972B62A7543E4623B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "hei-brick:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Dark",
+        "origin_includes": [
+          "anhua",
+          "hunan"
+        ],
+        "name_any": [
+          "hei brick",
+          "hei zhuan",
+          "black brick",
+          "hua zhuan",
+          "hua brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "黑磚",
+          "pinyin": "hēi zhuān",
+          "gloss": "black brick"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Hei zhuan means black brick. It is a two kilo slab of Anhua dark tea, 35 centimetres long, flat, smooth and glossy black, and pressed much tighter than a Fu brick. There are no golden flowers in it and there aren’t meant to be. The cup is a yellowish red, strong and smooth.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-036220B3293EB811822AD718"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "hei-brick:peng-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "origin_includes": [
+          "anhua",
+          "hunan"
+        ],
+        "name_any": [
+          "hei brick",
+          "hei zhuan",
+          "black brick",
+          "hua zhuan",
+          "hua brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "彭先澤",
+          "pinyin": "péng xiānzé",
+          "gloss": "Peng Xianze"
+        },
+        {
+          "original": "白沙溪",
+          "pinyin": "báishāxī",
+          "gloss": "Baishaxi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-25A8E46793BA4DF758E45AB7",
+            "EVIDENCE-659D32670ADAC30BDED8A812",
+            "EVIDENCE-9CE8F808AF679F5AA75CB56B",
+            "EVIDENCE-1CC5FC887B8F9D9D396C6FC4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "hei-brick:hua-brick",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "origin_includes": [
+          "anhua",
+          "hunan"
+        ],
+        "name_any": [
+          "hei brick",
+          "hei zhuan",
+          "black brick",
+          "hua zhuan",
+          "hua brick"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "花磚",
+          "pinyin": "huā zhuān",
+          "gloss": "patterned brick"
+        },
+        {
+          "original": "花卷",
+          "pinyin": "huā juǎn",
+          "gloss": "the Anhua roll"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The other brick of Anhua has slanting lines pressed round its edge. It is called hua zhuan, and it used to be a log. In 1958 the factory was told to turn out more with less labor. So they put the leaf of the thousand tael roll in a machine and pressed it flat. The name fits twice. The roll was called hua juan, and hua also means a pattern. It was decades before anyone made the rolls regularly again.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B7073967F5604A628952794D",
+            "EVIDENCE-6767B49724C8872953887886"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "butter-tea:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "origin_includes": [
+          "tibet"
+        ],
+        "name_any": [
+          "butter tea"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "酥油茶",
+          "pinyin": "sūyóu chá",
+          "gloss": "butter tea"
+        },
+        {
+          "original": "糌粑",
+          "pinyin": "zānbā",
+          "gloss": "tsampa, roasted barley flour"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The tea is usually a pressed brick, often a dark one of old leaf and stalk like Kang brick. It is boiled for a long time until the water is nearly black. That goes into a tall wooden churn with a lump of yak butter and some salt, and somebody drives a stick up and down in it until tea and butter are one thing.\n\nIt’s thick, hot and salty, closer to soup than to anything you would call tea. Many Tibetans stir roasted barley flour into it and eat it. Tea was drunk in Tibet from the seventh century, but butter tea only became common in about the thirteenth.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B560225B9EA1618EDA72825C",
+            "EVIDENCE-1877D2370F782E4FC4874081"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "butter-tea:lovers-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "tibet"
+        ],
+        "name_any": [
+          "butter tea"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "美梅錯",
+          "pinyin": "měiméicuò",
+          "gloss": "Meimeicuo, as the Chinese telling spells her name"
+        },
+        {
+          "original": "文頓巴",
+          "pinyin": "wéndùnbā",
+          "gloss": "Wendunba"
+        },
+        {
+          "original": "羌塘",
+          "pinyin": "qiāngtáng",
+          "gloss": "the Changtang, the high plain of salt lakes"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "This is an old Tibetan legend. Two tribes had fought, and they hated each other. The chief of one was a woman, and she had a daughter, Meimeicuo. The chief of the other had a son, Wendunba. They fell in love.\n\nHer mother sent a man with a poisoned arrow, and he shot Wendunba. On the day they burned his body she came, and walked into the fire.\n\nNow their ashes lay together. The mother had them parted and buried on opposite banks of a great river. Before long a red flower came up on one side and a yellow one on the other, and leaned towards each other in the wind. She had them broken off. The next year there were two trees, with a bird in each, singing across the water. She had the birds shot and the trees cut down.\n\nThen the two of them talked it over. Let’s go away, they said, and be tea and salt, and meet again.\n\nHe went north to the salt lakes and became the salt. She went to China and became the tea. And every morning, in every house in Tibet, somebody puts the tea in the churn and then the salt, and there is nothing her mother can do about it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-87099538A3E4D52D0654B390"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "butter-tea:bottle-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "tibet"
+        ],
+        "name_any": [
+          "butter tea"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "米瑪頓珠",
+          "pinyin": "mǐmǎ dùnzhū",
+          "gloss": "Mima Dunzhu"
+        },
+        {
+          "original": "董莫",
+          "pinyin": "dǒngmò",
+          "gloss": "the tea churn"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Mima Dunzhu was the second of seven children, born in the 1960s, and lives in a village near Shigatse in Tibet. His mother got up early every day to churn the tea. There often wasn’t enough butter for it. She would float a thin skin of butter on plain tea instead.\n\nWhen he went away to school she packed him barley flour for twenty-one days. If they were lucky there was a little bottle of rapeseed oil as well. At school he put a few drops of the oil into plain tea, added some flour and shook and shook the bottle. Then he pretended it was butter tea.\n\nHe laughed when he told this to the reporter.\n\nThe family has kept four generations of churns: the wooden one that did nearly four generations, the first electric one, one that was a present from the government, and the one they use now, which has a button. The old wooden one has the best place in the living room.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-74A49EF8578E7634E4DFDA6E",
+            "EVIDENCE-2AAE297AD0821C1F65C825FF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "butter-tea:guest-bowl",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "tibet"
+        ],
+        "name_any": [
+          "butter tea"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "If someone pours it for you, don’t drink straight away. Talk for a while. When they come back with the pot, pick up the bowl, dip your ring finger in and flick a few drops away, three times, for the gods, the water spirits and the spirits of the land. Blow the butter to one side. Then drink, but only about half.\n\nThey’ll fill it up again. They’ll go on filling it all day, and three bowls is the lucky number. If you have had enough, leave it full. When you get up to go, drink a good part of it, but never all. An empty bowl is bad manners.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-542BB3C8B26CE657E50F39C0",
+            "EVIDENCE-21C07B1862B918904720C1A4"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gong-mei:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "jianyang",
+          "fujian"
+        ],
+        "name_any": [
+          "gong mei",
+          "gongmei"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "貢眉",
+          "pinyin": "gòng méi",
+          "gloss": "tribute eyebrow"
+        },
+        {
+          "original": "小菜茶",
+          "pinyin": "xiǎo cài chá",
+          "gloss": "the small seed-grown bushes"
+        },
+        {
+          "original": "小白",
+          "pinyin": "xiǎo bái",
+          "gloss": "small white, its village name"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The big white teas of Fujian come from big, downy bushes that were chosen for it. Gong Mei comes from the old small ones, grown from seed, that nobody chose. Growers call them cai cha, vegetable tea. No two are quite alike.\n\nSo the leaf is small and thin and the buds are tiny, but there are a great many of them, scattered through the grey green like stars. The cup is pale yellow, fresh and sweet, with some flowers in it.\n\nShops also use the name for any better Shou Mei, whatever bush it came from.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-E2F6A5FE6383759AC7B38771",
+            "EVIDENCE-F7749B2D29A005E286082F6E"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gong-mei:nankeng-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "jianyang",
+          "fujian"
+        ],
+        "name_any": [
+          "gong mei",
+          "gongmei"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "南坑白",
+          "pinyin": "nánkēng bái",
+          "gloss": "Nankeng white"
+        },
+        {
+          "original": "蕭烏奴",
+          "pinyin": "xiāo wūnú",
+          "gloss": "Xiao Wunu"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1990 Lin Jintuan, who had worked with white tea around Jianyang since the 1960s, went up to a hamlet called Nankeng. For years the old tea people had been saying that the first small white came from there. He wanted to know who made it.\n\nXiao Wunu was seventy-four. It was my family, he said. It was his great-great-grandfather’s generation, between 1772 and 1782. They took the small buds and leaves of the local bushes and didn’t pan them and didn’t roll them. They only let them dry. It was called Nankeng white.\n\nIf he was right, this is where the white tea we drink now began, before Silver Needle and long before White Peony. Lin doesn’t name any paper from the time. What he has is what a village remembered for two hundred years.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-0632672CD89C37B81D870FB8"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gong-mei:name-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "jianyang",
+          "fujian"
+        ],
+        "name_any": [
+          "gong mei",
+          "gongmei"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "壽眉",
+          "pinyin": "shòu méi",
+          "gloss": "long life eyebrow"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Gong means tribute, and mei means eyebrow, so people say it was sent to the emperor. Lin Jintuan went through the export lists of the 1940s. He found White Peony and Shou Mei. He didn’t find Gong Mei anywhere.\n\nSo he asked two old tasters who had worked at the state factory in Jian’ou since the 1950s. One was eighty-six by then and the other eighty-seven. The name began in 1953, one of them said. Lin worked out the rest. The best of the small white was picked out and sold as Gong Mei. What was left went on being called Shou Mei, and that is how Shou Mei came to be the cheap one.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-9828650B0C00E7C8D1E4BD16",
+            "EVIDENCE-E1C14229E95F4FE33A434A13"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gong-mei:forgotten-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "jianyang",
+          "fujian"
+        ],
+        "name_any": [
+          "gong mei",
+          "gongmei"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "漳墩",
+          "pinyin": "zhāngdūn",
+          "gloss": "Zhangdun"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1979 Jianyang sold more white tea abroad than ever before, and nearly eighty percent of it came from one town, Zhangdun. In the 1980s it was the only commune in the county that made ten thousand dan of tea. Then white tea became the thing to drink, and people talked about Fuding and Zhenghe. Zhangdun was so quiet about its own that it was nearly forgotten.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4CA6FE4F3CCF37A7B9D29733",
+            "EVIDENCE-4B88DD7D19D89D6758278568"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "gong-mei:shui-xian-white",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "origin_includes": [
+          "jianyang",
+          "fujian"
+        ],
+        "name_any": [
+          "gong mei",
+          "gongmei"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "水仙白",
+          "pinyin": "shuǐxiān bái",
+          "gloss": "Shui Xian white"
+        },
+        {
+          "original": "晾青樓",
+          "pinyin": "liàng qīng lóu",
+          "gloss": "the house for drying leaf in the shade"
+        },
+        {
+          "original": "黃秉倫",
+          "pinyin": "huáng bǐnglún",
+          "gloss": "Huang Binglun"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "There’s another white tea in Jianyang, and it is made from Shui Xian, the oolong bush. The leaf is big, thick and full of water, and hard sun turns it red. The old tea villages had a tall house at one end, two or three floors high and open from north to south, and dried the leaf upstairs in the shade. Outside the south windows was a row of bamboo racks, and the leaf went out there only in the weak sun of early morning or evening.\n\nLin Jintuan asked about it in the 1980s. It was first made in 1911 or 1912, he found, by the generation before Huang Binglun, a grower who was eighty-four in 1988. He thinks it was the first White Peony of all.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-CA3DA22FBF489918147765F4",
+            "EVIDENCE-ABAD7B89C6F0B67EDA5100F8",
+            "EVIDENCE-5984B40B00EFF24BB08998B8"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:cake-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "白茶餅",
+          "pinyin": "bái chá bǐng",
+          "gloss": "white tea cake"
+        },
+        {
+          "original": "中國白茶第一餅",
+          "pinyin": "zhōngguó báichá dì yī bǐng",
+          "gloss": "China’s first white tea cake"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "White tea used to be sold loose. In the later 1990s somebody in Guangdong had a warehouse full that wasn’t moving, and pressed some of it into cakes, the way pu’er is pressed. The cakes didn’t move either. A tea company in Fuding took them off their hands in about 2000, cheap.\n\nSomebody else who liked old tea had bought leaf from about 2003 from the same company, and in 2007 had eleven thousand cakes pressed from it in Yunnan. Some of them grew golden flowers, which nobody had planned. Soon after, the Fuding company pressed cakes of its own from White Peony it had kept since 1994, and wrote on the wrapper: China’s first white tea cake.\n\nIt wasn’t, quite. But it was the first that shops could sell, and it sold out. That is how someone who later worked for the company tells it.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-3967059B5E6EAEBCBAF1B88E",
+            "EVIDENCE-8E8E52C536B0BC6878E6D3D0",
+            "EVIDENCE-90F00DF6E1EB9201F6EA0778"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

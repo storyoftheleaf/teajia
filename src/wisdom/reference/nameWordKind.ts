@@ -16,7 +16,7 @@ const KINDS_OF_TEA: ReadonlySet<string> = new Set([
   // Named for its years
   'aged-liu-bao', 'aged-tea', 'aged-white-tea',
   // Named for who makes it, or how it is taken
-  'farmhouse-liu-bao', 'insect-tea', 'oil-tea',
+  'butter-tea', 'farmhouse-liu-bao', 'insect-tea', 'oil-tea',
   // Named for the part of the plant it is made of
   'huang-pian', 'old-tea-stems', 'ya-bao',
 ]);

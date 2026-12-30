@@ -5,6 +5,117 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "bi-luo-chun",
+    "slug": "bi-luo-chun",
+    "kind": "tea_type",
+    "label": "Bi Luo Chun",
+    "visibility": "public",
+    "nativeName": "碧螺春",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "cao-trichomes-2020",
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-en",
+      "wiki-biluochun-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Bi Luo Chun is",
+        "sourceIds": [
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "name-history",
+        "label": "Scary fragrance and an emperor",
+        "sourceIds": [
+          "wiki-biluochun-en",
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Buds rubbed into snails",
+        "sourceIds": [
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "gardens",
+        "label": "Tea under fruit trees",
+        "sourceIds": [
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "bushes-why",
+        "label": "The bushes are a crowd",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      },
+      {
+        "key": "down-why",
+        "label": "What is in the white down",
+        "sourceIds": [
+          "cao-trichomes-2020"
+        ]
+      },
+      {
+        "key": "elsewhere",
+        "label": "The name in Yunnan, Taiwan and beyond",
+        "sourceIds": [
+          "wiki-biluochun-en"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "bi-luo-chun-qunti",
+    "slug": "bi-luo-chun-qunti",
+    "kind": "cultivar",
+    "label": "Bi Luo Chun Qunti (seed grown population)",
+    "visibility": "public",
+    "nativeName": "碧螺春群体种",
+    "growsIn": "dongting-mountains-suzhou",
+    "leaf": "green",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the Qunti is",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023",
+          "wiki-biluochun-zh"
+        ]
+      },
+      {
+        "key": "spread-why",
+        "label": "How far apart the bushes are",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      },
+      {
+        "key": "breeding",
+        "label": "A store for breeders",
+        "sourceIds": [
+          "lei-biluochun-gwas-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "bingdao",
     "slug": "bingdao",
     "kind": "tea_area",
@@ -220,6 +331,52 @@ export const PART: readonly DraftReferencePage[] = [
           "global-tea-hut-2014-09-p49",
           "lin-compression-2025",
           "wikipedia-puer"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "butter-tea",
+    "slug": "butter-tea",
+    "kind": "leaf_grade",
+    "label": "Tibetan butter tea",
+    "visibility": "public",
+    "nativeName": "酥油茶",
+    "classOf": "own",
+    "leaf": "dark",
+    "sourceIds": [
+      "china-news-four-churns-2025",
+      "sohu-butter-tea-legend-2022",
+      "wikipedia-en-butter-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea, butter and salt",
+        "sourceIds": [
+          "sohu-butter-tea-legend-2022",
+          "wikipedia-en-butter-tea"
+        ]
+      },
+      {
+        "key": "lovers-story",
+        "label": "How the tea met the salt",
+        "sourceIds": [
+          "sohu-butter-tea-legend-2022"
+        ]
+      },
+      {
+        "key": "bottle-story",
+        "label": "The bottle at school",
+        "sourceIds": [
+          "china-news-four-churns-2025"
+        ]
+      },
+      {
+        "key": "guest-bowl",
+        "label": "Never the last drop",
+        "sourceIds": [
+          "sohu-butter-tea-legend-2022"
         ]
       }
     ]
@@ -768,192 +925,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "global-tea-hut-2014-08-p3"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "da-hong-pao",
-    "slug": "da-hong-pao",
-    "kind": "cultivar",
-    "label": "Da Hong Pao",
-    "visibility": "public",
-    "nativeName": "大红袍",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites",
-      "dahongpao-zhwiki",
-      "global-tea-hut-2015-06-p23",
-      "global-tea-hut-2019-09-p37",
-      "global-tea-hut-2019-09-p45",
-      "liu-2022-oolong-chloroplast",
-      "wang-ssr-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One name, three meanings",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p37",
-          "global-tea-hut-2019-09-p45"
-        ]
-      },
-      {
-        "key": "legend",
-        "label": "The red robe",
-        "sourceIds": [
-          "dahongpao-zhwiki",
-          "global-tea-hut-2015-06-p23"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From cliff to gardens",
-        "sourceIds": [
-          "dahongpao-zhwiki"
-        ]
-      },
-      {
-        "key": "strains",
-        "label": "Qi Dan and Bei Dou",
-        "sourceIds": [
-          "chen-2018-wuyi-metabolites",
-          "global-tea-hut-2019-09-p37"
-        ]
-      },
-      {
-        "key": "blend",
-        "label": "Why so much of it is a blend",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p37"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "Why DNA has not tidied this up",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "liu-2022-oolong-chloroplast",
-          "wang-ssr-2016"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "dahongpao-zhwiki",
-          "global-tea-hut-2019-09-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "da-li-cha",
-    "slug": "da-li-cha",
-    "kind": "cultivar",
-    "label": "Dali tea (Camellia taliensis)",
-    "visibility": "public",
-    "nativeName": "大理茶",
-    "growsIn": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "dali-yunkang-2024",
-      "ddrad-yunnan-2024",
-      "enwiki-taliensis",
-      "gao-2008-taliensis",
-      "li-2024-two-camellia",
-      "liu-2012-taliensis",
-      "zhao-2014-taliensis",
-      "zhwiki-protected-plants-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Dali tea is",
-        "sourceIds": [
-          "zhao-2014-taliensis"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "How it is told from tea",
-        "sourceIds": [
-          "li-2024-two-camellia",
-          "liu-2012-taliensis",
-          "zhao-2014-taliensis"
-        ]
-      },
-      {
-        "key": "origin",
-        "label": "Planted trees from the forest",
-        "sourceIds": [
-          "zhao-2014-taliensis"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A wild cousin in the family tree",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024",
-          "ddrad-yunnan-2024",
-          "liu-2012-taliensis"
-        ]
-      },
-      {
-        "key": "chemistry-why",
-        "label": "Caffeine, catechins and tannins",
-        "sourceIds": [
-          "dali-yunkang-2024",
-          "gao-2008-taliensis",
-          "li-2024-two-camellia"
-        ]
-      },
-      {
-        "key": "protection-history",
-        "label": "A protected plant",
-        "sourceIds": [
-          "enwiki-taliensis",
-          "liu-2012-taliensis",
-          "zhwiki-protected-plants-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "da-wu-ye",
-    "slug": "da-wu-ye",
-    "kind": "cultivar",
-    "label": "Da Wu Ye",
-    "visibility": "public",
-    "nativeName": "大乌叶",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The big dark leaf",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23",
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "ba-xian-story",
-        "label": "The tree behind Ba Xian",
-        "sourceIds": []
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]

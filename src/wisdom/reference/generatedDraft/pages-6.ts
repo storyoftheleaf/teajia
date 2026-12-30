@@ -5,6 +5,225 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "goko",
+    "slug": "goko",
+    "kind": "cultivar",
+    "label": "Goko",
+    "visibility": "public",
+    "nativeName": "ごこう",
+    "growsIn": "uji",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Goko is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "landrace",
+        "label": "Out of the seed gardens",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "golden-bull",
+    "slug": "golden-bull",
+    "kind": "leaf_grade",
+    "label": "Golden Bull",
+    "visibility": "draft",
+    "nativeName": "金牛",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "what-it-is",
+        "label": "A product name, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "maker",
+        "label": "Who Hengfengyuan is",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "golden-flower",
+    "slug": "golden-flower",
+    "kind": "leaf_grade",
+    "label": "Golden flowers",
+    "visibility": "public",
+    "nativeName": "金花",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "chen-2017",
+      "chinanews-fu-brick-2014",
+      "ge-2016",
+      "global-tea-hut-2015-12-p11",
+      "hu-2024",
+      "ma-2026",
+      "netease-fu-brick-2025",
+      "yan-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What golden flowers are",
+        "sourceIds": [
+          "ge-2016",
+          "global-tea-hut-2015-12-p11"
+        ]
+      },
+      {
+        "key": "fungus-name",
+        "label": "The name of the fungus",
+        "sourceIds": [
+          "chen-2017",
+          "hu-2024"
+        ]
+      },
+      {
+        "key": "flowering",
+        "label": "How the flowering is raised",
+        "sourceIds": [
+          "ge-2016",
+          "yan-2026"
+        ]
+      },
+      {
+        "key": "three-cannots-story",
+        "label": "Three reasons it could never be made in Hunan",
+        "sourceIds": [
+          "chinanews-fu-brick-2014",
+          "netease-fu-brick-2025"
+        ]
+      },
+      {
+        "key": "chemistry-why",
+        "label": "Why it changes the tea",
+        "sourceIds": [
+          "hu-2024",
+          "ma-2026",
+          "yan-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2015-12-p11",
+          "yan-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gong-jin",
+    "slug": "gong-jin",
+    "kind": "leaf_grade",
+    "label": "Gong Jin",
+    "visibility": "draft",
+    "nativeName": "贡金",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A selling name, not a grade",
+        "sourceIds": []
+      },
+      {
+        "key": "where-seen",
+        "label": "Where the word turns up",
+        "sourceIds": []
+      },
+      {
+        "key": "not-gong-ting",
+        "label": "Do not read it as Gong Ting",
+        "sourceIds": []
+      },
+      {
+        "key": "not-established",
+        "label": "What is not established",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "gong-mei",
+    "slug": "gong-mei",
+    "kind": "tea_type",
+    "label": "Gong Mei",
+    "visibility": "public",
+    "nativeName": "貢眉",
+    "parentId": "white",
+    "madeIn": [
+      "jianyang"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "lin-jintuan-gong-mei",
+      "sohu-jianyang-white-wu-lin-2020",
+      "sohu-zhangdun-revival-2023",
+      "sohu-zhangdun-small-white-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Small bushes, small stars",
+        "sourceIds": [
+          "sohu-jianyang-white-wu-lin-2020",
+          "sohu-zhangdun-small-white-2020"
+        ]
+      },
+      {
+        "key": "nankeng-story",
+        "label": "The old man who knew who made it",
+        "sourceIds": [
+          "lin-jintuan-gong-mei"
+        ]
+      },
+      {
+        "key": "name-story",
+        "label": "Not named for an emperor",
+        "sourceIds": [
+          "lin-jintuan-gong-mei"
+        ]
+      },
+      {
+        "key": "forgotten-story",
+        "label": "The town that made most of it",
+        "sourceIds": [
+          "sohu-zhangdun-revival-2023"
+        ]
+      },
+      {
+        "key": "shui-xian-white",
+        "label": "The oolong bush that became white tea",
+        "sourceIds": [
+          "lin-jintuan-gong-mei",
+          "sohu-jianyang-white-wu-lin-2020"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gong-ting",
     "slug": "gong-ting",
     "kind": "leaf_grade",
@@ -738,211 +957,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
         ]
-      }
-    ]
-  },
-  {
-    "id": "hekai",
-    "slug": "hekai",
-    "kind": "tea_area",
-    "label": "Hekai",
-    "visibility": "public",
-    "nativeName": "贺开",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41",
-      "global-tea-hut-2021-07-p45",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Hekai is",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "old-gardens",
-        "label": "A forest you can walk into",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "umbrella-trees",
-        "label": "Trees shaped by their pickers",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "people",
-        "label": "The Lahu and an older planting",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39",
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "lahu-story",
-        "label": "The people who came out of a gourd",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39"
-        ]
-      },
-      {
-        "key": "banpen",
-        "label": "Banpen, the corner that leans to Bulang",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p45"
-        ]
-      },
-      {
-        "key": "old-gardens-why",
-        "label": "What separates old garden leaf from terrace leaf",
-        "sourceIds": [
-          "zhang-puerh-raw-material-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hengfengyuan",
-    "slug": "hengfengyuan",
-    "kind": "reference_topic",
-    "label": "Hengfengyuan",
-    "visibility": "draft",
-    "nativeName": "恒丰源",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "who",
-        "label": "Who Hengfengyuan is",
-        "sourceIds": []
-      },
-      {
-        "key": "ripe-brand",
-        "label": "A name for ripe tea",
-        "sourceIds": []
-      },
-      {
-        "key": "golden-bull",
-        "label": "Golden Bull is a separate mark",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "high-mountain",
-    "slug": "high-mountain",
-    "kind": "leaf_grade",
-    "label": "High mountain (gao shan)",
-    "visibility": "public",
-    "nativeName": "高山",
-    "classOf": "any",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "chen-altitude-2014",
-      "global-tea-hut-2016-09-p17",
-      "global-tea-hut-2018-06-p25",
-      "ren-altitude-2025",
-      "wikipedia-zh-gaoshan",
-      "wu-altitude-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What high mountain means",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25"
-        ]
-      },
-      {
-        "key": "taiwan-line",
-        "label": "Taiwan's thousand metres",
-        "sourceIds": [
-          "wikipedia-zh-gaoshan"
-        ]
-      },
-      {
-        "key": "elsewhere",
-        "label": "Where it promises less",
-        "sourceIds": [
-          "ren-altitude-2025"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan went uphill",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p17",
-          "wikipedia-zh-gaoshan"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "Cool air and a gentler leaf",
-        "sourceIds": [
-          "chen-altitude-2014",
-          "wu-altitude-2025"
-        ]
-      },
-      {
-        "key": "more-than-height",
-        "label": "What height does not settle",
-        "sourceIds": [
-          "ren-altitude-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hojicha",
-    "slug": "hojicha",
-    "kind": "tea_type",
-    "label": "Hojicha",
-    "visibility": "public",
-    "nativeName": "ほうじ茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-hojicha-en",
-      "zhu-roasted-green-tea-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What hojicha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-hojicha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Kyoto answer to leftover leaf",
-        "sourceIds": [
-          "wikipedia-hojicha-en"
-        ]
-      },
-      {
-        "key": "roast-why",
-        "label": "What the roast builds",
-        "sourceIds": [
-          "zhu-roasted-green-tea-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

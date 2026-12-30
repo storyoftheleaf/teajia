@@ -3,6 +3,46 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "alishan-zhulu:definition",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "definition",
+    "label": "What Zhulu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "珠露",
+        "pinyin": "zhū lù",
+        "gloss": "pearl dew"
+      },
+      {
+        "original": "石棹",
+        "pinyin": "shízhuō",
+        "gloss": "Shizhuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+    "sourceIds": [
+      "ncmb-zhulu-1997"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "alishan-zhulu:stone-table-story",
     "pageId": "alishan-zhulu",
     "sectionKey": "stone-table-story",
@@ -922,35 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. ",
     "sourceIds": [
       "anji-birds-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-county-zhejiang:mother-bush",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "mother-bush",
-    "label": "The old bush above Daxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白茶祖",
-        "pinyin": "bai cha zu",
-        "gloss": "the white tea ancestor"
-      }
-    ],
-    "rev": 1,
-    "scope": "The mother plant of the county white leaf tea; age disputed.",
-    "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p31",
-      "wiki-anji-county-zh"
     ],
     "reviewState": "approved"
   }
