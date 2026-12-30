@@ -1,3 +1,5 @@
+import mapped from '../../../data/tea-wisdom-source/region-map.json';
+
 export interface MapSearchLink {
   label: string;
   url: string;
@@ -19,3 +21,7 @@ export function mapSearchLink(parts: readonly (string | undefined)[], country: s
     url: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`,
   };
 }
+
+const MAPPED = new Set([...mapped.regions, ...mapped.places].map(one => one.id));
+/** This place on the growing regions' own map (RegionMap), or null while nobody has placed it there. */
+export const regionMapHref = (id: string): string | null => (MAPPED.has(id) ? `/wisdom/regions?at=${id}` : null);

@@ -183,6 +183,16 @@ export const WisdomHomeContent: React.FC<{
               ))}
             </ul>
           </section>
+          <div className="wisdom-quiet">
+            <section>
+              <h2 className="wisdom-kick">Where tea grows</h2>
+              <p>The mountains and valleys as one map. Go into a place and its story opens on the land. <Link to="/wisdom/regions" className={`${QUIET_LINK} tap-target`}>Open the growing regions</Link></p>
+            </section>
+            <section>
+              <h2 className="wisdom-kick">How it all ties together</h2>
+              <p>Every entry and its ties, drawn as one web. <Link to="/wisdom/map" className={`${QUIET_LINK} tap-target`}>Open the web</Link></p>
+            </section>
+          </div>
           <section>
             <h2 className="wisdom-kick">The reference · {totalEntries} entries</h2>
             <Shelves holdings={shelves} wide />
@@ -193,10 +203,6 @@ export const WisdomHomeContent: React.FC<{
             <section><h2 className="wisdom-kick">Readings</h2><ChipKindRow words /></section>
           </div>
           <div className="wisdom-quiet">
-            <section>
-              <h2 className="wisdom-kick">The map</h2>
-              <p>Every entry and its ties, drawn as one web. <Link to="/wisdom/map" className={`${QUIET_LINK} tap-target`}>Open the map</Link></p>
-            </section>
             <section role="note">
               <h2 className="wisdom-kick">Corrections</h2>
               <p>If you notice any inaccuracies, please <a href={mailtoWisdom('The wisdom base')} className={`${QUIET_LINK} tap-target`}>report them</a>.</p>

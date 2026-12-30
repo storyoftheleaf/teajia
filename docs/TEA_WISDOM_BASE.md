@@ -204,3 +204,5 @@ Run `node scripts/export-wisdom-dataset.mjs` after any record changes. It writes
 - `worker/src/wisdomRecords.json`: the records the signed-in connector reads (`search_wisdom`, `wisdom_records_for_tea`, and `get_wisdom_entry`, which gives a whole record to the platform owner alone). It ships inside the worker and is never served as a file. The public connector has `search_wisdom` only, which answers with names and page links.
 
 Guard: `scripts/__tests__/export-wisdom-provenance.test.ts` fails if a data file returns to `public/wisdom/` or `llms.txt` offers one.
+
+The growing regions' map keeps to this: `public/land/` holds only the height of the ground, which anyone can fetch from the open terrain tiles it was cut from (Terrain Tiles on AWS, by Mapzen, from SRTM, GMTED, ETOPO1 and national surveys). Where each tea place lies is `data/tea-wisdom-source/region-map.json`, built into the page and served as no file of its own. Places marked `approximate` there stand on their township, not their village.
