@@ -115,7 +115,7 @@ export const PAGE_LEADS: Record<string, PageLead> = {
   lapsang: { line: 'A smoky tea scents whatever is near it.', facts: [['Home', 'Tongmu, in the Wuyi mountains'], ['Dried over', 'A fire of local pine'], ['Unsmoked beside it', 'From about 2005']] },
   'lei-kou-chai': { line: 'The thunder god is said to strike at something hiding in the tree.' },
   'ling-tou-dancong': { line: 'The odd one out on a hillside, the tea it became, and a mother tree that went missing.' },
-  'liu-an': { lead: 'southern-trade', facts: [['Home', 'Qimen County'], ['Bush', 'The local small-leaf Qimen bush'], ['Packed in', 'Small bamboo baskets']] },
+  'liu-an': { lead: 'parcel-story', line: 'He never stopped thinking about the tea.', facts: [['Home', 'Qimen County'], ['Bush', 'The local small-leaf Qimen bush'], ['Packed in', 'Small bamboo baskets']] },
   'liu-bao': { lead: 'nanyang-trade-history', line: "Their thirst for it is what built Liu Bao's export trade.", facts: [['Home', 'The town of Liubao'], ['Went to', 'The tin mines of Malaysia']] },
   longjing: { facts: [['Home', 'The hills round West Lake'], ['Leaf', 'Straight, smooth, flat blades'], ['Name', 'Dragon Well']] },
   'luan-guapian': { facts: [['Home', "The hills of Lu'an in western Anhui"], ['Picked as', 'Single leaves, with neither bud nor stem'], ['Name', 'Melon seed pieces']] },

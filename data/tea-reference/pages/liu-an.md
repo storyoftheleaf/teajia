@@ -34,7 +34,7 @@ One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. I
 
 The letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s. [cite:peoples-daily-an-cha-2019]
 
-The company asked its way to Qimen, and then to the village of Luxi. People there looked at the dark, rough leaf, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.
+The company asked its way to Qimen, and then to the village of Luxi. People there looked at it, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.
 
 Then Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good. [cite:sohu-an-cha-2017]
 
