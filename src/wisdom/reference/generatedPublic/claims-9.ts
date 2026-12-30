@@ -3,6 +3,265 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-li-cha:definition",
+    "pageId": "da-li-cha",
+    "sectionKey": "definition",
+    "label": "What Dali tea is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "大理茶",
+        "pinyin": "da li cha",
+        "gloss": "Dali tea"
+      },
+      {
+        "original": "野茶",
+        "pinyin": "ye cha",
+        "gloss": "wild tea"
+      },
+      {
+        "original": "本山茶",
+        "pinyin": "ben shan cha",
+        "gloss": "local mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The species Camellia taliensis",
+    "text": "Dali tea, Camellia taliensis, is a species of its own and a close relative of the tea plant, in the same tea group of camellias. It is named for Dali in Yunnan. It grows as a shrub or small tree of 2 to 10 metres in mountain evergreen forest from western Yunnan into northern Myanmar, at about 1,300 to 2,700 metres. In western Yunnan people simply call it wild tea or local mountain tea, and they pick it and make tea from it.",
+    "sourceIds": [
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-li-cha:origin",
+    "pageId": "da-li-cha",
+    "sectionKey": "origin",
+    "label": "Planted trees from the forest",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Domestication of Camellia taliensis in Yunnan",
+    "text": "Dali tea is not only a forest tree. Old planted trees stand in Yunnan villages, and growers have more recently moved wild ones onto their land. A 2014 study compared 587 trees from 25 wild, planted and newly tamed groups at 14 DNA markers. The wild groups had lost more diversity than the newly tamed ones, which the authors put down to overpicking and broken forest. Their tests suggest the planted trees were first taken from the neighbouring central forest of western Yunnan and then carried by people to distant places.",
+    "sourceIds": [
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-li-cha:parentage-why",
+    "pageId": "da-li-cha",
+    "sectionKey": "parentage-why",
+    "label": "A wild cousin in the family tree",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA evidence on isolation and gene flow of Camellia taliensis",
+    "text": "Chloroplast DNA travels only in the seed, from the mother. A 2012 study of Dali tea across its range in China found just 1.25% of that variation inside a population and 98.75% between populations, a sign that seed rarely moves from one forest to the next. Pollen and people carry genes further. A 2024 study of old large leaf tea trees in Yunnan found that about one in ten was a hybrid with Dali tea. A second study that year, on 468 Yunnan samples, named Dali tea the main donor of genes that had crossed into large leaf tea. So the line between the two species is real and also leaky.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "ddrad-yunnan-2024",
+      "liu-2012-taliensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-li-cha:plant",
+    "pageId": "da-li-cha",
+    "sectionKey": "plant",
+    "label": "How it is told from tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "野生茶",
+        "pinyin": "ye sheng cha",
+        "gloss": "wild tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Telling Camellia taliensis from Camellia sinensis, including wild grown var. assamica",
+    "text": "The surest mark is inside the flower and fruit: Dali tea has five chambers in its ovary, the tea plant has three. Its end buds are usually bare or thinly haired, where ordinary tea buds carry silvery silky down. Bud hair is a guide and not a rule, since one 2024 study described a Dali tea sample with densely downy buds. A dry cake shows no ovary. A large leaf Assam tree that has grown wild in the forest is still the tea species, whatever its age.",
+    "sourceIds": [
+      "li-2024-two-camellia",
+      "liu-2012-taliensis",
+      "zhao-2014-taliensis"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-li-cha:protection-history",
+    "pageId": "da-li-cha",
+    "sectionKey": "protection-history",
+    "label": "A protected plant",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-li-cha"
+    },
+    "terms": [
+      {
+        "original": "国家重点保护野生植物名录",
+        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
+        "gloss": "list of nationally protected wild plants"
+      }
+    ],
+    "rev": 1,
+    "scope": "Legal protection and conservation",
+    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
+    "sourceIds": [
+      "enwiki-taliensis",
+      "liu-2012-taliensis",
+      "zhwiki-protected-plants-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-wu-ye:ba-xian-story",
+    "pageId": "da-wu-ye",
+    "sectionKey": "ba-xian-story",
+    "label": "The tree behind Ba Xian",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-wu-ye"
+    },
+    "terms": [
+      {
+        "original": "八仙",
+        "pinyin": "ba xian",
+        "gloss": "eight immortals"
+      }
+    ],
+    "rev": 1,
+    "scope": "A name story, told as a story",
+    "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-wu-ye:definition",
+    "pageId": "da-wu-ye",
+    "sectionKey": "definition",
+    "label": "The big dark leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-wu-ye"
+    },
+    "terms": [
+      {
+        "original": "大乌叶",
+        "pinyin": "da wu ye",
+        "gloss": "big dark leaf"
+      },
+      {
+        "original": "白叶",
+        "pinyin": "bai ye",
+        "gloss": "white leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, leaf and scent family",
+    "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-wu-ye:dna-why",
+    "pageId": "da-wu-ye",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-wu-ye"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-xue-shan:dry-year-story",
+    "pageId": "da-xue-shan",
+    "sectionKey": "dry-year-story",
+    "label": "The year the bamboo died",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大户赛",
+        "pinyin": "dàhùsài",
+        "gloss": "Dahusai"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Mengku mountain in 1997, and a wartime story told of the Yongde one.",
+    "text": "The wild tea on Da Xue Shan grows high and in thick forest, and until 1997 hardly anyone knew how much of it there was.\n\nBamboo was the reason. It grew so densely across the mountain above Mengku that it worked like a wall. In 1997 there was a drought. The bamboo dried up and died, and gaps opened. People from Dahusai, the village below, began to go up through them. Behind the bamboo they found wild tea trees, and more behind those, across about 850 hectares. Scientists who came to see it said it was the highest, largest and densest wild tea forest then known.\n\nIt is hot country, with mangoes and walnuts in the valleys, so a big snow mountain sounds like a joke. But the tops are over 3,000 metres and in winter they turn white. People were wary of going up. In Yongde, on another of the mountains with this name, they tell of an American Flying Tigers plane that was shot down in the war. Everyone on board lived through the crash, the story says, and nobody ever walked out of the forest.",
+    "sourceIds": [
+      "jiemian-lincang-2017",
+      "thepaper-tea-mountains-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-xue-shan:on-a-label",
+    "pageId": "da-xue-shan",
+    "sectionKey": "on-a-label",
+    "label": "Da Xue Shan on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da xue shan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reading Da Xue Shan on a label",
+    "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-xue-shan:where-it-is",
     "pageId": "da-xue-shan",
     "sectionKey": "where-it-is",
@@ -294,6 +553,138 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "da-yu-ling:garden-105-story",
+    "pageId": "da-yu-ling",
+    "sectionKey": "garden-105-story",
+    "label": "The garden at kilometre 105",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陳金地",
+        "pinyin": "chén jīndì",
+        "gloss": "Chen Jindi"
+      },
+      {
+        "original": "林聰明",
+        "pinyin": "lín cōngmíng",
+        "gloss": "Lin Congming"
+      },
+      {
+        "original": "德基水庫",
+        "pinyin": "déjī shuǐkù",
+        "gloss": "the Deji reservoir"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
+    "sourceIds": [
+      "pts-dayuling-2015",
+      "taiwan-tea-news-105k"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yu-ling:name-story",
+    "pageId": "da-yu-ling",
+    "sectionKey": "name-story",
+    "label": "The ridge of Yu the Great",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大禹治水",
+        "pinyin": "dà yǔ zhì shuǐ",
+        "gloss": "Yu the Great tames the waters"
+      },
+      {
+        "original": "蔣經國",
+        "pinyin": "jiǎng jīngguó",
+        "gloss": "Chiang Ching-kuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Yu the Great is the hero of China’s great flood story. The whole country was under water. His father had tried to stop it with walls, and failed. Yu dug channels and led the water to the sea. It took him thirteen years, and they say that three times he passed his own front door, heard his child crying inside, and didn’t go in. Afterwards they made him king.\n\nIn the 1950s the government of Taiwan set old soldiers to building a road across the mountains, mostly by hand. On 2 November 1958 Chiang Kai-shek came up to look at the hardest part. The place had a name that was awkward to say. His son Chiang Ching-kuo, who was in charge of the soldiers, gave it a new one. What these men were doing, he thought, was no easier than what Yu did.",
+    "sourceIds": [
+      "wikipedia-zh-dayuling"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yu-ling:what-is-left",
+    "pageId": "da-yu-ling",
+    "sectionKey": "what-is-left",
+    "label": "What is still sold",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There are a few gardens left lower down the road. Together they make about 10,000 jin a year, some six tonnes, by one tea writer’s count.\n\nIf a packet says 105K and the year on it is later than 2015, it isn’t from there. The kilometre stones have been counted again since, so today’s numbers are about two lower than the old ones.",
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-yu-ling:where-it-is",
+    "pageId": "da-yu-ling",
+    "sectionKey": "where-it-is",
+    "label": "The top of the road",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "da yu ling",
+        "dayuling"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大禹嶺",
+        "pinyin": "dà yǔ lǐng",
+        "gloss": "Da Yu Ling"
+      },
+      {
+        "original": "雪烏龍",
+        "pinyin": "xuě wūlóng",
+        "gloss": "snow oolong, what the 105K garden called its tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Da Yu Ling is a pass, the place where Taiwan’s Central Cross-Island Highway goes over the spine of the island. The pass itself is at 2,636 metres, and the road goes through it in a tunnel just below. Tea grows on the slopes beside the road, and its top garden used to be the highest in Taiwan.\n\nIt is so cold that the leaf hardly grows, and it comes out thick and tender. The tea is soft, sweet and clean, gold with some green in it. Gardens here are named by the kilometre stones on the highway. 105K was the famous one.",
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014",
+      "wikipedia-zh-dayuling"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dali:flowering-tea-story",
     "pageId": "dali",
     "sectionKey": "flowering-tea-story",
@@ -553,393 +944,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Phoenix Dancong style kit",
     "text": "Freshly roasted Dancong is rested for some months before it is at its best; how many months is not agreed. Keep it sealed, dry, cool and out of the light.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:aromas",
-    "pageId": "dancong",
-    "sectionKey": "aromas",
-    "label": "The ten scents",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "香型",
-        "pinyin": "xiāngxíng",
-        "gloss": "aroma type"
-      }
-    ],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "A Dancong's scent is named for the flower, fruit or spice it recalls, never for anything added: an orchid or almond Dancong names a smell, not an ingredient. The name describes the tea rather than defines it, since the scent itself comes from the strain, the slope and the making. The trade speaks of ten. Nine turn up in every full list: Huangzhi, yellow sprig; Zhilan, orchid; Milan, honey orchid; Yulan, magnolia; Xingren, almond; Jianghua, ginger flower; Guihua, osmanthus; Yelai, night-blooming flower; and Rougui, cinnamon. The tenth is most often jasmine.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:aromas-why",
-    "pageId": "dancong",
-    "sectionKey": "aromas-why",
-    "label": "Why each strain smells different",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Where a Dancong's flower scent comes from: the 2020 study of nine kinds.",
-    "text": "In a 2020 study of nine kinds of Fenghuang Dancong, some aroma compounds ran through most of the teas, and a handful did most to set one kind apart from another. So a Dancong's flower is the leaf's own chemistry, and each strain strikes its own balance.",
-    "sourceIds": [
-      "dancong-aroma-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:brewing",
-    "pageId": "dancong",
-    "sectionKey": "brewing",
-    "label": "Brewing Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast pours. Use about 5 to 7 grams to 100 ml in a gaiwan or small clay pot, with water at or near the boil, 95 to 100°C, which lifts its aroma. Rinse quick and light, a few seconds. Then pour almost as soon as the vessel is full, about 5 to 10 seconds for the first few steeps, and lengthen slowly as the leaf opens; a good Dancong gives eight to fifteen. Long steeps and too much leaf are what turn it bitter, so if a cup bites, pour faster or use a little less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:common-impressions",
-    "pageId": "dancong",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shān yùn",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:definition",
-    "pageId": "dancong",
-    "sectionKey": "definition",
-    "label": "What Phoenix Dancong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰单丛",
-        "pinyin": "fènghuáng dāncóng",
-        "gloss": "Phoenix single bush"
-      },
-      {
-        "original": "乌岽",
-        "pinyin": "wūdōng",
-        "gloss": "Wudong peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:history",
-    "pageId": "dancong",
-    "sectionKey": "history",
-    "label": "The local tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "cháozhōu gōngfu chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:history-tcm",
-    "pageId": "dancong",
-    "sectionKey": "history-tcm",
-    "label": "What the old Bird Beak tea was for",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the old Bird Beak tea was for",
-    "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p11"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:making",
-    "pageId": "dancong",
-    "sectionKey": "making",
-    "label": "How Dancong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "mi-lan-xiang",
-    "label": "Mi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "mi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mìlán xiāng",
-        "gloss": "honey orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mother-tree",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree",
-    "label": "Mother tree",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "母树",
-        "pinyin": "mǔshù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mu shu, mother tree",
-    "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:mother-tree-history",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree-history",
-    "label": "The Song emperor's tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "of the Song"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song Zhong legend and the mountain's old trees",
-    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-    "sourceIds": [
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:name",
-    "pageId": "dancong",
-    "sectionKey": "name",
-    "label": "Single bush",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "单丛",
-        "pinyin": "dāncóng",
-        "gloss": "single bush"
-      },
-      {
-        "original": "单枞",
-        "pinyin": "dāncōng",
-        "gloss": "single bush, other spelling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
     "sourceIds": [],
     "reviewState": "approved"
   }

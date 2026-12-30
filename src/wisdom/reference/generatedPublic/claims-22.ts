@@ -3,6 +3,667 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jinggu:yang-ta-white",
+    "pageId": "jinggu",
+    "sectionKey": "yang-ta-white",
+    "label": "The big white bush of Yangta",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大白茶",
+        "pinyin": "da bai cha",
+        "gloss": "big white tea"
+      },
+      {
+        "original": "秧塔",
+        "pinyin": "Yangta",
+        "gloss": "the village"
+      },
+      {
+        "original": "民乐",
+        "pinyin": "Minle",
+        "gloss": "the township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Jinggu Da Bai Cha and Yang Ta village",
+    "text": "Jinggu has its own large-leaf bush, Jinggu Da Bai Cha, the big white tea. A 2024 study describes it as an assamica tea of the county, and the white tea made from it as silver haired on the backs of the leaves. Its home is given as Yangta, a village in Minle township, so the leaf is often sold under the village name. It is mostly met as white tea but goes into other Yunnan styles too, and the name of the bush does not say which.",
+    "sourceIds": [
+      "jinggu-white-aroma-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:common-impressions",
+    "pageId": "jingmai",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:companions",
+    "pageId": "jingmai",
+    "sectionKey": "companions",
+    "label": "Plants that live on the tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two botanical surveys; the orchid count covers three mountains",
+    "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
+    "sourceIds": [
+      "wang-jingmai-epiphytes-2017",
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:forest-tea",
+    "pageId": "jingmai",
+    "sectionKey": "forest-tea",
+    "label": "Forest tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:history",
+    "pageId": "jingmai",
+    "sectionKey": "history",
+    "label": "Who grew it and since when",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:keeping",
+    "pageId": "jingmai",
+    "sectionKey": "keeping",
+    "label": "How the forest gardens are tended",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Interview study of Jingmai growers, 2021 to 2022",
+    "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:leaf",
+    "pageId": "jingmai",
+    "sectionKey": "leaf",
+    "label": "Big, dark and rough to look at",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:listing",
+    "pageId": "jingmai",
+    "sectionKey": "listing",
+    "label": "The road to World Heritage",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶林",
+        "pinyin": "gǔ chálín",
+        "gloss": "old tea forest"
+      },
+      {
+        "original": "世界文化遗产",
+        "pinyin": "shìjiè wénhuà yíchǎn",
+        "gloss": "World Cultural Heritage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dates and counts of the listing",
+    "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:nearly-lost",
+    "pageId": "jingmai",
+    "sectionKey": "nearly-lost",
+    "label": "The elder who said stop",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苏国文",
+        "pinyin": "sū guówén",
+        "gloss": "Su Guowen"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:pests-why",
+    "pageId": "jingmai",
+    "sectionKey": "pests-why",
+    "label": "Why spiders matter in a tea forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小绿叶蝉",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "tea green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "One interview study and one ecological comparison",
+    "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "meng-forest-tea-arthropods-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:story",
+    "pageId": "jingmai",
+    "sectionKey": "story",
+    "label": "The inheritance",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗族",
+        "pinyin": "bùlǎng zú",
+        "gloss": "Bulang people"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:villages",
+    "pageId": "jingmai",
+    "sectionKey": "villages",
+    "label": "Blang villages and Dai villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芒景",
+        "pinyin": "Mángjǐng",
+        "gloss": "Mangjing village"
+      },
+      {
+        "original": "布朗族",
+        "pinyin": "Bùlǎngzú",
+        "gloss": "Blang people"
+      },
+      {
+        "original": "傣族",
+        "pinyin": "Dǎizú",
+        "gloss": "Dai people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Communities and how they protect the forest",
+    "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingmai:where",
+    "pageId": "jingmai",
+    "sectionKey": "where",
+    "label": "Where Jingmai is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "景迈山",
+        "pinyin": "jǐngmài shān",
+        "gloss": "Jingmai Mountain"
+      },
+      {
+        "original": "芒景",
+        "pinyin": "mángjǐng",
+        "gloss": "Mangjing, the neighbouring village"
+      }
+    ],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingyang-fu:closing",
+    "pageId": "jingyang-fu",
+    "sectionKey": "closing",
+    "label": "The town that lost its tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
+    "sourceIds": [
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingyang-fu:common-impressions",
+    "pageId": "jingyang-fu",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice the smell of the golden flower, something like dried mushroom and old books, then a smooth, sweet cup, orange to red.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingyang-fu:definition",
+    "pageId": "jingyang-fu",
+    "sectionKey": "definition",
+    "label": "A tea from a town with no tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "泾阳茯茶",
+        "pinyin": "jīngyáng fú chá",
+        "gloss": "Jingyang Fu tea"
+      },
+      {
+        "original": "伏天",
+        "pinyin": "fú tiān",
+        "gloss": "the hottest days of summer"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Jingyang is in Shaanxi, on the dry plain north of the Qinling mountains. No tea grows there. There is a rhyme about it: north of the mountains nobody ever grew tea, only Jingyang turns out tea bricks.\n\nThe leaf came from Anhua in Hunan, far to the south. Boats and carts brought it to Jingyang, where it was sorted, pressed into bricks and sent on west by camel. A Qing official, Lu Kun, wrote that the people sorting tea there came to more than ten thousand.\n\nBreak a brick and it is speckled inside with yellow dots, like pollen. That is the golden flower, a mould people want. It makes the tea soft and mellow. The brick was made in the hottest weeks of summer, the fu days, and that is one story of its name.",
+    "sourceIds": [
+      "sohu-fu-brick-2017",
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingyang-fu:three-cannots",
+    "pageId": "jingyang-fu",
+    "sectionKey": "three-cannots",
+    "label": "Three things you couldn’t do without",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三不能制",
+        "pinyin": "sān bù néng zhì",
+        "gloss": "the three cannots"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For a long time everyone said this tea could be made in one town only. Without Jingyang’s water, it can’t be made. Without Jingyang’s weather, it can’t be made. Without Jingyang’s people, it can’t be made.\n\nIt was what everyone had seen. Others tried, and the flowers didn’t come. The makers had no thermometer. They judged the heat, the damp and how tightly to pack the leaf by feel.",
+    "sourceIds": [
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jingyang-fu:trial-story",
+    "pageId": "jingyang-fu",
+    "sectionKey": "trial-story",
+    "label": "The men who grew the wrong mould",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陶树农",
+        "pinyin": "táo shùnóng",
+        "gloss": "Tao Shunong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Anhua had been sending its leaf north for centuries, and wanted to make the brick at home. It started trying in 1942. In 1953 the flowers came at last.\n\nThey didn’t come well. In March 1954 the Anhua factory ran a proper trial, and a man named Tao Shunong wrote down what happened. They let some bricks rest one day before warming them, some four and some seven. They warmed them for one day, three, five or seven. They numbered every layer. When it was over they broke open twenty six bricks.\n\nRest it one day, and there was white mould and hardly any flowers. Rest it seven, and there were plenty of flowers and green mould on top. Bricks with white mould smelled oddly of wild flowers and tasted of not much. Bricks with green mould smelled so foul nobody could drink them. The best of all were the ordinary bricks, the ones nobody had experimented on, and even they had some green mould.\n\nHe says it plainly: packing a brick is a skill, and it can’t be learned in a short time.",
+    "sourceIds": [
+      "sohu-fu-brick-2017",
+      "tao-fu-trial-1954"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:history-history",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "history-history",
+    "label": "Rubber, and a new name",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "思茅",
+        "pinyin": "Sīmáo",
+        "gloss": "Simao"
+      }
+    ],
+    "rev": 2,
+    "scope": "Political and farming history",
+    "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:known-for",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "known-for",
+    "label": "First on the list",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "General reputation, not any lot",
+    "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p35",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:land",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "land",
+    "label": "Above the rubber",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙帕",
+        "pinyin": "Lóngpà",
+        "gloss": "Longpa village, Yanuo"
+      },
+      {
+        "original": "亚诺",
+        "pinyin": "Yànuò",
+        "gloss": "Yanuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the old trees are",
+    "text": "The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:leaf",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "leaf",
+    "label": "Strong tea from smaller leaves",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p39",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinuo-mountain:orchids-why",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "orchids-why",
+    "label": "Why orchids grow on old tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      },
+      {
+        "original": "兰科",
+        "pinyin": "lánkē",
+        "gloss": "the orchid family"
+      }
+    ],
+    "rev": 1,
+    "scope": "A survey of three old tea gardens, Jinuo among them",
+    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
+    "sourceIds": [
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jinuo-mountain:people",
     "pageId": "jinuo-mountain",
     "sectionKey": "people",
@@ -306,653 +967,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Nine Bends is the stream that winds through the Wuyi mountains in Fujian, far to the south-west, where red tea is said to have begun.\n\nIn the 1850s and 1860s the Taiping war emptied whole valleys around Hangzhou. In those years farmers came up from the south to take the empty land. Some of them were from around Wuyi. They settled on Dawu hill, by the river west of the city, planted grain and tea, and made the tea they knew how to make. They named it after the river at home.\n\nThere is a love story too. A tea farmer from Wuyi named Wu Sheng ended up on the hill with nothing, and married a girl there called Ruo Mei. He put his river and her name together and had a name for his tea.",
     "sourceIds": [
       "sohu-jiuqu-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ju-duo-zai:definition",
-    "pageId": "ju-duo-zai",
-    "sectionKey": "definition",
-    "label": "What Ju Duo Zai is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ju-duo-zai"
-    },
-    "terms": [
-      {
-        "original": "锯朵仔",
-        "pinyin": "ju duo zai",
-        "gloss": "little saw leaf"
-      },
-      {
-        "original": "杏仁香",
-        "pinyin": "xing ren xiang",
-        "gloss": "almond fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, leaf trait and scent family.",
-    "text": "Ju Duo Zai, roughly the little saw, is a Phoenix Mountain bush grown for Dancong. It is named for its leaf, whose edge is cut with teeth sharp enough to call a saw blade to mind. It belongs to the scent family of almond, and its tea is often written with both names, the bush first and the fragrance after: Ju Duo Zai Xing Ren Xiang.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ju-duo-zai:dna-why",
-    "pageId": "ju-duo-zai",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ju-duo-zai"
-    },
-    "terms": [
-      {
-        "original": "乌叶",
-        "pinyin": "wu ye",
-        "gloss": "black leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study.",
-    "text": "Like the other Dancong strains, Ju Duo Zai was picked out of Phoenix Shuixian by growers. A 2022 study read its chloroplast genome among those of 30 Dancong kinds. That DNA comes from the seed parent alone, and here the closest partner was Wu Ye, the black leaf bush. The chloroplast genomes of all these teas are very alike, so the pairing is a hint of a shared mother line and no more. The pollen parent stays unseen.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ju-duo-zai:naming",
-    "pageId": "ju-duo-zai",
-    "sectionKey": "naming",
-    "label": "Named by the leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ju-duo-zai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
-    "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-island-hunan:river-goddesses-history",
-    "pageId": "junshan-island-hunan",
-    "sectionKey": "river-goddesses-history",
-    "label": "Named for two river goddesses",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "junshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湘妃",
-        "pinyin": "Xiang Fei",
-        "gloss": "consorts of the Xiang river"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old names and legend.",
-    "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-island-hunan:where-it-is",
-    "pageId": "junshan-island-hunan",
-    "sectionKey": "where-it-is",
-    "label": "An island in Dongting Lake",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "junshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "君山银针",
-        "pinyin": "jun shan yin zhen",
-        "gloss": "Junshan Silver Needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and size.",
-    "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
-    "sourceIds": [
-      "wiki-junshan-island-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-yinzhen:definition",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "definition",
-    "label": "Buds from one island",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "君山",
-        "pinyin": "Junshan",
-        "gloss": "the island in Dongting Lake"
-      },
-      {
-        "original": "银针",
-        "pinyin": "yinzhen",
-        "gloss": "silver needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity and name",
-    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-yinzhen:making",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "making",
-    "label": "Wrapped twice in paper",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "初包",
-        "pinyin": "chu bao",
-        "gloss": "first wrapping"
-      },
-      {
-        "original": "复包",
-        "pinyin": "fu bao",
-        "gloss": "second wrapping"
-      }
-    ],
-    "rev": 1,
-    "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
-    "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-yinzhen:notice",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Appearance in the glass",
-    "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-yinzhen:picking",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "picking",
-    "label": "Nine reasons to leave a bud",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "九不采",
-        "pinyin": "jiu bu cai",
-        "gloss": "the nine things not picked"
-      }
-    ],
-    "rev": 1,
-    "scope": "Picking standard",
-    "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-yinzhen:tribute-history",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "tribute-history",
-    "label": "Tribute tips and downy tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡尖",
-        "pinyin": "gongjian",
-        "gloss": "tribute tips"
-      },
-      {
-        "original": "茸茶",
-        "pinyin": "rongcha",
-        "gloss": "downy tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing grading, earlier tribute claim, heritage listing",
-    "text": "Under the Qing the island's tea was sorted in two. The pointed tea, buds like little swords under white down, went to court and was known as gongjian, tribute tips. The other kind was called the downy tea. Local tradition carries the tribute back to the Tang, when the tea went by another name, though an old tribute tea need not have been a yellow one. The making of Junshan Yinzhen joined China's national list of intangible heritage in 2021.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "junshan-yinzhen:yellow-why",
-    "pageId": "junshan-yinzhen",
-    "sectionKey": "yellow-why",
-    "label": "Where the green goes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "junshan",
-        "yinzhen"
-      ],
-      "origin_includes": [
-        "hunan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Color chemistry of sealed yellowing, measured on Pingyang Huangtang",
-    "text": "The yellow is mostly what is left when the green goes. Fresh leaf carries green chlorophyll beside yellow carotenoids. In the warm, closed damp of yellowing, chlorophyll loses the magnesium at its centre and turns into pheophytin, a dull olive pigment, while the carotenoids barely change, so the yellow that was there all along begins to show. A 2025 study measured this in Pingyang Huangtang, a yellow tea from Zhejiang. It had less chlorophyll and more pheophytin than green tea, with nearly the same carotenoids, and hotter yellowing destroyed more of the green. The liquor is another matter: its color probably comes from catechins that have lightly oxidised into new pigments. The study did not include Junshan, but the closed, warm step is one that both teas share.",
-    "sourceIds": [
-      "pingyang-yellowing-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kagoshima-prefecture:cultivars",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "cultivars",
-    "label": "Bushes chosen for the south",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "abundant green"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars tied to Kagoshima by the sources",
-    "text": "Yabukita rules most of Japan, and the south has its own answer. Yutakamidori, selected from a seedling of Asatsuyu, buds earlier than Yabukita and is grown mainly here and in neighbouring Miyazaki. It is the second most planted tea cultivar in the country. Early budding suits a place with a mild spring, where the race is to be first.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kagoshima-prefecture:early-spring",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "early-spring",
-    "label": "An early spring",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "新茶",
-        "pinyin": "shincha",
-        "gloss": "the new tea of spring"
-      }
-    ],
-    "rev": 1,
-    "scope": "Climate and harvest timing",
-    "text": "The south is warm. Kagoshima averages about 2 degrees more than Shizuoka over the year, so its growing season is longer and its first picking opens in the middle of April, around two weeks ahead. That is why some of the first new tea of the Japanese year, shincha, comes from here.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p13",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kagoshima-prefecture:where-it-is",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Kagoshima is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kagoshima Prefecture",
-    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
-    "sourceIds": [
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kanayamidori:chloroplast-why",
-    "pageId": "kanayamidori",
-    "sectionKey": "chloroplast-why",
-    "label": "A test of which parent gives what",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Maternal inheritance of chloroplast DNA",
-    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "tea-chloroplast-2011"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kanayamidori:definition",
-    "pageId": "kanayamidori",
-    "sectionKey": "definition",
-    "label": "What Kanayamidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "かなやみどり",
-        "pinyin": "Kanayamidori",
-        "gloss": "Kanaya green"
-      },
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, breeding, parents and season",
-    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kanayamidori:offspring",
-    "pageId": "kanayamidori",
-    "sectionKey": "offspring",
-    "label": "What it passed on",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kanayamidori"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "はるみどり",
-        "pinyin": "Harumidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars descended from Kanayamidori",
-    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kang-brick:definition",
-    "pageId": "kang-brick",
-    "sectionKey": "definition",
-    "label": "What a Kang brick is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "kang-brick"
-    },
-    "terms": [
-      {
-        "original": "康砖",
-        "pinyin": "kang zhuan",
-        "gloss": "Kang brick"
-      },
-      {
-        "original": "红苔",
-        "pinyin": "hong tai",
-        "gloss": "reddish stem, literally red moss"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named brick within Sichuan border tea.",
-    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
-    "sourceIds": [
-      "kangzhuan-theabrownins-2022",
-      "wikipedia-zh-tibetan-tea-2026",
-      "xie-2018"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kang-brick:old-leaf-why",
-    "pageId": "kang-brick",
-    "sectionKey": "old-leaf-why",
-    "label": "What old leaf stores",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "kang-brick"
-    },
-    "terms": [
-      {
-        "original": "边销茶",
-        "pinyin": "bianxiao cha",
-        "gloss": "border-sale tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
-    "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
-    "sourceIds": [
-      "cao-1998"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:common-impressions",
-    "pageId": "keemun",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Classic Keemun",
-    "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "keemun:definition",
-    "pageId": "keemun",
-    "sectionKey": "definition",
-    "label": "What Keemun is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qimen hongcha",
-        "gloss": "Qimen red tea"
-      },
-      {
-        "original": "工夫红茶",
-        "pinyin": "gongfu hongcha",
-        "gloss": "red tea made with skill and labour"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its names",
-    "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
-    "sourceIds": [
-      "wiki-keemun-en"
     ],
     "reviewState": "approved"
   }

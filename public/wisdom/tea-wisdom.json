@@ -383,9 +383,10 @@
       "id": "da-yu-ling",
       "name": "Da Yu Ling",
       "country": "Taiwan",
-      "province": null,
-      "altitude": null,
-      "climate": null
+      "province": "Nantou and Hualien",
+      "altitude": "The pass is at 2,636 metres",
+      "climate": null,
+      "description": "The pass on the Central Cross-Island Highway where Taiwan’s highest tea grew."
     },
     {
       "id": "dali",

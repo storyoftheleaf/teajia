@@ -918,34 +918,43 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
-    "claimId": "alishan:cultivars",
-    "pageId": "alishan",
-    "sectionKey": "cultivars",
-    "label": "The cultivars grown",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "alishan-zhulu:definition",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "definition",
+    "label": "What Zhulu is",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "alishan"
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
       ]
     },
     "terms": [
       {
-        "original": "青心烏龍",
-        "pinyin": "qīngxīn wūlóng",
-        "gloss": "Qingxin oolong, a cultivar"
+        "original": "珠露",
+        "pinyin": "zhū lù",
+        "gloss": "pearl dew"
       },
       {
-        "original": "金萱",
-        "pinyin": "jīnxuān",
-        "gloss": "Jin Xuan, a cultivar"
+        "original": "石棹",
+        "pinyin": "shízhuō",
+        "gloss": "Shizhuo"
       }
     ],
     "rev": 1,
-    "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
-    "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
-    "sourceIds": [],
+    "scope": "public Tea Wisdom page",
+    "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+    "sourceIds": [
+      "ncmb-zhulu-1997"
+    ],
     "reviewState": "approved"
   }
 ];

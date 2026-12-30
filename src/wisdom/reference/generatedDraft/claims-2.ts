@@ -658,6 +658,166 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "alishan-zhulu:definition",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "definition",
+    "label": "What Zhulu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "珠露",
+        "pinyin": "zhū lù",
+        "gloss": "pearl dew"
+      },
+      {
+        "original": "石棹",
+        "pinyin": "shízhuō",
+        "gloss": "Shizhuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+    "sourceIds": [
+      "ncmb-zhulu-1997"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-285118100526DED7D2FD7101"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "alishan-zhulu:stone-table-story",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "stone-table-story",
+    "label": "The immortal’s footprint",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "仙人",
+        "pinyin": "xiānrén",
+        "gloss": "an immortal"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Shizhuo means stone table. There was a great flat rock there, square and thick like a table, and in the top of it was a footprint, far too big for a person. The villagers knew whose it was. An immortal had left it there long ago.\n\nUntil 1961 whatever they grew went down the mountain on somebody’s back. That year the villagers cut a farm road themselves, and in 1982 the Alishan highway came through.",
+    "sourceIds": [
+      "ncmb-shizhuo"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Shizhuo means stone table. There was a great flat rock there, square and thick like a table, and in the top of it was a footprint, far too big for a person. The villagers knew whose it was. An immortal had left it there long ago.\n\nUntil 1961 whatever they grew went down the mountain on somebody’s back. That year the villagers cut a farm road themselves, and in 1982 the Alishan highway came through.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F9443FA33BD5346CED712F89",
+          "EVIDENCE-67936870630B6E9039496560"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "alishan-zhulu:vice-president-story",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "vice-president-story",
+    "label": "Someone famous has to name it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "謝東閔",
+        "pinyin": "xiè dōngmǐn",
+        "gloss": "Xie Dongmin"
+      },
+      {
+        "original": "綠金",
+        "pinyin": "lǜ jīn",
+        "gloss": "green gold"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tea was new here. The village planted its first Qingxin at the beginning of the 1980s, and it did well. Then the middlemen came and the prices they offered were bad. So in 1986 the growers got together to sell as one.\n\nThe next year they took a stall at a big tea show in Taipei. The guest of honor was Xie Dongmin, a former vice president. He cut the ribbon, walked round and stopped at their stall to taste. He liked it very much. The growers saw their chance and asked him to give it a name.\n\nHe called it Zhulu, pearl dew, for the drops that hang on the leaves in the early morning. In the township they have another name for it. They call it green gold.",
+    "sourceIds": [
+      "ncmb-zhulu-name"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Tea was new here. The village planted its first Qingxin at the beginning of the 1980s, and it did well. Then the middlemen came and the prices they offered were bad. So in 1986 the growers got together to sell as one.\n\nThe next year they took a stall at a big tea show in Taipei. The guest of honor was Xie Dongmin, a former vice president. He cut the ribbon, walked round and stopped at their stall to taste. He liked it very much. The growers saw their chance and asked him to give it a name.\n\nHe called it Zhulu, pearl dew, for the drops that hang on the leaves in the early morning. In the township they have another name for it. They call it green gold.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-FB045D1440EE0E673150D698",
+          "EVIDENCE-EBBC006ADC406396D04C7357",
+          "EVIDENCE-961E9E6C577F88051F6E5A3A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "alishan:cultivars",
     "pageId": "alishan",
     "sectionKey": "cultivars",
@@ -800,157 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-28C35F2D9EC359ACDC8DD789"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:where-it-is",
-    "pageId": "alishan",
-    "sectionKey": "where-it-is",
-    "label": "Where Alishan is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
-    "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
-        "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "alishan:why-people-value-it",
-    "pageId": "alishan",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Alishan tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "alishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "阿里山",
-        "pinyin": "Ālǐshān",
-        "gloss": "Ali Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
-    "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
-        "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:ageing",
-    "pageId": "anhua-dark",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Anhua tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhua-dark:brewing",
-    "pageId": "anhua-dark",
-    "sectionKey": "brewing",
-    "label": "Brewing Anhua tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhua"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Anhua dark tea style kit",
-    "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "In a small pot or gaiwan, use water at the boil and start with a steep of about 15 to 30 seconds, a little longer each round. Pressed and aged Anhua tea is also commonly simmered in a pot.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Anhua dark tea style kit",
-        "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

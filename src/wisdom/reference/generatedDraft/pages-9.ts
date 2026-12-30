@@ -5,6 +5,172 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ju-duo-zai",
+    "slug": "ju-duo-zai",
+    "kind": "cultivar",
+    "label": "Ju Duo Zai",
+    "visibility": "public",
+    "nativeName": "锯朵仔",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ju Duo Zai is",
+        "sourceIds": []
+      },
+      {
+        "key": "naming",
+        "label": "Named by the leaf",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "junshan-island-hunan",
+    "slug": "junshan-island-hunan",
+    "kind": "major_region",
+    "label": "Junshan Island",
+    "visibility": "public",
+    "nativeName": "君山岛",
+    "leaf": "yellow",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "An island in Dongting Lake",
+        "sourceIds": [
+          "wiki-junshan-island-en"
+        ]
+      },
+      {
+        "key": "river-goddesses-history",
+        "label": "Named for two river goddesses",
+        "sourceIds": [
+          "wiki-junshan-island-en"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "junshan-yinzhen",
+    "slug": "junshan-yinzhen",
+    "kind": "tea_type",
+    "label": "Junshan Yinzhen",
+    "visibility": "public",
+    "nativeName": "君山银针",
+    "parentId": "yellow",
+    "leaf": "yellow",
+    "sourceIds": [
+      "pingyang-yellowing-2025",
+      "wiki-junshan-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Buds from one island",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "Nine reasons to leave a bud",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Wrapped twice in paper",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "tribute-history",
+        "label": "Tribute tips and downy tea",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "yellow-why",
+        "label": "Where the green goes",
+        "sourceIds": [
+          "pingyang-yellowing-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kagoshima-prefecture",
+    "slug": "kagoshima-prefecture",
+    "kind": "tea_area",
+    "label": "Kagoshima",
+    "visibility": "public",
+    "nativeName": "鹿児島県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "global-tea-hut-2020-07-p13",
+      "japan-breeding-review-2026",
+      "wikipedia-en-kagoshima-prefecture-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Kagoshima is",
+        "sourceIds": [
+          "wikipedia-en-kagoshima-prefecture-2026",
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "early-spring",
+        "label": "An early spring",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p13",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "cultivars",
+        "label": "Bushes chosen for the south",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kanayamidori",
     "slug": "kanayamidori",
     "kind": "cultivar",
@@ -667,7 +833,11 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "梨山",
     "parentId": "taiwan",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014",
+      "wikipedia-zh-fushoushan",
+      "wikipedia-zh-lishan-tea"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -683,6 +853,15 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "From orchards to tea",
         "sourceIds": []
+      },
+      {
+        "key": "soldiers-story",
+        "label": "A hundred soldiers on foot",
+        "sourceIds": [
+          "taiwan-tea-news-dayuling-2014",
+          "wikipedia-zh-fushoushan",
+          "wikipedia-zh-lishan-tea"
+        ]
       },
       {
         "key": "taichung-or-nantou",
@@ -776,181 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "story",
         "label": "Picked out at Ling Tou",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "lingyun-bai-hao",
-    "slug": "lingyun-bai-hao",
-    "kind": "tea_type",
-    "label": "Lingyun Bai Hao",
-    "visibility": "public",
-    "nativeName": "凌云白毫",
-    "parentId": "green",
-    "madeIn": [
-      "guangxi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "cao-tea-hairs-2020",
-      "sohu-lingyun-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The tree with furry leaves",
-        "sourceIds": [
-          "sohu-lingyun-2022"
-        ]
-      },
-      {
-        "key": "six-teas",
-        "label": "One leaf, six teas",
-        "sourceIds": [
-          "sohu-lingyun-2022"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What is in the down",
-        "sourceIds": [
-          "cao-tea-hairs-2020"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "liu-an",
-    "slug": "liu-an",
-    "kind": "tea_type",
-    "label": "Liu An",
-    "visibility": "public",
-    "nativeName": "六安篓茶",
-    "parentId": "dark",
-    "madeIn": [
-      "qimen"
-    ],
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41",
-      "peoples-daily-an-cha-2019",
-      "sohu-an-cha-2017",
-      "wikipedia-ionone-2026",
-      "yao-2022",
-      "ye-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Liu An basket tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Liu An is made",
-        "sourceIds": []
-      },
-      {
-        "key": "parcel-story",
-        "label": "The basket that came in the post",
-        "sourceIds": [
-          "peoples-daily-an-cha-2019",
-          "sohu-an-cha-2017"
-        ]
-      },
-      {
-        "key": "dew-legend",
-        "label": "The leaf she forgot",
-        "sourceIds": [
-          "sohu-an-cha-2017"
-        ]
-      },
-      {
-        "key": "basket",
-        "label": "The basket and its tickets",
-        "sourceIds": []
-      },
-      {
-        "key": "southern-trade",
-        "label": "The southern trade",
-        "sourceIds": []
-      },
-      {
-        "key": "old-stock",
-        "label": "Old baskets",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Liu An",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Liu An",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in Liu An kept for years",
-        "sourceIds": []
-      },
-      {
-        "key": "an-cha-grades",
-        "label": "The grades on an An Cha basket",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35"
-        ]
-      },
-      {
-        "key": "an-cha-wild",
-        "label": "What wild means on An Cha",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35"
-        ]
-      },
-      {
-        "key": "an-cha-dew",
-        "label": "The night in the dew",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-03-p3"
-        ]
-      },
-      {
-        "key": "an-cha-sun-why",
-        "label": "Why the drying of the rough tea matters",
-        "sourceIds": [
-          "ye-2025"
-        ]
-      },
-      {
-        "key": "an-cha-why",
-        "label": "Why an old basket smells different",
-        "sourceIds": [
-          "wikipedia-ionone-2026",
-          "yao-2022"
-        ]
-      },
-      {
-        "key": "an-cha-history",
-        "label": "The old firms and their papers",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2017-03-p41"
-        ]
       }
     ]
   }

@@ -5,6 +5,114 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "peoples-daily-enshi-2023",
+    "publisher": "People’s Daily",
+    "publisherRoleLabel": "News report",
+    "title": "One green leaf, and the livelihoods it carries",
+    "author": "",
+    "publishedDate": "2023-07-07",
+    "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
+  },
+  {
+    "sourceId": "peoples-daily-lushan-2023",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Travel feature",
+    "title": "Asking after tea on Lushan",
+    "author": "",
+    "publishedDate": "2023-06-08",
+    "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+  },
+  {
+    "sourceId": "peoples-daily-yibang-steles-2022",
+    "publisher": "People's Daily Overseas Edition",
+    "publisherRoleLabel": "News report",
+    "title": "To Yibang in search of the pu’er tea steles",
+    "author": "",
+    "publishedDate": "2022-02-24",
+    "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
+  },
+  {
+    "sourceId": "peoples-digest-fei-xiaotong-2012",
+    "publisher": "People’s Digest",
+    "publisherRoleLabel": "Extract from a family memoir",
+    "title": "Fei Xiaotong: love buried deep in the Great Yao Mountains",
+    "author": "Fei Wan",
+    "publishedDate": "2012-07-01",
+    "url": "https://paper.people.com.cn/rmwz/html/2012-07/01/content_1101517.htm"
+  },
+  {
+    "sourceId": "phoenix-mountain-wiki",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Phoenix Mountain (Chaozhou)",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://en.wikipedia.org/wiki/Phoenix_Mountain_(Chaozhou)"
+  },
+  {
+    "sourceId": "pingyang-yellowing-2025",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Optimization of sealed yellowing and cultivar suitability for Pingyang Huangtang tea",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12173723/"
+  },
+  {
+    "sourceId": "plants-altitude-2025",
+    "publisher": "MDPI Plants",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparison of Flavor Characteristics and Metabolite Basis of Oolong Tea from Six Different Tea Plant Cultivars Under High- and Low-Altitude Conditions",
+    "author": "",
+    "publishedDate": "2025-12",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787703/"
+  },
+  {
+    "sourceId": "pruning-dancong-2021",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of Long-Term Non-Pruning on Main Quality Constituents in Dancong Tea Leaves",
+    "author": "",
+    "publishedDate": "2021-10",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625003/"
+  },
+  {
+    "sourceId": "pts-dayuling-2015",
+    "publisher": "Public Television Service, Taiwan",
+    "publisherRoleLabel": "News report",
+    "title": "Songlu tea garden is on state land, and the forestry office cuts down the tea",
+    "author": "Huang Qianrong, Peng Huanqun",
+    "publishedDate": "2015-11-08",
+    "url": "https://news.pts.org.tw/article/310065"
+  },
+  {
+    "sourceId": "pts-red-oolong-2021",
+    "publisher": "Taiwan Public Television",
+    "publisherRoleLabel": "News report",
+    "title": "A patent claim worries the tea farmers of Luye",
+    "author": "",
+    "publishedDate": "2021-05-04",
+    "url": "https://news.pts.org.tw/article/524522"
+  },
+  {
+    "sourceId": "pu-erh-microbiome-metabolites-2016",
+    "publisher": "PLoS ONE",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "The Microbiome and Metabolites in Fermented Pu-erh Tea as Revealed by High-Throughput Sequencing and Quantitative Multiplex Metabolite Analysis",
+    "author": "",
+    "publishedDate": "2016-06-23",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4918958/"
+  },
+  {
+    "sourceId": "pu-erh-pile-microbiome-2025",
+    "publisher": "Microorganisms (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Integrated Microbiome–Metabolome Analysis and Functional Strain Validation Reveal Key Biochemical Transformations During Pu-erh Tea Pile Fermentation",
+    "author": "",
+    "publishedDate": "2025",
+    "url": "https://www.mdpi.com/2076-2607/13/8/1857"
+  },
+  {
     "sourceId": "pu-erh-pile-multiomics-2025",
     "publisher": "Microorganisms",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -473,6 +581,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
   },
   {
+    "sourceId": "sina-tiger-alley-2009",
+    "publisher": "A tea room’s blog, on Sina",
+    "publisherRoleLabel": "Tea writer’s blog",
+    "title": "Hundred-year Fo Shou from Tiger Alley, Yongchun",
+    "author": "",
+    "publishedDate": "2009-12-20",
+    "url": "https://blog.sina.com.cn/s/blog_6057b1780100hp5l.html"
+  },
+  {
     "sourceId": "sina-tuo-origins-2017",
     "publisher": "Pu’er magazine, on Sina News",
     "publisherRoleLabel": "Tea writer",
@@ -786,122 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2019-10-19",
     "url": "https://www.sohu.com/a/348173654_275941"
-  },
-  {
-    "sourceId": "sohu-shuangjiang-tea-2020",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Local history",
-    "title": "Shuangjiang, where the tea ancestors lived",
-    "author": "",
-    "publishedDate": "2020-03-17",
-    "url": "https://www.sohu.com/a/380738460_482413"
-  },
-  {
-    "sourceId": "sohu-standing-tea-2025",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The pu’er that stands up",
-    "author": "",
-    "publishedDate": "2025-05-01",
-    "url": "https://www.sohu.com/a/891305388_398249"
-  },
-  {
-    "sourceId": "sohu-sticky-rice-herb-2017",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The sticky rice scented herb",
-    "author": "",
-    "publishedDate": "2017-12-08",
-    "url": "https://www.sohu.com/a/209016070_100075945"
-  },
-  {
-    "sourceId": "sohu-tea-notes-bingdao-2023",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Notes on tea, Bingdao",
-    "author": "",
-    "publishedDate": "2023-06-09",
-    "url": "https://www.sohu.com/a/683692175_121123898"
-  },
-  {
-    "sourceId": "sohu-terrace-tea-2017",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Where terrace tea came from",
-    "author": "",
-    "publishedDate": "2017-07-19",
-    "url": "https://www.sohu.com/a/158445345_259312"
-  },
-  {
-    "sourceId": "sohu-tuo-caravan-2020",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Company history",
-    "title": "Tuo cha, a child of the mule trains",
-    "author": "",
-    "publishedDate": "2020-01-06",
-    "url": "https://www.sohu.com/a/364999732_482413"
-  },
-  {
-    "sourceId": "sohu-wenshan-tea-customs-2020",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Tea customs of Wenshan",
-    "author": "",
-    "publishedDate": "2020-10-08",
-    "url": "https://www.sohu.com/a/423267250_680727"
-  },
-  {
-    "sourceId": "sohu-wuliang-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Wuliang Mountain and its old tea trees",
-    "author": "",
-    "publishedDate": "2016-01-22",
-    "url": "https://m.sohu.com/n/435524222/"
-  },
-  {
-    "sourceId": "sohu-xigui-tuancha-2017",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea merchant",
-    "title": "Walking into Xigui, a tasting",
-    "author": "",
-    "publishedDate": "2017-11-12",
-    "url": "https://m.sohu.com/a/203964407_712541/"
-  },
-  {
-    "sourceId": "sohu-yiwu-villages-2016",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Seven villages and eight hamlets of Yiwu",
-    "author": "",
-    "publishedDate": "2016-09-02",
-    "url": "https://m.sohu.com/n/467373626/"
-  },
-  {
-    "sourceId": "sohu-yixing-red-2020",
-    "publisher": "Purple Sand Knowledge, on Sohu",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Red tea in a purple sand pot, what the people of Dingshan like",
-    "author": "",
-    "publishedDate": "2020-02-13",
-    "url": "https://www.sohu.com/a/372738478_120257036"
-  },
-  {
-    "sourceId": "song-zhong-legend",
-    "publisher": "Rishi Tea",
-    "publisherRoleLabel": "Tea merchant",
-    "title": "Phoenix Dancong Song Zhong",
-    "author": "",
-    "publishedDate": "2024",
-    "url": "https://www.rishi-tea.com/products/phoenix-dancong-song-zhong"
-  },
-  {
-    "sourceId": "souchong-smoking-stages-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Different smoking processes with the special fuel rods: Impart a smoky aroma to Souchong black tea (Tian, Feng, Wang et al.)",
-    "author": "",
-    "publishedDate": "2024-12-29",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754824/"
   }
 ];

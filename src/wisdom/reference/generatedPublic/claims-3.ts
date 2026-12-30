@@ -3,6 +3,86 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "anji-county-zhejiang:where-it-is",
+    "pageId": "anji-county-zhejiang",
+    "sectionKey": "where-it-is",
+    "label": "A bamboo county in northern Zhejiang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西苕溪",
+        "pinyin": "Xi Tiao Xi",
+        "gloss": "West Tiao stream"
+      }
+    ],
+    "rev": 1,
+    "scope": "The county, its position and its bamboo.",
+    "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
+    "sourceIds": [
+      "wiki-anji-county-en",
+      "wiki-anji-county-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anxi:history",
+    "pageId": "anxi",
+    "sectionKey": "history",
+    "label": "A tea county with a long trading past",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
+    "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anxi:inner-outer",
+    "pageId": "anxi",
+    "sectionKey": "inner-outer",
+    "label": "Inner and outer Anxi",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内安溪",
+        "pinyin": "nèi Ānxī",
+        "gloss": "inner Anxi, the high mountain areas"
+      },
+      {
+        "original": "外安溪",
+        "pinyin": "wài Ānxī",
+        "gloss": "outer Anxi, the lower land"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
+    "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anxi:known-for",
     "pageId": "anxi",
     "sectionKey": "known-for",
@@ -871,97 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The usual account puts the first Silver Needle in Fuding in 1796, early in the Jiaqing reign, and makes it from cai cha, the small local bushes grown from seed. That date is a tradition repeated in reference books, and other tellings of how white tea began disagree on the year and the county. The change that followed is clearer. From the late nineteenth century Fuding and Zhenghe turned to their own large white bushes, whose buds are far plumper, and the needle took the shape people know today.",
     "sourceIds": [
       "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:notice",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In Silver Needle people often notice a pale yellow liquor with fine white hairs catching the light, a slightly silky feel, a smell of fresh cut hay, and a sweet, delicate, faintly green taste.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:picking",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "picking",
-    "label": "A short window",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Plucking time, weather and withering",
-    "text": "The bud has to be taken before it unfolds into a leaf, and the first flush, roughly late March to early April, is the usual picking. Makers want a sunny morning, with the sun high enough to have dried the dew. The buds wither slowly, traditionally in shallow baskets in the sun, though some makers move them into warmed air indoors so that sudden rain or wind cannot spoil the batch. A low, gentle heat finishes them.",
-    "sourceIds": [
-      "wikipedia-en-baihao-yinzhen-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "bai-hao-yin-zhen:quiet-cup-why",
-    "pageId": "bai-hao-yin-zhen",
-    "sectionKey": "quiet-cup-why",
-    "label": "Why a rich bud gives a quiet cup",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "needle",
-        "yinzhen",
-        "zhen"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf chemistry by grade in one study, infusion yield in another; the last two sentences are interpretation",
-    "text": "A bud is the richest part of the shoot. When researchers in 2026 made white tea from four Fujian bushes at three pickings, the single buds had the most amino acids and catechins, and tasters found them the sweetest and most savoury. The liquor tells another story. A 2018 study compared Fuding Silver Needle, White Peony and Shou Mei by what reached the water, and the two leafier teas gave up more of the main compounds than the needle did. Its authors suggest harvest time, processing or leaf shape as the cause and do not separate them. A closed, unbroken bud under a coat of hair is a harder thing for water to enter than an open leaf, which may be part of the answer. So the softness of a needle need not mean there is little in it.",
-    "sourceIds": [
-      "fuding-white-infusions-2018",
-      "fujian-white-cultivars-2026"
     ],
     "reviewState": "approved"
   }

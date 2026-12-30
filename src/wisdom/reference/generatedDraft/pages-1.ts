@@ -406,6 +406,47 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "alishan-zhulu",
+    "slug": "alishan-zhulu",
+    "kind": "tea_type",
+    "label": "Alishan Zhulu",
+    "visibility": "public",
+    "nativeName": "阿里山珠露",
+    "parentId": "oolong",
+    "madeIn": [
+      "alishan"
+    ],
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "ncmb-shizhuo",
+      "ncmb-zhulu-1997",
+      "ncmb-zhulu-name"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhulu is",
+        "sourceIds": [
+          "ncmb-zhulu-1997"
+        ]
+      },
+      {
+        "key": "stone-table-story",
+        "label": "The immortal’s footprint",
+        "sourceIds": [
+          "ncmb-shizhuo"
+        ]
+      },
+      {
+        "key": "vice-president-story",
+        "label": "Someone famous has to name it",
+        "sourceIds": [
+          "ncmb-zhulu-name"
+        ]
+      }
+    ]
+  },
+  {
     "id": "anhua",
     "slug": "anhua",
     "kind": "major_region",

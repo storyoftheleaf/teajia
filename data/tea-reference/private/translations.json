@@ -29782,6 +29782,57 @@
               "section_key": "notice"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5E418C54BA9A75F599E2B18D",
+          "locator": {
+            "heading": "page 16, the term",
+            "section": "page 16, the term",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5e418c54ba9a75f599e2b18d77b8c66f7ef81eb9eb342eabf82d9095279be8e8",
+          "uses": [
+            {
+              "page_id": "hong-shui",
+              "section_key": "poet-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B426BF1BF5F2835B4AADE988",
+          "locator": {
+            "heading": "page 17, the laugh",
+            "section": "page 17, the laugh",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b426bf1bf5f2835b4aade988298910c8ed594a216b7876f047af1930a5afe188",
+          "uses": [
+            {
+              "page_id": "hong-shui",
+              "section_key": "poet-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-824B641D6CEFDCC97E27E76A",
+          "locator": {
+            "heading": "page 16, the color",
+            "section": "page 16, the color",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "824b641d6cefdcc97e27e76afbb8e7342937dc59b797d83a9d9b0d4425a58a17",
+          "uses": [
+            {
+              "page_id": "hong-shui",
+              "section_key": "definition"
+            }
+          ]
         }
       ]
     },
@@ -54002,6 +54053,1215 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "ncmb-muzha-1997",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Cultural Memory Bank, Taiwan",
+        "publisher_role_label": "Tea research station handbook",
+        "title": "Muzha Tie Guan Yin of Taipei",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=603112",
+        "author": "Tea Research and Extension Station; Li Yunxin",
+        "published_date": "1997"
+      },
+      "original_title": "臺灣各地區茶葉特色-臺北市木柵鐵觀音茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9FF592E67485D2D2D097A569",
+          "locator": {
+            "heading": "The making",
+            "section": "The making",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9ff592e67485d2d2d097a569001a6ef1192889a5fc0f01a0a785b7c0dc73a1d8",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C4FE827130E9941EFD78ACB5",
+          "locator": {
+            "heading": "1919",
+            "section": "1919",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c4fe827130e9941efd78acb57cf29665fbd77733de8bf92eee91037cffc981f4",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "twelve-bushes-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-22E221A1E006695B246FDC45",
+          "locator": {
+            "heading": "Thirty hectares",
+            "section": "Thirty hectares",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "22e221a1e006695b246fdc45e7d7ef7f21217e17084565df7c0388868b454725",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "what-is-left"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ncmb-muzha-zhengcong",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Cultural Memory Bank, Taiwan",
+        "publisher_role_label": "Museum record",
+        "title": "True bush Tie Guan Yin of Muzha",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=500749",
+        "author": "Zhang Xinrou",
+        "published_date": "2020"
+      },
+      "original_title": "木柵正欉鐵觀音",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1B741312932878FF27D10A99",
+          "locator": {
+            "heading": "The bud",
+            "section": "The bud",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1b741312932878ff27d10a99d43c63a3883b64f13620ea4e7a02b5060e5889d2",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-taiwan-tieguanyin",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Taiwan Tie Guan Yin",
+        "url": "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E7%81%A3%E9%90%B5%E8%A7%80%E9%9F%B3",
+        "published_date": "2026"
+      },
+      "original_title": "臺灣鐵觀音",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1905486635AD797529047662",
+          "locator": {
+            "heading": "1895",
+            "section": "1895",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1905486635ad7975290476623523a51713baf1804e1fb359649f8f0f7cb73253",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "twelve-bushes-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0C9E3AD6750D66BDBFE49FEC",
+          "locator": {
+            "heading": "Other bushes",
+            "section": "Other bushes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0c9e3ad6750d66bdbfe49fec48dc4bd72349b1e87bf57df0554e8b4642eaf5de",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "what-is-left"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "taiwan-tea-news-tieguanyin-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Taiwan Tea News",
+        "publisher_role_label": "Tea writer’s blog",
+        "title": "Taiwan’s Tie Guan Yin",
+        "url": "https://blog.udn.com/tea520/183170811",
+        "published_date": "2025-08-06"
+      },
+      "original_title": "台灣鐵觀音茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3143CF1AF8DAC17902903B25",
+          "locator": {
+            "heading": "The rocks",
+            "section": "The rocks",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3143cf1af8dac17902903b2580dbd9ac5bbbdc2a0f7296b043a9fd5839da411d",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "twelve-bushes-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5F93DEFF3FE46A00FF6146A0",
+          "locator": {
+            "heading": "Shared out",
+            "section": "Shared out",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5f93deff3fe46a00ff6146a0adc478b23ac441e9af00235d6fa104201e63f5a9",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "twelve-bushes-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F0A04FEA96F614BBDF469315",
+          "locator": {
+            "heading": "1980",
+            "section": "1980",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f0a04fea96f614bbdf46931585648d3689abe32eb2780a1ebf80a55aef5b6c4b",
+          "uses": [
+            {
+              "page_id": "muzha-tie-guan-yin",
+              "section_key": "mayor-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ncmb-zhulu-name",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Cultural Memory Bank, Taiwan",
+        "publisher_role_label": "Museum record",
+        "title": "Alishan Zhulu tea and where its name comes from",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=573583",
+        "author": "Liu Yijie, after the Chiayi County gazetteer",
+        "published_date": "2015"
+      },
+      "original_title": "阿里山珠露茶歷史與名稱由來",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FB045D1440EE0E673150D698",
+          "locator": {
+            "heading": "The dew",
+            "section": "The dew",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fb045d1440ee0e673150d698b513c473f8850d20d5e39d565badd29f17d08c48",
+          "uses": [
+            {
+              "page_id": "alishan-zhulu",
+              "section_key": "vice-president-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EBBC006ADC406396D04C7357",
+          "locator": {
+            "heading": "Green gold",
+            "section": "Green gold",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ebbc006adc406396d04c73573aa79eec604967932677031dc7d9dedbc08b77ec",
+          "uses": [
+            {
+              "page_id": "alishan-zhulu",
+              "section_key": "vice-president-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-961E9E6C577F88051F6E5A3A",
+          "locator": {
+            "heading": "1986",
+            "section": "1986",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "961e9e6c577f88051f6e5a3a59ae0a58c41a9bf810603415d3c317231caa9bd3",
+          "uses": [
+            {
+              "page_id": "alishan-zhulu",
+              "section_key": "vice-president-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ncmb-zhulu-1997",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Cultural Memory Bank, Taiwan",
+        "publisher_role_label": "Tea research station handbook",
+        "title": "Alishan Zhulu tea of Chiayi County, named by vice president Xie Dongmin",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=569329",
+        "author": "Tea Research and Extension Station; Li Yunxin",
+        "published_date": "1997"
+      },
+      "original_title": "臺灣各地區茶葉特色-副總統謝東閔命名之-嘉義縣阿里山珠露茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-285118100526DED7D2FD7101",
+          "locator": {
+            "heading": "The bushes",
+            "section": "The bushes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "285118100526ded7d2fd710187a5c4f1e3ccf43857cda9e0d974f5df702cb7f1",
+          "uses": [
+            {
+              "page_id": "alishan-zhulu",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ncmb-shizhuo",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Cultural Memory Bank, Taiwan",
+        "publisher_role_label": "Museum record",
+        "title": "The Shizhuo tea district of Zhuqi",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=569402",
+        "author": "Li Yunxin",
+        "published_date": "2020"
+      },
+      "original_title": "嘉義縣竹崎鄉石棹茶區介紹",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F9443FA33BD5346CED712F89",
+          "locator": {
+            "heading": "The footprint",
+            "section": "The footprint",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f9443fa33bd5346ced712f8921ebfbf1d061ed742537cf42a28463e918e9b165",
+          "uses": [
+            {
+              "page_id": "alishan-zhulu",
+              "section_key": "stone-table-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-67936870630B6E9039496560",
+          "locator": {
+            "heading": "On their backs",
+            "section": "On their backs",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "67936870630b6e90394965606f876106ee541f995e83a54dea56b91936a627cb",
+          "uses": [
+            {
+              "page_id": "alishan-zhulu",
+              "section_key": "stone-table-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "ncmb-guifei",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "National Cultural Memory Bank, Taiwan",
+        "publisher_role_label": "Museum record",
+        "title": "Dong Ding Guifei, a special tea of Lugu",
+        "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=481695",
+        "author": "Lin Jinchi",
+        "published_date": "2003"
+      },
+      "original_title": "鹿谷特色茶--凍頂貴妃茶簡介",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-72CE8E535857CFB840E53BF2",
+          "locator": {
+            "heading": "The quake",
+            "section": "The quake",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "72ce8e535857cfb840e53bf2e3facb2b1dd2d26ea7e2ffcbdfd7979b62b59476",
+          "uses": [
+            {
+              "page_id": "gui-fei",
+              "section_key": "quake-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-65F082ED3ED1C99F5D161F60",
+          "locator": {
+            "heading": "The taste",
+            "section": "The taste",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "65f082ed3ed1c99f5d161f6042b54b1c88699d6a58b9b8a5d09ce6b57cff0a35",
+          "uses": [
+            {
+              "page_id": "gui-fei",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6CC3733BA94B478CA5885A13",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6cc3733ba94b478ca5885a133beb8426717edb28dbef81ba9899cc3754f4d641",
+          "uses": [
+            {
+              "page_id": "gui-fei",
+              "section_key": "consort-name"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-hongshui",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Red water oolong",
+        "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E6%B0%B4%E7%83%8F%E9%BE%8D%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "紅水烏龍茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-812F05E99A1151DE90A27CFA",
+          "locator": {
+            "heading": "1987",
+            "section": "1987",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "812f05e99a1151de90a27cfae77b90e35167a10fa59c23f99629111149202720",
+          "uses": [
+            {
+              "page_id": "hong-shui",
+              "section_key": "poet-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C387A874DEBB85DD450FACDF",
+          "locator": {
+            "heading": "The leaf",
+            "section": "The leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c387a874debb85dd450facdff7ca981ea2b55ac0114a99b78aa7aaeb559412af",
+          "uses": [
+            {
+              "page_id": "hong-shui",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "taiwan-tea-news-105k",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Taiwan Tea News",
+        "publisher_role_label": "Tea writer’s history",
+        "title": "The highest tea garden in Taiwan, at kilometre 105 of Da Yu Ling",
+        "url": "https://blog.udn.com/tea520/13254594",
+        "author": "Lin Zhihuang",
+        "published_date": "2021-05-06"
+      },
+      "original_title": "台灣之最～中橫公路大禹嶺段105K茶園最高",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8CAC3C08A77190C87387625A",
+          "locator": {
+            "heading": "The frost",
+            "section": "The frost",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8cac3c08a77190c87387625a96b476233f5995d07dd675c635b1becade86797e",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "garden-105-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7DA4B3F2B69D04CB24FB280E",
+          "locator": {
+            "heading": "The forestry office",
+            "section": "The forestry office",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7da4b3f2b69d04cb24fb280e094de6c9ab56ef5f44e66bd29c3894e41dc9db3d",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "garden-105-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0EDDE45CAF3D42E7F55449B2",
+          "locator": {
+            "heading": "A memory",
+            "section": "A memory",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0edde45caf3d42e7f55449b258845302429d3c8f028772775f9fce81ea303fa3",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "garden-105-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "taiwan-tea-news-dayuling-2014",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Taiwan Tea News",
+        "publisher_role_label": "Tea writer’s guide",
+        "title": "Is it really Da Yu Ling and Li Shan tea that people buy?",
+        "url": "https://blog.udn.com/tea520/14197756",
+        "author": "Lin Zhihuang",
+        "published_date": "2014-06-15"
+      },
+      "original_title": "消費者買的是真正台灣的大禹嶺茶、梨山茶？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A12E8471B3742280E0B87D5F",
+          "locator": {
+            "heading": "The taste",
+            "section": "The taste",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a12e8471b3742280e0b87d5f15b82112380f16f480c180e761992b0132304f94",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0077C356E384EC407277F4A0",
+          "locator": {
+            "heading": "What is left",
+            "section": "What is left",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0077c356e384ec407277f4a040edab1325ed74583b6e510efc7a0427ee72e086",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "what-is-left"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A2E2B8A2E7A5C93F24ABD490",
+          "locator": {
+            "heading": "The president’s tea",
+            "section": "The president’s tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a2e2b8a2e7a5c93f24abd4902a45f86b655d08e56726f44b83357fbac3754ddd",
+          "uses": [
+            {
+              "page_id": "li-shan",
+              "section_key": "soldiers-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "pts-dayuling-2015",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Public Television Service, Taiwan",
+        "publisher_role_label": "News report",
+        "title": "Songlu tea garden is on state land, and the forestry office cuts down the tea",
+        "url": "https://news.pts.org.tw/article/310065",
+        "author": "Huang Qianrong, Peng Huanqun",
+        "published_date": "2015-11-08"
+      },
+      "original_title": "松露茶園占國有地 林務局砍除茶樹",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9B308BCBE6EDD721A86FFD90",
+          "locator": {
+            "heading": "The two offices",
+            "section": "The two offices",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9b308bcbe6edd721a86ffd907a2a0a1168dd3e045c84cb4e701751f9a8a97802",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "garden-105-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-72230455978C6D2C75436317",
+          "locator": {
+            "heading": "The price",
+            "section": "The price",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "72230455978c6d2c75436317022a975e6b9d9aea78c9b636d351d4dc31b6f855",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "garden-105-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-dayuling",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Da Yu Ling",
+        "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA",
+        "published_date": "2026"
+      },
+      "original_title": "大禹嶺",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B60D85F2E232AA752BE6ECD8",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b60d85f2e232aa752be6ecd8cb1ee4760b22607578c63349a9ac8b1d41a03927",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "name-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-798DF2333B9D8746984EC3EE",
+          "locator": {
+            "heading": "The road",
+            "section": "The road",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "798df2333b9d8746984ec3eeffe72615b68accfbbff3357c00a56c388094676c",
+          "uses": [
+            {
+              "page_id": "da-yu-ling",
+              "section_key": "where-it-is"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-fushoushan",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Fushoushan Farm",
+        "url": "https://zh.wikipedia.org/zh-tw/%E7%A6%8F%E5%A3%BD%E5%B1%B1%E8%BE%B2%E5%A0%B4",
+        "published_date": "2026"
+      },
+      "original_title": "福壽山農場",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A990AB65D866DE5FA9623D3A",
+          "locator": {
+            "heading": "Three days on foot",
+            "section": "Three days on foot",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a990ab65d866de5fa9623d3adc14130a0b9a85147fe2c3c6dff7a1f557ed4018",
+          "uses": [
+            {
+              "page_id": "li-shan",
+              "section_key": "soldiers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3DD0595FAB5B4F85A9D9860A",
+          "locator": {
+            "heading": "Five camps",
+            "section": "Five camps",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3dd0595fab5b4f85a9d9860a6e43b3c449b05a5be08edc51e26e6c593ed05ff9",
+          "uses": [
+            {
+              "page_id": "li-shan",
+              "section_key": "soldiers-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-lishan-tea",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Li Shan tea",
+        "url": "https://zh.wikipedia.org/zh-tw/%E6%A2%A8%E5%B1%B1%E8%8C%B6",
+        "published_date": "2026"
+      },
+      "original_title": "梨山茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0725E5F24AA4A62E435EC3AF",
+          "locator": {
+            "heading": "1980",
+            "section": "1980",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0725e5f24aa4a62e435ec3afaa9f486074909ef3abdc4f749afa046bc2a9d605",
+          "uses": [
+            {
+              "page_id": "li-shan",
+              "section_key": "soldiers-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-yongchun-foshou-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Fudi Yanhuang, on Sohu",
+        "publisher_role_label": "Travel essay",
+        "title": "Yongchun Fo Shou",
+        "url": "https://www.sohu.com/a/199275563_488807",
+        "published_date": "2017-10-21"
+      },
+      "original_title": "善哉，永春佛手茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E6C5D337AFA22CF02348D03D",
+          "locator": {
+            "heading": "The clan book",
+            "section": "The clan book",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e6c5d337afa22cf02348d03d19d003d0829e059b9fd5c2a87c553e0d998ff992",
+          "uses": [
+            {
+              "page_id": "yongchun-fo-shou",
+              "section_key": "temple-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4A76CE32A5555CD94FEF61FB",
+          "locator": {
+            "heading": "Hongyi",
+            "section": "Hongyi",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4a76ce32a5555cd94fef61fb556c946577a6a76df63940f8d0ecf47a08a0d4da",
+          "uses": [
+            {
+              "page_id": "yongchun-fo-shou",
+              "section_key": "hongyi-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E0AFE7AB68B3E467B962A1A1",
+          "locator": {
+            "heading": "From Vietnam",
+            "section": "From Vietnam",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e0afe7ab68b3e467b962a1a138b95f25f772725eaddf5b5450a172fc81fc29f0",
+          "uses": [
+            {
+              "page_id": "yongchun-fo-shou",
+              "section_key": "tiger-alley-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3FD7AB8C92F8F5059D752A49",
+          "locator": {
+            "heading": "The scent",
+            "section": "The scent",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3fd7ab8c92f8f5059d752a492b1ea3a1597e9454b3b105d2c927edbb50bf731b",
+          "uses": [
+            {
+              "page_id": "yongchun-fo-shou",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-tiger-alley-2009",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "A tea room’s blog, on Sina",
+        "publisher_role_label": "Tea writer’s blog",
+        "title": "Hundred-year Fo Shou from Tiger Alley, Yongchun",
+        "url": "https://blog.sina.com.cn/s/blog_6057b1780100hp5l.html",
+        "published_date": "2009-12-20"
+      },
+      "original_title": "永春虎巷---百年老枞佛手的感动",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-893BBC87ED34B1E07908DC29",
+          "locator": {
+            "heading": "Fifteen seedlings",
+            "section": "Fifteen seedlings",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "893bbc87ed34b1e07908dc29320d6372992c59ee6f0586406b62d1050e879e57",
+          "uses": [
+            {
+              "page_id": "yongchun-fo-shou",
+              "section_key": "tiger-alley-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BBC7E819362A459526C6169E",
+          "locator": {
+            "heading": "The tiger",
+            "section": "The tiger",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bbc7e819362a459526c6169eefd36f338e8d4da4a0f9e67071665f95436bb6dc",
+          "uses": [
+            {
+              "page_id": "yongchun-fo-shou",
+              "section_key": "tiger-alley-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "fujian-yanhuang-qilan-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Fujian Yanhuang magazine",
+        "publisher_role_label": "Essay",
+        "title": "Three years in the village, half a life with Bai Ya Qi Lan",
+        "url": "https://fjsyhzh.com/zh/szyj/4718.html",
+        "author": "Zheng Qing",
+        "published_date": "2020-04-17"
+      },
+      "original_title": "三年驻点 半生情缘——我与白芽奇兰",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-406872F97D2F18AEEFC934D2",
+          "locator": {
+            "heading": "The well",
+            "section": "The well",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "406872f97d2f18aeefc934d236c9b0c937c4d7b8283bf0d3ce64600de7462251",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "well-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A014EE71669A3843640B488B",
+          "locator": {
+            "heading": "Lin Yutang",
+            "section": "Lin Yutang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a014ee71669a3843640b488ba7a128ead7bff402b781070913f673c376165b4d",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "lin-yutang-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2231F6D67AE651EE84D0E109",
+          "locator": {
+            "heading": "The second pot",
+            "section": "The second pot",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2231f6d67ae651ee84d0e109d9820ed5aba48b1dee3778bc4fb0c410c5cc2f30",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "lin-yutang-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "fujian-daily-qilan-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Fujian Daily",
+        "publisher_role_label": "News feature",
+        "title": "A green leaf that made a place well off",
+        "url": "https://www.fjdaily.com/app/content/2025-04/24/content_3248989.html",
+        "author": "Xiao Zhenping, Ye Shuxia",
+        "published_date": "2025-04-24"
+      },
+      "original_title": "一片绿叶富一方",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-0F6B60CFFF6BDBB618F0F1FA",
+          "locator": {
+            "heading": "The old tree",
+            "section": "The old tree",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0f6b60cfff6bdbb618f0f1fae784408431784919327fc8dee8149ff9d3fd60f9",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "well-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-66C9B0D2F65D37D70DE93DD9",
+          "locator": {
+            "heading": "The look",
+            "section": "The look",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "66c9b0d2f65d37d70de93dd9839e9f2c6dfd0c8d2dbb496cca53ba89826b10bb",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-63204CC3C7AF87F5C7A5F068",
+          "locator": {
+            "heading": "Too high for pomelo",
+            "section": "Too high for pomelo",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "63204cc3c7af87f5c7a5f06884fa4d6faccb88e81da1e316abf71c3490634106",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "pomelo-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AA889D25E03E54AA001F5E06",
+          "locator": {
+            "heading": "The flowers",
+            "section": "The flowers",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "aa889d25e03e54aa001f5e06956a82ac71317a819a71c7f7a5b6cda7fe3c053f",
+          "uses": [
+            {
+              "page_id": "bai-ya-qi-lan",
+              "section_key": "pomelo-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "jianshu-se-zhong-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shao Xiaoxing, on Jianshu",
+        "publisher_role_label": "Tea writer’s blog",
+        "title": "Se Zhong of southern Fujian",
+        "url": "https://www.jianshu.com/p/8f376ebf6bc9",
+        "published_date": "2020-09-13"
+      },
+      "original_title": "闽南色种",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B4E4464F2F07F9EC33869C3A",
+          "locator": {
+            "heading": "The fifties",
+            "section": "The fifties",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b4e4464f2f07f9ec33869c3a4d9c9fa4bc68907525c9eb17511eceb3bbff6069",
+          "uses": [
+            {
+              "page_id": "se-zhong",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1E21431C89562E1DEFE80D58",
+          "locator": {
+            "heading": "Ben Shan",
+            "section": "Ben Shan",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1e21431c89562e1defe80d580c829058fb0987cd3d65f2dad196736c0240352b",
+          "uses": [
+            {
+              "page_id": "se-zhong",
+              "section_key": "in-its-place"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-anxi-four-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Shenzhou Chayun, on NetEase",
+        "publisher_role_label": "Specialist editorial",
+        "title": "The four great Se Zhong of Anxi",
+        "url": "https://m.163.com/dy/article/JA8VETJ60518HKK2.html",
+        "published_date": "2024-08-23"
+      },
+      "original_title": "安溪茶叶四大色种",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-14F90CEF3F2C6DE257189D62",
+          "locator": {
+            "heading": "Fifty kinds",
+            "section": "Fifty kinds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "14f90cef3f2c6de257189d62a43d0855a75114b68a4349e935e80d5a1d51402e",
+          "uses": [
+            {
+              "page_id": "se-zhong",
+              "section_key": "definition"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "mindu-overseas-tea-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Mindu Online",
+        "publisher_role_label": "Local history essay",
+        "title": "Tea for the Chinese overseas",
+        "url": "https://www.minduonline.net.cn/?p=24711",
+        "author": "Jin Se",
+        "published_date": "2026-03-19"
+      },
+      "original_title": "时光里的“侨销茶”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-01A97B0FDA844595BD1BB728",
+          "locator": {
+            "heading": "The pole",
+            "section": "The pole",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "01a97b0fda844595bd1bb7284443c5c8904ae914896fc031569fdbe9a292001f",
+          "uses": [
+            {
+              "page_id": "se-zhong",
+              "section_key": "singapore-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-642B7191D66FBCF44D29FC49",
+          "locator": {
+            "heading": "1967",
+            "section": "1967",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "642b7191d66fbcf44d29fc491cdaf472800529ba6a5460ffce1712f360ad4a13",
+          "uses": [
+            {
+              "page_id": "se-zhong",
+              "section_key": "singapore-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -65747,6 +67007,873 @@
       },
       "original": "三者皆非小人之利也",
       "english": "None of the three is any good to me.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-9FF592E67485D2D2D097A569",
+      "source_id": "ncmb-muzha-1997",
+      "locator": {
+        "heading": "The making",
+        "section": "The making",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "揉成球形，並輕輕用手在布包外轉動揉捻，再將布球茶包放入「文火」的焙籠上慢慢烘焙",
+      "english": "It is kneaded into a ball and turned gently by hand from outside the cloth, and then the cloth ball goes into a basket over a slow fire to roast.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C4FE827130E9941EFD78ACB5",
+      "source_id": "ncmb-muzha-1997",
+      "locator": {
+        "heading": "1919",
+        "section": "1919",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1919年)由木柵農民張迺妙兄弟前往福建安溪引進純種茶苗",
+      "english": "In 1919 the farmer Zhang Naimiao of Muzha and his kinsman went to Anxi in Fujian for true seedlings.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-22E221A1E006695B246FDC45",
+      "source_id": "ncmb-muzha-1997",
+      "locator": {
+        "heading": "Thirty hectares",
+        "section": "Thirty hectares",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2019(民國108)年種植面積約30公頃",
+      "english": "In 2019 about 30 hectares were planted.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1B741312932878FF27D10A99",
+      "source_id": "ncmb-muzha-zhengcong",
+      "locator": {
+        "heading": "The bud",
+        "section": "The bud",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶芽為紫紅色，且葉尖呈不對稱，因此有了「紅心歪尾桃」的說法",
+      "english": "The buds are purple red and the leaf tip is off centre, so people say red heart, crooked tail peach.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1905486635AD797529047662",
+      "source_id": "wikipedia-zh-taiwan-tieguanyin",
+      "locator": {
+        "heading": "1895",
+        "section": "1895",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由製茶師 張迺妙 與張廼乾於1895年自中國 福建 安溪引進",
+      "english": "brought in 1895 from Anxi in Fujian by the tea makers Zhang Naimiao and Zhang Naiqian",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0C9E3AD6750D66BDBFE49FEC",
+      "source_id": "wikipedia-zh-taiwan-tieguanyin",
+      "locator": {
+        "heading": "Other bushes",
+        "section": "Other bushes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "現今可以製作鐵觀音的茶樹品種，包括了 硬枝紅心 、 金萱 、 四季春 等品種",
+      "english": "The bushes that can be used for Tie Guan Yin today include Ying Zhi Hong Xin, Jin Xuan and Si Ji Chun.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3143CF1AF8DAC17902903B25",
+      "source_id": "taiwan-tea-news-tieguanyin-2025",
+      "locator": {
+        "heading": "The rocks",
+        "section": "The rocks",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "遂要了十二株，種於屋後左上方石崖縫間",
+      "english": "He asked for twelve bushes and planted them in the cracks of the rock behind his house.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5F93DEFF3FE46A00FF6146A0",
+      "source_id": "taiwan-tea-news-tieguanyin-2025",
+      "locator": {
+        "heading": "Shared out",
+        "section": "Shared out",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "將這些茶苗種於木柵公學校對面山上，繁殖以後再分配給木柵茶農種植",
+      "english": "The seedlings were planted on the hill across from the Muzha school, and once they had multiplied they were given out to the growers.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F0A04FEA96F614BBDF469315",
+      "source_id": "taiwan-tea-news-tieguanyin-2025",
+      "locator": {
+        "heading": "1980",
+        "section": "1980",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "木柵茶區由當時的台北市長李登輝成立觀光茶園，成立之初計有53戶參加",
+      "english": "The mayor of Taipei, Lee Teng-hui, set up the visitors’ tea gardens in Muzha, with 53 families at the start.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FB045D1440EE0E673150D698",
+      "source_id": "ncmb-zhulu-name",
+      "locator": {
+        "heading": "The dew",
+        "section": "The dew",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因取其高山茶葉上，因晨曦露珠沾附葉脈上，所形成的甘珠玉露之意",
+      "english": "for the dewdrops of early morning that cling to the veins of the mountain leaf, like sweet pearls and jade dew",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-EBBC006ADC406396D04C7357",
+      "source_id": "ncmb-zhulu-name",
+      "locator": {
+        "heading": "Green gold",
+        "section": "Green gold",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有竹崎鄉民的「綠金」之稱",
+      "english": "The people of Zhuqi call it green gold.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-961E9E6C577F88051F6E5A3A",
+      "source_id": "ncmb-zhulu-name",
+      "locator": {
+        "heading": "1986",
+        "section": "1986",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "防止不肖中盤商人不當利益剝削，遂於1986年(民國75年)成立茶葉產銷班",
+      "english": "To stop crooked middlemen from squeezing them, they set up a growers’ group in 1986.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-285118100526DED7D2FD7101",
+      "source_id": "ncmb-zhulu-1997",
+      "locator": {
+        "heading": "The bushes",
+        "section": "The bushes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "種植的品種以青心鳥龍茶產量佔八成，金萱佔兩成",
+      "english": "Eight tenths of the crop is Qingxin oolong and two tenths Jin Xuan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F9443FA33BD5346CED712F89",
+      "source_id": "ncmb-shizhuo",
+      "locator": {
+        "heading": "The footprint",
+        "section": "The footprint",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "這塊大石上印有明顯且巨大的腳印，當地村民相信是古代仙人留下的足跡",
+      "english": "There was a huge, clear footprint in the great stone, and the villagers believed an immortal had left it long ago.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-67936870630B6E9039496560",
+      "source_id": "ncmb-shizhuo",
+      "locator": {
+        "heading": "On their backs",
+        "section": "On their backs",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "石棹的農產品是仰賴人力背運徒步下山",
+      "english": "Whatever Shizhuo grew was carried down the mountain on foot, on people’s backs.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-72CE8E535857CFB840E53BF2",
+      "source_id": "ncmb-guifei",
+      "locator": {
+        "heading": "The quake",
+        "section": "The quake",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶農忙於重建家園，疏於茶園管理，導致茶菁遭受茶小綠葉蟬（浮塵子）之吸食",
+      "english": "The growers were busy rebuilding their homes and let the gardens go, and leafhoppers fed on the leaf.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-65F082ED3ED1C99F5D161F60",
+      "source_id": "ncmb-guifei",
+      "locator": {
+        "heading": "The taste",
+        "section": "The taste",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "具有濃郁蜜味或荔枝香",
+      "english": "with a rich taste of honey or a scent of lychee",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6CC3733BA94B478CA5885A13",
+      "source_id": "ncmb-guifei",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有如貴妃般雍容華貴，飲後韻味無窮，有別於一般凍頂烏龍茶",
+      "english": "as graceful and splendid as an imperial consort, with a taste that goes on and on, and unlike ordinary Dong Ding",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-812F05E99A1151DE90A27CFA",
+      "source_id": "wikipedia-zh-hongshui",
+      "locator": {
+        "heading": "1987",
+        "section": "1987",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "以傳統作法，重製出傳統烏龍茶，命名為紅水烏龍，於1987年發表",
+      "english": "He had traditional oolong made again in the old way, called it red water oolong and presented it in 1987.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C387A874DEBB85DD450FACDF",
+      "source_id": "wikipedia-zh-hongshui",
+      "locator": {
+        "heading": "The leaf",
+        "section": "The leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "選取較成熟的茶菁，採用重發酵以及炭焙製程",
+      "english": "It uses riper leaf, oxidised further and roasted over charcoal.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B60D85F2E232AA752BE6ECD8",
+      "source_id": "wikipedia-zh-dayuling",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "依此況難度不亞於 大禹治水 為比喻，故命名「大禹嶺」",
+      "english": "The work was as hard as Yu the Great taming the flood, so it was named Da Yu Ling.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-798DF2333B9D8746984EC3EE",
+      "source_id": "wikipedia-zh-dayuling",
+      "locator": {
+        "heading": "The road",
+        "section": "The road",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "中橫主線在山口下方約70公尺處以合歡山隧道鑿穿",
+      "english": "The main highway goes through in a tunnel about 70 metres below the pass.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-8CAC3C08A77190C87387625A",
+      "source_id": "taiwan-tea-news-105k",
+      "locator": {
+        "heading": "The frost",
+        "section": "The frost",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "經常是種植二萬棵，存活不到1000棵",
+      "english": "They would often plant 20,000 bushes, and fewer than 1,000 lived.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7DA4B3F2B69D04CB24FB280E",
+      "source_id": "taiwan-tea-news-105k",
+      "locator": {
+        "heading": "The forestry office",
+        "section": "The forestry office",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "陳金地先生自民國68 年10月承租本轄大甲溪事業區74林班約定為造林使用",
+      "english": "Mr Chen Jindi leased the land from October 1979, on the agreement that it was for growing forest.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0EDDE45CAF3D42E7F55449B2",
+      "source_id": "taiwan-tea-news-105k",
+      "locator": {
+        "heading": "A memory",
+        "section": "A memory",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "台灣海拔最高烏龍茶只能留在記憶中了",
+      "english": "The highest oolong in Taiwan can only live on in memory now.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A12E8471B3742280E0B87D5F",
+      "source_id": "taiwan-tea-news-dayuling-2014",
+      "locator": {
+        "heading": "The taste",
+        "section": "The taste",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "柔順、芬芳、味甘帶甜、香醇清新風味，呈現 金黃帶綠 的茶湯",
+      "english": "soft, fragrant and sweet, clean and full, in a cup that is gold with some green in it",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0077C356E384EC407277F4A0",
+      "source_id": "taiwan-tea-news-dayuling-2014",
+      "locator": {
+        "heading": "What is left",
+        "section": "What is left",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "春茶、秋茶、冬茶加起來約一萬斤左右",
+      "english": "Spring, autumn and winter tea together come to about 10,000 jin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-9B308BCBE6EDD721A86FFD90",
+      "source_id": "pts-dayuling-2015",
+      "locator": {
+        "heading": "The two offices",
+        "section": "The two offices",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "文資審議27號才要召開，東勢林管處5號就把茶樹砍除",
+      "english": "The heritage meeting was only due on the 27th. The forestry office cut the tea down on the 5th.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-72230455978C6D2C75436317",
+      "source_id": "pts-dayuling-2015",
+      "locator": {
+        "heading": "The price",
+        "section": "The price",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一斤動輒要價上萬元",
+      "english": "a jin of it easily cost more than ten thousand dollars",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A990AB65D866DE5FA9623D3A",
+      "source_id": "wikipedia-zh-fushoushan",
+      "locator": {
+        "heading": "Three days on foot",
+        "section": "Three days on foot",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每人攜帶三天乾糧，徒步由 谷關 出發，花費三天才抵達適合耕種的廣大草生地",
+      "english": "Each man carried dry food for three days. They set out on foot from Guguan, and it took them three days to reach the wide grassland where crops could grow.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3DD0595FAB5B4F85A9D9860A",
+      "source_id": "wikipedia-zh-fushoushan",
+      "locator": {
+        "heading": "Five camps",
+        "section": "Five camps",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "並命名為周、漢、唐、宋、明五個 農莊",
+      "english": "and named the five farmsteads Zhou, Han, Tang, Song and Ming",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A2E2B8A2E7A5C93F24ABD490",
+      "source_id": "taiwan-tea-news-dayuling-2014",
+      "locator": {
+        "heading": "The president’s tea",
+        "section": "The president’s tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "為歷任總統接待外賓時，所指定的宴用茶品",
+      "english": "the tea chosen by one president after another for receiving guests from abroad",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0725E5F24AA4A62E435EC3AF",
+      "source_id": "wikipedia-zh-lishan-tea",
+      "locator": {
+        "heading": "1980",
+        "section": "1980",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1980年福壽山農場開始種植茶葉",
+      "english": "In 1980 Fushoushan Farm began to grow tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E6C5D337AFA22CF02348D03D",
+      "source_id": "sohu-yongchun-foshou-2017",
+      "locator": {
+        "heading": "The clan book",
+        "section": "The clan book",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "狮峰岩初建成，僧种茗芽以供佛，嗣而族人效之，群踵而植，弥谷被岗，一望皆是",
+      "english": "When the temple at Shifengyan was first built the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4A76CE32A5555CD94FEF61FB",
+      "source_id": "sohu-yongchun-foshou-2017",
+      "locator": {
+        "heading": "Hongyi",
+        "section": "Hongyi",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "曾在永春普济寺住了573天",
+      "english": "He lived at Puji temple in Yongchun for 573 days.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E0AFE7AB68B3E467B962A1A1",
+      "source_id": "sohu-yongchun-foshou-2017",
+      "locator": {
+        "heading": "From Vietnam",
+        "section": "From Vietnam",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "他每年都会特地飞往吉隆坡，购买几斤永春佛手茶带回越南，说还是老家的茶有韵味",
+      "english": "Every year he flew to Kuala Lumpur just to buy a few jin of Yongchun Fo Shou and take it back to Vietnam. The tea from home, he said, still has the flavor.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-3FD7AB8C92F8F5059D752A49",
+      "source_id": "sohu-yongchun-foshou-2017",
+      "locator": {
+        "heading": "The scent",
+        "section": "The scent",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "香气似香橼或雪梨，悠扬且持久",
+      "english": "a scent like citron or snow pear that carries and lasts",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-893BBC87ED34B1E07908DC29",
+      "source_id": "sina-tiger-alley-2009",
+      "locator": {
+        "heading": "Fifteen seedlings",
+        "section": "Fifteen seedlings",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "佛手茶苗 15 株，植于虎巷山的后垅",
+      "english": "fifteen Fo Shou seedlings, planted on the back slope of Tiger Alley hill",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BBC7E819362A459526C6169E",
+      "source_id": "sina-tiger-alley-2009",
+      "locator": {
+        "heading": "The tiger",
+        "section": "The tiger",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "许多年前有人于此见猛虎跃过此巷而得名",
+      "english": "It got its name because many years ago someone saw a tiger leap across it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0F6B60CFFF6BDBB618F0F1FA",
+      "source_id": "fujian-daily-qilan-2025",
+      "locator": {
+        "heading": "The old tree",
+        "section": "The old tree",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "彭溪村老茶农何锦能在彭溪坑岸边的茶丛中发现一株特别健壮的老茶树",
+      "english": "He Jinneng, an old tea grower of Pengxi, found one very strong old tree among the tea bushes on the bank of Pengxi stream.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-66C9B0D2F65D37D70DE93DD9",
+      "source_id": "fujian-daily-qilan-2025",
+      "locator": {
+        "heading": "The look",
+        "section": "The look",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "嫩梢黄绿，芽头白毫明显，成叶深绿，叶形似竹叶奇兰",
+      "english": "The young shoots are yellow green with white down on the buds, and the grown leaf is dark green and shaped like Bamboo Leaf Qi Lan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-63204CC3C7AF87F5C7A5F068",
+      "source_id": "fujian-daily-qilan-2025",
+      "locator": {
+        "heading": "Too high for pomelo",
+        "section": "Too high for pomelo",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由于海拔高达930米，蜜柚品质不佳，经济效益差",
+      "english": "At 930 metres the pomelos were poor and brought in little.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AA889D25E03E54AA001F5E06",
+      "source_id": "fujian-daily-qilan-2025",
+      "locator": {
+        "heading": "The flowers",
+        "section": "The flowers",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "其有一大部分在开花期必须疏掉",
+      "english": "A large part of them has to be thinned out while the trees are in flower.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-406872F97D2F18AEEFC934D2",
+      "source_id": "fujian-yanhuang-qilan-2020",
+      "locator": {
+        "heading": "The well",
+        "section": "The well",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "平和县崎岭乡彭溪村的一口古井边，有一株奇特的茶树",
+      "english": "By an old well in the village of Pengxi, in Qiling, Pinghe, there was a strange tea bush.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-A014EE71669A3843640B488B",
+      "source_id": "fujian-yanhuang-qilan-2020",
+      "locator": {
+        "heading": "Lin Yutang",
+        "section": "Lin Yutang",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "林先生出生在平和县坂仔镇一个普通村落",
+      "english": "Mr Lin was born in an ordinary village in Banzai, in Pinghe county.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-2231F6D67AE651EE84D0E109",
+      "source_id": "fujian-yanhuang-qilan-2020",
+      "locator": {
+        "heading": "The second pot",
+        "section": "The second pot",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "严格地说来，茶在第二泡时最为妙",
+      "english": "Strictly speaking, tea is at its best on the second infusion.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B4E4464F2F07F9EC33869C3A",
+      "source_id": "jianshu-se-zhong-2020",
+      "locator": {
+        "heading": "The fifties",
+        "section": "The fifties",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "将安溪乌龙茶分为铁观音，色种茶及乌龙三个品类，除铁观音及乌龙外，其他品种均归入色种茶",
+      "english": "Anxi oolong was split into Tie Guan Yin, Se Zhong and Oolong, and everything that wasn’t the first or the last went into Se Zhong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1E21431C89562E1DEFE80D58",
+      "source_id": "jianshu-se-zhong-2020",
+      "locator": {
+        "heading": "Ben Shan",
+        "section": "Ben Shan",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "品质优良的本山与铁观音很相似，比较难分别开来",
+      "english": "Good Ben Shan is very like Tie Guan Yin, and it is rather hard to tell them apart.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-14F90CEF3F2C6DE257189D62",
+      "source_id": "netease-anxi-four-2024",
+      "locator": {
+        "heading": "Fifty kinds",
+        "section": "Fifty kinds",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "品种达50余个",
+      "english": "more than fifty kinds of bush",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-01A97B0FDA844595BD1BB728",
+      "source_id": "mindu-overseas-tea-2026",
+      "locator": {
+        "heading": "The pole",
+        "section": "The pole",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一个人天天挑着盛满茶叶的担子走街串巷，奔波叫卖",
+      "english": "Every day he went through the streets and lanes alone with a pole loaded with tea, calling out what he had.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-642B7191D66FBCF44D29FC49",
+      "source_id": "mindu-overseas-tea-2026",
+      "locator": {
+        "heading": "1967",
+        "section": "1967",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "但销量最大的，却为安溪色种及乌龙茶",
+      "english": "but what sells most is Anxi Se Zhong and oolong",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

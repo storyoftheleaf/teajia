@@ -5,6 +5,180 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "honey-fragrance",
+    "slug": "honey-fragrance",
+    "kind": "leaf_grade",
+    "label": "Honey fragrance, mi xiang",
+    "visibility": "public",
+    "nativeName": "蜜香",
+    "classOf": "any",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "cicada-black-2026",
+      "global-tea-hut-2018-09-p61",
+      "kong-jinguanyin-2025",
+      "li-beauty-2023",
+      "qin-2015",
+      "scott-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A scent asked of the leaf",
+        "sourceIds": [
+          "cicada-black-2026",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "farming",
+        "label": "A pest that growers keep",
+        "sourceIds": [
+          "global-tea-hut-2018-09-p61",
+          "qin-2015",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "diol-why",
+        "label": "From a bite to a honeyed molecule",
+        "sourceIds": [
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "red-why",
+        "label": "What happens when it is made red",
+        "sourceIds": [
+          "cicada-black-2026"
+        ]
+      },
+      {
+        "key": "how-much",
+        "label": "More bites are not more honey",
+        "sourceIds": [
+          "kong-jinguanyin-2025",
+          "li-beauty-2023",
+          "scott-2020"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "cicada-black-2026",
+          "li-beauty-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hong-shui",
+    "slug": "hong-shui",
+    "kind": "tea_type",
+    "label": "Hong Shui",
+    "visibility": "public",
+    "nativeName": "紅水烏龍",
+    "parentId": "oolong",
+    "madeIn": [
+      "lugu"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-hongshui"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red water",
+        "sourceIds": [
+          "global-tea-hut-2016-01-p11",
+          "wikipedia-zh-hongshui"
+        ]
+      },
+      {
+        "key": "poet-story",
+        "label": "A poet and the wrong word",
+        "sourceIds": [
+          "global-tea-hut-2016-01-p11",
+          "wikipedia-zh-hongshui"
+        ]
+      },
+      {
+        "key": "not-red-oolong",
+        "label": "Not red oolong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "hong-yu",
+    "slug": "hong-yu",
+    "kind": "cultivar",
+    "label": "Hong Yu (Ruby, TTES 18)",
+    "visibility": "public",
+    "nativeName": "红玉",
+    "growsIn": "yuchi",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "chen-tea-colour-2025",
+      "global-tea-hut-2016-03-p3",
+      "hu-tea-germplasm-2014",
+      "wang-guangdong-black-2023",
+      "wikipedia-ttes-18"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Hong Yu is",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "wikipedia-ttes-18"
+        ]
+      },
+      {
+        "key": "parents",
+        "label": "A wild father",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "wikipedia-ttes-18"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Half a century to a name",
+        "sourceIds": [
+          "global-tea-hut-2016-03-p3",
+          "wikipedia-ttes-18"
+        ]
+      },
+      {
+        "key": "scent",
+        "label": "Cinnamon and mint",
+        "sourceIds": [
+          "global-tea-hut-2016-03-p3",
+          "wikipedia-ttes-18"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "Why the colour runs deep",
+        "sourceIds": [
+          "chen-tea-colour-2025",
+          "wang-guangdong-black-2023"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-ttes-18"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hong-yun",
     "slug": "hong-yun",
     "kind": "cultivar",
@@ -805,159 +979,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "tea-ssr-map-2014"
         ]
-      }
-    ]
-  },
-  {
-    "id": "ishizuchi-kurocha",
-    "slug": "ishizuchi-kurocha",
-    "kind": "tea_type",
-    "label": "Ishizuchi kurocha",
-    "visibility": "public",
-    "nativeName": "石鎚黒茶",
-    "parentId": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "japan-dark-tea-bacteria-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Mould first, then the tub",
-        "sourceIds": []
-      },
-      {
-        "key": "last-maker-story",
-        "label": "The last man in Ishizuchi village",
-        "sourceIds": []
-      },
-      {
-        "key": "sour-why",
-        "label": "What can live in the tub",
-        "sourceIds": [
-          "japan-dark-tea-bacteria-2026"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "japan",
-    "slug": "japan",
-    "kind": "major_region",
-    "label": "Japan",
-    "visibility": "public",
-    "nativeName": "日本",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p29",
-      "japan-breeding-review-2026",
-      "wikipedia-en-history-of-tea-in-japan-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en",
-      "yabukita-snp-2019"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Japan's tea grows",
-        "sourceIds": [
-          "wikipedia-en-tea-in-japan-2026",
-          "wikipedia-tencha-en"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "What Japan is known for",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Japan",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29",
-          "wikipedia-en-history-of-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "plants-why",
-        "label": "Why Uji and Shizuoka differ in their old bushes",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "yabukita-snp-2019"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jasmine-tea",
-    "slug": "jasmine-tea",
-    "kind": "leaf_grade",
-    "label": "Jasmine tea",
-    "visibility": "public",
-    "nativeName": "茉莉花茶",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "hengzhou-zhwiki",
-      "jasmine-rounds-2023",
-      "jasmine-stages-2017",
-      "wikipedia-en-jasmine-tea-2026",
-      "wikipedia-zh-jasmine-tea-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea that has slept with flowers",
-        "sourceIds": [
-          "wikipedia-en-jasmine-tea-2026"
-        ]
-      },
-      {
-        "key": "night-why",
-        "label": "Why the work is done at night",
-        "sourceIds": [
-          "jasmine-stages-2017"
-        ]
-      },
-      {
-        "key": "rounds",
-        "label": "Round after round",
-        "sourceIds": [
-          "jasmine-rounds-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From a sealed jar to Fuzhou",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p21",
-          "jasmine-rounds-2023",
-          "wikipedia-en-jasmine-tea-2026",
-          "wikipedia-zh-jasmine-tea-2026"
-        ]
-      },
-      {
-        "key": "two-homes",
-        "label": "Fuzhou and Hengzhou",
-        "sourceIds": [
-          "hengzhou-zhwiki",
-          "wikipedia-en-jasmine-tea-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

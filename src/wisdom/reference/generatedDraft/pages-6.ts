@@ -5,6 +5,86 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gong-ting",
+    "slug": "gong-ting",
+    "kind": "leaf_grade",
+    "label": "Gong Ting",
+    "visibility": "public",
+    "nativeName": "宫廷",
+    "parentId": "shou",
+    "classOf": "shou",
+    "sourceIds": [
+      "food-science-puer-reference-grades-2008"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Gong Ting means",
+        "sourceIds": []
+      },
+      {
+        "key": "appearance",
+        "label": "Reading the leaf",
+        "sourceIds": []
+      },
+      {
+        "key": "grade-and-quality",
+        "label": "Grade is not quality",
+        "sourceIds": []
+      },
+      {
+        "key": "name-on-the-label",
+        "label": "A grade, and a selling word",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "other-names",
+        "label": "Other names and other teas",
+        "sourceIds": []
+      },
+      {
+        "key": "reference-samples-2004-history",
+        "label": "How two fine grades were compared",
+        "sourceIds": [
+          "food-science-puer-reference-grades-2008"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gongjian",
+    "slug": "gongjian",
+    "kind": "leaf_grade",
+    "label": "Gongjian",
+    "visibility": "public",
+    "nativeName": "贡尖",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Gongjian means",
+        "sourceIds": []
+      },
+      {
+        "key": "among-three-tips",
+        "label": "Where it sits among the three tips",
+        "sourceIds": []
+      },
+      {
+        "key": "on-an-cha",
+        "label": "Gongjian on An Cha",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "greater-yiwu",
     "slug": "greater-yiwu",
     "kind": "tea_area",
@@ -348,6 +428,45 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Guangxi on a label",
         "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "gui-fei",
+    "slug": "gui-fei",
+    "kind": "tea_type",
+    "label": "Gui Fei",
+    "visibility": "public",
+    "nativeName": "貴妃茶",
+    "parentId": "oolong",
+    "madeIn": [
+      "lugu"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Bitten, then roasted",
+        "sourceIds": [
+          "ncmb-guifei"
+        ]
+      },
+      {
+        "key": "quake-story",
+        "label": "The summer after the earthquake",
+        "sourceIds": [
+          "ncmb-guifei"
+        ]
+      },
+      {
+        "key": "consort-name",
+        "label": "Which consort",
+        "sourceIds": [
+          "ncmb-guifei"
+        ]
       }
     ]
   },
@@ -824,140 +943,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "honey-fragrance",
-    "slug": "honey-fragrance",
-    "kind": "leaf_grade",
-    "label": "Honey fragrance, mi xiang",
-    "visibility": "public",
-    "nativeName": "蜜香",
-    "classOf": "any",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cicada-black-2026",
-      "global-tea-hut-2018-09-p61",
-      "kong-jinguanyin-2025",
-      "li-beauty-2023",
-      "qin-2015",
-      "scott-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A scent asked of the leaf",
-        "sourceIds": [
-          "cicada-black-2026",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "farming",
-        "label": "A pest that growers keep",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p61",
-          "qin-2015",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "diol-why",
-        "label": "From a bite to a honeyed molecule",
-        "sourceIds": [
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "red-why",
-        "label": "What happens when it is made red",
-        "sourceIds": [
-          "cicada-black-2026"
-        ]
-      },
-      {
-        "key": "how-much",
-        "label": "More bites are not more honey",
-        "sourceIds": [
-          "kong-jinguanyin-2025",
-          "li-beauty-2023",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "cicada-black-2026",
-          "li-beauty-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "hong-yu",
-    "slug": "hong-yu",
-    "kind": "cultivar",
-    "label": "Hong Yu (Ruby, TTES 18)",
-    "visibility": "public",
-    "nativeName": "红玉",
-    "growsIn": "yuchi",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "chen-tea-colour-2025",
-      "global-tea-hut-2016-03-p3",
-      "hu-tea-germplasm-2014",
-      "wang-guangdong-black-2023",
-      "wikipedia-ttes-18"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Hong Yu is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "parents",
-        "label": "A wild father",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Half a century to a name",
-        "sourceIds": [
-          "global-tea-hut-2016-03-p3",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "scent",
-        "label": "Cinnamon and mint",
-        "sourceIds": [
-          "global-tea-hut-2016-03-p3",
-          "wikipedia-ttes-18"
-        ]
-      },
-      {
-        "key": "leaf-why",
-        "label": "Why the colour runs deep",
-        "sourceIds": [
-          "chen-tea-colour-2025",
-          "wang-guangdong-black-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-ttes-18"
-        ]
       }
     ]
   }

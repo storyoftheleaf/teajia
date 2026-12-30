@@ -5,6 +5,150 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "bai-ji-guan:notice",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
+    "sourceIds": [
+      "global-tea-hut-2015-06-p3",
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a sweeter, gentler cup than the other famous bushes give, with a scent of lychee, a crisp and slightly dry feel, and sometimes a savoury note like mushroom.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Global Tea Hut articles opened; sweetcorn note dropped",
+        "evidenceIds": [
+          "EVIDENCE-178874368FEFC10F9887B9E4",
+          "EVIDENCE-D07413605D26FFDEBE42011A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:origin",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "origin",
+    "label": "Which cliff it came from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "蝙蝠洞",
+        "pinyin": "Biānfú Dòng",
+        "gloss": "bat cave"
+      },
+      {
+        "original": "隐屏峰",
+        "pinyin": "Yǐnpíng Fēng",
+        "gloss": "Yinping Peak"
+      },
+      {
+        "original": "外鬼洞",
+        "pinyin": "Wàiguǐ Dòng",
+        "gloss": "outer ghost cave"
+      },
+      {
+        "original": "白蛇洞",
+        "pinyin": "Báishé Dòng",
+        "gloss": "white snake cave"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Traditional origin of the cultivar",
+    "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Traditional origin of the cultivar",
+        "text": "Accounts of the first bush do not agree. Global Tea Hut places it at the Bat Cave on Yinping Peak. Chinese accounts also name the Outer Ghost Cave in the Huiyuan valley and the White Snake Cave, and no record settles it. Today the bush is found mostly in the inner mountains of Wuyi, and it has been planted more widely since the 1980s.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened for Bat Cave and spread; the other two caves given only as names in other accounts",
+        "evidenceIds": [
+          "EVIDENCE-37C1F5673F77F108B7FF4162",
+          "EVIDENCE-937152EBB778370D28717924"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ji-guan:parentage",
+    "pageId": "bai-ji-guan",
+    "sectionKey": "parentage",
+    "label": "Its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bai-ji-guan"
+    },
+    "terms": [
+      {
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
+      },
+      {
+        "original": "半天腰",
+        "pinyin": "bàntiān yāo",
+        "gloss": "Ban Tian Yao, halfway up the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetic evidence on the cultivar",
+    "text": "No parents are recorded. Bai Ji Guan was selected from Wuyi Cai Cha, the mixed seed-grown tea of the mountains, as were Tie Luo Han, Shui Jin Gui and Ban Tian Yao. In its chloroplast DNA, which follows the mother's line only, its nearest match among the oolongs compared in a 2022 study was Ban Tian Yao, another named Wuyi bush.",
+    "sourceIds": [
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic evidence on the cultivar",
+        "text": "No parents are recorded. Bai Ji Guan was selected from Wuyi Cai Cha, the mixed seed-grown tea of the mountains, as were Tie Luo Han, Shui Jin Gui and Ban Tian Yao. In its chloroplast DNA, which follows the mother's line only, its nearest match among the oolongs compared in a 2022 study was Ban Tian Yao, another named Wuyi bush.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two genetic studies opened; breeding claim dropped as it went beyond the source",
+        "evidenceIds": [
+          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
+          "EVIDENCE-339B12CE22770552E72EF2AC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bai-ji-guan:yellow-leaf-why",
     "pageId": "bai-ji-guan",
     "sectionKey": "yellow-leaf-why",
@@ -413,6 +557,216 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "bai-ya-qi-lan:definition",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "definition",
+    "label": "White bud, rare orchid",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "bái yá qí lán",
+        "gloss": "white bud, rare orchid"
+      },
+      {
+        "original": "平和",
+        "pinyin": "pínghé",
+        "gloss": "Pinghe"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Bai ya is white bud and qi lan is rare orchid. The young shoots are yellow green with white down on the tips, and the finished tea smells of orchid. The grown leaf is dark green and narrow, like a bamboo leaf. It is made as a rolled oolong, and the orchid is what the makers try to keep.\n\nIt is from Pinghe, a mountain county in the south of Fujian that is better known for fruit.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Bai ya is white bud and qi lan is rare orchid. The young shoots are yellow green with white down on the tips, and the finished tea smells of orchid. The grown leaf is dark green and narrow, like a bamboo leaf. It is made as a rolled oolong, and the orchid is what the makers try to keep.\n\nIt is from Pinghe, a mountain county in the south of Fujian that is better known for fruit.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-66C9B0D2F65D37D70DE93DD9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ya-qi-lan:lin-yutang-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "lin-yutang-story",
+    "label": "The second cup",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "林语堂",
+        "pinyin": "lín yǔtáng",
+        "gloss": "Lin Yutang"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lin Yutang, who explained China to America in the 1930s in best selling books, was from Pinghe. He is the one who said that a Chinese person with a teapot is happy anywhere.\n\nHe also said tea is at its best on the second infusion. The first is like a girl of twelve or thirteen, the second a girl of sixteen, and the third a married woman.\n\nA writer who spent three years in a tea village there says Lin grew up on this tea and learned to taste from it. If he did, he had another name for it. Bai Ya Qi Lan was only named after he died.",
+    "sourceIds": [
+      "fujian-yanhuang-qilan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Lin Yutang, who explained China to America in the 1930s in best selling books, was from Pinghe. He is the one who said that a Chinese person with a teapot is happy anywhere.\n\nHe also said tea is at its best on the second infusion. The first is like a girl of twelve or thirteen, the second a girl of sixteen, and the third a married woman.\n\nA writer who spent three years in a tea village there says Lin grew up on this tea and learned to taste from it. If he did, he had another name for it. Bai Ya Qi Lan was only named after he died.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-A014EE71669A3843640B488B",
+          "EVIDENCE-2231F6D67AE651EE84D0E109"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ya-qi-lan:pomelo-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "pomelo-story",
+    "label": "Too high for pomelos",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蜜柚",
+        "pinyin": "mì yòu",
+        "gloss": "honey pomelo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-63204CC3C7AF87F5C7A5F068",
+          "EVIDENCE-AA889D25E03E54AA001F5E06"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "bai-ya-qi-lan:well-story",
+    "pageId": "bai-ya-qi-lan",
+    "sectionKey": "well-story",
+    "label": "The bush by the well, and the one by the stream",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "pinghe",
+        "fujian"
+      ],
+      "name_any": [
+        "bai ya",
+        "baiya",
+        "white bud"
+      ]
+    },
+    "terms": [
+      {
+        "original": "彭溪",
+        "pinyin": "péngxī",
+        "gloss": "Pengxi"
+      },
+      {
+        "original": "何锦能",
+        "pinyin": "hé jǐnnéng",
+        "gloss": "He Jinneng"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "They say that in the Qianlong years, some two hundred and fifty years ago, a strange tea bush grew beside an old well in the village of Pengxi. The tips had white down on them, and in the cup it smelled of orchids.\n\nWhat happened next is on record. It was the autumn of 1981. He Jinneng, an old tea grower in the same village, was looking through the bushes on the bank of the stream and stopped at one. It was nearly two metres high and three across, far stronger than the rest, with white down on its buds. New plants were raised from it, and experts gave them the name.\n\nForestry experts have since put the mother trees at more than two hundred and fifty years, which would make them as old as the story. Two of them are still standing in a tea farm there.",
+    "sourceIds": [
+      "fujian-daily-qilan-2025",
+      "fujian-yanhuang-qilan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "They say that in the Qianlong years, some two hundred and fifty years ago, a strange tea bush grew beside an old well in the village of Pengxi. The tips had white down on them, and in the cup it smelled of orchids.\n\nWhat happened next is on record. It was the autumn of 1981. He Jinneng, an old tea grower in the same village, was looking through the bushes on the bank of the stream and stopped at one. It was nearly two metres high and three across, far stronger than the rest, with white down on its buds. New plants were raised from it, and experts gave them the name.\n\nForestry experts have since put the mother trees at more than two hundred and fifty years, which would make them as old as the story. Two of them are still standing in a tea farm there.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-406872F97D2F18AEEFC934D2",
+          "EVIDENCE-0F6B60CFFF6BDBB618F0F1FA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "bailin-gongfu:definition",
     "pageId": "bailin-gongfu",
     "sectionKey": "definition",
@@ -596,362 +950,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-481F1146745FF76FE2C9CD50"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bamboo-tube:definition",
-    "pageId": "bamboo-tube",
-    "sectionKey": "definition",
-    "label": "Tea moulded by bamboo",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The preparation and where it is made",
-    "text": "Bamboo tube tea is leaf packed hard into a section of bamboo and dried over fire inside it. When the cane is split away, a slim cylinder of tea remains. It belongs to southern Yunnan, where the Dai are known for it, and it is made around Menghai and in Guangnan. The leaf is usually the large Yunnan kind, fixed and rolled like the start of pu'er, and some of it is sold as pu'er.",
-    "sourceIds": [
-      "dixu-aroma-2025",
-      "global-tea-hut-2018-12-p19",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The preparation and where it is made",
-        "text": "Bamboo tube tea is leaf packed hard into a section of bamboo and dried over fire inside it. When the cane is split away, a slim cylinder of tea remains. It belongs to southern Yunnan, where the Dai are known for it, and it is made around Menghai and in Guangnan. The leaf is usually the large Yunnan kind, fixed and rolled like the start of pu'er, and some of it is sold as pu'er.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-EDC8B53AED7F7DE01E5F4D11",
-          "EVIDENCE-4165C58594DD8CFCE8B321BC",
-          "EVIDENCE-13513330381637B1F82F2D79"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bamboo-tube:girls-tea-story",
-    "pageId": "bamboo-tube",
-    "sectionKey": "girls-tea-story",
-    "label": "The girls' tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [
-      {
-        "original": "姑娘茶",
-        "pinyin": "gūniang chá",
-        "gloss": "girls’ tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The girls’ tea of Guangnan, and the Lahu use of the name.",
-    "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
-    "sourceIds": [
-      "sina-girls-tea-2020",
-      "sohu-bamboo-tea-2016",
-      "sohu-wenshan-tea-customs-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The girls’ tea of Guangnan, and the Lahu use of the name.",
-        "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-64A6560286BB8C2A11B12120",
-          "EVIDENCE-6956E0CB04A309ABD67C4466",
-          "EVIDENCE-5DA8D25FBCF77EB0236E1BC1",
-          "EVIDENCE-C056D5DF34FE7BDC5D10E8A2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bamboo-tube:history",
-    "pageId": "bamboo-tube",
-    "sectionKey": "history",
-    "label": "An old use of a handy vessel",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Early bamboo teas of southwest Yunnan",
-    "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p21",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Early bamboo teas of southwest Yunnan",
-        "text": "Bamboo has long been a container for tea in southwest Yunnan. In 1572 an envoy's gifts included four bamboo tubes of pu'er, each with four pressed cakes inside. An older account of the Dehong border describes mountain tea boiled, sealed in bamboo and opened a year or two later, quite unlike the roasted stick made now. A Ming list of about 1591 names a tea from the same region that could be packed and roasted in bamboo, which is much closer.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-4FCE0AC85CA02545963FFEA6",
-          "EVIDENCE-6827F8CEF5737184A0E690C6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bamboo-tube:making",
-    "pageId": "bamboo-tube",
-    "sectionKey": "making",
-    "label": "Fill, roast, tamp, fill",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Household method and a laboratory version",
-    "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
-    "sourceIds": [
-      "dixu-aroma-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Household method and a laboratory version",
-        "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-2E0349DE0CD5762F92BCC74B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bamboo-tube:notice",
-    "pageId": "bamboo-tube",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "bamboo-tube"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sensory notes, young bamboo tea",
-    "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sensory notes, young bamboo tea",
-        "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Plain physical and sensory notes agreed in three or more places in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:label-abroad",
-    "pageId": "ban-komaen",
-    "sectionKey": "label-abroad",
-    "label": "What it is called once it leaves",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "China buys most of this tea. The Swiss aid group Helvetas, which has worked with the growers, says much of it has been sold there as Chinese green tea, with no word of Laos on it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:leaf-story",
-    "pageId": "ban-komaen",
-    "sectionKey": "leaf-story",
-    "label": "Trees that may be older than the village",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi women go up barefoot, or on bamboo ladders leaned into the branches, and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nHistorians think the Phunoi came to Phongsali from the west only at the end of the 1700s. If the trees really are 400 years old, they were here first, and the people who pick them today found them waiting.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has measured them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:phunoi-history",
-    "pageId": "ban-komaen",
-    "sectionKey": "phunoi-history",
-    "label": "The people who kept the border",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The kings of the lowlands wanted someone to watch the mountain passes, and the Phunoi took the work. Some scholars think that is what made them one people: guarding the same border, more than sharing the same forebears.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ban-komaen:tea-cigar",
-    "pageId": "ban-komaen",
-    "sectionKey": "tea-cigar",
-    "label": "Tea in the shape of a cigar",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "komaen"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ban Komaen’s best known tea looks like something to smoke. The dried leaf is pushed tightly into a hollow stick of bamboo, and it comes out as a thin, dark, hard roll. Visitors call it a tea cigar.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

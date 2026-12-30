@@ -156,6 +156,54 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "da-yu-ling",
+    "slug": "da-yu-ling",
+    "kind": "tea_area",
+    "label": "Da Yu Ling",
+    "visibility": "public",
+    "nativeName": "大禹嶺",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "pts-dayuling-2015",
+      "taiwan-tea-news-105k",
+      "taiwan-tea-news-dayuling-2014",
+      "wikipedia-zh-dayuling"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The top of the road",
+        "sourceIds": [
+          "taiwan-tea-news-dayuling-2014",
+          "wikipedia-zh-dayuling"
+        ]
+      },
+      {
+        "key": "name-story",
+        "label": "The ridge of Yu the Great",
+        "sourceIds": [
+          "wikipedia-zh-dayuling"
+        ]
+      },
+      {
+        "key": "garden-105-story",
+        "label": "The garden at kilometre 105",
+        "sourceIds": [
+          "pts-dayuling-2015",
+          "taiwan-tea-news-105k"
+        ]
+      },
+      {
+        "key": "what-is-left",
+        "label": "What is still sold",
+        "sourceIds": [
+          "taiwan-tea-news-dayuling-2014"
+        ]
+      }
+    ]
+  },
+  {
     "id": "dali",
     "slug": "dali",
     "kind": "major_region",
@@ -895,66 +943,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fengqing",
-    "slug": "fengqing",
-    "kind": "tea_area",
-    "label": "Fengqing",
-    "visibility": "public",
-    "nativeName": "凤庆",
-    "parentId": "lincang",
-    "leaf": "red",
-    "sourceIds": [
-      "lincang-genomes-2022",
-      "xu-xiake-diary-dian-12",
-      "zhwiki-fengqing-county-2026",
-      "zhwiki-fengqing-large-leaf-2026"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Fengqing is",
-        "sourceIds": [
-          "zhwiki-fengqing-county-2026"
-        ]
-      },
-      {
-        "key": "large-leaf",
-        "label": "The Fengqing large leaf",
-        "sourceIds": [
-          "zhwiki-fengqing-large-leaf-2026"
-        ]
-      },
-      {
-        "key": "xu-xiake-story",
-        "label": "The innkeeper who made tea for a stranger",
-        "sourceIds": [
-          "xu-xiake-diary-dian-12"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Where Dian Hong began",
-        "sourceIds": [
-          "zhwiki-fengqing-large-leaf-2026"
-        ]
-      },
-      {
-        "key": "jinxiu-tree",
-        "label": "The great tree at Xiangzhuqing",
-        "sourceIds": [
-          "zhwiki-fengqing-county-2026"
-        ]
-      },
-      {
-        "key": "genes-why",
-        "label": "What the genomes say about Fengqing",
-        "sourceIds": [
-          "lincang-genomes-2022"
-        ]
       }
     ]
   }

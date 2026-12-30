@@ -5,6 +5,66 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "fengqing",
+    "slug": "fengqing",
+    "kind": "tea_area",
+    "label": "Fengqing",
+    "visibility": "public",
+    "nativeName": "凤庆",
+    "parentId": "lincang",
+    "leaf": "red",
+    "sourceIds": [
+      "lincang-genomes-2022",
+      "xu-xiake-diary-dian-12",
+      "zhwiki-fengqing-county-2026",
+      "zhwiki-fengqing-large-leaf-2026"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Fengqing is",
+        "sourceIds": [
+          "zhwiki-fengqing-county-2026"
+        ]
+      },
+      {
+        "key": "large-leaf",
+        "label": "The Fengqing large leaf",
+        "sourceIds": [
+          "zhwiki-fengqing-large-leaf-2026"
+        ]
+      },
+      {
+        "key": "xu-xiake-story",
+        "label": "The innkeeper who made tea for a stranger",
+        "sourceIds": [
+          "xu-xiake-diary-dian-12"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Where Dian Hong began",
+        "sourceIds": [
+          "zhwiki-fengqing-large-leaf-2026"
+        ]
+      },
+      {
+        "key": "jinxiu-tree",
+        "label": "The great tree at Xiangzhuqing",
+        "sourceIds": [
+          "zhwiki-fengqing-county-2026"
+        ]
+      },
+      {
+        "key": "genes-why",
+        "label": "What the genomes say about Fengqing",
+        "sourceIds": [
+          "lincang-genomes-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "fo-shou",
     "slug": "fo-shou",
     "kind": "cultivar",
@@ -892,86 +952,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "not-established",
         "label": "What is not established",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "gong-ting",
-    "slug": "gong-ting",
-    "kind": "leaf_grade",
-    "label": "Gong Ting",
-    "visibility": "public",
-    "nativeName": "宫廷",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "food-science-puer-reference-grades-2008"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gong Ting means",
-        "sourceIds": []
-      },
-      {
-        "key": "appearance",
-        "label": "Reading the leaf",
-        "sourceIds": []
-      },
-      {
-        "key": "grade-and-quality",
-        "label": "Grade is not quality",
-        "sourceIds": []
-      },
-      {
-        "key": "name-on-the-label",
-        "label": "A grade, and a selling word",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "other-names",
-        "label": "Other names and other teas",
-        "sourceIds": []
-      },
-      {
-        "key": "reference-samples-2004-history",
-        "label": "How two fine grades were compared",
-        "sourceIds": [
-          "food-science-puer-reference-grades-2008"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gongjian",
-    "slug": "gongjian",
-    "kind": "leaf_grade",
-    "label": "Gongjian",
-    "visibility": "public",
-    "nativeName": "贡尖",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Gongjian means",
-        "sourceIds": []
-      },
-      {
-        "key": "among-three-tips",
-        "label": "Where it sits among the three tips",
-        "sourceIds": []
-      },
-      {
-        "key": "on-an-cha",
-        "label": "Gongjian on An Cha",
         "sourceIds": []
       }
     ]

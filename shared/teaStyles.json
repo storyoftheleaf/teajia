@@ -9,6 +9,15 @@
     "nativeName": "老乌龙"
   },
   {
+    "id": "alishan-zhulu",
+    "parent": "oolong",
+    "word": "Alishan Zhulu",
+    "names": [
+      "Alishan Zhulu"
+    ],
+    "nativeName": "阿里山珠露"
+  },
+  {
     "id": "anhua-dark",
     "parent": "dark",
     "word": "Anhua dark tea",
@@ -43,6 +52,15 @@
       "White Peony"
     ],
     "nativeName": "白牡丹"
+  },
+  {
+    "id": "bai-ya-qi-lan",
+    "parent": "oolong",
+    "word": "Bai Ya Qi Lan",
+    "names": [
+      "Bai Ya Qi Lan"
+    ],
+    "nativeName": "白芽奇兰"
   },
   {
     "id": "bailin-gongfu",
@@ -171,6 +189,15 @@
     "nativeName": "碁石茶"
   },
   {
+    "id": "gui-fei",
+    "parent": "oolong",
+    "word": "Gui Fei",
+    "names": [
+      "Gui Fei"
+    ],
+    "nativeName": "貴妃茶"
+  },
+  {
     "id": "guiping-xishan",
     "parent": "green",
     "word": "Guiping Xishan",
@@ -208,6 +235,15 @@
       "hojicha"
     ],
     "nativeName": "ほうじ茶"
+  },
+  {
+    "id": "hong-shui",
+    "parent": "oolong",
+    "word": "Hong Shui",
+    "names": [
+      "Hong Shui"
+    ],
+    "nativeName": "紅水烏龍"
   },
   {
     "id": "huangshan-maofeng",
@@ -407,6 +443,15 @@
     "nativeName": "月光白"
   },
   {
+    "id": "muzha-tie-guan-yin",
+    "parent": "oolong",
+    "word": "Muzha Tie Guan Yin",
+    "names": [
+      "Muzha Tie Guan Yin"
+    ],
+    "nativeName": "木柵鐵觀音"
+  },
+  {
     "id": "nanshan-bai-mao",
     "parent": "green",
     "word": "Nanshan Bai Mao",
@@ -461,6 +506,15 @@
       "ruicaokui"
     ],
     "nativeName": "瑞草魁"
+  },
+  {
+    "id": "se-zhong",
+    "parent": "oolong",
+    "word": "Se Zhong",
+    "names": [
+      "Se Zhong"
+    ],
+    "nativeName": "色种"
   },
   {
     "id": "sencha",
@@ -638,6 +692,15 @@
       "Yixing red"
     ],
     "nativeName": "宜兴红茶"
+  },
+  {
+    "id": "yongchun-fo-shou",
+    "parent": "oolong",
+    "word": "Yongchun Fo Shou",
+    "names": [
+      "Yongchun Fo Shou"
+    ],
+    "nativeName": "永春佛手"
   },
   {
     "id": "yunnan-white",

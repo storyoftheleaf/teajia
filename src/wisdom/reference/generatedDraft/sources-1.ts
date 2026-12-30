@@ -815,6 +815,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/30319839"
   },
   {
+    "sourceId": "fujian-daily-qilan-2025",
+    "publisher": "Fujian Daily",
+    "publisherRoleLabel": "News feature",
+    "title": "A green leaf that made a place well off",
+    "author": "Xiao Zhenping, Ye Shuxia",
+    "publishedDate": "2025-04-24",
+    "url": "https://www.fjdaily.com/app/content/2025-04/24/content_3248989.html"
+  },
+  {
     "sourceId": "fujian-daily-tanyang-2023",
     "publisher": "Tea Ceremony magazine, in Fujian Daily",
     "publisherRoleLabel": "Specialist editorial",
@@ -851,6 +860,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://fjsyhzh.com/zh/zjbm/352.html"
   },
   {
+    "sourceId": "fujian-yanhuang-qilan-2020",
+    "publisher": "Fujian Yanhuang magazine",
+    "publisherRoleLabel": "Essay",
+    "title": "Three years in the village, half a life with Bai Ya Qi Lan",
+    "author": "Zheng Qing",
+    "publishedDate": "2020-04-17",
+    "url": "https://fjsyhzh.com/zh/szyj/4718.html"
+  },
+  {
     "sourceId": "gao-2008-taliensis",
     "publisher": "Journal of Agricultural and Food Chemistry",
     "publisherRoleLabel": "Original research",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://en.wikipedia.org/wiki/Ginseng"
-  },
-  {
-    "sourceId": "global-tea-hut-2012-06-p01",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "2011 Summer Bai Hao Oolong, Beipu Taiwan",
-    "author": "",
-    "publishedDate": "2012-06",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2012-06-p1",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea of the Month: 2011 Summer Bai Hao Oolong, Beipu Taiwan",
-    "author": "",
-    "publishedDate": "2012-06",
-    "url": "https://globalteahut.org"
   }
 ];

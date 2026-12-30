@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2012-06-p01",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "2011 Summer Bai Hao Oolong, Beipu Taiwan",
+    "author": "",
+    "publishedDate": "2012-06",
+    "url": "https://globalteahut.org"
+  },
+  {
+    "sourceId": "global-tea-hut-2012-06-p1",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Tea of the Month: 2011 Summer Bai Hao Oolong, Beipu Taiwan",
+    "author": "",
+    "publishedDate": "2012-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2012-11-p02",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -884,24 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Anji and Jing Mountain",
     "author": "Mascha Coetzee, Katrine Friis Olsen",
     "publishedDate": "2019-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-07-p49",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Hangzhou and Shanghai",
-    "author": "Shen Su, Zach Goh, Frederick Ballario",
-    "publishedDate": "2019-07",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2019-09-p19",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Wuyi Cliff Tea: Geography and Terroir",
-    "author": "Wu De",
-    "publishedDate": "2019-09",
     "url": "https://globalteahut.org"
   }
 ];
