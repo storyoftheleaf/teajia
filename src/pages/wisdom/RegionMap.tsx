@@ -12,6 +12,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ArrowLeft, Minus, Plus } from 'lucide-react';
 import mapped from '../../../data/tea-wisdom-source/region-map.json';
 import { LandZoomStage } from '../../components/shared/landZoomStage';
+import { keepKeys } from '../../components/shared/zoomWindow';
 import { useStepParam } from '../../hooks/useStepParam';
 import { lazyPreload } from '../../lib/lazyWithRetry';
 import { PAGE_LEADS } from '../../wisdom/reference/pageLeads';
@@ -63,6 +64,7 @@ const RegionMap: React.FC = () => {
   const go = useCallback((id: string) => { const to = engine.current?.open(id); if (to) write(to); }, [write]);
   const up = useCallback(() => { if (engine.current?.isIn) write(engine.current.up()); }, [write]);
 
+  const first = useRef(true);
   useLayoutEffect(() => {
     if (!hold.current || !stage.current) return undefined;
     let made: LandZoomStage;
@@ -79,11 +81,12 @@ const RegionMap: React.FC = () => {
       });
     } catch { setCannotDraw(true); return undefined; }
     engine.current = made;
+    // Made again (a hidden page left the map): stay where the address says.
+    if (!first.current && latest.current.at) made.open(latest.current.at, true);
     return () => { made.destroy(); engine.current = null; };
   }, [key, write]);
 
   // Opened from a link, or by the browser's Back and Forward.
-  const first = useRef(true);
   useEffect(() => {
     const opening = first.current;
     first.current = false;
@@ -95,14 +98,7 @@ const RegionMap: React.FC = () => {
 
   const onKeyDown = (event: React.KeyboardEvent) => {
     if (!engine.current?.isIn) return;
-    if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); up(); }
-    // Tab goes round what is open, never to the page hidden behind it.
-    if (event.key === 'Tab') {
-      const stops = [...event.currentTarget.querySelectorAll<HTMLElement>('button, a[href]')].filter(one => one.getClientRects().length && getComputedStyle(one).visibility === 'visible');
-      const now = stops.indexOf(document.activeElement as HTMLElement), next = event.shiftKey ? (now <= 0 ? stops.length - 1 : now - 1) : (now + 1) % stops.length;
-      event.preventDefault(); stops[next]?.focus();
-    }
-    if ([' ', 'PageDown', 'PageUp', 'Home', 'End', 'ArrowDown', 'ArrowUp'].includes(event.key) && !(event.target as HTMLElement).closest('button, a, [data-land-scrolls]')) event.preventDefault();
+    keepKeys(event, up, 'button, a, [data-land-scrolls]');
   };
 
   const point = (id: string) => ({

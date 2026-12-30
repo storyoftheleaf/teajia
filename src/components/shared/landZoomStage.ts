@@ -11,6 +11,7 @@
 import { type Coast, clamp, smooth, stillCoasting } from './namesZoomMath';
 import { type Land, eastOf, fetchLand, heightOf, inside, mix, southOf } from './landData';
 import { LandDrawing, type Layer } from './landDrawing';
+import { SMALL, closeOnTop, onTrackpadPinch, openOnTop } from './zoomWindow';
 
 export interface LandRegion { id: string; west: number; south: number; east: number; north: number }
 export interface LandPlace { id: string; in: string; lat: number; lon: number }
@@ -31,7 +32,7 @@ export interface LandHooks {
   onHot: (id: string | null) => void;
 }
 
-const SMALL = '(max-width: 819px), (max-height: 31em)', FOLLOW = 12, MIN_FLIGHT = 1150;
+const FOLLOW = 12, MIN_FLIGHT = 1150;
 /** Land across, in the map's own thousandths of the globe: over this no region is meant, under this one place is. */
 const REGION_FROM = 62, PLACE_FROM = 3.6, STORY_FROM = 3.4;
 const isPlace = (spot: Spot | null): spot is Place => !!spot && 'region' in spot;
@@ -50,7 +51,7 @@ export class LandZoomStage {
   private told: string | null | undefined; private settled: string | null = null;
   private stands = new Map<Spot, Stand | null>(); private sizes = new Map<Spot, [number, number]>();
   private view = { eye: [0, 0, 0], cos: 1, sin: 0, tanX: 1, tanY: 1, shiftX: 0, shiftY: 0, tall: 0, distance: 1, width: 0, height: 0 };
-  private coast: Coast | null = null; private pinch = 1;
+  private coast: Coast | null = null;
   private hands = new Map<number, [number, number]>(); private moved = 0; private spread = 0;
   private everywhere: AbortController | null = null;
   private readonly still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -59,6 +60,7 @@ export class LandZoomStage {
 
   /** Throws when this browser cannot draw the land. */
   constructor(private readonly hold: HTMLElement, private readonly stage: HTMLElement, regions: readonly LandRegion[], places: readonly LandPlace[], private readonly urlOf: (id: string) => string, private readonly hooks: LandHooks) {
+    if (typeof DecompressionStream !== 'function') throw new Error('This browser cannot unpack the land');
     this.canvas.className = 'land-zoom-land'; this.canvas.setAttribute('aria-hidden', 'true');
     this.drawing = new LandDrawing(this.canvas, !this.small);
     stage.prepend(this.canvas);
@@ -97,7 +99,8 @@ export class LandZoomStage {
     this.load(region.id); if (place) this.load(place.id);
     this.heat(null);
     this.fly(place ? { x: place.x, y: place.y, across: this.closest } : { x: region.x, y: region.y, across: this.framed(region) }, atOnce);
-    if (!this.stage.contains(document.activeElement) || (document.activeElement as HTMLElement).hasAttribute('data-land-pin')) this.stage.focus({ preventScroll: true });
+    // A name or a row about to be hidden would take the keys with it.
+    if (document.activeElement?.closest('[data-land-pin], [data-land-scrolls]')) this.stage.focus({ preventScroll: true });
     return id;
   }
 
@@ -164,15 +167,16 @@ export class LandZoomStage {
     this.stage.setAttribute('data-in', '');
     this.everywhere?.abort(); this.everywhere = new AbortController();
     window.addEventListener('wheel', event => { if (!event.defaultPrevented) this.wheel(event); }, { signal: this.everywhere.signal, passive: false });
-    // The browser's top layer, so no parent can clip it.
-    if (typeof this.stage.showPopover === 'function') { this.stage.setAttribute('popover', 'manual'); this.stage.showPopover(); }
+    openOnTop(this.stage);
+    // Gone in by scroll or pinch, nothing has the keys yet: hold them here so Escape works.
+    if (!this.stage.contains(document.activeElement)) this.stage.focus({ preventScroll: true });
     this.paint();
   }
 
   private leaveWindow() {
     if (!this.inWindow) return;
     this.inWindow = false;
-    if (this.stage.hasAttribute('popover')) { this.stage.hidePopover(); this.stage.removeAttribute('popover'); }
+    closeOnTop(this.stage);
     this.stage.removeAttribute('data-in'); this.stage.style.removeProperty('clip-path');
     this.everywhere?.abort(); this.everywhere = null;
     const now = performance.now();
@@ -236,6 +240,8 @@ export class LandZoomStage {
   /** Which region and place the reader is over now. On a flight they are known already. */
   private derive() {
     const { cam } = this;
+    // The wide land is asked for again if it failed, as the finer ones are.
+    this.load('asia');
     if (!this.flight || this.flight.free) {
       if (cam.across > REGION_FROM) this.region = null;
       else {
@@ -416,14 +422,7 @@ export class LandZoomStage {
   private listen() {
     const { signal } = this.off, { stage, canvas } = this, live = { signal, passive: false };
     stage.addEventListener('wheel', event => this.wheel(event), live);
-    // Safari on a Mac reports a trackpad pinch only this way.
-    for (const type of ['gesturestart', 'gesturechange']) stage.addEventListener(type, event => {
-      const { scale, clientX, clientY } = event as Event & { scale: number; clientX: number; clientY: number };
-      if (navigator.maxTouchPoints > 1) return;
-      event.preventDefault();
-      if (type === 'gesturestart') { this.pinch = 1; return; }
-      this.step(this.pinch / scale, clientX, clientY); this.pinch = scale;
-    }, live);
+    onTrackpadPinch(stage, signal, (scale, before, x, y) => this.step(before / scale, x, y));
     canvas.addEventListener('pointerdown', event => {
       this.hands.set(event.pointerId, [event.clientX, event.clientY]); this.moved = 0;
       if (this.hands.size === 2) this.spread = this.reach();

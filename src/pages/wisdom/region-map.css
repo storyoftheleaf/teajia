@@ -54,7 +54,7 @@
 .region-map-beside .region-row[data-hot] em { max-height: var(--region-map-row-open); margin-top: var(--space-1); opacity: 1; }
 .region-row:focus-visible { outline: 1px solid var(--tea-gold); outline-offset: -3px; }
 
-.region-story { --reads: whole; position: absolute; right: 0; top: 0; bottom: 0; z-index: 3; width: 54%; overflow: hidden auto; visibility: hidden; opacity: var(--land-story, 0); pointer-events: none; background: linear-gradient(90deg, transparent, rgb(var(--tea-bg-rgb) / 0.93) 6%, rgb(var(--tea-bg-rgb) / 0.96) 30%); }
+.region-story { --reads: whole; position: absolute; right: 0; top: 0; bottom: 0; z-index: 3; width: 54%; overflow: hidden auto; overscroll-behavior: contain; visibility: hidden; opacity: var(--land-story, 0); pointer-events: none; background: linear-gradient(90deg, transparent, rgb(var(--tea-bg-rgb) / 0.93) 6%, rgb(var(--tea-bg-rgb) / 0.96) 30%); }
 .region-map[data-story] .region-story { visibility: visible; }
 .region-map[data-read] .region-story { pointer-events: auto; }
 .region-story-words { zoom: var(--fit, 1); padding: clamp(var(--space-4), 6vh, var(--region-map-top)) clamp(var(--space-4), 4vw, var(--region-map-top)) var(--space-6) var(--space-6); }

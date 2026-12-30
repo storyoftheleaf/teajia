@@ -14,14 +14,18 @@ test.beforeEach(async ({ page, baseURL }) => {
   });
 });
 
-test('the growing regions open as a map: into a region, into a place, and Back all the way out', async ({ page }) => {
+test('the growing regions open as a map: into a region, into a place, and Back all the way out', async ({ page, isMobile }) => {
   // Straight cuts, so a machine without a graphics card is not asked to fly.
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/wisdom/regions');
   const map = page.locator('.region-map');
   // A browser that cannot draw the land shows the list alone.
   test.skip(await page.evaluate(() => !document.createElement('canvas').getContext('webgl2')), 'no WebGL2 here');
-  await page.locator('[data-land-pin="taiwan"] b').click({ timeout: 20_000 });
+  // A phone's small map has no room for every name (some stand as dots), so it is tapped in the list under it.
+  const taiwan = isMobile
+    ? page.getByRole('navigation', { name: 'Regions on the map' }).getByRole('button', { name: /^Taiwan/ })
+    : page.locator('[data-land-pin="taiwan"] b');
+  await taiwan.click({ timeout: 20_000 });
   await expect(page).toHaveURL(/at=taiwan/);
   await expect(map).toHaveAttribute('data-in', '');
   await page.locator('.region-map-beside').getByRole('button', { name: /^Alishan/ }).click();

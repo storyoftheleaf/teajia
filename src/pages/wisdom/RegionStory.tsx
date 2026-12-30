@@ -5,6 +5,7 @@
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { FIT_SCALES } from '../../components/shared/zoomWindow';
 import { findRegion, regionElevationPresentation, regionParent } from '../../wisdom';
 import { mentions } from '../../wisdom/reference/mentions';
 import { PAGE_LEADS, splitLead } from '../../wisdom/reference/pageLeads';
@@ -18,8 +19,6 @@ import '../../wisdom/reference/wisdomDataEager';
 
 interface Place { id: string; name: string; native: string; lat: number; lon: number }
 
-/** Everything on one laptop window: the words step down a little rather than run out of sight. */
-const FITS = [1, 0.94, 0.88, 0.82, 0.76, 0.7];
 /** Under this a story reads better as one column than as two short ones. */
 const ONE_COLUMN = 700;
 
@@ -48,7 +47,7 @@ const RegionStory: React.FC<{ place: Place; near: readonly Place[]; go: (id: str
     const fit = () => {
       box.style.removeProperty('--fit');
       if (getComputedStyle(box).getPropertyValue('--reads').trim() === 'scroll') return;
-      for (const size of FITS) { box.style.setProperty('--fit', String(size)); if (box.scrollHeight <= box.clientHeight + 2) break; }
+      for (const size of FIT_SCALES) { box.style.setProperty('--fit', String(size)); if (box.scrollHeight <= box.clientHeight + 2) break; }
     };
     fit(); box.scrollTop = 0;
     let live = true;
