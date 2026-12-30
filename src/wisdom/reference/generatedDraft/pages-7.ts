@@ -5,6 +5,44 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "gunpowder",
+    "slug": "gunpowder",
+    "kind": "tea_type",
+    "label": "Gunpowder",
+    "visibility": "public",
+    "nativeName": "珠茶",
+    "parentId": "green",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-gunpowder-tea",
+      "wikipedia-maghrebi-mint-tea"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What gunpowder tea is",
+        "sourceIds": [
+          "wikipedia-gunpowder-tea"
+        ]
+      },
+      {
+        "key": "dyed-green",
+        "label": "The men with blue hands",
+        "sourceIds": []
+      },
+      {
+        "key": "morocco",
+        "label": "How it came to Morocco",
+        "sourceIds": [
+          "wikipedia-maghrebi-mint-tea"
+        ]
+      }
+    ]
+  },
+  {
     "id": "gushu",
     "slug": "gushu",
     "kind": "leaf_grade",
@@ -894,66 +932,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-zh-ruisui"
         ]
-      }
-    ]
-  },
-  {
-    "id": "huang-guan-yin",
-    "slug": "huang-guan-yin",
-    "kind": "cultivar",
-    "label": "Huang Guan Yin",
-    "visibility": "public",
-    "nativeName": "黄观音",
-    "growsIn": "fujian",
-    "bredFrom": [
-      "tie-guan-yin",
-      "huang-jin-gui"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "wang-2021-huangdan-genome",
-      "yue-2023-wuyi-aroma",
-      "zheng-2019-heterosis"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A modern cross with an old family",
-        "sourceIds": [
-          "wang-2021-huangdan-genome"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Mother and father",
-        "sourceIds": [
-          "wang-2021-huangdan-genome",
-          "zheng-2019-heterosis"
-        ]
-      },
-      {
-        "key": "heterosis-why",
-        "label": "When a child outsmells its parents",
-        "sourceIds": [
-          "zheng-2019-heterosis"
-        ]
-      },
-      {
-        "key": "aroma",
-        "label": "What it does as rock tea",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": []
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

@@ -5,6 +5,190 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "guafengzhai:where-it-is",
+    "pageId": "guafengzhai",
+    "sectionKey": "where-it-is",
+    "label": "A Yao village by the Laos border",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "刮风寨",
+        "pinyin": "Guāfēng zhài",
+        "gloss": "windy village"
+      },
+      {
+        "original": "瑶族",
+        "pinyin": "Yáo zú",
+        "gloss": "the Yao people"
+      },
+      {
+        "original": "曼撒",
+        "pinyin": "Mànsā",
+        "gloss": "Mansa, one of the old six mountains"
+      }
+    ],
+    "rev": 1,
+    "scope": "The village and where it sits",
+    "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The village and where it sits",
+        "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Village, road and settlement dates checked in two opened articles",
+        "evidenceIds": [
+          "EVIDENCE-3D3557D9F500065C89038C10",
+          "EVIDENCE-81F3CAB3B7510C2D58AA27DA",
+          "EVIDENCE-7D386A4BE1A1B0CA3641E1B9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:beggar-story",
+    "pageId": "guangdong",
+    "sectionKey": "beggar-story",
+    "label": "Half a teapot",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "工夫茶",
+        "pinyin": "gōngfū chá",
+        "gloss": "gongfu tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This story was printed in China about a hundred years ago. It’s set in Chaozhou, in the east of Guangdong, where people take their tea very seriously.\n\nA beggar stood in the doorway of a rich man’s house. I hear you have good tea, he said. Could I have a cup? The rich man laughed. What would a beggar know about tea?\n\nI used to be rich too, said the beggar. I drank it all away, on tea.\n\nSo the rich man poured him a cup. Good tea, said the beggar, but it’s a little thin. That’s because your pot is too new. He had one with him, an old dark one. He had been cold and he had been hungry, and he had never let go of it. They made the tea in it, and the rich man had never tasted anything like it. He wanted to buy the pot.\n\nI can’t sell you all of it, said the beggar. It’s worth three thousand pieces of silver. Give me half of that and we’ll share it. I’ll look after my family with the money, and I’ll come round and drink tea with you.\n\nAnd that’s what they did. He came every day, and the two of them sat there with the pot between them like old friends.",
+    "sourceIds": [
+      "wikisource-qingbai-leichao-105"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This story was printed in China about a hundred years ago. It’s set in Chaozhou, in the east of Guangdong, where people take their tea very seriously.\n\nA beggar stood in the doorway of a rich man’s house. I hear you have good tea, he said. Could I have a cup? The rich man laughed. What would a beggar know about tea?\n\nI used to be rich too, said the beggar. I drank it all away, on tea.\n\nSo the rich man poured him a cup. Good tea, said the beggar, but it’s a little thin. That’s because your pot is too new. He had one with him, an old dark one. He had been cold and he had been hungry, and he had never let go of it. They made the tea in it, and the rich man had never tasted anything like it. He wanted to buy the pot.\n\nI can’t sell you all of it, said the beggar. It’s worth three thousand pieces of silver. Give me half of that and we’ll share it. I’ll look after my family with the money, and I’ll come round and drink tea with you.\n\nAnd that’s what they did. He came every day, and the two of them sat there with the pot between them like old friends.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-CD98EFE0DD71F406C4A9E36C",
+          "EVIDENCE-04BD62C39355894F662714CA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:drinking-culture",
+    "pageId": "guangdong",
+    "sectionKey": "drinking-culture",
+    "label": "How Guangdong drinks tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "工夫茶",
+        "pinyin": "gōngfu chá",
+        "gloss": "gongfu tea"
+      },
+      {
+        "original": "饮茶",
+        "pinyin": "yǐn chá",
+        "gloss": "yum cha, drinking tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chaozhou gongfu tea and yum cha as drinking habits of the province; not a rule for every household",
+    "text": "Tea is a daily habit here, in two very different forms. In the east, Chaozhou gongfu tea is the local way of brewing: small pots and cups, quick infusions, and a tea station at the front of many shops and homes. In Guangzhou and the delta, tea is drunk at yum cha, the morning or midday meal of a pot of tea with small dishes of dim sum. Pu'er, chrysanthemum and other teas are served this way, and pu'er has long been an everyday tea for ordinary people across the province.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chaozhou gongfu tea and yum cha as drinking habits of the province; not a rule for every household",
+        "text": "Tea is a daily habit here, in two very different forms. In the east, Chaozhou gongfu tea is the local way of brewing: small pots and cups, quick infusions, and a tea station at the front of many shops and homes. In Guangzhou and the delta, tea is drunk at yum cha, the morning or midday meal of a pot of tea with small dishes of dim sum. Pu'er, chrysanthemum and other teas are served this way, and pu'er has long been an everyday tea for ordinary people across the province.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:known-for",
+    "pageId": "guangdong",
+    "sectionKey": "known-for",
+    "label": "What Guangdong is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush; Phoenix oolong"
+      },
+      {
+        "original": "英德红茶",
+        "pinyin": "Yīngdé hóngchá",
+        "gloss": "Yingde black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two teas Guangdong is known for as a tea producer; not volume or the other teas made in the province",
+    "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two teas Guangdong is known for as a tea producer; not volume or the other teas made in the province",
+        "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "guangdong:phoenix-dancong",
     "pageId": "guangdong",
     "sectionKey": "phoenix-dancong",
@@ -787,168 +971,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-AEDA5E4E78A81F467DACF937"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guiping-xishan:common-impressions",
-    "pageId": "guiping-xishan",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "xishan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guiping-xishan:definition",
-    "pageId": "guiping-xishan",
-    "sectionKey": "definition",
-    "label": "A tea grown among boulders",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "xishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西山",
-        "pinyin": "xīshān",
-        "gloss": "West Hill"
-      },
-      {
-        "original": "桂平",
-        "pinyin": "guìpíng",
-        "gloss": "Guiping"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
-    "sourceIds": [
-      "sohu-guiping-xishan-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-432F91CAC94141E8E74EFA4B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "guiping-xishan:nuns-story",
-    "pageId": "guiping-xishan",
-    "sectionKey": "nuns-story",
-    "label": "The nuns who borrowed hoes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "xishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宽能",
-        "pinyin": "kuānnéng",
-        "gloss": "Kuanneng"
-      },
-      {
-        "original": "昌慧",
-        "pinyin": "chānghuì",
-        "gloss": "Changhui"
-      },
-      {
-        "original": "洗石庵",
-        "pinyin": "xǐshí ān",
-        "gloss": "Stone Washing Convent"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
-    "sourceIds": [
-      "netease-xishan-letters-2025",
-      "netease-xishan-nuns-2025",
-      "sohu-guiping-xishan-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety three. The convent is still known for its tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E410B903C304FE65B014687C",
-          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
-          "EVIDENCE-487F3112215303DB52C6A9EC",
-          "EVIDENCE-4C0700F533871F69D7164493"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E410B903C304FE65B014687C",
-          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
-          "EVIDENCE-487F3112215303DB52C6A9EC",
-          "EVIDENCE-4C0700F533871F69D7164493"
         ]
       }
     ],

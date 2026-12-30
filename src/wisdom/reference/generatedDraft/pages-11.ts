@@ -5,6 +5,89 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lincang",
+    "slug": "lincang",
+    "kind": "major_region",
+    "label": "Lincang",
+    "visibility": "public",
+    "nativeName": "临沧",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "netease-lincang-journey-2022",
+      "puerh-origin-isotopes-foods-2024",
+      "puerh-origin-isotopes-sites-2024",
+      "sohu-tuo-caravan-2020",
+      "teadb-lincang"
+    ],
+    "sections": [
+      {
+        "key": "scope",
+        "label": "Northern Pu’er country",
+        "sourceIds": [
+          "teadb-lincang"
+        ]
+      },
+      {
+        "key": "nameless-story",
+        "label": "The tea inside everybody else's tea",
+        "sourceIds": [
+          "netease-lincang-journey-2022",
+          "sohu-tuo-caravan-2020"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "A broad regional tendency",
+        "sourceIds": [
+          "teadb-lincang"
+        ]
+      },
+      {
+        "key": "common-character-why",
+        "label": "Does origin leave a mark?",
+        "sourceIds": [
+          "puerh-origin-isotopes-foods-2024",
+          "puerh-origin-isotopes-sites-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "History beyond single origins",
+        "sourceIds": [
+          "teadb-lincang"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ling-tou-dancong",
+    "slug": "ling-tou-dancong",
+    "kind": "cultivar",
+    "label": "Ling Tou Dancong",
+    "visibility": "public",
+    "nativeName": "岭头单丛",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The pale leaf from Raoping",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Picked out at Ling Tou",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "lingyun-bai-hao",
     "slug": "lingyun-bai-hao",
     "kind": "tea_type",
@@ -640,12 +723,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "鹿谷",
     "parentId": "nantou",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "wikipedia-zh-dong-ding"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Lugu is",
         "sourceIds": []
+      },
+      {
+        "key": "contest-story",
+        "label": "Four months’ pay for a pound of tea",
+        "sourceIds": [
+          "wikipedia-zh-dong-ding"
+        ]
       },
       {
         "key": "known-for",
@@ -852,114 +944,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-doi-mae-salong",
           "wikipedia-santikhiri"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "magnolia-scented",
-    "slug": "magnolia-scented",
-    "kind": "leaf_grade",
-    "label": "Magnolia scented tea",
-    "visibility": "public",
-    "nativeName": "白蘭花茶",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "paper-shen-jialu-flowers-2021",
-      "sohu-tea-terms-2023",
-      "sohu-tiger-hill-growers-2019"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The white flower on a button",
-        "sourceIds": [
-          "sohu-tea-terms-2023",
-          "sohu-tiger-hill-growers-2019"
-        ]
-      },
-      {
-        "key": "minister-story",
-        "label": "The flower growers of Tiger Hill",
-        "sourceIds": [
-          "paper-shen-jialu-flowers-2021",
-          "sohu-tiger-hill-growers-2019"
-        ]
-      },
-      {
-        "key": "zhulan-lost-story",
-        "label": "The year the pearl orchids didn’t come",
-        "sourceIds": [
-          "paper-shen-jialu-flowers-2021"
-        ]
-      },
-      {
-        "key": "sell-story",
-        "label": "Sell flowers now, be beautiful next time",
-        "sourceIds": [
-          "sohu-tiger-hill-growers-2019"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei",
-    "slug": "mahei",
-    "kind": "tea_area",
-    "label": "Mahei",
-    "visibility": "public",
-    "nativeName": "麻黑",
-    "parentId": "greater-yiwu",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring",
-      "sohu-yiwu-villages-2016"
-    ],
-    "sections": [
-      {
-        "key": "leaf",
-        "label": "Yiwu at its clearest",
-        "sourceIds": [
-          "sohu-yiwu-villages-2016"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "The village that came from Shiping",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "village-road-and-harvest",
-        "label": "The road through Mahei",
-        "sourceIds": [
-          "ma-zhefeng-mahei-road",
-          "mengla-mahei-spring"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei-gushu-red",
-    "slug": "mahei-gushu-red",
-    "kind": "named_tea",
-    "label": "Mahei Gushu Red",
-    "visibility": "public",
-    "nativeName": "麻黑古树红茶",
-    "classOf": "red",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "sections": [
-      {
-        "key": "tea-name",
-        "label": "Reading the tea’s name",
-        "sourceIds": [
-          "teajia-mahei-red"
         ]
       }
     ]

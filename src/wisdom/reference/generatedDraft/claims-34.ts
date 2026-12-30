@@ -5,6 +5,183 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "japan:history",
+    "pageId": "japan",
+    "sectionKey": "history",
+    "label": "How tea came to Japan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永谷宗円",
+        "pinyin": "Nagatani Soen",
+        "gloss": "the Uji grower credited with the sencha method"
+      }
+    ],
+    "rev": 1,
+    "scope": "Early history of tea in Japan",
+    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-history-of-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Early history of tea in Japan",
+        "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-DE5B5EFA705D82B5421824C0",
+          "EVIDENCE-07D9B25270F130526CA1A8B9",
+          "EVIDENCE-1A96C194E8969F1BD9F674B2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "japan:known-for",
+    "pageId": "japan",
+    "sectionKey": "known-for",
+    "label": "What Japan is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "steamed and rolled green leaf"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "shaded leaf dried flat, ground into matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Japanese tea types in general",
+    "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Japanese tea types in general",
+        "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-A9B9D3EF2FD9F5002A516522",
+          "EVIDENCE-C96359D1B3B938F3B5329E92"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "japan:plants-why",
+    "pageId": "japan",
+    "sectionKey": "plants-why",
+    "label": "Why Uji and Shizuoka differ in their old bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "seed-grown local tea, not a named cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of Japanese seed-grown tea",
+    "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "yabukita-snp-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of Japanese seed-grown tea",
+        "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2019 SNP study and 2026 review opened; group count and 62.2 percent confirmed",
+        "evidenceIds": [
+          "EVIDENCE-FF5B65BC651FECF9CE31554F",
+          "EVIDENCE-A95F7449796CCD3FFEBE3554"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "japan:where-it-is",
+    "pageId": "japan",
+    "sectionKey": "where-it-is",
+    "label": "Where Japan's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea geography of Japan",
+    "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea geography of Japan",
+        "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; the 2024 change of lead opened in a second entry",
+        "evidenceIds": [
+          "EVIDENCE-163F1EFB64C7695CF7B4E868",
+          "EVIDENCE-423D720A75FCF66570C1EAFA",
+          "EVIDENCE-3103E46DF544A6C98C6F6773"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jasmine-tea:definition",
     "pageId": "jasmine-tea",
     "sectionKey": "definition",
@@ -748,206 +925,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A2DF7980FBA715BE622E6BEE",
           "EVIDENCE-72B09A1615E2E1AAC9748164",
           "EVIDENCE-4EC31AF2F342CB4B5ED4011D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jiangcheng:where-it-is",
-    "pageId": "jiangcheng",
-    "sectionKey": "where-it-is",
-    "label": "Where Jiangcheng is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江城",
-        "pinyin": "Jiāngchéng",
-        "gloss": "river town"
-      },
-      {
-        "original": "李仙江",
-        "pinyin": "Lǐxiān Jiāng",
-        "gloss": "Lixian River"
-      },
-      {
-        "original": "曼老江",
-        "pinyin": "Mànlǎo Jiāng",
-        "gloss": "Manlao River"
-      },
-      {
-        "original": "勐野江",
-        "pinyin": "Měngyě Jiāng",
-        "gloss": "Mengye River"
-      },
-      {
-        "original": "一城连三国",
-        "pinyin": "yī chéng lián sān guó",
-        "gloss": "one town joining three countries"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county, its name and borders",
-    "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020",
-      "zhwiki-jiangcheng-county-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The county, its name and borders",
-        "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia entry and a field study agree; opened",
-        "evidenceIds": [
-          "EVIDENCE-4E9C882BDCF3C3327BBED659",
-          "EVIDENCE-2F42799B9815A76AAC79F06A",
-          "EVIDENCE-FD56A84A51CB03A368BD6A11"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jianyang:hares-fur-why",
-    "pageId": "jianyang",
-    "sectionKey": "hares-fur-why",
-    "label": "Why the glaze grows fur",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jian ware glaze",
-    "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
-    "sourceIds": [
-      "wikipedia-en-jian-ware-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jian ware glaze",
-        "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia opened; clay, ash, temperature, separation and drips all there",
-        "evidenceIds": [
-          "EVIDENCE-6422B485B3AF5FE912B47427",
-          "EVIDENCE-04A9F3815530139B74CFF4D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jianyang:jian-ware",
-    "pageId": "jianyang",
-    "sectionKey": "jian-ware",
-    "label": "The black bowls of Shuiji",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水吉",
-        "pinyin": "Shuiji",
-        "gloss": "the town of the kilns"
-      },
-      {
-        "original": "建盏",
-        "pinyin": "jian zhan",
-        "gloss": "Jian tea bowl"
-      },
-      {
-        "original": "天目",
-        "pinyin": "tian mu",
-        "gloss": "tenmoku in Japanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "Jian ware kilns at Shuiji",
-    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
-    "sourceIds": [
-      "global-tea-hut-2018-05-p25",
-      "wikipedia-en-jian-ware-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Jian ware kilns at Shuiji",
-        "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; revival date corrected to the 1990s from the encyclopedia",
-        "evidenceIds": [
-          "EVIDENCE-EDE81F455A08EBB5437834B1",
-          "EVIDENCE-25A867FF80912FE68CDEF340",
-          "EVIDENCE-948737E400C0512A7D88AF25"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jianyang:shui-xian-home",
-    "pageId": "jianyang",
-    "sectionKey": "shui-xian-home",
-    "label": "Home of Shui Xian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水仙白",
-        "pinyin": "Shui Xian bai",
-        "gloss": "Shui Xian white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shui Xian origin and Shui Xian white",
-    "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. ",
-    "sourceIds": [
-      "wikipedia-zh-jianyang-2026"
-    ],
-    "reviewState": "pending",
-    "pendingText": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes.",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shui Xian origin and Shui Xian white",
-        "text": "The Shui Xian bush, now grown across Wuyi and beyond, is traced to Jianyang, and the first white tea made from it, Shui Xian Bai, was made here too. That white tea uses a big leaf better known for oolong, so it sits a little apart from the Silver Needle and White Peony made from the Da Bai bushes. ",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia line opened; agrees with live Shui Xian page",
-        "evidenceIds": [
-          "EVIDENCE-BEEF344F795D44CF238EE698"
         ]
       }
     ],

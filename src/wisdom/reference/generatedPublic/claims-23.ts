@@ -3,6 +3,39 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jiangcheng:stone-lion-story",
+    "pageId": "jiangcheng",
+    "sectionKey": "stone-lion-story",
+    "label": "The stone lion on the hill",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jiangcheng"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狮子梁",
+        "pinyin": "shīzi liáng",
+        "gloss": "Lion Ridge"
+      },
+      {
+        "original": "敬昌号",
+        "pinyin": "jìngchāng hào",
+        "gloss": "Jingchang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two tea houses of Jiangcheng, from one local history.",
+    "text": "Old Jiangcheng cakes are famous for being soft. The tea from the Jingchang house is so fine in the mouth that it seems to melt.\n\nIn the 1920s this small border town was rich. Mule and ox trains filled the main street, and the tea went by boat down the Lixian river to Vietnam and on to Hong Kong. Li Yangyao sent out tea and brought back kerosene lamps, umbrellas, flashlights and gramophones. He had his house painted and carved by the best men in town.\n\nThen he and his son wanted to be the greatest family on the street. They had a lion cut from stone and set it on the ridge above the town, to press down everyone else. The ridge is still called Lion Ridge. Li died in 1931, his son a few years later, and the family sank. In the 1960s, when the ridge was dug away for a public hall, the lion's body came out of the ground. The head was gone.\n\nAnother house, Tongxingchang, went in about 1942. A servant was looking for something at night with a burning pine stick, and the tea caught. The back building was full of loose leaf, and it burned for three days. Eight folding iron chairs from Vietnam were all that came through.\n\nBy then the trade was over anyway. Japan had taken Indochina, the river road was cut, and the tea gardens went wild.",
+    "sourceIds": [
+      "sina-jiangcheng-houses-2014"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "jiangcheng:where-it-is",
     "pageId": "jiangcheng",
     "sectionKey": "where-it-is",
@@ -906,64 +939,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-zh-jinggu-2026"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jinggu:yang-ta-white",
-    "pageId": "jinggu",
-    "sectionKey": "yang-ta-white",
-    "label": "The big white bush of Yangta",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jinggu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大白茶",
-        "pinyin": "da bai cha",
-        "gloss": "big white tea"
-      },
-      {
-        "original": "秧塔",
-        "pinyin": "Yangta",
-        "gloss": "the village"
-      },
-      {
-        "original": "民乐",
-        "pinyin": "Minle",
-        "gloss": "the township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Jinggu Da Bai Cha and Yang Ta village",
-    "text": "Jinggu has its own large-leaf bush, Jinggu Da Bai Cha, the big white tea. A 2024 study describes it as an assamica tea of the county, and the white tea made from it as silver haired on the backs of the leaves. Its home is given as Yangta, a village in Minle township, so the leaf is often sold under the village name. It is mostly met as white tea but goes into other Yunnan styles too, and the name of the bush does not say which.",
-    "sourceIds": [
-      "jinggu-white-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jingmai:common-impressions",
-    "pageId": "jingmai",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jingmai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "jingmai",
-    "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

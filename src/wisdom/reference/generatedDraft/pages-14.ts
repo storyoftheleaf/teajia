@@ -5,6 +5,45 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nangang-district-taipei",
+    "slug": "nangang-district-taipei",
+    "kind": "tea_area",
+    "label": "Nangang",
+    "visibility": "public",
+    "nativeName": "南港",
+    "parentId": "taiwan",
+    "leaf": "oolong-twisted",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-nangang"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Taipei's eastern hills",
+        "sourceIds": [
+          "wikipedia-zh-nangang"
+        ]
+      },
+      {
+        "key": "first-bushes",
+        "label": "Camphor camp to tea hills",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-nangang"
+        ]
+      },
+      {
+        "key": "coal-and-after",
+        "label": "Coal took the gardens",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-nangang"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nannuo-mountain",
     "slug": "nannuo-mountain",
     "kind": "tea_area",
@@ -926,42 +965,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why the high sample smelled more of flowers",
         "sourceIds": [
           "wang-xishuangbanna-metabolomics-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "phalap",
-    "slug": "phalap",
-    "kind": "tea_type",
-    "label": "Phalap",
-    "visibility": "public",
-    "nativeName": "景頗竹筒茶",
-    "parentId": "dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "wikipedia-assam",
-      "wikipedia-singpho"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Tea smoked in bamboo",
-        "sourceIds": [
-          "wikipedia-singpho"
-        ]
-      },
-      {
-        "key": "what-leaf-story",
-        "label": "What leaf is this?",
-        "sourceIds": []
-      },
-      {
-        "key": "botanist-story",
-        "label": "The botanist who said it wasn’t tea",
-        "sourceIds": [
-          "wikipedia-assam",
-          "wikipedia-singpho"
         ]
       }
     ]

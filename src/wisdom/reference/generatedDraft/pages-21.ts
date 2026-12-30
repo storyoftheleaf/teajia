@@ -5,6 +5,64 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xing-ren-xiang",
+    "slug": "xing-ren-xiang",
+    "kind": "cultivar",
+    "label": "Xing Ren Xiang (almond aroma Dancong)",
+    "visibility": "public",
+    "nativeName": "杏仁香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The almond scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The saw toothed bush",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "Its place among the Dancong",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Looking for the almond molecule",
+        "sourceIds": [
+          "dancong-aroma-2020"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Names that sit close",
+        "sourceIds": [
+          "global-tea-hut-2018-07-p4",
+          "global-tea-hut-2018-08-p23"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "xinghai-tea-factory",
     "slug": "xinghai-tea-factory",
     "kind": "reference_topic",
@@ -899,80 +957,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The town that sang",
         "sourceIds": [
           "shimen-taihehe-2020"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yilan-county",
-    "slug": "yilan-county",
-    "kind": "tea_area",
-    "label": "Yilan",
-    "visibility": "public",
-    "nativeName": "宜蘭",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-yilan"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A plain ringed by mountains",
-        "sourceIds": [
-          "wikipedia-zh-yilan"
-        ]
-      },
-      {
-        "key": "rain-why",
-        "label": "Why it rains so much",
-        "sourceIds": [
-          "wikipedia-zh-yilan"
-        ]
-      },
-      {
-        "key": "tea-and-district",
-        "label": "Tea areas and their ties north",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ying-xiang",
-    "slug": "ying-xiang",
-    "kind": "cultivar",
-    "label": "Ying Xiang",
-    "visibility": "public",
-    "nativeName": "迎香",
-    "growsIn": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Welcome fragrance",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "Its family",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Baozhong and red oolong",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
         ]
       }
     ]

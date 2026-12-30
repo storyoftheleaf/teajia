@@ -5,6 +5,92 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "anhui:places-inside",
+    "pageId": "anhui",
+    "sectionKey": "places-inside",
+    "label": "The places inside Anhui",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄山",
+        "pinyin": "Huángshān",
+        "gloss": "Yellow Mountain"
+      },
+      {
+        "original": "祁门",
+        "pinyin": "Qímén",
+        "gloss": "Qimen"
+      },
+      {
+        "original": "六安",
+        "pinyin": "Lù'ān",
+        "gloss": "Lu'an"
+      }
+    ],
+    "rev": 1,
+    "scope": "Four main tea areas of Anhui and the tea each gives",
+    "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Four main tea areas of Anhui and the tea each gives",
+        "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhui:where-it-is",
+    "pageId": "anhui",
+    "sectionKey": "where-it-is",
+    "label": "Where Anhui is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "安徽",
+        "pinyin": "Ānhuī",
+        "gloss": "Anhui"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where Anhui lies and which parts grow tea",
+    "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where Anhui lies and which parts grow tea",
+        "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anji-bai-cha:albino-why",
     "pageId": "anji-bai-cha",
     "sectionKey": "albino-why",
@@ -472,6 +558,54 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "anxi:duck-story",
+    "pageId": "anxi",
+    "sectionKey": "duck-story",
+    "label": "The man called Mother Duck",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鸭母算",
+        "pinyin": "yāmǔ suàn",
+        "gloss": "Mother Duck Suan"
+      },
+      {
+        "original": "陈双算",
+        "pinyin": "chén shuāngsuàn",
+        "gloss": "Chen Shuangsuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1970s farmers in Anxi, the home of Tieguanyin, weren’t allowed to sell their own tea. All of it had to go to the state tea station, for a fixed price. Anyone who took tea to the city to sell was breaking the law.\n\nChen Shuangsuan did it anyway. He bought a few pounds from his neighbours on the quiet, wrapped it in cloth and tied it to his back. Wherever he walked, the smell went with him. He was caught twice and made to do three days’ work. But in the city that tea sold for ten times as much.\n\nThen the land was shared out, and he got some of his own. He took cuttings from an old bush behind the village. He asked the old farmers how to make tea, and he kept trying. The first was bitter. It took him about six years to get good.\n\nOne day a tea merchant from Guangdong came to the hills looking for a man called Mother Duck Suan. Nobody had heard of him. The merchant showed them a signature. It was Chen’s, and his handwriting was so bad that two of the characters looked like the ones for mother duck. He’s been called that ever since.\n\nHis was the first farming family in Anxi to sell a million yuan’s worth of tea.",
+    "sourceIds": [
+      "sanlian-anxi-duck-2010"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 1970s farmers in Anxi, the home of Tieguanyin, weren’t allowed to sell their own tea. All of it had to go to the state tea station, for a fixed price. Anyone who took tea to the city to sell was breaking the law.\n\nChen Shuangsuan did it anyway. He bought a few pounds from his neighbours on the quiet, wrapped it in cloth and tied it to his back. Wherever he walked, the smell went with him. He was caught twice and made to do three days’ work. But in the city that tea sold for ten times as much.\n\nThen the land was shared out, and he got some of his own. He took cuttings from an old bush behind the village. He asked the old farmers how to make tea, and he kept trying. The first was bitter. It took him about six years to get good.\n\nOne day a tea merchant from Guangdong came to the hills looking for a man called Mother Duck Suan. Nobody had heard of him. The merchant showed them a signature. It was Chen’s, and his handwriting was so bad that two of the characters looked like the ones for mother duck. He’s been called that ever since.\n\nHis was the first farming family in Anxi to sell a million yuan’s worth of tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-5EE4D0447D81907431C14C82",
+          "EVIDENCE-0EBBDEF4619CEE718CE20D80"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anxi:history",
     "pageId": "anxi",
     "sectionKey": "history",
@@ -802,158 +936,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-AD9EDE2549AE635883D92C6E",
           "EVIDENCE-B4A988C3FF574F5687B318F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "asahi:parentage-why",
-    "pageId": "asahi",
-    "sectionKey": "parentage-why",
-    "label": "What DNA showed about its child",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asahi"
-    },
-    "terms": [
-      {
-        "original": "展茗",
-        "pinyin": "Tenmyo",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Asahi as the likely father of Tenmyo",
-    "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Asahi as the likely father of Tenmyo",
-        "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; Tenmyo result, 41 markers and side by side planting all in its text",
-        "evidenceIds": [
-          "EVIDENCE-D6D7DF29B787DC9F1021A283"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "asahi:relatives",
-    "pageId": "asahi",
-    "sectionKey": "relatives",
-    "label": "Its Uji generation",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asahi"
-    },
-    "terms": [
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kyoto landrace selections and the lookalike name",
-    "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Kyoto landrace selections and the lookalike name",
-        "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Group named in the study text; Asatsuyu use agrees with Global Tea Hut",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "asatsuyu:definition",
-    "pageId": "asatsuyu",
-    "sectionKey": "definition",
-    "label": "What Asatsuyu is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asatsuyu"
-    },
-    "terms": [
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      },
-      {
-        "original": "天然玉露",
-        "pinyin": "tennen gyokuro",
-        "gloss": "natural gyokuro"
-      },
-      {
-        "original": "深蒸し",
-        "pinyin": "fukamushi",
-        "gloss": "deep steamed"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, name, use and weakness",
-    "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, name, use and weakness",
-        "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut May 2016 read in full gives 1953, natural gyokuro, frost; Uji origin from the study table",
-        "evidenceIds": [
-          "EVIDENCE-4C45F81C92130C75624DD6C6",
-          "EVIDENCE-41696D0704FBB9B8BF882864"
         ]
       }
     ],

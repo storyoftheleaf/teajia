@@ -5,6 +5,196 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huoshan-huangya:notice",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common sensory notes",
+    "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow.",
+    "sourceIds": [
+      "wiki-huoshan-zh",
+      "wikipedia-huoshan-huangya-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common sensory notes",
+        "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both entries opened; chestnut also on yellow page",
+        "evidenceIds": [
+          "EVIDENCE-B1625F5E4C58E24DA3DCB29C",
+          "EVIDENCE-0545B72291CF772B1889E88B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huoshan-huangya:yellowing-why",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "yellowing-why",
+    "label": "Warmer, damper, shorter",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
+    "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
+    "sourceIds": [
+      "pingyang-yellowing-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
+        "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Figures quoted exactly; secondary report said so in the text",
+        "evidenceIds": [
+          "EVIDENCE-F9B8F0B30FBA4605B30601F5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "huang-jin-gui-history",
+    "label": "Where Huang Jin Gui began",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "the cultivar"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huang jin gui",
+        "gloss": "golden osmanthus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends of the cultivar.",
+    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin legends of the cultivar.",
+        "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both legends opened; agrees with the live Huang Jin Gui page",
+        "evidenceIds": [
+          "EVIDENCE-0D289A5CEA28FBE3D01C7518",
+          "EVIDENCE-7645DEDFD3648A4904405295"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huqiu-township-anxi:one-garden-why",
+    "pageId": "huqiu-township-anxi",
+    "sectionKey": "one-garden-why",
+    "label": "One garden, six bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huqiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "本山",
+        "pinyin": "ben shan",
+        "gloss": "Ben Shan"
+      },
+      {
+        "original": "梅占",
+        "pinyin": "mei zhan",
+        "gloss": "Mei Zhan"
+      },
+      {
+        "original": "大叶乌龙",
+        "pinyin": "da ye wu long",
+        "gloss": "Big Leaf Oolong"
+      },
+      {
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "Mao Xie"
+      }
+    ],
+    "rev": 1,
+    "scope": "Design of the six cultivar study.",
+    "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
+    "sourceIds": [
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Design of the six cultivar study.",
+        "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened: May 2024, one Huqiu plantation, six cultivars",
+        "evidenceIds": [
+          "EVIDENCE-5AD4DEFC6FE5DB818428CDBB",
+          "EVIDENCE-2DDEA605FC1EFF7D74268DA1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huqiu-township-anxi:where-it-is",
     "pageId": "huqiu-township-anxi",
     "sectionKey": "where-it-is",
@@ -785,183 +975,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-E0EBA4EEBB5C0FDBF4C4F160"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:history",
-    "pageId": "japan",
-    "sectionKey": "history",
-    "label": "How tea came to Japan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "the Uji grower credited with the sencha method"
-      }
-    ],
-    "rev": 1,
-    "scope": "Early history of tea in Japan",
-    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-en-history-of-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Early history of tea in Japan",
-        "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-DE5B5EFA705D82B5421824C0",
-          "EVIDENCE-07D9B25270F130526CA1A8B9",
-          "EVIDENCE-1A96C194E8969F1BD9F674B2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:known-for",
-    "pageId": "japan",
-    "sectionKey": "known-for",
-    "label": "What Japan is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "煎茶",
-        "pinyin": "sencha",
-        "gloss": "steamed and rolled green leaf"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Japanese tea types in general",
-    "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Japanese tea types in general",
-        "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-A9B9D3EF2FD9F5002A516522",
-          "EVIDENCE-C96359D1B3B938F3B5329E92"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:plants-why",
-    "pageId": "japan",
-    "sectionKey": "plants-why",
-    "label": "Why Uji and Shizuoka differ in their old bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "seed-grown local tea, not a named cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of Japanese seed-grown tea",
-    "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetics of Japanese seed-grown tea",
-        "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2019 SNP study and 2026 review opened; group count and 62.2 percent confirmed",
-        "evidenceIds": [
-          "EVIDENCE-FF5B65BC651FECF9CE31554F",
-          "EVIDENCE-A95F7449796CCD3FFEBE3554"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:where-it-is",
-    "pageId": "japan",
-    "sectionKey": "where-it-is",
-    "label": "Where Japan's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea geography of Japan",
-    "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea geography of Japan",
-        "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; the 2024 change of lead opened in a second entry",
-        "evidenceIds": [
-          "EVIDENCE-163F1EFB64C7695CF7B4E868",
-          "EVIDENCE-423D720A75FCF66570C1EAFA",
-          "EVIDENCE-3103E46DF544A6C98C6F6773"
         ]
       }
     ],

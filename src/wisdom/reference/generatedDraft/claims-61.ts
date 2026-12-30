@@ -5,6 +5,482 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "pingyang-huang-tang:teacher-story",
+    "pageId": "pingyang-huang-tang",
+    "sectionKey": "teacher-story",
+    "label": "The teacher in the workshop",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "pingyang",
+        "wenzhou"
+      ],
+      "name_any": [
+        "huang tang",
+        "pingyang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "盧立浣",
+        "pinyin": "lú lìhuàn",
+        "gloss": "Lu Lihuan"
+      },
+      {
+        "original": "鍾維標",
+        "pinyin": "zhōng wéibiāo",
+        "gloss": "Zhong Weibiao"
+      },
+      {
+        "original": "為人作嫁",
+        "pinyin": "wèi rén zuò jià",
+        "gloss": "to make the wedding dress for somebody else"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
+    "sourceIds": [
+      "sohu-pingyang-visit-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-5E238C706564C83C1E444044",
+          "EVIDENCE-282ABA56F901B0FE35F3B948"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "po-tou:definition",
+    "pageId": "po-tou",
+    "sectionKey": "definition",
+    "label": "Named for its village",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "po-tou"
+    },
+    "terms": [
+      {
+        "original": "陂头",
+        "pinyin": "po tou",
+        "gloss": "a place name"
+      },
+      {
+        "original": "夜来香",
+        "pinyin": "ye lai xiang",
+        "gloss": "fragrance that comes at night"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and scent family",
+    "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and scent family",
+        "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the place name and the night flower scent",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "po-tou:dna-why",
+    "pageId": "po-tou",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "po-tou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study",
+        "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+        "evidenceIds": [
+          "EVIDENCE-A7649D68E928E2824AAE3FC2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pre-qingming:definition",
+    "pageId": "pre-qingming",
+    "sectionKey": "definition",
+    "label": "What Pre-Qingming means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+        "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every specific in the section is common tea-trade knowledge and appears in the research note's agreed list: ming qian means picked before Qingming, around 4 or 5 April (point 1); yu qian is the next picking, to about 20 April (point 2); and the word belongs to Yangtze valley green tea (point 6). It invents nothing, keeps the picking time apart from type and place, uses no em dashes, and reads clearly without being thinned.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pre-qingming:grade-and-quality",
+    "pageId": "pre-qingming",
+    "sectionKey": "grade-and-quality",
+    "label": "What it does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+        "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim matches the research note's commonly agreed list: names a picking time only (point 1), later leaf is held by some to be stronger and to stand more steeps, and the price comes largely from low volume (point 5). It keeps time apart from place, type and quality as rule 4 requires, and it follows the house voice with no em dashes, no hype and no tasting notes.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pre-qingming:on-puer",
+    "pageId": "pre-qingming",
+    "sectionKey": "on-puer",
+    "label": "On pu’er and ripe pu’er",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+        "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is backed by the research note: points 6 and 7 cover the word being borrowed from Jiangnan green tea and the first, main and late spring division with late budding on high old trees. The ripe sentence claims no more than the note, which found no standard and no source for pre-Qingming leaf in ripe pu'er. The text keeps grade, type and place apart and follows the page rules and house voice.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pre-qingming:where-used",
+    "pageId": "pre-qingming",
+    "sectionKey": "where-used",
+    "label": "Where the word belongs",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+        "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim, that the word is a green tea word from the Yangtze valley tied to Longjing and Biluochun, borrowed elsewhere, and that the warmer south-west including Yunnan does not use it the same way, matches point 6 of the research note's agreed list and is common trade knowledge; it follows the page rules and house voice, uses no em-dashes and keeps the grade word apart from the places and teas.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pre-qingming:why-valued",
+    "pageId": "pre-qingming",
+    "sectionKey": "why-valued",
+    "label": "Why the trade values it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+        "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (slow growth after winter, a pick window of days to a couple of weeks, mostly buds or a bud and one leaf, fresher and less bitter, a price above later leaf for both the cup and the scarcity) matches points 3, 4 and 5 of the research note's commonly agreed list and is well-known in the tea trade; it ties the claims to green teas like Longjing and Biluochun instead of tea in general, which keeps the grade apart from types such as pu'er where the word is borrowed; and it says why people care in plain, unhyped words with no em-dashes.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:caravan-story",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "caravan-story",
+    "label": "168 days to Beijing",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [
+      {
+        "original": "马锅头",
+        "pinyin": "mǎguōtóu",
+        "gloss": "caravan leader"
+      }
+    ],
+    "rev": 1,
+    "scope": "The caravan of 2005; other reports count 120 horses.",
+    "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p25"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The caravan of 2005; other reports count 120 horses.",
+        "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-D90F63012E4311BBAF78CD1D",
+          "EVIDENCE-58F78D251726C3B6A80E20EA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:name-history",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "name-history",
+    "label": "Simao that became Pu'er",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [
+      {
+        "original": "思茅",
+        "pinyin": "Simao",
+        "gloss": "the city's former name"
+      },
+      {
+        "original": "宁洱",
+        "pinyin": "Ning'er",
+        "gloss": "present name of the old Pu'er county"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of the tea name and the 2007 renaming",
+    "text": "The old town of Pu'er gave the tea its name because, under the Ming and Qing, it was where tea from south west Yunnan gathered to be sent on. The Qing made it the seat of a prefecture in 1729. In modern times the region was known as Simao, and in 2007 the city took back the name Pu'er. The old Pu'er county became Ning'er, and Simao stayed on as the name of the central district. Older books and labels may say Simao.",
+    "sourceIds": [
+      "zhwiki-puer-city-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of the tea name and the 2007 renaming",
+        "text": "The old town of Pu'er gave the tea its name because, under the Ming and Qing, it was where tea from south west Yunnan gathered to be sent on. The Qing made it the seat of a prefecture in 1729. In modern times the region was known as Simao, and in 2007 the city took back the name Pu'er. The old Pu'er county became Ning'er, and Simao stayed on as the name of the central district. Older books and labels may say Simao.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tea name, 1729 and 2007 read in the city article",
+        "evidenceIds": [
+          "EVIDENCE-0B04F6F025EF07DA42472886"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:name-on-a-label",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "name-on-a-label",
+    "label": "The city is not the tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Difference between the tea type and the place",
+    "text": "Pu'er on a label usually names a kind of tea and says nothing about this city. The tea called pu'er is also made in Xishuangbanna and Lincang, and for much of the early trade most of it is said to have been grown in Xishuangbanna. A tea from Pu'er City is one from this prefecture, and a county or mountain name narrows it further.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p11"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Difference between the tea type and the place",
+        "text": "Pu'er on a label usually names a kind of tea and says nothing about this city. The tea called pu'er is also made in Xishuangbanna and Lincang, and for much of the early trade most of it is said to have been grown in Xishuangbanna. A tea from Pu'er City is one from this prefecture, and a county or mountain name narrows it further.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine pages opened; first line is common knowledge",
+        "evidenceIds": [
+          "EVIDENCE-895E095C1C10E1F31A94F1CE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:old-trees-why",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "old-trees-why",
+    "label": "Why its old trees matter to geneticists",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetics of sampled ancient trees from the Pu'er area",
+    "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+    "sourceIds": [
+      "li-ancient-tea-trees-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of sampled ancient trees from the Pu'er area",
+        "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; diversity 0.673 against 0.625 and 0.617",
+        "evidenceIds": [
+          "EVIDENCE-163E5CEA69F86B994DF9034C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "pu-er-city-yunnan:where-it-is",
     "pageId": "pu-er-city-yunnan",
     "sectionKey": "where-it-is",
@@ -490,472 +966,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-ED0D984AD5911EDC6EF07FBA",
           "EVIDENCE-043F0ACC29844DFF2A562A8A",
           "EVIDENCE-3189A43612190A5F04F77ABD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-dan:aroma",
-    "pageId": "qi-dan",
-    "sectionKey": "aroma",
-    "label": "Flowers and fruit in the roast",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One comparison of finished teas",
-        "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
-        "evidenceIds": [
-          "EVIDENCE-D34E1BFAEF4C615B3311C954"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-dan:definition",
-    "pageId": "qi-dan",
-    "sectionKey": "definition",
-    "label": "A bush that comes up red",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "rare red"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the spring shoots look, and its tie to Da Hong Pao",
-    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the spring shoots look, and its tie to Da Hong Pao",
-        "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-dan:story",
-    "pageId": "qi-dan",
-    "sectionKey": "story",
-    "label": "The stand-in for Da Hong Pao",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "rare red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
-    "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
-        "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-lan:definition",
-    "pageId": "qi-lan",
-    "sectionKey": "definition",
-    "label": "A southern Fujian orchid",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [
-      {
-        "original": "奇兰",
-        "pinyin": "qilan",
-        "gloss": "wondrous orchid"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity, name and home",
-    "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "identity, name and home",
-        "text": "Qi Lan is an oolong cultivar of southern Fujian whose name joins a word for rare or wondrous to the word for orchid. Which plants it came from has not been established. It is counted among the named bushes of Anxi, where teas go by the plant they are picked from, and it is one of the three teas Pinghe county is known for.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Anxi and Pinghe both read; unknown parents stated once",
-        "evidenceIds": [
-          "EVIDENCE-2EAE3FB21295796071FC063C",
-          "EVIDENCE-14967F38B9853CDB813A3F86"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-lan:notice",
-    "pageId": "qi-lan",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-qilan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for a clean orchid smell and a mild, sweet, slightly nutty cup, cloth-rolled in Pinghe and made as rock oolong in Wuyi. Baiya or White Bud beside the name points to the Pinghe bush.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Taste words matched to the source",
-        "evidenceIds": [
-          "EVIDENCE-5668E06274F217EBEF845172",
-          "EVIDENCE-1A673FEAC6FDCC7EE2475550"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-lan:place-why",
-    "pageId": "qi-lan",
-    "sectionKey": "place-why",
-    "label": "The same bush, higher up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "environment effects on leaf chemistry and aroma",
-    "text": "A study in Minqing, Fujian, grew Qilan and five other oolong bushes at two heights and made each into tea. Tasters gave the high-grown Qilan the top floral score of 9, about two points above the low-grown, and found it a little sweeter. The leaf did not simply gain everything, though: its soluble sugars and flavonoids were lower up high. A second study grew Qilan at Wuyishan and on Hainan and reported the southern leaf larger and richer in polyphenols, caffeine and amino acids, with a different balance of aromas. Both are single trials, but they show how much place can change one plant.",
-    "sourceIds": [
-      "plants-altitude-2025",
-      "qilan-wuyi-hainan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "environment effects on leaf chemistry and aroma",
-        "text": "A study in Minqing, Fujian, grew Qilan and five other oolong bushes at two heights and made each into tea. Tasters gave the high-grown Qilan the top floral score of 9, about two points above the low-grown, and found it a little sweeter. The leaf did not simply gain everything, though: its soluble sugars and flavonoids were lower up high. A second study grew Qilan at Wuyishan and on Hainan and reported the southern leaf larger and richer in polyphenols, caffeine and amino acids, with a different balance of aromas. Both are single trials, but they show how much place can change one plant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Scores and leaf chemistry matched in both studies; source title corrected",
-        "evidenceIds": [
-          "EVIDENCE-8A5BC0FAB81ACFB178E02BF7",
-          "EVIDENCE-26ECE9E8DB86DAE33F523066"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-lan:travels",
-    "pageId": "qi-lan",
-    "sectionKey": "travels",
-    "label": "Up into Wuyi and south to Hainan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "spread and other uses",
-    "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
-    "sourceIds": [
-      "qilan-wuyi-hainan-2026",
-      "wikipedia-qilan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "spread and other uses",
-        "text": "Qi Lan has since moved well away from home. In the Wuyi Mountains it is made as rock oolong, a mild cup with a sweet, nutty smell. It is also grown on Hainan island, far to the south, where one study made it into red tea. Qi Lan on a label therefore does not say by itself where the leaf grew or how it was made, and the origin is worth reading beside the name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Wuyi and Hainan growing read",
-        "evidenceIds": [
-          "EVIDENCE-1A673FEAC6FDCC7EE2475550",
-          "EVIDENCE-391299CAD7A11D767216AB34"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-lan:white-bud",
-    "pageId": "qi-lan",
-    "sectionKey": "white-bud",
-    "label": "The white-budded Pinghe one",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-lan"
-    },
-    "terms": [
-      {
-        "original": "白芽奇兰",
-        "pinyin": "baiya qilan",
-        "gloss": "white-bud wondrous orchid"
-      },
-      {
-        "original": "做青",
-        "pinyin": "zuoqing",
-        "gloss": "shaking and resting the leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Baiya Qilan and its making",
-    "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "minnan-varieties-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Baiya Qilan and its making",
-        "text": "The most fully described form is Baiya Qilan, White Bud Qilan, named for its pale green buds and grown around Pinghe. It is made as a rolled oolong: withered, shaken, fired, rolled, kneaded in cloth and roasted, with the shaking and roast adjusted to keep its fresh floral smell. Among five southern Fujian oolongs compared in one study, it stood out for a lasting orchid scent.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Process read; roast wording corrected to adjusted",
-        "evidenceIds": [
-          "EVIDENCE-68EFCF3C65E760851B50248B",
-          "EVIDENCE-77894DDDF8E9F15B931F6FCC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:aroma-why",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "aroma-why",
-    "label": "What makes the Keemun scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "祁门香",
-        "pinyin": "Qimen xiang",
-        "gloss": "Qimen aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "key aroma compounds in Keemun made from Qimen leaf",
-    "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
-    "sourceIds": [
-      "keemun-drying-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "key aroma compounds in Keemun made from Qimen leaf",
-        "text": "Keemun's scent has a name of its own, Qimen aroma, and no single molecule owns it. A 2026 study made Keemun from leaf of the Qimen bush and weighed each compound against the least a nose can detect. Six stood out. In the finished tea beta-ionone, a scent of violets, came first, at nearly 9,000 times its threshold. Linalool followed at about 3,100 times and geraniol at about 500, both flowery. Linalool and geraniol are partly stored in the leaf bound to sugars, without a smell, until enzymes and heat set them free. The honeyed phenylacetaldehyde rose while the tea dried, just as the tasters noticed more sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Rebuilt on an open study that used this bush; old version quoted a study nobody could open",
-        "evidenceIds": [
-          "EVIDENCE-53F5E39F4959842D8944979B",
-          "EVIDENCE-5CD750EDE1441CCF20FE4616",
-          "EVIDENCE-CEAA35BDF60EC5DF10AABB47",
-          "EVIDENCE-F04538DEF9AAA92714D7E7BD",
-          "EVIDENCE-AD29E0292A40A5A7D3C5ABD3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:definition",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "definition",
-    "label": "What the Qimen bush is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "祁门种",
-        "pinyin": "Qimen zhong",
-        "gloss": "Qimen variety"
-      },
-      {
-        "original": "槠叶种",
-        "pinyin": "zhu ye zhong",
-        "gloss": "zhu-leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "name and kind of plant",
-    "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "name and kind of plant",
-        "text": "Qimen Zhong, the Qimen variety, is the local tea bush of Qimen county in southern Anhui, the plant behind Keemun red tea. It is a population and not a clone. The bushes were raised from seed, so they share a home and a general character while each one differs a little. The type most often named within it is Zhuye Zhong, after a leaf likened to that of the zhu, an evergreen tree of the oak family, and the two names are often used for one another.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Magazine, DNA study of local landraces and two Chinese references agree; unopenable study dropped",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:notice",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "red tea from Qimen leaf, not one lot",
-    "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "red tea from Qimen leaf, not one lot",
-        "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut article read; agrees with the live Qimen page",
-        "evidenceIds": [
-          "EVIDENCE-14F190F02B8CFD508191661F",
-          "EVIDENCE-ECCA5518CD1AEA9C91B3C880"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-men-zhong:origin-history",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "origin-history",
-    "label": "Older than the red tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "安茶",
-        "pinyin": "An cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "what the bushes made before and after 1875",
-    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21",
-      "global-tea-hut-2017-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "what the bushes made before and after 1875",
-        "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut articles read in full; 1875 and 1984 are in them; recognition date dropped as unproven",
-        "evidenceIds": [
-          "EVIDENCE-66FB5FB60C3B1C56036B2EBB",
-          "EVIDENCE-84A0551769C30E15AB4678C6",
-          "EVIDENCE-BE6DDE8BA881D99A0FAA9891"
         ]
       }
     ],

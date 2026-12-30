@@ -3,6 +3,132 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tie-guan-yin:origin",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "origin",
+    "label": "Two first bushes",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "魏说",
+        "pinyin": "Wei shuo",
+        "gloss": "the Wei account"
+      },
+      {
+        "original": "王说",
+        "pinyin": "Wang shuo",
+        "gloss": "the Wang account"
+      }
+    ],
+    "rev": 2,
+    "scope": "The two claimed mother bushes",
+    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:parentage-why",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "parentage-why",
+    "label": "Known children, unknown parents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Recorded and DNA supported offspring",
+    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
+    "sourceIds": [
+      "kong-jinguanyin-2025",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:plant",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "plant",
+    "label": "Leaf and shoot",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits",
+    "text": "The leaf is thick and strong, and the purple flush on the young shoot comes from anthocyanin, the same kind of pigment that colours grapes. The two original bushes carry clearly more of it than Ben Shan, their close relative. The thickness matters when the tea is made. The leaf takes hard, repeated rolling in a cloth bag, where a more delicate leaf would be damaged, and this gives the oolong its tight balls.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-guan-yin:taiwan",
+    "pageId": "tie-guan-yin",
+    "sectionKey": "taiwan",
+    "label": "The bush and the name in Taiwan",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "张迺妙",
+        "pinyin": "Zhang Naimiao",
+        "gloss": "the tea master credited with bringing the bush to Muzha"
+      },
+      {
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard stem red heart, a separate cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Muzha arrival and the Taiwanese use of the name",
+    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "wikipedia-zh-tieguanyin-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-luo-han:aroma",
+    "pageId": "tie-luo-han",
+    "sectionKey": "aroma",
+    "label": "Roast ahead of perfume",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tie-luo-han"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tie-luo-han:definition",
     "pageId": "tie-luo-han",
     "sectionKey": "definition",
@@ -831,140 +957,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wiki-wuyi-en",
       "wiki-xiaozhong-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:antique-cakes",
-    "pageId": "tongqinghao",
-    "sectionKey": "antique-cakes",
-    "label": "Antique cakes and the price of the name",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "standing of antique cakes",
-    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:bridge-story",
-    "pageId": "tongqinghao",
-    "sectionKey": "bridge-story",
-    "label": "The bridge that kept washing away",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永安桥",
-        "pinyin": "yǒng’ān qiáo",
-        "gloss": "the bridge of eternal peace"
-      },
-      {
-        "original": "承天桥",
-        "pinyin": "chéngtiān qiáo",
-        "gloss": "the bridge that holds up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "The three bridges over the Mozhe river.",
-    "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:cakes-history",
-    "pageId": "tongqinghao",
-    "sectionKey": "cakes-history",
-    "label": "Loose pressing, a white horse and two lions",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙马同庆",
-        "pinyin": "long ma tong qing",
-        "gloss": "dragon horse mark"
-      },
-      {
-        "original": "双狮旗图",
-        "pinyin": "shuang shi qi tu",
-        "gloss": "twin lions and flags mark"
-      },
-      {
-        "original": "刘葵光",
-        "pinyin": "Liu Kuiguang",
-        "gloss": "head of the house about 1920"
-      }
-    ],
-    "rev": 2,
-    "scope": "pressing, inner slips, bridge",
-    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongqinghao:old-and-new",
-    "pageId": "tongqinghao",
-    "sectionKey": "old-and-new",
-    "label": "The old house and the name today",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "end of private house, modern company",
-    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved"
   }

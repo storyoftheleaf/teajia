@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "jingmai-ancient-teagardens-jee-2023",
+    "publisher": "Journal of Ethnobiology and Ethnomedicine",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
+    "author": "",
+    "publishedDate": "2023-07-01",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
+  },
+  {
     "sourceId": "jingmai-bulang-dai-jee-2023",
     "publisher": "Journal of Ethnobiology and Ethnomedicine",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2025-01-12",
     "url": "https://m.163.com/dy/article/JLN8TKF30528W24I.html"
-  },
-  {
-    "sourceId": "netease-pingyang-2022",
-    "publisher": "Mingbian, on NetEase",
-    "publisherRoleLabel": "News feature",
-    "title": "Pingyang Huang Tang: an old craft made new",
-    "author": "",
-    "publishedDate": "2022-05-30",
-    "url": "https://m.163.com/dy/article/H8KPO64N05149VHU.html"
   }
 ];

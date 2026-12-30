@@ -7,11 +7,21 @@ native_name: 安化
 parent: none
 leaf: dark
 visibility: public
+source_ids:
+  - peoples-daily-anhua-road-2021
 ---
 
 ## Where Anhua is {#where-it-is}
 
 Anhua is a mountain county in north-central Hunan, in the city of Yiyang. It lies on the middle stretch of the Zi river, at the northern foot of the Xuefeng mountains, and is the southernmost and westernmost county of Yiyang. Most of the land is hills and steep valleys, with streams running down to the river. It is a place where rice is hard to grow and tea does well.
+
+## The bridge the tea paid for {#bridge-story}
+
+The tea of Anhua left the mountains on horses, and the horse men were always in a hurry. At Xitan they had to cross a river. It rains a lot there. When the water was high they made the boatmen take them over anyway, and sometimes the boat turned over and people died.
+
+In 1878 the tea merchants asked people for money, and nine townships gave. They built a bridge of wood more than eighty metres long, with a roof over it, and not one nail in it. The names of the people who paid are cut into stones beside it.
+
+The horses are long gone, but the bridge is still in use, and in 2021 it still had its keeper. His name is Tao Yongguang, and his family have done it since his grandfather’s time. Mostly the work was boiling tea for anyone who came by. The little house where they gave it out is his shop now. [cite:peoples-daily-anhua-road-2021]
 
 ## Why people value Anhua {#why-people-value-it}
 

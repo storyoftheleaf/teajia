@@ -3,6 +3,40 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "gedeng-and-mangzhi:gedeng-story",
+    "pageId": "gedeng-and-mangzhi",
+    "sectionKey": "gedeng-story",
+    "label": "Gedeng: the mountain of the king tree",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "gedeng and mangzhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "king tea tree"
+      },
+      {
+        "original": "孔明山",
+        "pinyin": "kǒngmíng shān",
+        "gloss": "Kongming Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The king tree, told as local memory; its death and the pit seen through search only",
+    "text": "Gedeng is the smallest of the six mountains, and it had the most famous tree. The old records of the region say it stood taller than every tea tree around it, and that nobody picked until wine had been poured for it.\n\nPeople said Zhuge Liang had left it there. He was the great strategist of the Three Kingdoms, who marched south about 1,800 years ago, and tea growers here still honour him as the father of tea. The tree faced a mountain that carries his other name, Kongming.\n\nIn the Qing, they say, thousands of people came to the long grassy slope beside the tree. They bowed towards Kongming Mountain, poured wine, sang and danced. Whatever you sang from that ridge, the mountain sang back.\n\nThe tree died about a hundred years ago. What is left is the hole where it stood. People call it the king tree pit, and villagers still come and make offerings to it.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "sohu-gedeng-2018"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "gedeng-and-mangzhi:history-history",
     "pageId": "gedeng-and-mangzhi",
     "sectionKey": "history-history",
@@ -906,40 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "sohu-jianyang-white-wu-lin-2020",
       "sohu-zhangdun-small-white-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gong-mei:forgotten-story",
-    "pageId": "gong-mei",
-    "sectionKey": "forgotten-story",
-    "label": "The town that made most of it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "jianyang",
-        "fujian"
-      ],
-      "name_any": [
-        "gong mei",
-        "gongmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "漳墩",
-        "pinyin": "zhāngdūn",
-        "gloss": "Zhangdun"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1979 Jianyang sold more white tea abroad than ever before, and nearly eighty percent of it came from one town, Zhangdun. In the 1980s it was the only commune in the county that made ten thousand dan of tea. Then white tea became the thing to drink, and people talked about Fuding and Zhenghe. Zhangdun was so quiet about its own that it was nearly forgotten.",
-    "sourceIds": [
-      "sohu-zhangdun-revival-2023"
     ],
     "reviewState": "approved"
   }

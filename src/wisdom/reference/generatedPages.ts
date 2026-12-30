@@ -497,13 +497,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Anhua",
       "nativeName": "安化",
       "leaf": "dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "peoples-daily-anhua-road-2021"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Anhua is",
           "text": "Anhua is a mountain county in north-central Hunan, in the city of Yiyang. It lies on the middle stretch of the Zi river, at the northern foot of the Xuefeng mountains, and is the southernmost and westernmost county of Yiyang. Most of the land is hills and steep valleys, with streams running down to the river. It is a place where rice is hard to grow and tea does well.",
           "sourceIds": []
+        },
+        {
+          "key": "bridge-story",
+          "label": "The bridge the tea paid for",
+          "text": "The tea of Anhua left the mountains on horses, and the horse men were always in a hurry. At Xitan they had to cross a river. It rains a lot there. When the water was high they made the boatmen take them over anyway, and sometimes the boat turned over and people died.\n\nIn 1878 the tea merchants asked people for money, and nine townships gave. They built a bridge of wood more than eighty metres long, with a roof over it, and not one nail in it. The names of the people who paid are cut into stones beside it.\n\nThe horses are long gone, but the bridge is still in use, and in 2021 it still had its keeper. His name is Tao Yongguang, and his family have done it since his grandfather’s time. Mostly the work was boiling tea for anyone who came by. The little house where they gave it out is his shop now.",
+          "sourceIds": [
+            "peoples-daily-anhua-road-2021"
+          ]
         },
         {
           "key": "why-people-value-it",
@@ -535,13 +545,27 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "anhua"
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "netease-yang-kaizhi",
+        "peoples-daily-anhua-road-2021",
+        "thepaper-mao-letter-2019"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Anhua dark tea is",
           "text": "Anhua dark tea comes from Anhua County, a mountain county on the Zi river in north-central Hunan, under the city of Yiyang. Its name is a protected origin product in China, so it is tied to a defined place of making. Anhua is widely named as the main home of dark tea in China, and as a starting point of the old tea routes to the north-west.",
           "sourceIds": []
+        },
+        {
+          "key": "brother-in-law-story",
+          "label": "A letter from his brother-in-law",
+          "text": "Anhua dark tea gets better in storage, so it needs a good place to lie. One of the old wooden stores is still in use at a factory in Anhua. The man who rebuilt it in 1950 was Yang Kaizhi, and there is a story to how he came to be there.\n\nHis sister, Yang Kaihui, was the wife of Mao Zedong. In 1930 Mao’s enemies arrested her and killed her. She was twenty-nine. In 1949 Mao took power, and Yang wrote to him. Could he have a post in Beijing, or a better one at home?\n\nMao’s answer is dated 9 October, and it’s short. Stay in Hunan and wait for work that suits what you can do. Don’t have any big hopes, and don’t come to Beijing. Take whatever job the province gives you, and don’t make things hard for the government.\n\nBy the next year he was in Anhua, second in charge of the state tea company there, turning two old roofs into one so that the tea would stay dry.",
+          "sourceIds": [
+            "netease-yang-kaizhi",
+            "peoples-daily-anhua-road-2021",
+            "thepaper-mao-letter-2019"
+          ]
         },
         {
           "key": "family",
@@ -791,13 +815,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "安溪",
       "parentId": "fujian",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "sanlian-anxi-duck-2010"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Anxi is",
           "text": "Anxi is a county in southern Fujian, in the prefecture of Quanzhou, inland from the coast and north of Xiamen. It sits on the southern side of the Daiyun mountains. The county town lies in a low basin, and the land rises into hills and ridges all round it. Anxi is the home of Tieguanyin and one of the main oolong counties of China.",
           "sourceIds": []
+        },
+        {
+          "key": "duck-story",
+          "label": "The man called Mother Duck",
+          "text": "In the 1970s farmers in Anxi, the home of Tieguanyin, weren’t allowed to sell their own tea. All of it had to go to the state tea station, for a fixed price. Anyone who took tea to the city to sell was breaking the law.\n\nChen Shuangsuan did it anyway. He bought a few pounds from his neighbours on the quiet, wrapped it in cloth and tied it to his back. Wherever he walked, the smell went with him. He was caught twice and made to do three days’ work. But in the city that tea sold for ten times as much.\n\nThen the land was shared out, and he got some of his own. He took cuttings from an old bush behind the village. He asked the old farmers how to make tea, and he kept trying. The first was bitter. It took him about six years to get good.\n\nOne day a tea merchant from Guangdong came to the hills looking for a man called Mother Duck Suan. Nobody had heard of him. The merchant showed them a signature. It was Chen’s, and his handwriting was so bad that two of the characters looked like the ones for mother duck. He’s been called that ever since.\n\nHis was the first farming family in Anxi to sell a million yuan’s worth of tea.",
+          "sourceIds": [
+            "sanlian-anxi-duck-2010"
+          ]
         },
         {
           "key": "why-tea",
@@ -5831,7 +5865,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Guangdong",
       "nativeName": "广东",
       "leaf": "oolong-dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikisource-qingbai-leichao-105"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -5844,6 +5880,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Guangdong is known for",
           "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
           "sourceIds": []
+        },
+        {
+          "key": "beggar-story",
+          "label": "Half a teapot",
+          "text": "This story was printed in China about a hundred years ago. It’s set in Chaozhou, in the east of Guangdong, where people take their tea very seriously.\n\nA beggar stood in the doorway of a rich man’s house. I hear you have good tea, he said. Could I have a cup? The rich man laughed. What would a beggar know about tea?\n\nI used to be rich too, said the beggar. I drank it all away, on tea.\n\nSo the rich man poured him a cup. Good tea, said the beggar, but it’s a little thin. That’s because your pot is too new. He had one with him, an old dark one. He had been cold and he had been hungry, and he had never let go of it. They made the tea in it, and the rich man had never tasted anything like it. He wanted to buy the pot.\n\nI can’t sell you all of it, said the beggar. It’s worth three thousand pieces of silver. Give me half of that and we’ll share it. I’ll look after my family with the money, and I’ll come round and drink tea with you.\n\nAnd that’s what they did. He came every day, and the two of them sat there with the pot between them like old friends.",
+          "sourceIds": [
+            "wikisource-qingbai-leichao-105"
+          ]
         },
         {
           "key": "phoenix-dancong",
@@ -10842,13 +10886,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "鹿谷",
       "parentId": "nantou",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikipedia-zh-dong-ding"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Lugu is",
           "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
           "sourceIds": []
+        },
+        {
+          "key": "contest-story",
+          "label": "Four months’ pay for a pound of tea",
+          "text": "In Lugu, in the hills of central Taiwan, tea was once a poor living. In 1948 a tea expert named Wu Zhenduo came to have a look. The bushes were old and thin, and the farmers grew sweet potatoes between the rows, because they couldn’t live on the tea.\n\nHe helped them for years. In 1975 he went to Japan to see how the farmers there sold their tea together. When he came back, he and the farmers’ association in Lugu decided to run a contest. The farmers would bring in their tea, and judges would taste it and say which was best.\n\nThe first one was at the primary school, on 2 May 1976. In those days a pound or so of tea cost sixty to eighty Taiwan dollars. The price asked for the winning tea was five thousand. A junior office worker in the government earned that in four months.\n\nThe newspapers wrote about it, and Dong Ding, the tea from Lugu, was suddenly famous. The contest is still going.",
+          "sourceIds": [
+            "wikipedia-zh-dong-ding"
+          ]
         },
         {
           "key": "known-for",
@@ -12803,13 +12857,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "母树",
       "classOf": "any",
       "leaf": "oolong-dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "chinanews-last-mother-tree-2007"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What mother tree means",
           "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
           "sourceIds": []
+        },
+        {
+          "key": "museum-story",
+          "label": "The last twenty grams",
+          "text": "A mother tree is the first bush, the one all the others were taken from. The most famous ones grow on a ledge in a cliff in the Wuyi mountains. There are six of them, more than 350 years old, and they are the bushes the name Da Hong Pao comes from.\n\nOn 3 May 2005 they were picked for the last time. In May 2006 the city of Wuyishan decided to leave them alone. No more tea would be made from those six.\n\nTwenty grams of that last tea went to Beijing in October 2007. There was a ceremony for it by the old palace, and the National Museum took it in. It already had some old pu’er cakes from the palace, but this was the first tea of our own time it had ever kept.",
+          "sourceIds": [
+            "chinanews-last-mother-tree-2007"
+          ]
         },
         {
           "key": "where",
@@ -23130,6 +23194,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.chinanews.com.cn/cul/2014/11-28/6824443.shtml"
     },
     {
+      "sourceId": "chinanews-last-mother-tree-2007",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "The last tea of the Da Hong Pao mother trees goes to the National Museum",
+      "author": "",
+      "publishedDate": "2007-10-12",
+      "url": "https://www.chinanews.com.cn/cul/news/2007/10-12/1046894.shtml"
+    },
+    {
       "sourceId": "chinanews-li-mingshan-2023",
       "publisher": "China News Service",
       "publisherRoleLabel": "News report",
@@ -26208,6 +26281,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
     },
     {
+      "sourceId": "netease-yang-kaizhi",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "History article",
+      "title": "Yang Kaizhi and his sister’s children",
+      "author": "",
+      "publishedDate": "2026-09-06",
+      "url": "https://www.163.com/dy/article/L60QUR7F0556KBA0.html"
+    },
+    {
       "sourceId": "netease-yi-kyubo-2024",
       "publisher": "NetEase",
       "publisherRoleLabel": "Literary essay",
@@ -26440,6 +26522,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Si Xiong",
       "publishedDate": "2019-06-22",
       "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
+    },
+    {
+      "sourceId": "peoples-daily-anhua-road-2021",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "News report",
+      "title": "Looking for the tea horse road in the Xuefeng mountains",
+      "author": "",
+      "publishedDate": "2021-12-20",
+      "url": "https://paper.people.com.cn/hwbwap/html/2021-12/20/content_25894531.htm"
     },
     {
       "sourceId": "peoples-daily-anji-2013",
@@ -26836,6 +26927,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Sandasi et al.",
       "publishedDate": "2016",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
+    },
+    {
+      "sourceId": "sanlian-anxi-duck-2010",
+      "publisher": "Sanlian Life Week, on Sina",
+      "publisherRoleLabel": "Magazine report",
+      "title": "The secret of Anxi Tieguanyin, part one",
+      "author": "",
+      "publishedDate": "2010-05-07",
+      "url": "https://blog.sina.com.cn/s/blog_61409fb70100i4uh.html"
     },
     {
       "sourceId": "sanlian-tongmu-red-2014",
@@ -28204,6 +28304,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2024-08-04",
       "url": "https://m.thepaper.cn/newsDetail_forward_28305084"
+    },
+    {
+      "sourceId": "thepaper-mao-letter-2019",
+      "publisher": "Jiangxi Daily, on The Paper",
+      "publisherRoleLabel": "Letter, with notes",
+      "title": "Don’t have any big hopes: a letter of 9 October 1949",
+      "author": "",
+      "publishedDate": "2019-10-12",
+      "url": "https://www.thepaper.cn/newsDetail_forward_4662837"
     },
     {
       "sourceId": "thepaper-red-eight-zhong-2021",
@@ -29772,6 +29881,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA"
     },
     {
+      "sourceId": "wikipedia-zh-dong-ding",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Dong Ding oolong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%87%8D%E9%A0%82%E7%83%8F%E9%BE%8D%E8%8C%B6"
+    },
+    {
       "sourceId": "wikipedia-zh-dongding",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -30229,6 +30347,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikisource-qingbai-leichao-105",
+      "publisher": "Classified Anthology of Qing Anecdotes, on Chinese Wikisource",
+      "publisherRoleLabel": "Collected anecdotes",
+      "title": "A rich man who loved gongfu tea",
+      "author": "",
+      "publishedDate": "1916",
+      "url": "https://zh.wikisource.org/zh-hant/%E6%B8%85%E7%A8%97%E9%A1%9E%E9%88%94/105"
     },
     {
       "sourceId": "wodui-menghai-enwiki",

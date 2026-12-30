@@ -5,6 +5,368 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yilan-county:rain-why",
+    "pageId": "yilan-county",
+    "sectionKey": "rain-why",
+    "label": "Why it rains so much",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蘭雨",
+        "pinyin": "lan yu",
+        "gloss": "Yilan rain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Orographic rain on the Lanyang plain",
+    "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Orographic rain on the Lanyang plain",
+        "text": "Yilan has been known for rain since old times, and an island proverb sets Hsinchu's wind beside Yilan's rain. The cause is the shape of the land. The plain lies like a dustpan, open to the sea and walled behind, so moist air driven in, above all by the winter northeast monsoon, has nowhere to go but up, where it cools and drops its water.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Proverb, dustpan shape and monsoon read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-48B1236B1B590360D66D9D06"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yilan-county:tea-and-district",
+    "pageId": "yilan-county",
+    "sectionKey": "tea-and-district",
+    "label": "Tea areas and their ties north",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "素馨茶",
+        "pinyin": "su xin cha",
+        "gloss": "Suxin tea of Dongshan"
+      },
+      {
+        "original": "玉蘭茶",
+        "pinyin": "yu lan cha",
+        "gloss": "Yulan tea of Datong"
+      },
+      {
+        "original": "冬山",
+        "pinyin": "dong shan",
+        "gloss": "Dongshan township"
+      },
+      {
+        "original": "大同",
+        "pinyin": "da tong",
+        "gloss": "Datong township"
+      },
+      {
+        "original": "三星",
+        "pinyin": "san xing",
+        "gloss": "Sanxing township"
+      },
+      {
+        "original": "礁溪",
+        "pinyin": "jiao xi",
+        "gloss": "Jiaoxi township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yilan tea townships and history",
+    "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yilan tea townships and history",
+        "text": "The county's gardens are mostly in four townships: Dongshan, Datong, Sanxing and Jiaoxi. Dongshan's tea often goes by the name Suxin and Datong's mountain tea by the name Yulan. The county's ties run north over the hills: under Qing and Japanese rule Yilan was counted in one tea district with Taipei, Taoyuan, Hsinchu and Miaoli.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: District cited and opened; townships agree in three independent places",
+        "evidenceIds": [
+          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yilan-county:where-it-is",
+    "pageId": "yilan-county",
+    "sectionKey": "where-it-is",
+    "label": "A plain ringed by mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yilan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yilan County geography",
+    "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+    "sourceIds": [
+      "wikipedia-zh-yilan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yilan County geography",
+        "text": "Yilan is in the northeast, over the hills from Taipei. Its heart is the Lanyang plain, closed by mountains on three sides and open to the Pacific on the fourth, with the Xueshan Range to the west. Tea grows around the edges, where the plain climbs into the hills.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Geography read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-08CFAA423FFE31872D095A36"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ying-xiang:definition",
+    "pageId": "ying-xiang",
+    "sectionKey": "definition",
+    "label": "Welcome fragrance",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [
+      {
+        "original": "迎香",
+        "pinyin": "ying xiang",
+        "gloss": "welcoming fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 20",
+    "text": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "TTES 20",
+        "text": "Ying Xiang, welcoming fragrance, is number 20 from Taiwan's tea research station. It belongs to the Chinese small leaf type, was bred for Baozhong and oolong, and has been a protected variety since 2004. Number 19 was released with it that year, and the two share a father.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 table and discussion opened",
+        "evidenceIds": [
+          "EVIDENCE-B3D29134F0B6EC28C6D63BEF",
+          "EVIDENCE-57D1B0CEA27F6CD92D921C6D",
+          "EVIDENCE-DD6F67F5F76BAA02404DEE34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ying-xiang:made-into",
+    "pageId": "ying-xiang",
+    "sectionKey": "made-into",
+    "label": "Baozhong and red oolong",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from TTES 20 in station samples",
+    "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
+    "sourceIds": [
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from TTES 20 in station samples",
+        "text": "Baozhong and oolong are what it was bred for, and it can go well beyond the light end. When station tea makers produced reference teas to the national standard for a 2026 study, they used number 20 for one of the three Wenshan Baozhong batches and for one of the three red oolongs, a far more oxidised style.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hung 2026 sample table opened",
+        "evidenceIds": [
+          "EVIDENCE-033114B73EF5885E279EA894",
+          "EVIDENCE-697D30BDB77AAE9BB26D2244"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ying-xiang:parentage",
+    "pageId": "ying-xiang",
+    "sectionKey": "parentage",
+    "label": "Its family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ying-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The pedigree of TTES 20",
+    "text": "The father is Qing Xin, the island's main oolong bush. The mother is a breeding line of the station, number 2022, itself a cross of Da Ye Oolong with a plant chosen from Hankou stock. Every name in that family is a Chinese small leaf tea, with no Assam in it. A 2014 comparison of Taiwan's teas grouped Ying Xiang with Da Ye Oolong and that bush's other descendants, on a different branch from its father.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The pedigree of TTES 20",
+        "text": "The father is Qing Xin, the island's main oolong bush. The mother is a breeding line of the station, number 2022, itself a cross of Da Ye Oolong with a plant chosen from Hankou stock. Every name in that family is a Chinese small leaf tea, with no Assam in it. A 2014 comparison of Taiwan's teas grouped Ying Xiang with Da Ye Oolong and that bush's other descendants, on a different branch from its father.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2014 Table 1, note and cluster text opened",
+        "evidenceIds": [
+          "EVIDENCE-7E582B6449FD7E3FB4A0AC75",
+          "EVIDENCE-35B4E00B13106C7F846D9956",
+          "EVIDENCE-D51883CF143B81A0695CB5D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yingde-red:definition",
+    "pageId": "yingde-red",
+    "sectionKey": "definition",
+    "label": "What Yingde red is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong"
+      ],
+      "name_any": [
+        "yingde",
+        "yinghong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "英德红茶",
+        "pinyin": "yīngdé hóngchá",
+        "gloss": "Yingde red tea"
+      },
+      {
+        "original": "英红九号",
+        "pinyin": "yīnghóng jiǔhào",
+        "gloss": "Yinghong No. 9"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
+    "sourceIds": [
+      "paper-yinghong-jinhao",
+      "xinhua-yingde-red-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-227238831B444C1E2D10A00C",
+          "EVIDENCE-F764D82B08E39F22A406536D",
+          "EVIDENCE-B56DE9BF215AFF41FCFFFD13"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yingde-red:history",
+    "pageId": "yingde-red",
+    "sectionKey": "history",
+    "label": "A tea that people starting again made their own",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong"
+      ],
+      "name_any": [
+        "yingde",
+        "yinghong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
+    "sourceIds": [
+      "chinanews-li-mingshan-2023",
+      "nanfang-yinghong-2013",
+      "paper-yinghong-jinhao"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
+        "evidenceIds": [
+          "EVIDENCE-CC0299EE257F7113DD1416FA",
+          "EVIDENCE-FFAE86262B524FAAFA7D1C75",
+          "EVIDENCE-A264147BDEBA4C14CCB42BDA",
+          "EVIDENCE-D9D39F58C81FE467E80000D7",
+          "EVIDENCE-4CED26D2578DE0F761DAD426",
+          "EVIDENCE-8FA9C7E72D423DE0BB0F3E4F",
+          "EVIDENCE-6B57AEA32ED613C59CB88404"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yiwu-da-ye-zhong:definition",
     "pageId": "yiwu-da-ye-zhong",
     "sectionKey": "definition",
@@ -573,398 +935,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-E6C5D337AFA22CF02348D03D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongchun-fo-shou:tiger-alley-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "tiger-alley-story",
-    "label": "Tiger Alley",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "虎巷",
-        "pinyin": "hǔ xiàng",
-        "gloss": "Tiger Alley"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Yongchun is a place people leave. Its people and their descendants abroad, in Hong Kong and in Taiwan come to 1.2 million, far more than live in the county, and most of them are in Southeast Asia.\n\nIn 1917, or 1919 by another account, a few of them who lived in Malaya started a tea company back home. Their land was at Huxiang, Tiger Alley, a crack between two rocks as narrow as a lane, where somebody once saw a tiger jump across. An old grower from Anxi gave them fifteen Fo Shou bushes to start with.\n\nThe tea went back out to Southeast Asia and became the taste of home. The gardens were let go in the 1980s and grew wild for twenty years. But old people overseas still ask for it by name, Tiger Alley Fo Shou.\n\nA tea seller from Yongchun with a shop in Kuala Lumpur tells of a customer who moved to Vietnam with his whole family. Once a year he got on a plane to Kuala Lumpur, bought a few pounds of Fo Shou and flew back.",
-    "sourceIds": [
-      "sina-tiger-alley-2009",
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Yongchun is a place people leave. Its people and their descendants abroad, in Hong Kong and in Taiwan come to 1.2 million, far more than live in the county, and most of them are in Southeast Asia.\n\nIn 1917, or 1919 by another account, a few of them who lived in Malaya started a tea company back home. Their land was at Huxiang, Tiger Alley, a crack between two rocks as narrow as a lane, where somebody once saw a tiger jump across. An old grower from Anxi gave them fifteen Fo Shou bushes to start with.\n\nThe tea went back out to Southeast Asia and became the taste of home. The gardens were let go in the 1980s and grew wild for twenty years. But old people overseas still ask for it by name, Tiger Alley Fo Shou.\n\nA tea seller from Yongchun with a shop in Kuala Lumpur tells of a customer who moved to Vietnam with his whole family. Once a year he got on a plane to Kuala Lumpur, bought a few pounds of Fo Shou and flew back.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E0AFE7AB68B3E467B962A1A1",
-          "EVIDENCE-893BBC87ED34B1E07908DC29",
-          "EVIDENCE-BBC7E819362A459526C6169E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongde:genes-why",
-    "pageId": "yongde",
-    "sectionKey": "genes-why",
-    "label": "Why the genes do not stop at the county line",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang tea plants sampled in the study, Yongde among them",
-    "text": "For a 2022 study researchers read the genomes of 1,350 tea plants, most of them from the eight tea areas of Lincang and 187 from Yongde. They could sort Lincang tea into three groups, but those groups did not follow the county lines. Plants from the eight areas had crossed so much that the differences between one county and the next were too small to count. Tea sets seed mostly with pollen from another plant, and seed travels with people, so neighbouring gardens keep mixing. Yongde tea is better understood as a place and the hands that make it than as a separate breed of bush.",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lincang tea plants sampled in the study, Yongde among them",
-        "text": "For a 2022 study researchers read the genomes of 1,350 tea plants, most of them from the eight tea areas of Lincang and 187 from Yongde. They could sort Lincang tea into three groups, but those groups did not follow the county lines. Plants from the eight areas had crossed so much that the differences between one county and the next were too small to count. Tea sets seed mostly with pollen from another plant, and seed travels with people, so neighbouring gardens keep mixing. Yongde tea is better understood as a place and the hands that make it than as a separate breed of bush.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; 1,350 includes 115 controls from outside Lincang, now corrected",
-        "evidenceIds": [
-          "EVIDENCE-280FC54F9A5C3B1291090C9E",
-          "EVIDENCE-2AF679DC8C679EC58FB4B790"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongde:mangfei",
-    "pageId": "yongde",
-    "sectionKey": "mangfei",
-    "label": "Mangfei",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "忙肺",
-        "pinyin": "Mangfei",
-        "gloss": "the village name"
-      },
-      {
-        "original": "勐板",
-        "pinyin": "Mengban",
-        "gloss": "the township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mangfei village",
-    "text": "The village name met most from Yongde is Mangfei, in Mengban township. Its tea is a local large-leaf population grown from seed and known by the village's own name. Old trees stand there beside much newer planting, so a Mangfei label gives the place and the local leaf, and says nothing on its own about the age of the trees.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mangfei village",
-        "text": "The village name met most from Yongde is Mangfei, in Mengban township. Its tea is a local large-leaf population grown from seed and known by the village's own name. Old trees stand there beside much newer planting, so a Mangfei label gives the place and the local leaf, and says nothing on its own about the age of the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three places agree on village, township and local seed population; survey date cut",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongde:three-friends-story",
-    "pageId": "yongde",
-    "sectionKey": "three-friends-story",
-    "label": "Three friends sent away to die",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "忙肺",
-        "pinyin": "mángfèi",
-        "gloss": "Mangfei"
-      }
-    ],
-    "rev": 1,
-    "scope": "A local legend about the name Mangfei.",
-    "text": "Mangfei is the best known tea of Yongde. It is thick and strong, bitter and drying at first, and then the sweetness comes back. The two characters of its name read as busy and lung.\n\nThey tell a story about that. Three friends from Mengban had no work, so they went to Burma and got jobs growing hemp. The air there was dry and full of dust. After some years all three were coughing, and they came home with tuberculosis.\n\nPeople were afraid of catching it. The three were sent to live by themselves at the foot of Dajian hill. They knew they did not have long, and that made them calm. They cleared some land and planted it, and now and then they brought back wild tea from behind the hill and boiled it.\n\nThey didn't die. They got stronger, noticed it, and drank more of the tea. In time all three were well, and the village that grew up there was called the place where tea cured the lungs.\n\nThat is the legend. The name itself is Dai, and it has been explained as a ridge between river valleys, or as a village that dammed a stream to bring water in.",
-    "sourceIds": [
-      "sina-yongde-tasting",
-      "sohu-mangfei-name-2018",
-      "sohu-mangfei-village-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A local legend about the name Mangfei.",
-        "text": "Mangfei is the best known tea of Yongde. It is thick and strong, bitter and drying at first, and then the sweetness comes back. The two characters of its name read as busy and lung.\n\nThey tell a story about that. Three friends from Mengban had no work, so they went to Burma and got jobs growing hemp. The air there was dry and full of dust. After some years all three were coughing, and they came home with tuberculosis.\n\nPeople were afraid of catching it. The three were sent to live by themselves at the foot of Dajian hill. They knew they did not have long, and that made them calm. They cleared some land and planted it, and now and then they brought back wild tea from behind the hill and boiled it.\n\nThey didn't die. They got stronger, noticed it, and drank more of the tea. In time all three were well, and the village that grew up there was called the place where tea cured the lungs.\n\nThat is the legend. The name itself is Dai, and it has been explained as a ridge between river valleys, or as a village that dammed a stream to bring water in.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-4EE9546832DD3AC2B870E793",
-          "EVIDENCE-04D89729BD0478B33B596910",
-          "EVIDENCE-53BBDD38290776D9E579D19F",
-          "EVIDENCE-96DC8F9FA323D4900AE6E98D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongde:where-it-is",
-    "pageId": "yongde",
-    "sectionKey": "where-it-is",
-    "label": "Where Yongde is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永德",
-        "pinyin": "Yongde",
-        "gloss": "the county"
-      },
-      {
-        "original": "大雪山",
-        "pinyin": "Da Xue Shan",
-        "gloss": "big snow mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "county location",
-    "text": "Yongde is a county of Lincang, in western Yunnan. Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from.",
-    "sourceIds": [
-      "wikipedia-zh-yongde-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "county location",
-        "text": "Yongde is a county of Lincang, in western Yunnan. Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County line opened; mountain agrees with live Da Xue Shan page",
-        "evidenceIds": [
-          "EVIDENCE-AC7ABF9F13F07B717D8D657C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongde:wild-cousin",
-    "pageId": "yongde",
-    "sectionKey": "wild-cousin",
-    "label": "A wild cousin in the forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大理茶",
-        "pinyin": "Dali cha",
-        "gloss": "Dali tea, Camellia taliensis"
-      }
-    ],
-    "rev": 1,
-    "scope": "wild C. taliensis in Yongde",
-    "text": "Yongde's hills are home to Camellia taliensis, a wild relative of the tea plant, known in Chinese as Dali tea. A 2012 study of the species across its range sampled a population at Tanglishan in the county. It is a different species from the large-leaf bushes of the gardens, though the two can cross: a 2024 genetic study of old Yunnan tea trees found one in ten to be hybrids of the two. So a tea sold as wild may come from a different plant, and the word is worth a question.",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "liu-2012-taliensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "wild C. taliensis in Yongde",
-        "text": "Yongde's hills are home to Camellia taliensis, a wild relative of the tea plant, known in Chinese as Dali tea. A 2012 study of the species across its range sampled a population at Tanglishan in the county. It is a different species from the large-leaf bushes of the gardens, though the two can cross: a 2024 genetic study of old Yunnan tea trees found one in ten to be hybrids of the two. So a tea sold as wild may come from a different plant, and the word is worth a question.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Population table and 10 percent hybrid figure both opened",
-        "evidenceIds": [
-          "EVIDENCE-63ABA533C1B52ED794704F4B",
-          "EVIDENCE-FC37AE4FA88C14D3E059BB6F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongxi-huoqing:definition",
-    "pageId": "yongxi-huoqing",
-    "sectionKey": "definition",
-    "label": "Mouse droppings",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jing county",
-        "jingxian",
-        "yongxi",
-        "xuancheng",
-        "anhui"
-      ],
-      "name_any": [
-        "huo qing",
-        "huoqing",
-        "yongxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湧溪火青",
-        "pinyin": "yǒngxī huǒ qīng",
-        "gloss": "Yongxi Huo Qing"
-      },
-      {
-        "original": "老鼠屎",
-        "pinyin": "lǎoshǔ shǐ",
-        "gloss": "mouse droppings"
-      },
-      {
-        "original": "掰老鍋",
-        "pinyin": "bāi lǎo guō",
-        "gloss": "the long turning in the old pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "They’re tiny, hard, dark green beads. They ring when you drop them in a cup, and they sink. In hot water each one opens into two leaves and a bud, like an orchid. The cup is a bright apricot yellow, and it smells of orchids. People there call it lao shu shi, mouse droppings.\n\nIt takes about twenty hours. For twelve to fourteen of them, someone presses, pushes and rolls the leaf round a warm pan by hand. The growers have a line for it: work all day, then add the whole night, till your muscles ache and there’s nothing left in you.\n\nHuo qing looks as if it means fire green. That word huo used to be another one, xia, for this slow turning in the pan. In the dialect of Jing county they sound the same.",
-    "sourceIds": [
-      "sohu-huoqing-2025",
-      "sohu-jingxian-teas-2025",
-      "sohu-liu-kui-huoqing-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "They’re tiny, hard, dark green beads. They ring when you drop them in a cup, and they sink. In hot water each one opens into two leaves and a bud, like an orchid. The cup is a bright apricot yellow, and it smells of orchids. People there call it lao shu shi, mouse droppings.\n\nIt takes about twenty hours. For twelve to fourteen of them, someone presses, pushes and rolls the leaf round a warm pan by hand. The growers have a line for it: work all day, then add the whole night, till your muscles ache and there’s nothing left in you.\n\nHuo qing looks as if it means fire green. That word huo used to be another one, xia, for this slow turning in the pan. In the dialect of Jing county they sound the same.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-5DC7EF8AB6127A76871758A9",
-          "EVIDENCE-88FD108E2CCE71096B2FF11A",
-          "EVIDENCE-BF9AA6119D4554F35D66D38C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yongxi-huoqing:hill-story",
-    "pageId": "yongxi-huoqing",
-    "sectionKey": "hill-story",
-    "label": "The wrong hill",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jing county",
-        "jingxian",
-        "yongxi",
-        "xuancheng",
-        "anhui"
-      ],
-      "name_any": [
-        "huo qing",
-        "huoqing",
-        "yongxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "劉奎",
-        "pinyin": "liú kuí",
-        "gloss": "Liu Kui"
-      },
-      {
-        "original": "雲霧罩",
-        "pinyin": "yún wù zhào",
-        "gloss": "the cloud cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Liu Kui was called the man who couldn’t be killed. In the 1940s he led a band of guerrillas in the hills of southern Anhui. He was wounded several times, and each time the villagers nursed him.\n\nWhile he was up there he got a taste for their tea, and for one tea most of all. It grew wild halfway up a cliff in Yongxi, where there were monkeys and no path. People let themselves down on ropes to pick it. They called it Yun Wu Zhao, the cloud cover.\n\nAfter the war he was a general, and nearly every spring he bought some. He could tell the real one by looking. Once he asked the two people who made it to come and eat with him, poured them his own Maotai and stood up to drink to them. We’ve drunk with Commander Liu, they told everybody afterwards.\n\nIn 1979 he was in hospital in Shanghai and couldn’t go. Somebody bought him two packets, and his son brought him one. He got out of bed, made a cup and took a sip.\n\nThis isn’t the cloud cover, he said. It’s the wrong hill. Don’t try to fool me.\n\nThey looked into it. There had been only one packet of the real one to be had that year. The other was from the next hill.",
-    "sourceIds": [
-      "sohu-liu-kui-huoqing-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Liu Kui was called the man who couldn’t be killed. In the 1940s he led a band of guerrillas in the hills of southern Anhui. He was wounded several times, and each time the villagers nursed him.\n\nWhile he was up there he got a taste for their tea, and for one tea most of all. It grew wild halfway up a cliff in Yongxi, where there were monkeys and no path. People let themselves down on ropes to pick it. They called it Yun Wu Zhao, the cloud cover.\n\nAfter the war he was a general, and nearly every spring he bought some. He could tell the real one by looking. Once he asked the two people who made it to come and eat with him, poured them his own Maotai and stood up to drink to them. We’ve drunk with Commander Liu, they told everybody afterwards.\n\nIn 1979 he was in hospital in Shanghai and couldn’t go. Somebody bought him two packets, and his son brought him one. He got out of bed, made a cup and took a sip.\n\nThis isn’t the cloud cover, he said. It’s the wrong hill. Don’t try to fool me.\n\nThey looked into it. There had been only one packet of the real one to be had that year. The other was from the next hill.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-405927D61F57476091D2DFA8",
-          "EVIDENCE-167DC56B34F0E182D01A5DCB"
         ]
       }
     ],

@@ -3,6 +3,73 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "india:known-for",
+    "pageId": "india",
+    "sectionKey": "known-for",
+    "label": "Three names, three landscapes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Character of Assam, Darjeeling and Nilgiri",
+    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
+    "sourceIds": [
+      "wikipedia-history-tea-india",
+      "wikipedia-nilgiri-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:two-teas-why",
+    "pageId": "india",
+    "sectionKey": "two-teas-why",
+    "label": "Two teas domesticated apart",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA of sampled cultivated tea in China and India",
+    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
+    "sourceIds": [
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "india:where-it-is",
+    "pageId": "india",
+    "sectionKey": "where-it-is",
+    "label": "Where India's tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "india"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "States and regions that grow tea",
+    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
+    "sourceIds": [
+      "wikipedia-history-tea-india"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "insect-tea:definition",
     "pageId": "insect-tea",
     "sectionKey": "definition",
@@ -884,39 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
     "sourceIds": [
       "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:stone-lion-story",
-    "pageId": "jiangcheng",
-    "sectionKey": "stone-lion-story",
-    "label": "The stone lion on the hill",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮子梁",
-        "pinyin": "shīzi liáng",
-        "gloss": "Lion Ridge"
-      },
-      {
-        "original": "敬昌号",
-        "pinyin": "jìngchāng hào",
-        "gloss": "Jingchang"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two tea houses of Jiangcheng, from one local history.",
-    "text": "Old Jiangcheng cakes are famous for being soft. The tea from the Jingchang house is so fine in the mouth that it seems to melt.\n\nIn the 1920s this small border town was rich. Mule and ox trains filled the main street, and the tea went by boat down the Lixian river to Vietnam and on to Hong Kong. Li Yangyao sent out tea and brought back kerosene lamps, umbrellas, flashlights and gramophones. He had his house painted and carved by the best men in town.\n\nThen he and his son wanted to be the greatest family on the street. They had a lion cut from stone and set it on the ridge above the town, to press down everyone else. The ridge is still called Lion Ridge. Li died in 1931, his son a few years later, and the family sank. In the 1960s, when the ridge was dug away for a public hall, the lion's body came out of the ground. The head was gone.\n\nAnother house, Tongxingchang, went in about 1942. A servant was looking for something at night with a burning pine stick, and the tea caught. The back building was full of loose leaf, and it burned for three days. Eight folding iron chairs from Vietnam were all that came through.\n\nBy then the trade was over anyway. Japan had taken Indochina, the river road was cut, and the tea gardens went wild.",
-    "sourceIds": [
-      "sina-jiangcheng-houses-2014"
     ],
     "reviewState": "approved"
   }

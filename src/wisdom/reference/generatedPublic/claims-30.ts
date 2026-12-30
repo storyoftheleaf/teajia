@@ -3,6 +3,73 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "liubao-town:old-population",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population",
+    "label": "The original Liubao bush",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "原种六堡茶",
+        "pinyin": "yuánzhǒng Liùbǎo chá",
+        "gloss": "original Liubao tea plant"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qúntǐ zhǒng",
+        "gloss": "seed-grown population"
+      },
+      {
+        "original": "槠叶",
+        "pinyin": "zhūyè",
+        "gloss": "the Hunan bush some say it came from"
+      }
+    ],
+    "rev": 1,
+    "scope": "The native landrace and its disputed origin",
+    "text": "The town's own tea plant is a population raised from seed, not one plant copied. It is a bush with medium leaves that sprouts early and stands cold and drought well. Neighbouring bushes differ in leaf shape and colour, and red or purple leaves turn up more often in the mountain gardens of Siliu and Buyi. Some growers say the stock came from Hunan about two hundred years ago. Others point to local trees with trunks 30 to 40 cm thick and say tea is far older here.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p17",
+      "global-tea-hut-2017-12-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:old-population-why",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population-why",
+    "label": "A borrowed set of genes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "突肋茶",
+        "pinyin": "tūlèi chá",
+        "gloss": "Camellia costata"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of the Liubao tea population",
+    "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
+    "sourceIds": [
+      "yao-liupao-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "liubao-town:shanping-history",
     "pageId": "liubao-town",
     "sectionKey": "shanping-history",
@@ -841,6 +908,39 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "lugu:contest-story",
+    "pageId": "lugu",
+    "sectionKey": "contest-story",
+    "label": "Four months’ pay for a pound of tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凍頂",
+        "pinyin": "dòngdǐng",
+        "gloss": "Dong Ding"
+      },
+      {
+        "original": "吳振鐸",
+        "pinyin": "wú zhènduó",
+        "gloss": "Wu Zhenduo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In Lugu, in the hills of central Taiwan, tea was once a poor living. In 1948 a tea expert named Wu Zhenduo came to have a look. The bushes were old and thin, and the farmers grew sweet potatoes between the rows, because they couldn’t live on the tea.\n\nHe helped them for years. In 1975 he went to Japan to see how the farmers there sold their tea together. When he came back, he and the farmers’ association in Lugu decided to run a contest. The farmers would bring in their tea, and judges would taste it and say which was best.\n\nThe first one was at the primary school, on 2 May 1976. In those days a pound or so of tea cost sixty to eighty Taiwan dollars. The price asked for the winning tea was five thousand. A junior office worker in the government earned that in four months.\n\nThe newspapers wrote about it, and Dong Ding, the tea from Lugu, was suddenly famous. The contest is still going.",
+    "sourceIds": [
+      "wikipedia-zh-dong-ding"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lugu:dong-ding-and-dalunshan",
     "pageId": "lugu",
     "sectionKey": "dong-ding-and-dalunshan",
@@ -868,94 +968,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "Dong Ding mountain and the higher Lugu gardens such as Dalunshan; altitude figures differ by source",
     "text": "Dong Ding is a mountain in Lugu, and gardens on and around it are where the tea took its name. Dong Ding mountain itself is not high, with one local source putting it at about 750 metres. Altitude for Dong Ding tea is quoted very differently, from about 600 metres up past 1,000, because the name covers more than the one mountain. Some growers have moved to higher ground in the township, such as Dalunshan, where gardens are described at about 1,250 to 1,500 metres. One account gives declining soil fertility on the old slopes as the reason. A tea from those gardens is still a Lugu tea, but it grows higher and cooler than Dong Ding mountain itself.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:history",
-    "pageId": "lugu",
-    "sectionKey": "history",
-    "label": "How tea came to Lugu",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "林鳳池",
-        "pinyin": "Lín Fèngchí",
-        "gloss": "Lin Fengchi, the man credited with bringing the bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
-    "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:known-for",
-    "pageId": "lugu",
-    "sectionKey": "known-for",
-    "label": "Why people value Lugu tea",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂烏龍",
-        "pinyin": "Dòngdǐng wūlóng",
-        "gloss": "Dong Ding oolong"
-      }
-    ],
-    "rev": 2,
-    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
-    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:on-a-label",
-    "pageId": "lugu",
-    "sectionKey": "on-a-label",
-    "label": "Lugu on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂",
-        "pinyin": "Dòngdǐng",
-        "gloss": "Dong Ding; frozen peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the word Lugu on a tea record does and does not establish",
-    "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -3,6 +3,89 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "shui-jin-gui:definition",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "definition",
+    "label": "The Golden Water Turtle",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      },
+      {
+        "original": "磊石寺",
+        "pinyin": "Lěishí Sì",
+        "gloss": "Leishi temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi cultivar, the oolong made from it and its name",
+    "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "wikipedia-zh-shuijingui"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shui-jin-gui:leaf-why",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "leaf-why",
+    "label": "A lively leaf on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "可可碱",
+        "pinyin": "kěkě jiǎn",
+        "gloss": "theobromine"
+      },
+      {
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar as measured in one study",
+    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "shui-jin-gui:notice",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "shui-jin-gui:parentage-why",
     "pageId": "shui-jin-gui",
     "sectionKey": "parentage-why",
@@ -852,96 +935,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2014-09-p29"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "small-yellow-mark:definition",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "definition",
-    "label": "What the name means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "小黄印",
-        "pinyin": "xiao huang yin",
-        "gloss": "small yellow mark"
-      },
-      {
-        "original": "印级茶",
-        "pinyin": "yin ji cha",
-        "gloss": "mark grade tea, the colour named cakes"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "small-yellow-mark:faded-ink-story",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "faded-ink-story",
-    "label": "It used to be green",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "小黄印",
-        "pinyin": "xiǎo huáng yìn",
-        "gloss": "Small Yellow Mark"
-      }
-    ],
-    "rev": 1,
-    "scope": "One collector’s explanation of the name.",
-    "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
-    "sourceIds": [
-      "sina-small-yellow-mark-2013"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "small-yellow-mark:history",
-    "pageId": "small-yellow-mark",
-    "sectionKey": "history",
-    "label": "Between two eras",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "small-yellow-mark"
-    },
-    "terms": [
-      {
-        "original": "印级茶",
-        "pinyin": "yin ji cha",
-        "gloss": "mark grade tea, the colour named cakes"
-      },
-      {
-        "original": "七子饼茶",
-        "pinyin": "qi zi bing cha",
-        "gloss": "seven sons cake tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Era placement of Yellow Mark cakes",
-    "text": "Collectors split the state years in two. The Masterpiece Era is the 1950s and 1960s, the time of the Red Mark and Blue Mark round cakes. The Seven Sons Era opens in 1972, when a new export company took charge. Era names like these were mostly coined by writers in the 1990s. Yellow Mark cakes belong to the second: one published example is dated to the middle or late 1970s. No record from the factory fixes the first or last year of the Small Yellow Mark.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2014-09-p49"
     ],
     "reviewState": "approved"
   }

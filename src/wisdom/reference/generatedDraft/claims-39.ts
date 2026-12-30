@@ -5,6 +5,250 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "kamairicha:oura-story",
+    "pageId": "kamairicha",
+    "sectionKey": "oura-story",
+    "label": "The oil seller’s daughter",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan",
+        "kagoshima prefecture"
+      ],
+      "name_any": [
+        "kamairi",
+        "kamairicha",
+        "ureshino",
+        "pan fired",
+        "pan-fired"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大浦慶",
+        "pinyin": "ōura kei",
+        "gloss": "Oura Kei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
+    "sourceIds": [
+      "sohu-oura-kei-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-257A21C7E21375A317E23ABA",
+          "EVIDENCE-7A13A9BC1DE4BDF86F1F0BA4",
+          "EVIDENCE-DAE3A1547754521AE8166E95"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:chloroplast-why",
+    "pageId": "kanayamidori",
+    "sectionKey": "chloroplast-why",
+    "label": "A test of which parent gives what",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Maternal inheritance of chloroplast DNA",
+    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Maternal inheritance of chloroplast DNA",
+        "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read: six cultivars, 61 progeny; seven maternities in the 2021 text",
+        "evidenceIds": [
+          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
+          "EVIDENCE-D2FE9FA1421C19B6D2388C55"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:definition",
+    "pageId": "kanayamidori",
+    "sectionKey": "definition",
+    "label": "What Kanayamidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "かなやみどり",
+        "pinyin": "Kanayamidori",
+        "gloss": "Kanaya green"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and season",
+    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, breeding, parents and season",
+        "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the study table; 1970 and cold resistance in the 1971 journal abstract",
+        "evidenceIds": [
+          "EVIDENCE-931E2B0721D188E937BEA9E9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:offspring",
+    "pageId": "kanayamidori",
+    "sectionKey": "offspring",
+    "label": "What it passed on",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "はるみどり",
+        "pinyin": "Harumidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Kanayamidori",
+    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars descended from Kanayamidori",
+        "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both biparental results named in the study text; Koshun cross also in its breeding abstract",
+        "evidenceIds": [
+          "EVIDENCE-85FF15FD617825F2FA63240D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kang-brick:definition",
+    "pageId": "kang-brick",
+    "sectionKey": "definition",
+    "label": "What a Kang brick is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "康砖",
+        "pinyin": "kang zhuan",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hong tai",
+        "gloss": "reddish stem, literally red moss"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named brick within Sichuan border tea.",
+    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+    "sourceIds": [
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named brick within Sichuan border tea.",
+        "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three sources opened; leaf and stem balance agrees with the live Sichuan page and the standards table",
+        "evidenceIds": [
+          "EVIDENCE-BBF6B31F3A1D9FD22692228C",
+          "EVIDENCE-DE04DC045DF97EA931BACDD3",
+          "EVIDENCE-243683B0C2FF0D9A5FA53495"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "kang-brick:old-leaf-why",
     "pageId": "kang-brick",
     "sectionKey": "old-leaf-why",
@@ -687,258 +931,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-coin-tea:definition",
-    "pageId": "korean-coin-tea",
-    "sectionKey": "definition",
-    "label": "Tea you can string like coins",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "korea",
-        "south korea"
-      ],
-      "name_any": [
-        "doncha",
-        "cheongtaejeon",
-        "tteokcha",
-        "coin tea",
-        "ddokcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "靑苔錢",
-        "pinyin": "cheongtaejeon",
-        "gloss": "green moss coin"
-      },
-      {
-        "original": "錢茶",
-        "pinyin": "jeoncha",
-        "gloss": "money tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27",
-      "wikipedia-korean-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4E7C5D1CF91D0517DAD5FA3F",
-          "EVIDENCE-A574E0D0447DEE442471A756"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-coin-tea:wages-story",
-    "pageId": "korean-coin-tea",
-    "sectionKey": "wages-story",
-    "label": "Three months’ pay for a parcel of tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "korea",
-        "south korea"
-      ],
-      "name_any": [
-        "doncha",
-        "cheongtaejeon",
-        "tteokcha",
-        "coin tea",
-        "ddokcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "崔致遠",
-        "pinyin": "choe chiwon",
-        "gloss": "Choe Chiwon"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "More than a thousand years ago all tea in Korea came in cakes, and the best came from China.\n\nChoe Chiwon was a Korean who had been in China for many years. He worked in the office of a general in Yangzhou. One day a ship from home came in. He hadn’t seen his parents for eighteen years, and it was a long time since there had been anybody to carry a letter.\n\nHe wanted to send them tea and medicine, and he had no money. So he wrote to the general about his next three months’ pay. It’s a very elegant letter, and we still have it.",
-    "sourceIds": [
-      "liu-mingshan-korea-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "More than a thousand years ago all tea in Korea came in cakes, and the best came from China.\n\nChoe Chiwon was a Korean who had been in China for many years. He worked in the office of a general in Yangzhou. One day a ship from home came in. He hadn’t seen his parents for eighteen years, and it was a long time since there had been anybody to carry a letter.\n\nHe wanted to send them tea and medicine, and he had no money. So he wrote to the general about his next three months’ pay. It’s a very elegant letter, and we still have it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4215172E73AFB0AA8E39F88B",
-          "EVIDENCE-383C38DF1EF9BEA0E94160D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:definition",
-    "pageId": "korean-green-tea",
-    "sectionKey": "definition",
-    "label": "What Korean green tea is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-32AD3FB6F4E8A307B1193F30"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:forgotten",
-    "pageId": "korean-green-tea",
-    "sectionKey": "forgotten",
-    "label": "A tea a king did not know",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
-    "sourceIds": [
-      "wikipedia-korean-tea",
-      "wikipedia-korean-tea-ceremony"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-C642C951512A599EBAFB49F9",
-          "EVIDENCE-D93C9206CC91767B6310F0AB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:history",
-    "pageId": "korean-green-tea",
-    "sectionKey": "history",
-    "label": "The man who begged for tea in a poem",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-    "sourceIds": [
-      "wikipedia-cho-ui",
-      "wikipedia-chong-yagyong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-2346A02F7718E502EC4A9AFA",
-          "EVIDENCE-F79DDA9ADA2A249A9A50D822"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,410 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "zhenghe:known-for",
+    "pageId": "zhenghe",
+    "sectionKey": "known-for",
+    "label": "What Zhenghe is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "政和大白茶",
+        "pinyin": "Zhènghé Dàbáichá",
+        "gloss": "Zhenghe Da Bai (Zhenghe big white tea)"
+      },
+      {
+        "original": "铁山",
+        "pinyin": "Tiěshān",
+        "gloss": "Tieshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
+    "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Zhenghe as a white tea county and its Zhenghe Da Bai bush. Not a claim about every tea labelled Zhenghe.",
+        "text": "Zhenghe is one of the two main homes of white tea, with Fuding. It grows its own bush, Zhenghe Da Bai, a large-leaf variety with plump, downy buds. It buds later than the Fuding bushes and is usually described as the darker, taller-growing one. It is used for Silver Needle and White Peony, and it also makes black tea and a scented green tea. The bush is tied to Tieshan, where it is said to have been found in the late nineteenth century, and it is now planted well beyond the county.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe:where-it-is",
+    "pageId": "zhenghe",
+    "sectionKey": "where-it-is",
+    "label": "Where Zhenghe is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "铁山",
+        "pinyin": "Tiěshān",
+        "gloss": "Tieshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
+    "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Zhenghe County in Nanping, northern Fujian: location and mountain setting. Altitude not stated.",
+        "text": "Zhenghe is a county in the city of Nanping, in the north of Fujian. It is an inland mountain county, set back from the coast and covered in forest, with mist, cooler air and wider swings between day and night than the coastal tea hills. The trade points to that mountain setting when it explains why Zhenghe tea tastes the way it does. Altitude is quoted differently from place to place, so no single figure is given here. Tieshan is the township most often named in its tea story.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe:zhenghe-and-fuding",
+    "pageId": "zhenghe",
+    "sectionKey": "zhenghe-and-fuding",
+    "label": "Zhenghe and Fuding",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和",
+        "pinyin": "Zhènghé",
+        "gloss": "Zhenghe"
+      },
+      {
+        "original": "福鼎",
+        "pinyin": "Fúdǐng",
+        "gloss": "Fuding"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
+    "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trade's general contrast between Zhenghe and Fuding white tea. A guide, not a rule for a single tea.",
+        "text": "The trade sets Zhenghe against Fuding. Fuding is called the lighter, fresher, more floral style, and Zhenghe the fuller, rounder and mellower one, with a thicker liquor. Because Zhenghe leaf comes later in a rainy season, much of it is withered indoors, and some makers pile it longer, which adds to the deeper cup. This is the trade's comparison of two places and not a rule. Gardens, picking, processing and storage change a cup more than the county name does, and a few sellers reject the contrast altogether.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhenghe:zhenghe-gongfu",
+    "pageId": "zhenghe",
+    "sectionKey": "zhenghe-gongfu",
+    "label": "Zhenghe Gongfu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhenghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "政和工夫",
+        "pinyin": "Zhènghé Gōngfū",
+        "gloss": "Zhenghe gongfu black tea"
+      },
+      {
+        "original": "闽红",
+        "pinyin": "Mǐnhóng",
+        "gloss": "Fujian black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
+    "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Zhenghe Gongfu black tea as a style from the county. Dates and export history not covered.",
+        "text": "Zhenghe also makes black tea. Zhenghe Gongfu is a Fujian gongfu black tea named for the county, and it is made from the same Da Bai bush as the white tea. It is counted among the classic Fujian black teas, alongside Bailin and Tanyang. It is described as a full, smooth, mellow cup with a sweet finish, and some sellers call it winey. The date it began and how widely it was exported are told differently from place to place and are not settled here.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:definition",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "definition",
+    "label": "What Zhengyan means",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "正岩",
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
+      },
+      {
+        "original": "半岩",
+        "pinyin": "bàn yán",
+        "gloss": "half rock"
+      },
+      {
+        "original": "洲茶",
+        "pinyin": "zhōu chá",
+        "gloss": "river flat tea"
+      },
+      {
+        "original": "外山",
+        "pinyin": "wài shān",
+        "gloss": "outer mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The meaning of the word",
+    "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p37",
+      "ye-rock-zones-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The meaning of the word",
+        "text": "Zheng yan, true rock, is the name for the rocky heart of the Wuyi scenic area and for the tea grown there, among cliffs, ravines and stream beds. It sets that ground apart from ban yan, the half rock ring around it, from the river flats, and from the hills outside. It is a word about where the bush stands, so it does not say which cultivar was picked or how the tea was roasted. The difference shows in the price: a 2024 study puts tea from the core at 5 to 10 times the price of half rock tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2024 study opened; superlative about price replaced by the figure",
+        "evidenceIds": [
+          "EVIDENCE-E6A1B672577057AAFA145A70",
+          "EVIDENCE-208C7DB32E87F955B15EF264"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:pits-and-gullies",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "pits-and-gullies",
+    "label": "Three pits and two streams",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三坑两涧",
+        "pinyin": "sān kēng liǎng jiàn",
+        "gloss": "three pits and two streams"
+      },
+      {
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
+      },
+      {
+        "original": "牛栏坑",
+        "pinyin": "Niúlán Kēng",
+        "gloss": "cattle pen ravine"
+      },
+      {
+        "original": "倒水坑",
+        "pinyin": "Dàoshuǐ Kēng",
+        "gloss": "pouring water ravine"
+      },
+      {
+        "original": "流香涧",
+        "pinyin": "Liúxiāng Jiàn",
+        "gloss": "flowing fragrance stream"
+      },
+      {
+        "original": "悟源涧",
+        "pinyin": "Wùyuán Jiàn",
+        "gloss": "awakening to the source stream"
+      },
+      {
+        "original": "竹窠",
+        "pinyin": "Zhú Kē",
+        "gloss": "bamboo hollow"
+      },
+      {
+        "original": "九龙窠",
+        "pinyin": "Jiǔlóng Kē",
+        "gloss": "Jiulongke, nine dragons hollow"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named sites inside the core",
+    "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p19",
+      "global-tea-hut-2019-09-p37"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named sites inside the core",
+        "text": "The names most often given for the heart of the core are the three pits and two streams. A keng is a narrow ravine, and a jian is a gully with a stream in it. The pits are Huiyuan Keng, Niulan Keng and Daoshui Keng, and the streams are Liuxiang Jian and Wuyuan Jian. Zhu Ke and Jiulongke are often named beside them, and the six old Da Hong Pao bushes stand at Jiulongke.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut geography article opened for the list; matches the live Wuyi page",
+        "evidenceIds": [
+          "EVIDENCE-F0BD2813971DE29078BEA6F6",
+          "EVIDENCE-F40F8BA54036CC821E047C68"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:same-hand-why",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "same-hand-why",
+    "label": "The same maker, four places",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "肉桂",
+        "pinyin": "ròu guì",
+        "gloss": "Rou Gui, cassia bark"
+      },
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "One study of two cultivars across four areas",
+    "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
+    "sourceIds": [
+      "zhang-wuyi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One study of two cultivars across four areas",
+        "text": "To separate the ground from the hand, a 2024 study had one tea maker work Rou Gui and Shui Xian leaf from four areas: the core, the half rock ring, high gardens at about 1,000 metres, and the outer hills. The tasting panel put the core teas first, then half rock, then the high gardens, then the outer hills. The core teas were also the thickest in the mouth. The study counted 680 aroma compounds, and what changed from place to place was mainly how much of each there was. In other words, the ground turned the volume up or down more than it added new notes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: one maker, order of areas and 680 compounds checked",
+        "evidenceIds": [
+          "EVIDENCE-E61D6DB65C1F1EA6B23BA4CE",
+          "EVIDENCE-98487BD272491308D522A212"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "zhengyan-area-wuyi:soil-why",
+    "pageId": "zhengyan-area-wuyi",
+    "sectionKey": "soil-why",
+    "label": "What the soil studies find",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "zhengyan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Soil and leaf chemistry by zone",
+    "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
+    "sourceIds": [
+      "jia-rhizosphere-2025",
+      "lin-elements-2026",
+      "ye-rock-zones-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Soil and leaf chemistry by zone",
+        "text": "Three recent studies compared the core, the half rock ring and the flats outside, and all of them found leaf of higher quality in the core. They do not agree on why. A 2024 study found more organic matter and potassium in core soil, and more nitrogen and phosphorus outside it. A 2025 study found nearly the reverse: the core had the most available nitrogen and phosphorus, and the outer zone the most organic matter. A 2026 study of 180 gardens pointed instead to how well the roots take up manganese, phosphorus and sulfur and move them to the leaf, and a test in water culture backed it, with phosphorus having the strongest effect. No single soil figure explains the core.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three opened; the disagreement is real and told once; wrong title of the 2025 paper corrected",
+        "evidenceIds": [
+          "EVIDENCE-94C252C1FBAC5E13F8113DA7",
+          "EVIDENCE-42F2B769BBEE78BF2F0D2F5C",
+          "EVIDENCE-F37E4AE7ACF35B845CC52FF2",
+          "EVIDENCE-93B65EE7F27B4FA175857C7B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "zhengyan-area-wuyi:the-ground",
     "pageId": "zhengyan-area-wuyi",
     "sectionKey": "the-ground",
@@ -570,387 +974,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-A7649D68E928E2824AAE3FC2",
           "EVIDENCE-2DA15C47C047A50388D83739"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhu-ye-qing:definition",
-    "pageId": "zhu-ye-qing",
-    "sectionKey": "definition",
-    "label": "All bud",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "emei",
-        "sichuan",
-        "leshan"
-      ],
-      "name_any": [
-        "zhu ye qing",
-        "zhuyeqing",
-        "bamboo leaf"
-      ]
-    },
-    "terms": [
-      {
-        "original": "竹葉青",
-        "pinyin": "zhú yè qīng",
-        "gloss": "green bamboo leaf"
-      },
-      {
-        "original": "峨眉山",
-        "pinyin": "éméi shān",
-        "gloss": "Mount Emei"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The name means green bamboo leaf, and it looks like one: flat, smooth, pointed at both ends. It’s nothing but buds, picked before Qingming on Mount Emei in Sichuan, from gardens between about 800 and 1,500 meters. Half a kilo takes something like 35,000 to 45,000. It tastes fresh and a little of chestnuts.\n\nIn a glass the buds stand on end, then go up and down. They’re dried so far that there’s air inside them, and it takes the water a while to get in.",
-    "sourceIds": [
-      "peoples-daily-zhu-ye-qing-2013",
-      "sohu-zhu-ye-qing-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The name means green bamboo leaf, and it looks like one: flat, smooth, pointed at both ends. It’s nothing but buds, picked before Qingming on Mount Emei in Sichuan, from gardens between about 800 and 1,500 meters. Half a kilo takes something like 35,000 to 45,000. It tastes fresh and a little of chestnuts.\n\nIn a glass the buds stand on end, then go up and down. They’re dried so far that there’s air inside them, and it takes the water a while to get in.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-AD9253C525F4C808EDC10E7A",
-          "EVIDENCE-DFFEAD91B56A8A3D07890E18"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhu-ye-qing:name-story",
-    "pageId": "zhu-ye-qing",
-    "sectionKey": "name-story",
-    "label": "It hasn’t got a name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "emei",
-        "sichuan",
-        "leshan"
-      ],
-      "name_any": [
-        "zhu ye qing",
-        "zhuyeqing",
-        "bamboo leaf"
-      ]
-    },
-    "terms": [
-      {
-        "original": "陳毅",
-        "pinyin": "chén yì",
-        "gloss": "Chen Yi"
-      },
-      {
-        "original": "萬年寺",
-        "pinyin": "wànnián sì",
-        "gloss": "Wannian temple"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In April 1964 Chen Yi, one of the ten marshals of the army and then China’s foreign minister, was on his way through Sichuan. Halfway up Mount Emei he stopped to rest at the Wannian temple. An old monk brought him some of that spring’s tea.\n\nIt was good. Where is it from? he asked. From here, said the monk. We make it ourselves.\n\nWhat’s it called?\n\nIt hasn’t got a name, said the monk. Would you give it one?\n\nChen Yi had to be asked more than once. Then he looked at the leaf. It’s like a bamboo leaf, he said. Call it Zhu Ye Qing.\n\nThat’s how the tea company on the mountain tells it. After that the name was anybody’s, and all kinds of growers used it. In 1999 the trademark office gave it to that one company. The monks’ tea with no name now has a name that only one seller may use.",
-    "sourceIds": [
-      "peoples-daily-zhu-ye-qing-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In April 1964 Chen Yi, one of the ten marshals of the army and then China’s foreign minister, was on his way through Sichuan. Halfway up Mount Emei he stopped to rest at the Wannian temple. An old monk brought him some of that spring’s tea.\n\nIt was good. Where is it from? he asked. From here, said the monk. We make it ourselves.\n\nWhat’s it called?\n\nIt hasn’t got a name, said the monk. Would you give it one?\n\nChen Yi had to be asked more than once. Then he looked at the leaf. It’s like a bamboo leaf, he said. Call it Zhu Ye Qing.\n\nThat’s how the tea company on the mountain tells it. After that the name was anybody’s, and all kinds of growers used it. In 1999 the trademark office gave it to that one company. The monks’ tea with no name now has a name that only one seller may use.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-2D0F173D39F588095F2D4014",
-          "EVIDENCE-E0778D4898EDBC43DE761D0A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:definition",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "definition",
-    "label": "What Zhuangyuan Hong is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuang yuan hong",
-        "gloss": "top scholar red"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi named bush, its name and its namesakes",
-    "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-12-p20",
-      "wikipedia-zh-zhuangyuanhong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi named bush, its name and its namesakes",
-        "text": "Zhuangyuan Hong is one of the lesser-known named bushes of Wuyi, the mingcong, and its leaf is made into rock oolong. A zhuangyuan was the scholar who came first in the imperial examinations. Hong, red, belongs to the bush’s name and does not make the tea a red tea. The same three words also name a Shaoxing rice wine and, in Taiwan, a firethorn shrub, so on their own they do not always mean tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four places list it as a Wuyi named bush; examination title and namesakes opened",
-        "evidenceIds": [
-          "EVIDENCE-D41F75398A7C099704C06ACE",
-          "EVIDENCE-716E0F238F460D971C65BE27",
-          "EVIDENCE-729FF756B9377C45C5899278"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhuangyuan-hong:name-why",
-    "pageId": "zhuangyuan-hong",
-    "sectionKey": "name-why",
-    "label": "Why one bush can have a name of its own",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zhuangyuan-hong"
-    },
-    "terms": [
-      {
-        "original": "名丛",
-        "pinyin": "ming cong",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Wuyi named bushes arise",
-    "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Wuyi named bushes arise",
-        "text": "Tea does not come true from seed. Every seedling is a fresh cross, so a hillside planted from seed is full of plants that differ in leaf, season and scent. Wuyi growers have long picked out single bushes that did unusually well, made their tea apart, and multiplied them by cuttings, which copy the parent plant. The name then stands for one line. Books from the Qing dynasty record more than 830 such names, and perhaps a couple of hundred are still alive today. Zhuangyuan Hong is one of them. Its parents are not known.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; count corrected to more than 830",
-        "evidenceIds": [
-          "EVIDENCE-2E9DB9BE4906CCCACB7087F0",
-          "EVIDENCE-38C4AA34BA8766258946DD91"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhudong:in-oriental-beauty",
-    "pageId": "zhudong",
-    "sectionKey": "in-oriental-beauty",
-    "label": "Zhudong and Oriental Beauty",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫烏龍",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong"
-      },
-      {
-        "original": "北埔",
-        "pinyin": "bei pu",
-        "gloss": "Beipu"
-      },
-      {
-        "original": "峨眉",
-        "pinyin": "e mei",
-        "gloss": "Emei"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oriental Beauty in Zhudong",
-    "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
-    "sourceIds": [
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oriental Beauty in Zhudong",
-        "text": "Zhudong is one of the Hsinchu townships that grow bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, and it is named with Beipu and Emei among the larger producers. Those two neighbours carry most of the fame. Zhudong on a label tells where the leaf grew; the insect, the summer and the maker decide the rest.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Township named in the opened Taiwan tea article",
-        "evidenceIds": [
-          "EVIDENCE-C8754396E1B9A1DDDA28EA3D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhudong:where-it-is",
-    "pageId": "zhudong",
-    "sectionKey": "where-it-is",
-    "label": "Where Zhudong is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "zhudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "樹杞林",
-        "pinyin": "shu qi lin",
-        "gloss": "old name of Zhudong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhudong Township geography and past",
-    "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
-    "sourceIds": [
-      "wikipedia-zh-zhudong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhudong Township geography and past",
-        "text": "Zhudong is a township in central Hsinchu County, on the south bank of the Touqian River, next to Beipu. Most of it is low ground and terraced hills under 300 metres, falling from the mountain edge in the southeast to the river plain. Its old name, Shuqilin, means the grove of a forest shrub, and it first made its living from camphor, later from timber and industry.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Position, height and camphor read in the township article",
-        "evidenceIds": [
-          "EVIDENCE-9BCFF77F65666139EB624632",
-          "EVIDENCE-F3D91B6FFAA0A01E71E14616"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhulan-scented:definition",
-    "pageId": "zhulan-scented",
-    "sectionKey": "definition",
-    "label": "The flower like a grain of millet",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "zhulan-scented"
-    },
-    "terms": [
-      {
-        "original": "珠蘭",
-        "pinyin": "zhūlán",
-        "gloss": "pearl orchid, Chloranthus spicatus"
-      },
-      {
-        "original": "香遠近聞無",
-        "pinyin": "xiāng yuǎn jìn wén wú",
-        "gloss": "you smell it from afar, and close up there is nothing"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Zhulan means pearl orchid, but it isn’t an orchid. It’s a small bush with leaves rather like a tea bush’s, and its flowers are yellow and no bigger than grains of millet, strung along a stalk like beads. Put your nose to it and there’s hardly anything. Stand back and you can smell it. The poet Yuan Mei noticed that in the 1700s.\n\nTea scented with it is mostly green tea from the hills around Huangshan in Anhui. The tiny flowers are left in, and in a glass they hang in the water like a bead curtain. It tastes fresh, with a light smell like orchids.",
-    "sourceIds": [
-      "cnr-voice-of-flowers-zhulan-2019",
-      "sohu-zhulan-huizhou-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Zhulan means pearl orchid, but it isn’t an orchid. It’s a small bush with leaves rather like a tea bush’s, and its flowers are yellow and no bigger than grains of millet, strung along a stalk like beads. Put your nose to it and there’s hardly anything. Stand back and you can smell it. The poet Yuan Mei noticed that in the 1700s.\n\nTea scented with it is mostly green tea from the hills around Huangshan in Anhui. The tiny flowers are left in, and in a glass they hang in the water like a bead curtain. It tastes fresh, with a light smell like orchids.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-DC64802DA23435359AA1C94A",
-          "EVIDENCE-7C32967B069D5CC82B776BD3",
-          "EVIDENCE-BFEEDD454EE9C6231D6DE0A4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhulan-scented:home-story",
-    "pageId": "zhulan-scented",
-    "sectionKey": "home-story",
-    "label": "What he brought home",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "zhulan-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People in She county say that the flower came to them in an official’s luggage. A man had a post in Fujian. He lost it, or he left it, and went home, and he took some zhulan bushes with him because they were pretty. For a while they were just something nice to have about the place. Then somebody tried them with tea.\n\nSome say he was a Mr. Xiao from the village of Lincun, and some say a Mr. Jiang. Most tellings put it in the 1700s or the 1800s. But the stone with the flower clerks on it was cut in 1754, and by then there was enough zhulan about to pick sixty thousand stalks a year, so the flower may well have come earlier than people remember.\n\nMost of the tea went to the north of China, and some of it as far as Mongolia and Russia.",
-    "sourceIds": [
-      "paper-huizhou-steles-2023",
-      "sohu-zhulan-huizhou-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People in She county say that the flower came to them in an official’s luggage. A man had a post in Fujian. He lost it, or he left it, and went home, and he took some zhulan bushes with him because they were pretty. For a while they were just something nice to have about the place. Then somebody tried them with tea.\n\nSome say he was a Mr. Xiao from the village of Lincun, and some say a Mr. Jiang. Most tellings put it in the 1700s or the 1800s. But the stone with the flower clerks on it was cut in 1754, and by then there was enough zhulan about to pick sixty thousand stalks a year, so the flower may well have come earlier than people remember.\n\nMost of the tea went to the north of China, and some of it as far as Mongolia and Russia.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-400A5B60C0DF79AB64A834EC",
-          "EVIDENCE-E197975BE736025E3B8D3EB7"
         ]
       }
     ],

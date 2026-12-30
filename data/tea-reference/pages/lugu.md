@@ -7,11 +7,23 @@ native_name: 鹿谷
 parent: nantou
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - wikipedia-zh-dong-ding
 ---
 
 ## Where Lugu is {#where-it-is}
 
 Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.
+
+## Four months’ pay for a pound of tea {#contest-story}
+
+In Lugu, in the hills of central Taiwan, tea was once a poor living. In 1948 a tea expert named Wu Zhenduo came to have a look. The bushes were old and thin, and the farmers grew sweet potatoes between the rows, because they couldn’t live on the tea. [cite:wikipedia-zh-dong-ding]
+
+He helped them for years. In 1975 he went to Japan to see how the farmers there sold their tea together. When he came back, he and the farmers’ association in Lugu decided to run a contest. The farmers would bring in their tea, and judges would taste it and say which was best.
+
+The first one was at the primary school, on 2 May 1976. In those days a pound or so of tea cost sixty to eighty Taiwan dollars. The price asked for the winning tea was five thousand. A junior office worker in the government earned that in four months.
+
+The newspapers wrote about it, and Dong Ding, the tea from Lugu, was suddenly famous. The contest is still going. [cite:wikipedia-zh-dong-ding]
 
 ## Why people value Lugu tea {#known-for}
 

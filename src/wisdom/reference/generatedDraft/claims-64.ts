@@ -5,6 +5,468 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "que-she:definition",
+    "pageId": "que-she",
+    "sectionKey": "definition",
+    "label": "What Que She is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "que-she"
+    },
+    "terms": [
+      {
+        "original": "雀舌",
+        "pinyin": "que she",
+        "gloss": "sparrow's tongue"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and kind of plant.",
+    "text": "Que She, Sparrow's Tongue, is a Wuyi bush for rock oolong, named for its small, narrow, pointed leaves. The same words are better known from green and yellow tea, where they describe a slim young bud of that shape. In Wuyi they name a plant, and the finished tea is a dark twisted oolong like its neighbours.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and kind of plant.",
+        "text": "Que She, Sparrow's Tongue, is a Wuyi bush for rock oolong, named for its small, narrow, pointed leaves. The same words are better known from green and yellow tea, where they describe a slim young bud of that shape. In Wuyi they name a plant, and the finished tea is a dark twisted oolong like its neighbours.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four independent trade places plus Chen 2018 listing the cultivar",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "que-she:leaf-why",
+    "pageId": "que-she",
+    "sectionKey": "leaf-why",
+    "label": "Small leaf, rich in theanine",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "que-she"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Fresh leaf in one 2018 study.",
+    "text": "A 2018 study measured fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. Que She was one of three that stood out for amino acids, beside Bai Ji Guan and Shui Jin Gui. It had 11.63 mg of theanine per gram, where Da Hong Pao had 2.61 and Bei Dou 0.8, and more glutamine than any other. Those are compounds tied to a brothy, savoury taste. It was also one of five bushes with almost none of the methylated catechin that Ban Tian Yao carries in quantity. So a child of Da Hong Pao, if that is what it is, can have a very different leaf from its parent.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf in one 2018 study.",
+        "text": "A 2018 study measured fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. Que She was one of three that stood out for amino acids, beside Bai Ji Guan and Shui Jin Gui. It had 11.63 mg of theanine per gram, where Da Hong Pao had 2.61 and Bei Dou 0.8, and more glutamine than any other. Those are compounds tied to a brothy, savoury taste. It was also one of five bushes with almost none of the methylated catechin that Ban Tian Yao carries in quantity. So a child of Da Hong Pao, if that is what it is, can have a very different leaf from its parent.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Chen 2018 text and Table 2 opened, figures checked",
+        "evidenceIds": [
+          "EVIDENCE-17C6BA5F51DA55E574F70741",
+          "EVIDENCE-4993FC829C3E3807E5A3F906",
+          "EVIDENCE-5A4175F635852734D05ACCC4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "que-she:parentage",
+    "pageId": "que-she",
+    "sectionKey": "parentage",
+    "label": "A child of the Red Robe",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "que-she"
+    },
+    "terms": [
+      {
+        "original": "九龙窠",
+        "pinyin": "jiu long ke",
+        "gloss": "the ravine of the Da Hong Pao mother bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Reported origin; not confirmed by DNA.",
+    "text": "By most accounts Que She was chosen in the early 1980s from seedlings of the first Da Hong Pao mother bush at Jiulongke. A tea seedling is a new plant with two parents, so this would make it a child of Da Hong Pao and not a copy, and no account names the father. Others call it a small leaved sport found among the bushes and carried on by cuttings. No DNA study has settled it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Reported origin; not confirmed by DNA.",
+        "text": "By most accounts Que She was chosen in the early 1980s from seedlings of the first Da Hong Pao mother bush at Jiulongke. A tea seedling is a new plant with two parents, so this would make it a child of Da Hong Pao and not a copy, and no account names the father. Others call it a small leaved sport found among the bushes and carried on by cuttings. No DNA study has settled it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three of five search places; told as an account, not as fact",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-oolong:common-impressions",
+    "pageId": "red-oolong",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_includes": [
+        "red",
+        "oolong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "People often notice ripe fruit and honey, a full, round, sweet cup, and a clear orange-red liquor.",
+    "sourceIds": [
+      "business-weekly-red-oolong",
+      "moa-red-oolong-2012"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "People often notice ripe fruit and honey, a full, round, sweet cup, and a clear orange-red liquor.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-2629946626F7147C51C87D3D",
+          "EVIDENCE-30FCA743B2D3B3EDDE21FA6D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-oolong:definition",
+    "pageId": "red-oolong",
+    "sectionKey": "definition",
+    "label": "What red oolong is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_includes": [
+        "red",
+        "oolong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紅烏龍",
+        "pinyin": "hóng wūlóng",
+        "gloss": "red oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red.",
+    "sourceIds": [
+      "moa-red-oolong-2012"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-17F68B0F138E38483309A505",
+          "EVIDENCE-3610DA244AB5E159E21282B3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-oolong:history",
+    "pageId": "red-oolong",
+    "sectionKey": "history",
+    "label": "A tea made to save a district",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_includes": [
+        "red",
+        "oolong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿野",
+        "pinyin": "lùyě",
+        "gloss": "Luye"
+      },
+      {
+        "original": "吳聲舜",
+        "pinyin": "wú shēngshùn",
+        "gloss": "Wu Shengshun"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
+    "sourceIds": [
+      "business-weekly-red-oolong",
+      "moa-red-oolong-2012"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-B7A9BE4664BADFA18DF57096",
+          "EVIDENCE-14C851A9F2CAA361C1C1E1A6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-oolong:patent",
+    "pageId": "red-oolong",
+    "sectionKey": "patent",
+    "label": "A claim from across the water",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_includes": [
+        "red",
+        "oolong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Twelve years after it was invented, farmers in Luye found that someone in China had applied for a patent on how to make it. Taiwan’s agriculture ministry prepared an objection.",
+    "sourceIds": [
+      "pts-red-oolong-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Twelve years after it was invented, farmers in Luye found that someone in China had applied for a patent on how to make it. Taiwan’s agriculture ministry prepared an objection.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-B5829C5D99EAB91F6CC46209"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-seal:definition",
+    "pageId": "red-seal",
+    "sectionKey": "definition",
+    "label": "What Red Seal means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "red-seal"
+    },
+    "terms": [
+      {
+        "original": "紅印圓茶",
+        "pinyin": "hong yin yuan cha",
+        "gloss": "red mark round cake"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin and meaning of the name",
+    "text": "Red Seal, also called Red Mark, is the name for an early round cake of raw pu'er sold by the state tea company. It comes from the wrapper, which is printed entirely in red, down to the character for tea at the centre of the ring. The name began as shorthand in the tea market and said nothing about which unit had made the tea. It is a collectors' name for a wrapper and its cakes, and it is not a grade of leaf.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43",
+      "wikipedia-zh-yinji"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin and meaning of the name",
+        "text": "Red Seal, also called Red Mark, is the name for an early round cake of raw pu'er sold by the state tea company. It comes from the wrapper, which is printed entirely in red, down to the character for tea at the centre of the ring. The name began as shorthand in the tea market and said nothing about which unit had made the tea. It is a collectors' name for a wrapper and its cakes, and it is not a grade of leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: red printing in two opened sources; shorthand origin quoted",
+        "evidenceIds": [
+          "EVIDENCE-66ADA85BEE934BB6C838451E",
+          "EVIDENCE-5E842CEF59D37EED2A0C8E74"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-seal:grade-a-story",
+    "pageId": "red-seal",
+    "sectionKey": "grade-a-story",
+    "label": "The words somebody cut out",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "red-seal"
+    },
+    "terms": [
+      {
+        "original": "甲级",
+        "pinyin": "jiǎjí",
+        "gloss": "Grade A"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Grade A wrappers, as Hong Kong tea house owners remembered them.",
+    "text": "The best Red Seal is packed with buds. It is thick and strong, with a scent of orchid. When it was new it was so harsh that Hong Kong drinkers didn't want it.\n\nTwo small words were printed on those wrappers, under the ring: Grade A. You would think that helped to sell them. But old Hong Kong tea house owners remember cakes where the seller had cut the two words out and pasted plain white paper over the hole. Perhaps the tea wouldn't sell, or it was going to a different buyer.\n\nThe patched cakes and the whole ones went into the same bamboo tubes. Today a case of twelve tubes may have ten or fifteen cakes with the words still there. It is the same tea inside, but those are the ones that cost the most, and their owners don't like to let them go.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Grade A wrappers, as Hong Kong tea house owners remembered them.",
+        "text": "The best Red Seal is packed with buds. It is thick and strong, with a scent of orchid. When it was new it was so harsh that Hong Kong drinkers didn't want it.\n\nTwo small words were printed on those wrappers, under the ring: Grade A. You would think that helped to sell them. But old Hong Kong tea house owners remember cakes where the seller had cut the two words out and pasted plain white paper over the hole. Perhaps the tea wouldn't sell, or it was going to a different buyer.\n\nThe patched cakes and the whole ones went into the same bamboo tubes. Today a case of twelve tubes may have ten or fifteen cakes with the words still there. It is the same tea inside, but those are the ones that cost the most, and their owners don't like to let them go.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-080C5A72F0BC7E02D6F0DA5F",
+          "EVIDENCE-C1CFE3998A378067A0712C25",
+          "EVIDENCE-8E00A9414AD7064DC467AC88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-seal:original-era",
+    "pageId": "red-seal",
+    "sectionKey": "original-era",
+    "label": "Which years",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "red-seal"
+    },
+    "terms": [
+      {
+        "original": "印级茶",
+        "pinyin": "yin ji cha",
+        "gloss": "seal or mark era teas"
+      }
+    ],
+    "rev": 1,
+    "scope": "dating of the original cakes and the dispute over it",
+    "text": "Writers do not agree on the dates. One line, resting on the memoirs of a founder of the Fohai factory, later Menghai Tea Factory, begins the cakes in the early 1940s. Another points out that the company name on the wrapper was used only from 1950, and puts them all in the 1950s. Chen Zhitong, who sets out both, places the last of them no later than 1958. Collectors file Red Seal in what they call the Masterpiece Era, the 1950s and 1960s, before the cakes known as Seven Sons.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "dating of the original cakes and the dispute over it",
+        "text": "Writers do not agree on the dates. One line, resting on the memoirs of a founder of the Fohai factory, later Menghai Tea Factory, begins the cakes in the early 1940s. Another points out that the company name on the wrapper was used only from 1950, and puts them all in the 1950s. Chen Zhitong, who sets out both, places the last of them no later than 1958. Collectors file Red Seal in what they call the Masterpiece Era, the 1950s and 1960s, before the cakes known as Seven Sons.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both datings and the 1958 limit opened",
+        "evidenceIds": [
+          "EVIDENCE-D5CA54D01149E37E381486A5",
+          "EVIDENCE-0BC86EE2AB2241323EB492C2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "red-seal:reading-the-name",
+    "pageId": "red-seal",
+    "sectionKey": "reading-the-name",
+    "label": "Red Seal on a label",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "red-seal"
+    },
+    "terms": [
+      {
+        "original": "无纸红印",
+        "pinyin": "wu zhi hong yin",
+        "gloss": "paperless red seal"
+      }
+    ],
+    "rev": 1,
+    "scope": "unwrapped cakes, limits of the name",
+    "text": "Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. The originals are scarce. The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p43",
+      "wikipedia-zh-yinji"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "unwrapped cakes, limits of the name",
+        "text": "Some original cakes no longer have a label at all: Hong Kong merchants stripped the paper off for storage and sale, and these are known as paperless Red Seal. The originals are scarce. The ring of red characters has been printed on other cakes since, so the words on a wrapper do not by themselves give a year, a maker or a source of leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: paperless cakes and scarcity opened; later use matches live zhong-cha-pai; doubtful line on rewrapping paper removed",
+        "evidenceIds": [
+          "EVIDENCE-D79649546AD93F1481A80CD1",
+          "EVIDENCE-B1582929242F7F2EBDE3E552"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "red-seal:wrapper-why",
     "pageId": "red-seal",
     "sectionKey": "wrapper-why",
@@ -511,454 +973,6 @@ export const PART: readonly DraftClaim[] = [
       "at": "2026-12-03",
       "reason": "Moved to its own Wild page (wild:definition): a growing word used on every kind of tea, not only red (Adrian's every-name-word rule, 2026-12-03)"
     },
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rize-tea:coffee-story",
-    "pageId": "rize-tea",
-    "sectionKey": "coffee-story",
-    "label": "How Turkey changed from coffee to tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "turkey",
-        "rize"
-      ],
-      "name_any": [
-        "rize",
-        "turkish"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Turkish coffee is famous, but the beans came from Yemen, and Yemen belonged to the Ottoman Empire. After the First World War it didn’t any more. Coffee was suddenly foreign and expensive. Tea could be grown at home.\n\nNow nobody drinks more tea per person than the Turks. The word for it is çay. Two towns on the Black Sea liked it so much that they changed their names to Çayeli and Çaykara. The control tower at Rize airport is shaped like a tea glass.",
-    "sourceIds": [
-      "wikipedia-turkish-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Turkish coffee is famous, but the beans came from Yemen, and Yemen belonged to the Ottoman Empire. After the First World War it didn’t any more. Coffee was suddenly foreign and expensive. Tea could be grown at home.\n\nNow nobody drinks more tea per person than the Turks. The word for it is çay. Two towns on the Black Sea liked it so much that they changed their names to Çayeli and Çaykara. The control tower at Rize airport is shaped like a tea glass.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-5EDAB6D3F8FF396EB0477713",
-          "EVIDENCE-5183310DF4B265C2F0913962",
-          "EVIDENCE-0B98A069C7638BF1CAFA6704"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rize-tea:definition",
-    "pageId": "rize-tea",
-    "sectionKey": "definition",
-    "label": "Red tea that winters under snow",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "turkey",
-        "rize"
-      ],
-      "name_any": [
-        "rize",
-        "turkish"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Rize is a wet, steep stretch of Turkey’s Black Sea coast, close to Georgia. The bushes spend the winter under snow. About two thirds of Turkey’s tea is grown here, nearly all of it red.\n\nIt is made strong in a small pot that sits on top of a bigger one full of hot water, and thinned with that water in the glass. When it comes out a bright golden red, people call it rabbit’s blood.",
-    "sourceIds": [
-      "china-history-turkish-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Rize is a wet, steep stretch of Turkey’s Black Sea coast, close to Georgia. The bushes spend the winter under snow. About two thirds of Turkey’s tea is grown here, nearly all of it red.\n\nIt is made strong in a small pot that sits on top of a bigger one full of hot water, and thinned with that water in the glass. When it comes out a bright golden red, people call it rabbit’s blood.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-7BF2553675EE01F24608D6D4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rize-tea:string-story",
-    "pageId": "rize-tea",
-    "sectionKey": "string-story",
-    "label": "The lump of fat on a string",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "turkey",
-        "rize"
-      ],
-      "name_any": [
-        "rize",
-        "turkish"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A hundred years ago Rize, on the Black Sea coast, was one of the poorest places in Turkey. Women walked to market barefoot, washed their feet at the fountain in town and only then put on their shoes. Most families had one lump of fat. It hung on a string by the stove. They dipped it in the soup a few times and hung it up again.\n\nBoys left at twelve to look for work, many of them in Russia. Then the First World War closed the border.\n\nA man called Zihni Derin was sent from Ankara to find these people something to live on. He read an old report that nobody had listened to. In 1918 a botanist had gone over to Batumi, in what is now Georgia, and seen tea growing. The soil and the weather were much like Rize’s, he wrote. Tea should grow there too.\n\nIn 1924 Derin went to Batumi himself and came back with tea plants, seeds and bamboo. The farmers weren’t interested. A few years later the government tried again, and that failed too. It took until 1937 to make the first 138 kilos.\n\nIn 1941 some of it was sent to Istanbul to be judged. The foreign expert said it was a fake. He didn’t believe that Turkey could grow tea. Then he looked again and had to admit that it was real, and good.",
-    "sourceIds": [
-      "china-history-turkish-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A hundred years ago Rize, on the Black Sea coast, was one of the poorest places in Turkey. Women walked to market barefoot, washed their feet at the fountain in town and only then put on their shoes. Most families had one lump of fat. It hung on a string by the stove. They dipped it in the soup a few times and hung it up again.\n\nBoys left at twelve to look for work, many of them in Russia. Then the First World War closed the border.\n\nA man called Zihni Derin was sent from Ankara to find these people something to live on. He read an old report that nobody had listened to. In 1918 a botanist had gone over to Batumi, in what is now Georgia, and seen tea growing. The soil and the weather were much like Rize’s, he wrote. Tea should grow there too.\n\nIn 1924 Derin went to Batumi himself and came back with tea plants, seeds and bamboo. The farmers weren’t interested. A few years later the government tried again, and that failed too. It took until 1937 to make the first 138 kilos.\n\nIn 1941 some of it was sent to Istanbul to be judged. The foreign expert said it was a fake. He didn’t believe that Turkey could grow tea. Then he looked again and had to admit that it was real, and good.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-7EA9321A8790FA35EA45F3D2",
-          "EVIDENCE-A286A359EFB74BAB86876ED4",
-          "EVIDENCE-DB5AFCBCEECB6AD5AE3EA3F4",
-          "EVIDENCE-F20DA945BF9C7AAF5022E263"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rose-red:definition",
-    "pageId": "rose-red",
-    "sectionKey": "definition",
-    "label": "Red tea and fresh roses",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "guangdong",
-        "yingde",
-        "china"
-      ],
-      "name_any": [
-        "rose red",
-        "rose black",
-        "meigui hong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玫瑰紅茶",
-        "pinyin": "méiguī hóngchá",
-        "gloss": "rose red tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Fresh rose petals are mixed into finished red tea, left to give it their scent and taken out again. Then the tea is dried once more. The liquor is red and mild and smells strongly of roses. The one from Guangdong was worked out in the 1950s, and it went to Hong Kong and Macau and to Southeast Asia. Zhejiang scents its Jiu Qu Hong Mei the same way, and Fujian does it with green tea.",
-    "sourceIds": [
-      "sohu-tea-terms-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Fresh rose petals are mixed into finished red tea, left to give it their scent and taken out again. Then the tea is dried once more. The liquor is red and mild and smells strongly of roses. The one from Guangdong was worked out in the 1950s, and it went to Hong Kong and Macau and to Southeast Asia. Zhejiang scents its Jiu Qu Hong Mei the same way, and Fujian does it with green tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-DB811C7F5A9A02232B9A0B8A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rose-red:linger-story",
-    "pageId": "rose-red",
-    "sectionKey": "linger-story",
-    "label": "The flower that keeps you hanging about",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "guangdong",
-        "yingde",
-        "china"
-      ],
-      "name_any": [
-        "rose red",
-        "rose black",
-        "meigui hong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "徘徊花",
-        "pinyin": "páihuái huā",
-        "gloss": "the flower that keeps you hanging about"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the Song dynasty people in the palace mixed these flowers with musk and camphor to make scent bags. The scent hung about and wouldn’t go. So they called the flower paihuai, which is what you do when you walk up and down and can’t make yourself leave.\n\nPeople were already putting it in tea by the Ming. Pick the flower half open, says the recipe. A layer of flowers, a layer of tea, a layer of flowers. Steam it over water and dry it by the fire.",
-    "sourceIds": [
-      "sohu-suzhou-rose-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the Song dynasty people in the palace mixed these flowers with musk and camphor to make scent bags. The scent hung about and wouldn’t go. So they called the flower paihuai, which is what you do when you walk up and down and can’t make yourself leave.\n\nPeople were already putting it in tea by the Ming. Pick the flower half open, says the recipe. A layer of flowers, a layer of tea, a layer of flowers. Steam it over water and dry it by the fire.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4B9C9F67384315CA00A479F2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rose-red:snob-story",
-    "pageId": "rose-red",
-    "sectionKey": "snob-story",
-    "label": "A flower for eating, not for wearing",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "guangdong",
-        "yingde",
-        "china"
-      ],
-      "name_any": [
-        "rose red",
-        "rose black",
-        "meigui hong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玫瑰",
-        "pinyin": "méiguī",
-        "gloss": "the scented rose, Rosa rugosa"
-      },
-      {
-        "original": "文震亨",
-        "pinyin": "wén zhènhēng",
-        "gloss": "Wen Zhenheng"
-      },
-      {
-        "original": "李漁",
-        "pinyin": "lǐ yú",
-        "gloss": "Li Yu"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The rose that goes into rose red tea isn’t the one you buy in a flower shop. It’s called meigui, a low bush covered in thorns, with a purplish red flower that is out once a year. It isn’t much to look at, but the smell is very strong.\n\nIn the 1600s not every gentleman approved of it. Wen Zhenheng of Suzhou wrote that its thorny stalks were not elegant and its color was a little vulgar. Put it in food, he said. Don’t wear it. He did admit that people near Suzhou grew it by the field and made a great deal of money.\n\nAnother writer, Li Yu, had a better idea. Its color is too loud, he said, so press it under your bun and don’t let the whole flower show. That way only someone who comes very close will know it’s there.",
-    "sourceIds": [
-      "sohu-suzhou-rose-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The rose that goes into rose red tea isn’t the one you buy in a flower shop. It’s called meigui, a low bush covered in thorns, with a purplish red flower that is out once a year. It isn’t much to look at, but the smell is very strong.\n\nIn the 1600s not every gentleman approved of it. Wen Zhenheng of Suzhou wrote that its thorny stalks were not elegant and its color was a little vulgar. Put it in food, he said. Don’t wear it. He did admit that people near Suzhou grew it by the field and made a great deal of money.\n\nAnother writer, Li Yu, had a better idea. Its color is too loud, he said, so press it under your bun and don’t let the whole flower show. That way only someone who comes very close will know it’s there.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-B41C353A284C639D75E02A08",
-          "EVIDENCE-02F496FD91D6FF8CA4A855B8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rou-gui-xiang:definition",
-    "pageId": "rou-gui-xiang",
-    "sectionKey": "definition",
-    "label": "The cinnamon scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui-xiang"
-    },
-    "terms": [
-      {
-        "original": "肉桂香",
-        "pinyin": "rou gui xiang",
-        "gloss": "cinnamon fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and how it differs from Wuyi Rou Gui",
-    "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and how it differs from Wuyi Rou Gui",
-        "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; Chinese cinnamon read in the Phoenix Mountain article",
-        "evidenceIds": [
-          "EVIDENCE-8EB750BE0B89EB6C350F36E7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rou-gui-xiang:dna-why",
-    "pageId": "rou-gui-xiang",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2",
-          "EVIDENCE-BBBB13EF09C055C63C44FCA4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rou-gui:aroma-why",
-    "pageId": "rou-gui",
-    "sectionKey": "aroma-why",
-    "label": "Where the cinnamon comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Aroma chemistry of the cultivar",
-    "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
-    "sourceIds": [
-      "deng-rougui-2026",
-      "wu-rougui-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aroma chemistry of the cultivar",
-        "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both abstracts opened; numbers match",
-        "evidenceIds": [
-          "EVIDENCE-7BB54942EC3278C56464016D",
-          "EVIDENCE-29ECB88649BE0D1520DA3E01"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "rou-gui:definition",
-    "pageId": "rou-gui",
-    "sectionKey": "definition",
-    "label": "A Wuyi bush named for a spice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and place among Wuyi teas",
-    "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
-    "sourceIds": [
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name and place among Wuyi teas",
-        "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: the two most representative cultivars",
-        "evidenceIds": [
-          "EVIDENCE-82097825E3DD31C77BBC2C69"
-        ]
-      }
-    ],
     "pageVisibility": "public"
   }
 ];

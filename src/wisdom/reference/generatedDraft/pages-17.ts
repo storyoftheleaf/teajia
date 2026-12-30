@@ -5,6 +5,89 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shan-lin-xi-nantou",
+    "slug": "shan-lin-xi-nantou",
+    "kind": "tea_area",
+    "label": "Shan Lin Xi",
+    "visibility": "public",
+    "nativeName": "杉林溪",
+    "parentId": "nantou",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p29",
+      "gth-mountain-pass-2019",
+      "gth-tw-history-2016",
+      "plants-altitude-2025",
+      "wang-altitude-2024",
+      "wiki-slx-zh",
+      "wiki-taiwan-tea-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The fir forest stream",
+        "sourceIds": [
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Afternoon fog",
+        "sourceIds": [
+          "wiki-slx-zh",
+          "wiki-taiwan-tea-en"
+        ]
+      },
+      {
+        "key": "tea",
+        "label": "Qingxin at height",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "gth-mountain-pass-2019",
+          "gth-tw-history-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Loggers first",
+        "sourceIds": [
+          "gth-mountain-pass-2019",
+          "wiki-slx-zh"
+        ]
+      },
+      {
+        "key": "altitude-why",
+        "label": "What height does to the leaf",
+        "sourceIds": [
+          "plants-altitude-2025",
+          "wang-altitude-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shan-qie-ye",
+    "slug": "shan-qie-ye",
+    "kind": "cultivar",
+    "label": "Shan Qie Ye",
+    "visibility": "public",
+    "nativeName": "山茄叶",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A leaf like wild eggplant",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shen-xiang",
     "slug": "shen-xiang",
     "kind": "leaf_grade",
@@ -858,107 +941,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "why-valued",
         "label": "Why one bush stands apart",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "small-yellow-mark",
-    "slug": "small-yellow-mark",
-    "kind": "leaf_grade",
-    "label": "Small Yellow Mark",
-    "visibility": "public",
-    "nativeName": "小黄印",
-    "classOf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2018-12-p53",
-      "sina-small-yellow-mark-2013"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the name means",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2018-12-p53"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Between two eras",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2014-09-p49"
-        ]
-      },
-      {
-        "key": "faded-ink-story",
-        "label": "It used to be green",
-        "sourceIds": [
-          "sina-small-yellow-mark-2013"
-        ]
-      },
-      {
-        "key": "small-and-large",
-        "label": "Small, large and the recipe numbers",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29"
-        ]
-      },
-      {
-        "key": "dating-why",
-        "label": "Why a wrapper cannot date a cake",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15",
-          "global-tea-hut-2014-09-p29"
-        ]
-      },
-      {
-        "key": "raw-or-ripe",
-        "label": "Raw by name",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p15"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "sofu",
-    "slug": "sofu",
-    "kind": "cultivar",
-    "label": "Sofu",
-    "visibility": "public",
-    "nativeName": "そうふう",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Sofu is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "An Assam grandparent",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "japan-volatiles-2026",
-          "seimei-genome-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A grape note in a green tea",
-        "sourceIds": [
-          "japan-volatiles-2026"
-        ]
       }
     ]
   }

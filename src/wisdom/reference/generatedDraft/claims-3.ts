@@ -222,6 +222,53 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "anhua-dark:brother-in-law-story",
+    "pageId": "anhua-dark",
+    "sectionKey": "brother-in-law-story",
+    "label": "A letter from his brother-in-law",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "杨开智",
+        "pinyin": "yáng kāizhì",
+        "gloss": "Yang Kaizhi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Anhua dark tea gets better in storage, so it needs a good place to lie. One of the old wooden stores is still in use at a factory in Anhua. The man who rebuilt it in 1950 was Yang Kaizhi, and there is a story to how he came to be there.\n\nHis sister, Yang Kaihui, was the wife of Mao Zedong. In 1930 Mao’s enemies arrested her and killed her. She was twenty-nine. In 1949 Mao took power, and Yang wrote to him. Could he have a post in Beijing, or a better one at home?\n\nMao’s answer is dated 9 October, and it’s short. Stay in Hunan and wait for work that suits what you can do. Don’t have any big hopes, and don’t come to Beijing. Take whatever job the province gives you, and don’t make things hard for the government.\n\nBy the next year he was in Anhua, second in charge of the state tea company there, turning two old roofs into one so that the tea would stay dry.",
+    "sourceIds": [
+      "netease-yang-kaizhi",
+      "peoples-daily-anhua-road-2021",
+      "thepaper-mao-letter-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Anhua dark tea gets better in storage, so it needs a good place to lie. One of the old wooden stores is still in use at a factory in Anhua. The man who rebuilt it in 1950 was Yang Kaizhi, and there is a story to how he came to be there.\n\nHis sister, Yang Kaihui, was the wife of Mao Zedong. In 1930 Mao’s enemies arrested her and killed her. She was twenty-nine. In 1949 Mao took power, and Yang wrote to him. Could he have a post in Beijing, or a better one at home?\n\nMao’s answer is dated 9 October, and it’s short. Stay in Hunan and wait for work that suits what you can do. Don’t have any big hopes, and don’t come to Beijing. Take whatever job the province gives you, and don’t make things hard for the government.\n\nBy the next year he was in Anhua, second in charge of the state tea company there, turning two old roofs into one so that the tea would stay dry.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4C5E027DB388D6688DA8EE4C",
+          "EVIDENCE-C93303682BE8889E1226498E",
+          "EVIDENCE-F2961168096BE146C6C0B3BB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "anhua-dark:common-impressions",
     "pageId": "anhua-dark",
     "sectionKey": "common-impressions",
@@ -540,6 +587,49 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-25",
         "reason": "Adrian approved the Anhua dark tea kit 2026-11-25",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "anhua:bridge-story",
+    "pageId": "anhua",
+    "sectionKey": "bridge-story",
+    "label": "The bridge the tea paid for",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永锡桥",
+        "pinyin": "yǒngxī qiáo",
+        "gloss": "Yongxi Bridge"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The tea of Anhua left the mountains on horses, and the horse men were always in a hurry. At Xitan they had to cross a river. It rains a lot there. When the water was high they made the boatmen take them over anyway, and sometimes the boat turned over and people died.\n\nIn 1878 the tea merchants asked people for money, and nine townships gave. They built a bridge of wood more than eighty metres long, with a roof over it, and not one nail in it. The names of the people who paid are cut into stones beside it.\n\nThe horses are long gone, but the bridge is still in use, and in 2021 it still had its keeper. His name is Tao Yongguang, and his family have done it since his grandfather’s time. Mostly the work was boiling tea for anyone who came by. The little house where they gave it out is his shop now.",
+    "sourceIds": [
+      "peoples-daily-anhua-road-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The tea of Anhua left the mountains on horses, and the horse men were always in a hurry. At Xitan they had to cross a river. It rains a lot there. When the water was high they made the boatmen take them over anyway, and sometimes the boat turned over and people died.\n\nIn 1878 the tea merchants asked people for money, and nine townships gave. They built a bridge of wood more than eighty metres long, with a roof over it, and not one nail in it. The names of the people who paid are cut into stones beside it.\n\nThe horses are long gone, but the bridge is still in use, and in 2021 it still had its keeper. His name is Tao Yongguang, and his family have done it since his grandfather’s time. Mostly the work was boiling tea for anyone who came by. The little house where they gave it out is his shop now.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-041C0B44E6D3DFDC984BAC3C",
+          "EVIDENCE-EC79500BEB59CAA9514385C0"
+        ]
       }
     ],
     "pageVisibility": "public"
@@ -873,92 +963,6 @@ export const PART: readonly DraftClaim[] = [
         "origin": "approved",
         "scope": "The difference between Lu'an Guapian and Liu An basket tea",
         "text": "The names Lu'an and Liu An look alike and are easy to mix up. Lu'an Guapian is a green tea from the city of Lu'an in western Anhui. Liu An basket tea is a dark tea made in Qimen County, in the south. It takes its name from the old Liu An way of making and trading, not from the city, and it is not green tea. A label that says Liu An or Lu'an needs the rest of the name to tell which tea is meant.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhui:places-inside",
-    "pageId": "anhui",
-    "sectionKey": "places-inside",
-    "label": "The places inside Anhui",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山",
-        "pinyin": "Huángshān",
-        "gloss": "Yellow Mountain"
-      },
-      {
-        "original": "祁门",
-        "pinyin": "Qímén",
-        "gloss": "Qimen"
-      },
-      {
-        "original": "六安",
-        "pinyin": "Lù'ān",
-        "gloss": "Lu'an"
-      }
-    ],
-    "rev": 1,
-    "scope": "Four main tea areas of Anhui and the tea each gives",
-    "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Four main tea areas of Anhui and the tea each gives",
-        "text": "Four areas hold most of the fame. Huangshan, in the south, gives Huangshan Maofeng, a green tea with fine down on slightly curled leaf. Taiping, now part of the Huangshan area, gives Taiping Houkui, a long, flat green tea. Qimen, in the south-west, gives Keemun. Lu'an, in the west, gives Lu'an Guapian, a green tea made from single leaves with no bud and no stem, which is why it looks like a melon seed. Each of these is a separate tea with its own method, and none is a grade of another.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "anhui:where-it-is",
-    "pageId": "anhui",
-    "sectionKey": "where-it-is",
-    "label": "Where Anhui is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "安徽",
-        "pinyin": "Ānhuī",
-        "gloss": "Anhui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Anhui lies and which parts grow tea",
-    "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Anhui lies and which parts grow tea",
-        "text": "Anhui is a province in eastern China, inland from the coast and crossed by the Yangtze. Tea is grown only in its south and west, in the hills and mountains: the Huangshan range and the country around it in the south, and the Dabie Mountains in the west. The flat north of the province grows none. Most Anhui tea sits in a few separate pockets, each with its own famous tea, so the name Anhui on a label says less than the name of the county or mountain does.",
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []

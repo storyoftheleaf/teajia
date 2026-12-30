@@ -5,6 +5,62 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tie-bing",
+    "slug": "tie-bing",
+    "kind": "leaf_grade",
+    "label": "Iron cake",
+    "visibility": "public",
+    "nativeName": "铁饼",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "aw-puerh-storage-2026",
+      "global-tea-hut-2014-09-p15",
+      "ma-storage-2026",
+      "sohu-kunming-iron-cake-2024",
+      "wikipedia-puer"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What an iron cake is",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Metal in place of cloth",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "closed-factory-story",
+        "label": "The factory that closed and kept working",
+        "sourceIds": [
+          "sohu-kunming-iron-cake-2024"
+        ]
+      },
+      {
+        "key": "ageing-why",
+        "label": "Why a dense disc keeps its youth",
+        "sourceIds": [
+          "aw-puerh-storage-2026",
+          "global-tea-hut-2014-09-p15",
+          "ma-storage-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "tie-guan-yin",
     "slug": "tie-guan-yin",
     "kind": "cultivar",
@@ -864,77 +920,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The bushes in the temple yard",
         "sourceIds": [
           "sohu-weishan-ningxiang-2016"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wenshan-baozhong",
-    "slug": "wenshan-baozhong",
-    "kind": "tea_type",
-    "label": "Wenshan Baozhong",
-    "visibility": "public",
-    "nativeName": "文山包种",
-    "parentId": "oolong",
-    "madeIn": [
-      "pinglin-district-new-taipei"
-    ],
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "hung-taiwan-native-teas-2026",
-      "jasmine-lactone-2018",
-      "oolong-wounding-2021",
-      "wikipedia-zh-baozhong",
-      "wikipedia-zh-wenshan"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The twisted oolong of the north",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-wenshan"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "A tea named for its parcel",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-baozhong"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From flower scent to leaf scent",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-baozhong"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Less sun, gentler hands",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-wenshan"
-        ]
-      },
-      {
-        "key": "floral-why",
-        "label": "Where the flowers come from",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026",
-          "jasmine-lactone-2018",
-          "oolong-wounding-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "wikipedia-zh-wenshan"
         ]
       }
     ]

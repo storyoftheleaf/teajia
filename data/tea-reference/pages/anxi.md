@@ -7,11 +7,25 @@ native_name: 安溪
 parent: fujian
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - sanlian-anxi-duck-2010
 ---
 
 ## Where Anxi is {#where-it-is}
 
 Anxi is a county in southern Fujian, in the prefecture of Quanzhou, inland from the coast and north of Xiamen. It sits on the southern side of the Daiyun mountains. The county town lies in a low basin, and the land rises into hills and ridges all round it. Anxi is the home of Tieguanyin and one of the main oolong counties of China.
+
+## The man called Mother Duck {#duck-story}
+
+In the 1970s farmers in Anxi, the home of Tieguanyin, weren’t allowed to sell their own tea. All of it had to go to the state tea station, for a fixed price. Anyone who took tea to the city to sell was breaking the law.
+
+Chen Shuangsuan did it anyway. He bought a few pounds from his neighbours on the quiet, wrapped it in cloth and tied it to his back. Wherever he walked, the smell went with him. He was caught twice and made to do three days’ work. But in the city that tea sold for ten times as much.
+
+Then the land was shared out, and he got some of his own. He took cuttings from an old bush behind the village. He asked the old farmers how to make tea, and he kept trying. The first was bitter. It took him about six years to get good.
+
+One day a tea merchant from Guangdong came to the hills looking for a man called Mother Duck Suan. Nobody had heard of him. The merchant showed them a signature. It was Chen’s, and his handwriting was so bad that two of the characters looked like the ones for mother duck. He’s been called that ever since.
+
+His was the first farming family in Anxi to sell a million yuan’s worth of tea. [cite:sanlian-anxi-duck-2010]
 
 ## Why tea does well here {#why-tea}
 

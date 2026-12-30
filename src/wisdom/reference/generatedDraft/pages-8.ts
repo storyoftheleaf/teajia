@@ -5,6 +5,66 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "huang-guan-yin",
+    "slug": "huang-guan-yin",
+    "kind": "cultivar",
+    "label": "Huang Guan Yin",
+    "visibility": "public",
+    "nativeName": "黄观音",
+    "growsIn": "fujian",
+    "bredFrom": [
+      "tie-guan-yin",
+      "huang-jin-gui"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "yue-2023-wuyi-aroma",
+      "zheng-2019-heterosis"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A modern cross with an old family",
+        "sourceIds": [
+          "wang-2021-huangdan-genome"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Mother and father",
+        "sourceIds": [
+          "wang-2021-huangdan-genome",
+          "zheng-2019-heterosis"
+        ]
+      },
+      {
+        "key": "heterosis-why",
+        "label": "When a child outsmells its parents",
+        "sourceIds": [
+          "zheng-2019-heterosis"
+        ]
+      },
+      {
+        "key": "aroma",
+        "label": "What it does as rock tea",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": []
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "huang-jin-gui",
     "slug": "huang-jin-gui",
     "kind": "cultivar",
@@ -881,63 +941,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Two plants behind one scent",
         "sourceIds": [
           "liu-isotope-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jiangcheng",
-    "slug": "jiangcheng",
-    "kind": "tea_area",
-    "label": "Jiangcheng",
-    "visibility": "public",
-    "nativeName": "江城",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020",
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37",
-      "puer-mountain-aroma-2024",
-      "sina-jiangcheng-houses-2014",
-      "zhwiki-jiangcheng-county-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Jiangcheng is",
-        "sourceIds": [
-          "cao-jiangcheng-plants-2020",
-          "zhwiki-jiangcheng-county-2026"
-        ]
-      },
-      {
-        "key": "stone-lion-story",
-        "label": "The stone lion on the hill",
-        "sourceIds": [
-          "sina-jiangcheng-houses-2014"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Warm, wet and mixed",
-        "sourceIds": [
-          "cao-jiangcheng-plants-2020"
-        ]
-      },
-      {
-        "key": "beside-yiwu",
-        "label": "Next door to Yiwu",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25",
-          "global-tea-hut-2018-06-p37"
-        ]
-      },
-      {
-        "key": "places-why",
-        "label": "How much can a county explain?",
-        "sourceIds": [
-          "puer-mountain-aroma-2024"
         ]
       }
     ]

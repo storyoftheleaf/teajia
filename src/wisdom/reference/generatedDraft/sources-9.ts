@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-wu-zhenduo",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wu Zhenduo (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%90%B4%E6%8C%AF%E9%93%8E"
+  },
+  {
+    "sourceId": "wikipedia-wuzhou-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Wuzhou",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Wuzhou"
+  },
+  {
+    "sourceId": "wikipedia-xiangkhouang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Xiangkhouang province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Xiangkhouang_province"
+  },
+  {
+    "sourceId": "wikipedia-yamecha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Yamecha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Yamecha"
+  },
+  {
+    "sourceId": "wikipedia-zh-an-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "An tea (Chinese Wikipedia)",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E8%8C%B6"
+  },
+  {
     "sourceId": "wikipedia-zh-arai",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -66,6 +111,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA"
+  },
+  {
+    "sourceId": "wikipedia-zh-dong-ding",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Dong Ding oolong",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%87%8D%E9%A0%82%E7%83%8F%E9%BE%8D%E8%8C%B6"
   },
   {
     "sourceId": "wikipedia-zh-dongding",
@@ -527,6 +581,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/zh-cn/%E6%94%BF%E5%92%8C%E7%99%BD%E8%8C%B6"
   },
   {
+    "sourceId": "wikisource-qingbai-leichao-105",
+    "publisher": "Classified Anthology of Qing Anecdotes, on Chinese Wikisource",
+    "publisherRoleLabel": "Collected anecdotes",
+    "title": "A rich man who loved gongfu tea",
+    "author": "",
+    "publishedDate": "1916",
+    "url": "https://zh.wikisource.org/zh-hant/%E6%B8%85%E7%A8%97%E9%A1%9E%E9%88%94/105"
+  },
+  {
     "sourceId": "wodui-menghai-enwiki",
     "publisher": "English Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Yan F",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13863721/"
-  },
-  {
-    "sourceId": "yan-laomane-consecration-2023",
-    "publisher": "Journal of International Buddhist Studies",
-    "publisherRoleLabel": "Original research",
-    "title": "Tea Tree Consecration Ceremony of Bulang Tradition under the Theravada Buddhism in Laoman'e Village: An Empirical Study",
-    "author": "Wenen Yan",
-    "publishedDate": "2023-08",
-    "url": "https://doaj.org/article/aca6ee16c8334d8e9e37a5e14af2127d"
-  },
-  {
-    "sourceId": "yao-2022",
-    "publisher": "Processes (MDPI)",
-    "publisherRoleLabel": "Original research",
-    "title": "Effect of Aging Time on the Composition of the Volatile Components of An-tea",
-    "author": "Yao Ting, Wang Siqiang, She Xinsong, Zhou Di, Gan Zhuoting",
-    "publishedDate": "2022-02",
-    "url": "https://www.mdpi.com/2227-9717/10/3/437"
-  },
-  {
-    "sourceId": "yao-liupao-2025",
-    "publisher": "Guihaia",
-    "publisherRoleLabel": "Original research",
-    "title": "Chloroplast genome capture history and genetic diversity of Camellia sinensis var. sinensis 'Liupao'",
-    "author": "Yao Shuting et al.",
-    "publishedDate": "2025-03",
-    "url": "https://doaj.org/article/d6c83c7401744f32bbe30d0a9b583fd4"
-  },
-  {
-    "sourceId": "yashixiang-winter-2024",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Transcriptomic Insights into the Enhanced Aroma of Guangdong Oolong Dry Tea (Yashixiang Dancong) in Winter",
-    "author": "",
-    "publishedDate": "2024-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10778534/"
-  },
-  {
-    "sourceId": "ye-2025",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Sensomics evaluation of sun drying for reducing the bitterness and astringency of crude Ancha tea",
-    "author": "Ye Zhibin, Huang Wenjing, Chen Zhenbin, Ning Jingming and others",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12334726/"
-  },
-  {
-    "sourceId": "ye-rock-zones-2024",
-    "publisher": "MDPI Agriculture",
-    "publisherRoleLabel": "Original research",
-    "title": "The Effects of Rock Zones and Tea Tree Varieties on the Growth and Quality of Wuyi Rock Tea",
-    "author": "Ye Jianghua et al.",
-    "publishedDate": "2024-04",
-    "url": "https://www.mdpi.com/2077-0472/14/4/573"
-  },
-  {
-    "sourceId": "yee-on-tea-company-history",
-    "publisher": "Yee On Tea Company",
-    "publisherRoleLabel": "Merchant, its own history",
-    "title": "Yee On’s cellar history",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://yeeonteaco.com/pages/about-us"
   }
 ];

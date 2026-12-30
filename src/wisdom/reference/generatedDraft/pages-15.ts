@@ -5,6 +5,42 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "phalap",
+    "slug": "phalap",
+    "kind": "tea_type",
+    "label": "Phalap",
+    "visibility": "public",
+    "nativeName": "景頗竹筒茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "wikipedia-assam",
+      "wikipedia-singpho"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea smoked in bamboo",
+        "sourceIds": [
+          "wikipedia-singpho"
+        ]
+      },
+      {
+        "key": "what-leaf-story",
+        "label": "What leaf is this?",
+        "sourceIds": []
+      },
+      {
+        "key": "botanist-story",
+        "label": "The botanist who said it wasn’t tea",
+        "sourceIds": [
+          "wikipedia-assam",
+          "wikipedia-singpho"
+        ]
+      }
+    ]
+  },
+  {
     "id": "phoenix-mountain",
     "slug": "phoenix-mountain",
     "kind": "major_region",
@@ -885,66 +921,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why the cold matters",
         "sourceIds": [
           "chen-tea-ppo-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin-da-mao",
-    "slug": "qing-xin-da-mao",
-    "kind": "cultivar",
-    "label": "Qing Xin Da Mao",
-    "visibility": "public",
-    "nativeName": "青心大冇",
-    "growsIn": "hsinchu",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cho-2007",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-qing-xin"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing Xin Da Mao is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "An old strain of the north",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Oriental Beauty and more",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not a form of Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "leafhopper-why",
-        "label": "What the making adds to a bitten leaf",
-        "sourceIds": [
-          "cho-2007"
         ]
       },
       {

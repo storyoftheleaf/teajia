@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2018-12-p19",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "A Brief History of Puerh Tea",
+    "author": "Yang Kai",
+    "publishedDate": "2018-12",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2018-12-p43",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Huang et al.",
     "publishedDate": "2024",
     "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11626070/"
-  },
-  {
-    "sourceId": "jingmai-ancient-teagardens-jee-2023",
-    "publisher": "Journal of Ethnobiology and Ethnomedicine",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Traditional management of ancient Pu'er teagardens in Jingmai Mountains in Yunnan of China, a designated Globally Important Agricultural Heritage Systems site (Li, Zhang, Fan, Cheng et al.)",
-    "author": "",
-    "publishedDate": "2023-07-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10314514/"
   }
 ];

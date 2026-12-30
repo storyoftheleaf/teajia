@@ -75520,6 +75520,226 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "guangdong:beggar-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "guangdong"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "工夫茶",
+          "pinyin": "gōngfū chá",
+          "gloss": "gongfu tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "This story was printed in China about a hundred years ago. It’s set in Chaozhou, in the east of Guangdong, where people take their tea very seriously.\n\nA beggar stood in the doorway of a rich man’s house. I hear you have good tea, he said. Could I have a cup? The rich man laughed. What would a beggar know about tea?\n\nI used to be rich too, said the beggar. I drank it all away, on tea.\n\nSo the rich man poured him a cup. Good tea, said the beggar, but it’s a little thin. That’s because your pot is too new. He had one with him, an old dark one. He had been cold and he had been hungry, and he had never let go of it. They made the tea in it, and the rich man had never tasted anything like it. He wanted to buy the pot.\n\nI can’t sell you all of it, said the beggar. It’s worth three thousand pieces of silver. Give me half of that and we’ll share it. I’ll look after my family with the money, and I’ll come round and drink tea with you.\n\nAnd that’s what they did. He came every day, and the two of them sat there with the pot between them like old friends.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-CD98EFE0DD71F406C4A9E36C",
+            "EVIDENCE-04BD62C39355894F662714CA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "anxi:duck-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "anxi"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "鸭母算",
+          "pinyin": "yāmǔ suàn",
+          "gloss": "Mother Duck Suan"
+        },
+        {
+          "original": "陈双算",
+          "pinyin": "chén shuāngsuàn",
+          "gloss": "Chen Shuangsuan"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the 1970s farmers in Anxi, the home of Tieguanyin, weren’t allowed to sell their own tea. All of it had to go to the state tea station, for a fixed price. Anyone who took tea to the city to sell was breaking the law.\n\nChen Shuangsuan did it anyway. He bought a few pounds from his neighbours on the quiet, wrapped it in cloth and tied it to his back. Wherever he walked, the smell went with him. He was caught twice and made to do three days’ work. But in the city that tea sold for ten times as much.\n\nThen the land was shared out, and he got some of his own. He took cuttings from an old bush behind the village. He asked the old farmers how to make tea, and he kept trying. The first was bitter. It took him about six years to get good.\n\nOne day a tea merchant from Guangdong came to the hills looking for a man called Mother Duck Suan. Nobody had heard of him. The merchant showed them a signature. It was Chen’s, and his handwriting was so bad that two of the characters looked like the ones for mother duck. He’s been called that ever since.\n\nHis was the first farming family in Anxi to sell a million yuan’s worth of tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-5EE4D0447D81907431C14C82",
+            "EVIDENCE-0EBBDEF4619CEE718CE20D80"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lugu:contest-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "lugu"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "凍頂",
+          "pinyin": "dòngdǐng",
+          "gloss": "Dong Ding"
+        },
+        {
+          "original": "吳振鐸",
+          "pinyin": "wú zhènduó",
+          "gloss": "Wu Zhenduo"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In Lugu, in the hills of central Taiwan, tea was once a poor living. In 1948 a tea expert named Wu Zhenduo came to have a look. The bushes were old and thin, and the farmers grew sweet potatoes between the rows, because they couldn’t live on the tea.\n\nHe helped them for years. In 1975 he went to Japan to see how the farmers there sold their tea together. When he came back, he and the farmers’ association in Lugu decided to run a contest. The farmers would bring in their tea, and judges would taste it and say which was best.\n\nThe first one was at the primary school, on 2 May 1976. In those days a pound or so of tea cost sixty to eighty Taiwan dollars. The price asked for the winning tea was five thousand. A junior office worker in the government earned that in four months.\n\nThe newspapers wrote about it, and Dong Ding, the tea from Lugu, was suddenly famous. The contest is still going.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-AA815E101000063ED70EED47",
+            "EVIDENCE-59E7F7B02D6832D600039C5C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "mother-tree:museum-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "mother-tree"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "A mother tree is the first bush, the one all the others were taken from. The most famous ones grow on a ledge in a cliff in the Wuyi mountains. There are six of them, more than 350 years old, and they are the bushes the name Da Hong Pao comes from.\n\nOn 3 May 2005 they were picked for the last time. In May 2006 the city of Wuyishan decided to leave them alone. No more tea would be made from those six.\n\nTwenty grams of that last tea went to Beijing in October 2007. There was a ceremony for it by the old palace, and the National Museum took it in. It already had some old pu’er cakes from the palace, but this was the first tea of our own time it had ever kept.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B54C76409116ED20492565BF",
+            "EVIDENCE-5E97AE50FD92170002742254"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "anhua:bridge-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "anhua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "永锡桥",
+          "pinyin": "yǒngxī qiáo",
+          "gloss": "Yongxi Bridge"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The tea of Anhua left the mountains on horses, and the horse men were always in a hurry. At Xitan they had to cross a river. It rains a lot there. When the water was high they made the boatmen take them over anyway, and sometimes the boat turned over and people died.\n\nIn 1878 the tea merchants asked people for money, and nine townships gave. They built a bridge of wood more than eighty metres long, with a roof over it, and not one nail in it. The names of the people who paid are cut into stones beside it.\n\nThe horses are long gone, but the bridge is still in use, and in 2021 it still had its keeper. His name is Tao Yongguang, and his family have done it since his grandfather’s time. Mostly the work was boiling tea for anyone who came by. The little house where they gave it out is his shop now.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-041C0B44E6D3DFDC984BAC3C",
+            "EVIDENCE-EC79500BEB59CAA9514385C0"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "anhua-dark:brother-in-law-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "origin_includes": [
+          "anhua"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "杨开智",
+          "pinyin": "yáng kāizhì",
+          "gloss": "Yang Kaizhi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Anhua dark tea gets better in storage, so it needs a good place to lie. One of the old wooden stores is still in use at a factory in Anhua. The man who rebuilt it in 1950 was Yang Kaizhi, and there is a story to how he came to be there.\n\nHis sister, Yang Kaihui, was the wife of Mao Zedong. In 1930 Mao’s enemies arrested her and killed her. She was twenty-nine. In 1949 Mao took power, and Yang wrote to him. Could he have a post in Beijing, or a better one at home?\n\nMao’s answer is dated 9 October, and it’s short. Stay in Hunan and wait for work that suits what you can do. Don’t have any big hopes, and don’t come to Beijing. Take whatever job the province gives you, and don’t make things hard for the government.\n\nBy the next year he was in Anhua, second in charge of the state tea company there, turning two old roofs into one so that the tea would stay dry.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4C5E027DB388D6688DA8EE4C",
+            "EVIDENCE-C93303682BE8889E1226498E",
+            "EVIDENCE-F2961168096BE146C6C0B3BB"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

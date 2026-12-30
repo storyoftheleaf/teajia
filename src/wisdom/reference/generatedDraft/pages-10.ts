@@ -5,6 +5,79 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "kamairicha",
+    "slug": "kamairicha",
+    "kind": "tea_type",
+    "label": "Kamairicha",
+    "visibility": "public",
+    "nativeName": "釜炒り茶",
+    "parentId": "green",
+    "madeIn": [
+      "japan"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "sina-japanese-tea-places",
+      "sohu-oura-kei-2018",
+      "wikipedia-tamaryokucha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Japanese green tea from a hot pan",
+        "sourceIds": [
+          "sina-japanese-tea-places",
+          "wikipedia-tamaryokucha"
+        ]
+      },
+      {
+        "key": "oura-story",
+        "label": "The oil seller’s daughter",
+        "sourceIds": [
+          "sohu-oura-kei-2018"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kanayamidori",
+    "slug": "kanayamidori",
+    "kind": "cultivar",
+    "label": "Kanayamidori",
+    "visibility": "public",
+    "nativeName": "かなやみどり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Kanayamidori is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "chloroplast-why",
+        "label": "A test of which parent gives what",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "tea-chloroplast-2011"
+        ]
+      },
+      {
+        "key": "offspring",
+        "label": "What it passed on",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kang-brick",
     "slug": "kang-brick",
     "kind": "leaf_grade",
@@ -870,89 +943,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "on-a-label",
         "label": "Li Shan on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "lincang",
-    "slug": "lincang",
-    "kind": "major_region",
-    "label": "Lincang",
-    "visibility": "public",
-    "nativeName": "临沧",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "netease-lincang-journey-2022",
-      "puerh-origin-isotopes-foods-2024",
-      "puerh-origin-isotopes-sites-2024",
-      "sohu-tuo-caravan-2020",
-      "teadb-lincang"
-    ],
-    "sections": [
-      {
-        "key": "scope",
-        "label": "Northern Pu’er country",
-        "sourceIds": [
-          "teadb-lincang"
-        ]
-      },
-      {
-        "key": "nameless-story",
-        "label": "The tea inside everybody else's tea",
-        "sourceIds": [
-          "netease-lincang-journey-2022",
-          "sohu-tuo-caravan-2020"
-        ]
-      },
-      {
-        "key": "common-character",
-        "label": "A broad regional tendency",
-        "sourceIds": [
-          "teadb-lincang"
-        ]
-      },
-      {
-        "key": "common-character-why",
-        "label": "Does origin leave a mark?",
-        "sourceIds": [
-          "puerh-origin-isotopes-foods-2024",
-          "puerh-origin-isotopes-sites-2024"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "History beyond single origins",
-        "sourceIds": [
-          "teadb-lincang"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "ling-tou-dancong",
-    "slug": "ling-tou-dancong",
-    "kind": "cultivar",
-    "label": "Ling Tou Dancong",
-    "visibility": "public",
-    "nativeName": "岭头单丛",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The pale leaf from Raoping",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Picked out at Ling Tou",
         "sourceIds": []
       }
     ]

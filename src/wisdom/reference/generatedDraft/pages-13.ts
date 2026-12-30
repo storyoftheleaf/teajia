@@ -5,6 +5,70 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mengku-da-ye-zhong",
+    "slug": "mengku-da-ye-zhong",
+    "kind": "cultivar",
+    "label": "Mengku large leaf",
+    "visibility": "public",
+    "nativeName": "勐库大叶种",
+    "growsIn": "mengku-township-lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "lincang-resequencing-frontiers-2022",
+      "mengku-daye-zhwiki",
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Mengku large leaf is",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The plant",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "The Bingdao gardens",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "carrying-pole-story",
+        "label": "Seeds inside a carrying pole",
+        "sourceIds": [
+          "sina-bingdao-origins",
+          "sohu-tea-notes-bingdao-2023"
+        ]
+      },
+      {
+        "key": "spread-why",
+        "label": "A trail in the genome",
+        "sourceIds": [
+          "lincang-resequencing-frontiers-2022"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Names around it",
+        "sourceIds": []
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "mengku-township-lincang",
     "slug": "mengku-township-lincang",
     "kind": "tea_area",
@@ -621,12 +685,21 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "母树",
     "classOf": "any",
     "leaf": "oolong-dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "chinanews-last-mother-tree-2007"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What mother tree means",
         "sourceIds": []
+      },
+      {
+        "key": "museum-story",
+        "label": "The last twenty grams",
+        "sourceIds": [
+          "chinanews-last-mother-tree-2007"
+        ]
       },
       {
         "key": "where",
@@ -883,45 +956,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "assamica-ancient-trees-plant-diversity-2024",
           "global-tea-hut-2018-03-p04"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nangang-district-taipei",
-    "slug": "nangang-district-taipei",
-    "kind": "tea_area",
-    "label": "Nangang",
-    "visibility": "public",
-    "nativeName": "南港",
-    "parentId": "taiwan",
-    "leaf": "oolong-twisted",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-nangang"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Taipei's eastern hills",
-        "sourceIds": [
-          "wikipedia-zh-nangang"
-        ]
-      },
-      {
-        "key": "first-bushes",
-        "label": "Camphor camp to tea hills",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-nangang"
-        ]
-      },
-      {
-        "key": "coal-and-after",
-        "label": "Coal took the gardens",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-nangang"
         ]
       }
     ]

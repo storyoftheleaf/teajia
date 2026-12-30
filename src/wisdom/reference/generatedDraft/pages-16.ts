@@ -5,6 +5,66 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "qing-xin-da-mao",
+    "slug": "qing-xin-da-mao",
+    "kind": "cultivar",
+    "label": "Qing Xin Da Mao",
+    "visibility": "public",
+    "nativeName": "青心大冇",
+    "growsIn": "hsinchu",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "cho-2007",
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026",
+      "wikipedia-qing-xin"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Qing Xin Da Mao is",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "An old strain of the north",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "wikipedia-qing-xin"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "Oriental Beauty and more",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "hung-taiwan-native-teas-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not a form of Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "leafhopper-why",
+        "label": "What the making adds to a bitten leaf",
+        "sourceIds": [
+          "cho-2007"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "qing-xin-gan-zhi",
     "slug": "qing-xin-gan-zhi",
     "kind": "cultivar",
@@ -892,89 +952,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "ageing",
         "label": "Keeping Shai Hong",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shan-lin-xi-nantou",
-    "slug": "shan-lin-xi-nantou",
-    "kind": "tea_area",
-    "label": "Shan Lin Xi",
-    "visibility": "public",
-    "nativeName": "杉林溪",
-    "parentId": "nantou",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "gth-mountain-pass-2019",
-      "gth-tw-history-2016",
-      "plants-altitude-2025",
-      "wang-altitude-2024",
-      "wiki-slx-zh",
-      "wiki-taiwan-tea-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The fir forest stream",
-        "sourceIds": [
-          "wiki-slx-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Afternoon fog",
-        "sourceIds": [
-          "wiki-slx-zh",
-          "wiki-taiwan-tea-en"
-        ]
-      },
-      {
-        "key": "tea",
-        "label": "Qingxin at height",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "gth-mountain-pass-2019",
-          "gth-tw-history-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Loggers first",
-        "sourceIds": [
-          "gth-mountain-pass-2019",
-          "wiki-slx-zh"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "What height does to the leaf",
-        "sourceIds": [
-          "plants-altitude-2025",
-          "wang-altitude-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shan-qie-ye",
-    "slug": "shan-qie-ye",
-    "kind": "cultivar",
-    "label": "Shan Qie Ye",
-    "visibility": "public",
-    "nativeName": "山茄叶",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A leaf like wild eggplant",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
-        ]
       }
     ]
   }
