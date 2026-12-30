@@ -23,7 +23,7 @@ for (const outcome of ['committed', 'raced', 'refused', 'different buyer'] as co
     const email = customer.toLowerCase().replaceAll(' ', '-') + '@example.test';
 
     await page.goto(`/shop/product/${productId}?store=${seller.slug}`, { waitUntil: 'domcontentloaded' });
-    await page.getByRole('button', { name: 'Add to order', exact: true }).click();
+    await page.getByRole('button', { name: 'Add to order', exact: true }).first().click();
     await page.getByRole('button', { name: /Added .*50 g\. Open order/ }).click();
     await expect(page.getByRole('heading', { name: 'Your order' })).toBeVisible();
     await page.getByLabel('Town or city').fill('Tokyo');

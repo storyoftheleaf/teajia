@@ -231,7 +231,7 @@ for (const [index, size] of SIZES.entries()) {
       // At checkout: one plain choice; the amount is the worker's. The sandbox's
       // Bali shop answers to the slug 'bali'.
       await host.page.goto('/shop/product/ft-old-tree-white?store=bali');
-      await host.page.getByRole('button', { name: 'Add to order', exact: true }).click();
+      await host.page.getByRole('button', { name: 'Add to order', exact: true }).first().click();
       await host.page.getByRole('button', { name: /Open order with 1 item/ }).first().click();
       await expect(host.page.getByText('Your order', { exact: true })).toBeVisible();
       const choice = host.page.getByRole('checkbox', { name: /Use my tea credit on this order/ });
