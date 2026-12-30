@@ -3,6 +3,348 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "luan-guapian:picking",
+    "pageId": "luan-guapian",
+    "sectionKey": "picking",
+    "label": "Waiting for Grain Rain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "谷雨",
+        "pinyin": "gu yu",
+        "gloss": "Grain Rain, the solar term from about 20 April"
+      }
+    ],
+    "rev": 1,
+    "scope": "Harvest time and picking standard",
+    "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:roast-why",
+    "pageId": "luan-guapian",
+    "sectionKey": "roast-why",
+    "label": "What the fire changes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白霜",
+        "pinyin": "bai shuang",
+        "gloss": "white frost on the dry leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One study batch followed through the three fires",
+    "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:dong-ding-and-dalunshan",
+    "pageId": "lugu",
+    "sectionKey": "dong-ding-and-dalunshan",
+    "label": "Dong Ding and the higher gardens",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凍頂",
+        "pinyin": "Dòngdǐng",
+        "gloss": "Dong Ding; frozen peak"
+      },
+      {
+        "original": "大崙山",
+        "pinyin": "Dàlùnshān",
+        "gloss": "Dalunshan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dong Ding mountain and the higher Lugu gardens such as Dalunshan; altitude figures differ by source",
+    "text": "Dong Ding is a mountain in Lugu, and gardens on and around it are where the tea took its name. Dong Ding mountain itself is not high, with one local source putting it at about 750 metres. Altitude for Dong Ding tea is quoted very differently, from about 600 metres up past 1,000, because the name covers more than the one mountain. Some growers have moved to higher ground in the township, such as Dalunshan, where gardens are described at about 1,250 to 1,500 metres. One account gives declining soil fertility on the old slopes as the reason. A tea from those gardens is still a Lugu tea, but it grows higher and cooler than Dong Ding mountain itself.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:history",
+    "pageId": "lugu",
+    "sectionKey": "history",
+    "label": "How tea came to Lugu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "林鳳池",
+        "pinyin": "Lín Fèngchí",
+        "gloss": "Lin Fengchi, the man credited with bringing the bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
+    "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:known-for",
+    "pageId": "lugu",
+    "sectionKey": "known-for",
+    "label": "Why people value Lugu tea",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu"
+      },
+      {
+        "original": "凍頂烏龍",
+        "pinyin": "Dòngdǐng wūlóng",
+        "gloss": "Dong Ding oolong"
+      }
+    ],
+    "rev": 2,
+    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
+    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:on-a-label",
+    "pageId": "lugu",
+    "sectionKey": "on-a-label",
+    "label": "Lugu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu"
+      },
+      {
+        "original": "凍頂",
+        "pinyin": "Dòngdǐng",
+        "gloss": "Dong Ding; frozen peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Lugu on a tea record does and does not establish",
+    "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:where-it-is",
+    "pageId": "lugu",
+    "sectionKey": "where-it-is",
+    "label": "Where Lugu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lugu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu; literally deer valley"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
+    "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lushan-yunwu:bai-juyi",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "bai-juyi",
+    "label": "A letter from the hut",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白居易",
+        "pinyin": "bái jūyì",
+        "gloss": "Bai Juyi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+    "sourceIds": [
+      "paper-bai-juyi-lushan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lushan-yunwu:definition",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "definition",
+    "label": "What Lushan cloud tea is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "庐山云雾",
+        "pinyin": "lúshān yúnwù",
+        "gloss": "Lushan cloud and mist"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+    "sourceIds": [
+      "paper-lushan-clouds-2024",
+      "tea-society-lushan-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lushan-yunwu:monks",
+    "pageId": "lushan-yunwu",
+    "sectionKey": "monks",
+    "label": "The tea the monks climbed for",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangxi"
+      ],
+      "name_any": [
+        "lushan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "钻林茶",
+        "pinyin": "zuān lín chá",
+        "gloss": "through-the-forest tea"
+      },
+      {
+        "original": "慧远",
+        "pinyin": "huìyuǎn",
+        "gloss": "Huiyuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+    "sourceIds": [
+      "peoples-daily-lushan-2023",
+      "tea-society-lushan-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luxi:land-and-river",
+    "pageId": "luxi",
+    "sectionKey": "land-and-river",
+    "label": "River, forest and tea ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Luxi village and its river valley",
+    "text": "This is low ground among wooded hills, the lowest lying in the county, where five streams join and the river spreads to its widest in Qimen. Old camphor and maple stand along the banks. More than nine tenths of the land around Luxi village is given to forestry, and tea is its second industry. So the tea gardens here are neighbours of woodland and water, not one unbroken sheet of bushes.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "luxi:lost-and-revived",
     "pageId": "luxi",
     "sectionKey": "lost-and-revived",
@@ -610,345 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2021-06-p25",
       "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "manzhuan:known-for",
-    "pageId": "manzhuan",
-    "sectionKey": "known-for",
-    "label": "An old reputation",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "General reputation, not any lot",
-    "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "manzhuan:leaf",
-    "pageId": "manzhuan",
-    "sectionKey": "leaf",
-    "label": "One of the two strong ones",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "manzhuan:story",
-    "pageId": "manzhuan",
-    "sectionKey": "story",
-    "label": "The tea inside other people’s cakes",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35",
-      "netease-manzhuan-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "manzhuan:tree-shape-why",
-    "pageId": "manzhuan",
-    "sectionKey": "tree-shape-why",
-    "label": "What a tree left to grow does",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-    "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-    "sourceIds": [
-      "unpruned-tea-trees-yunnan-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "manzhuan:where-it-is",
-    "pageId": "manzhuan",
-    "sectionKey": "where-it-is",
-    "label": "Where Manzhuan is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮砖",
-        "pinyin": "Mánzhuān",
-        "gloss": "Manzhuan"
-      },
-      {
-        "original": "彝族",
-        "pinyin": "Yí zú",
-        "gloss": "the Yi people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place, name and people",
-    "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p9"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:as-a-grade",
-    "pageId": "mao-jian",
-    "sectionKey": "as-a-grade",
-    "label": "As a rung on a grade ladder",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "毛茶",
-        "pinyin": "mao cha",
-        "gloss": "rough tea"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "An Cha",
-        "gloss": "basket tea of Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-    "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:definition",
-    "pageId": "mao-jian",
-    "sectionKey": "definition",
-    "label": "Down and point",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "毛尖",
-        "pinyin": "mao jian",
-        "gloss": "downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "the meaning of the word across tea types",
-    "text": "Mao jian is a name made of two plain words: mao, the fine down on a young shoot, and jian, a point or tip. It describes what the leaf looks like, small sharp shoots showing pale hair, more than where it grew or how it was made. It is most familiar on green teas, and the same words also name yellow teas, so read it together with the place or type beside it.",
-    "sourceIds": [
-      "wikipedia-en-maojian",
-      "wikipedia-zh-maojian"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:down-why",
-    "pageId": "mao-jian",
-    "sectionKey": "down-why",
-    "label": "What the down holds",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the chemistry of tea trichomes, measured in white and black tea",
-    "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-    "sourceIds": [
-      "trichome-black-2024",
-      "trichome-white-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:greens",
-    "pageId": "mao-jian",
-    "sectionKey": "greens",
-    "label": "Xinyang, Duyun and others",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "信阳毛尖",
-        "pinyin": "Xinyang mao jian",
-        "gloss": "Xinyang downy tips"
-      },
-      {
-        "original": "都匀毛尖",
-        "pinyin": "Duyun mao jian",
-        "gloss": "Duyun downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "named teas that carry Mao Jian",
-    "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:picking",
-    "pageId": "mao-jian",
-    "sectionKey": "picking",
-    "label": "What actually gets picked",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "picking standards of Xinyang and Duyun Maojian",
-    "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-jian:xinyang-history",
-    "pageId": "mao-jian",
-    "sectionKey": "xinyang-history",
-    "label": "When Xinyang took the name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the history of the name Xinyang Maojian",
-    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:aroma",
-    "pageId": "mao-xie",
-    "sectionKey": "aroma",
-    "label": "What it smells of",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Volatiles of one same-garden comparison",
-    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
-    "sourceIds": [
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "mao-xie:definition",
-    "pageId": "mao-xie",
-    "sectionKey": "definition",
-    "label": "The hairy crab bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "the village named as its home"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-maoxie-2026"
     ],
     "reviewState": "approved"
   }

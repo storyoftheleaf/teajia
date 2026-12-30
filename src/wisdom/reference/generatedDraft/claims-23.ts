@@ -433,6 +433,214 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "guiping-xishan:chess-legend",
+    "pageId": "guiping-xishan",
+    "sectionKey": "chess-legend",
+    "label": "One game of chess",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "棋盘石",
+        "pinyin": "qípán shí",
+        "gloss": "Chessboard Rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-AEDA5E4E78A81F467DACF937"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:common-impressions",
+    "pageId": "guiping-xishan",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:definition",
+    "pageId": "guiping-xishan",
+    "sectionKey": "definition",
+    "label": "A tea grown among boulders",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "西山",
+        "pinyin": "xīshān",
+        "gloss": "West Hill"
+      },
+      {
+        "original": "桂平",
+        "pinyin": "guìpíng",
+        "gloss": "Guiping"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+    "sourceIds": [
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-432F91CAC94141E8E74EFA4B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guiping-xishan:nuns-story",
+    "pageId": "guiping-xishan",
+    "sectionKey": "nuns-story",
+    "label": "The nuns who borrowed hoes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "xishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宽能",
+        "pinyin": "kuānnéng",
+        "gloss": "Kuanneng"
+      },
+      {
+        "original": "昌慧",
+        "pinyin": "chānghuì",
+        "gloss": "Changhui"
+      },
+      {
+        "original": "洗石庵",
+        "pinyin": "xǐshí ān",
+        "gloss": "Stone Washing Convent"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+    "sourceIds": [
+      "netease-xishan-letters-2025",
+      "netease-xishan-nuns-2025",
+      "sohu-guiping-xishan-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety three. The convent is still known for its tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E410B903C304FE65B014687C",
+          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "EVIDENCE-487F3112215303DB52C6A9EC",
+          "EVIDENCE-4C0700F533871F69D7164493"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E410B903C304FE65B014687C",
+          "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "EVIDENCE-487F3112215303DB52C6A9EC",
+          "EVIDENCE-4C0700F533871F69D7164493"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "gunpowder:definition",
     "pageId": "gunpowder",
     "sectionKey": "definition",
@@ -735,236 +943,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-29",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The edit removes the live text's wrong claim that gushu hong cha is dian hong, which Adrian corrected on 2026-11-29; every remaining claim is supported by the research note (points 1, 3 and 4 and the correction), it keeps the grade apart from the type of tea, and it follows the house voice with no em-dashes or fine print.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:selling-word",
-    "pageId": "gushu",
-    "sectionKey": "selling-word",
-    "label": "A word sellers use",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
-    "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
-        "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches item 6 of the research note's commonly agreed list (6 of 8 sources: tree age is hard to prove, is estimated from the trunk or what villagers say, and gushu is blended with younger or plantation leaf), and the section follows the page rules and house voice, with no em dashes, no hype and nothing said about a type or maker that belongs to the grade.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:tree-kings-story",
-    "pageId": "gushu",
-    "sectionKey": "tree-kings-story",
-    "label": "How old are the ancient trees, really?",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "茶树王",
-        "pinyin": "cháshù wáng",
-        "gloss": "king of tea trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea king trees; Yu Fulian's figures and the Hani hunter seen through search only.",
-    "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
-    "sourceIds": [
-      "ma-zhefeng-tea-kings-2017",
-      "sohu-fengqing-tree-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The tea king trees; Yu Fulian's figures and the Hani hunter seen through search only.",
-        "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-4138DEBDBC2EB4F75442511D",
-          "EVIDENCE-C3A3D534372AA949F7CC37D6",
-          "EVIDENCE-5EEBFEEA01B657C0CAEC5016",
-          "EVIDENCE-C90683D374B3C351A25CA0BA",
-          "EVIDENCE-FB0DF634B5F4B4AE16DB09F4",
-          "EVIDENCE-D3AC4734B0A066A23B52E552",
-          "EVIDENCE-8BECCAE01FFE39DF0FF387F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:why-valued",
-    "pageId": "gushu",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
-    "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
-        "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: low yield and the fuller, longer cup are in agreed point 5 (4 of 5 sources), and the cup is put as what drinkers describe, which matches the open dispute over whether the chemistry really differs. Tying price to the cup and to scarcity is common trade knowledge. It answers why people care (rule 1), avoids data-only numbers (rule 2), is clear without being thin (rule 3), has no em-dashes or superlatives, and speaks only of the grade.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:definition",
-    "pageId": "gyokuro",
-    "sectionKey": "definition",
-    "label": "What gyokuro is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      },
-      {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea, shaded more briefly"
-      },
-      {
-        "original": "八女",
-        "pinyin": "Yame",
-        "gloss": "district in Fukuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, shading period, regions",
-    "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-gyokuro"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "definition, shading period, regions",
-        "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-BA20A2E90387B1155A47CB9C",
-          "EVIDENCE-97EC1B64AC8D6858C29A4282"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:history",
-    "pageId": "gyokuro",
-    "sectionKey": "history",
-    "label": "From frost cover to a named tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山本嘉兵衛",
-        "pinyin": "Yamamoto Kahei",
-        "gloss": "tea merchant of Edo, sixth head of his house"
-      },
-      {
-        "original": "覆下栽培",
-        "pinyin": "oishita saibai",
-        "gloss": "growing under a roof"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of shading and of the gyokuro name",
-    "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
-    "sourceIds": [
-      "wikipedia-gyokuro",
-      "wikipedia-matcha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "origin of shading and of the gyokuro name",
-        "text": "Covering tea came first, and gyokuro much later. Uji growers were already shading bushes by the 15th century, at first against frost, and the leaf went to powdered tea. The usual account dates gyokuro to 1835, when Yamamoto Kahei, a tea merchant of Edo, took up covered leaf made in the manner of sencha and found a ready market for it. The story is the house's own, and the name began as its product name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Date and house origin opened; bead story and Meiji line cut as unopened",
-        "evidenceIds": [
-          "EVIDENCE-9E3E790708779DC49A4FF3C6",
-          "EVIDENCE-89C406F95A259FCBD6A51D79"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,193 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhi-lan-xiang",
+    "slug": "zhi-lan-xiang",
+    "kind": "cultivar",
+    "label": "Zhi Lan Xiang",
+    "visibility": "public",
+    "nativeName": "芝兰香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p23",
+      "he-shaking-2026",
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A scent, not one bush",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strains",
+        "label": "The strains behind it",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "relatives-why",
+        "label": "What the DNA does and does not show",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "orchid-why",
+        "label": "What makes the orchid",
+        "sourceIds": [
+          "dancong-aroma-2020",
+          "he-shaking-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhong-cha-pai",
+    "slug": "zhong-cha-pai",
+    "kind": "leaf_grade",
+    "label": "Zhong Cha Pai",
+    "visibility": "public",
+    "nativeName": "中茶牌",
+    "parentId": "shou",
+    "classOf": "any",
+    "sourceIds": [
+      "xinhua-zhongcha-75-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhong Cha Pai means on a cake",
+        "sourceIds": []
+      },
+      {
+        "key": "one-character-story",
+        "label": "A company that changed one character",
+        "sourceIds": [
+          "xinhua-zhongcha-75-2024"
+        ]
+      },
+      {
+        "key": "era",
+        "label": "Ask when it was made",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-cakes",
+        "label": "Ripe tea under the mark",
+        "sourceIds": []
+      },
+      {
+        "key": "reading-the-label",
+        "label": "Look past the wrapper",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "zhu-ye-dancong",
+    "slug": "zhu-ye-dancong",
+    "kind": "cultivar",
+    "label": "Zhu Ye Dancong",
+    "visibility": "public",
+    "nativeName": "竹叶单丛",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A leaf like bamboo",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhuangyuan-hong",
+    "slug": "zhuangyuan-hong",
+    "kind": "cultivar",
+    "label": "Zhuangyuan Hong",
+    "visibility": "public",
+    "nativeName": "状元红",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "global-tea-hut-2021-12-p20",
+      "wikipedia-zh-zhuangyuanhong"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhuangyuan Hong is",
+        "sourceIds": [
+          "global-tea-hut-2021-12-p20",
+          "wikipedia-zh-zhuangyuanhong"
+        ]
+      },
+      {
+        "key": "name-why",
+        "label": "Why one bush can have a name of its own",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhudong",
+    "slug": "zhudong",
+    "kind": "tea_area",
+    "label": "Zhudong",
+    "visibility": "public",
+    "nativeName": "竹東",
+    "parentId": "hsinchu",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea",
+      "wikipedia-zh-zhudong"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Zhudong is",
+        "sourceIds": [
+          "wikipedia-zh-zhudong"
+        ]
+      },
+      {
+        "key": "in-oriental-beauty",
+        "label": "Zhudong and Oriental Beauty",
+        "sourceIds": [
+          "wikipedia-zh-taiwan-tea"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zi-juan",
     "slug": "zi-juan",
     "kind": "cultivar",

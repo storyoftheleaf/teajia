@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "lin-meizhan-2022",
+    "publisher": "Science and Technology of Food Industry",
+    "publisherRoleLabel": "Original research",
+    "title": "Quality Difference Analysis of Meizhan Black Tea and Meizhan White Tea",
+    "author": "Lin Yanping, Huang Yibiao",
+    "publishedDate": "2022-02",
+    "url": "https://doaj.org/article/306b0e2b34b44250ac3a649b16fb4bd9"
+  },
+  {
     "sourceId": "lincang-genomes-2022",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",
@@ -473,6 +482,24 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
   },
   {
+    "sourceId": "netease-xishan-letters-2025",
+    "publisher": "Xunzhoufu, on NetEase",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan: the tea sent to Beijing and the letters that came back",
+    "author": "",
+    "publishedDate": "2025-02-14",
+    "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html"
+  },
+  {
+    "sourceId": "netease-xishan-nuns-2025",
+    "publisher": "Xunzhoufu, on NetEase",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan: the nuns who changed how a convent lived",
+    "author": "",
+    "publishedDate": "2025-08-14",
+    "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+  },
+  {
     "sourceId": "niu-three-black-teas-2022",
     "publisher": "Molecules",
     "publisherRoleLabel": "Original research",
@@ -606,6 +633,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023",
     "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+  },
+  {
+    "sourceId": "peoples-daily-an-cha-2019",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "History feature",
+    "title": "An Cha, the fragrance picked up again",
+    "author": "Si Xiong",
+    "publishedDate": "2019-06-22",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
   },
   {
     "sourceId": "peoples-daily-enshi-2023",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Liao Jinliang",
     "publishedDate": "2021-08-20",
     "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
-  },
-  {
-    "sourceId": "roast-volatiles-2023",
-    "publisher": "Current Research in Food Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Comparative study of the volatile fingerprints of roasted and unroasted oolong tea by sensory profiling and HS-SPME-GC-MS",
-    "author": "Wang and others",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9852928/"
-  },
-  {
-    "sourceId": "rougui-cinnamon-sensomics-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi Rock Tea: core odorants, perceptual masking, and thermal modulation (Deng, Luo, Tao)",
-    "author": "",
-    "publishedDate": "2026-07-22",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487601/"
-  },
-  {
-    "sourceId": "rougui-origin-2023",
-    "publisher": "npj Science of Food",
-    "publisherRoleLabel": "Original research",
-    "title": "Metabolomics integrated with machine learning to discriminate the geographic origin of Rougui Wuyi rock tea",
-    "author": "Peng Y et al.",
-    "publishedDate": "2023",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
-  },
-  {
-    "sourceId": "sandasi-2016",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "The Application of Vibrational Spectroscopy Techniques in the Qualitative Assessment of Material Traded as Ginseng",
-    "author": "Sandasi et al.",
-    "publishedDate": "2016",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
   }
 ];

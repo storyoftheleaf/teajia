@@ -5,6 +5,104 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "menghai-tea-mountain-circuit",
+    "slug": "menghai-tea-mountain-circuit",
+    "kind": "reference_topic",
+    "label": "Menghai Tea Mountain Circuit",
+    "visibility": "draft",
+    "parentId": "menghai-county",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "sections": [
+      {
+        "key": "editorial-boundary",
+        "label": "An itinerary, not an origin",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      },
+      {
+        "key": "seven-mountain-route",
+        "label": "Seven mountain stops",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      },
+      {
+        "key": "reading-the-circuit",
+        "label": "Reading the circuit",
+        "sourceIds": [
+          "ctma-menghai-seven-mountains-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mengku-da-ye-zhong",
+    "slug": "mengku-da-ye-zhong",
+    "kind": "cultivar",
+    "label": "Mengku large leaf",
+    "visibility": "public",
+    "nativeName": "勐库大叶种",
+    "growsIn": "mengku-township-lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "lincang-resequencing-frontiers-2022",
+      "mengku-daye-zhwiki",
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Mengku large leaf is",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The plant",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "The Bingdao gardens",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "carrying-pole-story",
+        "label": "Seeds inside a carrying pole",
+        "sourceIds": [
+          "sina-bingdao-origins",
+          "sohu-tea-notes-bingdao-2023"
+        ]
+      },
+      {
+        "key": "spread-why",
+        "label": "A trail in the genome",
+        "sourceIds": [
+          "lincang-resequencing-frontiers-2022"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Names around it",
+        "sourceIds": []
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "mengku-township-lincang",
     "slug": "mengku-township-lincang",
     "kind": "tea_area",
@@ -834,143 +932,42 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
-    "id": "nantou",
-    "slug": "nantou",
-    "kind": "major_region",
-    "label": "Nantou",
+    "id": "nanshan-bai-mao",
+    "slug": "nanshan-bai-mao",
+    "kind": "tea_type",
+    "label": "Nanshan Bai Mao",
     "visibility": "public",
-    "nativeName": "南投",
-    "parentId": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Nantou is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-people-value-it",
-        "label": "Why people value Nantou tea",
-        "sourceIds": []
-      },
-      {
-        "key": "altitude-bands",
-        "label": "Low, middle and high Nantou",
-        "sourceIds": []
-      },
-      {
-        "key": "lugu-dong-ding",
-        "label": "Lugu and Dong Ding",
-        "sourceIds": []
-      },
-      {
-        "key": "shan-lin-xi",
-        "label": "Shan Lin Xi",
-        "sourceIds": []
-      },
-      {
-        "key": "ren-ai-and-lishan",
-        "label": "Ren'ai Township and Lishan",
-        "sourceIds": []
-      },
-      {
-        "key": "sun-moon-lake",
-        "label": "Sun Moon Lake and Yuchi",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "nara-prefecture",
-    "slug": "nara-prefecture",
-    "kind": "tea_area",
-    "label": "Nara",
-    "visibility": "public",
-    "nativeName": "奈良県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p03",
-      "global-tea-hut-2020-07-p29",
-      "japan-ssr-parentage-2021",
-      "wikipedia-en-sayama-tea-2026",
-      "wikipedia-en-tea-in-japan-2026"
+    "nativeName": "南山白毛茶",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
     ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Nara tea grows",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p03"
-        ]
-      },
-      {
-        "key": "slow-spring",
-        "label": "A slower spring",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p03",
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "old-customs",
-        "label": "Old ties to temple and household",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026",
-          "wikipedia-en-tea-in-japan-2026"
-        ]
-      },
-      {
-        "key": "yamatomidori",
-        "label": "Yamatomidori, Nara's bush",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p03",
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nishio-city-aichi",
-    "slug": "nishio-city-aichi",
-    "kind": "tea_area",
-    "label": "Nishio",
-    "visibility": "public",
-    "nativeName": "西尾市",
-    "parentId": "japan",
     "leaf": "green",
     "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-en-nishio-2026",
-      "wikipedia-tencha-en"
+      "wikipedia-jianwen"
     ],
     "sections": [
       {
-        "key": "where-it-is",
-        "label": "Where Nishio is",
+        "key": "definition",
+        "label": "White hair tea from the jasmine town",
+        "sourceIds": []
+      },
+      {
+        "key": "emperor-story",
+        "label": "The emperor who may have got away",
         "sourceIds": [
-          "wikipedia-en-nishio-2026"
+          "wikipedia-jianwen"
         ]
       },
       {
-        "key": "matcha",
-        "label": "A matcha town",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "wikipedia-en-nishio-2026",
-          "wikipedia-tencha-en"
-        ]
+        "key": "medal",
+        "label": "The medal from a fair that wasn’t there",
+        "sourceIds": []
       },
       {
-        "key": "tencha-why",
-        "label": "Why the leaf is left flat",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p41",
-          "global-tea-hut-2020-07-p29",
-          "wikipedia-tencha-en"
-        ]
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
       }
     ]
   }

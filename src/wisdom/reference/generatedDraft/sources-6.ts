@@ -5,6 +5,69 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "two-ap-foods-review-2017-2026",
+    "publisher": "Food chemistry",
+    "publisherRoleLabel": "Original research",
+    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
+    "author": "Wei X, Handoko DD, Pather L, Methven L, Elmore JS",
+    "publishedDate": "2017",
+    "url": "https://europepmc.org/article/MED/28490108"
+  },
+  {
+    "sourceId": "unban-miang-2026",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Valorization and Functional Enhancement of Mature Assam Tea Leaves Through Indigenous Filamentous Fungi-Based Fermentation",
+    "author": "Unban K et al.",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163280/"
+  },
+  {
+    "sourceId": "unpruned-tea-trees-yunnan-2022",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Unpruning improvement the quality of tea through increasing the levels of amino acids and reducing contents of flavonoids and caffeine",
+    "author": "",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
+  },
+  {
+    "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
+    "publisher": "Molecules (MDPI)",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
+    "author": "",
+    "publishedDate": "2023-04-14",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
+  },
+  {
+    "sourceId": "wambulwa-africa-2017",
+    "publisher": "Scientific Reports",
+    "publisherRoleLabel": "Original research",
+    "title": "Multiple origins and a narrow genepool characterise the African tea germplasm",
+    "author": "Wambulwa and others",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5481375/"
+  },
+  {
+    "sourceId": "wang-2020-longjing43-genome",
+    "publisher": "Nature Communications",
+    "publisherRoleLabel": "Original research",
+    "title": "Population sequencing enhances understanding of tea plant evolution",
+    "author": "Xinchao Wang et al.",
+    "publishedDate": "2020",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
+  },
+  {
+    "sourceId": "wang-2021-huangdan-genome",
+    "publisher": "Horticulture Research",
+    "publisherRoleLabel": "Original research",
+    "title": "Genetic basis of high aroma and stress tolerance in the oolong tea cultivar genome",
+    "author": "Pengjie Wang et al.",
+    "publishedDate": "2021-05",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087695/"
+  },
+  {
     "sourceId": "wang-altitude-2024",
     "publisher": "MDPI Agronomy",
     "publisherRoleLabel": "Original research",
@@ -833,75 +896,12 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
   },
   {
-    "sourceId": "wikipedia-jin-xuan-en",
+    "sourceId": "wikipedia-jianwen",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
-    "title": "Jin Xuan tea",
+    "title": "Jianwen Emperor",
     "author": "",
     "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
-  },
-  {
-    "sourceId": "wikipedia-korean-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Korean tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Korean_tea"
-  },
-  {
-    "sourceId": "wikipedia-korean-tea-ceremony",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Korean tea ceremony",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Korean_tea_ceremony"
-  },
-  {
-    "sourceId": "wikipedia-kukicha",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kukicha",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Kukicha"
-  },
-  {
-    "sourceId": "wikipedia-la-cumbre",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "La Cumbre, Valle del Cauca",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
-  },
-  {
-    "sourceId": "wikipedia-lahpet-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lahpet",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Lahpet"
-  },
-  {
-    "sourceId": "wikipedia-lam-dong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lâm Đồng province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/L%C3%A2m_%C4%90%E1%BB%93ng_province"
-  },
-  {
-    "sourceId": "wikipedia-lao-cai-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Lao Cai province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/L%C3%A0o_Cai_province"
+    "url": "https://en.wikipedia.org/wiki/Jianwen_Emperor"
   }
 ];

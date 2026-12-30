@@ -5,6 +5,265 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "huangshan:maofeng",
+    "pageId": "huangshan",
+    "sectionKey": "maofeng",
+    "label": "Maofeng, the downy peak",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛峰",
+        "pinyin": "maofeng",
+        "gloss": "fur peak"
+      },
+      {
+        "original": "谢正安",
+        "pinyin": "Xie Zhengan",
+        "gloss": "a Huizhou tea merchant"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangshan Maofeng and its history",
+    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Huangshan Maofeng and its history",
+        "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Merchant, year and village on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-646B8D89A65B083EEF1E1AD2",
+          "EVIDENCE-E80E0A08400881A67BF74E37"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:seed-why",
+    "pageId": "huangshan",
+    "sectionKey": "seed-why",
+    "label": "Why no two old bushes match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic variety of Huangshan landraces",
+    "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
+    "sourceIds": [
+      "huangshan-landraces-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic variety of Huangshan landraces",
+        "text": "Tea seed is a new mix every time, because a tea plant cannot normally pollinate itself. A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local seed grown types, and found 180 different gene versions among them. The plants fell into two loose groups that did not differ much between counties, as expected among close neighbours. The authors also note that these old mixtures have been giving way to clones in recent years. A seed grown garden is a small library; a clonal one is one book copied.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; same numbers as the live Qimen bush page",
+        "evidenceIds": [
+          "EVIDENCE-E2087499FC7395C14B67CB95",
+          "EVIDENCE-88F36BB1DD4730BFE21BA12A",
+          "EVIDENCE-784F3ED4096B6DEB91C77E87",
+          "EVIDENCE-DEA2EEF2D1694846DA84C15C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:village-making",
+    "pageId": "huangshan",
+    "sectionKey": "village-making",
+    "label": "How a village does it",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One village account of hand making",
+    "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One village account of hand making",
+        "text": "In Xiangtan village, visited in 2017, the bushes are raised from seed, some thirty to forty years old, and Maofeng is made by hand over charcoal. The fresh shoots are first tossed on a mesh screen over a hot fire, then moved to big bamboo baskets over a gentler one until dry. The buds are left as they grew and not rolled. Much Maofeng elsewhere is made by machine.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
+        "evidenceIds": [
+          "EVIDENCE-05D73E50102B1C27566725AD",
+          "EVIDENCE-ED48EEC913ED097111F7860D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huangshan:where-it-is",
+    "pageId": "huangshan",
+    "sectionKey": "where-it-is",
+    "label": "A mountain and a city",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The mountain and the wider city named after it",
+    "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mountain and the wider city named after it",
+        "text": "Huangshan, Yellow Mountain, is a granite range in southern Anhui, and also the name of the city that governs the country around it, Qimen and Taiping included. So Huangshan on a tea can mean the peaks or a wide district of hills. The mountain park is a World Heritage site. Much of the tea that carries the name grows in the lower hills and villages round it, though accounts of Maofeng still count parts of the scenic area itself.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both tellings of the park question cited",
+        "evidenceIds": [
+          "EVIDENCE-62474D28376E14940697A89C",
+          "EVIDENCE-80811BF53FEB9C038A881BA0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huoshan-huangya:cousin",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "cousin",
+    "label": "Not the large leaf yellow",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黄大茶",
+        "pinyin": "huang da cha",
+        "gloss": "large yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangya against Huangdacha",
+    "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
+    "sourceIds": [
+      "zhai-twelve-yellow-teas-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Huangya against Huangdacha",
+        "text": "The same county name sits on a very different tea, Huoshan Huangdacha, the large yellow made from older leaves and stems. A 2024 study set 12 yellow teas side by side, both Huoshan teas among them. The large yellow stood apart from all the others and had the lowest total polyphenols, while the bud teas and the small leaf teas could not be cleanly told from each other.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract and results opened; wording softened from far lower to lowest",
+        "evidenceIds": [
+          "EVIDENCE-339C58612D3C33A62E2EE778"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huoshan-huangya:definition",
+    "pageId": "huoshan-huangya",
+    "sectionKey": "definition",
+    "label": "Huoshan's yellow sprout",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "huangya",
+        "huoshan"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雀舌",
+        "pinyin": "que she",
+        "gloss": "sparrow's tongue"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity, picking and shape",
+    "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
+    "sourceIds": [
+      "wiki-huoshan-zh",
+      "wikipedia-huoshan-huangya-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity, picking and shape",
+        "text": "Huoshan Huangya is a yellow tea from Huoshan county in western Anhui, its name meaning the yellow sprouts of Huo Mountain. It is picked in early April as one bud with a leaf or two barely open. The finished tea is tight and slim, likened to a sparrow's tongue, golden and showing white down.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both encyclopedia entries opened and agree on place, picking and shape",
+        "evidenceIds": [
+          "EVIDENCE-FCAF9F9A34D6F41D2ED8DBA7",
+          "EVIDENCE-1A40F97CB055663040F5841B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "huoshan-huangya:history",
     "pageId": "huoshan-huangya",
     "sectionKey": "history",
@@ -712,228 +971,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-E0EBA4EEBB5C0FDBF4C4F160"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:history",
-    "pageId": "japan",
-    "sectionKey": "history",
-    "label": "How tea came to Japan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "the Uji grower credited with the sencha method"
-      }
-    ],
-    "rev": 1,
-    "scope": "Early history of tea in Japan",
-    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-en-history-of-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Early history of tea in Japan",
-        "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-DE5B5EFA705D82B5421824C0",
-          "EVIDENCE-07D9B25270F130526CA1A8B9",
-          "EVIDENCE-1A96C194E8969F1BD9F674B2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:known-for",
-    "pageId": "japan",
-    "sectionKey": "known-for",
-    "label": "What Japan is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "煎茶",
-        "pinyin": "sencha",
-        "gloss": "steamed and rolled green leaf"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Japanese tea types in general",
-    "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Japanese tea types in general",
-        "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-A9B9D3EF2FD9F5002A516522",
-          "EVIDENCE-C96359D1B3B938F3B5329E92"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:plants-why",
-    "pageId": "japan",
-    "sectionKey": "plants-why",
-    "label": "Why Uji and Shizuoka differ in their old bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "seed-grown local tea, not a named cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of Japanese seed-grown tea",
-    "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetics of Japanese seed-grown tea",
-        "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2019 SNP study and 2026 review opened; group count and 62.2 percent confirmed",
-        "evidenceIds": [
-          "EVIDENCE-FF5B65BC651FECF9CE31554F",
-          "EVIDENCE-A95F7449796CCD3FFEBE3554"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "japan:where-it-is",
-    "pageId": "japan",
-    "sectionKey": "where-it-is",
-    "label": "Where Japan's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea geography of Japan",
-    "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea geography of Japan",
-        "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; the 2024 change of lead opened in a second entry",
-        "evidenceIds": [
-          "EVIDENCE-163F1EFB64C7695CF7B4E868",
-          "EVIDENCE-423D720A75FCF66570C1EAFA",
-          "EVIDENCE-3103E46DF544A6C98C6F6773"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "jasmine-tea:definition",
-    "pageId": "jasmine-tea",
-    "sectionKey": "definition",
-    "label": "Tea that has slept with flowers",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "茉莉花茶",
-        "pinyin": "mo li hua cha",
-        "gloss": "jasmine flower tea"
-      },
-      {
-        "original": "香片",
-        "pinyin": "xiang pian",
-        "gloss": "fragrant slices, a northern name"
-      }
-    ],
-    "rev": 1,
-    "scope": "What it is, its base teas and names",
-    "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea.",
-    "sourceIds": [
-      "wikipedia-en-jasmine-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What it is, its base teas and names",
-        "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Entry and two studies opened agree on flower, base and method",
-        "evidenceIds": [
-          "EVIDENCE-F3572B65DFE9E06C8841BED7"
         ]
       }
     ],

@@ -3,6 +3,132 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "lao-man-e:history",
+    "pageId": "lao-man-e",
+    "sectionKey": "history",
+    "label": "The village the others paid",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Settlement and land relations.",
+    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:salt-story",
+    "pageId": "lao-man-e",
+    "sectionKey": "salt-story",
+    "label": "Fifty kilos of tea for one of salt",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea, salt and the brand signs, told in 2021.",
+    "text": "Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.\n\nIn the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.\n\nThen it turned around. Dai people now climb the mountain to work as tea pickers.\n\nWhen the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:temple-and-trees",
+    "pageId": "lao-man-e",
+    "sectionKey": "temple-and-trees",
+    "label": "Temple and tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗",
+        "pinyin": "Bulang",
+        "gloss": "the people of the village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Religion and tea ritual in the village.",
+    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27",
+      "yan-laomane-consecration-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:where-it-is",
+    "pageId": "lao-man-e",
+    "sectionKey": "where-it-is",
+    "label": "Where Lao Man'e is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [
+      {
+        "original": "老曼峨",
+        "pinyin": "Lao Man'e",
+        "gloss": "old Man'e village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location, administration and garden area.",
+    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-xian-weng:definition",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "definition",
+    "label": "The old immortal",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [
+      {
+        "original": "老仙翁",
+        "pinyin": "lao xian weng",
+        "gloss": "old immortal"
+      }
+    ],
+    "rev": 2,
+    "scope": "Name, scent family and the mother tree",
+    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lao-xian-weng:dna-why",
     "pageId": "lao-xian-weng",
     "sectionKey": "dna-why",
@@ -748,205 +874,89 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
-    "claimId": "liu-an:ageing",
-    "pageId": "liu-an",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Liu An",
-    "axis": "type",
+    "claimId": "lingyun-bai-hao:common-impressions",
+    "pageId": "lingyun-bai-hao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "anhui"
+        "guangxi"
       ],
-      "type": "Dark",
       "name_any": [
-        "liu",
-        "luan",
-        "an"
+        "lingyun"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Liu An basket tea style kit",
-    "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice a full, thick cup, chestnut and flowers, fine down floating in it, and a sweet aftertaste.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "liu-an:an-cha-dew",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-dew",
-    "label": "The night in the dew",
+    "claimId": "lingyun-bai-hao:definition",
+    "pageId": "lingyun-bai-hao",
+    "sectionKey": "definition",
+    "label": "The tree with furry leaves",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Dark",
+      "type": "Green",
       "origin_includes": [
-        "anhui"
+        "guangxi"
       ],
       "name_any": [
-        "liu",
-        "luan",
-        "an"
+        "lingyun"
       ]
     },
     "terms": [
       {
-        "original": "夜露",
-        "pinyin": "ye lu",
-        "gloss": "night dew"
+        "original": "凌云白毫",
+        "pinyin": "língyún báiháo",
+        "gloss": "Lingyun white down"
       },
       {
-        "original": "露茶",
-        "pinyin": "lu cha",
-        "gloss": "setting the tea out in the dew"
-      },
-      {
-        "original": "白露",
-        "pinyin": "bai lu",
-        "gloss": "White Dew, a solar term in September"
+        "original": "白毛茶",
+        "pinyin": "bái máo chá",
+        "gloss": "white hair tea, its older name"
       }
     ],
     "rev": 1,
-    "scope": "The dew, steaming and basket steps of An Cha",
-    "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+    "scope": "public Tea Wisdom page",
+    "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
     "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3"
+      "sohu-lingyun-2022"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "liu-an:an-cha-grades",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-grades",
-    "label": "The grades on an An Cha basket",
+    "claimId": "lingyun-bai-hao:down-why",
+    "pageId": "lingyun-bai-hao",
+    "sectionKey": "down-why",
+    "label": "What is in the down",
     "axis": "type",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Dark",
+      "type": "Green",
       "origin_includes": [
-        "anhui"
+        "guangxi"
       ],
       "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特贡",
-        "pinyin": "te gong",
-        "gloss": "special tribute, the top grade"
-      },
-      {
-        "original": "贡尖",
-        "pinyin": "gong jian",
-        "gloss": "tribute tip"
-      },
-      {
-        "original": "毛尖",
-        "pinyin": "mao jian",
-        "gloss": "downy tip"
-      },
-      {
-        "original": "一级",
-        "pinyin": "yi ji",
-        "gloss": "first grade"
-      },
-      {
-        "original": "二级",
-        "pinyin": "er ji",
-        "gloss": "second grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "The grade words used on An Cha, the basket tea of Qimen",
-    "text": "An Cha is commonly sorted into five grades. From the most tender leaf down they are Tegong, special tribute; Gongjian, tribute tip; Maojian, downy tip; then Yi Ji and Er Ji, first and second grade. So Yi Ji, though it means first grade, is the fourth of the five, and Gongjian is the second. On Anhua dark tea from Hunan the word Gongjian names the middle one of three basket teas, made mostly from second grade leaf. A shared grade word does not mean matching leaf, and a grade speaks of the leaf, not of its age.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liu-an:an-cha-history",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-history",
-    "label": "The old firms and their papers",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孙义顺",
-        "pinyin": "Sun Yi Shun",
-        "gloss": "an old An Cha firm"
-      },
-      {
-        "original": "顺",
-        "pinyin": "shun",
-        "gloss": "smooth, favourable"
-      },
-      {
-        "original": "春",
-        "pinyin": "chun",
-        "gloss": "spring"
-      },
-      {
-        "original": "三票",
-        "pinyin": "san piao",
-        "gloss": "three tickets"
-      }
-    ],
-    "rev": 1,
-    "scope": "The pre-war An Cha firms and labels",
-    "text": "Old An Cha was a trade of many small houses. A 1932 book on Qimen tea lists 47 firms making it. About 30 had names built on shun, meaning favourable, and about six on chun, meaning spring. Their baskets carried three printed papers, at the top, middle and bottom, and a carved camphor wood block for the bottom one has survived in a family tied to the firm Xiang Yang Chun. Sun Yi Shun was one of the shun names, and it was a Sun Yi Shun basket that was sent to Anhui in 1983 to ask for the tea to be made again.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "liu-an:an-cha-sun-why",
-    "pageId": "liu-an",
-    "sectionKey": "an-cha-sun-why",
-    "label": "Why the drying of the rough tea matters",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
+        "lingyun"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Rough An Cha in one study, three drying methods",
-    "text": "Sun or oven changes what the rough tea carries into the basket. A 2025 study took Zhuye leaf from Tafang in Qimen, rolled it, and dried it by sun, by hot air or by both. Trained tasters scored bitterness 2.70 for the sun dried tea against 3.64 for the hot air one, and astringency 1.93 against 2.79. The sun dried leaf had less EGCG and ECG, two catechins that grip the tongue, and more of three flavonol glycosides. The findings concern rough tea before its autumn refining, not a finished or aged basket.",
+    "scope": "public Tea Wisdom page",
+    "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
     "sourceIds": [
-      "ye-2025"
+      "cao-tea-hairs-2020"
     ],
     "reviewState": "approved"
   }

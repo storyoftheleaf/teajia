@@ -64759,6 +64759,616 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "guiping-xishan:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "xishan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "西山",
+          "pinyin": "xīshān",
+          "gloss": "West Hill"
+        },
+        {
+          "original": "桂平",
+          "pinyin": "guìpíng",
+          "gloss": "Guiping"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-432F91CAC94141E8E74EFA4B"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guiping-xishan:nuns-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "xishan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "宽能",
+          "pinyin": "kuānnéng",
+          "gloss": "Kuanneng"
+        },
+        {
+          "original": "昌慧",
+          "pinyin": "chānghuì",
+          "gloss": "Changhui"
+        },
+        {
+          "original": "洗石庵",
+          "pinyin": "xǐshí ān",
+          "gloss": "Stone Washing Convent"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety three. The convent is still known for its tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-E410B903C304FE65B014687C",
+            "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+            "EVIDENCE-487F3112215303DB52C6A9EC",
+            "EVIDENCE-4C0700F533871F69D7164493"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-E410B903C304FE65B014687C",
+            "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+            "EVIDENCE-487F3112215303DB52C6A9EC",
+            "EVIDENCE-4C0700F533871F69D7164493"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guiping-xishan:chess-legend",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "xishan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "棋盘石",
+          "pinyin": "qípán shí",
+          "gloss": "Chessboard Rock"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-AEDA5E4E78A81F467DACF937"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "guiping-xishan:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "xishan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lingyun-bai-hao:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "lingyun"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "凌云白毫",
+          "pinyin": "língyún báiháo",
+          "gloss": "Lingyun white down"
+        },
+        {
+          "original": "白毛茶",
+          "pinyin": "bái máo chá",
+          "gloss": "white hair tea, its older name"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-1499CFB04A9E387BC5446D7A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lingyun-bai-hao:six-teas",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "lingyun"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "一茶千化",
+          "pinyin": "yī chá qiān huà",
+          "gloss": "one tea, a thousand changes"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "This is an unusually willing leaf. People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4C3E99CA58927274C15DC5C7"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4C3E99CA58927274C15DC5C7"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lingyun-bai-hao:down-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "lingyun"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-C881004DC963B275BD0DF365"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lingyun-bai-hao:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "lingyun"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice a full, thick cup, chestnut and flowers, fine down floating in it, and a sweet aftertaste.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "nanshan-bai-mao:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "nanshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "南山白毛茶",
+          "pinyin": "nánshān bái máo chá",
+          "gloss": "South Hill white hair tea"
+        },
+        {
+          "original": "横州",
+          "pinyin": "héngzhōu",
+          "gloss": "Hengzhou"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Hengzhou, in the south of Guangxi, is where China grows most of its jasmine. It has an older tea of its own, and this is it. The leaf is small and curled, with white down on the back, and people find lotus in its scent.\n\nIt grows on Nanshan, South Hill, around a temple.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "nanshan-bai-mao:emperor-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "nanshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "建文",
+          "pinyin": "jiànwén",
+          "gloss": "the emperor Jianwen"
+        },
+        {
+          "original": "应天寺",
+          "pinyin": "yìngtiān sì",
+          "gloss": "Yingtian Temple"
+        },
+        {
+          "original": "圣种",
+          "pinyin": "shèng zhǒng",
+          "gloss": "sacred seed"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In 1402 the Ming emperor Jianwen lost his throne to his uncle. The uncle’s army came into Nanjing and the palace burned down. Three bodies were found, and people were told they were the emperor, his wife and their son. But the rumours began at once, and for centuries there were stories that he had slipped out, dressed as a monk, and was living quietly somewhere far away.\n\nHengzhou says it was here. The story goes that he lived fifteen years in the temple on Nanshan and planted seven tea bushes he had carried with him. The temple is named Yingtian, answering heaven, and the tea is still called the sacred seed.\n\nEarly this century there were six or seven old trees beside the temple, with trunks as thick as a bowl. Nobody seems to have tested how old they were. In 2003 the county’s farm office sawed the trunks down, hoping that new shoots would give it young plants to grow.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-3EB9D2A81458FB730EF5AD4C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "nanshan-bai-mao:medal",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "nanshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is the one held in San Francisco in 1915 to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "nanshan-bai-mao:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Green",
+        "origin_includes": [
+          "guangxi"
+        ],
+        "name_any": [
+          "nanshan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice lotus or a light flower scent, a fresh green taste and a clean, cool finish.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "liu-an:parcel-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan",
+          "an"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "关奋发",
+          "pinyin": "guān fènfā",
+          "gloss": "Guan Fenfa"
+        },
+        {
+          "original": "汪镇响",
+          "pinyin": "wāng zhènxiǎng",
+          "gloss": "Wang Zhenxiang"
+        },
+        {
+          "original": "汪寿康",
+          "pinyin": "wāng shòukāng",
+          "gloss": "Wang Shoukang"
+        },
+        {
+          "original": "芦溪",
+          "pinyin": "lúxī",
+          "gloss": "Luxi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.\n\nThe letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s.\n\nThe company asked its way to Qimen, and then to the village of Luxi. People there looked at the dark, rough leaf, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.\n\nThen Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good.\n\nThe next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B7B12C33C119840544720CB7",
+            "EVIDENCE-4802D8FF2A272FD50DAD1913"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.\n\nThe letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s.\n\nThe company asked its way to Qimen, and then to the village of Luxi. People there looked at it, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.\n\nThen Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good.\n\nThe next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-B7B12C33C119840544720CB7",
+            "EVIDENCE-4802D8FF2A272FD50DAD1913"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "liu-an:dew-legend",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "anhui"
+        ],
+        "type": "Dark",
+        "name_any": [
+          "liu",
+          "luan",
+          "an"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "妙静",
+          "pinyin": "miàojìng",
+          "gloss": "Miaojing"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The night in the dew has its own story, which the old tea makers of the Sun Yi Shun firm used to tell.\n\nIn 1725 a nun named Miaojing picked some leaf from the tree beside her convent, spread it on a stone to dry and rolled it in her hands. Then she forgot about it. In the morning the ball of leaf was wet with dew and had turned black. She wrapped it in bamboo leaf from the stream, dried it and hung it on a pillar.\n\nYears later she fell ill, remembered the tea and boiled some, and she got better. After that the nuns made it for anyone who came. Soldiers burned the convent in the end, and a young nun who got away took the way of making it with her.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-706CCBAD6D181EFFD180E399"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

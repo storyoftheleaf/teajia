@@ -51616,6 +51616,349 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "sohu-guiping-xishan-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Guiping Jiefang, on Sohu",
+        "publisher_role_label": "Local history feature",
+        "title": "Guiping Xishan tea and its thousand years",
+        "url": "https://www.sohu.com/a/431402720_120053185",
+        "published_date": "2020-11-12"
+      },
+      "original_title": "桂平人才懂的故事：一千多年历史的桂平西山茶，了解一下？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-432F91CAC94141E8E74EFA4B",
+          "locator": {
+            "heading": "The county book",
+            "section": "The county book",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "432f91cac94141e8e74efa4b2439e4c9e0f1a5b667e110b45713b8a45ed19ed7",
+          "uses": [
+            {
+              "page_id": "guiping-xishan",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AEDA5E4E78A81F467DACF937",
+          "locator": {
+            "heading": "The woodcutter",
+            "section": "The woodcutter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "aeda5e4e78a81f467dacf9379b9f1930410471bce28a472ba7008cad4aae5888",
+          "uses": [
+            {
+              "page_id": "guiping-xishan",
+              "section_key": "chess-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-E410B903C304FE65B014687C",
+          "locator": {
+            "heading": "The second letter",
+            "section": "The second letter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e410b903c304fe65b014687c4cb14cfcc2292a2a7a6983081f6ad94f01d8eac1",
+          "uses": [
+            {
+              "page_id": "guiping-xishan",
+              "section_key": "nuns-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-xishan-nuns-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xunzhoufu, on NetEase",
+        "publisher_role_label": "Local history feature",
+        "title": "Guiping Xishan: the nuns who changed how a convent lived",
+        "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html",
+        "published_date": "2025-08-14"
+      },
+      "original_title": "桂平西山：罕世舍利三珠，比丘尼革新修行，“学术化，生产化”农禅",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+          "locator": {
+            "heading": "Working the hill",
+            "section": "Working the hill",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6d2e5e0ee3ac872a6501e9b73c4502fd955663e99ca7e4aab1de7c87f1b3f595",
+          "uses": [
+            {
+              "page_id": "guiping-xishan",
+              "section_key": "nuns-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-487F3112215303DB52C6A9EC",
+          "locator": {
+            "heading": "The new jackets",
+            "section": "The new jackets",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "487f3112215303db52c6a9ecd09b5a535a83a8dade5a31cdae311e3370bc0e87",
+          "uses": [
+            {
+              "page_id": "guiping-xishan",
+              "section_key": "nuns-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-xishan-letters-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xunzhoufu, on NetEase",
+        "publisher_role_label": "Local history feature",
+        "title": "Guiping Xishan: the tea sent to Beijing and the letters that came back",
+        "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html",
+        "published_date": "2025-02-14"
+      },
+      "original_title": "桂平西山：伟人喝了桂平寄赠的西山茶绝口称赞，随即吩咐身边秘书复信致谢",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4C0700F533871F69D7164493",
+          "locator": {
+            "heading": "The first years",
+            "section": "The first years",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4c0700f533871f69d716449386448296f6b32fb2a34b1e830c02737199b38d7e",
+          "uses": [
+            {
+              "page_id": "guiping-xishan",
+              "section_key": "nuns-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-lingyun-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Guangxi Haoye, on Sohu",
+        "publisher_role_label": "Specialist editorial",
+        "title": "Lingyun white down",
+        "url": "https://www.sohu.com/a/546717401_120077001",
+        "published_date": "2022-05-13"
+      },
+      "original_title": "茶中之上品，君子之至宠——凌云白毫",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1499CFB04A9E387BC5446D7A",
+          "locator": {
+            "heading": "The book of 1937",
+            "section": "The book of 1937",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1499cfb04a9e387bc5446d7afa7fb6fdd70abc4f37cae93e56fdff99a7e657ce",
+          "uses": [
+            {
+              "page_id": "lingyun-bai-hao",
+              "section_key": "definition"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4C3E99CA58927274C15DC5C7",
+          "locator": {
+            "heading": "Six families",
+            "section": "Six families",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4c3e99ca58927274c15dc5c7e699d0d9ae0196a96b69412f84a50de6d24376a7",
+          "uses": [
+            {
+              "page_id": "lingyun-bai-hao",
+              "section_key": "six-teas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "cao-tea-hairs-2020",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Biomolecules",
+        "publisher_role_label": "Original research",
+        "title": "Integrative Transcriptomic and Metabolic Analyses Provide Insights into the Role of Trichomes in Tea Plant",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072466/",
+        "author": "Cao H and others",
+        "published_date": "2020"
+      },
+      "original_title": "Integrative Transcriptomic and Metabolic Analyses Provide Insights into the Role of Trichomes in Tea Plant",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C881004DC963B275BD0DF365",
+          "locator": {
+            "heading": "Abstract",
+            "section": "Abstract",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c881004dc963b275bd0df365c567b236a9718fcb88ef6c341cee6a8f9e4d2806",
+          "uses": [
+            {
+              "page_id": "lingyun-bai-hao",
+              "section_key": "down-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-jianwen",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jianwen Emperor",
+        "url": "https://en.wikipedia.org/wiki/Jianwen_Emperor",
+        "published_date": "2026"
+      },
+      "original_title": "Jianwen Emperor",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3EB9D2A81458FB730EF5AD4C",
+          "locator": {
+            "heading": "Reign and disappearance",
+            "section": "Reign and disappearance",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3eb9d2a81458fb730ef5ad4c630974fab16d1320a871ece9ca331a7f9bae0efb",
+          "uses": [
+            {
+              "page_id": "nanshan-bai-mao",
+              "section_key": "emperor-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "peoples-daily-an-cha-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Overseas Edition",
+        "publisher_role_label": "History feature",
+        "title": "An Cha, the fragrance picked up again",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm",
+        "author": "Si Xiong",
+        "published_date": "2019-06-22"
+      },
+      "original_title": "安茶续香记",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B7B12C33C119840544720CB7",
+          "locator": {
+            "heading": "The parcel",
+            "section": "The parcel",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b7b12c33c119840544720cb7d1dce4e223b4cd6355c40ffa688659113afb37c2",
+          "uses": [
+            {
+              "page_id": "liu-an",
+              "section_key": "parcel-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-an-cha-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Kuanggu Culture, on Sohu",
+        "publisher_role_label": "History feature",
+        "title": "Looking for forgotten An Cha",
+        "url": "https://www.sohu.com/a/123407756_559413",
+        "published_date": "2017-01-04"
+      },
+      "original_title": "寻访被遗忘的安茶，接续百年“圣茶”香（上）",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4802D8FF2A272FD50DAD1913",
+          "locator": {
+            "heading": "Made from scraps",
+            "section": "Made from scraps",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4802d8ff2a272fd50dad1913082a721e3a25d42278b255937f7d81ff68689919",
+          "uses": [
+            {
+              "page_id": "liu-an",
+              "section_key": "parcel-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-706CCBAD6D181EFFD180E399",
+          "locator": {
+            "heading": "The nun’s ball of leaf",
+            "section": "The nun’s ball of leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "706ccbad6d181effd180e399e7bddaee17bef572cc8087a405f5791f7af5ae9a",
+          "uses": [
+            {
+              "page_id": "liu-an",
+              "section_key": "dew-legend"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -62005,6 +62348,193 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-432F91CAC94141E8E74EFA4B",
+      "source_id": "sohu-guiping-xishan-2020",
+      "locator": {
+        "heading": "The county book",
+        "section": "The county book",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "矮株散植，根吸石髓，叶映朝暾",
+      "english": "Low bushes, planted here and there. The roots drink the marrow of the stone and the leaves catch the rising sun.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AEDA5E4E78A81F467DACF937",
+      "source_id": "sohu-guiping-xishan-2020",
+      "locator": {
+        "heading": "The woodcutter",
+        "section": "The woodcutter",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "樵夫发现自己带来的柴斧木柄已经腐朽，回到村中，竟无人相识",
+      "english": "The woodcutter found that the handle of his axe had rotted, and back in the village nobody knew him.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6D2E5E0EE3AC872A6501E9B7",
+      "source_id": "netease-xishan-nuns-2025",
+      "locator": {
+        "heading": "Working the hill",
+        "section": "Working the hill",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从附近农户借来镰刀、锄头",
+      "english": "They borrowed sickles and hoes from farmers nearby.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-487F3112215303DB52C6A9EC",
+      "source_id": "netease-xishan-nuns-2025",
+      "locator": {
+        "heading": "The new jackets",
+        "section": "The new jackets",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "庵中的教友每人做一件新上衣以作纪念",
+      "english": "Each of the sisters in the convent had a new jacket made to remember it by.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4C0700F533871F69D7164493",
+      "source_id": "netease-xishan-letters-2025",
+      "locator": {
+        "heading": "The first years",
+        "section": "The first years",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶叶产量由1949年的17斤增加到70斤",
+      "english": "The tea grew from 17 jin in 1949 to 70 jin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-1499CFB04A9E387BC5446D7A",
+      "source_id": "sohu-lingyun-2022",
+      "locator": {
+        "heading": "The book of 1937",
+        "section": "The book of 1937",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "树大者高约二丈，小者七尺，嫩叶如银针，老叶尖长如龙眼树叶而薄",
+      "english": "The big trees are about two zhang tall and the small ones seven chi. The young leaf is like a silver needle, the old leaf long and pointed like a longan leaf, but thin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4C3E99CA58927274C15DC5C7",
+      "source_id": "sohu-lingyun-2022",
+      "locator": {
+        "heading": "Six families",
+        "section": "Six families",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "能加工出绿茶、红茶、白茶、黄茶、黑茶、青茶六大茶类",
+      "english": "It can be made into all six families: green, red, white, yellow, dark and oolong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B7B12C33C119840544720CB7",
+      "source_id": "peoples-daily-an-cha-2019",
+      "locator": {
+        "heading": "The parcel",
+        "section": "The parcel",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "安徽省茶叶公司收到一个邮寄包裹，里面是一篾篓装的老茶，随附一信",
+      "english": "The Anhui Tea Company received a parcel in the post. Inside was a bamboo basket of old tea, and a letter.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4802D8FF2A272FD50DAD1913",
+      "source_id": "sohu-an-cha-2017",
+      "locator": {
+        "heading": "Made from scraps",
+        "section": "Made from scraps",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "以为只是一种粗老的茶，凭想象收了些下脚料来做安茶",
+      "english": "They took it for a coarse old tea and, going by guesswork, gathered up some leftovers to make it from.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-706CCBAD6D181EFFD180E399",
+      "source_id": "sohu-an-cha-2017",
+      "locator": {
+        "heading": "The nun’s ball of leaf",
+        "section": "The nun’s ball of leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "经过一夜的雾气露水，第二天，看见昨日揉成一团的茶，却已成为黑色",
+      "english": "After a night of mist and dew, the ball of leaf she had rolled the day before had turned black.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-E410B903C304FE65B014687C",
+      "source_id": "sohu-guiping-xishan-2020",
+      "locator": {
+        "heading": "The second letter",
+        "section": "The second letter",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "国家机关工作人员不准接受礼物",
+      "english": "People who work for the state may not accept presents.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
     }
   ]
 }

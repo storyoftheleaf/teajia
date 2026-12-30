@@ -5,6 +5,147 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "nantou",
+    "slug": "nantou",
+    "kind": "major_region",
+    "label": "Nantou",
+    "visibility": "public",
+    "nativeName": "南投",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nantou is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Nantou tea",
+        "sourceIds": []
+      },
+      {
+        "key": "altitude-bands",
+        "label": "Low, middle and high Nantou",
+        "sourceIds": []
+      },
+      {
+        "key": "lugu-dong-ding",
+        "label": "Lugu and Dong Ding",
+        "sourceIds": []
+      },
+      {
+        "key": "shan-lin-xi",
+        "label": "Shan Lin Xi",
+        "sourceIds": []
+      },
+      {
+        "key": "ren-ai-and-lishan",
+        "label": "Ren'ai Township and Lishan",
+        "sourceIds": []
+      },
+      {
+        "key": "sun-moon-lake",
+        "label": "Sun Moon Lake and Yuchi",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "nara-prefecture",
+    "slug": "nara-prefecture",
+    "kind": "tea_area",
+    "label": "Nara",
+    "visibility": "public",
+    "nativeName": "奈良県",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p03",
+      "global-tea-hut-2020-07-p29",
+      "japan-ssr-parentage-2021",
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nara tea grows",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03"
+        ]
+      },
+      {
+        "key": "slow-spring",
+        "label": "A slower spring",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03",
+          "global-tea-hut-2020-07-p29"
+        ]
+      },
+      {
+        "key": "old-customs",
+        "label": "Old ties to temple and household",
+        "sourceIds": [
+          "wikipedia-en-sayama-tea-2026",
+          "wikipedia-en-tea-in-japan-2026"
+        ]
+      },
+      {
+        "key": "yamatomidori",
+        "label": "Yamatomidori, Nara's bush",
+        "sourceIds": [
+          "global-tea-hut-2020-07-p03",
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nishio-city-aichi",
+    "slug": "nishio-city-aichi",
+    "kind": "tea_area",
+    "label": "Nishio",
+    "visibility": "public",
+    "nativeName": "西尾市",
+    "parentId": "japan",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-en-nishio-2026",
+      "wikipedia-tencha-en"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Nishio is",
+        "sourceIds": [
+          "wikipedia-en-nishio-2026"
+        ]
+      },
+      {
+        "key": "matcha",
+        "label": "A matcha town",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "wikipedia-en-nishio-2026",
+          "wikipedia-tencha-en"
+        ]
+      },
+      {
+        "key": "tencha-why",
+        "label": "Why the leaf is left flat",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p41",
+          "global-tea-hut-2020-07-p29",
+          "wikipedia-tencha-en"
+        ]
+      }
+    ]
+  },
+  {
     "id": "northern-vietnam-highlands",
     "slug": "northern-vietnam-highlands",
     "kind": "major_region",
@@ -807,150 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What the mother line says",
         "sourceIds": [
           "liu-2022-oolong-chloroplast"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pre-qingming",
-    "slug": "pre-qingming",
-    "kind": "leaf_grade",
-    "label": "Pre-Qingming",
-    "visibility": "public",
-    "nativeName": "明前",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Pre-Qingming means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why the trade values it",
-        "sourceIds": []
-      },
-      {
-        "key": "where-used",
-        "label": "Where the word belongs",
-        "sourceIds": []
-      },
-      {
-        "key": "on-puer",
-        "label": "On pu’er and ripe pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "grade-and-quality",
-        "label": "What it does and does not tell you",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "pu-er-city-yunnan",
-    "slug": "pu-er-city-yunnan",
-    "kind": "tea_area",
-    "label": "Pu'er City",
-    "visibility": "public",
-    "nativeName": "普洱市",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11",
-      "global-tea-hut-2021-06-p25",
-      "li-ancient-tea-trees-2024",
-      "wikipedia-en-puer-city-2026",
-      "zhwiki-puer-city-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pu'er City is",
-        "sourceIds": [
-          "wikipedia-en-puer-city-2026"
-        ]
-      },
-      {
-        "key": "name-history",
-        "label": "Simao that became Pu'er",
-        "sourceIds": [
-          "zhwiki-puer-city-2026"
-        ]
-      },
-      {
-        "key": "caravan-story",
-        "label": "168 days to Beijing",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25"
-        ]
-      },
-      {
-        "key": "name-on-a-label",
-        "label": "The city is not the tea",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p11"
-        ]
-      },
-      {
-        "key": "old-trees-why",
-        "label": "Why its old trees matter to geneticists",
-        "sourceIds": [
-          "li-ancient-tea-trees-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "puer",
-    "slug": "puer",
-    "kind": "tea_family",
-    "label": "Pu’er",
-    "visibility": "public",
-    "nativeName": "普洱茶",
-    "sourceIds": [
-      "china-news-puer-2010",
-      "china-securities-puer-2007",
-      "ctma-puer-history-2021",
-      "global-tea-hut-2017-11-p49"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "A tea rooted in Yunnan",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Trade and continuity",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "hong-kong-story",
-        "label": "How Hong Kong made aged pu'er by accident",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "crash-story",
-        "label": "2007, the year pu'er crashed",
-        "sourceIds": [
-          "china-news-puer-2010",
-          "china-securities-puer-2007"
-        ]
-      },
-      {
-        "key": "modern-family",
-        "label": "The modern family",
-        "sourceIds": [
-          "ctma-puer-history-2021"
         ]
       }
     ]

@@ -151,6 +151,15 @@
     "nativeName": "碁石茶"
   },
   {
+    "id": "guiping-xishan",
+    "parent": "green",
+    "word": "Guiping Xishan",
+    "names": [
+      "Guiping Xishan"
+    ],
+    "nativeName": "桂平西山茶"
+  },
+  {
     "id": "gunpowder",
     "parent": "green",
     "word": "Gunpowder",
@@ -257,6 +266,15 @@
     "nativeName": "正山小种"
   },
   {
+    "id": "lingyun-bai-hao",
+    "parent": "green",
+    "word": "Lingyun Bai Hao",
+    "names": [
+      "Lingyun Bai Hao"
+    ],
+    "nativeName": "凌云白毫"
+  },
+  {
     "id": "liu-an",
     "parent": "dark",
     "word": "Liu An",
@@ -340,6 +358,15 @@
       "Moonlight White"
     ],
     "nativeName": "月光白"
+  },
+  {
+    "id": "nanshan-bai-mao",
+    "parent": "green",
+    "word": "Nanshan Bai Mao",
+    "names": [
+      "Nanshan Bai Mao"
+    ],
+    "nativeName": "南山白毛茶"
   },
   {
     "id": "oriental-beauty",

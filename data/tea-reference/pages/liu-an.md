@@ -13,6 +13,8 @@ source_ids:
   - global-tea-hut-2017-03-p3
   - global-tea-hut-2017-03-p35
   - global-tea-hut-2017-03-p41
+  - peoples-daily-an-cha-2019
+  - sohu-an-cha-2017
   - wikipedia-ionone-2026
   - yao-2022
   - ye-2025
@@ -25,6 +27,26 @@ Liu An basket tea is a dark tea packed into small bamboo baskets and kept for ye
 ## How Liu An is made {#making}
 
 Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.
+
+## The basket that came in the post {#parcel-story}
+
+One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.
+
+The letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s. [cite:peoples-daily-an-cha-2019]
+
+The company asked its way to Qimen, and then to the village of Luxi. People there looked at it, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.
+
+Then Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good. [cite:sohu-an-cha-2017]
+
+The next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha. [cite:peoples-daily-an-cha-2019]
+
+## The leaf she forgot {#dew-legend}
+
+The night in the dew has its own story, which the old tea makers of the Sun Yi Shun firm used to tell.
+
+In 1725 a nun named Miaojing picked some leaf from the tree beside her convent, spread it on a stone to dry and rolled it in her hands. Then she forgot about it. In the morning the ball of leaf was wet with dew and had turned black. She wrapped it in bamboo leaf from the stream, dried it and hung it on a pillar.
+
+Years later she fell ill, remembered the tea and boiled some, and she got better. After that the nuns made it for anyone who came. Soldiers burned the convent in the end, and a young nun who got away took the way of making it with her. [cite:sohu-an-cha-2017]
 
 ## The basket and its tickets {#basket}
 

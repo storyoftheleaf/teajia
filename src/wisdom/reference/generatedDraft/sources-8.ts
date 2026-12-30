@@ -5,6 +5,78 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "xinyang-compare-2026",
+    "publisher": "Journal of the Science of Food and Agriculture",
+    "publisherRoleLabel": "Original research",
+    "title": "Distinct sensory quality of Xinyang Maojian against five premium green teas",
+    "author": "Peng L. et al.",
+    "publishedDate": "2026",
+    "url": "https://europepmc.org/article/MED/42995392"
+  },
+  {
+    "sourceId": "xinyang-population-2023",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Transcriptome-based variations in the Xinyang Maojian tea population",
+    "author": "Cheng L. et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9986275/"
+  },
+  {
+    "sourceId": "xinyang-shaping-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Effects of different shaping processes on the quality of Xinyang Maojian green tea",
+    "author": "Luo J. et al.",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13742501/"
+  },
+  {
+    "sourceId": "xu-anji-acetylome-2017",
+    "publisher": "Frontiers in Plant Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Proteome and acetyl-proteome profiling of Camellia sinensis Anji Baicha during periodic albinism",
+    "author": "Xu Yanxia and others",
+    "publishedDate": "2017",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5732353/"
+  },
+  {
+    "sourceId": "xu-keemun-processing-2023",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Manufacturing process differences give Keemun black teas their distinctive aromas",
+    "author": "Xu Yongquan et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10534231/"
+  },
+  {
+    "sourceId": "xu-rougui-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Original research",
+    "title": "Non-Targeted Metabolomics Analysis Revealed the Characteristic Non-Volatile and Volatile Metabolites in the Rougui Wuyi Rock Tea from Different Culturing Regions",
+    "author": "Kai Xu, Caiyun Tian et al.",
+    "publishedDate": "2022",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222269/"
+  },
+  {
+    "sourceId": "xu-white-tea-storage-2019",
+    "publisher": "Food Science and Nutrition",
+    "publisherRoleLabel": "Original research",
+    "title": "Effect of storage time on antioxidant activity and inhibition on α-Amylase and α-Glucosidase of white tea",
+    "author": "Xu P and others",
+    "publishedDate": "2019",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493899/"
+  },
+  {
+    "sourceId": "xu-xiake-diary-dian-12",
+    "publisher": "Wikisource",
+    "publisherRoleLabel": "Historical text",
+    "title": "Xu Xiake’s travels, Yunnan diary, part twelve",
+    "author": "Xu Xiake",
+    "publishedDate": "1639",
+    "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%8D%81%E4%BA%8C"
+  },
+  {
     "sourceId": "xu-xiake-diary-dian-8",
     "publisher": "Wikisource",
     "publisherRoleLabel": "Historical text",

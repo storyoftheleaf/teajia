@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "roast-volatiles-2023",
+    "publisher": "Current Research in Food Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative study of the volatile fingerprints of roasted and unroasted oolong tea by sensory profiling and HS-SPME-GC-MS",
+    "author": "Wang and others",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9852928/"
+  },
+  {
+    "sourceId": "rougui-cinnamon-sensomics-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Sensomics-based characterization of cinnamon-like aroma in Rougui Wuyi Rock Tea: core odorants, perceptual masking, and thermal modulation (Deng, Luo, Tao)",
+    "author": "",
+    "publishedDate": "2026-07-22",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13487601/"
+  },
+  {
+    "sourceId": "rougui-origin-2023",
+    "publisher": "npj Science of Food",
+    "publisherRoleLabel": "Original research",
+    "title": "Metabolomics integrated with machine learning to discriminate the geographic origin of Rougui Wuyi rock tea",
+    "author": "Peng Y et al.",
+    "publishedDate": "2023",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
+  },
+  {
+    "sourceId": "sandasi-2016",
+    "publisher": "Molecules",
+    "publisherRoleLabel": "Original research",
+    "title": "The Application of Vibrational Spectroscopy Techniques in the Qualitative Assessment of Material Traded as Ginseng",
+    "author": "Sandasi et al.",
+    "publishedDate": "2016",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
+  },
+  {
     "sourceId": "sanlian-tongmu-red-2014",
     "publisher": "Sanlian Life Week, carried by CPPCC Daily",
     "publisherRoleLabel": "Magazine report",
@@ -275,6 +311,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
   },
   {
+    "sourceId": "sohu-an-cha-2017",
+    "publisher": "Kuanggu Culture, on Sohu",
+    "publisherRoleLabel": "History feature",
+    "title": "Looking for forgotten An Cha",
+    "author": "",
+    "publishedDate": "2017-01-04",
+    "url": "https://www.sohu.com/a/123407756_559413"
+  },
+  {
     "sourceId": "sohu-bamboo-tea-2016",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -356,6 +401,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/1090789547_121123844"
   },
   {
+    "sourceId": "sohu-guiping-xishan-2020",
+    "publisher": "Guiping Jiefang, on Sohu",
+    "publisherRoleLabel": "Local history feature",
+    "title": "Guiping Xishan tea and its thousand years",
+    "author": "",
+    "publishedDate": "2020-11-12",
+    "url": "https://www.sohu.com/a/431402720_120053185"
+  },
+  {
     "sourceId": "sohu-huang-pian-2018",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -399,6 +453,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2022-08-03",
     "url": "https://www.sohu.com/a/570444880_120671058"
+  },
+  {
+    "sourceId": "sohu-lingyun-2022",
+    "publisher": "Guangxi Haoye, on Sohu",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Lingyun white down",
+    "author": "",
+    "publishedDate": "2022-05-13",
+    "url": "https://www.sohu.com/a/546717401_120077001"
   },
   {
     "sourceId": "sohu-mangfei-name-2018",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017",
     "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
-  },
-  {
-    "sourceId": "two-ap-foods-review-2017-2026",
-    "publisher": "Food chemistry",
-    "publisherRoleLabel": "Original research",
-    "title": "Evaluation of 2-acetyl-1-pyrroline in foods, with an emphasis on rice flavour",
-    "author": "Wei X, Handoko DD, Pather L, Methven L, Elmore JS",
-    "publishedDate": "2017",
-    "url": "https://europepmc.org/article/MED/28490108"
-  },
-  {
-    "sourceId": "unban-miang-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Valorization and Functional Enhancement of Mature Assam Tea Leaves Through Indigenous Filamentous Fungi-Based Fermentation",
-    "author": "Unban K et al.",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13163280/"
-  },
-  {
-    "sourceId": "unpruned-tea-trees-yunnan-2022",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Unpruning improvement the quality of tea through increasing the levels of amino acids and reducing contents of flavonoids and caffeine",
-    "author": "",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558131/"
-  },
-  {
-    "sourceId": "vietnam-wild-ancient-teas-molecules-2023",
-    "publisher": "Molecules (MDPI)",
-    "publisherRoleLabel": "Peer-reviewed study",
-    "title": "Characteristics and Relationships between Total Polyphenol and Flavonoid Contents, Antioxidant Capacities, and the Content of Caffeine, Gallic Acid, and Major Catechins in Wild/Ancient and Cultivated Teas in Vietnam (Nhu-Trang, Nguyen, Cong-Hau, Anh-Dao et al.)",
-    "author": "",
-    "publishedDate": "2023-04-14",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10142074/"
-  },
-  {
-    "sourceId": "wambulwa-africa-2017",
-    "publisher": "Scientific Reports",
-    "publisherRoleLabel": "Original research",
-    "title": "Multiple origins and a narrow genepool characterise the African tea germplasm",
-    "author": "Wambulwa and others",
-    "publishedDate": "2017",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5481375/"
-  },
-  {
-    "sourceId": "wang-2020-longjing43-genome",
-    "publisher": "Nature Communications",
-    "publisherRoleLabel": "Original research",
-    "title": "Population sequencing enhances understanding of tea plant evolution",
-    "author": "Xinchao Wang et al.",
-    "publishedDate": "2020",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7477583/"
-  },
-  {
-    "sourceId": "wang-2021-huangdan-genome",
-    "publisher": "Horticulture Research",
-    "publisherRoleLabel": "Original research",
-    "title": "Genetic basis of high aroma and stress tolerance in the oolong tea cultivar genome",
-    "author": "Pengjie Wang et al.",
-    "publishedDate": "2021-05",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8087695/"
   }
 ];
