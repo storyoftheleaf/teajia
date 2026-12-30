@@ -65373,10 +65373,10 @@
     {
       "claim_id": "aged-tea:definition",
       "basis": "sourced",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": true,
       "applies_when": {
-        "grade": "dry-stored"
+        "grade": "aged-tea"
       },
       "attribution": null,
       "terms": [
@@ -65413,10 +65413,10 @@
     {
       "claim_id": "aged-tea:shop-story",
       "basis": "sourced",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": false,
       "applies_when": {
-        "grade": "dry-stored"
+        "grade": "aged-tea"
       },
       "attribution": null,
       "terms": [],
@@ -65453,10 +65453,10 @@
     {
       "claim_id": "aged-tea:paper-clues",
       "basis": "trade_knowledge",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": false,
       "applies_when": {
-        "grade": "dry-stored"
+        "grade": "aged-tea"
       },
       "attribution": null,
       "terms": [],
@@ -65478,10 +65478,10 @@
     {
       "claim_id": "aged-tea:laboratory-why",
       "basis": "sourced",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": false,
       "applies_when": {
-        "grade": "dry-stored"
+        "grade": "aged-tea"
       },
       "attribution": null,
       "terms": [],
@@ -65520,10 +65520,10 @@
     {
       "claim_id": "aged-tea:bomb-why",
       "basis": "sourced",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": false,
       "applies_when": {
-        "grade": "dry-stored"
+        "grade": "aged-tea"
       },
       "attribution": null,
       "terms": [],
@@ -65548,10 +65548,10 @@
     {
       "claim_id": "aged-tea:notice",
       "basis": "sourced",
-      "axis": "type",
+      "axis": "grade",
       "listing_eligible": false,
       "applies_when": {
-        "grade": "dry-stored"
+        "grade": "aged-tea"
       },
       "attribution": null,
       "terms": [],

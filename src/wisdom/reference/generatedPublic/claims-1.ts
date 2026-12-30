@@ -412,11 +412,11 @@ export const PART: readonly PublicClaim[] = [
     "pageId": "aged-tea",
     "sectionKey": "bomb-why",
     "label": "The bombs in the leaf",
-    "axis": "type",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "dry-stored"
+      "grade": "aged-tea"
     },
     "terms": [],
     "rev": 1,
@@ -433,11 +433,11 @@ export const PART: readonly PublicClaim[] = [
     "pageId": "aged-tea",
     "sectionKey": "definition",
     "label": "What the word promises",
-    "axis": "type",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "dry-stored"
+      "grade": "aged-tea"
     },
     "terms": [
       {
@@ -466,11 +466,11 @@ export const PART: readonly PublicClaim[] = [
     "pageId": "aged-tea",
     "sectionKey": "laboratory-why",
     "label": "What a laboratory can see",
-    "axis": "type",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "dry-stored"
+      "grade": "aged-tea"
     },
     "terms": [],
     "rev": 2,
@@ -487,11 +487,11 @@ export const PART: readonly PublicClaim[] = [
     "pageId": "aged-tea",
     "sectionKey": "notice",
     "label": "What you can notice yourself",
-    "axis": "type",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "dry-stored"
+      "grade": "aged-tea"
     },
     "terms": [],
     "rev": 1,
@@ -507,11 +507,11 @@ export const PART: readonly PublicClaim[] = [
     "pageId": "aged-tea",
     "sectionKey": "paper-clues",
     "label": "What the paper can tell you",
-    "axis": "type",
+    "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "dry-stored"
+      "grade": "aged-tea"
     },
     "terms": [],
     "rev": 1,
@@ -525,11 +525,11 @@ export const PART: readonly PublicClaim[] = [
     "pageId": "aged-tea",
     "sectionKey": "shop-story",
     "label": "The factory forgot to print the date",
-    "axis": "type",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "dry-stored"
+      "grade": "aged-tea"
     },
     "terms": [],
     "rev": 2,
