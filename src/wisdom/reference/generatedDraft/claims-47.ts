@@ -5,6 +5,262 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "luxi:tea-and-bushes",
+    "pageId": "luxi",
+    "sectionKey": "tea-and-bushes",
+    "label": "One bush, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "the local Qimen tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea made in Luxi",
+    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea made in Luxi",
+        "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Bush, three teas and half year making opened in two articles",
+        "evidenceIds": [
+          "EVIDENCE-2A588CABC43CEEE21E07C90A",
+          "EVIDENCE-16D45652E71C2A00A53DFB2C",
+          "EVIDENCE-90A17C962803596571DC1A34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:where-it-is",
+    "pageId": "luxi",
+    "sectionKey": "where-it-is",
+    "label": "Where Luxi is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芦溪乡",
+        "pinyin": "Luxi xiang",
+        "gloss": "reed stream township"
+      },
+      {
+        "original": "安茶",
+        "pinyin": "an cha",
+        "gloss": "the basket tea of Qimen, also sold as Liu An"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi township, Qimen County",
+    "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p35",
+      "yao-2022",
+      "zh-wikipedia-luxi-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Luxi township, Qimen County",
+        "text": "Luxi is a township in the southwest of Qimen County, in southern Anhui. It has three administrative villages: Luxi itself, Qikou and Zhawan. It lies on the river that drains the county southward into Jiangxi and passes through Jingdezhen. The name joins the words for reeds and stream. Among tea drinkers it stands for one thing, the basket tea called An Cha or Liu An.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Villages, river and An Cha link each opened; direction taken from the 2022 study",
+        "evidenceIds": [
+          "EVIDENCE-3A803778A491862A1F50B74E",
+          "EVIDENCE-596E14410781C72E36BAC2CE",
+          "EVIDENCE-F31818931E26AB889301C1F8",
+          "EVIDENCE-4DC05E0740AFF22C687F1B23"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lychee-red:definition",
+    "pageId": "lychee-red",
+    "sectionKey": "definition",
+    "label": "Dried with the shells",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "lychee",
+        "lizhi",
+        "li zhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "荔枝紅茶",
+        "pinyin": "lìzhī hóngchá",
+        "gloss": "lychee red tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Lychee red is red tea that has been dried with lychee shells. The fruit is taken out for something else. The shells, still wet with juice, go in with the leaf over a low fire, and when it’s dry somebody picks them all out again. What stays is a thick, sweet lychee smell and no sugar.\n\nIt’s a lot of work. Lately some makers just add lychee flavoring instead, which is quicker.",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Lychee red is red tea that has been dried with lychee shells. The fruit is taken out for something else. The shells, still wet with juice, go in with the leaf over a low fire, and when it’s dry somebody picks them all out again. What stays is a thick, sweet lychee smell and no sugar.\n\nIt’s a lot of work. Lately some makers just add lychee flavoring instead, which is quicker.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-8FDD3562775DA2954DDFA2E1",
+          "EVIDENCE-FD381CDE88360D571D5E88B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lychee-red:empress-story",
+    "pageId": "lychee-red",
+    "sectionKey": "empress-story",
+    "label": "The empress who never drank it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "lychee",
+        "lizhi",
+        "li zhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "楊貴妃",
+        "pinyin": "yáng guìfēi",
+        "gloss": "Yang Guifei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Yang Guifei was the great love of a Tang emperor, and she loved lychees. A lychee turns color in one day and loses its taste in three, so riders galloped them to the capital for her.\n\nLychee red is red tea dried with lychee shells, and sellers like to say that it began with her. In one story the fruit came north by boat along the Grand Canal with the tribute tea on board. Somebody dried them together, and she loved it. In another, broken tea and lychee shells got hot together in the hold, the boatmen drank it, and that was the first lychee tea.\n\nA collector of old tea took both of them apart. Her lychees most likely came from Sichuan, on horseback, and no canal goes there. Red tea wasn’t made for another nine hundred years or so.\n\nThe earliest sign of it that he gives is a newspaper of 1929, with a Hong Kong tea shop selling lychee red. Merchants in the south seem to have made it for foreigners, who like fruit in their tea. The empress came later, to help it sell.",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Yang Guifei was the great love of a Tang emperor, and she loved lychees. A lychee turns color in one day and loses its taste in three, so riders galloped them to the capital for her.\n\nLychee red is red tea dried with lychee shells, and sellers like to say that it began with her. In one story the fruit came north by boat along the Grand Canal with the tribute tea on board. Somebody dried them together, and she loved it. In another, broken tea and lychee shells got hot together in the hold, the boatmen drank it, and that was the first lychee tea.\n\nA collector of old tea took both of them apart. Her lychees most likely came from Sichuan, on horseback, and no canal goes there. Red tea wasn’t made for another nine hundred years or so.\n\nThe earliest sign of it that he gives is a newspaper of 1929, with a Hong Kong tea shop selling lychee red. Merchants in the south seem to have made it for foreigners, who like fruit in their tea. The empress came later, to help it sell.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-D9A61CFD57C1892D66051546",
+          "EVIDENCE-A02CF79E4F95F26F85C2E78B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lychee-red:garden-story",
+    "pageId": "lychee-red",
+    "sectionKey": "garden-story",
+    "label": "Two hundred and twenty lychees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "guangdong",
+        "yingde",
+        "china"
+      ],
+      "name_any": [
+        "lychee",
+        "lizhi",
+        "li zhi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "乾隆",
+        "pinyin": "qiánlóng",
+        "gloss": "the Qianlong emperor"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A thousand years after her, an emperor in Beijing still couldn’t get a fresh lychee. So they sent him the trees.\n\nIn Fujian, when the lychees flowered, whole trees were dug up, put in tubs and loaded on boats. It took about forty days to get to Beijing, and by then the fruit was ripe, if there was any.\n\nThe palace kept count. In the summer of 1760 fifty-eight trees arrived. They had two hundred and twenty lychees on them between them, and some of those never ripened. Some were set in front of the Buddha. The emperor’s mother got two or three. Most of his consorts and the princes got one each.\n\nOne of those went to a lady who had been in the palace for only four months. She wasn’t of a rank to expect it. He must have liked her very much.",
+    "sourceIds": [
+      "sina-lychee-tea-siyi-2015"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A thousand years after her, an emperor in Beijing still couldn’t get a fresh lychee. So they sent him the trees.\n\nIn Fujian, when the lychees flowered, whole trees were dug up, put in tubs and loaded on boats. It took about forty days to get to Beijing, and by then the fruit was ripe, if there was any.\n\nThe palace kept count. In the summer of 1760 fifty-eight trees arrived. They had two hundred and twenty lychees on them between them, and some of those never ripened. Some were set in front of the Buddha. The emperor’s mother got two or three. Most of his consorts and the princes got one each.\n\nOne of those went to a lady who had been in the palace for only four months. She wasn’t of a rank to expect it. He must have liked her very much.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-450F2F430110DB28A4D620E6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mae-salong-chiang-rai:history",
     "pageId": "mae-salong-chiang-rai",
     "sectionKey": "history",
@@ -688,277 +944,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Mixed forms and crossing cited",
         "evidenceIds": [
           "EVIDENCE-11FAB2C29A3C0C4A10B59B96"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:small-leaf-why",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf-why",
-    "label": "Why a small leaf stays, and why it drifts",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-    "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-    "sourceIds": [
-      "huangshan-landraces-2025",
-      "leaf-size-gwas-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-        "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened; limit stated in the text",
-        "evidenceIds": [
-          "EVIDENCE-1AB10C8E2526273419FCDE8E",
-          "EVIDENCE-AE2535F861B396D0F73CCE6E",
-          "EVIDENCE-033730E331E270BABA2E2AD7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:tribute-history",
-    "pageId": "mansong",
-    "sectionKey": "tribute-history",
-    "label": "Tea for the court",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea history of Yibang and the claim for Mansong",
-    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tea history of Yibang and the claim for Mansong",
-        "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang tribute and 1735 read in the sources; fires and war line cut",
-        "evidenceIds": [
-          "EVIDENCE-2B4EF46DC595770EB4ED4821",
-          "EVIDENCE-F2F69E0DB3041C2FF4D7CAE4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:where-it-is",
-    "pageId": "mansong",
-    "sectionKey": "where-it-is",
-    "label": "A village on Yibang",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王子山",
-        "pinyin": "Wangzi Shan",
-        "gloss": "Prince Mountain"
-      },
-      {
-        "original": "背阴山",
-        "pinyin": "Beiyin Shan",
-        "gloss": "the shaded back mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and old tea ground of Mansong",
-    "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and old tea ground of Mansong",
-        "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four of six places in the note; no opened source covers the village itself",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:gardens",
-    "pageId": "manzhuan",
-    "sectionKey": "gardens",
-    "label": "Manlin and the forest trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼林",
-        "pinyin": "Mànlín",
-        "gloss": "Manlin village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old gardens of Manzhuan",
-    "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old gardens of Manzhuan",
-        "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Picking figures checked; they belong to a village near Xiangming, now said so",
-        "evidenceIds": [
-          "EVIDENCE-7F129F04E049873E5A491B13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:history-history",
-    "pageId": "manzhuan",
-    "sectionKey": "history-history",
-    "label": "A rich mountain before the fires",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼庄",
-        "pinyin": "Mànzhuāng",
-        "gloss": "Manzhuang village"
-      }
-    ],
-    "rev": 2,
-    "scope": "Qing trade and decline",
-    "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing trade and decline",
-        "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All dates checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-3A01A0E6187F2BF64E9551E1",
-          "EVIDENCE-0146BBBC54FAC0CB028B188E"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Qing trade and decline",
-        "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
-        "approvedAt": "2026-12-29",
-        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
-        "evidenceIds": [
-          "EVIDENCE-3A01A0E6187F2BF64E9551E1",
-          "EVIDENCE-0146BBBC54FAC0CB028B188E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:known-for",
-    "pageId": "manzhuan",
-    "sectionKey": "known-for",
-    "label": "An old reputation",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "General reputation, not any lot",
-    "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf description corrected to the source; both strength claims cited",
-        "evidenceIds": [
-          "EVIDENCE-A826FEE065C970DE50209750",
-          "EVIDENCE-6D165B22D6F30634B58C259F",
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
-        "approvedAt": "2026-12-29",
-        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
-        "evidenceIds": [
-          "EVIDENCE-A826FEE065C970DE50209750",
-          "EVIDENCE-6D165B22D6F30634B58C259F",
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
         ]
       }
     ],

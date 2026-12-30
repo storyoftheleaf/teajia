@@ -7,6 +7,8 @@ native_name: 木柵
 parent: taiwan
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - wikipedia-zh-zhang-naimiao
 ---
 
 ## Where Muzha is {#where-it-is}
@@ -16,6 +18,14 @@ Muzha is a hill district in the southeast of Taipei, in Wenshan District, on the
 ## How Tieguanyin came to Muzha {#history}
 
 Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.
+
+## The grandfather and the grandson {#grandson-story}
+
+Two teas came out of one family in Muzha. The grandfather, Zhang Naimiao, carried the first one home from Anxi: twelve bushes of Tieguanyin, which he planted behind his house.
+
+He had learned to make tea from his stepfather. In 1916 his baozhong, a lighter kind of oolong, won first prize. The Japanese, who ruled Taiwan then, sent him round the hills to teach the other farmers, and when he retired they gave him a bronze vase.
+
+His grandson, Zhang Wenhui, didn’t have to go so far. He found his bush at home, in the hills of Muzha. It’s called Four Seasons Spring, and it’s planted far beyond Muzha now. [cite:wikipedia-zh-zhang-naimiao]
 
 ## The tea Muzha is known for {#known-for}
 

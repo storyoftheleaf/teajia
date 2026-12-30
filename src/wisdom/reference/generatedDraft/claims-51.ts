@@ -5,6 +5,327 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "menghai-tea-factory:green-88-story",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "green-88-story",
+    "label": "The 88 Green, the cake that proved dry storage",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "88青饼",
+        "pinyin": "bābā qīng bǐng",
+        "gloss": "88 Green cake"
+      },
+      {
+        "original": "陈国义",
+        "pinyin": "chén guóyì",
+        "gloss": "Chen Guoyi"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 88 Green cake; two accounts differ on why it stayed in Yunnan.",
+    "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+    "sourceIds": [
+      "jianshu-88-green",
+      "netease-88-green-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 88 Green cake; two accounts differ on why it stayed in Yunnan.",
+        "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-8B19AD94E253B0D073B051AD",
+          "EVIDENCE-FF740CF81F958038FCC76FE0",
+          "EVIDENCE-20039AC598D94A6749700336",
+          "EVIDENCE-F080D71C90891AC91385FD88",
+          "EVIDENCE-DEECA5840D81ED3C79347F5C",
+          "EVIDENCE-78AE6175D81772E39AA38740",
+          "EVIDENCE-22C5AB0BB6D5B46C9581A7C7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:maker-history",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "From Fohai to Menghai",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "佛海茶厂",
+        "pinyin": "fohai chachang",
+        "gloss": "Fohai Tea Factory"
+      },
+      {
+        "original": "范和钧",
+        "pinyin": "fan hejun",
+        "gloss": "first director"
+      }
+    ],
+    "rev": 1,
+    "scope": "founding to the state era",
+    "text": "The factory was founded in 1940 as the Fohai experimental tea factory, with Fan Hejun as its director. War stopped production in 1942. It came back to work in the early 1950s under the state tea company, and when Fohai County was renamed Menghai the factory took the new name too. Through the 1970s and 1980s it was one of the three main state makers of pu'er, with Xiaguan and Kunming.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p43",
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "founding to the state era",
+        "text": "The factory was founded in 1940 as the Fohai experimental tea factory, with Fan Hejun as its director. War stopped production in 1942. It came back to work in the early 1950s under the state tea company, and when Fohai County was renamed Menghai the factory took the new name too. Through the 1970s and 1980s it was one of the three main state makers of pu'er, with Xiaguan and Kunming.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1940 and Fan Hejun in two opened sources; restart year given as early 1950s because they differ by one year",
+        "evidenceIds": [
+          "EVIDENCE-503E1D7D855B907E18C912A1",
+          "EVIDENCE-96BEEE8E8458DFDF95701583",
+          "EVIDENCE-FEDEE379DFE57203AA69398A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:piling-why",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "piling-why",
+    "label": "Why its pile behaved differently",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the effect of climate on piling",
+    "text": "Wet piling is a fermentation, so the weather around the heap is part of the recipe. The method Yunnan's factories learned in Guangdong did not carry over unchanged: temperature and moisture were different, and they reached a good result by trial and error. Ho King Shing, a Hong Kong merchant who has handled pu'er for decades, puts Menghai's later strength in ripe tea down to where the factory stands. Xishuangbanna is subtropical, warm and damp enough for a pile to work well. He offers this as a guess, and it has not been measured, but it fits what makers say about piling: the same leaf and the same steps can give a different tea in another town.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the effect of climate on piling",
+        "text": "Wet piling is a fermentation, so the weather around the heap is part of the recipe. The method Yunnan's factories learned in Guangdong did not carry over unchanged: temperature and moisture were different, and they reached a good result by trial and error. Ho King Shing, a Hong Kong merchant who has handled pu'er for decades, puts Menghai's later strength in ripe tea down to where the factory stands. Xishuangbanna is subtropical, warm and damp enough for a pile to work well. He offers this as a guess, and it has not been measured, but it fits what makers say about piling: the same leaf and the same steps can give a different tea in another town.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; the opinion is told as one person's guess",
+        "evidenceIds": [
+          "EVIDENCE-AE269A0D5FE51A8D56DA0614",
+          "EVIDENCE-48CD4864831EFF986DB1B510"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:reading-the-name",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "reading-the-name",
+    "label": "Menghai the factory, Menghai the place",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "label reading",
+    "text": "Menghai is both a county and this factory. A tea from Menghai County may come from any of a great many makers. A tea from the factory carries its brand or one of its recipe numbers, and the leaf is usually a blend. A four digit number ending in 2 is the factory's code, but other makers have copied the old recipes, number and all, so the digits alone do not prove who pressed the cake.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "label reading",
+        "text": "Menghai is both a county and this factory. A tea from Menghai County may come from any of a great many makers. A tea from the factory carries its brand or one of its recipe numbers, and the leaf is usually a blend. A four digit number ending in 2 is the factory's code, but other makers have copied the old recipes, number and all, so the digits alone do not prove who pressed the cake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: factory code and copying opened; county distinction matches live menghai-county",
+        "evidenceIds": [
+          "EVIDENCE-9DC1C13D21530A66D8E8B9F0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:ripe-pu-er",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "ripe-pu-er",
+    "label": "Ripe pu'er at Menghai",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "渥堆",
+        "pinyin": "wo dui",
+        "gloss": "wet piling"
+      }
+    ],
+    "rev": 1,
+    "scope": "ripe tea at Menghai to 1975",
+    "text": "Menghai was working on ripe tea before anyone went to Guangdong. The Chinese encyclopedia dates its tests from 1964. A former plant manager spoke of trials from 1969, meant for Tibet and given up when the tea did not come right. The method that lasted was wet piling, which Yunnan's state factories learned in Guangdong, by the usual account in 1973. Menghai used it to improve the process it already had and did not copy it whole. By 1975 its standard recipes were set, 7572 among them.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p23",
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "ripe tea at Menghai to 1975",
+        "text": "Menghai was working on ripe tea before anyone went to Guangdong. The Chinese encyclopedia dates its tests from 1964. A former plant manager spoke of trials from 1969, meant for Tibet and given up when the tea did not come right. The method that lasted was wet piling, which Yunnan's state factories learned in Guangdong, by the usual account in 1973. Menghai used it to improve the process it already had and did not copy it whole. By 1975 its standard recipes were set, 7572 among them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1973 and 1975 match the live shou and 7572 pages; early trials told with both dates",
+        "evidenceIds": [
+          "EVIDENCE-3DBDB88907F397C674235AC6",
+          "EVIDENCE-0A638083CE3EAFA5B9638B4E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:state-era",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "state-era",
+    "label": "The Dayi name and private hands",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大益",
+        "pinyin": "da yi",
+        "gloss": "great benefit, the factory brand"
+      }
+    ],
+    "rev": 1,
+    "scope": "brand and ownership",
+    "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own.",
+    "sourceIds": [
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "brand and ownership",
+        "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates opened in the encyclopedia entry; 1988 first use, 1996, 2004",
+        "evidenceIds": [
+          "EVIDENCE-6AFB95BFD6F96FE9174270DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-mountain-circuit:editorial-boundary",
+    "pageId": "menghai-tea-mountain-circuit",
+    "sectionKey": "editorial-boundary",
+    "label": "An itinerary, not an origin",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Mountain Circuit",
+    "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
+    "sourceIds": [
+      "ctma-menghai-seven-mountains-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Mountain Circuit",
+        "text": "The Menghai tea-culture circuit is a travel itinerary through tea landscapes, villages, cultural sites, and businesses. It is useful evidence of how places are connected for visitors, but the route itself is not a tea area and does not belong in the geographic origin hierarchy.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-17B9BF842F4540ED9693D09D"
+        ]
+      }
+    ],
+    "pageVisibility": "draft"
+  },
+  {
     "claimId": "menghai-tea-mountain-circuit:reading-the-circuit",
     "pageId": "menghai-tea-mountain-circuit",
     "sectionKey": "reading-the-circuit",
@@ -651,311 +972,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
         "evidenceIds": [
           "EVIDENCE-0C6C48364B891D8675CE3028"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:height-why",
-    "pageId": "mengsong",
-    "sectionKey": "height-why",
-    "label": "What height does to the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
-    "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Altitude and leaf chemistry across Xishuangbanna, with two Mengsong samples",
-        "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Serious error fixed: the study did sample this Mengsong, at Baotang and Banglong",
-        "evidenceIds": [
-          "EVIDENCE-29CF90135B7436F395C51AD2",
-          "EVIDENCE-70F58A0BF5EF956487D47727",
-          "EVIDENCE-3B62FE5113DAA4DA689FE2D4",
-          "EVIDENCE-9A70A676D73EF983FFAF321C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:known-for",
-    "pageId": "mengsong",
-    "sectionKey": "known-for",
-    "label": "Fragrance more than force",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common character of Mengsong raw tea",
-    "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common character of Mengsong raw tea",
-        "text": "People go to Mengsong for fragrance and sweetness more than for force. The tea is described as smooth, with a sweet, flowery or honeyed scent, a light bitterness and a sweet aftertaste, which sets it apart from the weight of Bulang. It has also long served as base leaf in blends of the wider Menghai area, so much Mengsong tea is drunk without its name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Character and blending cited; line about cakes cut",
-        "evidenceIds": [
-          "EVIDENCE-44053C77FA154FA2AC61BF8F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:people-history",
-    "pageId": "mengsong",
-    "sectionKey": "people-history",
-    "label": "Traders and a wartime factory",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Twentieth century trade in Mengsong",
-    "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Twentieth century trade in Mengsong",
-        "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates and areas read in the source",
-        "evidenceIds": [
-          "EVIDENCE-98A17DB70D7DF5C2349A464A",
-          "EVIDENCE-D26E33728CCA853A1066EFD4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:three-sides",
-    "pageId": "mengsong",
-    "sectionKey": "three-sides",
-    "label": "Three sides of one mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "滑竹梁子",
-        "pinyin": "Huazhu Liangzi",
-        "gloss": "the peak above Mengsong, named for a smooth bamboo"
-      },
-      {
-        "original": "保塘",
-        "pinyin": "Baotang",
-        "gloss": "a village on the southern slope"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
-    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
-        "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three groups read in the source; the namesake is in the 2026 study's sample list",
-        "evidenceIds": [
-          "EVIDENCE-F5E2C1B6E8FA6F6D9E0115C8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengsong:tree-picker-story",
-    "pageId": "mengsong",
-    "sectionKey": "tree-picker-story",
-    "label": "The old man in the tea tree",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengsong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Old Baotang as visitors saw it in 2009.",
-    "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p25"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old Baotang as visitors saw it in 2009.",
-        "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-52692EF5E65E3707686E9308",
-          "EVIDENCE-013E0057DCD271E13D247A5D",
-          "EVIDENCE-41CC2BB3B025295A6B1CAC30",
-          "EVIDENCE-1009864EE9E881629FFEE55D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-brick:definition",
-    "pageId": "mi-brick",
-    "sectionKey": "definition",
-    "label": "A brick with a picture on it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "hubei",
-        "chibi",
-        "zhaoliqiao"
-      ],
-      "name_any": [
-        "mi brick",
-        "mi zhuan",
-        "rice brick"
-      ]
-    },
-    "terms": [
-      {
-        "original": "米磚",
-        "pinyin": "mǐ zhuān",
-        "gloss": "rice brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
-    "sourceIds": [
-      "sohu-mi-brick-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-96D45E4647DBCD5617E3CB8F",
-          "EVIDENCE-267995EEE7DCDAFC83ECA640"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mi-brick:flea-market-story",
-    "pageId": "mi-brick",
-    "sectionKey": "flea-market-story",
-    "label": "Twenty pounds",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "hubei",
-        "chibi",
-        "zhaoliqiao"
-      ],
-      "name_any": [
-        "mi brick",
-        "mi zhuan",
-        "rice brick"
-      ]
-    },
-    "terms": [
-      {
-        "original": "趙李橋",
-        "pinyin": "zhàolǐqiáo",
-        "gloss": "Zhaoliqiao, the town of the brick factory"
-      },
-      {
-        "original": "牌坊",
-        "pinyin": "páifāng",
-        "gloss": "a memorial archway"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
-    "sourceIds": [
-      "sina-flea-market-brick"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4E244C77ACE79C649BDB06C9",
-          "EVIDENCE-24D9A92972B62A7543E4623B"
         ]
       }
     ],

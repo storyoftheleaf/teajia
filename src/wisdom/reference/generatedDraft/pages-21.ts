@@ -5,6 +5,202 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "xinghai-tea-factory",
+    "slug": "xinghai-tea-factory",
+    "kind": "reference_topic",
+    "label": "Xinghai Tea Factory",
+    "visibility": "draft",
+    "nativeName": "兴海茶厂",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "maker-history",
+        "label": "A Menghai maker with a thin record",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "xinyang-maojian",
+    "slug": "xinyang-maojian",
+    "kind": "tea_type",
+    "label": "Xinyang Maojian",
+    "visibility": "public",
+    "nativeName": "信阳毛尖",
+    "parentId": "green",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "wikipedia-zh-xinyang",
+      "xinyang-compare-2026",
+      "xinyang-population-2023",
+      "xinyang-shaping-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Xinyang Maojian is",
+        "sourceIds": [
+          "wikipedia-zh-xinyang"
+        ]
+      },
+      {
+        "key": "land",
+        "label": "Tea north of the Yangtze",
+        "sourceIds": [
+          "xinyang-population-2023"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Two pans and two bakes",
+        "sourceIds": [
+          "wikipedia-zh-xinyang"
+        ]
+      },
+      {
+        "key": "shaping-why",
+        "label": "Why the shaping pan matters",
+        "sourceIds": [
+          "xinyang-shaping-2026"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "A mixed family of bushes",
+        "sourceIds": [
+          "xinyang-population-2023"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wikipedia-zh-xinyang",
+          "xinyang-compare-2026",
+          "xinyang-shaping-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xiong-di-zai",
+    "slug": "xiong-di-zai",
+    "kind": "cultivar",
+    "label": "Xiong Di Zai",
+    "visibility": "public",
+    "nativeName": "兄弟仔",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Two trees picked as one",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xishuangbanna-prefecture",
+    "slug": "xishuangbanna-prefecture",
+    "kind": "tea_area",
+    "label": "Xishuangbanna",
+    "visibility": "public",
+    "nativeName": "西双版纳",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p11",
+      "li-ancient-tea-trees-2024",
+      "zhwiki-xishuangbanna-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Xishuangbanna is",
+        "sourceIds": [
+          "zhwiki-xishuangbanna-2026"
+        ]
+      },
+      {
+        "key": "climate",
+        "label": "Warm, wet and sheltered",
+        "sourceIds": [
+          "zhwiki-xishuangbanna-2026"
+        ]
+      },
+      {
+        "key": "river-sides",
+        "label": "Two sides of the river",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p11"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From twelve panna to a prefecture",
+        "sourceIds": [
+          "zhwiki-xishuangbanna-2026"
+        ]
+      },
+      {
+        "key": "old-trees-why",
+        "label": "Why its old trees sit between two bloodlines",
+        "sourceIds": [
+          "li-ancient-tea-trees-2024"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xishuangbanna-tea-mountains",
+    "slug": "xishuangbanna-tea-mountains",
+    "kind": "reference_topic",
+    "label": "Xishuangbanna Tea Mountains",
+    "visibility": "draft",
+    "parentId": "yunnan",
+    "sourceIds": [
+      "ctma-xishuangbanna-twelve-mountains-2025",
+      "jingmai-ancient-teagardens-jee-2023",
+      "jingmai-bulang-dai-jee-2023"
+    ],
+    "sections": [
+      {
+        "key": "regional-grouping",
+        "label": "A regional grouping",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "mountain-names",
+        "label": "Mountain names",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture",
+        "label": "Living tea culture",
+        "sourceIds": [
+          "ctma-xishuangbanna-twelve-mountains-2025"
+        ]
+      },
+      {
+        "key": "living-culture-why",
+        "label": "What old tea gardens shelter",
+        "sourceIds": [
+          "jingmai-ancient-teagardens-jee-2023",
+          "jingmai-bulang-dai-jee-2023"
+        ]
+      }
+    ]
+  },
+  {
     "id": "y562",
     "slug": "y562",
     "kind": "named_tea",
@@ -59,12 +255,21 @@ export const PART: readonly DraftReferencePage[] = [
     "visibility": "public",
     "nativeName": "雅安",
     "leaf": "dark",
-    "sourceIds": [],
+    "sourceIds": [
+      "xinhua-tianquan-porters-2019"
+    ],
     "sections": [
       {
         "key": "where-it-is",
         "label": "Where Ya'an is",
         "sourceIds": []
+      },
+      {
+        "key": "inn-story",
+        "label": "One pillow for thirty men",
+        "sourceIds": [
+          "xinhua-tianquan-porters-2019"
+        ]
       },
       {
         "key": "climate",
@@ -768,185 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Baozhong and red oolong",
         "sourceIds": [
           "hung-taiwan-native-teas-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yingde-red",
-    "slug": "yingde-red",
-    "kind": "tea_type",
-    "label": "Yingde red",
-    "visibility": "public",
-    "nativeName": "英德红茶",
-    "parentId": "red",
-    "madeIn": [
-      "guangdong"
-    ],
-    "leaf": "red",
-    "sourceIds": [
-      "chinanews-li-mingshan-2023",
-      "nanfang-yinghong-2013",
-      "paper-yinghong-jinhao",
-      "xinhua-yingde-red-2023"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yingde red is",
-        "sourceIds": [
-          "paper-yinghong-jinhao",
-          "xinhua-yingde-red-2023"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A tea that people starting again made their own",
-        "sourceIds": [
-          "chinanews-li-mingshan-2023",
-          "nanfang-yinghong-2013",
-          "paper-yinghong-jinhao"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "yiwu-da-ye-zhong",
-    "slug": "yiwu-da-ye-zhong",
-    "kind": "cultivar",
-    "label": "Yiwu large leaf",
-    "visibility": "public",
-    "nativeName": "易武绿芽茶",
-    "growsIn": "greater-yiwu",
-    "leaf": "sheng",
-    "sourceIds": [
-      "assamica-ancient-trees-plant-diversity-2024",
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p25"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yiwu large leaf is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "The plant",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p25"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Who planted it",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19"
-        ]
-      },
-      {
-        "key": "mixture",
-        "label": "Not one plant",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p19"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "What DNA can say so far",
-        "sourceIds": [
-          "assamica-ancient-trees-plant-diversity-2024"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yixing-red",
-    "slug": "yixing-red",
-    "kind": "tea_type",
-    "label": "Yixing red",
-    "visibility": "public",
-    "nativeName": "宜兴红茶",
-    "parentId": "red",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "sohu-yixing-red-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Yixing red is",
-        "sourceIds": [
-          "sohu-yixing-red-2020"
-        ]
-      },
-      {
-        "key": "potter-story",
-        "label": "What the potters drink",
-        "sourceIds": [
-          "sohu-yixing-red-2020"
-        ]
-      },
-      {
-        "key": "woodcutter-story",
-        "label": "The monk and the woodcutter",
-        "sourceIds": [
-          "sohu-yixing-red-2020"
-        ]
-      },
-      {
-        "key": "two-yihongs",
-        "label": "Not the other Yihong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "yongchun-fo-shou",
-    "slug": "yongchun-fo-shou",
-    "kind": "tea_type",
-    "label": "Yongchun Fo Shou",
-    "visibility": "public",
-    "nativeName": "永春佛手",
-    "parentId": "oolong",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "sina-tiger-alley-2009",
-      "sohu-yongchun-foshou-2017"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A leaf like a hand",
-        "sourceIds": [
-          "sohu-yongchun-foshou-2017"
-        ]
-      },
-      {
-        "key": "temple-story",
-        "label": "The monks’ tea and the clan’s book",
-        "sourceIds": [
-          "sohu-yongchun-foshou-2017"
-        ]
-      },
-      {
-        "key": "hongyi-story",
-        "label": "The monk who wrote its name",
-        "sourceIds": [
-          "sohu-yongchun-foshou-2017"
-        ]
-      },
-      {
-        "key": "tiger-alley-story",
-        "label": "Tiger Alley",
-        "sourceIds": [
-          "sina-tiger-alley-2009",
-          "sohu-yongchun-foshou-2017"
         ]
       }
     ]

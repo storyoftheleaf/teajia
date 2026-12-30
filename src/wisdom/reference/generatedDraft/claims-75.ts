@@ -5,6 +5,402 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tender-bud:common-impressions",
+    "pageId": "tender-bud",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
+    "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bud-heavy ripe pu'er is described as sweet, smooth and soft, with golden down on the dry leaf.",
+        "text": "Bud-heavy ripe pu'er is most often described as sweet, smooth and soft in the mouth, with golden down on the dry leaf.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim in the sentence appears in the research note's commonly agreed list. Item 6 says bud-rich ripe lots show golden down and are described as sweet and smooth, item 5 covers down as a visible mark of bud material, and all five sellers read describe the cup as sweet, smooth and soft. The sentence also keeps the grade apart from the type: it says these things of bud-heavy ripe pu'er only, not of tender bud in general.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tender-bud:definition",
+    "pageId": "tender-bud",
+    "sectionKey": "definition",
+    "label": "What tender bud means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
+    "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What Tender bud means and where single bud, one bud one leaf and one bud two leaves sit on the picking ladder. Tea generally.",
+        "text": "Tender bud, nen ya in Chinese, is the young shoot tip of the tea bush, picked while it is still soft and unopened or only just opening. It sits at the top of the picking ladder. A single bud is the most tender, then one bud and one leaf, then one bud and two leaves, and coarser picking with more leaves goes into everyday bulk tea. The fewer the leaves, the more tender the pick, and the higher it is usually graded.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim (what means, the ladder from single bud to one bud two leaves to coarser bulk picking, fewer leaves meaning a more tender pick and usually a higher grade) is backed by points 1 and 2 of the research note's commonly agreed list. It keeps the trade terms, uses no em dashes and no hype, and says nothing about place, maker or type.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tender-bud:on-pu-er",
+    "pageId": "tender-bud",
+    "sectionKey": "on-pu-er",
+    "label": "What it means on pu'er",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
+    "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Bud words on ripe pu'er (Gong Ting, golden bud) name sorted-out fine grades with golden tips, market names rather than picking standards.",
+        "text": "On ripe pu'er, bud-rich leaf is sorted out as the finest loose grades and sold under bud words: Gong Ting, golden bud and golden down. The dry leaf shows golden tips. These words are market names rather than picking standards like single bud or one bud and one leaf, and sellers do not draw the lines in the same place: some sell golden bud as a separate product from Gong Ting.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: bud-rich ripe leaf is sorted out as the finest grades and sold as Gong Ting, golden bud and golden down (point 6), the golden tips (points 5 and 6), these being market names rather than picking standards, and sellers drawing the lines differently (point 7). It keeps grade apart from type and maker and follows the page rules and house voice.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tender-bud:what-it-tells-you",
+    "pageId": "tender-bud",
+    "sectionKey": "what-it-tells-you",
+    "label": "What the word does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
+    "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tender bud states leaf tenderness only, not place, age or quality.",
+        "text": "Tender bud tells you how tender the leaf was at picking. It does not tell you where the tea grew, how old it is or how well it was made, and tenderness alone is not quality: a well made tea from more mature leaf can drink better than a careless bud tea. Read it as a statement about the leaf, and judge the tea in the cup.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by point 8 of the research note: the word tells you how tender the leaf was, not where it grew, how old it is or how well it was made, and grade is not quality. The line that well made tea from older leaf can beat a careless bud tea is general trade knowledge, not an invented specific. The section has no em dashes, no superlatives and no tasting notes, and it says only what is true of the grade, not of any place or maker.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tender-bud:why-bud-is-valued",
+    "pageId": "tender-bud",
+    "sectionKey": "why-bud-is-valued",
+    "label": "Why the trade values bud",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tender-bud"
+    },
+    "terms": [
+      {
+        "original": "嫩芽",
+        "pinyin": "nèn yá",
+        "gloss": "tender bud"
+      }
+    ],
+    "rev": 2,
+    "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
+    "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+    "sourceIds": [
+      "cao-trichomes-2020",
+      "catechin-stages-2017",
+      "shoot-metabolism-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
+        "text": "Young shoots hold more of the free amino acids that taste soft and sweet, and less of the harsh astringency that older leaf carries, so bud-heavy tea tends to drink sweeter and smoother. It also carries a fine coat of white or golden down, which shows in the dry leaf. The down is for looks and for the name; it is not what makes the cup sweet. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+        "approvedAt": "2026-11-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's commonly agreed list: the amino acid and astringency link and the sweeter, smoother cup (point 4), the white or golden down that shows in the dry leaf but does not make the cup sweet (point 5), and bud-heavy leaf being scarcer and dearer (point 3). It is written about tea in general with no type, place or maker mixed in, gives the reader the reason people care, and follows the house voice with no hype and no em-dashes.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Why bud-heavy leaf is valued: sweeter, smoother, downy, scarcer and dearer. Tea generally.",
+        "text": "Young shoots hold more of the free amino acids that taste soft and savoury, and more of the catechins that bring bitterness and a drying grip as well. How sweet a bud tea drinks depends on that balance and on how it is made. The buds also carry a fine coat of white or golden down, which shows in the dry leaf. One study found that down rich in amino acids, while another found far less in it than in the leaf. Because so little of a pick is bud, bud-heavy leaf is the scarcer pick and is usually priced higher.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-0A905F4B5372C7B7E39B73BC",
+          "EVIDENCE-4062CBCA6AC7267FC4CD4A53",
+          "EVIDENCE-27BC215BE20A647A0CC741DA",
+          "EVIDENCE-9DEC9D3E68EDE5A5592A61DD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "thai-nguyen-tea:definition",
+    "pageId": "thai-nguyen-tea",
+    "sectionKey": "definition",
+    "label": "Vietnam’s bitter, then sweet green tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "thai nguyen",
+        "vietnam"
+      ],
+      "name_any": [
+        "thai nguyen",
+        "tan cuong",
+        "moc cau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Thai Nguyen is a province north of Hanoi, and many people say it has the finest tea in Vietnam. It’s a strong green tea. The good ones come from a place called Tan Cuong. The first taste is bitter, right on the tip of the tongue, and then a long sweetness comes up behind it.\n\nThe leaves are rolled until they curl. One grade is called fish hook.",
+    "sourceIds": [
+      "wikipedia-vietnamese-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Thai Nguyen is a province north of Hanoi, and many people say it has the finest tea in Vietnam. It’s a strong green tea. The good ones come from a place called Tan Cuong. The first taste is bitter, right on the tip of the tongue, and then a long sweetness comes up behind it.\n\nThe leaves are rolled until they curl. One grade is called fish hook.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-D537708299BAA7BC39A74713"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "thai-nguyen-tea:sergeant-story",
+    "pageId": "thai-nguyen-tea",
+    "sectionKey": "sergeant-story",
+    "label": "Sergeant Five and the two cranes",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "thai nguyen",
+        "vietnam"
+      ],
+      "name_any": [
+        "thai nguyen",
+        "tan cuong",
+        "moc cau"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The tea of Thai Nguyen goes back to a man everybody called Sergeant Five. His real name was Vu Van Hiet. In the First World War the French took him to France with thousands of other Vietnamese, to work for the army. He was good at it and came home a sergeant.\n\nHe was given wild land at Tan Cuong, and he had to find something that would grow there. Around 1920 he and some others went over to Phu Tho, where there was tea already, and came back with seed.\n\nIn 1925 he built a workshop. He sold his tea with two cranes on the label. In 1935 he took it to the big trade fair in Hanoi, and it won first prize.\n\nIn Tan Cuong they honor him as the father of their tea. About a hectare of his old bushes is still there. Three families look after them.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The tea of Thai Nguyen goes back to a man everybody called Sergeant Five. His real name was Vu Van Hiet. In the First World War the French took him to France with thousands of other Vietnamese, to work for the army. He was good at it and came home a sergeant.\n\nHe was given wild land at Tan Cuong, and he had to find something that would grow there. Around 1920 he and some others went over to Phu Tho, where there was tea already, and came back with seed.\n\nIn 1925 he built a workshop. He sold his tea with two cranes on the label. In 1935 he took it to the big trade fair in Hanoi, and it won first prize.\n\nIn Tan Cuong they honor him as the father of their tea. About a hectare of his old bushes is still there. Three families look after them.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "three-cranes:definition",
+    "pageId": "three-cranes",
+    "sectionKey": "definition",
+    "label": "A factory's mark, not a style or a place",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "three-cranes"
+    },
+    "terms": [
+      {
+        "original": "三鹤",
+        "pinyin": "sānhè",
+        "gloss": "three cranes; the Wuzhou Tea Factory trademark"
+      }
+    ],
+    "rev": 1,
+    "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
+    "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Three Cranes as the trademark of Wuzhou Tea Factory; says nothing about any single tea.",
+        "text": "Three Cranes, also written San He, is the trademark of Wuzhou Tea Factory in Guangxi, the largest maker of Liu Bao. It is a brand of one factory. It is not a type of tea, a grade of leaf or a village, and other makers of Liu Bao do not use it. The story of the name, and of the factory behind it, is on the San He Liu Bao page.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "three-cranes:reading-the-label",
+    "pageId": "three-cranes",
+    "sectionKey": "reading-the-label",
+    "label": "What the mark tells a buyer, and what it does not",
+    "axis": "terminology",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "three-cranes"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
+    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
+        "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tian-jian:definition",
+    "pageId": "tian-jian",
+    "sectionKey": "definition",
+    "label": "What the name means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tian-jian"
+    },
+    "terms": [
+      {
+        "original": "天尖",
+        "pinyin": "tian jian",
+        "gloss": "heavenly tip"
+      },
+      {
+        "original": "贡尖",
+        "pinyin": "gong jian",
+        "gloss": "tribute tip, the middle grade"
+      },
+      {
+        "original": "生尖",
+        "pinyin": "sheng jian",
+        "gloss": "raw tip, the coarsest grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua basket tea of the first grade",
+    "text": "Tianjian, heavenly tip, is the highest of the three loose Anhua teas that are lightly pressed into bamboo baskets, above Gongjian and Shengjian. The word tip points to its young leaf. It stays loose enough to pull apart by hand, unlike the bricks and the great rolled logs made in the same county.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Anhua basket tea of the first grade",
+        "text": "Tianjian, heavenly tip, is the highest of the three loose Anhua teas that are lightly pressed into bamboo baskets, above Gongjian and Shengjian. The word tip points to its young leaf. It stays loose enough to pull apart by hand, unlike the bricks and the great rolled logs made in the same county.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; top grade and basket form match; order agrees with live Anhua page",
+        "evidenceIds": [
+          "EVIDENCE-99FCB9C8503E75B420DC8589"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tian-jian:leaf",
     "pageId": "tian-jian",
     "sectionKey": "leaf",
@@ -548,398 +944,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-8A8D56CA5333C7E76909EF5B",
           "EVIDENCE-56658D68AF614790F5279142"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-guan-yin:taiwan",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "taiwan",
-    "label": "The bush and the name in Taiwan",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "张迺妙",
-        "pinyin": "Zhang Naimiao",
-        "gloss": "the tea master credited with bringing the bush to Muzha"
-      },
-      {
-        "original": "硬枝红心",
-        "pinyin": "ying zhi hong xin",
-        "gloss": "hard stem red heart, a separate cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Muzha arrival and the Taiwanese use of the name",
-    "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Muzha arrival and the Taiwanese use of the name",
-        "text": "The bush crossed to Muzha, in the hills of Taipei, during the years of Japanese rule, and the tea master Zhang Naimiao is credited with bringing it. In Taiwan the word Tieguanyin also came to mean a way of making oolong, rolled into balls in cloth, so the leaf may be from another bush. In Shimen, on the north coast, it has been made since the 1960s from a different cultivar, Ying Zhi Hong Xin, hard stem red heart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Arrival and Shimen use opened in two sources and match the live Muzha page",
-        "evidenceIds": [
-          "EVIDENCE-59E92A0A171289348E2344AC",
-          "EVIDENCE-FF96219E6086EEF71E13E4A1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:aroma",
-    "pageId": "tie-luo-han",
-    "sectionKey": "aroma",
-    "label": "Roast ahead of perfume",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One comparison of finished teas",
-        "text": "For a 2023 study one tea master made rock tea from 16 cultivars. Tie Luo Han, grouped there with the older Wuyi varieties, came out low in floral, fruity and sweet smell and high in roasted smell, and its aroma compounds added up to less than those of most of the newer bushes. One set of teas cannot speak for every garden or roast, but it fits a bush that is valued for body more than for perfume.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: odour grouping and low total aroma checked",
-        "evidenceIds": [
-          "EVIDENCE-999BEF89EC0CF56F3267B7E1",
-          "EVIDENCE-A4E145D2284900EA73632B7A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:definition",
-    "pageId": "tie-luo-han",
-    "sectionKey": "definition",
-    "label": "The Iron Arhat",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "铁罗汉",
-        "pinyin": "tiě luóhàn",
-        "gloss": "Tie Luo Han, iron arhat"
-      },
-      {
-        "original": "大红袍",
-        "pinyin": "dà hóng páo",
-        "gloss": "Da Hong Pao, big red robe"
-      },
-      {
-        "original": "水金龟",
-        "pinyin": "shuǐ jīnguī",
-        "gloss": "Shui Jin Gui, golden water turtle"
-      },
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      },
-      {
-        "original": "四大名丛",
-        "pinyin": "sì dà míng cóng",
-        "gloss": "four great named bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wuyi cultivar and the oolong made from it",
-    "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45",
-      "wikipedia-tieluohan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wuyi cultivar and the oolong made from it",
-        "text": "Tie Luo Han, the Iron Arhat, is one of Wuyi's four famous bushes, with Da Hong Pao, Shui Jin Gui and Bai Ji Guan. An arhat is an awakened disciple of the Buddha. The bush belongs to the small-leaf kind of tea, is grown from cuttings, and is made into Wuyi rock oolong. Legend ties the name to a warrior monk with golden-bronze skin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources opened; legend called legend once",
-        "evidenceIds": [
-          "EVIDENCE-4F3B258D76F7724EE1A0DA63",
-          "EVIDENCE-F32880B546C094587F61D1FF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:leaf-why",
-    "pageId": "tie-luo-han",
-    "sectionKey": "leaf-why",
-    "label": "What the leaf carries",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "白鸡冠",
-        "pinyin": "bái jīguān",
-        "gloss": "Bai Ji Guan, white cockscomb"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh leaf of the cultivar as measured in one study",
-    "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
-    "sourceIds": [
-      "chen-2018-wuyi-metabolites"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fresh leaf of the cultivar as measured in one study",
-        "text": "A 2018 study measured the fresh leaf of 14 Wuyi cultivars grown under the same conditions. Tie Luo Han was low in free amino acids, the compounds behind a brothy sweetness: 6 milligrams per gram, against 21 in Bai Ji Guan. Its total catechins sat near the middle of the group. It also carried a fair amount, more than 6 milligrams per gram, of a methylated form of EGCG, a catechin that some of the other cultivars barely had at all. Fresh leaf is only the starting point: withering, shaking and roasting remake much of it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read: 6.01 against 21.07 mg/g, methylated EGCG 6.48",
-        "evidenceIds": [
-          "EVIDENCE-0861A432ED0A551A8D7424F6",
-          "EVIDENCE-D6F43BCA117BF38B855E1226"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:notice",
-    "pageId": "tie-luo-han",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of the style, never one lot",
-    "text": "People often notice a scent of roasted bamboo, a thick, sweet liquor, a fresh aftertaste and a very clean feel in the mouth.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of the style, never one lot",
-        "text": "People often notice a scent of roasted bamboo, a thick, sweet liquor, a fresh aftertaste and a very clean feel in the mouth.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; medicine-like note dropped",
-        "evidenceIds": [
-          "EVIDENCE-C5C70472F19A463CE08D444A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:origin",
-    "pageId": "tie-luo-han",
-    "sectionKey": "origin",
-    "label": "Where the first bush stood",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "内鬼洞",
-        "pinyin": "Nèiguǐ Dòng",
-        "gloss": "inner ghost cave"
-      },
-      {
-        "original": "慧苑坑",
-        "pinyin": "Huìyuàn Kēng",
-        "gloss": "Huiyuan ravine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional origin of the cultivar",
-    "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional origin of the cultivar",
-        "text": "The first bushes are placed at the Inner Ghost Cave in Huiyuan Keng, in the heart of the rock country, where they grow in a long, narrow belt beside a small ravine with cliffs on both sides. By tradition Tie Luo Han was named in the Song dynasty, before any other Wuyi bush. That is old lore, and no dated record of the plant goes with it.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; valley spelling corrected to Huiyuan; Song date told as lore",
-        "evidenceIds": [
-          "EVIDENCE-92C622F44E29C89D857BA8F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:parentage-why",
-    "pageId": "tie-luo-han",
-    "sectionKey": "parentage-why",
-    "label": "What the DNA says about its family",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [
-      {
-        "original": "武夷菜茶",
-        "pinyin": "Wǔyí càichá",
-        "gloss": "Wuyi Cai Cha, vegetable tea"
-      },
-      {
-        "original": "半天腰",
-        "pinyin": "bàntiān yāo",
-        "gloss": "Ban Tian Yao, halfway up the sky"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-    "text": "Nobody bred Tie Luo Han by a recorded cross. It was picked out of Wuyi Cai Cha, the mixed seed-grown tea of these mountains, where every seedling is a new combination. A 2022 study compared chloroplast DNA, which passes down the mother's side only. Da Hong Pao, Rou Gui, Bai Ji Guan and Ban Tian Yao all sat on branches within the group named for Tie Luo Han, and the authors count it, with Shui Xian and Shui Jin Gui, among the oolong lines that branched off early. That shows shared mother lines. It does not show who was whose parent.",
-    "sourceIds": [
-      "jiang-2024-fujian-snp",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic evidence on the cultivar; the mother's line only for the chloroplast result",
-        "text": "Nobody bred Tie Luo Han by a recorded cross. It was picked out of Wuyi Cai Cha, the mixed seed-grown tea of these mountains, where every seedling is a new combination. A 2022 study compared chloroplast DNA, which passes down the mother's side only. Da Hong Pao, Rou Gui, Bai Ji Guan and Ban Tian Yao all sat on branches within the group named for Tie Luo Han, and the authors count it, with Shui Xian and Shui Jin Gui, among the oolong lines that branched off early. That shows shared mother lines. It does not show who was whose parent.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened; the 2025 Zhejiang comparison cut because its own text is muddled",
-        "evidenceIds": [
-          "EVIDENCE-05EF2A623CF38A3EA2CFADCE",
-          "EVIDENCE-339B12CE22770552E72EF2AC",
-          "EVIDENCE-87DDD2648B24A77951B84F31"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tie-luo-han:plant",
-    "pageId": "tie-luo-han",
-    "sectionKey": "plant",
-    "label": "The bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-luo-han"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf and habit of the cultivar",
-    "text": "Tie Luo Han grows taller and bigger than the other famous bushes, half open in shape and with crowded branches. The leaves are long ovals, dark green, bright and thick, with blunt, shallow teeth, and the new buds come up reddish purple with plenty of down. The purple comes from anthocyanins, pigments that help protect the leaf from ultraviolet light.",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p45"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf and habit of the cultivar",
-        "text": "Tie Luo Han grows taller and bigger than the other famous bushes, half open in shape and with crowded branches. The leaves are long ovals, dark green, bright and thick, with blunt, shallow teeth, and the new buds come up reddish purple with plenty of down. The purple comes from anthocyanins, pigments that help protect the leaf from ultraviolet light.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; upright habit and free flowering removed as unsupported",
-        "evidenceIds": [
-          "EVIDENCE-A58875E8C119DFA0B7D0B532",
-          "EVIDENCE-1293C0280C2330B778D93303",
-          "EVIDENCE-4FADFBAB508A51F26538F6EB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:ageing",
-    "pageId": "tieguanyin",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老铁",
-        "pinyin": "lǎo tiě",
-        "gloss": "old Tie"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Light, low-roast Tieguanyin is for drinking fresh and goes stale fast; the heavier charcoal-roasted kind is steadier and is the kind kept for years. Freshly roasted tea tastes of fire and is rested, months or years, until the fire settles. With age the tea softens: the fire fades, the liquor deepens, the body grows rounder and smoother and less sharp, and well-aged roasted tea often shows a soft fruity sourness. Keep it sealed, dry, dark and cool, away from strong smells, and look at it now and then; roasted tea does not need the refrigerator, which is for the light style.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Light, low-roast Tieguanyin is for drinking fresh and goes stale fast; the heavier charcoal-roasted kind is steadier and is the kind kept for years. Freshly roasted tea tastes of fire and is rested, months or years, until the fire settles. With age the tea softens: the fire fades, the liquor deepens, the body grows rounder and smoother and less sharp, and well-aged roasted tea often shows a soft fruity sourness. Keep it sealed, dry, dark and cool, away from strong smells, and look at it now and then; roasted tea does not need the refrigerator, which is for the light style.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

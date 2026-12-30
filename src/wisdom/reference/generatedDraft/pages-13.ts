@@ -5,6 +5,65 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mengku-township-lincang",
+    "slug": "mengku-township-lincang",
+    "kind": "tea_area",
+    "label": "Mengku",
+    "visibility": "public",
+    "nativeName": "勐库",
+    "parentId": "lincang",
+    "leaf": "sheng",
+    "sourceIds": [
+      "ancient-tea-plantations-2022",
+      "mengku-daye-zhwiki",
+      "netease-lincang-journey-2022",
+      "sohu-shuangjiang-tea-2020"
+    ],
+    "sections": [
+      {
+        "key": "where",
+        "label": "Where Mengku is",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      },
+      {
+        "key": "peng-kun-story",
+        "label": "Everyone came for the seed",
+        "sourceIds": [
+          "netease-lincang-journey-2022",
+          "sohu-shuangjiang-tea-2020"
+        ]
+      },
+      {
+        "key": "two-halves",
+        "label": "East half and west half",
+        "sourceIds": []
+      },
+      {
+        "key": "land",
+        "label": "Warmth, rain and soil",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      },
+      {
+        "key": "large-leaf",
+        "label": "The Mengku large leaf",
+        "sourceIds": [
+          "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "old-gardens-why",
+        "label": "Why old gardens differ underground",
+        "sourceIds": [
+          "ancient-tea-plantations-2022"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mengsong",
     "slug": "mengsong",
     "kind": "tea_area",
@@ -638,7 +697,9 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "木柵",
     "parentId": "taiwan",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "wikipedia-zh-zhang-naimiao"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -649,6 +710,13 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "history",
         "label": "How Tieguanyin came to Muzha",
         "sourceIds": []
+      },
+      {
+        "key": "grandson-story",
+        "label": "The grandfather and the grandson",
+        "sourceIds": [
+          "wikipedia-zh-zhang-naimiao"
+        ]
       },
       {
         "key": "known-for",
@@ -854,104 +922,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-09-p49",
           "wikipedia-zh-nangang"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nannuo-mountain",
-    "slug": "nannuo-mountain",
-    "kind": "tea_area",
-    "label": "Nannuo Mountain",
-    "visibility": "public",
-    "nativeName": "南糯山",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-03-p15",
-      "global-tea-hut-2018-03-p45",
-      "global-tea-hut-2021-07-p13",
-      "global-tea-hut-2021-07-p39",
-      "morimoto-nannuo-volatiles-2019"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Nannuo is",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "old-gardens",
-        "label": "Old gardens on the slopes",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p15"
-        ]
-      },
-      {
-        "key": "people",
-        "label": "The Hani of Nannuo",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p13"
-        ]
-      },
-      {
-        "key": "hani-story",
-        "label": "The cabin beside the house",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p13"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A seed garden and a factory",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p39"
-        ]
-      },
-      {
-        "key": "elevation-why",
-        "label": "What height does on Nannuo",
-        "sourceIds": [
-          "morimoto-nannuo-volatiles-2019"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "The sweetness others measure by",
-        "sourceIds": [
-          "global-tea-hut-2018-03-p45"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "nanqiao-ruigong-brick",
-    "slug": "nanqiao-ruigong-brick",
-    "kind": "named_tea",
-    "label": "Nanqiao Ruigong Brick",
-    "visibility": "public",
-    "nativeName": "南峤瑞贡金砖",
-    "parentId": "shou",
-    "classOf": "shou",
-    "sourceIds": [
-      "ctma-nanqiao-company",
-      "dahonghua-ruigong-brick"
-    ],
-    "sections": [
-      {
-        "key": "malaysian-tea-fair",
-        "label": "A brick on the Malaysian tea market",
-        "sourceIds": [
-          "dahonghua-ruigong-brick"
-        ]
-      },
-      {
-        "key": "nanqiao-name",
-        "label": "Where the Nanqiao name comes from",
-        "sourceIds": [
-          "ctma-nanqiao-company"
         ]
       }
     ]

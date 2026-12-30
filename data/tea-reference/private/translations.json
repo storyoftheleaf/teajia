@@ -61147,6 +61147,694 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "thepaper-ganxipo-porter-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sichuan local history office, on The Paper",
+        "publisher_role_label": "Interview",
+        "title": "An old tea porter of Ganxipo remembers",
+        "url": "https://m.thepaper.cn/newsDetail_forward_28305084",
+        "published_date": "2024-08-04"
+      },
+      "original_title": "【口述历史】茶马古道甘溪坡老背夫的背茶往事",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F73CEBE42EA17B17720F0032",
+          "locator": {
+            "heading": "The family",
+            "section": "The family",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f73cebe42ea17b17720f00321f1eb99878cd4365332de695c9c9d3219bc5cffd",
+          "uses": [
+            {
+              "page_id": "sichuan-dark",
+              "section_key": "porter-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-16A09F6D391AA7539315834C",
+          "locator": {
+            "heading": "The load",
+            "section": "The load",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "16a09f6d391aa7539315834cb912e9f15ed31938a9f96fb5ad093d0b1a7e6f44",
+          "uses": [
+            {
+              "page_id": "sichuan-dark",
+              "section_key": "porter-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AD2807E252249B2BF3401BA9",
+          "locator": {
+            "heading": "The cold",
+            "section": "The cold",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ad2807e252249b2bf3401ba9c06c1b09ebb1a13d2b6b91db655b731f1b6310cb",
+          "uses": [
+            {
+              "page_id": "sichuan-dark",
+              "section_key": "porter-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4CB592170670D266EA0A0803",
+          "locator": {
+            "heading": "Kangding",
+            "section": "Kangding",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4cb592170670d266ea0a08030183b94ec38eebe9816c97a94857db70e6d4a331",
+          "uses": [
+            {
+              "page_id": "sichuan-dark",
+              "section_key": "porter-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "xinhua-tianquan-porters-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Xinhua, on Sina",
+        "publisher_role_label": "News report",
+        "title": "The porters of Tianquan",
+        "url": "https://k.sina.cn/article_2810373291_a782e4ab020014qg4.html",
+        "published_date": "2019-05-17"
+      },
+      "original_title": "一路“背”歌 历史深处的天全背夫",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-88C76084647DFDD0B949D40F",
+          "locator": {
+            "heading": "The load stays on",
+            "section": "The load stays on",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "88c76084647dfdd0b949d40f626c5717ccd1bcbb790dbe188e0c6842c483e13c",
+          "uses": [
+            {
+              "page_id": "sichuan-dark",
+              "section_key": "porter-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7199F56F3A4CDB96C3E88F2F",
+          "locator": {
+            "heading": "The tofu",
+            "section": "The tofu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7199f56f3a4cdb96c3e88f2ff0acad77d3c2778462f73cef21c1f2f249ea3c3c",
+          "uses": [
+            {
+              "page_id": "ya-an",
+              "section_key": "inn-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-44536D8049A0BFA209E37948",
+          "locator": {
+            "heading": "The pillow",
+            "section": "The pillow",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "44536d8049a0bfa209e379487afb971a948c8e3e47f7e6511fa8b815f678d708",
+          "uses": [
+            {
+              "page_id": "ya-an",
+              "section_key": "inn-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B1146FC78F189E2DEE4E2C3D",
+          "locator": {
+            "heading": "The law",
+            "section": "The law",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1146fc78f189e2dee4e2c3da09893d60569b8cf736d6c493e3228128f7be8fe",
+          "uses": [
+            {
+              "page_id": "dark",
+              "section_key": "son-in-law-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-ouyang-lun",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Ouyang Lun",
+        "url": "https://zh.wikipedia.org/wiki/%E6%AD%90%E9%99%BD%E5%80%AB",
+        "published_date": "2026"
+      },
+      "original_title": "Ouyang Lun",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-80AE27E1B209E8548B1DC8C4",
+          "locator": {
+            "heading": "The smuggling",
+            "section": "The smuggling",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "80ae27e1b209e8548b1dc8c43cb1213a2ce05c2e2e2a5592c9fd57d192a4d239",
+          "uses": [
+            {
+              "page_id": "dark",
+              "section_key": "son-in-law-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5F5D0BBAFD1E5AF16879380E",
+          "locator": {
+            "heading": "The bridge",
+            "section": "The bridge",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5f5d0bbafd1e5af16879380e7fa8a83f555f37d8469b43dd007b7713ee124850",
+          "uses": [
+            {
+              "page_id": "dark",
+              "section_key": "son-in-law-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-john-dodd",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "John Dodd",
+        "url": "https://zh.wikipedia.org/wiki/%E7%B4%84%E7%BF%B0%C2%B7%E9%99%B6%E5%BE%B7",
+        "published_date": "2026"
+      },
+      "original_title": "John Dodd",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-ED7601405C5FA7FB0A57323D",
+          "locator": {
+            "heading": "New York",
+            "section": "New York",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ed7601405c5fa7fb0a57323da885cbaf11851eda353557147a81109e2c5a0007",
+          "uses": [
+            {
+              "page_id": "taiwan-oolong",
+              "section_key": "dodd-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-38CD779A3A9DA2406A49D534",
+          "locator": {
+            "heading": "The nickname",
+            "section": "The nickname",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "38cd779a3a9da2406a49d53498872d2b98237f892751915fd8c14bf6aa5d3041",
+          "uses": [
+            {
+              "page_id": "taiwan-oolong",
+              "section_key": "dodd-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4A901383A1DF7FC986B701D4",
+          "locator": {
+            "heading": "The letter",
+            "section": "The letter",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4a901383a1df7fc986b701d4d853fe0feea354b0645130e24029348402f05021",
+          "uses": [
+            {
+              "page_id": "taiwan-oolong",
+              "section_key": "dodd-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-chiang-a-hsin",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Jiang Axin",
+        "url": "https://zh.wikipedia.org/wiki/%E5%A7%9C%E9%98%BF%E6%96%B0",
+        "published_date": "2026"
+      },
+      "original_title": "Jiang Axin",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C1A79DBC1690B4BAAB583666",
+          "locator": {
+            "heading": "The price",
+            "section": "The price",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c1a79dbc1690b4baab583666d7affb1280a23706c5e42c8d649f706ab001c6ca",
+          "uses": [
+            {
+              "page_id": "beipu",
+              "section_key": "tea-tiger-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-33F0ACEFEE279BF9F1D66F77",
+          "locator": {
+            "heading": "Jardine",
+            "section": "Jardine",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "33f0acefee279bf9f1d66f77931029d9495f10b6f6a23115812ee830d70bac38",
+          "uses": [
+            {
+              "page_id": "beipu",
+              "section_key": "tea-tiger-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6FDEE7567083A6F138D6794E",
+          "locator": {
+            "heading": "The end",
+            "section": "The end",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6fdee7567083a6f138d6794ebe52bb49a613c29844f5bdb7c968ecb163c7fdd5",
+          "uses": [
+            {
+              "page_id": "beipu",
+              "section_key": "tea-tiger-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-zh-zhang-naimiao",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Chinese Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Zhang Naimiao",
+        "url": "https://zh.wikipedia.org/wiki/%E5%BC%B5%E8%BF%BA%E5%A6%99",
+        "published_date": "2026"
+      },
+      "original_title": "Zhang Naimiao",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-03F120A9DAB7D8BA1BD3DFA7",
+          "locator": {
+            "heading": "The vase",
+            "section": "The vase",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "03f120a9dab7d8ba1bd3dfa76ef01584d4ea2532e312da95026b4237fb486d57",
+          "uses": [
+            {
+              "page_id": "muzha",
+              "section_key": "grandson-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0F0AEB6A88701F32A68910EE",
+          "locator": {
+            "heading": "The grandson",
+            "section": "The grandson",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0f0aeb6a88701f32a68910ee7c2398b1333fc33bad707fb36c28649c6a7736cb",
+          "uses": [
+            {
+              "page_id": "muzha",
+              "section_key": "grandson-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-gaba-tea",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "GABA tea",
+        "url": "https://en.wikipedia.org/wiki/GABA_tea",
+        "published_date": "2026"
+      },
+      "original_title": "GABA tea",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DDBEFE01D192ECDBE81BF270",
+          "locator": {
+            "heading": "The chamber",
+            "section": "The chamber",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ddbefe01d192ecdbe81bf270543a71fcb38dcb762ff13b96cb6d1fb25be7d6f8",
+          "uses": [
+            {
+              "page_id": "gaba",
+              "section_key": "drum-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hinton-gaba-oolong-2019",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Nutrition",
+        "publisher_role_label": "Study",
+        "title": "Effect of GABA-Fortified Oolong Tea on Reducing Stress in a University Student Cohort",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6443991/",
+        "published_date": "2019"
+      },
+      "original_title": "Effect of GABA-Fortified Oolong Tea on Reducing Stress in a University Student Cohort",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-ABB4B6A89AB038684DAE80C4",
+          "locator": {
+            "heading": "How much",
+            "section": "How much",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "abb4b6a89ab038684dae80c47778a7f1820ac49bfe8455d68a03df561c86be36",
+          "uses": [
+            {
+              "page_id": "gaba",
+              "section_key": "students-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0F0A04B4621D023C6357FB75",
+          "locator": {
+            "heading": "The result",
+            "section": "The result",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0f0a04b4621d023c6357fb75a83aa846ffb54a20cf7f679d213949292e910b8f",
+          "uses": [
+            {
+              "page_id": "gaba",
+              "section_key": "students-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "boonstra-gaba-2015",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Frontiers in Psychology",
+        "publisher_role_label": "Review",
+        "title": "Neurotransmitters as food supplements: the effects of GABA on brain and behavior",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4594160/",
+        "published_date": "2015"
+      },
+      "original_title": "Neurotransmitters as food supplements: the effects of GABA on brain and behavior",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-6E9FD11B2A026C8B563FE287",
+          "locator": {
+            "heading": "The brain",
+            "section": "The brain",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6e9fd11b2a026c8b563fe2873150c10268e196ff8eaad0070d27441093560033",
+          "uses": [
+            {
+              "page_id": "gaba",
+              "section_key": "students-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "udn-beipu-walk-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Kevin218, on UDN",
+        "publisher_role_label": "Travel notes",
+        "title": "A walk through old Beipu",
+        "url": "https://blog.udn.com/Kevin218/175149290",
+        "published_date": "2022-06-14"
+      },
+      "original_title": "純樸客家庄(北埔老街)歷史文化之旅",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-706405F358E4267B16EC49F9",
+          "locator": {
+            "heading": "The crow",
+            "section": "The crow",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "706405f358e4267b16ec49f94da98f327629d80505ff74e8e557a70a3db4cd5d",
+          "uses": [
+            {
+              "page_id": "beipu",
+              "section_key": "tea-tiger-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-bailin-factory-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Yuantai Tea Life, on Sohu",
+        "publisher_role_label": "Factory history",
+        "title": "A short history of the Bailin tea factory",
+        "url": "https://www.sohu.com/a/242856763_363573",
+        "published_date": "2018"
+      },
+      "original_title": "国营福鼎白琳茶厂简史",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-FDEDA8E183F311A16E73C838",
+          "locator": {
+            "heading": "The free cup",
+            "section": "The free cup",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fdeda8e183f311a16e73c838583541edefeec7bee5f051afd500f32e5ff367ab",
+          "uses": [
+            {
+              "page_id": "fujian-white",
+              "section_key": "imitation-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9439AE167A9BAAD8B616DA57",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9439ae167a9baad8b616da570777971a6f3013f1b3d80f62744cc87a3d98c0b9",
+          "uses": [
+            {
+              "page_id": "fujian-white",
+              "section_key": "imitation-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-wang-yisen-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Fuding tea culture society, on NetEase",
+        "publisher_role_label": "Interview",
+        "title": "Wang Yisen on his first white tea",
+        "url": "https://m.163.com/dy/article/K7DEUU5D0556G110.html",
+        "published_date": "2026"
+      },
+      "original_title": "福建之茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DEAD190D4CDA1AA94E8FF12C",
+          "locator": {
+            "heading": "The bud",
+            "section": "The bud",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dead190d4cda1aa94e8ff12c0c7a54b6f64b6e47ec40d642f5b5f2a9dcbae343",
+          "uses": [
+            {
+              "page_id": "fujian-white",
+              "section_key": "sorting-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BCF0B5F9967D8285B77E9142",
+          "locator": {
+            "heading": "The first and the last time",
+            "section": "The first and the last time",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bcf0b5f9967d8285b77e9142525abce9b6fe05a4782a215061c7e584eb598ea6",
+          "uses": [
+            {
+              "page_id": "fujian-white",
+              "section_key": "sorting-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "camellia-names-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "PhytoKeys",
+        "publisher_role_label": "Study",
+        "title": "Typification and new synonyms of tea (Camellia sinensis, Theaceae) and one of its infraspecific taxa",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12997042/",
+        "published_date": "2026"
+      },
+      "original_title": "Typification and new synonyms of tea (Camellia sinensis, Theaceae) and one of its infraspecific taxa",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9EC9DE4139C470427AA165E3",
+          "locator": {
+            "heading": "Six and nine",
+            "section": "Six and nine",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9ec9de4139c470427aa165e301e8d2e8bf3226c2d7ae8213aa81872f65aef901",
+          "uses": [
+            {
+              "page_id": "green",
+              "section_key": "petals-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FD7A607D7DC5D2C7D33807D0",
+          "locator": {
+            "heading": "One bush",
+            "section": "One bush",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fd7a607d7dc5d2c7d33807d02ba72a184783ca81a9b8a29a06abece2d37825a9",
+          "uses": [
+            {
+              "page_id": "green",
+              "section_key": "petals-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -77057,6 +77745,397 @@
       },
       "original": "“和式红茶”作为固定词汇出现在2003年",
       "english": "“Japanese red tea” as a fixed name appeared in 2003.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-F73CEBE42EA17B17720F0032",
+      "source_id": "thepaper-ganxipo-porter-2024",
+      "locator": {
+        "heading": "The family",
+        "section": "The family",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "我爷爷、父亲都背过茶",
+      "english": "My grandfather and my father both carried tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-16A09F6D391AA7539315834C",
+      "source_id": "thepaper-ganxipo-porter-2024",
+      "locator": {
+        "heading": "The load",
+        "section": "The load",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "力气大的一次背十四五包200多斤。我只能背七八包",
+      "english": "A strong man carried fourteen or fifteen packs, over 200 jin. I could only carry seven or eight.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-AD2807E252249B2BF3401BA9",
+      "source_id": "thepaper-ganxipo-porter-2024",
+      "locator": {
+        "heading": "The cold",
+        "section": "The cold",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "辫子都会冻在枕头上",
+      "english": "Even our braids froze to the pillow.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4CB592170670D266EA0A0803",
+      "source_id": "thepaper-ganxipo-porter-2024",
+      "locator": {
+        "heading": "Kangding",
+        "section": "Kangding",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "到了康定是没有糌粑吃的,也吃不起酥油茶",
+      "english": "In Kangding we had no barley flour to eat, and we couldn’t afford butter tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-88C76084647DFDD0B949D40F",
+      "source_id": "xinhua-tianquan-porters-2019",
+      "locator": {
+        "heading": "The load stays on",
+        "section": "The load stays on",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从早晨出发到晚上住店,其间,背架不能从背上取下来",
+      "english": "From setting out in the morning to the inn at night, the frame could not come off the back.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-7199F56F3A4CDB96C3E88F2F",
+      "source_id": "xinhua-tianquan-porters-2019",
+      "locator": {
+        "heading": "The tofu",
+        "section": "The tofu",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "做的豆腐又白又嫩,每个背夫都送一块",
+      "english": "The tofu she made was white and soft, and she gave every porter a piece.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-44536D8049A0BFA209E37948",
+      "source_id": "xinhua-tianquan-porters-2019",
+      "locator": {
+        "heading": "The pillow",
+        "section": "The pillow",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "便成为一个两丈长的横跨一间屋子的巨型枕头",
+      "english": "It became a giant pillow, two zhang long, across the whole room.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-80AE27E1B209E8548B1DC8C4",
+      "source_id": "wikipedia-zh-ouyang-lun",
+      "locator": {
+        "heading": "The smuggling",
+        "section": "The smuggling",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "數遣私人販茶出境，所至繹騷，雖大吏不敢問",
+      "english": "Again and again he sent his people to sell tea across the border. There was trouble wherever they went, and even high officials did not dare to ask.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-5F5D0BBAFD1E5AF16879380E",
+      "source_id": "wikipedia-zh-ouyang-lun",
+      "locator": {
+        "heading": "The bridge",
+        "section": "The bridge",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "以河橋吏能不避權貴，賜軟褒嘉",
+      "english": "Because the official at the river bridge had not shrunk from the powerful, he was sent an imperial letter of praise.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-B1146FC78F189E2DEE4E2C3D",
+      "source_id": "xinhua-tianquan-porters-2019",
+      "locator": {
+        "heading": "The law",
+        "section": "The law",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "私茶出境者与关隘失察者凌迟处死",
+      "english": "Those who took private tea over the border, and guards who let it through, were put to death by slow cutting.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-ED7601405C5FA7FB0A57323D",
+      "source_id": "wikipedia-zh-john-dodd",
+      "locator": {
+        "heading": "New York",
+        "section": "New York",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "陶德和李春生雇用兩艘大型飛剪船將2,131 擔 （piculs）的茶直接運往紐約",
+      "english": "Dodd and Li Chunsheng hired two large clippers and shipped 2,131 piculs of tea straight to New York.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-38CD779A3A9DA2406A49D534",
+      "source_id": "wikipedia-zh-john-dodd",
+      "locator": {
+        "heading": "The nickname",
+        "section": "The nickname",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "陶德因跛腳而得靠拐杖行走，並因此得到「三腳仔」的綽號",
+      "english": "Dodd was lame and had to walk with a stick, and so got the nickname Three Legs.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4A901383A1DF7FC986B701D4",
+      "source_id": "wikipedia-zh-john-dodd",
+      "locator": {
+        "heading": "The letter",
+        "section": "The letter",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "我窮到動彈不得，將來恐怕不能回到英國生活",
+      "english": "I am so poor I cannot move, and I fear I shall not be able to go back to live in England.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-C1A79DBC1690B4BAAB583666",
+      "source_id": "wikipedia-zh-chiang-a-hsin",
+      "locator": {
+        "heading": "The price",
+        "section": "The price",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "北埔高級茶則以百斤千圓的價格高價賣出",
+      "english": "Beipu’s finest tea was sold at the high price of a thousand yen for a hundred jin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-33F0ACEFEE279BF9F1D66F77",
+      "source_id": "wikipedia-zh-chiang-a-hsin",
+      "locator": {
+        "heading": "Jardine",
+        "section": "Jardine",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "怡和洋行要求永光公司無限量供應紅茶，並全力支援永光公司所需資金",
+      "english": "Jardine asked Yongguang to supply red tea without limit, and gave it all the money it needed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-6FDEE7567083A6F138D6794E",
+      "source_id": "wikipedia-zh-chiang-a-hsin",
+      "locator": {
+        "heading": "The end",
+        "section": "The end",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "當時有許多北埔的鄉親都受到牽連，鄉人們也對姜阿新呈現兩極化的評價",
+      "english": "Many people in Beipu were dragged into it, and they are still divided about Jiang Axin.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-706405F358E4267B16EC49F9",
+      "source_id": "udn-beipu-walk-2022",
+      "locator": {
+        "heading": "The crow",
+        "section": "The crow",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "田產號稱「烏鴉飛三天也飛不完」",
+      "english": "It was said of his land that a crow could not cross it in three days.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-03F120A9DAB7D8BA1BD3DFA7",
+      "source_id": "wikipedia-zh-zhang-naimiao",
+      "locator": {
+        "heading": "The vase",
+        "section": "The vase",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "獲得台灣總督府頒發青銅花瓶",
+      "english": "He was given a bronze vase by the government of Taiwan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-0F0AEB6A88701F32A68910EE",
+      "source_id": "wikipedia-zh-zhang-naimiao",
+      "locator": {
+        "heading": "The grandson",
+        "section": "The grandson",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "是茶樹品種「四季春」的發現者",
+      "english": "He was the discoverer of the tea bush Four Seasons Spring.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-DEAD190D4CDA1AA94E8FF12C",
+      "source_id": "netease-wang-yisen-2026",
+      "locator": {
+        "heading": "The bud",
+        "section": "The bud",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "现在她们把芽头剥离，留下单芽就是银针，这是白茶精品",
+      "english": "Now they are pulling off the buds. The single bud that is left is silver needle, the finest white tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-BCF0B5F9967D8285B77E9142",
+      "source_id": "netease-wang-yisen-2026",
+      "locator": {
+        "heading": "The first and the last time",
+        "section": "The first and the last time",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "那是我第一次接触白茶，第一次遇上白琳亥，也是最后一次",
+      "english": "That was the first time I met white tea, and the first and last time I met him.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-FDEDA8E183F311A16E73C838",
+      "source_id": "sohu-bailin-factory-2018",
+      "locator": {
+        "heading": "The free cup",
+        "section": "The free cup",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "客人到茶馆就端出来一杯白茶，不用钱的",
+      "english": "When a guest comes to the teahouse they bring out a cup of white tea, and it costs nothing.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-9439AE167A9BAAD8B616DA57",
+      "source_id": "sohu-bailin-factory-2018",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "福建省外贸茶叶公司把“仿白白茶”改为“轻揉捻白茶”，最后更名为新工艺白茶",
+      "english": "The export company changed “imitation white tea” to “lightly rolled white tea”, and in the end to new craft white tea.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

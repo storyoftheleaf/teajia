@@ -3,6 +3,432 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ya-an:where-it-is",
+    "pageId": "ya-an",
+    "sectionKey": "where-it-is",
+    "label": "Where Ya'an is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yaan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雅安",
+        "pinyin": "Yǎ'ān",
+        "gloss": "Ya'an, a city in western Sichuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ya'an location and its place on the road to Tibet",
+    "text": "Ya'an is a prefecture-level city in western Sichuan, on the western edge of the Sichuan Basin where the land climbs towards the Tibetan plateau. Mountains close it in, and four rivers run through it. It sits on the old road from the basin to Kangding and Tibet, which is why its tea went west. Mengding Shan, the best known tea mountain in Sichuan, is in Mingshan, in the east of the city's area.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:caffeine",
+    "pageId": "ya-bao",
+    "sectionKey": "caffeine",
+    "label": "Caffeine",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 1,
+    "scope": "Caffeine in ya bao depends on the plant: none reported in C. crassicolumna, present in C. taliensis",
+    "text": "How much caffeine a ya bao has depends on its plant. Buds of Camellia crassicolumna are reported to have none, and some sellers describe their ya bao as having extremely little. Camellia taliensis does contain caffeine. A seller's word for the plant is the best guide you will get.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:caffeine-why",
+    "pageId": "ya-bao",
+    "sectionKey": "caffeine-why",
+    "label": "Caffeine in the bud and in the leaf",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Does the plant have caffeine?",
+    "text": "Buds of Camellia crassicolumna are reported to have no caffeine, but its leaf tells a different story. A 2022 study in Foods measured leaf from 38 C. crassicolumna accessions from Wenshan, Yunnan, and found caffeine at 1.93% of leaf dry weight. That was leaf, from one site, not winter buds, so a bud may differ.",
+    "sourceIds": [
+      "camellia-purine-alkaloids-foods-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:common-impressions",
+    "pageId": "ya-bao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 1,
+    "scope": "What people often notice in Ya Bao itself (never white tea's notes): pale liquor, sweet, pine and resin, fruit, gentle, many infusions",
+    "text": "A pale liquor with a sweet scent. Pine needles and resin come first for most people, then fruit such as apricot, peach or berries. The cup is gentle, seldom bitter, and the buds hold up to a great many infusions.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:definition",
+    "pageId": "ya-bao",
+    "sectionKey": "definition",
+    "label": "What Ya Bao is",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 2,
+    "scope": "What Ya Bao is: the plump unopened bud, a bud-only tea and a picking word.",
+    "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:how-made-and-sold",
+    "pageId": "ya-bao",
+    "sectionKey": "how-made-and-sold",
+    "label": "Where it comes from and how it is made",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 3,
+    "scope": "Where Ya Bao comes from (wild or old Yunnan trees, picked once a year around late winter or early spring), sun dried like white tea, sold loose or pressed.",
+    "text": "The buds come from wild trees that grow scattered through the forests of Yunnan, not from rows in a garden. They form in late winter, and they are picked in the first weeks of the year, usually January or February, once a year only. After picking they are simply dried in the sun, with nothing else done to them. Ya bao is sold as loose buds and pressed into cakes.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:used-buds-story",
+    "pageId": "ya-bao",
+    "sectionKey": "used-buds-story",
+    "label": "The buds that were sold twice",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 1,
+    "scope": "One tea man’s account of the years 2005 to 2007.",
+    "text": "The bud looks like a tiny bamboo shoot, wrapped in layer after layer. It tastes light and clean, a little sour and a little sweet.\n\nAround 2005 hardly anybody knew what it was, and collectors went mad for it. Half a kilo sold for close to 6,000 yuan. Then more of it turned up, and the price fell to 4,000, then 2,000, then a little over 1,000.\n\nIn the winter of 2006 a tea man went round the markets of Beijing and Shanxi to see what was being sold. He watched dealers take buds that had already been brewed, spread them out to dry, and mix them in with the new ones.\n\nPeople argued about it online. One said that what he had seen sold was no tea at all. It was a tree they call red hair tree in Banna, he wrote, with two buds side by side where tea has one, and it was poisonous. He begged people not to drink it. Others loved the tea and wrote about its honey scent.\n\nHe himself had some put away in a porcelain jar, and he came across it again two years later. He set a table, took pictures and brewed it.",
+    "sourceIds": [
+      "sina-bud-tea-brewing"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:what-it-tells",
+    "pageId": "ya-bao",
+    "sectionKey": "what-it-tells",
+    "label": "What the name does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 2,
+    "scope": "The word says the tea is buds; it does not say which tree, its age, the village or how it was dried.",
+    "text": "Ya bao tells you the tea is winter buds from wild Yunnan trees, sun dried. It does not tell you which plant they came from, which village or mountain, how old the trees are, or how the buds were kept since.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-bao:which-plant",
+    "pageId": "ya-bao",
+    "sectionKey": "which-plant",
+    "label": "Which plant it comes from",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "ya-bao"
+    },
+    "terms": [
+      {
+        "original": "芽苞",
+        "pinyin": "yá bāo",
+        "gloss": "bud pod"
+      }
+    ],
+    "rev": 1,
+    "scope": "Which plant ya bao buds come from: not the ordinary tea plant's bud; sellers name C. crassicolumna, C. taliensis or a wild large-leaf variety",
+    "text": "A ya bao bud is not the slender bud of the ordinary tea plant. It is a sheaf of buds nested inside each other, like a bamboo shoot or a hop cone, that would have grown into a shoot of four or five leaves. Which plant it comes from varies, and sellers do not agree. Some name Camellia crassicolumna, a wild relative of the tea plant; others name Camellia taliensis, the wild Dali tea; others a wild variety of the Yunnan large-leaf tea plant. So a ya bao may not be Camellia sinensis at all.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:aroma-why",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "aroma-why",
+    "label": "Why it can smell of honeysuckle",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Compounds measured in this strain",
+    "text": "A 2026 study of three Dancong plants traced the honeysuckle scent of Yin Hua Xiang mainly to three compounds present well above the level a nose can detect: jasmone, methyl jasmonate and indole. All three belong to white flowers, and the first two are named after jasmine. A separate 2024 analysis of five Dancong teas points the same way. Indole made up about 19 percent of the measured aroma in Ya Shi, about 11 percent in the next highest, and could not be found at all in two of the others. Indole is the odd one: heavy and animal by itself, yet in small amounts part of what makes jasmine and orange blossom smell full. The scent is the leaf’s own, and careful shaking brings it up.",
+    "sourceIds": [
+      "he-shaking-2026",
+      "zheng-aroma-types-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:definition",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "definition",
+    "label": "One bush with a rude name",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [
+      {
+        "original": "鸭屎香",
+        "pinyin": "ya shi xiang",
+        "gloss": "duck shit aroma"
+      },
+      {
+        "original": "银花香",
+        "pinyin": "yin hua xiang",
+        "gloss": "silver flower, honeysuckle aroma"
+      }
+    ],
+    "rev": 2,
+    "scope": "What Ya Shi Xiang is as a plant",
+    "text": "Ya Shi Xiang, duck shit aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "wikipedia-zh-ya-shi-xiang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:family",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "family",
+    "label": "Where it is filed",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [
+      {
+        "original": "黄枝香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "yellow sprig aroma, the gardenia group"
+      },
+      {
+        "original": "东方红",
+        "pinyin": "dong fang hong",
+        "gloss": "the East is Red"
+      },
+      {
+        "original": "托富",
+        "pinyin": "Tuo Fu",
+        "gloss": "a strain in the same scent group"
+      }
+    ],
+    "rev": 1,
+    "scope": "Its place among the scent groups",
+    "text": "Most lists of the ten Dancong scents leave Ya Shi out. When researchers sort Dancong by scent they put it inside one of the ten: two separate studies place it under Huang Zhi Xiang, together with strains such as Song Zhong and Dong Fang Hong. Sharing a scent group does not mean smelling alike. In one of those studies Ya Shi and another strain of the same group, Tuo Fu, had clearly different sets of aroma compounds.",
+    "sourceIds": [
+      "liu-isotope-2025",
+      "zheng-aroma-types-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:graft-why",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "graft-why",
+    "label": "Why the roots under it matter",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [
+      {
+        "original": "岭头单丛",
+        "pinyin": "Lingtou dancong",
+        "gloss": "a vigorous Dancong used as rootstock"
+      }
+    ],
+    "rev": 1,
+    "scope": "One grafting trial in Raoping",
+    "text": "Ya Shi is often grafted, and a 2026 study shows that the roots it sits on are not neutral. Ya Shi shoots were grafted either onto Lingtou, a vigorous Dancong much used as a rootstock, or back onto their own kind. On Lingtou roots the leaf had fewer catechins and less caffeine, the bitter side, and markedly more of the terpenes and fatty acid derivatives that make up aroma. The genes told the same story: those feeding the bitter compounds were turned down and those feeding the terpenes were turned up. It is one trial on young bushes in Raoping, but it means that two gardens of the same strain can differ below the ground.",
+    "sourceIds": [
+      "ma-rootstock-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:name-history",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "name-history",
+    "label": "A new name, then a craze for the old one",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The 2014 renaming and the drinks boom",
+    "text": "In 2014, after many tastings, growers and tea experts agreed that the scent was close to honeysuckle in bloom and renamed the tea Yin Hua Xiang. The old name won anyway. From 2016 it began to appear in lemon tea and milk tea in Guangzhou, in 2018 one of those drinks became a craze, and the rude name was soon on bottled tea, tea bags and pastries across China. So much of its present fame is younger than the polite name that was meant to replace it.",
+    "sourceIds": [
+      "wikipedia-zh-ya-shi-xiang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:notice",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the strain, not of one lot",
+    "text": "Honeysuckle or gardenia first, a creamy or milky softness, honey and sometimes fruit, and a sweetness that returns after swallowing.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:origin-history",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "origin-history",
+    "label": "From Lizaiping to Pingkengtou",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [
+      {
+        "original": "坪坑头",
+        "pinyin": "Pingkengtou",
+        "gloss": "village of the mother bush"
+      },
+      {
+        "original": "李仔坪",
+        "pinyin": "Lizaiping",
+        "gloss": "village on Wudong"
+      },
+      {
+        "original": "鸭屎土",
+        "pinyin": "ya shi tu",
+        "gloss": "duck shit soil, a local yellow earth"
+      }
+    ],
+    "rev": 2,
+    "scope": "Where the mother bush came from and one account of its name",
+    "text": "The mother bush grows at about 900 metres in Pingkengtou village, in the Fengxi part of Fenghuang town, but it did not start there. It was brought down in the 1920s from Lizaiping, a village above 1,000 metres on Wudong. The most detailed account of the name begins with its new ground, a yellow earth that local people call duck shit soil. The grower used the ugly name on purpose, so that nobody would want to steal cuttings of a bush that smelled so good. It spread all the same.",
+    "sourceIds": [
+      "wikipedia-zh-ya-shi-xiang"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ya-shi-xiang:winter-why",
+    "pageId": "ya-shi-xiang",
+    "sectionKey": "winter-why",
+    "label": "What a cold season adds",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ya-shi-xiang"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One study, winter against spring leaf",
+    "text": "Chaozhou is warm enough for Dancong to be picked in winter too, and winter tea is known for a stronger, longer scent. A 2024 study tested that on five-year-old Ya Shi bushes. The winter tea did have more aroma compounds than the spring tea made the same way, with a woodier side. The fresh winter leaf gave a likely reason. The genes for enzymes that bolt sugars onto aroma molecules were turned up in it. An aroma molecule tied to a sugar has no smell, and making the tea can break the tie and set the scent free. A cold season leaf may simply bring a larger store to the workshop.",
+    "sourceIds": [
+      "yashixiang-winter-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yabukita:definition",
     "pageId": "yabukita",
     "sectionKey": "definition",
@@ -536,414 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
     "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:meizhan",
-    "pageId": "yancha",
-    "sectionKey": "meizhan",
-    "label": "Meizhan",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "meizhan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梅占",
-        "pinyin": "méi zhàn",
-        "gloss": "Meizhan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:notice-aged",
-    "pageId": "yancha",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Wuyi rock tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:roast-levels",
-    "pageId": "yancha",
-    "sectionKey": "roast-levels",
-    "label": "Light, medium and full roast",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "轻火",
-        "pinyin": "qīng huǒ",
-        "gloss": "light roast"
-      },
-      {
-        "original": "中火",
-        "pinyin": "zhōng huǒ",
-        "gloss": "medium roast"
-      },
-      {
-        "original": "足火",
-        "pinyin": "zú huǒ",
-        "gloss": "full roast"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:roast-levels-why",
-    "pageId": "yancha",
-    "sectionKey": "roast-levels-why",
-    "label": "Roast and the smell of baking",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Roast and the smell of baking",
-    "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
-    "sourceIds": [
-      "qidan-roast-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:rock-rhyme",
-    "pageId": "yancha",
-    "sectionKey": "rock-rhyme",
-    "label": "Rock rhyme",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岩韵",
-        "pinyin": "yán yùn",
-        "gloss": "rock rhyme"
-      },
-      {
-        "original": "岩骨花香",
-        "pinyin": "yán gǔ huā xiāng",
-        "gloss": "rock bone and floral fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:rougui",
-    "pageId": "yancha",
-    "sectionKey": "rougui",
-    "label": "Rougui",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "rougui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "cassia"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its finished tea. It dates from the Qing dynasty and is now one of the most widely planted and best-selling Wuyi teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:shui-xian",
-    "pageId": "yancha",
-    "sectionKey": "shui-xian",
-    "label": "Shui Xian",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "shui",
-        "xian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian"
-      },
-      {
-        "original": "老丛",
-        "pinyin": "lǎo cóng",
-        "gloss": "old bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yancha:zhuangyuan-hong",
-    "pageId": "yancha",
-    "sectionKey": "zhuangyuan-hong",
-    "label": "Zhuangyuan Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuàngyuán hóng",
-        "gloss": "Zhuangyuan red; a bush name, not a red tea"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "míng cóng",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuyi oolong named Zhuangyuan Hong",
-    "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ye-lai-xiang:definition",
-    "pageId": "ye-lai-xiang",
-    "sectionKey": "definition",
-    "label": "The scent that comes at night",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ye-lai-xiang"
-    },
-    "terms": [
-      {
-        "original": "夜来香",
-        "pinyin": "ye lai xiang",
-        "gloss": "fragrance that comes at night"
-      },
-      {
-        "original": "陂头",
-        "pinyin": "po tou",
-        "gloss": "a place name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, meaning and the bush named for it",
-    "text": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ye-lai-xiang:story",
-    "pageId": "ye-lai-xiang",
-    "sectionKey": "story",
-    "label": "Why the night",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ye-lai-xiang"
-    },
-    "terms": [
-      {
-        "original": "做青",
-        "pinyin": "zuo qing",
-        "gloss": "shaking and resting the leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two name stories, both told as stories",
-    "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yellow-label:definition",
-    "pageId": "yellow-label",
-    "sectionKey": "definition",
-    "label": "What Yellow Label means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "yellow-label"
-    },
-    "terms": [
-      {
-        "original": "黄标",
-        "pinyin": "huáng biāo",
-        "gloss": "yellow label; a name taken from the label colour"
-      }
-    ],
-    "rev": 1,
-    "scope": "yellow-label",
-    "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yellow:common-impressions",
-    "pageId": "yellow",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Across the family; styles differ",
-    "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yellow:definition",
-    "pageId": "yellow",
-    "sectionKey": "definition",
-    "label": "What yellow tea is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [
-      {
-        "original": "黄茶",
-        "pinyin": "huang cha",
-        "gloss": "yellow tea"
-      },
-      {
-        "original": "三黄",
-        "pinyin": "san huang",
-        "gloss": "the three yellows: dry leaf, liquor and spent leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "The family as a Chinese processing class",
-    "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
-    "sourceIds": [
-      "wiki-huangcha-zh"
-    ],
     "reviewState": "approved"
   }
 ];

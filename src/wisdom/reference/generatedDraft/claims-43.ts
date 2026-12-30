@@ -5,6 +5,254 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "lingyun-bai-hao:definition",
+    "pageId": "lingyun-bai-hao",
+    "sectionKey": "definition",
+    "label": "The tree with furry leaves",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "lingyun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凌云白毫",
+        "pinyin": "língyún báiháo",
+        "gloss": "Lingyun white down"
+      },
+      {
+        "original": "白毛茶",
+        "pinyin": "bái máo chá",
+        "gloss": "white hair tea, its older name"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
+    "sourceIds": [
+      "sohu-lingyun-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-1499CFB04A9E387BC5446D7A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lingyun-bai-hao:down-why",
+    "pageId": "lingyun-bai-hao",
+    "sectionKey": "down-why",
+    "label": "What is in the down",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "lingyun"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
+    "sourceIds": [
+      "cao-tea-hairs-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-C881004DC963B275BD0DF365"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lingyun-bai-hao:six-teas",
+    "pageId": "lingyun-bai-hao",
+    "sectionKey": "six-teas",
+    "label": "One leaf, six teas",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "lingyun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "一茶千化",
+        "pinyin": "yī chá qiān huà",
+        "gloss": "one tea, a thousand changes"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
+    "sourceIds": [
+      "sohu-lingyun-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "This is an unusually willing leaf. People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4C3E99CA58927274C15DC5C7"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4C3E99CA58927274C15DC5C7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:ageing",
+    "pageId": "liu-an",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Liu An",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Liu An is said to improve with years in its basket, turning mellower, rounder and redder in the cup. Young tea has an edge of charcoal or smoke that settles with age. Keep it dry, clean, away from smells and direct sun, in wrapping that breathes, not sealed airtight.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:an-cha-dew",
+    "pageId": "liu-an",
+    "sectionKey": "an-cha-dew",
+    "label": "The night in the dew",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "夜露",
+        "pinyin": "ye lu",
+        "gloss": "night dew"
+      },
+      {
+        "original": "露茶",
+        "pinyin": "lu cha",
+        "gloss": "setting the tea out in the dew"
+      },
+      {
+        "original": "白露",
+        "pinyin": "bai lu",
+        "gloss": "White Dew, a solar term in September"
+      }
+    ],
+    "rev": 1,
+    "scope": "The dew, steaming and basket steps of An Cha",
+    "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The dew, steaming and basket steps of An Cha",
+        "text": "The dew step waits for clear weather around White Dew, in September. The rough tea is first fired, then spread outdoors in a layer about 10 centimetres deep and usually turned once during the night. Next it is steamed for three to five minutes, until the leaf is soft enough to shape in its bamboo basket. The baskets are then baked under a cotton quilt until the quilt no longer feels damp.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Depth, turning, steaming time and quilt all opened",
+        "evidenceIds": [
+          "EVIDENCE-F6A258192383CF8B212D6732",
+          "EVIDENCE-DCADE9837E35460AB28AD700",
+          "EVIDENCE-0B6620CA2FF0EAFD92A38533",
+          "EVIDENCE-0BAADB61C2E589BC036CB140"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "liu-an:an-cha-grades",
     "pageId": "liu-an",
     "sectionKey": "an-cha-grades",
@@ -721,254 +969,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-B7B12C33C119840544720CB7",
           "EVIDENCE-4802D8FF2A272FD50DAD1913"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-an:southern-trade",
-    "pageId": "liu-an",
-    "sectionKey": "southern-trade",
-    "label": "The southern trade",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anhui"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "luan",
-        "an"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu An basket tea style kit",
-    "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu An basket tea style kit",
-        "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:age-aged",
-    "pageId": "liu-bao",
-    "sectionKey": "age-aged",
-    "label": "Ten years and more",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao of ten years and more",
-    "text": "After about ten years the trade counts a Liu Bao as aged. The cup turns amber to deep red-brown, thick and smooth, with woody and herbal notes, and decades-old tea is often said to take on ginseng and camphor. How it was stored matters as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao of ten years and more",
-        "text": "After about ten years the trade counts a Liu Bao as aged. The cup turns amber to deep red-brown, thick and smooth, with woody and herbal notes, and decades-old tea is often said to take on ginseng and camphor. How it was stored matters as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:age-settling",
-    "pageId": "liu-bao",
-    "sectionKey": "age-settling",
-    "label": "Five to ten years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao of about five to ten years",
-    "text": "Between about five and ten years the aged character begins to show. The pile smell has gone, the cup deepens toward red, and the woody, sweet notes the trade looks for start to come through.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao of about five to ten years",
-        "text": "Between about five and ten years the aged character begins to show. The pile smell has gone, the cup deepens toward red, and the woody, sweet notes the trade looks for start to come through.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:age-young",
-    "pageId": "liu-bao",
-    "sectionKey": "age-young",
-    "label": "Young Liu Bao",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Liu Bao under about five years",
-    "text": "Under about five years a Liu Bao is still young. Its cup is paler, yellow to orange, and it can carry a faint smell of the pile and a little brightness or bitterness that age will soften.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao under about five years",
-        "text": "Under about five years a Liu Bao is still young. Its cup is paler, yellow to orange, and it can carry a faint smell of the pile and a little brightness or bitterness that age will soften.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:brewing",
-    "pageId": "liu-bao",
-    "sectionKey": "brewing",
-    "label": "Brewing Liu Bao",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Liu Bao tea",
-    "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "liu-bao:common-impressions",
-    "pageId": "liu-bao",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "type": "Dark",
-      "name_any": [
-        "liu",
-        "liubao",
-        "liupao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "红浓陈醇",
-        "pinyin": "hóng nóng chén chún",
-        "gloss": "red, thick, aged, mellow"
-      },
-      {
-        "original": "槟榔香",
-        "pinyin": "bīng láng xiāng",
-        "gloss": "betel nut aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Liu Bao tea",
-    "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Liu Bao tea",
-        "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

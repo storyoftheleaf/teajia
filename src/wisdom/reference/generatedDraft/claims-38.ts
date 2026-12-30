@@ -5,6 +5,319 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "ju-duo-zai:naming",
+    "pageId": "ju-duo-zai",
+    "sectionKey": "naming",
+    "label": "Named by the leaf",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ju-duo-zai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
+    "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dancong naming by leaf appearance; Ju Duo Zai is an example by its own name.",
+        "text": "Phoenix growers name their bushes in several ways: for a flower the scent recalls, for something the tree resembles, for the look of the finished tea, and for the leaf. One local count found around twenty-five names of the leaf kind among more than eighty, persimmon leaf, pomelo leaf and bamboo leaf among them. A leaf name is a practical one in a garden, since a picker can check it by eye. Scent only shows itself once the tea is made.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p27 opened, counts read there",
+        "evidenceIds": [
+          "EVIDENCE-AA96104C7F2DAA7AF43D4DA4",
+          "EVIDENCE-1B89AA98B606F4E89B8A58A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-island-hunan:river-goddesses-history",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "river-goddesses-history",
+    "label": "Named for two river goddesses",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湘妃",
+        "pinyin": "Xiang Fei",
+        "gloss": "consorts of the Xiang river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old names and legend.",
+    "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old names and legend.",
+        "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend read in the island article and called one",
+        "evidenceIds": [
+          "EVIDENCE-0662559BB5A23D1097BE6D24",
+          "EVIDENCE-675689130EADB73BC49D4B5B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-island-hunan:where-it-is",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "where-it-is",
+    "label": "An island in Dongting Lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "jun shan yin zhen",
+        "gloss": "Junshan Silver Needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and size.",
+    "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and size.",
+        "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Island facts opened; the tea agrees with the live Junshan Yinzhen page",
+        "evidenceIds": [
+          "EVIDENCE-498EDDCB2CAA45FED7F55504",
+          "EVIDENCE-B8729AA2C5AC2D2901CDFBD2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:definition",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "definition",
+    "label": "Buds from one island",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山",
+        "pinyin": "Junshan",
+        "gloss": "the island in Dongting Lake"
+      },
+      {
+        "original": "银针",
+        "pinyin": "yinzhen",
+        "gloss": "silver needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Identity and name",
+        "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry says each part; agrees with the live yellow page",
+        "evidenceIds": [
+          "EVIDENCE-52AC5F971BD0E90050E29DAC"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:making",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "making",
+    "label": "Wrapped twice in paper",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "初包",
+        "pinyin": "chu bao",
+        "gloss": "first wrapping"
+      },
+      {
+        "original": "复包",
+        "pinyin": "fu bao",
+        "gloss": "second wrapping"
+      }
+    ],
+    "rev": 1,
+    "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+    "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+        "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Added from the opened entry, which details each step; live yellow page only names the two boxings",
+        "evidenceIds": [
+          "EVIDENCE-AD5702C111A8471A707FF651"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:notice",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Appearance in the glass",
+    "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Appearance in the glass",
+        "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each point is in the opened entry; matches the live yellow page",
+        "evidenceIds": [
+          "EVIDENCE-02C4692B0B4E5C25BC639E68"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "junshan-yinzhen:picking",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "picking",
+    "label": "Nine reasons to leave a bud",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "九不采",
+        "pinyin": "jiu bu cai",
+        "gloss": "the nine things not picked"
+      }
+    ],
+    "rev": 1,
+    "scope": "Picking standard",
+    "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Picking standard",
+        "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All nine and the figure read in the opened entry",
+        "evidenceIds": [
+          "EVIDENCE-ED70AF03BB02A58819B5965C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "junshan-yinzhen:tribute-history",
     "pageId": "junshan-yinzhen",
     "sectionKey": "tribute-history",
@@ -640,319 +953,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-BBF6B31F3A1D9FD22692228C",
           "EVIDENCE-DE04DC045DF97EA931BACDD3",
           "EVIDENCE-243683B0C2FF0D9A5FA53495"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kang-brick:old-leaf-why",
-    "pageId": "kang-brick",
-    "sectionKey": "old-leaf-why",
-    "label": "What old leaf stores",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "kang-brick"
-    },
-    "terms": [
-      {
-        "original": "边销茶",
-        "pinyin": "bianxiao cha",
-        "gloss": "border-sale tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
-    "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
-    "sourceIds": [
-      "cao-1998"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
-        "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; both numbers and the ratio are in it; health sentences removed",
-        "evidenceIds": [
-          "EVIDENCE-8EB842E5C11D882957C0899A",
-          "EVIDENCE-F7CA3EA2BEEC64506EFFB73B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "keemun:common-impressions",
-    "pageId": "keemun",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Classic Keemun",
-    "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Classic Keemun",
-        "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "keemun:definition",
-    "pageId": "keemun",
-    "sectionKey": "definition",
-    "label": "What Keemun is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "祁门红茶",
-        "pinyin": "Qimen hongcha",
-        "gloss": "Qimen red tea"
-      },
-      {
-        "original": "工夫红茶",
-        "pinyin": "gongfu hongcha",
-        "gloss": "red tea made with skill and labour"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and its names",
-    "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
-    "sourceIds": [
-      "wiki-keemun-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The type and its names",
-        "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Name cited; gongfu and congou also in Global Tea Hut",
-        "evidenceIds": [
-          "EVIDENCE-3CCFD682CF187E02D39CFB27"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "keemun:history",
-    "pageId": "keemun",
-    "sectionKey": "history",
-    "label": "The two men behind Keemun",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "池州",
-        "pinyin": "Chizhou",
-        "gloss": "a neighbouring city of southern Anhui"
-      },
-      {
-        "original": "胡元龙",
-        "pinyin": "hú yuánlóng",
-        "gloss": "Hu Yuanlong"
-      },
-      {
-        "original": "余干臣",
-        "pinyin": "yú gānchén",
-        "gloss": "Yu Ganchen"
-      }
-    ],
-    "rev": 2,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p37",
-      "netease-keemun-origins",
-      "wiki-qihong-zh",
-      "xinhua-keemun-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Founding dispute and export history",
-        "text": "The red tea dates from the Guangxu reign, around 1875, but even the home is argued: some Chinese accounts give it to Qimen, and others to neighbouring Chizhou. What followed is clearer. It went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama exposition of 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dispute, tonnage and award read in the sources",
-        "evidenceIds": [
-          "EVIDENCE-E68C0CFC16B87B8621EDCA36",
-          "EVIDENCE-074C6A1535CAA15E42A3D9D9"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-E68C0CFC16B87B8621EDCA36",
-          "EVIDENCE-074C6A1535CAA15E42A3D9D9",
-          "EVIDENCE-E1F3AE0E8DEA92474A0D853F",
-          "EVIDENCE-37AAF03A3168C8123DEB5F27"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "keemun:leaf",
-    "pageId": "keemun",
-    "sectionKey": "leaf",
-    "label": "Many mountains and little sun",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
-    "sourceIds": [
-      "xinhua-keemun-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
-        "evidenceIds": [
-          "EVIDENCE-893BB53AC35240851CBA0E92"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "keemun:making",
-    "pageId": "keemun",
-    "sectionKey": "making",
-    "label": "Why it is called gongfu",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "keemun",
-        "qimen",
-        "qihong",
-        "hong",
-        "congou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "精制",
-        "pinyin": "jingzhi",
-        "gloss": "refining, the sorting and finishing"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "maocha",
-        "gloss": "rough tea before finishing"
-      }
-    ],
-    "rev": 1,
-    "scope": "Classic gongfu Keemun",
-    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Classic gongfu Keemun",
-        "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Refinement as the difference is cited and was read",
-        "evidenceIds": [
-          "EVIDENCE-416D2CA50A4D5A6AC56D1F2C"
         ]
       }
     ],

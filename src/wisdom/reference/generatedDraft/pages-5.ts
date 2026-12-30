@@ -667,12 +667,29 @@ export const PART: readonly DraftReferencePage[] = [
       "fuding",
       "zhenghe"
     ],
-    "sourceIds": [],
+    "sourceIds": [
+      "netease-wang-yisen-2026",
+      "sohu-bailin-factory-2018"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What Fujian white is",
         "sourceIds": []
+      },
+      {
+        "key": "sorting-story",
+        "label": "The man behind her",
+        "sourceIds": [
+          "netease-wang-yisen-2026"
+        ]
+      },
+      {
+        "key": "imitation-story",
+        "label": "Imitation white tea",
+        "sourceIds": [
+          "sohu-bailin-factory-2018"
+        ]
       },
       {
         "key": "cultivars",
@@ -785,12 +802,31 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "佳葉龍茶",
     "parentId": "oolong",
     "leaf": "oolong-rolled",
-    "sourceIds": [],
+    "sourceIds": [
+      "boonstra-gaba-2015",
+      "hinton-gaba-oolong-2019",
+      "wikipedia-gaba-tea"
+    ],
     "sections": [
       {
         "key": "definition",
         "label": "What GABA oolong is",
         "sourceIds": []
+      },
+      {
+        "key": "drum-story",
+        "label": "Tea that holds its breath",
+        "sourceIds": [
+          "wikipedia-gaba-tea"
+        ]
+      },
+      {
+        "key": "students-story",
+        "label": "Thirty students and a cup of tea",
+        "sourceIds": [
+          "boonstra-gaba-2015",
+          "hinton-gaba-oolong-2019"
+        ]
       },
       {
         "key": "making",
@@ -902,53 +938,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "puer-mountain-aroma-2024"
         ]
-      }
-    ]
-  },
-  {
-    "id": "genmaicha",
-    "slug": "genmaicha",
-    "kind": "tea_type",
-    "label": "Genmaicha",
-    "visibility": "public",
-    "nativeName": "玄米茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "brown-rice-tea-milling-2023",
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-genmaicha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What genmaicha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-genmaicha-en"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Rice that stretched the tea",
-        "sourceIds": [
-          "wikipedia-genmaicha-en"
-        ]
-      },
-      {
-        "key": "rice-why",
-        "label": "Where the toast smell comes from",
-        "sourceIds": [
-          "brown-rice-tea-milling-2023"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }

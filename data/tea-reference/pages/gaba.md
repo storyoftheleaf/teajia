@@ -8,11 +8,30 @@ parent: oolong
 leaf: oolong-rolled
 visibility: public
 source_ids:
+  - boonstra-gaba-2015
+  - hinton-gaba-oolong-2019
+  - wikipedia-gaba-tea
 ---
 
 ## What GABA oolong is {#definition}
 
 GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.
+
+## Tea that holds its breath {#drum-story}
+
+GABA tea is made by shutting fresh leaves up without air. In the 1980s Dr Tsushida and his colleagues in Japan put leaves in a chamber full of nitrogen and left them there for six to ten hours. The leaves were still alive. They couldn’t breathe, and something in them changed. Almost all of one amino acid, glutamic acid, turned into another. That was GABA. The caffeine stayed as it was.
+
+They tried it with green tea, oolong and red tea. It worked with all of them. [cite:wikipedia-gaba-tea]
+
+By the end of the 1980s it was on sale in Japan.
+
+## Thirty students and a cup of tea {#students-story}
+
+In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.
+
+Half an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more. [cite:hinton-gaba-oolong-2019]
+
+Nobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree. [cite:boonstra-gaba-2015]
 
 ## How GABA oolong is made {#making}
 

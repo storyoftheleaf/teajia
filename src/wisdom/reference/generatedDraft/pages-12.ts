@@ -5,6 +5,44 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "malaysian-returned-liu-bao",
+    "slug": "malaysian-returned-liu-bao",
+    "kind": "named_tea",
+    "label": "Malaysian Returned Liu Bao",
+    "visibility": "public",
+    "nativeName": "马来回流六堡茶",
+    "classOf": "liu-bao",
+    "sourceIds": [
+      "cns-malaysia-liubao-trade",
+      "guangxi-archives-liubao",
+      "teajia-malaysian-returned"
+    ],
+    "sections": [
+      {
+        "key": "returned",
+        "label": "Why the tea is called “returned”",
+        "sourceIds": [
+          "cns-malaysia-liubao-trade",
+          "teajia-malaysian-returned"
+        ]
+      },
+      {
+        "key": "river-trade",
+        "label": "The river route to Malaya",
+        "sourceIds": [
+          "guangxi-archives-liubao"
+        ]
+      },
+      {
+        "key": "tea-came-back",
+        "label": "How older tea found its way back",
+        "sourceIds": [
+          "cns-malaysia-liubao-trade"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mansong",
     "slug": "mansong",
     "kind": "tea_area",
@@ -889,65 +927,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mengku-township-lincang",
-    "slug": "mengku-township-lincang",
-    "kind": "tea_area",
-    "label": "Mengku",
-    "visibility": "public",
-    "nativeName": "勐库",
-    "parentId": "lincang",
-    "leaf": "sheng",
-    "sourceIds": [
-      "ancient-tea-plantations-2022",
-      "mengku-daye-zhwiki",
-      "netease-lincang-journey-2022",
-      "sohu-shuangjiang-tea-2020"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Mengku is",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
-      },
-      {
-        "key": "peng-kun-story",
-        "label": "Everyone came for the seed",
-        "sourceIds": [
-          "netease-lincang-journey-2022",
-          "sohu-shuangjiang-tea-2020"
-        ]
-      },
-      {
-        "key": "two-halves",
-        "label": "East half and west half",
-        "sourceIds": []
-      },
-      {
-        "key": "land",
-        "label": "Warmth, rain and soil",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
-      },
-      {
-        "key": "large-leaf",
-        "label": "The Mengku large leaf",
-        "sourceIds": [
-          "mengku-daye-zhwiki"
-        ]
-      },
-      {
-        "key": "old-gardens-why",
-        "label": "Why old gardens differ underground",
-        "sourceIds": [
-          "ancient-tea-plantations-2022"
-        ]
       }
     ]
   }

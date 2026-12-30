@@ -5,6 +5,300 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "pasha:height-why",
+    "pageId": "pasha",
+    "sectionKey": "height-why",
+    "label": "Why the high sample smelled more of flowers",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample per village, 2022 harvest.",
+    "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample per village, 2022 harvest.",
+        "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the open paper; added its own finding that height is not the main driver.",
+        "evidenceIds": [
+          "EVIDENCE-29CF90135B7436F395C51AD2",
+          "EVIDENCE-9B3576F276D4BCD17AE658E0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:land",
+    "pageId": "pasha",
+    "sectionKey": "land",
+    "label": "A high, misty mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and climate of the Pasha gardens.",
+    "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
+    "sourceIds": [
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Altitude and climate of the Pasha gardens.",
+        "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes checked in Table 1 of the study.",
+        "evidenceIds": [
+          "EVIDENCE-319E4C2A19E80B5B6E51599C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:tied-branches-story",
+    "pageId": "pasha",
+    "sectionKey": "tied-branches-story",
+    "label": "They tied the branches down",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Local telling on the old trees and villages of Pasha.",
+    "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+    "sourceIds": [
+      "sina-pasha-visit-2011",
+      "sohu-pasha-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Local telling on the old trees and villages of Pasha.",
+        "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-14D31A8BEA849649E4EB717F",
+          "EVIDENCE-42A1E2AD139EAD723A190662",
+          "EVIDENCE-3214D2508A7067EB49635924"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pasha:where-it-is",
+    "pageId": "pasha",
+    "sectionKey": "where-it-is",
+    "label": "Where Pasha is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pasha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "帕沙老寨",
+        "pinyin": "Pasha Laozhai",
+        "gloss": "Old Pasha village"
+      },
+      {
+        "original": "帕沙中寨",
+        "pinyin": "Pasha Zhongzhai",
+        "gloss": "Middle Pasha village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and hamlets of Pasha.",
+    "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p17",
+      "global-tea-hut-2021-07-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and hamlets of Pasha.",
+        "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Neighbours and old road checked; hamlets agree across the note.",
+        "evidenceIds": [
+          "EVIDENCE-A85EFEF602C5890E086AB510",
+          "EVIDENCE-4F87709344B30ECD409800D8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phalap:botanist-story",
+    "pageId": "phalap",
+    "sectionKey": "botanist-story",
+    "label": "The botanist who said it wasn’t tea",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "india",
+        "assam",
+        "arunachal pradesh",
+        "myanmar"
+      ],
+      "name_any": [
+        "phalap",
+        "falap",
+        "singpho"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1823 the Singpho showed a Scottish trader, Robert Bruce, the plant they made their drink from. Leaves went to Calcutta, to the head of the botanical garden there. He said it was a camellia, but not tea. The British went on trying to grow Chinese tea in Assam, and it did badly.\n\nIt took them more than ten years to see that the Singpho had been right. The big tea gardens of Assam grew from their bushes, and from crosses of those with Chinese ones.\n\nThe man who had told Bruce where to go was Maniram Dewan. The British later hanged him. That story is with Assam.",
+    "sourceIds": [
+      "wikipedia-assam",
+      "wikipedia-singpho"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1823 the Singpho showed a Scottish trader, Robert Bruce, the plant they made their drink from. Leaves went to Calcutta, to the head of the botanical garden there. He said it was a camellia, but not tea. The British went on trying to grow Chinese tea in Assam, and it did badly.\n\nIt took them more than ten years to see that the Singpho had been right. The big tea gardens of Assam grew from their bushes, and from crosses of those with Chinese ones.\n\nThe man who had told Bruce where to go was Maniram Dewan. The British later hanged him. That story is with Assam.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4823FB705E94E00E9FA08D98",
+          "EVIDENCE-72B194DF16132D4387C0F68F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phalap:definition",
+    "pageId": "phalap",
+    "sectionKey": "definition",
+    "label": "Tea smoked in bamboo",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "india",
+        "assam",
+        "arunachal pradesh",
+        "myanmar"
+      ],
+      "name_any": [
+        "phalap",
+        "falap",
+        "singpho"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Phalap is the tea of the Singpho, who live where India meets Burma. In China the same people are called Jingpo.\n\nThey pick the young leaves and leave them out for three days and three nights, in the sun by day and in the dew by night. Then the leaf is packed into a tube of bamboo and hung in the smoke of the fire. It keeps for years.",
+    "sourceIds": [
+      "wikipedia-singpho"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Phalap is the tea of the Singpho, who live where India meets Burma. In China the same people are called Jingpo.\n\nThey pick the young leaves and leave them out for three days and three nights, in the sun by day and in the dew by night. Then the leaf is packed into a tube of bamboo and hung in the smoke of the fire. It keeps for years.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-ACA2344007A71538B350575D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phalap:what-leaf-story",
+    "pageId": "phalap",
+    "sectionKey": "what-leaf-story",
+    "label": "What leaf is this?",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "india",
+        "assam",
+        "arunachal pradesh",
+        "myanmar"
+      ],
+      "name_any": [
+        "phalap",
+        "falap",
+        "singpho"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The Singpho live where India meets Burma. They tell a story about two brothers who went hunting in the forest and found nothing. They walked until they had no food left. In the end they pulled some leaves off a small tree and chewed them.\n\nThey weren’t hungry any more. They weren’t even tired.\n\nThey took some home and asked everybody what leaf it was. In Singpho that’s pha lap, and it has been called that ever since.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The Singpho live where India meets Burma. They tell a story about two brothers who went hunting in the forest and found nothing. They walked until they had no food left. In the end they pulled some leaves off a small tree and chewed them.\n\nThey weren’t hungry any more. They weren’t even tired.\n\nThey took some home and asked everybody what leaf it was. In Singpho that’s pha lap, and it has been called that ever since.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "phoenix-mountain:mist-and-climate",
     "pageId": "phoenix-mountain",
     "sectionKey": "mist-and-climate",
@@ -674,281 +968,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinghe-county-fujian:grades-why",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "grades-why",
-    "label": "What separates the grades",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Six competition samples of different grades.",
-    "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
-    "sourceIds": [
-      "baiyaqilan-grades-2026"
-    ],
-    "reviewState": "pending",
-    "pendingText": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas.",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Six competition samples of different grades.",
-        "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; six sample limit stated",
-        "evidenceIds": [
-          "EVIDENCE-A81C472FEE4F9D6E9A547E81",
-          "EVIDENCE-0C12B62D99D073F79945BA76"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinghe-county-fujian:the-teas",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "the-teas",
-    "label": "An oolong county",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白芽奇兰",
-        "pinyin": "bai ya qi lan",
-        "gloss": "White Bud Qi Lan"
-      },
-      {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "Huang Dan"
-      },
-      {
-        "original": "奇兰",
-        "pinyin": "qi lan",
-        "gloss": "Qi Lan"
-      },
-      {
-        "original": "八仙茶",
-        "pinyin": "ba xian cha",
-        "gloss": "Eight Immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas of the county.",
-    "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas of the county.",
-        "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County article and paper opened; pellet shape removed",
-        "evidenceIds": [
-          "EVIDENCE-17EFAAE0A085D71E4E2C0789",
-          "EVIDENCE-FCA262101D6E4FB914DEADBF",
-          "EVIDENCE-2DA94935168C7E3A5DFB9955"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinghe-county-fujian:where-it-is",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "where-it-is",
-    "label": "Hill county of south western Zhangzhou",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Position and crops.",
-    "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
-    "sourceIds": [
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Position and crops.",
-        "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Borders, tongues and pomelo read in the county article",
-        "evidenceIds": [
-          "EVIDENCE-F6EE2D47D1E421EC77419917",
-          "EVIDENCE-000DBE29CA4D9E9AE5591340"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:history",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "history",
-    "label": "From indigo to tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大菁",
-        "pinyin": "da jing",
-        "gloss": "Assam indigo, a dye plant"
-      },
-      {
-        "original": "南港",
-        "pinyin": "Nan Gang",
-        "gloss": "Taipei district where fragrant Baozhong was worked out"
-      }
-    ],
-    "rev": 1,
-    "scope": "Settlement, crops and markets",
-    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
-    "sourceIds": [
-      "gth-tw-history-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement, crops and markets",
-        "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1821 opening, indigo and export trade read in the entry; Nangang makers read in the 2016 article",
-        "evidenceIds": [
-          "EVIDENCE-82C7B7DDC9290940C64F0026",
-          "EVIDENCE-AFBFEF7869EB0F3AFA1D9520"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:land",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "land",
-    "label": "Mist on acid slopes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil, weather and the look of the gardens",
-    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
-    "sourceIds": [
-      "gth-north-2016",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Soil, weather and the look of the gardens",
-        "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, height, mist and gardens each quoted from an opened source",
-        "evidenceIds": [
-          "EVIDENCE-85CD2B1EAA2E2F64EC39F7D4",
-          "EVIDENCE-3502DAA74DEB4FEF7B5E230E",
-          "EVIDENCE-695D3429C242B41AF7F77DB8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water",
-    "label": "Tea above the city's water",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "翡翠水库",
-        "pinyin": "Fei Cui Shui Ku",
-        "gloss": "Feitsui, or Jade, Reservoir"
-      },
-      {
-        "original": "水源保护区",
-        "pinyin": "shui yuan bao hu qu",
-        "gloss": "water source protection area"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reservoir watershed and farming",
-    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-    "sourceIds": [
-      "gth-north-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reservoir watershed and farming",
-        "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Population, sewage share and run-off quoted from two studies",
-        "evidenceIds": [
-          "EVIDENCE-D2DDB2A8259F3D1BA7BFD906",
-          "EVIDENCE-6C3A50992897D482DB9E15F9",
-          "EVIDENCE-48D5089AC0FAA44B33BDE006"
-        ]
       }
     ],
     "pageVisibility": "public"

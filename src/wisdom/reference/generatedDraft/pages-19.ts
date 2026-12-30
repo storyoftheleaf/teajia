@@ -5,6 +5,161 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tie-guan-yin",
+    "slug": "tie-guan-yin",
+    "kind": "cultivar",
+    "label": "Tie Guan Yin, the plant",
+    "visibility": "public",
+    "nativeName": "铁观音",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49",
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019",
+      "hu-oolong-spectra-2022",
+      "kong-jinguanyin-2025",
+      "wang-snp-pedigree-2022",
+      "wikipedia-zh-tieguanyin-2026",
+      "zhang-tieguanyin-genome-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The bush behind the name",
+        "sourceIds": [
+          "guo-tieguanyin-benshan-2019",
+          "wikipedia-zh-tieguanyin-2026"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "Two first bushes",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "guo-tieguanyin-benshan-2019"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "Known children, unknown parents",
+        "sourceIds": [
+          "kong-jinguanyin-2025",
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "clone-why",
+        "label": "Why every bush is a cutting",
+        "sourceIds": [
+          "zhang-tieguanyin-genome-2021"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "Leaf and shoot",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "guo-tieguanyin-benshan-2019"
+        ]
+      },
+      {
+        "key": "taiwan",
+        "label": "The bush and the name in Taiwan",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p49",
+          "wikipedia-zh-tieguanyin-2026"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "Its stand-ins",
+        "sourceIds": [
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tie-luo-han",
+    "slug": "tie-luo-han",
+    "kind": "cultivar",
+    "label": "Tie Luo Han",
+    "visibility": "public",
+    "nativeName": "铁罗汉",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "global-tea-hut-2019-09-p45",
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast",
+      "wikipedia-tieluohan",
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The Iron Arhat",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45",
+          "wikipedia-tieluohan"
+        ]
+      },
+      {
+        "key": "origin",
+        "label": "Where the first bush stood",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What the DNA says about its family",
+        "sourceIds": [
+          "jiang-2024-fujian-snp",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "What the leaf carries",
+        "sourceIds": [
+          "chen-2018-wuyi-metabolites"
+        ]
+      },
+      {
+        "key": "aroma",
+        "label": "Roast ahead of perfume",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
     "id": "tieguanyin",
     "slug": "tieguanyin",
     "kind": "tea_type",
@@ -781,207 +936,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-zh-wenshan"
         ]
-      }
-    ]
-  },
-  {
-    "id": "west-lake-hangzhou",
-    "slug": "west-lake-hangzhou",
-    "kind": "tea_area",
-    "label": "West Lake",
-    "visibility": "public",
-    "nativeName": "西湖",
-    "parentId": "zhejiang",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "longjing-isotopes-2026",
-      "wiki-xihu-longjing-zh",
-      "wikipedia-longjing-en",
-      "xihu-longjing-origin-metabolites-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Hills beside a city lake",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "the-villages",
-        "label": "Lion, Dragon, Cloud, Tiger",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh",
-          "wikipedia-longjing-en",
-          "xihu-longjing-origin-metabolites-2026"
-        ]
-      },
-      {
-        "key": "the-name-rule",
-        "label": "Who may use the name",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh",
-          "wikipedia-longjing-en"
-        ]
-      },
-      {
-        "key": "bushes",
-        "label": "Old mixed bushes and Number 43",
-        "sourceIds": [
-          "wiki-xihu-longjing-zh"
-        ]
-      },
-      {
-        "key": "emperor-and-spring-history",
-        "label": "An emperor, eighteen bushes and a spring",
-        "sourceIds": [
-          "global-tea-hut-2015-04-p9",
-          "wiki-xihu-longjing-zh",
-          "wikipedia-longjing-en"
-        ]
-      },
-      {
-        "key": "origin-why",
-        "label": "Can the leaf prove where it grew?",
-        "sourceIds": [
-          "longjing-isotopes-2026",
-          "xihu-longjing-origin-metabolites-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wet-stored",
-    "slug": "wet-stored",
-    "kind": "leaf_grade",
-    "label": "Wet storage",
-    "visibility": "public",
-    "nativeName": "湿仓",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2016-12-p45",
-      "global-tea-hut-2017-05-p31",
-      "global-tea-hut-2017-11-p49",
-      "wikipedia-puer",
-      "zhang-storage-environments-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Damp on purpose",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p49",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "In, turned, and out again",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p31",
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The Hong Kong stores",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p45",
-          "global-tea-hut-2017-05-p31",
-          "global-tea-hut-2017-11-p49",
-          "wikipedia-puer"
-        ]
-      },
-      {
-        "key": "year-unknown-story",
-        "label": "A tea called Year Unknown",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "water-why",
-        "label": "What the water switches on",
-        "sourceIds": [
-          "aw-puerh-storage-2026",
-          "zhang-storage-environments-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "white",
-    "slug": "white",
-    "kind": "tea_family",
-    "label": "White tea (bai cha)",
-    "visibility": "public",
-    "nativeName": "白茶",
-    "sourceIds": [
-      "wikipedia-fuding-dabai-2026",
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What white tea is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How white tea is made",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "The kinds of white tea",
-        "sourceIds": []
-      },
-      {
-        "key": "fuding-and-zhenghe",
-        "label": "Fuding and Zhenghe",
-        "sourceIds": [
-          "wikipedia-fuding-dabai-2026",
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "pressing",
-        "label": "Pressed white tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How white tea began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing white tea",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing white tea",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged white tea",
-        "sourceIds": []
       }
     ]
   }

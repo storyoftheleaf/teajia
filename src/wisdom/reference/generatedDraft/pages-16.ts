@@ -5,6 +5,90 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "qing-xin-gan-zhi",
+    "slug": "qing-xin-gan-zhi",
+    "kind": "cultivar",
+    "label": "Qing Xin Gan Zi",
+    "visibility": "public",
+    "nativeName": "青心柑仔",
+    "growsIn": "taiwan",
+    "leaf": "green",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026",
+      "wikipedia-zh-sanxia"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The green tea bush of Sanxia",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "sanxia-history",
+        "label": "How Sanxia turned it green",
+        "sourceIds": [
+          "wikipedia-zh-sanxia"
+        ]
+      },
+      {
+        "key": "amino-why",
+        "label": "Full of the savoury acids",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qing-zhuan",
+    "slug": "qing-zhuan",
+    "kind": "tea_type",
+    "label": "Qing zhuan, Hubei green brick",
+    "visibility": "public",
+    "nativeName": "青砖茶",
+    "parentId": "dark",
+    "leaf": "dark",
+    "sourceIds": [
+      "feng-2020",
+      "feng-2023",
+      "zh-wikipedia-yangloudong-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Qing zhuan is",
+        "sourceIds": [
+          "feng-2020"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How the brick is made",
+        "sourceIds": [
+          "feng-2020"
+        ]
+      },
+      {
+        "key": "pile-why",
+        "label": "What happens in the pile",
+        "sourceIds": [
+          "feng-2020",
+          "feng-2023"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Yangloudong and the road north",
+        "sourceIds": [
+          "zh-wikipedia-yangloudong-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "que-she",
     "slug": "que-she",
     "kind": "cultivar",
@@ -890,69 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A leaf like wild eggplant",
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shen-xiang",
-    "slug": "shen-xiang",
-    "kind": "leaf_grade",
-    "label": "Ginseng aroma",
-    "visibility": "public",
-    "nativeName": "参香",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p41",
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2017-11-p49",
-      "raw-puer-storage-volatiles-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What ginseng aroma means on a tea",
-        "sourceIds": []
-      },
-      {
-        "key": "where",
-        "label": "Where you meet it",
-        "sourceIds": []
-      },
-      {
-        "key": "taste",
-        "label": "In the cup",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "infusions",
-        "label": "Across the steeps",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p41"
-        ]
-      },
-      {
-        "key": "where-why",
-        "label": "How the scent of raw pu'er changes with age",
-        "sourceIds": [
-          "raw-puer-storage-volatiles-2025"
-        ]
-      },
-      {
-        "key": "where-history",
-        "label": "Hong Kong's ginseng teas",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "chen-1992-tasting-history",
-        "label": "A taster’s 1992 shou example",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
         ]
       }
     ]

@@ -5,6 +5,42 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "netease-small-yellow-2023",
+    "publisher": "A tea writer on NetEase",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Small leaf yellow teas: Luyuan and Haimagong",
+    "author": "",
+    "publishedDate": "2023-07-16",
+    "url": "https://m.163.com/dy/article/I9NQCUKG0556337U.html"
+  },
+  {
+    "sourceId": "netease-storage-cities-2024",
+    "publisher": "Shenzhou Tea, on NetEase",
+    "publisherRoleLabel": "Trade feature",
+    "title": "Guangdong, Kunming, Malaysia and Hong Kong as places to store tea",
+    "author": "",
+    "publishedDate": "2024-09-10",
+    "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
+  },
+  {
+    "sourceId": "netease-tanyang-legends-2024",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is Tanyang Gongfu?",
+    "author": "",
+    "publishedDate": "2024-06-20",
+    "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
+  },
+  {
+    "sourceId": "netease-wang-yisen-2026",
+    "publisher": "Fuding tea culture society, on NetEase",
+    "publisherRoleLabel": "Interview",
+    "title": "Wang Yisen on his first white tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://m.163.com/dy/article/K7DEUU5D0556G110.html"
+  },
+  {
     "sourceId": "netease-xishan-letters-2025",
     "publisher": "Xunzhoufu, on NetEase",
     "publisherRoleLabel": "Local history feature",
@@ -867,41 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
-  },
-  {
-    "sourceId": "sina-lao-cha-po-2018",
-    "publisher": "Huang Lihua, on Sina",
-    "publisherRoleLabel": "Tea writer’s blog",
-    "title": "The old tea wife of Liubao",
-    "author": "",
-    "publishedDate": "2018-10-09",
-    "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
-  },
-  {
-    "sourceId": "sina-lychee-tea-siyi-2015",
-    "publisher": "Siyi Tea House blog, on Sina",
-    "publisherRoleLabel": "Tea history essay",
-    "title": "Fruit and tea: a few things about lychee red",
-    "author": "",
-    "publishedDate": "2015-05-18",
-    "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vpav.html"
-  },
-  {
-    "sourceId": "sina-mansong-tears-2017",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Prince Mountain at Mansong, the sweetness of tears",
-    "author": "",
-    "publishedDate": "2017-06-28",
-    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
-  },
-  {
-    "sourceId": "sina-mansong-village-2018",
-    "publisher": "Sina News",
-    "publisherRoleLabel": "Interview",
-    "title": "The head of Mansong village talks about its tea",
-    "author": "",
-    "publishedDate": "2018-03-21",
-    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
   }
 ];

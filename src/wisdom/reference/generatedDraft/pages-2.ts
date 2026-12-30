@@ -777,7 +777,10 @@ export const PART: readonly DraftReferencePage[] = [
     "nativeName": "北埔",
     "parentId": "hsinchu",
     "leaf": "oolong-tippy",
-    "sourceIds": [],
+    "sourceIds": [
+      "udn-beipu-walk-2022",
+      "wikipedia-zh-chiang-a-hsin"
+    ],
     "sections": [
       {
         "key": "where-it-is",
@@ -788,6 +791,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "known-for",
         "label": "Oriental Beauty, the tea Beipu is known for",
         "sourceIds": []
+      },
+      {
+        "key": "tea-tiger-story",
+        "label": "The tea tiger of Beipu",
+        "sourceIds": [
+          "udn-beipu-walk-2022",
+          "wikipedia-zh-chiang-a-hsin"
+        ]
       },
       {
         "key": "leafhopper",

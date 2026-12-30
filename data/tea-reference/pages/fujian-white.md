@@ -10,11 +10,31 @@ made_in:
   - zhenghe
 visibility: public
 source_ids:
+  - netease-wang-yisen-2026
+  - sohu-bailin-factory-2018
 ---
 
 ## What Fujian white is {#definition}
 
 Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.
+
+## The man behind her {#sorting-story}
+
+In 1953 a young man from Fuzhou, Wang Yisen, was sent to work at the new tea factory in Bailin, in the white tea country of Fujian. He knew nothing about white tea. Downstairs in the house where he slept a woman sat with a basket of leaves, pulling each bud away from its leaf. What do you call that, he asked. Perhaps she couldn’t follow his accent. She pointed at the man sitting behind her.
+
+The man knew all about it. The bare buds were silver needles, he said, the finest white tea there is. They went abroad and cost a great deal. They talked for an hour and a half.
+
+That evening the local Party man kept Wang back after a meeting. Did he know who that was? It was Wu Guankai, who had owned one of the big tea houses in Bailin. He was under investigation. Wang had better keep away from him.
+
+He never spoke to him again. It was the first time he had ever seen white tea, he said when he was old, and he had never forgotten it. [cite:netease-wang-yisen-2026]
+
+## Imitation white tea {#imitation-story}
+
+Wang Yisen stayed, and white tea became his work. In the 1960s the teahouses of Hong Kong put a cup of white tea in front of every guest, for nothing. They needed a lot of it, and it had to be cheap.
+
+In 1968 a man from the export office came to him with a tin of white tea from Taiwan. Make me this, he said, cheap and good. Wang had already been playing with the leftovers, the old and broken leaves. He rolled them a little, which isn’t done with white tea, and the cup came out darker and stronger. Seven boxes went to Hong Kong, then about fifteen tonnes more, and all of it sold.
+
+At first it was called imitation white tea. The next year it was renamed lightly rolled white tea, and after that new craft white tea. It’s still made. [cite:sohu-bailin-factory-2018]
 
 ## The bushes {#cultivars}
 

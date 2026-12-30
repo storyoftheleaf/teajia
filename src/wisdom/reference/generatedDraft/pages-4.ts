@@ -687,7 +687,10 @@ export const PART: readonly DraftReferencePage[] = [
     "label": "Dark tea (hei cha)",
     "visibility": "public",
     "nativeName": "黑茶",
-    "sourceIds": [],
+    "sourceIds": [
+      "wikipedia-zh-ouyang-lun",
+      "xinhua-tianquan-porters-2019"
+    ],
     "sections": [
       {
         "key": "definition",
@@ -698,6 +701,14 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "why",
         "label": "Why it was made",
         "sourceIds": []
+      },
+      {
+        "key": "son-in-law-story",
+        "label": "The emperor’s son-in-law",
+        "sourceIds": [
+          "wikipedia-zh-ouyang-lun",
+          "xinhua-tianquan-porters-2019"
+        ]
       },
       {
         "key": "making",

@@ -5,6 +5,40 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "kang-brick",
+    "slug": "kang-brick",
+    "kind": "leaf_grade",
+    "label": "Kang brick",
+    "visibility": "public",
+    "nativeName": "康砖",
+    "parentId": "sichuan-dark",
+    "classOf": "sichuan-dark",
+    "sourceIds": [
+      "cao-1998",
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What a Kang brick is",
+        "sourceIds": [
+          "kangzhuan-theabrownins-2022",
+          "wikipedia-zh-tibetan-tea-2026",
+          "xie-2018"
+        ]
+      },
+      {
+        "key": "old-leaf-why",
+        "label": "What old leaf stores",
+        "sourceIds": [
+          "cao-1998"
+        ]
+      }
+    ]
+  },
+  {
     "id": "keemun",
     "slug": "keemun",
     "kind": "tea_type",
@@ -919,51 +953,6 @@ export const PART: readonly DraftReferencePage[] = [
       {
         "key": "story",
         "label": "Picked out at Ling Tou",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "lingyun-bai-hao",
-    "slug": "lingyun-bai-hao",
-    "kind": "tea_type",
-    "label": "Lingyun Bai Hao",
-    "visibility": "public",
-    "nativeName": "凌云白毫",
-    "parentId": "green",
-    "madeIn": [
-      "guangxi"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "cao-tea-hairs-2020",
-      "sohu-lingyun-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The tree with furry leaves",
-        "sourceIds": [
-          "sohu-lingyun-2022"
-        ]
-      },
-      {
-        "key": "six-teas",
-        "label": "One leaf, six teas",
-        "sourceIds": [
-          "sohu-lingyun-2022"
-        ]
-      },
-      {
-        "key": "down-why",
-        "label": "What is in the down",
-        "sourceIds": [
-          "cao-tea-hairs-2020"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
         "sourceIds": []
       }
     ]

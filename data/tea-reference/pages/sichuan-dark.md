@@ -9,11 +9,29 @@ made_in:
   - ya-an
 visibility: public
 source_ids:
+  - thepaper-ganxipo-porter-2024
+  - xinhua-tianquan-porters-2019
 ---
 
 ## What Sichuan border tea is {#definition}
 
 Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.
+
+## Tea on a man’s back {#porter-story}
+
+Much of Tibet’s tea was made in Sichuan, and it left on people’s backs. The path to Kangding was too narrow and too steep for a loaded horse.
+
+Li Panxiang was born in 1932 in Ganxipo, a village on that path. His father had carried tea, and so had his grandfather. At sixteen or so he started too.
+
+One pack of tea weighed about nine kilos. A strong man took fourteen or fifteen of them, well over a hundred kilos. Li was still a boy, and he managed seven or eight. From the tea shop to Kangding was 180 kilometres, and with a full load it could take twenty days. [cite:thepaper-ganxipo-porter-2024]
+
+Once the load was up you didn’t take it off until night. So everyone carried a short stick shaped like a T, with an iron tip. When you had to rest you stood it under the load and leaned back. A few women carried as well. They couldn’t put it down either, so each brought a curved piece of bamboo husk, to pee standing up. [cite:xinhua-tianquan-porters-2019]
+
+When there was a snowstorm in the mountains their braids froze to the pillow at night. Some men fell, and some were washed away in the rivers.
+
+In Kangding they handed over the tea and turned straight round. They never got to drink butter tea there. They couldn’t afford it.
+
+Then the road was built, and it was over. The iron tips had worn small round holes in the stones of the path. You can still see them in Ganxipo. [cite:thepaper-ganxipo-porter-2024]
 
 ## How Sichuan border tea is made {#making}
 

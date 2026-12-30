@@ -10,11 +10,22 @@ made_in:
 leaf: oolong-rolled
 visibility: public
 source_ids:
+  - wikipedia-zh-john-dodd
 ---
 
 ## What Taiwan oolong is {#definition}
 
 Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.
+
+## The man they called Three Legs {#dodd-story}
+
+Taiwan’s oolong got its name abroad because of a man who had come to buy something else. John Dodd was born in England, of Scottish family. At twelve he went to Hong Kong as an errand boy. In 1864 he was in northern Taiwan, going from village to village buying camphor, and he saw that the hills were good for tea.
+
+He worked with a Chinese merchant, Li Chunsheng. Li fetched young tea bushes from Anxi. They lent the farmers money to plant them, and then bought everything they picked. In 1869 they sent two sailing ships straight to New York with about 128 tonnes of Formosa Oolong. A year later five times as much was going abroad.
+
+In 1871 a French ship was wrecked on the coast. Dodd went out to help the sailors and was hurt, and after that he walked with a stick. People called him Three Legs.
+
+Then Chinese merchants took over the trade, and in 1877 his tea warehouse burned down. I’m so poor I can’t move, he wrote to his sister. He didn’t think he would ever live in England again. Ten years later an uncle died and left him fifteen thousand pounds. He went home in 1890 and never came back. [cite:wikipedia-zh-john-dodd]
 
 ## High mountain tea {#high-mountain}
 

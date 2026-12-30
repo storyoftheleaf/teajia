@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "fujian-daily-zhangping-2021",
+    "publisher": "Fujian Daily",
+    "publisherRoleLabel": "History feature",
+    "title": "A small tea with a large future: Zhangping Shui Xian",
+    "author": "",
+    "publishedDate": "2021-03-12",
+    "url": "https://www.fjdaily.com/app/content/2021-03/12/content_963234.html"
+  },
+  {
+    "sourceId": "fujian-white-cultivars-2026",
+    "publisher": "Foods (PMC)",
+    "publisherRoleLabel": "Original research",
+    "title": "Chemical drivers of flavor variation across cultivars and grades of Fujian white tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896726/"
+  },
+  {
     "sourceId": "fujian-yanhuang-jinping-2018",
     "publisher": "Fujian Yanhuang magazine",
     "publisherRoleLabel": "Travel essay",
@@ -883,24 +901,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "publisherRoleLabel": "Specialist editorial",
     "title": "A Brief History of Puerh Tea",
     "author": "Yang Kai",
-    "publishedDate": "2018-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2018-12-p43",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Masterpiece Era: Red Mark",
-    "author": "Chen Zhitong",
-    "publishedDate": "2018-12",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2018-12-p53",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Masterpiece Era: Blue Mark",
-    "author": "Chen Zhitong",
     "publishedDate": "2018-12",
     "url": "https://globalteahut.org"
   }

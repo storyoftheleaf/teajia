@@ -1871,7 +1871,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "北埔",
       "parentId": "hsinchu",
       "leaf": "oolong-tippy",
-      "sourceIds": [],
+      "sourceIds": [
+        "udn-beipu-walk-2022",
+        "wikipedia-zh-chiang-a-hsin"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -1884,6 +1887,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Oriental Beauty, the tea Beipu is known for",
           "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
           "sourceIds": []
+        },
+        {
+          "key": "tea-tiger-story",
+          "label": "The tea tiger of Beipu",
+          "text": "In the middle of Beipu stands a big Western style house. Jiang Axin built it, and people called him the tea tiger.\n\nIn 1933 he took some of Beipu’s best tea to Taipei. A government official paid a thousand yen for a hundred jin of it. Good oolong was fetching a little over a hundred.\n\nAfter the war the world was short of red tea, the kind English calls black tea. The British trading house Jardine told him to send as much as he could make, and lent him the money to make it. That’s when he built the house, so that he’d have somewhere to receive the buyers. A crow could fly for three days, people said, and still not have crossed his land.\n\nThen the big tea countries to the south got back to work, and nobody needed so much from Taiwan. He owned too much and owed too much, and he borrowed more at high interest. In 1965 it all fell down. A lot of people in Beipu lost money with him. He left for Taipei, and the bank took the house. People there still don’t agree about him.\n\nIn 2012 his family bought it back. A television series was made from his story, called Gold Leaf.",
+          "sourceIds": [
+            "udn-beipu-walk-2022",
+            "wikipedia-zh-chiang-a-hsin"
+          ]
         },
         {
           "key": "leafhopper",
@@ -3758,7 +3770,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "tea_family",
       "label": "Dark tea (hei cha)",
       "nativeName": "黑茶",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikipedia-zh-ouyang-lun",
+        "xinhua-tianquan-porters-2019"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -3771,6 +3786,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Why it was made",
           "text": "Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.",
           "sourceIds": []
+        },
+        {
+          "key": "son-in-law-story",
+          "label": "The emperor’s son-in-law",
+          "text": "For a long time China paid for its war horses with tea. The people beyond the western border had the horses and wanted the tea, so the first Ming emperor kept that trade for himself. Anyone else who took tea over the border could be put to death.\n\nHis own son-in-law did it. Ouyang Lun was married to the emperor’s daughter, Princess Anqing. When he was sent west on official business he had tea from Sichuan carried out and sold, again and again. Even high officials didn’t dare to ask about it.\n\nHe had a servant, Zhou Bao, who was even worse. He once made the local officials find him fifty carts. And at the checkpoint by a river bridge near Lanzhou he beat the man in charge.\n\nThat man was only a small official at a bridge. But he reported it, all the way up to the emperor.\n\nIn the summer of 1397 the emperor ordered his son-in-law to die. Zhou Bao was executed, and the tea was taken. The man at the bridge got a letter of thanks.\n\nThe old record says only that the tea came from Sichuan.",
+          "sourceIds": [
+            "wikipedia-zh-ouyang-lun",
+            "xinhua-tianquan-porters-2019"
+          ]
         },
         {
           "key": "making",
@@ -4785,13 +4809,32 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "fuding",
         "zhenghe"
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "netease-wang-yisen-2026",
+        "sohu-bailin-factory-2018"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Fujian white is",
           "text": "Fujian is the home of white tea. Fuding and Zhenghe are its two leading counties, and Jianyang and Songxi make white tea too. Fuding is a coastal city in the north-east of the province, by the Zhejiang border, hilly over most of its land; its white tea is tied to Taimu Mountain, where the first mother tree and the first famous bud tea are placed. Fuding white tea is a protected origin name in China. Zhenghe is an inland mountain county further west.",
           "sourceIds": []
+        },
+        {
+          "key": "sorting-story",
+          "label": "The man behind her",
+          "text": "In 1953 a young man from Fuzhou, Wang Yisen, was sent to work at the new tea factory in Bailin, in the white tea country of Fujian. He knew nothing about white tea. Downstairs in the house where he slept a woman sat with a basket of leaves, pulling each bud away from its leaf. What do you call that, he asked. Perhaps she couldn’t follow his accent. She pointed at the man sitting behind her.\n\nThe man knew all about it. The bare buds were silver needles, he said, the finest white tea there is. They went abroad and cost a great deal. They talked for an hour and a half.\n\nThat evening the local Party man kept Wang back after a meeting. Did he know who that was? It was Wu Guankai, who had owned one of the big tea houses in Bailin. He was under investigation. Wang had better keep away from him.\n\nHe never spoke to him again. It was the first time he had ever seen white tea, he said when he was old, and he had never forgotten it.",
+          "sourceIds": [
+            "netease-wang-yisen-2026"
+          ]
+        },
+        {
+          "key": "imitation-story",
+          "label": "Imitation white tea",
+          "text": "Wang Yisen stayed, and white tea became his work. In the 1960s the teahouses of Hong Kong put a cup of white tea in front of every guest, for nothing. They needed a lot of it, and it had to be cheap.\n\nIn 1968 a man from the export office came to him with a tin of white tea from Taiwan. Make me this, he said, cheap and good. Wang had already been playing with the leftovers, the old and broken leaves. He rolled them a little, which isn’t done with white tea, and the cup came out darker and stronger. Seven boxes went to Hong Kong, then about fifteen tonnes more, and all of it sold.\n\nAt first it was called imitation white tea. The next year it was renamed lightly rolled white tea, and after that new craft white tea. It’s still made.",
+          "sourceIds": [
+            "sohu-bailin-factory-2018"
+          ]
         },
         {
           "key": "cultivars",
@@ -4916,13 +4959,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "佳葉龍茶",
       "parentId": "oolong",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "boonstra-gaba-2015",
+        "hinton-gaba-oolong-2019",
+        "wikipedia-gaba-tea"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What GABA oolong is",
           "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
           "sourceIds": []
+        },
+        {
+          "key": "drum-story",
+          "label": "Tea that holds its breath",
+          "text": "GABA tea is made by shutting fresh leaves up without air. In the 1980s Dr Tsushida and his colleagues in Japan put leaves in a chamber full of nitrogen and left them there for six to ten hours. The leaves were still alive. They couldn’t breathe, and something in them changed. Almost all of one amino acid, glutamic acid, turned into another. That was GABA. The caffeine stayed as it was.\n\nThey tried it with green tea, oolong and red tea. It worked with all of them.\n\nBy the end of the 1980s it was on sale in Japan.",
+          "sourceIds": [
+            "wikipedia-gaba-tea"
+          ]
+        },
+        {
+          "key": "students-story",
+          "label": "Thirty students and a cup of tea",
+          "text": "In 2019 researchers in Sydney gave thirty students a cup of oolong. Some got GABA oolong and the others got ordinary oolong, and nobody was told which. There were 2 milligrams of GABA in the cup, about as much as three or four grains of sugar.\n\nHalf an hour later the students were less stressed. But that was so after the ordinary oolong as well, and the study couldn’t show that the GABA did more.\n\nNobody is sure it could. For a long time scientists thought that GABA you eat or drink never reaches the brain at all, and they still don’t agree.",
+          "sourceIds": [
+            "boonstra-gaba-2015",
+            "hinton-gaba-oolong-2019"
+          ]
         },
         {
           "key": "making",
@@ -5575,13 +5639,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "kind": "tea_family",
       "label": "Green tea (lü cha)",
       "nativeName": "绿茶",
-      "sourceIds": [],
+      "sourceIds": [
+        "camellia-names-2026"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What green tea is",
           "text": "Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.",
           "sourceIds": []
+        },
+        {
+          "key": "petals-story",
+          "label": "The man who counted petals",
+          "text": "Green tea and red tea, the one English calls black, come from the same bush. The great plant namer of Europe, Carl Linnaeus, thought there were two. In 1762 he put them both in his book. One he called Thea bohea. Bohea was the English name for the Wuyi hills, and for the brown tea that came from there. The other he called Thea viridis, green tea.\n\nHow do you tell them apart? Count the petals, he said. Bohea has six and green tea has nine.\n\nBut the flowers on one and the same bush don’t all have the same number. So counting doesn’t tell you anything. The two teas were one plant.\n\nWhat makes tea green is what people do with the leaf in the first hours after it’s picked.",
+          "sourceIds": [
+            "camellia-names-2026"
+          ]
         },
         {
           "key": "making",
@@ -12810,7 +12884,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "木柵",
       "parentId": "taiwan",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikipedia-zh-zhang-naimiao"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -12823,6 +12899,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Tieguanyin came to Muzha",
           "text": "Tieguanyin reached Muzha from Anxi in Fujian in the late nineteenth century, carried by Fujian settlers. The trade most often names the tea master Zhang Naimiao, who brought plants over in 1895 and planted them in the Zhanghu part of Muzha. Many tea families in the hills still carry the Zhang name. Later shipments of plants are reported, but the years and numbers differ from place to place, so they are not settled here.",
           "sourceIds": []
+        },
+        {
+          "key": "grandson-story",
+          "label": "The grandfather and the grandson",
+          "text": "Two teas came out of one family in Muzha. The grandfather, Zhang Naimiao, carried the first one home from Anxi: twelve bushes of Tieguanyin, which he planted behind his house.\n\nHe had learned to make tea from his stepfather. In 1916 his baozhong, a lighter kind of oolong, won first prize. The Japanese, who ruled Taiwan then, sent him round the hills to teach the other farmers, and when he retired they gave him a bronze vase.\n\nHis grandson, Zhang Wenhui, didn’t have to go so far. He found his bush at home, in the hills of Muzha. It’s called Four Seasons Spring, and it’s planted far beyond Muzha now.",
+          "sourceIds": [
+            "wikipedia-zh-zhang-naimiao"
+          ]
         },
         {
           "key": "known-for",
@@ -16967,13 +17051,25 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "madeIn": [
         "ya-an"
       ],
-      "sourceIds": [],
+      "sourceIds": [
+        "thepaper-ganxipo-porter-2024",
+        "xinhua-tianquan-porters-2019"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Sichuan border tea is",
           "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
           "sourceIds": []
+        },
+        {
+          "key": "porter-story",
+          "label": "Tea on a man’s back",
+          "text": "Much of Tibet’s tea was made in Sichuan, and it left on people’s backs. The path to Kangding was too narrow and too steep for a loaded horse.\n\nLi Panxiang was born in 1932 in Ganxipo, a village on that path. His father had carried tea, and so had his grandfather. At sixteen or so he started too.\n\nOne pack of tea weighed about nine kilos. A strong man took fourteen or fifteen of them, well over a hundred kilos. Li was still a boy, and he managed seven or eight. From the tea shop to Kangding was 180 kilometres, and with a full load it could take twenty days.\n\nOnce the load was up you didn’t take it off until night. So everyone carried a short stick shaped like a T, with an iron tip. When you had to rest you stood it under the load and leaned back. A few women carried as well. They couldn’t put it down either, so each brought a curved piece of bamboo husk, to pee standing up.\n\nWhen there was a snowstorm in the mountains their braids froze to the pillow at night. Some men fell, and some were washed away in the rivers.\n\nIn Kangding they handed over the tea and turned straight round. They never got to drink butter tea there. They couldn’t afford it.\n\nThen the road was built, and it was over. The iron tips had worn small round holes in the stones of the path. You can still see them in Ganxipo.",
+          "sourceIds": [
+            "thepaper-ganxipo-porter-2024",
+            "xinhua-tianquan-porters-2019"
+          ]
         },
         {
           "key": "making",
@@ -17575,13 +17671,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "taiwan"
       ],
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "wikipedia-zh-john-dodd"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Taiwan oolong is",
           "text": "Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.",
           "sourceIds": []
+        },
+        {
+          "key": "dodd-story",
+          "label": "The man they called Three Legs",
+          "text": "Taiwan’s oolong got its name abroad because of a man who had come to buy something else. John Dodd was born in England, of Scottish family. At twelve he went to Hong Kong as an errand boy. In 1864 he was in northern Taiwan, going from village to village buying camphor, and he saw that the hills were good for tea.\n\nHe worked with a Chinese merchant, Li Chunsheng. Li fetched young tea bushes from Anxi. They lent the farmers money to plant them, and then bought everything they picked. In 1869 they sent two sailing ships straight to New York with about 128 tonnes of Formosa Oolong. A year later five times as much was going abroad.\n\nIn 1871 a French ship was wrecked on the coast. Dodd went out to help the sailors and was hurt, and after that he walked with a stick. People called him Three Legs.\n\nThen Chinese merchants took over the trade, and in 1877 his tea warehouse burned down. I’m so poor I can’t move, he wrote to his sister. He didn’t think he would ever live in England again. Ten years later an uncle died and left him fifteen thousand pounds. He went home in 1890 and never came back.",
+          "sourceIds": [
+            "wikipedia-zh-john-dodd"
+          ]
         },
         {
           "key": "high-mountain",
@@ -20393,13 +20499,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Ya'an",
       "nativeName": "雅安",
       "leaf": "dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "xinhua-tianquan-porters-2019"
+      ],
       "sections": [
         {
           "key": "where-it-is",
           "label": "Where Ya'an is",
           "text": "Ya'an is a prefecture-level city in western Sichuan, on the western edge of the Sichuan Basin where the land climbs towards the Tibetan plateau. Mountains close it in, and four rivers run through it. It sits on the old road from the basin to Kangding and Tibet, which is why its tea went west. Mengding Shan, the best known tea mountain in Sichuan, is in Mingshan, in the east of the city's area.",
           "sourceIds": []
+        },
+        {
+          "key": "inn-story",
+          "label": "One pillow for thirty men",
+          "text": "Every few miles along the path that took Ya’an’s tea to Kangding there was a little inn. An old porter called Li told a writer about them, more than fifty years after he had last slept in one.\n\nThere were no beds. There was straw on the floor, one mat as big as the room, one blanket as big as the room, and one pillow. The pillow was half a tree trunk, laid from wall to wall. Twenty or thirty people slept in a row. It was full of fleas, and they were asleep in minutes.\n\nThey cooked for themselves, from the corn flour they had carried along with the tea. The inn gave everyone a piece of tofu for nothing.\n\nHe no longer knew the name of the woman who kept the inn at Yutongkou. But he remembered that her face was scarred from smallpox, that she was quick, and that her tofu was white and soft. Corn cakes, corn soup and tofu: you ate until your belly hurt, he said, and you still wanted more.",
+          "sourceIds": [
+            "xinhua-tianquan-porters-2019"
+          ]
         },
         {
           "key": "climate",
@@ -22735,6 +22851,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539724/"
     },
     {
+      "sourceId": "boonstra-gaba-2015",
+      "publisher": "Frontiers in Psychology",
+      "publisherRoleLabel": "Review",
+      "title": "Neurotransmitters as food supplements: the effects of GABA on brain and behavior",
+      "author": "",
+      "publishedDate": "2015",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4594160/"
+    },
+    {
       "sourceId": "brown-rice-tea-milling-2023",
       "publisher": "Frontiers in Nutrition",
       "publisherRoleLabel": "Original research",
@@ -22760,6 +22885,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://www.businessweekly.com.tw/style/indep/1005709"
+    },
+    {
+      "sourceId": "camellia-names-2026",
+      "publisher": "PhytoKeys",
+      "publisherRoleLabel": "Study",
+      "title": "Typification and new synonyms of tea (Camellia sinensis, Theaceae) and one of its infraspecific taxa",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12997042/"
     },
     {
       "sourceId": "camellia-purine-alkaloids-foods-2022",
@@ -24796,6 +24930,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E6%A8%AA%E5%B7%9E%E5%B8%82"
     },
     {
+      "sourceId": "hinton-gaba-oolong-2019",
+      "publisher": "Frontiers in Nutrition",
+      "publisherRoleLabel": "Study",
+      "title": "Effect of GABA-Fortified Oolong Tea on Reducing Stress in a University Student Cohort",
+      "author": "",
+      "publishedDate": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6443991/"
+    },
+    {
       "sourceId": "hong-benshan-2023",
       "publisher": "Heliyon",
       "publisherRoleLabel": "Original research",
@@ -26038,6 +26181,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
     },
     {
+      "sourceId": "netease-wang-yisen-2026",
+      "publisher": "Fuding tea culture society, on NetEase",
+      "publisherRoleLabel": "Interview",
+      "title": "Wang Yisen on his first white tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://m.163.com/dy/article/K7DEUU5D0556G110.html"
+    },
+    {
       "sourceId": "netease-xishan-letters-2025",
       "publisher": "Xunzhoufu, on NetEase",
       "publisherRoleLabel": "Local history feature",
@@ -27082,6 +27234,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/279933785_99921346"
     },
     {
+      "sourceId": "sohu-bailin-factory-2018",
+      "publisher": "Yuantai Tea Life, on Sohu",
+      "publisherRoleLabel": "Factory history",
+      "title": "A short history of the Bailin tea factory",
+      "author": "",
+      "publishedDate": "2018",
+      "url": "https://www.sohu.com/a/242856763_363573"
+    },
+    {
       "sourceId": "sohu-baishaxi-qianliang-2021",
       "publisher": "Baishaxi tea factory, on Sohu",
       "publisherRoleLabel": "Factory history",
@@ -28036,6 +28197,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
     },
     {
+      "sourceId": "thepaper-ganxipo-porter-2024",
+      "publisher": "Sichuan local history office, on The Paper",
+      "publisherRoleLabel": "Interview",
+      "title": "An old tea porter of Ganxipo remembers",
+      "author": "",
+      "publishedDate": "2024-08-04",
+      "url": "https://m.thepaper.cn/newsDetail_forward_28305084"
+    },
+    {
       "sourceId": "thepaper-red-eight-zhong-2021",
       "publisher": "The Paper",
       "publisherRoleLabel": "Company history",
@@ -28124,6 +28294,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2017",
       "url": "https://pubmed.ncbi.nlm.nih.gov/28490108/"
+    },
+    {
+      "sourceId": "udn-beipu-walk-2022",
+      "publisher": "Kevin218, on UDN",
+      "publisherRoleLabel": "Travel notes",
+      "title": "A walk through old Beipu",
+      "author": "",
+      "publishedDate": "2022-06-14",
+      "url": "https://blog.udn.com/Kevin218/175149290"
     },
     {
       "sourceId": "unban-miang-2026",
@@ -28927,6 +29106,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E9%BC%8E%E5%A4%A7%E7%99%BD%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-gaba-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "GABA tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/GABA_tea"
+    },
+    {
       "sourceId": "wikipedia-gajraj-thapa",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -29548,6 +29736,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%8C%85%E7%A8%AE%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-chiang-a-hsin",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Jiang Axin",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%A7%9C%E9%98%BF%E6%96%B0"
+    },
+    {
       "sourceId": "wikipedia-zh-chiayi",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -29683,6 +29880,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%B0%B7%E5%82%A3%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF"
     },
     {
+      "sourceId": "wikipedia-zh-john-dodd",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "John Dodd",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E7%B4%84%E7%BF%B0%C2%B7%E9%99%B6%E5%BE%B7"
+    },
+    {
       "sourceId": "wikipedia-zh-kunming-factory-2026",
       "publisher": "Wikipedia (Chinese)",
       "publisherRoleLabel": "Encyclopedia",
@@ -29762,6 +29968,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E4%B8%9C%E6%96%B9%E7%BE%8E%E4%BA%BA%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-ouyang-lun",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Ouyang Lun",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%AD%90%E9%99%BD%E5%80%AB"
     },
     {
       "sourceId": "wikipedia-zh-pinghe",
@@ -29960,6 +30175,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E6%B0%B8%E5%BE%B7%E5%8E%BF"
+    },
+    {
+      "sourceId": "wikipedia-zh-zhang-naimiao",
+      "publisher": "Chinese Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Zhang Naimiao",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%BC%B5%E8%BF%BA%E5%A6%99"
     },
     {
       "sourceId": "wikipedia-zh-zhejiang-2026",
@@ -30176,6 +30400,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-11-02",
       "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm"
+    },
+    {
+      "sourceId": "xinhua-tianquan-porters-2019",
+      "publisher": "Xinhua, on Sina",
+      "publisherRoleLabel": "News report",
+      "title": "The porters of Tianquan",
+      "author": "",
+      "publishedDate": "2019-05-17",
+      "url": "https://k.sina.cn/article_2810373291_a782e4ab020014qg4.html"
     },
     {
       "sourceId": "xinhua-yingde-red-2023",

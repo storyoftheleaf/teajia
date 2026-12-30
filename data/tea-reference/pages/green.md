@@ -7,11 +7,22 @@ native_name: 绿茶
 parent: none
 visibility: public
 source_ids:
+  - camellia-names-2026
 ---
 
 ## What green tea is {#definition}
 
 Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.
+
+## The man who counted petals {#petals-story}
+
+Green tea and red tea, the one English calls black, come from the same bush. The great plant namer of Europe, Carl Linnaeus, thought there were two. In 1762 he put them both in his book. One he called Thea bohea. Bohea was the English name for the Wuyi hills, and for the brown tea that came from there. The other he called Thea viridis, green tea.
+
+How do you tell them apart? Count the petals, he said. Bohea has six and green tea has nine.
+
+But the flowers on one and the same bush don’t all have the same number. So counting doesn’t tell you anything. The two teas were one plant. [cite:camellia-names-2026]
+
+What makes tea green is what people do with the leaf in the first hours after it’s picked.
 
 ## How green tea is made {#making}
 

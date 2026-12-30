@@ -167,6 +167,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11539724/"
   },
   {
+    "sourceId": "boonstra-gaba-2015",
+    "publisher": "Frontiers in Psychology",
+    "publisherRoleLabel": "Review",
+    "title": "Neurotransmitters as food supplements: the effects of GABA on brain and behavior",
+    "author": "",
+    "publishedDate": "2015",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4594160/"
+  },
+  {
     "sourceId": "brown-rice-tea-milling-2023",
     "publisher": "Frontiers in Nutrition",
     "publisherRoleLabel": "Original research",
@@ -192,6 +201,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.businessweekly.com.tw/style/indep/1005709"
+  },
+  {
+    "sourceId": "camellia-names-2026",
+    "publisher": "PhytoKeys",
+    "publisherRoleLabel": "Study",
+    "title": "Typification and new synonyms of tea (Camellia sinensis, Theaceae) and one of its infraspecific taxa",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12997042/"
   },
   {
     "sourceId": "camellia-purine-alkaloids-foods-2022",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023-01-17",
     "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html"
-  },
-  {
-    "sourceId": "fujian-daily-zhangping-2021",
-    "publisher": "Fujian Daily",
-    "publisherRoleLabel": "History feature",
-    "title": "A small tea with a large future: Zhangping Shui Xian",
-    "author": "",
-    "publishedDate": "2021-03-12",
-    "url": "https://www.fjdaily.com/app/content/2021-03/12/content_963234.html"
-  },
-  {
-    "sourceId": "fujian-white-cultivars-2026",
-    "publisher": "Foods (PMC)",
-    "publisherRoleLabel": "Original research",
-    "title": "Chemical drivers of flavor variation across cultivars and grades of Fujian white tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896726/"
   }
 ];

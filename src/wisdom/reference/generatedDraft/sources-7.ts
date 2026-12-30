@@ -5,6 +5,51 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "stavrianidi-2018",
+    "publisher": "Natural Product Research",
+    "publisherRoleLabel": "Original research",
+    "title": "Structure elucidation of sweet-tasting cycloartane-type saponins from ginseng oolong tea and Abrus precatorius L. leaves",
+    "author": "Stavrianidi et al.",
+    "publishedDate": "2018",
+    "url": "https://europepmc.org/article/MED/29251993"
+  },
+  {
+    "sourceId": "strobilanthes-black-tea-2022",
+    "publisher": "Foods",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Effect of Strobilanthes tonkinensis Lindau Addition on Black Tea Flavor Quality and Volatile Metabolite Content",
+    "author": "",
+    "publishedDate": "2022-06-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222377/"
+  },
+  {
+    "sourceId": "super-barcodes-thea-2024",
+    "publisher": "Peer-reviewed article",
+    "publisherRoleLabel": "Original research",
+    "title": "Species delimitation of tea plants (Camellia sect. Thea) based on super-barcodes",
+    "author": "",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10926627/"
+  },
+  {
+    "sourceId": "taiping-houkui-regions-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Discrepancy on the flavor compound affect the quality of Taiping Houkui tea from different production regions",
+    "author": "Huang Songyan and others",
+    "publishedDate": "2024",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
+  },
+  {
+    "sourceId": "taiwan-tea-news-105k",
+    "publisher": "Taiwan Tea News",
+    "publisherRoleLabel": "Tea writer’s history",
+    "title": "The highest tea garden in Taiwan, at kilometre 105 of Da Yu Ling",
+    "author": "Lin Zhihuang",
+    "publishedDate": "2021-05-06",
+    "url": "https://blog.udn.com/tea520/13254594"
+  },
+  {
     "sourceId": "taiwan-tea-news-dayuling-2014",
     "publisher": "Taiwan Tea News",
     "publisherRoleLabel": "Tea writer’s guide",
@@ -230,6 +275,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
   },
   {
+    "sourceId": "thepaper-ganxipo-porter-2024",
+    "publisher": "Sichuan local history office, on The Paper",
+    "publisherRoleLabel": "Interview",
+    "title": "An old tea porter of Ganxipo remembers",
+    "author": "",
+    "publishedDate": "2024-08-04",
+    "url": "https://m.thepaper.cn/newsDetail_forward_28305084"
+  },
+  {
     "sourceId": "thepaper-red-eight-zhong-2021",
     "publisher": "The Paper",
     "publisherRoleLabel": "Company history",
@@ -327,6 +381,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wei X, Handoko DD, Pather L, Methven L, Elmore JS",
     "publishedDate": "2017",
     "url": "https://europepmc.org/article/MED/28490108"
+  },
+  {
+    "sourceId": "udn-beipu-walk-2022",
+    "publisher": "Kevin218, on UDN",
+    "publisherRoleLabel": "Travel notes",
+    "title": "A walk through old Beipu",
+    "author": "",
+    "publishedDate": "2022-06-14",
+    "url": "https://blog.udn.com/Kevin218/175149290"
   },
   {
     "sourceId": "unban-miang-2026",
@@ -840,68 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Camphor"
-  },
-  {
-    "sourceId": "wikipedia-chiang-rai-province",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chiang Rai province",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Chiang_Rai_province"
-  },
-  {
-    "sourceId": "wikipedia-chicoral",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chicoral, Valle del Cauca",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
-  },
-  {
-    "sourceId": "wikipedia-chindians",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chinese in India",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Chindians"
-  },
-  {
-    "sourceId": "wikipedia-cho-ui",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Cho-ui",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Cho-ui"
-  },
-  {
-    "sourceId": "wikipedia-chong-yagyong",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Chŏng Yagyong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
-  },
-  {
-    "sourceId": "wikipedia-compressed-tea-2026",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Compressed tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Compressed_tea"
-  },
-  {
-    "sourceId": "wikipedia-darjeeling-tea",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Darjeeling tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Darjeeling_tea"
   }
 ];
