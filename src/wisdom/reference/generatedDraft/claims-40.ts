@@ -5,6 +5,260 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "matcha:making",
+    "pageId": "matcha",
+    "sectionKey": "making",
+    "label": "From covered bush to stone mill",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "matcha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碾茶炉",
+        "pinyin": "tencha ro",
+        "gloss": "tencha drying oven"
+      },
+      {
+        "original": "石臼",
+        "pinyin": "ishiusu",
+        "gloss": "stone mill"
+      }
+    ],
+    "rev": 1,
+    "scope": "tencha processing and grinding",
+    "text": "The bushes are covered for weeks before the spring picking. At the factory the leaf is steamed, blown up into the air to cool it and part the leaves, then carried through a long oven on wire belts. Nothing is rolled, so it comes out as flat, light flakes. Stems and hard veins are removed and the blade is cut small. The traditional mill is a pair of granite stones that turns slowly, because the heat of fast grinding spoils both the flavour and the silkiness, and one mill gives only a few spoonfuls in an hour.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "tencha processing and grinding",
+        "text": "The bushes are covered for weeks before the spring picking. At the factory the leaf is steamed, blown up into the air to cool it and part the leaves, then carried through a long oven on wire belts. Nothing is rolled, so it comes out as flat, light flakes. Stems and hard veins are removed and the blade is cut small. The traditional mill is a pair of granite stones that turns slowly, because the heat of fast grinding spoils both the flavour and the silkiness, and one mill gives only a few spoonfuls in an hour.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Mill output contradicted its cited source and was reworded; storage line cut",
+        "evidenceIds": [
+          "EVIDENCE-CBD6A11BB2109F9A35A37755",
+          "EVIDENCE-21DC1A93B8347C2CAD0B8856"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "matcha:notice",
+    "pageId": "matcha",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "matcha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general character of the type",
+    "text": "People often notice a vivid green powder, a thick savoury and sweet body with some bitterness at the edge, and a smell like seaweed or fresh laver.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "general character of the type",
+        "text": "People often notice a vivid green powder, a thick savoury and sweet body with some bitterness at the edge, and a smell like seaweed or fresh laver.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:aroma-why",
+    "pageId": "mei-zhan",
+    "sectionKey": "aroma-why",
+    "label": "A scent that follows the bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "cultivar aroma chemistry",
+    "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
+    "sourceIds": [
+      "he-suitability-2022",
+      "ou-meizhan-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "cultivar aroma chemistry",
+        "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and the split between plant and making checked",
+        "evidenceIds": [
+          "EVIDENCE-C94B41E8E2E23DED82E0AC92",
+          "EVIDENCE-922F4D14FA8D168712A9A66E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:definition",
+    "pageId": "mei-zhan",
+    "sectionKey": "definition",
+    "label": "One bush, many teas",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "梅占",
+        "pinyin": "méi zhàn",
+        "gloss": "plum takes first place"
+      },
+      {
+        "original": "梅占百花魁",
+        "pinyin": "méi zhàn bǎi huā kuí",
+        "gloss": "the plum leads the hundred flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, home, versatility",
+    "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+    "sourceIds": [
+      "he-suitability-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "name, home, versatility",
+        "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration and its three teas quoted from the 2022 study; home agreed in the note and on the live Anxi page",
+        "evidenceIds": [
+          "EVIDENCE-418E28421EF43BCA60A029C2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:history",
+    "pageId": "mei-zhan",
+    "sectionKey": "history",
+    "label": "A name read off a doorway",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "芦田",
+        "pinyin": "lú tián",
+        "gloss": "Lutian township"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin and naming",
+    "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "origin and naming",
+        "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Legends agree in three places in the note; the Wuyi account and 1985 list opened",
+        "evidenceIds": [
+          "EVIDENCE-22AB6E5DC8F11C2724E8255E",
+          "EVIDENCE-408B25ACD5D219E2C6A0E750"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mei-zhan:made-into",
+    "pageId": "mei-zhan",
+    "sectionKey": "made-into",
+    "label": "Where it shows up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mei-zhan"
+    },
+    "terms": [
+      {
+        "original": "色种",
+        "pinyin": "sè zhǒng",
+        "gloss": "the other cultivar oolongs of Anxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "teas made from the cultivar",
+    "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "lin-meizhan-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "teas made from the cultivar",
+        "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming custom and the black and white comparison opened",
+        "evidenceIds": [
+          "EVIDENCE-7241DC751B0ECE06469B5C71",
+          "EVIDENCE-3AF6154267C005F606FC1E22"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mei-zhan:notice",
     "pageId": "mei-zhan",
     "sectionKey": "notice",
@@ -689,295 +943,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-35CAB58D72D459E98E50D25F",
           "EVIDENCE-70F92BB8808ADF0D1F7AD5B7"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:five-peaks",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "five-peaks",
-    "label": "Five peaks in Mingshan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蒙顶",
-        "pinyin": "Mengding",
-        "gloss": "the summit of Meng Mountain"
-      },
-      {
-        "original": "上清峰",
-        "pinyin": "Shangqing feng",
-        "gloss": "the highest of the five peaks"
-      }
-    ],
-    "rev": 1,
-    "scope": "Landform of the mountain",
-    "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
-    "sourceIds": [
-      "wikipedia-mengding-shan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Landform of the mountain",
-        "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peaks, height, rain and temples all on the cited page",
-        "evidenceIds": [
-          "EVIDENCE-ACE14FA5FCFD68ADA3516918"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:many-teas",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "many-teas",
-    "label": "One mountain, several teas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蒙顶甘露",
-        "pinyin": "Mengding Ganlu",
-        "gloss": "sweet dew of Mengding"
-      },
-      {
-        "original": "蒙顶黄芽",
-        "pinyin": "Mengding Huangya",
-        "gloss": "Mengding yellow bud"
-      },
-      {
-        "original": "石花",
-        "pinyin": "shihua",
-        "gloss": "stone flower"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made on the mountain",
-    "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
-    "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made on the mountain",
-        "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Huangya buds and cultivar read in the study; comparisons with other mountains cut",
-        "evidenceIds": [
-          "EVIDENCE-C03E1DB4C0E93DC78353247D",
-          "EVIDENCE-D9B4EE2D6B2A916E4CB405A6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:seven-bushes-history",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "seven-bushes-history",
-    "label": "Seven bushes and a title",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "吴理真",
-        "pinyin": "Wu Lizhen",
-        "gloss": "the planter of the legend"
-      },
-      {
-        "original": "皇茶园",
-        "pinyin": "huang cha yuan",
-        "gloss": "Imperial Tea Garden"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Wu Lizhen legend",
-    "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
-    "sourceIds": [
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Wu Lizhen legend",
-        "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend named once as legend; dates and title on the cited page",
-        "evidenceIds": [
-          "EVIDENCE-F83475CBA17BFBF65BEAD0C5",
-          "EVIDENCE-1FFE32E4492270F694FB183C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-mountain-ya-an:tribute-history",
-    "pageId": "mengding-mountain-ya-an",
-    "sectionKey": "tribute-history",
-    "label": "Three hundred and sixty leaves",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mengding mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea from Mengding",
-    "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
-    "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tea from Mengding",
-        "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute cited twice; 360 leaves told as tradition",
-        "evidenceIds": [
-          "EVIDENCE-737EBF6AC682A5123C7DF52A",
-          "EVIDENCE-24BD2564493E7834CD0F7D0B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:common-character",
-    "pageId": "menghai-county",
-    "sectionKey": "common-character",
-    "label": "A forceful reputation",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "attribution": {
-      "sourceId": "teadb-menghai-county",
-      "sourceRole": "specialist_editorial",
-      "sample": "Regional convention reported in specialist writing about Menghai County"
-    },
-    "terms": [],
-    "rev": 3,
-    "scope": "Menghai County",
-    "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
-    "sourceIds": [
-      "teadb-menghai-county"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Specialist writing often contrasts Menghai’s strength and bitterness with the gentler reputation of eastern Xishuangbanna. That comparison is a broad regional convention: tree material, craft, blend, age, and storage still create large differences within the county.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-5F496A300F5E710FC8FA80B0"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Menghai raw pu’er has a reputation for strength and bitterness, set against the gentler teas of eastern Xishuangbanna. Treat that as a regional convention rather than a rule: tree age, craft, blend, age and storage all make large differences within the county.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": [
-          "EVIDENCE-5F496A300F5E710FC8FA80B0"
-        ]
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "Menghai County",
-        "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every claim has support in the research note: Bulang is strong and bitter before turning sweet, Nannuo is softer and more floral, and the county-wide contrast is called only a trade convention, as the note asks. Tree age, craft, blend and storage changing the cup is also supported. It follows rule 3 (clear, with the substance kept) and is more precise and truer than the live text.",
-        "evidenceIds": [
-          "EVIDENCE-5F496A300F5E710FC8FA80B0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "menghai-county:county-and-factory",
-    "pageId": "menghai-county",
-    "sectionKey": "county-and-factory",
-    "label": "Menghai the place, Menghai Tea Factory the maker",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "menghai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "勐海茶厂",
-        "pinyin": "Měnghǎi Cháchǎng",
-        "gloss": "Menghai Tea Factory"
-      },
-      {
-        "original": "大益",
-        "pinyin": "Dàyì",
-        "gloss": "Dayi"
-      }
-    ],
-    "rev": 1,
-    "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
-    "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
-        "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

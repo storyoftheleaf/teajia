@@ -3,6 +3,106 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dancong:mi-lan-xiang",
+    "pageId": "dancong",
+    "sectionKey": "mi-lan-xiang",
+    "label": "Mi Lan Xiang",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_includes": [
+        "mi",
+        "lan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蜜兰香",
+        "pinyin": "mìlán xiāng",
+        "gloss": "honey orchid aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:mother-tree",
+    "pageId": "dancong",
+    "sectionKey": "mother-tree",
+    "label": "Mother tree",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "母树",
+        "pinyin": "mǔshù",
+        "gloss": "mother tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mu shu, mother tree",
+    "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:mother-tree-history",
+    "pageId": "dancong",
+    "sectionKey": "mother-tree-history",
+    "label": "The Song emperor's tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "宋种",
+        "pinyin": "sòngzhǒng",
+        "gloss": "of the Song"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Song Zhong legend and the mountain's old trees",
+    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
+    "sourceIds": [
+      "phoenix-mountain-wiki",
+      "song-zhong-legend"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:name",
     "pageId": "dancong",
     "sectionKey": "name",
@@ -842,109 +942,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
     "sourceIds": [
       "black-tea-assamica-processing-metabolomics-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dian-hong:old-tree-and-sun-dried",
-    "pageId": "dian-hong",
-    "sectionKey": "old-tree-and-sun-dried",
-    "label": "Old-tree and sun-dried red",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "type": "Red",
-      "name_any": [
-        "dian",
-        "dianhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
-      },
-      {
-        "original": "晒红",
-        "pinyin": "shài hóng",
-        "gloss": "sun-dried red"
-      }
-    ],
-    "rev": 1,
-    "scope": "All red tea; Dian Hong where the origin is Yunnan",
-    "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:after-quake",
-    "pageId": "dong-ding",
-    "sectionKey": "after-quake",
-    "label": "A honeyed offshoot",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贵妃茶",
-        "pinyin": "guifei cha",
-        "gloss": "consort tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Guifei style",
-    "text": "After the 1999 earthquake and a 2001 typhoon battered Lugu, growers let leafhoppers bite the summer leaf and worked it with Dong Ding methods, giving a style with lychee and honey scents called Guifei, or consort, tea. It gave a new use to summer leaf, which had been slipping out of the market as a cheap grade.",
-    "sourceIds": [
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:competition-history",
-    "pageId": "dong-ding",
-    "sectionKey": "competition-history",
-    "label": "The contest that set the taste",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "红水",
-        "pinyin": "hongshui",
-        "gloss": "red water"
-      }
-    ],
-    "rev": 1,
-    "scope": "competitions and changing style",
-    "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
-    "sourceIds": [
-      "global-tea-hut-2016-01-p11",
-      "global-tea-hut-2022-12-p23"
     ],
     "reviewState": "approved"
   }

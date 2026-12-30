@@ -5,6 +5,45 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ceylon",
+    "slug": "ceylon",
+    "kind": "major_region",
+    "label": "Ceylon",
+    "visibility": "public",
+    "nativeName": "锡兰",
+    "leaf": "red",
+    "sourceIds": [
+      "wikipedia-james-taylor-ceylon",
+      "wikipedia-nuwara-eliya",
+      "wikipedia-tea-sri-lanka"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Ceylon is Sri Lanka",
+        "sourceIds": [
+          "wikipedia-tea-sri-lanka"
+        ]
+      },
+      {
+        "key": "highland-and-low",
+        "label": "High country and low country",
+        "sourceIds": [
+          "wikipedia-nuwara-eliya",
+          "wikipedia-tea-sri-lanka"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The coffee that failed",
+        "sourceIds": [
+          "wikipedia-james-taylor-ceylon",
+          "wikipedia-tea-sri-lanka"
+        ]
+      }
+    ]
+  },
+  {
     "id": "cha-wang-shu",
     "slug": "cha-wang-shu",
     "kind": "leaf_grade",
@@ -919,50 +958,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2018-08-p23",
           "wiki-maoxie-zh"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "darjeeling",
-    "slug": "darjeeling",
-    "kind": "tea_area",
-    "label": "Darjeeling",
-    "visibility": "public",
-    "nativeName": "大吉岭",
-    "parentId": "india",
-    "leaf": "red",
-    "sourceIds": [
-      "de-darjeeling-seasons-2026",
-      "wikipedia-darjeeling-tea"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Darjeeling is",
-        "sourceIds": [
-          "wikipedia-darjeeling-tea"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "China bushes on a Himalayan slope",
-        "sourceIds": [
-          "wikipedia-darjeeling-tea"
-        ]
-      },
-      {
-        "key": "flushes",
-        "label": "Four flushes and the muscatel",
-        "sourceIds": [
-          "wikipedia-darjeeling-tea"
-        ]
-      },
-      {
-        "key": "season-why",
-        "label": "What the season changes in the leaf",
-        "sourceIds": [
-          "de-darjeeling-seasons-2026"
         ]
       }
     ]

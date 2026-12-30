@@ -5,6 +5,216 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "beipu:known-for",
+    "pageId": "beipu",
+    "sectionKey": "known-for",
+    "label": "Oriental Beauty, the tea Beipu is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "東方美人",
+        "pinyin": "Dōngfāng Měirén",
+        "gloss": "Oriental Beauty"
+      },
+      {
+        "original": "膨風茶",
+        "pinyin": "Péngfēng chá",
+        "gloss": "bragging tea, a local name for Oriental Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
+    "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oriental Beauty as the tea Beipu is known for, and what that style is. Does not cover other Beipu tea or all Oriental Beauty from elsewhere.",
+        "text": "Beipu is best known for Oriental Beauty, called Dongfang Meiren in Mandarin. It is a heavily oxidised oolong, close to black tea in how it is made, with a sweet, honeyed and fruity cup and little bitterness. Beipu is counted among the core places where it is made, together with Emei and Zhudong in the same county. The tea is sold under other names too, including Pengfeng tea and white-tip oolong.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "beipu:leafhopper",
+    "pageId": "beipu",
+    "sectionKey": "leafhopper",
+    "label": "Why a leafhopper makes the tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "small green leafhopper"
+      },
+      {
+        "original": "青心大冇",
+        "pinyin": "Qīngxīn Dàmǎo",
+        "gloss": "Qingxin Dapang, a tea cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
+    "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
+        "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "beipu:where-it-is",
+    "pageId": "beipu",
+    "sectionKey": "where-it-is",
+    "label": "Where Beipu is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北埔",
+        "pinyin": "Běibù",
+        "gloss": "Beipu, a Hakka township in Hsinchu County"
+      }
+    ],
+    "rev": 1,
+    "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
+    "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
+        "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ben-shan:definition",
+    "pageId": "ben-shan",
+    "sectionKey": "definition",
+    "label": "Ben Shan, the close relative",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [
+      {
+        "original": "本山",
+        "pinyin": "ben shan",
+        "gloss": "this mountain, or original mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home, habit and standing",
+    "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "guo-tieguanyin-benshan-2019",
+      "hu-oolong-spectra-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, home, habit and standing",
+        "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Home, nickname and national listing each opened in a separate source",
+        "evidenceIds": [
+          "EVIDENCE-7D4B3785C60EC965852573C6",
+          "EVIDENCE-83221C69FF3A809D6A6650BC",
+          "EVIDENCE-E7A25F2A48FC2F8D80A30CFE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "ben-shan:making",
+    "pageId": "ben-shan",
+    "sectionKey": "making",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [
+      {
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use and what is valued",
+    "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
+    "sourceIds": [
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Use and what is valued",
+        "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Taste description and geraniol finding opened in two studies",
+        "evidenceIds": [
+          "EVIDENCE-ACCA7E5173368FE90588D966",
+          "EVIDENCE-1CC0C37B74851C6B11CDFD8D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "ben-shan:notice",
     "pageId": "ben-shan",
     "sectionKey": "notice",
@@ -733,215 +943,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-27BC215BE20A647A0CC741DA",
           "EVIDENCE-9DEC9D3E68EDE5A5592A61DD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:elsewhere",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "elsewhere",
-    "label": "The name in Yunnan, Taiwan and beyond",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "青心柑仔",
-        "pinyin": "qingxin ganzai",
-        "gloss": "a Taiwanese green tea bush of Sanxia"
-      },
-      {
-        "original": "大叶种",
-        "pinyin": "da ye zhong",
-        "gloss": "large leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Uses of the name outside Dongting",
-    "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
-    "sourceIds": [
-      "wiki-biluochun-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Uses of the name outside Dongting",
-        "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Provinces cited; Yunnan and Sanxia rest on five of six places; unopened red tea aside cut",
-        "evidenceIds": [
-          "EVIDENCE-794D1B6018B0E1AC3ABE67E4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:gardens",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "gardens",
-    "label": "Tea under fruit trees",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "果茶间作",
-        "pinyin": "guo cha jianzuo",
-        "gloss": "tea grown among fruit trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dongting garden practice; scent transfer unproven",
-    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dongting garden practice; scent transfer unproven",
-        "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Interplanting cited; the scent claim kept as the trade's belief",
-        "evidenceIds": [
-          "EVIDENCE-864766BF14E0CD80DE9DC766"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:making",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "making",
-    "label": "Buds rubbed into snails",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "搓团",
-        "pinyin": "cuo tuan",
-        "gloss": "rubbing into balls"
-      },
-      {
-        "original": "提毫",
-        "pinyin": "ti hao",
-        "gloss": "raising the down"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dongting hand craft",
-    "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
-    "sourceIds": [
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dongting hand craft",
-        "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, picking and the three jobs all on the cited page",
-        "evidenceIds": [
-          "EVIDENCE-1AC0DE95CAEA888199CC77CC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "bi-luo-chun:name-history",
-    "pageId": "bi-luo-chun",
-    "sectionKey": "name-history",
-    "label": "Scary fragrance and an emperor",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "jiangsu"
-      ],
-      "name_any": [
-        "biluochun",
-        "luo",
-        "snail"
-      ]
-    },
-    "terms": [
-      {
-        "original": "吓煞人香",
-        "pinyin": "xia sha ren xiang",
-        "gloss": "scary fragrance"
-      },
-      {
-        "original": "碧螺峰",
-        "pinyin": "Biluo feng",
-        "gloss": "Green Snail Peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Naming legend and its challenge",
-    "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
-    "sourceIds": [
-      "wiki-biluochun-en",
-      "wiki-biluochun-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Naming legend and its challenge",
-        "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend told once as legend, with its rival; both pages opened",
-        "evidenceIds": [
-          "EVIDENCE-486F57FD2C2F05EF01E52434",
-          "EVIDENCE-57F7DEC097E85973B04D6A2D"
         ]
       }
     ],

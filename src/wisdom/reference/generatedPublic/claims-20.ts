@@ -3,6 +3,124 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "jinuo-mountain:where-it-is",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Youle, now Jinuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺山",
+        "pinyin": "Jīnuò shān",
+        "gloss": "Jinuo Mountain"
+      },
+      {
+        "original": "攸乐山",
+        "pinyin": "Yōulè shān",
+        "gloss": "Youle Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain and its two names",
+    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:guapian-ground",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "guapian-ground",
+    "label": "Core ground of Guapian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安瓜片",
+        "pinyin": "Lu'an Guapian",
+        "gloss": "Lu'an melon seed slices"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place of Jinzhai in Guapian production.",
+    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:local-bushes-why",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "local-bushes-why",
+    "label": "Why the local bushes matter",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:where-it-is",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "where-it-is",
+    "label": "The Dabie mountains corner of Anhui",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大别山",
+        "pinyin": "Dabie Shan",
+        "gloss": "the Dabie mountains"
+      },
+      {
+        "original": "天堂寨",
+        "pinyin": "Tiantangzhai",
+        "gloss": "the main peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and terrain.",
+    "text": "Jinzhai is a county of Lu'an in western Anhui, on the north side of the Dabie mountains where Anhui, Henan and Hubei meet. The land steps up from the north east to the south west, to the main peak Tiantangzhai at about 1,729 metres. The old county town now lies under the Meishan reservoir.",
+    "sourceIds": [
+      "wiki-jinzhai-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "ju-duo-zai:definition",
     "pageId": "ju-duo-zai",
     "sectionKey": "definition",
@@ -842,108 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
     "sourceIds": [
       "xu-keemun-processing-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kirari-31:definition",
-    "pageId": "kirari-31",
-    "sectionKey": "definition",
-    "label": "What Kirari 31 is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kirari-31"
-    },
-    "terms": [
-      {
-        "original": "きらり31",
-        "pinyin": "Kirari 31",
-        "gloss": "cultivar name; kirari suggests a glint"
-      },
-      {
-        "original": "さきみどり",
-        "pinyin": "Sakimidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 3,
-    "scope": "public Tea Wisdom page",
-    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "kirari-31:family",
-    "pageId": "kirari-31",
-    "sectionKey": "family",
-    "label": "Three generations of southern breeding",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "kirari-31"
-    },
-    "terms": [
-      {
-        "original": "さえみどり",
-        "pinyin": "Saemidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pedigree of both parents",
-    "text": "Behind it stands a line of southern breeding. Saemidori, one parent, is a cross of Yabukita and Asatsuyu, registered in 1991, early to bud, rich in amino acids, and now third by planted area in Japan. Sakimidori, the other parent, came from two numbered breeding lines. So on one side Kirari 31 is a grandchild of Yabukita, the plant Japan measures its tea by, and of Asatsuyu, the plant called the natural gyokuro.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "komakage:definition",
-    "pageId": "komakage",
-    "sectionKey": "definition",
-    "label": "What Komakage is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "こまかげ",
-        "pinyin": "Komakage",
-        "gloss": "cultivar name; can be read as horse shadow"
-      },
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, name and use",
-    "text": "Komakage, a name that can be read as horse shadow, is an Uji tea cultivar chosen from the local seed-grown tea, zairai. It is a plant for tencha, the shaded leaf that is ground into matcha. No parents are known for it, as for the other plants picked out of the old Uji seed gardens.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved"
   }

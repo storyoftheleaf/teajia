@@ -3,6 +3,120 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "hsinchu:hakka",
+    "pageId": "hsinchu",
+    "sectionKey": "hakka",
+    "label": "A Hakka tea country",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "客家",
+        "pinyin": "Kèjiā",
+        "gloss": "Hakka"
+      },
+      {
+        "original": "擂茶",
+        "pinyin": "léichá",
+        "gloss": "lei cha; ground tea with nuts and grains"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hakka character of Hsinchu tea making and Beipu lei cha; not a statement about any one tea.",
+    "text": "Tea in Hsinchu is largely a Hakka trade. Local Hakka families grow the leaf, make the tea and sell it, and many farms have passed down through generations, with family tea making reaching back to the Japanese period. Hakka tea culture here also includes lei cha, a ground tea drink with nuts and grains, which is associated with Beipu. Farm visits and tea trails are now part of how the county presents its tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:on-a-label",
+    "pageId": "hsinchu",
+    "sectionKey": "on-a-label",
+    "label": "Hsinchu on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "新竹縣",
+        "pinyin": "Xīnzhú xiàn",
+        "gloss": "Hsinchu County"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Hsinchu on a label does and does not tell a buyer.",
+    "text": "Hsinchu on a label names the county, and it does not by itself say which township or what kind of tea. Oriental Beauty is not made only in Hsinchu, and accounts say that production has spread to nearby areas such as Miaoli and Taoyuan, so the county name is part of what a buyer is paying for. A county name with a township, such as Emei or Beipu, says more. Whether Hsinchu makes other teas in quantity, such as green or red tea, is not established here, though small amounts of Baozhong, high mountain oolong and black tea are served at local tea events.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:oriental-beauty-names",
+    "pageId": "hsinchu",
+    "sectionKey": "oriental-beauty-names",
+    "label": "Oriental Beauty and its names",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "báiháo wūlóng",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "膨風茶",
+        "pinyin": "péngfēng chá",
+        "gloss": "braggart's tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Names used for Oriental Beauty in Hsinchu; origin stories stated as unsettled.",
+    "text": "Oriental Beauty is also called bai hao oolong, meaning white tip oolong, after the pale buds in the leaf. In Hsinchu it has an older folk name, pengfeng cha, which means braggart's tea. Stories about how it got the name Oriental Beauty, and about it being sent to a queen, are told in many places, but they differ in detail and are not settled history.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hsinchu:summer-leafhopper",
+    "pageId": "hsinchu",
+    "sectionKey": "summer-leafhopper",
+    "label": "The summer leafhopper",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "small green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the leafhopper shapes Oriental Beauty as made in Hsinchu; does not describe other oolong.",
+    "text": "Oriental Beauty depends on a small green leafhopper that feeds on the young shoots in summer. Its bite makes the plant produce the compounds that give the tea its honey and ripe fruit character, so growers avoid spraying pesticide on these gardens. The buds are picked by hand, usually the bud and the next two leaves, and the leaf is oxidised heavily, close to a black tea, before it is dried. This is why Oriental Beauty is a summer tea in Hsinchu, and why it is more costly to grow than an oolong that does not need the insect.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hsinchu:tea-townships",
     "pageId": "hsinchu",
     "sectionKey": "tea-townships",
@@ -836,107 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Many aroma molecules come in two mirror image forms, and the two can smell different. A 2025 study compared Huangshan Maofeng with baked green teas from Zhejiang and found that each had its own balance of mirror forms in linalool and jasmine lactone, among others. Within Maofeng, four readings climbed with the grade: hexanal, which smells of cut grass; a leafy green ester; geraniol, which smells of rose; and the share of one mirror form of terpineol. So the grade of these samples showed in their chemistry and not only in the look of the leaf.",
     "sourceIds": [
       "hsmf-volatiles-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:common-impressions",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas of this type, no one lot",
-    "text": "People often notice a clean, fresh smell with a light flowery or nutty side, a clear pale liquor and a sweet, mellow taste that lingers.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "hsmf-volatiles-2025",
-      "wikipedia-huangshan-maofeng-zh-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:definition",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "definition",
-    "label": "What Huangshan Maofeng is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛峰",
-        "pinyin": "mao feng",
-        "gloss": "downy peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea as a type",
-    "text": "Huangshan Maofeng is a baked green tea from the Yellow Mountain country of southern Anhui. Its name joins the fine down on the young shoot with the point of the leaf, which people also read as a mountain peak. The finished leaf is slender, a little flattened and curved, downy and sharp tipped, made from a spring bud with the young leaf beside it.",
-    "sourceIds": [
-      "wikipedia-huangshan-maofeng-en",
-      "wikipedia-huangshan-maofeng-zh-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-maofeng:history",
-    "pageId": "huangshan-maofeng",
-    "sectionKey": "history",
-    "label": "Sparrow tongues sent to Shanghai",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "maofeng",
-        "feng"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雀舌",
-        "pinyin": "que she",
-        "gloss": "sparrow tongue"
-      },
-      {
-        "original": "谢正安",
-        "pinyin": "Xie Zhengan",
-        "gloss": "the merchant credited with the tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The origin account of the named tea",
-    "text": "The account usually told begins with Xie Zhengan, a Huizhou merchant whose well off family was driven by war into the hills at Fuxi, in She County. To rebuild, he tended tea gardens with his household, and in 1875 made a batch of leaf shaped like a sparrow's tongue and sent it to Shanghai to sell. He named it for what he saw: white down over the body and a tip like a peak.",
-    "sourceIds": [
-      "wikipedia-huangshan-maofeng-zh-zh"
     ],
     "reviewState": "approved"
   }

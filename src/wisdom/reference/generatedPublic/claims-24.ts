@@ -3,6 +3,109 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "liubao-town:where-it-is",
+    "pageId": "liubao-town",
+    "sectionKey": "where-it-is",
+    "label": "A town of many villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "six forts"
+      },
+      {
+        "original": "合口",
+        "pinyin": "Hékǒu",
+        "gloss": "the river landing where streams meet"
+      }
+    ],
+    "rev": 1,
+    "scope": "The villages and their two kinds of land",
+    "text": "Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. Two teas from Liubao can come from quite different ground.",
+    "sourceIds": [
+      "global-tea-hut-2017-12-p15",
+      "wiki-liubao-town-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:definition",
+    "pageId": "long-jing-43",
+    "sectionKey": "definition",
+    "label": "What Longjing 43 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [
+      {
+        "original": "龙井43号",
+        "pinyin": "long jing si shi san hao",
+        "gloss": "Longjing number 43"
+      },
+      {
+        "original": "无性系",
+        "pinyin": "wu xing xi",
+        "gloss": "clonal line"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nature, origin, number and recognition.",
+    "text": "Longjing 43 is a clone: one bush, chosen from the old seed grown Longjing population of Hangzhou and multiplied by cuttings, so that every plant under the name shares the same genes. The number goes back to its selection at the national Tea Research Institute in Hangzhou, where it was the 43rd single plant of 1960. It was recognised as a national variety in 1987.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:genome-why",
+    "pageId": "long-jing-43",
+    "sectionKey": "genome-why",
+    "label": "The bush whose genome was read",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The 2020 reference genome.",
+    "text": "In 2020 a team assembled a full genome for Longjing 43, about 3.26 billion letters of DNA laid out on 15 chromosome groups. That is roughly the size of the human genome, in a shrub. The team then read 139 other teas from around the world against it, which let them draw one family tree of cultivated tea and trace how much crossing lies behind it. Two tea genomes had been read before this one, those of Yunkang 10 and Shu Cha Zao.",
+    "sourceIds": [
+      "wang-2020-longjing43-genome"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:leaf-why",
+    "pageId": "long-jing-43",
+    "sectionKey": "leaf-why",
+    "label": "The clone and the crowd, measured",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Samples in one 2025 study.",
+    "text": "A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. That fits what each plant is, a mixed crowd beside a single bush.",
+    "sourceIds": [
+      "longjing-peptides-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "long-jing-43:plant",
     "pageId": "long-jing-43",
     "sectionKey": "plant",
@@ -856,100 +959,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2017-03-p35",
       "global-tea-hut-2017-03-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:river-history",
-    "pageId": "luxi",
-    "sectionKey": "river-history",
-    "label": "A port on the way south",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孙义顺",
-        "pinyin": "Sun Yi Shun",
-        "gloss": "an old An Cha firm"
-      },
-      {
-        "original": "向阳春",
-        "pinyin": "Xiang Yang Chun",
-        "gloss": "an old An Cha firm"
-      }
-    ],
-    "rev": 1,
-    "scope": "Luxi as a river trading place, Ming and Qing onward",
-    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:river-why",
-    "pageId": "luxi",
-    "sectionKey": "river-why",
-    "label": "Why a village tea was known far away",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why the trade from Luxi faced south",
-    "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p35"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "luxi:tea-and-bushes",
-    "pageId": "luxi",
-    "sectionKey": "tea-and-bushes",
-    "label": "One bush, several teas",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "qimen"
-      ],
-      "name_any": [
-        "luxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "槠叶种",
-        "pinyin": "zhu ye zhong",
-        "gloss": "the local Qimen tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea made in Luxi",
-    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3"
     ],
     "reviewState": "approved"
   }

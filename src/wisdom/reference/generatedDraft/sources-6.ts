@@ -563,6 +563,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
   },
   {
+    "sourceId": "wikipedia-mac-dang-dung-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mạc Đăng Dung",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/M%E1%BA%A1c_%C4%90%C4%83ng_Dung"
+  },
+  {
     "sourceId": "wikipedia-maghrebi-mint-tea",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -770,6 +779,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://en.wikipedia.org/wiki/Wuzhou"
   },
   {
+    "sourceId": "wikipedia-xiangkhouang-2026",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Xiangkhouang province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Xiangkhouang_province"
+  },
+  {
     "sourceId": "wikipedia-zh-an-tea",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E5%BB%BA%E9%98%B3%E5%8C%BA"
-  },
-  {
-    "sourceId": "wikipedia-zh-jinggu-2026",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Jinggu Dai and Yi Autonomous County",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%99%AF%E8%B0%B7%E5%82%A3%E6%97%8F%E5%BD%9D%E6%97%8F%E8%87%AA%E6%B2%BB%E5%8E%BF"
-  },
-  {
-    "sourceId": "wikipedia-zh-kunming-factory-2026",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Kunming Tea Factory",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82"
   }
 ];

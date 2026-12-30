@@ -3,6 +3,33 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "osmanthus-scented:making",
+    "pageId": "osmanthus-scented",
+    "sectionKey": "making",
+    "label": "Scenting, yin zhi",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "osmanthus-scented"
+    },
+    "terms": [
+      {
+        "original": "窨制",
+        "pinyin": "yin zhi",
+        "gloss": "scenting tea with flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
+    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
+    "sourceIds": [
+      "osmanthus-black-2026",
+      "wikipedia-zh-huacha"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "osmanthus-scented:natural-why",
     "pageId": "osmanthus-scented",
     "sectionKey": "natural-why",
@@ -526,6 +553,92 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "phou-san:emperor-legend",
+    "pageId": "phou-san",
+    "sectionKey": "emperor-legend",
+    "label": "Three stories about an emperor",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:war-history",
+    "pageId": "phou-san",
+    "sectionKey": "war-history",
+    "label": "What the old trees stood through",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:where-it-is",
+    "pageId": "phou-san",
+    "sectionKey": "where-it-is",
+    "label": "Where Phou San is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "phou-san:whole-trees",
+    "pageId": "phou-san",
+    "sectionKey": "whole-trees",
+    "label": "When buyers wanted the whole tree",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "pinghe-county-fujian:grades-why",
     "pageId": "pinghe-county-fujian",
     "sectionKey": "grades-why",
@@ -833,130 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
     "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pre-qingming:grade-and-quality",
-    "pageId": "pre-qingming",
-    "sectionKey": "grade-and-quality",
-    "label": "What it does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
-    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pre-qingming:on-puer",
-    "pageId": "pre-qingming",
-    "sectionKey": "on-puer",
-    "label": "On pu’er and ripe pu’er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
-    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pre-qingming:where-used",
-    "pageId": "pre-qingming",
-    "sectionKey": "where-used",
-    "label": "Where the word belongs",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
-    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pre-qingming:why-valued",
-    "pageId": "pre-qingming",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "pre-qingming"
-    },
-    "terms": [
-      {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
-    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pu-er-city-yunnan:caravan-story",
-    "pageId": "pu-er-city-yunnan",
-    "sectionKey": "caravan-story",
-    "label": "168 days to Beijing",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "puer city"
-      ]
-    },
-    "terms": [
-      {
-        "original": "马锅头",
-        "pinyin": "mǎguōtóu",
-        "gloss": "caravan leader"
-      }
-    ],
-    "rev": 1,
-    "scope": "The caravan of 2005; other reports count 120 horses.",
-    "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25"
-    ],
     "reviewState": "approved"
   }
 ];

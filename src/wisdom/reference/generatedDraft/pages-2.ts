@@ -95,6 +95,43 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "ban-komaen",
+    "slug": "ban-komaen",
+    "kind": "tea_area",
+    "label": "Ban Komaen",
+    "visibility": "public",
+    "parentId": "phongsali",
+    "leaf": "sheng",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "leaf-story",
+        "label": "Trees that may be older than the village",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Ban Komaen is",
+        "sourceIds": []
+      },
+      {
+        "key": "phunoi-history",
+        "label": "The people who kept the border",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-cigar",
+        "label": "Tea in the shape of a cigar",
+        "sourceIds": []
+      },
+      {
+        "key": "label-abroad",
+        "label": "What it is called once it leaves",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "ban-tian-yao",
     "slug": "ban-tian-yao",
     "kind": "cultivar",
@@ -911,45 +948,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Cangwu on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "ceylon",
-    "slug": "ceylon",
-    "kind": "major_region",
-    "label": "Ceylon",
-    "visibility": "public",
-    "nativeName": "锡兰",
-    "leaf": "red",
-    "sourceIds": [
-      "wikipedia-james-taylor-ceylon",
-      "wikipedia-nuwara-eliya",
-      "wikipedia-tea-sri-lanka"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Ceylon is Sri Lanka",
-        "sourceIds": [
-          "wikipedia-tea-sri-lanka"
-        ]
-      },
-      {
-        "key": "highland-and-low",
-        "label": "High country and low country",
-        "sourceIds": [
-          "wikipedia-nuwara-eliya",
-          "wikipedia-tea-sri-lanka"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The coffee that failed",
-        "sourceIds": [
-          "wikipedia-james-taylor-ceylon",
-          "wikipedia-tea-sri-lanka"
-        ]
       }
     ]
   }

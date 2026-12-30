@@ -3,6 +3,115 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fu-an-city-fujian:tea-school-history",
+    "pageId": "fu-an-city-fujian",
+    "sectionKey": "tea-school-history",
+    "label": "The tea school of 1935",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "张天福",
+        "pinyin": "Zhang Tianfu",
+        "gloss": "tea scientist"
+      },
+      {
+        "original": "吴振铎",
+        "pinyin": "Wu Zhenduo",
+        "gloss": "tea scientist who worked in Taiwan"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1935 school and its founder.",
+    "text": "Fu'an is also where modern tea study took hold in Fujian. In 1935 Zhang Tianfu, an agriculture graduate from a Fuzhou family, founded the provincial agricultural vocational school here as a place of tea research. He went on to build one of China's early tea rolling machines in 1941, and Wu Zhenduo, later called the father of Taiwan's tea industry, was among his students.",
+    "sourceIds": [
+      "wiki-zhang-tianfu-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-an-city-fujian:where-it-is",
+    "pageId": "fu-an-city-fujian",
+    "sectionKey": "where-it-is",
+    "label": "River valley between two ranges",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "交溪",
+        "pinyin": "Jiao Xi",
+        "gloss": "main river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Terrain.",
+    "text": "Fu'an is a city of Ningde in north eastern Fujian. The land falls from north to south, with mountains on both sides and a middle valley of hills that follows the Jiaoxi river down to the sea at Sansha bay. The western side climbs to Baiyun mountain, at 1,449 metres the city's highest point.",
+    "sourceIds": [
+      "wiki-fuan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-an-da-bai:definition",
+    "pageId": "fu-an-da-bai",
+    "sectionKey": "definition",
+    "label": "Few buds, and fat ones",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fu-an-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福安大白茶",
+        "pinyin": "fú'ān dà bái chá",
+        "gloss": "the big white of Fu’an"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fu-an-da-bai:story",
+    "pageId": "fu-an-da-bai",
+    "sectionKey": "story",
+    "label": "Once called emperor tea",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fu-an-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福安大白茶",
+        "pinyin": "fú'ān dà bái chá",
+        "gloss": "the big white of Fu’an"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fu-brick:definition",
     "pageId": "fu-brick",
     "sectionKey": "definition",
@@ -824,139 +933,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "A one-line contrast of Wuyi, Anxi, Fuding and Zhenghe; detail is on each area's page",
     "text": "The Wuyi Mountains make heavily roasted rock oolong and the original smoked black tea. Anxi makes lighter, floral oolong, above all Tieguanyin. Fuding and Zhenghe make most of Fujian's white tea, Fuding on the cooler, damp coast and Zhenghe inland and colder in winter, and the two are usually described as having slightly different tastes. The trade treats these as separate worlds of tea that happen to share a province, with different cultivars, craft and cup.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:history",
-    "pageId": "fujian",
-    "sectionKey": "history",
-    "label": "Where black tea and oolong began",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "Lapsang Souchong"
-      },
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian and Wuyi as the place black tea and oolong are traced to; dates are not claimed",
-    "text": "Fujian is widely named as the birthplace of black tea, and Lapsang Souchong, from Tongmu village in the Wuyi Mountains, is the tea usually given as the first. Oolong is also traced to the Wuyi area, and its making is said to have spread from there to Anxi in southern Fujian, to Guangdong and then to Taiwan. How early either began is not settled, and the dates given vary from one account to the next. What the sources agree on is the place, with Wuyi at the centre. Tea shipped from this area to Europe in the seventeenth and eighteenth centuries was sold as Bohea, a spelling of the local pronunciation of Wuyi.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:known-for",
-    "pageId": "fujian",
-    "sectionKey": "known-for",
-    "label": "What Fujian is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乌龙茶",
-        "pinyin": "wūlóngchá",
-        "gloss": "oolong tea"
-      },
-      {
-        "original": "白茶",
-        "pinyin": "báichá",
-        "gloss": "white tea"
-      },
-      {
-        "original": "红茶",
-        "pinyin": "hóngchá",
-        "gloss": "red tea, the Chinese name for black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The teas Fujian is best known for, as a list of separate teas and not a description of any one",
-    "text": "Fujian is known for oolong, white tea and black tea, and it also makes green tea and scented tea. The best-known names are Wuyi rock oolong such as Da Hong Pao, Tieguanyin from Anxi, Fuding and Zhenghe white tea, Lapsang Souchong from Wuyi, and jasmine tea from Fuzhou. Smaller oolong traditions sit beside them, such as the pressed square cakes of Zhangping and Yongchun Fo Shou. These are different teas from different hands, so one of them is never a description of the whole province.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:on-a-label",
-    "pageId": "fujian",
-    "sectionKey": "on-a-label",
-    "label": "Fujian on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Reading Fujian on a label as a province name, not a style or an area",
-    "text": "Fujian on a label is a province, not a style. It can sit on oolong, white, black, green or scented tea, and the teas differ in leaf, roast, oxidation and price. It also does not say which of the main areas the tea came from. For that, look for Wuyi, Anxi, Fuding or Zhenghe, and for the tea's own name. A white tea that names Fujian only may come from either of the two white tea counties, or from another county that makes it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:where-it-is",
-    "pageId": "fujian",
-    "sectionKey": "where-it-is",
-    "label": "Where Fujian is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福建",
-        "pinyin": "Fújiàn",
-        "gloss": "Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian as a province, its capital and the four tea areas that have their own pages",
-    "text": "Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:why-diverse",
-    "pageId": "fujian",
-    "sectionKey": "why-diverse",
-    "label": "Why so many teas come from one province",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Why Fujian makes many distinct styles: climate and separated mountain pockets, as sellers explain it",
-    "text": "Fujian is warm and wet, with a subtropical monsoon climate, mist on the hills and mild winters. Its mountains and valleys cut the province into pockets with their own weather, and before modern roads the makers in each pocket worked on their own. Over centuries each area settled on its own plant varieties and its own way of making tea. That is the reason sellers give for Fujian making more distinct styles than any other Chinese province, and it is why Fujian on its own says little about what a tea is.",
     "sourceIds": [],
     "reviewState": "approved"
   }

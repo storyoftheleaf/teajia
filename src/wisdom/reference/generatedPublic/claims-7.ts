@@ -3,6 +3,122 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "charcoal-roast:history",
+    "pageId": "charcoal-roast",
+    "sectionKey": "history",
+    "label": "From the shop to the farm",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "冻顶",
+        "pinyin": "Dong Ding",
+        "gloss": "Frozen Summit"
+      }
+    ],
+    "rev": 1,
+    "scope": "roasting practice in Taiwan",
+    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
+    "sourceIds": [
+      "global-tea-hut-2013-11-p03",
+      "global-tea-hut-2015-01-p19"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "charcoal-roast:notice",
+    "pageId": "charcoal-roast",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "general impressions of roasted oolong",
+    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p19",
+      "qidan-kinetics-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "charcoal-roast:theanine-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "theanine-why",
+    "label": "Where the theanine goes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "theanine loss on roasting",
+    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021",
+      "wuyi-roast-levels-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chiang-rai-province:assam-and-miang",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "assam-and-miang",
+    "label": "An older tea that is eaten",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miang across northern Thailand, not only this province",
+    "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+    "sourceIds": [
+      "unban-miang-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "chiang-rai-province:opium-to-tea",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "opium-to-tea",
+    "label": "From poppies to tea and coffee",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Crop substitution in the hills",
+    "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri",
+      "zhwiki-chiang-rai-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "chiang-rai-province:where-it-is",
     "pageId": "chiang-rai-province",
     "sectionKey": "where-it-is",
@@ -834,110 +950,6 @@ export const PART: readonly PublicClaim[] = [
       "li-2024-two-camellia",
       "liu-2012-taliensis",
       "zhao-2014-taliensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-li-cha:protection-history",
-    "pageId": "da-li-cha",
-    "sectionKey": "protection-history",
-    "label": "A protected plant",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-li-cha"
-    },
-    "terms": [
-      {
-        "original": "国家重点保护野生植物名录",
-        "pinyin": "guo jia zhong dian bao hu ye sheng zhi wu ming lu",
-        "gloss": "list of nationally protected wild plants"
-      }
-    ],
-    "rev": 1,
-    "scope": "Legal protection and conservation",
-    "text": "In September 2021 China issued a new list of nationally protected wild plants, and Dali tea is named on it in the second class, as is wild Yunnan large leaf tea. The protection is for wild plants. Planted Dali tea is grown on many farms in Yunnan, while the wild stands are shrinking as forest is broken up and leaf is overharvested. The international Red List rates the species as of least concern, while researchers working in Yunnan have called it seriously endangered. Both describe the same plant at different scales: common as a whole, thinned in particular forests.",
-    "sourceIds": [
-      "enwiki-taliensis",
-      "liu-2012-taliensis",
-      "zhwiki-protected-plants-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-wu-ye:ba-xian-story",
-    "pageId": "da-wu-ye",
-    "sectionKey": "ba-xian-story",
-    "label": "The tree behind Ba Xian",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-wu-ye"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "eight immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "A name story, told as a story",
-    "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-wu-ye:definition",
-    "pageId": "da-wu-ye",
-    "sectionKey": "definition",
-    "label": "The big dark leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-wu-ye"
-    },
-    "terms": [
-      {
-        "original": "大乌叶",
-        "pinyin": "da wu ye",
-        "gloss": "big dark leaf"
-      },
-      {
-        "original": "白叶",
-        "pinyin": "bai ye",
-        "gloss": "white leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, leaf and scent family",
-    "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "da-wu-ye:dna-why",
-    "pageId": "da-wu-ye",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "da-wu-ye"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved"
   }

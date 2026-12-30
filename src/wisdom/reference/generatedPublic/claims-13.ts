@@ -3,6 +3,125 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "golden-flower:chemistry-why",
+    "pageId": "golden-flower",
+    "sectionKey": "chemistry-why",
+    "label": "Why it changes the tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "菌花香",
+        "pinyin": "jūn huā xiāng",
+        "gloss": "fungal flower aroma"
+      },
+      {
+        "original": "茶多酚",
+        "pinyin": "chá duōfēn",
+        "gloss": "tea polyphenols"
+      }
+    ],
+    "rev": 1,
+    "scope": "Studies of Fu brick, not other flowered teas",
+    "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
+    "sourceIds": [
+      "hu-2024",
+      "ma-2026",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:definition",
+    "pageId": "golden-flower",
+    "sectionKey": "definition",
+    "label": "What golden flowers are",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "金花",
+        "pinyin": "jīn huā",
+        "gloss": "golden flower"
+      },
+      {
+        "original": "茯砖",
+        "pinyin": "fú zhuān",
+        "gloss": "Fu brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the specks are and which teas carry them",
+    "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
+    "sourceIds": [
+      "ge-2016",
+      "global-tea-hut-2015-12-p11"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:flowering",
+    "pageId": "golden-flower",
+    "sectionKey": "flowering",
+    "label": "How the flowering is raised",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "发花",
+        "pinyin": "fā huā",
+        "gloss": "raising the flowers"
+      }
+    ],
+    "rev": 1,
+    "scope": "Conditions for flowering",
+    "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
+    "sourceIds": [
+      "ge-2016",
+      "yan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "golden-flower:fungus-name",
+    "pageId": "golden-flower",
+    "sectionKey": "fungus-name",
+    "label": "The name of the fungus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "golden-flower"
+    },
+    "terms": [
+      {
+        "original": "冠突散囊菌",
+        "pinyin": "guāntū sǎnnáng jūn",
+        "gloss": "the golden flower fungus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taxonomy and strain variety",
+    "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
+    "sourceIds": [
+      "chen-2017",
+      "hu-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "golden-flower:notice",
     "pageId": "golden-flower",
     "sectionKey": "notice",
@@ -833,128 +952,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2018-06-p25",
       "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:regrown-trees",
-    "pageId": "guafengzhai",
-    "sectionKey": "regrown-trees",
-    "label": "Trees that look like bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Old tea in the Tea King Tree grounds",
-    "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:salt-walk-story",
-    "pageId": "guafengzhai",
-    "sectionKey": "salt-walk-story",
-    "label": "Three days for a sack of salt",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ma Xuewen’s own memories of the village.",
-    "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:tea-grounds",
-    "pageId": "guafengzhai",
-    "sectionKey": "tea-grounds",
-    "label": "One name, several forests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "Chá wáng shù",
-        "gloss": "Tea King Tree garden"
-      },
-      {
-        "original": "茶坪",
-        "pinyin": "Chápíng",
-        "gloss": "tea flat"
-      },
-      {
-        "original": "白沙河",
-        "pinyin": "Báishā hé",
-        "gloss": "white sand river"
-      }
-    ],
-    "rev": 1,
-    "scope": "The main tea grounds of the village",
-    "text": "No old tea grows at the village itself. Most of it comes from Tea King Tree, a forest ground nearly 20 km to the north west. Chaping, the tea flat, is about 18 km to the south, and Baisha River about 10 km to the south west, with several smaller grounds besides. They do not cost the same, and Baisha River has been the cheapest, so the village name alone leaves out something worth knowing: which forest the leaf came from.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2021-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "guafengzhai:where-it-is",
-    "pageId": "guafengzhai",
-    "sectionKey": "where-it-is",
-    "label": "A Yao village by the Laos border",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "guafengzhai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "刮风寨",
-        "pinyin": "Guāfēng zhài",
-        "gloss": "windy village"
-      },
-      {
-        "original": "瑶族",
-        "pinyin": "Yáo zú",
-        "gloss": "the Yao people"
-      },
-      {
-        "original": "曼撒",
-        "pinyin": "Mànsā",
-        "gloss": "Mansa, one of the old six mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village and where it sits",
-    "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17",
       "global-tea-hut-2021-06-p21"
     ],
     "reviewState": "approved"

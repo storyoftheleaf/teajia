@@ -212,6 +212,13 @@
       "open": "any"
     },
     {
+      "id": "ban-komaen",
+      "label": "Ban Komaen",
+      "kind": "tea_area",
+      "leaf": "sheng",
+      "parent": "phongsali"
+    },
+    {
       "id": "ban-tian-yao",
       "label": "Ban Tian Yao",
       "kind": "cultivar",
@@ -1786,6 +1793,13 @@
       "country": "laos"
     },
     {
+      "id": "phou-san",
+      "label": "Phou San",
+      "kind": "major_region",
+      "leaf": "sheng",
+      "country": "laos"
+    },
+    {
       "id": "pinghe-county-fujian",
       "label": "Pinghe",
       "kind": "tea_area",
@@ -2270,6 +2284,14 @@
       "cn": "高千穂",
       "leaf": "green",
       "growsIn": "miyazaki-prefecture"
+    },
+    {
+      "id": "tay-con-linh",
+      "label": "Tay Con Linh",
+      "kind": "tea_area",
+      "cn": "Tây Côn Lĩnh",
+      "leaf": "sheng",
+      "parent": "northern-vietnam-highlands"
     },
     {
       "id": "tea-heads",

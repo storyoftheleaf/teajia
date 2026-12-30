@@ -49140,6 +49140,87 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "wikipedia-mac-dang-dung-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Mạc Đăng Dung",
+        "url": "https://en.wikipedia.org/wiki/M%E1%BA%A1c_%C4%90%C4%83ng_Dung",
+        "published_date": "2026"
+      },
+      "original_title": "Mạc Đăng Dung",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3F73C1B2D82356EB3E986ED9",
+          "locator": {
+            "heading": "From bodyguard to emperor",
+            "section": "From bodyguard to emperor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f73c1b2d82356eb3e986ed974b8492438f47494e2deb7591f0b39e300af21df",
+          "uses": [
+            {
+              "page_id": "tay-con-linh",
+              "section_key": "mac-tea-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AB6FBD9FD4B8BF04A63F81A3",
+          "locator": {
+            "heading": "1527",
+            "section": "1527",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ab6fbd9fd4b8bf04a63f81a3ad1180790db666db1af29ee4be485f7b25aa65e6",
+          "uses": [
+            {
+              "page_id": "tay-con-linh",
+              "section_key": "mac-tea-legend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "wikipedia-xiangkhouang-2026",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Xiangkhouang province",
+        "url": "https://en.wikipedia.org/wiki/Xiangkhouang_province",
+        "published_date": "2026"
+      },
+      "original_title": "Xiangkhouang province",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9DCE880221E729B94A00AB37",
+          "locator": {
+            "heading": "The war",
+            "section": "The war",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9dce880221e729b94a00ab3730a9ef3a6d790164582906cbe8e11c8666a3ed13",
+          "uses": [
+            {
+              "page_id": "phou-san",
+              "section_key": "war-history"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [

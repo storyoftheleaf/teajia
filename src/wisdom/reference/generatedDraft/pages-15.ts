@@ -425,6 +425,43 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "tay-con-linh",
+    "slug": "tay-con-linh",
+    "kind": "tea_area",
+    "label": "Tay Con Linh",
+    "visibility": "public",
+    "nativeName": "Tây Côn Lĩnh",
+    "parentId": "northern-vietnam-highlands",
+    "leaf": "sheng",
+    "sourceIds": [
+      "wikipedia-mac-dang-dung-2026"
+    ],
+    "sections": [
+      {
+        "key": "mac-tea-legend",
+        "label": "The fisherman who followed a fish",
+        "sourceIds": [
+          "wikipedia-mac-dang-dung-2026"
+        ]
+      },
+      {
+        "key": "tree-001-story",
+        "label": "Tree number 001",
+        "sourceIds": []
+      },
+      {
+        "key": "where-it-is",
+        "label": "Where Tay Con Linh is",
+        "sourceIds": []
+      },
+      {
+        "key": "kept-over-the-fire",
+        "label": "The bamboo tube over the fire",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "tea-heads",
     "slug": "tea-heads",
     "kind": "tea_type",

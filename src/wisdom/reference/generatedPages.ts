@@ -1144,6 +1144,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ban-komaen",
+      "slug": "ban-komaen",
+      "kind": "tea_area",
+      "label": "Ban Komaen",
+      "parentId": "phongsali",
+      "leaf": "sheng",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "leaf-story",
+          "label": "Trees that may be older than the village",
+          "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-it-is",
+          "label": "Where Ban Komaen is",
+          "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
+          "sourceIds": []
+        },
+        {
+          "key": "phunoi-history",
+          "label": "The people who kept the border",
+          "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
+          "sourceIds": []
+        },
+        {
+          "key": "tea-cigar",
+          "label": "Tea in the shape of a cigar",
+          "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
+          "sourceIds": []
+        },
+        {
+          "key": "label-abroad",
+          "label": "What it is called once it leaves",
+          "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "ban-tian-yao",
       "slug": "ban-tian-yao",
       "kind": "cultivar",
@@ -11457,6 +11498,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "phou-san",
+      "slug": "phou-san",
+      "kind": "major_region",
+      "label": "Phou San",
+      "leaf": "sheng",
+      "sourceIds": [
+        "wikipedia-xiangkhouang-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Phou San is",
+          "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
+          "sourceIds": []
+        },
+        {
+          "key": "emperor-legend",
+          "label": "Three stories about an emperor",
+          "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+          "sourceIds": []
+        },
+        {
+          "key": "war-history",
+          "label": "What the old trees stood through",
+          "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+          "sourceIds": [
+            "wikipedia-xiangkhouang-2026"
+          ]
+        },
+        {
+          "key": "whole-trees",
+          "label": "When buyers wanted the whole tree",
+          "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "pinghe-county-fujian",
       "slug": "pinghe-county-fujian",
       "kind": "tea_area",
@@ -14639,6 +14718,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "relatives",
           "label": "A parent of Unkai",
           "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "tay-con-linh",
+      "slug": "tay-con-linh",
+      "kind": "tea_area",
+      "label": "Tay Con Linh",
+      "nativeName": "Tây Côn Lĩnh",
+      "parentId": "northern-vietnam-highlands",
+      "leaf": "sheng",
+      "sourceIds": [
+        "wikipedia-mac-dang-dung-2026"
+      ],
+      "sections": [
+        {
+          "key": "mac-tea-legend",
+          "label": "The fisherman who followed a fish",
+          "text": "The buds here are covered in white down, and the tea is called shan tuyet, snow mountain. It has an older name in stories, Mac tea.\n\nMac Dang Dung was a fisherman’s son from the coast. The story goes that he chased one great fish day after day, always about to catch it, until he had no idea where he was. One morning he woke under mountains he had never seen. At a small stall by the river an old man gave him fresh tea, made from leaves carried down from the top of Tay Con Linh. He drank three bowls and his strength came back.\n\nThe fisherman’s son became a palace guard, and in 1527 he had two kings of the old line killed and took the throne. The Mac family say that when he lay dying he asked for two things beside him: his great long-handled blade, and a big cup of that tea.\n\nIn another telling he was a hunter lost in the forest, and there was no fish.",
+          "sourceIds": [
+            "wikipedia-mac-dang-dung-2026"
+          ]
+        },
+        {
+          "key": "tree-001-story",
+          "label": "Tree number 001",
+          "text": "Hoang Sung Keng’s family are Dao, and they are the ninth generation on the same hillside at Nam Pien, in Hoang Su Phi. Beside their house stood a tea tree said to be more than 600 years old.\n\nIn spring a priest came and spoke to it. He knew the words by heart, and they took more than an hour. A chicken was offered at the roots, and afterwards everyone ate and drank together.\n\nIn 2019 the tree was named a heritage tree of Vietnam and given a stone plaque with the number 001. People came from far away to see it. Then its leaves wilted, and the branches died one after another. When the newspaper Thanh Nien went there in 2026, the plaque was in perfect condition and the tree was dead.\n\nNobody has settled why. Some blame the feet of all those visitors, and some the earth and cement laid over its roots.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-it-is",
+          "label": "Where Tay Con Linh is",
+          "text": "Tay Con Linh is the highest mountain in the north-east of Vietnam, a little over 2,400 metres, close to the border with Yunnan. Hoang Su Phi lies on its western side and Vi Xuyen on its eastern. Both were in Ha Giang province, which became part of Tuyen Quang in 2025. For the La Chi, one of the peoples who live around it, the mountain is sacred.",
+          "sourceIds": []
+        },
+        {
+          "key": "kept-over-the-fire",
+          "label": "The bamboo tube over the fire",
+          "text": "Families in Hoang Su Phi used to make mostly yellow tea. Some of it they sold. The rest went into a length of bamboo that hung over the kitchen fire, and they took from it as they needed. In Tung San, up on the mountain, Dao and Co Lao families have a teapot made from old bamboo too.",
           "sourceIds": []
         }
       ]
@@ -23569,6 +23688,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
     },
     {
+      "sourceId": "wikipedia-mac-dang-dung-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Mạc Đăng Dung",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/M%E1%BA%A1c_%C4%90%C4%83ng_Dung"
+    },
+    {
       "sourceId": "wikipedia-maghrebi-mint-tea",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -23774,6 +23902,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Wuzhou"
+    },
+    {
+      "sourceId": "wikipedia-xiangkhouang-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Xiangkhouang province",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Xiangkhouang_province"
     },
     {
       "sourceId": "wikipedia-zh-an-tea",
