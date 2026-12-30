@@ -78,7 +78,9 @@ const FactStatement: React.FC<{
   detail?: React.ReactNode;
 }> = ({ fact, detail }) => {
   const cited = linkedCitations(fact);
-  const { story, readMore } = useFoldedStory(fact.text, fact.label, mentions().pieces.get(fact.id));
+  // A preview's draft words differ from the published ones the pieces were cut from: they stay plain.
+  const pieces = mentions().pieces.get(fact.id);
+  const { story, readMore } = useFoldedStory(fact.text, fact.label, pieces?.map(piece => piece.text).join('') === fact.text ? pieces : undefined);
   const anchor = /^[a-z0-9-]+:([a-z0-9-]+)$/.exec(fact.id)?.[1];
   const row = useRef<HTMLLIElement>(null);
   const { hash } = useLocation();

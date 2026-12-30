@@ -32,6 +32,7 @@ describe('how the Wisdom pages speak of each other', () => {
     expect(cut('A lord named Dao Zhengyan crossed the Taiwan Strait to Pu’er Prefecture.')).toEqual([]);
     expect(cut('West Lake Longjing is a green tea.')).toEqual(['longjing', 'green']);
     expect(cut("Fujian's Rou Gui Xiang")).toEqual(['fujian', 'rou-gui-xiang']);
+    expect(cut('Fo shou is a citron, and Longjing 43 a clone.')).toEqual(['long-jing-43']);
   });
 
   it('has a page behind every name that opens the search, told in two places or more', async () => {

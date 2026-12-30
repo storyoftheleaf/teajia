@@ -4,31 +4,16 @@
  * go, is worked out from the pages themselves in wisdom/reference/mentions.ts. A page the
  * owner has hidden stays a plain word.
  */
-import React, { useEffect, useState } from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../../lib/api';
 import type { Piece } from '../../wisdom/reference/mentions';
 import { QUIET_LINK } from './frame';
-import { hiddenFrom } from './publicIndexVisibility';
-
-type IsHidden = ReturnType<typeof hiddenFrom>;
-const NONE_HIDDEN: IsHidden = () => false;
-let asked: Promise<IsHidden> | null = null;
-
-/** The pages the owner has hidden, asked once for every sentence on the site. A page that cannot be checked guards itself. */
-function useHidden(): IsHidden {
-  const [isHidden, setHidden] = useState<IsHidden>(() => NONE_HIDDEN);
-  useEffect(() => {
-    let live = true;
-    asked ??= api.publicWisdom.states().then(data => hiddenFrom(data.states), () => { asked = null; return NONE_HIDDEN; });
-    void asked.then(found => { if (live) setHidden(() => found); });
-    return () => { live = false; };
-  }, []);
-  return isHidden;
-}
+import { hiddenFrom, usePublicWisdomVisibility } from './publicIndexVisibility';
 
 export const NamedText: React.FC<{ pieces: readonly Piece[] }> = ({ pieces }) => {
-  const isHidden = useHidden();
+  // A page that cannot be checked guards itself.
+  const { states } = usePublicWisdomVisibility();
+  const isHidden = useMemo(() => hiddenFrom(states), [states]);
   return (
     <>
       {pieces.map(({ text, to }, index) => (to && !isHidden({ href: to.href, at: to.id })

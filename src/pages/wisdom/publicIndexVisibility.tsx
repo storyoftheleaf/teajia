@@ -65,6 +65,10 @@ export function buildWisdomCollectionData<T extends WisdomEntry>({
 
 type VisibilityStatus = 'loading' | 'ready' | 'error';
 
+let asking: ReturnType<typeof api.publicWisdom.states> | null = null;
+/** One request for everything that asks while it is on its way, such as every sentence on a page. */
+const askStates = () => (asking ??= api.publicWisdom.states().finally(() => { asking = null; }));
+
 export function usePublicWisdomVisibility() {
   const [request, setRequest] = useState<{ status: VisibilityStatus; states: PublicWisdomNodeState[]; retry: number }>(() =>
     typeof window === 'undefined'
@@ -76,7 +80,7 @@ export function usePublicWisdomVisibility() {
     if (typeof window === 'undefined') return;
     let active = true;
     setRequest(current => ({ ...current, status: 'loading', states: [] }));
-    api.publicWisdom.states().then(
+    askStates().then(
       data => {
         if (active) setRequest(current => ({ ...current, status: 'ready', states: data.states }));
       },
