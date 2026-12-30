@@ -188,8 +188,8 @@ for (const size of SIZES) {
       await expect(page.getByRole('heading', { name: 'Session playlist' })).toBeVisible();
       await expect(page.getByRole('link', { name: 'Listen to the session playlist' }))
         .toHaveAttribute('href', 'https://music.sandbox.test/first-table');
-      // Each tea the shop sells carries the shop's Save plate and Taste (Keep folded into Save, 2026-12-07).
-      await expect(teas.getByRole('button', { name: `Save ${WHITE}` })).toBeVisible();
+      // Each tea the shop sells offers Keep and Taste.
+      await expect(teas.getByRole('button', { name: `Keep ${WHITE}`, exact: true })).toBeVisible();
       await expect(teas.getByRole('button', { name: 'Taste' }).first()).toBeVisible();
 
       await assertNoOverflow(page);
@@ -199,12 +199,23 @@ for (const size of SIZES) {
       seen.assertClean();
     });
 
-    test('3. a guest saves a tea from the thank-you with the shop\'s Save plate', async ({ page }) => {
+    test('3. a guest keeps a tea from the thank-you and finds it again in the shop', async ({ page }) => {
       const seen = watch(page);
       await page.goto(`/after-sit#${MEI_LINK}`);
       await expect(page.getByRole('heading', { level: 1, name: SESSION_TITLE })).toBeVisible();
-      await teaRow(page, WHITE).getByRole('button', { name: `Save ${WHITE}` }).click();
-      await expect(teaRow(page, WHITE).getByRole('button', { name: `Unsave ${WHITE}` })).toHaveAttribute('aria-pressed', 'true');
+      await teaRow(page, WHITE).getByRole('button', { name: `Keep ${WHITE}`, exact: true }).click();
+      await expect(teaRow(page, WHITE).getByRole('button', { name: `Stop keeping ${WHITE}`, exact: true })).toHaveAttribute('aria-pressed', 'true');
+      await page.reload();
+      await expect(teaRow(page, WHITE).getByRole('button', { name: `Stop keeping ${WHITE}`, exact: true })).toHaveAttribute('aria-pressed', 'true');
+      // The offline fixtures use bali for the default shop's public slug.
+      await page.route('**/api/s/teajia-bali', route => {
+        const url = new URL(route.request().url());
+        url.pathname = '/api/s/bali';
+        return route.fallback({ url: url.href });
+      });
+      await page.goto('/shop');
+      await page.getByRole('tab', { name: 'Kept', exact: true }).click();
+      await expect(page.getByText(WHITE, { exact: true })).toBeVisible();
       await assertNoOverflow(page);
       seen.assertClean();
     });
