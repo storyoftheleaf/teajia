@@ -5,6 +5,159 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "china-national-tea-corporation",
+    "slug": "china-national-tea-corporation",
+    "kind": "producer",
+    "label": "China National Tea Corporation",
+    "visibility": "public",
+    "nativeName": "中国茶叶公司",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23",
+      "global-tea-hut-2018-12-p43",
+      "thepaper-red-eight-zhong-2021",
+      "wikipedia-zh-chinatea-2026"
+    ],
+    "sections": [
+      {
+        "key": "what-it-is",
+        "label": "What the company is",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2017-11-p19",
+          "wikipedia-zh-chinatea-2026"
+        ]
+      },
+      {
+        "key": "zhong-cha-mark",
+        "label": "The eight zhong mark",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "wikipedia-zh-chinatea-2026"
+        ]
+      },
+      {
+        "key": "logo-contest-story",
+        "label": "A prize for the best drawing",
+        "sourceIds": [
+          "thepaper-red-eight-zhong-2021"
+        ]
+      },
+      {
+        "key": "many-factories",
+        "label": "Many factories, one mark",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2017-11-p23"
+        ]
+      },
+      {
+        "key": "seal-names-why",
+        "label": "Why the old cakes have colour names",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p29",
+          "global-tea-hut-2018-12-p43"
+        ]
+      },
+      {
+        "key": "today",
+        "label": "Where the company stands now",
+        "sourceIds": [
+          "wikipedia-zh-chinatea-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chuanhong",
+    "slug": "chuanhong",
+    "kind": "tea_type",
+    "label": "Sichuan red (Chuan Hong)",
+    "visibility": "public",
+    "nativeName": "川红",
+    "parentId": "red",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "sohu-chuanhong-2023",
+      "sohu-chuanhong-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sichuan red is",
+        "sourceIds": [
+          "sohu-chuanhong-2025"
+        ]
+      },
+      {
+        "key": "debt-story",
+        "label": "Tea to pay a debt",
+        "sourceIds": [
+          "sohu-chuanhong-2023",
+          "sohu-chuanhong-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cui-yu",
+    "slug": "cui-yu",
+    "kind": "cultivar",
+    "label": "Cui Yu (TTES 13)",
+    "visibility": "public",
+    "nativeName": "翠玉",
+    "growsIn": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p3",
+      "global-tea-hut-2016-09-p29",
+      "hu-tea-germplasm-2014",
+      "wikipedia-wu-zhenduo"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Cui Yu is",
+        "sourceIds": [
+          "global-tea-hut-2014-08-p3",
+          "wikipedia-wu-zhenduo"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "Half sister to Jin Xuan",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2014-08-p3",
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2014-08-p3"
+        ]
+      }
+    ]
+  },
+  {
     "id": "da-hong-pao",
     "slug": "da-hong-pao",
     "kind": "cultivar",
@@ -783,204 +936,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "A hundred and eight days",
         "sourceIds": [
           "peoples-digest-fei-xiaotong-2012"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dian-hong",
-    "slug": "dian-hong",
-    "kind": "tea_type",
-    "label": "Dian Hong (Yunnan red)",
-    "visibility": "public",
-    "nativeName": "滇红",
-    "parentId": "red",
-    "madeIn": [
-      "lincang"
-    ],
-    "sourceIds": [
-      "black-tea-assamica-processing-metabolomics-2024",
-      "global-tea-hut-2017-02-p3",
-      "global-tea-hut-2017-08-p21",
-      "paper-dian-hong-war-2020",
-      "zhwiki-dianhong"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Dian Hong is",
-        "sourceIds": []
-      },
-      {
-        "key": "large-leaf",
-        "label": "Why the large leaf matters",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "The tea that was meant to buy guns",
-        "sourceIds": [
-          "paper-dian-hong-war-2020"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "The first batch to London",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p21",
-          "zhwiki-dianhong"
-        ]
-      },
-      {
-        "key": "definition-tcm",
-        "label": "Yang to pu'er's yin",
-        "sourceIds": [
-          "global-tea-hut-2017-02-p3"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How Dian Hong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What the leaf does while it is made",
-        "sourceIds": [
-          "black-tea-assamica-processing-metabolomics-2024"
-        ]
-      },
-      {
-        "key": "old-tree-and-sun-dried",
-        "label": "Old-tree and sun-dried red",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Dian Hong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "dong-ding",
-    "slug": "dong-ding",
-    "kind": "tea_type",
-    "label": "Dong Ding",
-    "visibility": "public",
-    "nativeName": "冻顶",
-    "parentId": "oolong",
-    "madeIn": [
-      "lugu"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "dongding-aroma-2023",
-      "global-tea-hut-2016-01-p11",
-      "global-tea-hut-2016-09-p49",
-      "global-tea-hut-2022-12-p23",
-      "roast-volatiles-2023",
-      "wikipedia-zh-dongding"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A hill's oolong",
-        "sourceIds": [
-          "global-tea-hut-2022-12-p23",
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "Frozen peak, or just the top",
-        "sourceIds": [
-          "global-tea-hut-2022-12-p23",
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "rolling",
-        "label": "Cloth rolling arrives from Anxi",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p49",
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "competition-history",
-        "label": "The contest that set the taste",
-        "sourceIds": [
-          "global-tea-hut-2016-01-p11",
-          "global-tea-hut-2022-12-p23"
-        ]
-      },
-      {
-        "key": "roast-why",
-        "label": "What the roast adds",
-        "sourceIds": [
-          "dongding-aroma-2023",
-          "roast-volatiles-2023"
-        ]
-      },
-      {
-        "key": "after-quake",
-        "label": "A honeyed offshoot",
-        "sourceIds": [
-          "wikipedia-zh-dongding"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "global-tea-hut-2016-01-p11",
-          "wikipedia-zh-dongding"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "dong-fang-hong",
-    "slug": "dong-fang-hong",
-    "kind": "cultivar",
-    "label": "Dong Fang Hong",
-    "visibility": "public",
-    "nativeName": "东方红",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast",
-      "liu-isotope-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The Song tree with a modern name",
-        "sourceIds": [
-          "liu-isotope-2025"
-        ]
-      },
-      {
-        "key": "tree",
-        "label": "What became of the tree",
-        "sourceIds": []
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]

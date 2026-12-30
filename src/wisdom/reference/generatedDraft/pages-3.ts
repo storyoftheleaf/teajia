@@ -5,6 +5,116 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "ben-shan",
+    "slug": "ben-shan",
+    "kind": "cultivar",
+    "label": "Ben Shan",
+    "visibility": "public",
+    "nativeName": "本山",
+    "growsIn": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023",
+      "hu-oolong-spectra-2022",
+      "wang-snp-pedigree-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Ben Shan, the close relative",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "guo-tieguanyin-benshan-2019",
+          "hu-oolong-spectra-2022"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "A child of Tie Guan Yin",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What 45 letters can and cannot say",
+        "sourceIds": [
+          "wang-snp-pedigree-2022"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How to tell the two bushes apart",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p4",
+          "guo-tieguanyin-benshan-2019"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "What it is made into",
+        "sourceIds": [
+          "guo-tieguanyin-benshan-2019",
+          "hong-benshan-2023"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "guo-tieguanyin-benshan-2019",
+          "hong-benshan-2023"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "benifuki",
+    "slug": "benifuki",
+    "kind": "cultivar",
+    "label": "Benifuki",
+    "visibility": "public",
+    "nativeName": "べにふうき",
+    "growsIn": "kagoshima-prefecture",
+    "leaf": "red",
+    "sourceIds": [
+      "benifuki-catechins-2019",
+      "seimei-genome-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Benifuki is",
+        "sourceIds": [
+          "benifuki-catechins-2019"
+        ]
+      },
+      {
+        "key": "red-tea-history",
+        "label": "A red tea that began with a trip to India",
+        "sourceIds": []
+      },
+      {
+        "key": "catechins-why",
+        "label": "The methylated catechins",
+        "sourceIds": [
+          "benifuki-catechins-2019"
+        ]
+      },
+      {
+        "key": "family",
+        "label": "Where it sits among Japanese plants",
+        "sourceIds": [
+          "seimei-genome-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "benihikari",
     "slug": "benihikari",
     "kind": "cultivar",
@@ -812,159 +922,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Not Chin Hsin",
         "sourceIds": [
           "global-tea-hut-2014-08-p7"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "china-national-tea-corporation",
-    "slug": "china-national-tea-corporation",
-    "kind": "producer",
-    "label": "China National Tea Corporation",
-    "visibility": "public",
-    "nativeName": "中国茶叶公司",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "global-tea-hut-2018-12-p43",
-      "thepaper-red-eight-zhong-2021",
-      "wikipedia-zh-chinatea-2026"
-    ],
-    "sections": [
-      {
-        "key": "what-it-is",
-        "label": "What the company is",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2017-11-p19",
-          "wikipedia-zh-chinatea-2026"
-        ]
-      },
-      {
-        "key": "zhong-cha-mark",
-        "label": "The eight zhong mark",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "wikipedia-zh-chinatea-2026"
-        ]
-      },
-      {
-        "key": "logo-contest-story",
-        "label": "A prize for the best drawing",
-        "sourceIds": [
-          "thepaper-red-eight-zhong-2021"
-        ]
-      },
-      {
-        "key": "many-factories",
-        "label": "Many factories, one mark",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2017-11-p23"
-        ]
-      },
-      {
-        "key": "seal-names-why",
-        "label": "Why the old cakes have colour names",
-        "sourceIds": [
-          "global-tea-hut-2014-09-p29",
-          "global-tea-hut-2018-12-p43"
-        ]
-      },
-      {
-        "key": "today",
-        "label": "Where the company stands now",
-        "sourceIds": [
-          "wikipedia-zh-chinatea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "chuanhong",
-    "slug": "chuanhong",
-    "kind": "tea_type",
-    "label": "Sichuan red (Chuan Hong)",
-    "visibility": "public",
-    "nativeName": "川红",
-    "parentId": "red",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "sohu-chuanhong-2023",
-      "sohu-chuanhong-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Sichuan red is",
-        "sourceIds": [
-          "sohu-chuanhong-2025"
-        ]
-      },
-      {
-        "key": "debt-story",
-        "label": "Tea to pay a debt",
-        "sourceIds": [
-          "sohu-chuanhong-2023",
-          "sohu-chuanhong-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "cui-yu",
-    "slug": "cui-yu",
-    "kind": "cultivar",
-    "label": "Cui Yu (TTES 13)",
-    "visibility": "public",
-    "nativeName": "翠玉",
-    "growsIn": "taiwan",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2014-08-p3",
-      "global-tea-hut-2016-09-p29",
-      "hu-tea-germplasm-2014",
-      "wikipedia-wu-zhenduo"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Cui Yu is",
-        "sourceIds": [
-          "global-tea-hut-2014-08-p3",
-          "wikipedia-wu-zhenduo"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "Half sister to Jin Xuan",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "The bush",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2014-08-p3",
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "global-tea-hut-2014-08-p3"
         ]
       }
     ]

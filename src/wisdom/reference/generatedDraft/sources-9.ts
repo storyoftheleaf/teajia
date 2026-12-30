@@ -5,6 +5,150 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-nilgiri-tea",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nilgiri tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nilgiri_tea"
+  },
+  {
+    "sourceId": "wikipedia-nilgiris-district",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nilgiris district",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nilgiris_district"
+  },
+  {
+    "sourceId": "wikipedia-nuwara-eliya",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Nuwara Eliya",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Nuwara_Eliya"
+  },
+  {
+    "sourceId": "wikipedia-puer",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Pu%27er_tea"
+  },
+  {
+    "sourceId": "wikipedia-qilan",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Qilan tea",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Qilan_tea"
+  },
+  {
+    "sourceId": "wikipedia-qing-xin",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Qing Xin oolong (Chinese Wikipedia)",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E9%9D%92%E5%BF%83%E7%83%8F%E9%BE%8D"
+  },
+  {
+    "sourceId": "wikipedia-santikhiri",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Santikhiri",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Santikhiri"
+  },
+  {
+    "sourceId": "wikipedia-sencha-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sencha",
+    "author": "Wikipedia contributors",
+    "publishedDate": "2026-12",
+    "url": "https://en.wikipedia.org/wiki/Sencha"
+  },
+  {
+    "sourceId": "wikipedia-sencha-shincha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sencha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Sencha"
+  },
+  {
+    "sourceId": "wikipedia-singpho",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Jingpo people",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Singpho_people"
+  },
+  {
+    "sourceId": "wikipedia-son-la",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Sơn La province",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/S%C6%A1n_La_province"
+  },
+  {
+    "sourceId": "wikipedia-taiping-houkui-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiping houkui",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Taiping_houkui"
+  },
+  {
+    "sourceId": "wikipedia-taiping-houkui-zh",
+    "publisher": "Wikipedia (Chinese)",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Taiping Houkui",
+    "author": "",
+    "publishedDate": "2026-12",
+    "url": "https://zh.wikipedia.org/wiki/%E5%A4%AA%E5%B9%B3%E7%8C%B4%E9%AD%81"
+  },
+  {
+    "sourceId": "wikipedia-tamaryokucha",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tamaryokucha",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tamaryokucha"
+  },
+  {
+    "sourceId": "wikipedia-tawngpeng",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tawngpeng State",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tawngpeng_State"
+  },
+  {
+    "sourceId": "wikipedia-tea-sri-lanka",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Tea production in Sri Lanka",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Tea_production_in_Sri_Lanka"
+  },
+  {
     "sourceId": "wikipedia-tencha-en",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -759,149 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Xia M",
     "publishedDate": "2026-07",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330534/"
-  },
-  {
-    "sourceId": "xia-taste-2026",
-    "publisher": "Foods",
-    "publisherRoleLabel": "Original research",
-    "title": "Non-volatile metabolic reprogramming and sensory evolution of Anhua Qianliang tea during long-term storage",
-    "author": "Xia M",
-    "publishedDate": "2026-07",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13361243/"
-  },
-  {
-    "sourceId": "xiang-2022",
-    "publisher": "Frontiers in Microbiology",
-    "publisherRoleLabel": "Original research",
-    "title": "Microbial Succession and Interactions During the Manufacture of Fu Brick Tea",
-    "author": "Xiang et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
-  },
-  {
-    "sourceId": "xiangcun-zhu-xuelan-2026",
-    "publisher": "China Rural Revitalization, carried by NetEase",
-    "publisherRoleLabel": "Profile",
-    "title": "Zhu Xuelan, the tea basket girl of Shanping",
-    "author": "",
-    "publishedDate": "2026-08-09",
-    "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
-  },
-  {
-    "sourceId": "xiao-2021",
-    "publisher": "Frontiers in Nutrition",
-    "publisherRoleLabel": "Original research",
-    "title": "Flavor characteristics of Ganpu tea formed during the sun-drying processing",
-    "author": "Xiao S",
-    "publishedDate": "2021",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8044837/"
-  },
-  {
-    "sourceId": "xiao-2022",
-    "publisher": "Current Research in Food Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Discrimination and characterization of the volatile profiles of five Fu brick teas from different manufacturing regions",
-    "author": "Xiao et al.",
-    "publishedDate": "2022",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9576573"
-  },
-  {
-    "sourceId": "xie-2018",
-    "publisher": "Molecules",
-    "publisherRoleLabel": "Original research",
-    "title": "Antioxidant and cytoprotective effects of Tibetan tea and its phenolic components",
-    "author": "Xie H",
-    "publishedDate": "2018-01",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6017439/"
-  },
-  {
-    "sourceId": "xihu-longjing-origin-metabolites-2026",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Non-volatile metabolomic differentiation of geographical origin and quality grade in pre-Qingming Xihu Longjing green tea",
-    "author": "Wang Xing-Cai and others",
-    "publishedDate": "2026",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651642/"
-  },
-  {
-    "sourceId": "xinhua-huangdu-2023",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News feature",
-    "title": "Tea for sharing: Huangdu village in Anji and the hills of the west",
-    "author": "",
-    "publishedDate": "2023-02-25",
-    "url": "https://www.news.cn/politics/2023-02/25/c_1129397388.htm"
-  },
-  {
-    "sourceId": "xinhua-jingyang-fu-2023",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News report",
-    "title": "Jingyang Fu tea, a scent along the Silk Road",
-    "author": "",
-    "publishedDate": "2023-02-28",
-    "url": "https://www.news.cn/food/20230228/9f19e066999f4ee1a3f888670cb99489/c.html"
-  },
-  {
-    "sourceId": "xinhua-jingyang-history-2011",
-    "publisher": "Xinhua, carried on a Sina blog",
-    "publisherRoleLabel": "History feature",
-    "title": "Jingyang Fu brick, witness to the merchants of Shaanxi",
-    "author": "",
-    "publishedDate": "2011-08-03",
-    "url": "https://blog.sina.com.cn/s/blog_66257c350100wlo9.html"
-  },
-  {
-    "sourceId": "xinhua-keemun-2023",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News report",
-    "title": "Keemun, the red tea known around the world",
-    "author": "",
-    "publishedDate": "2023-04-13",
-    "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
-  },
-  {
-    "sourceId": "xinhua-palace-tea-2021",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News report",
-    "title": "The tree-shaped roll of tea the Jiaqing emperor laid by",
-    "author": "",
-    "publishedDate": "2021-11-02",
-    "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm"
-  },
-  {
-    "sourceId": "xinhua-tianquan-porters-2019",
-    "publisher": "Xinhua, on Sina",
-    "publisherRoleLabel": "News report",
-    "title": "The porters of Tianquan",
-    "author": "",
-    "publishedDate": "2019-05-17",
-    "url": "https://k.sina.cn/article_2810373291_a782e4ab020014qg4.html"
-  },
-  {
-    "sourceId": "xinhua-yingde-red-2023",
-    "publisher": "Xinhua, carried by Phoenix News",
-    "publisherRoleLabel": "News report",
-    "title": "Yingde red tea",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://news.ifeng.com/c/8PyOnHInepD"
-  },
-  {
-    "sourceId": "xinhua-zhongcha-75-2024",
-    "publisher": "Xinhua",
-    "publisherRoleLabel": "News agency",
-    "title": "Seventy-five years of China Tea",
-    "author": "",
-    "publishedDate": "2024-11-23",
-    "url": "https://www.news.cn/food/20241122/442141267d1b47ec841360afdd9e3bf5/c.html"
-  },
-  {
-    "sourceId": "xinyang-compare-2026",
-    "publisher": "Journal of the Science of Food and Agriculture",
-    "publisherRoleLabel": "Original research",
-    "title": "Distinct sensory quality of Xinyang Maojian against five premium green teas",
-    "author": "Peng L. et al.",
-    "publishedDate": "2026",
-    "url": "https://europepmc.org/article/MED/42995392"
   }
 ];

@@ -5,6 +5,253 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "mushroom-tuo",
+    "slug": "mushroom-tuo",
+    "kind": "leaf_grade",
+    "label": "Mushroom tuo (jincha)",
+    "visibility": "public",
+    "nativeName": "紧茶",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2020-05-p5",
+      "wang-xin-panchen-2016",
+      "wikipedia-puer",
+      "wikipedia-zh-puer"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A tuo with a stem",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer",
+          "wikipedia-zh-puer"
+        ]
+      },
+      {
+        "key": "panchen-story",
+        "label": "The Panchen Lama's tea",
+        "sourceIds": [
+          "wang-xin-panchen-2016"
+        ]
+      },
+      {
+        "key": "tibet",
+        "label": "Made for Tibet",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2020-05-p5"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "muzha",
+    "slug": "muzha",
+    "kind": "tea_area",
+    "label": "Muzha",
+    "visibility": "public",
+    "nativeName": "木柵",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "wikipedia-zh-zhang-naimiao"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Muzha is",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Tieguanyin came to Muzha",
+        "sourceIds": []
+      },
+      {
+        "key": "grandson-story",
+        "label": "The grandfather and the grandson",
+        "sourceIds": [
+          "wikipedia-zh-zhang-naimiao"
+        ]
+      },
+      {
+        "key": "known-for",
+        "label": "The tea Muzha is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "visiting",
+        "label": "Visiting the tea hills",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Muzha on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "muzha-tie-guan-yin",
+    "slug": "muzha-tie-guan-yin",
+    "kind": "tea_type",
+    "label": "Muzha Tie Guan Yin",
+    "visibility": "public",
+    "nativeName": "木柵鐵觀音",
+    "parentId": "oolong",
+    "madeIn": [
+      "muzha"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "ncmb-muzha-zhengcong",
+      "taiwan-tea-news-tieguanyin-2025",
+      "wikipedia-zh-taiwan-tieguanyin"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The dark one",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "ncmb-muzha-zhengcong"
+        ]
+      },
+      {
+        "key": "twelve-bushes-story",
+        "label": "Twelve bushes in the rock",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "taiwan-tea-news-tieguanyin-2025",
+          "wikipedia-zh-taiwan-tieguanyin"
+        ]
+      },
+      {
+        "key": "mayor-story",
+        "label": "The mayor opens the hills",
+        "sourceIds": [
+          "taiwan-tea-news-tieguanyin-2025"
+        ]
+      },
+      {
+        "key": "what-is-left",
+        "label": "What is in the packet",
+        "sourceIds": [
+          "ncmb-muzha-1997",
+          "wikipedia-zh-taiwan-tieguanyin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "myanmar",
+    "slug": "myanmar",
+    "kind": "major_region",
+    "label": "Myanmar",
+    "visibility": "public",
+    "nativeName": "မြန်မာ",
+    "leaf": "green",
+    "sourceIds": [
+      "myanmar-tea-shops-2024",
+      "wikipedia-lahpet-2026"
+    ],
+    "sections": [
+      {
+        "key": "lahpet-story",
+        "label": "The country that eats its tea",
+        "sourceIds": [
+          "myanmar-tea-shops-2024",
+          "wikipedia-lahpet-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "naka",
+    "slug": "naka",
+    "kind": "tea_area",
+    "label": "Naka",
+    "visibility": "public",
+    "nativeName": "那卡",
+    "parentId": "menghai-county",
+    "leaf": "sheng",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A Lahu village on Mengsong",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04"
+        ]
+      },
+      {
+        "key": "mengsong-mountain",
+        "label": "Mengsong, and which Mengsong",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15",
+          "wang-xishuangbanna-metabolomics-2026"
+        ]
+      },
+      {
+        "key": "trees",
+        "label": "Small leaves on rocky ground",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Bamboo tubes and tribute",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "school-story",
+        "label": "Six hours to school, with tea to trade",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15"
+        ]
+      },
+      {
+        "key": "against-neighbours",
+        "label": "The fragrant one",
+        "sourceIds": [
+          "global-tea-hut-2018-03-p04",
+          "global-tea-hut-2018-03-p15",
+          "global-tea-hut-2018-03-p45"
+        ]
+      },
+      {
+        "key": "seed-why",
+        "label": "Why no two trees match",
+        "sourceIds": [
+          "assamica-ancient-trees-plant-diversity-2024",
+          "global-tea-hut-2018-03-p04"
+        ]
+      }
+    ]
+  },
+  {
     "id": "nangang-district-taipei",
     "slug": "nangang-district-taipei",
     "kind": "tea_area",
@@ -727,254 +974,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice-aged",
         "label": "What people often notice in aged oolong",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "organic",
-    "slug": "organic",
-    "kind": "leaf_grade",
-    "label": "Organic",
-    "visibility": "public",
-    "nativeName": "有机",
-    "classOf": "any",
-    "leaf": "green",
-    "sourceIds": [
-      "dajianshan-organic-2025",
-      "global-tea-hut-2018-09-p17",
-      "global-tea-hut-2018-09-p61",
-      "li-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the word promises",
-        "sourceIds": [
-          "dajianshan-organic-2025"
-        ]
-      },
-      {
-        "key": "conversion",
-        "label": "The waiting years",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "global-tea-hut-2018-09-p61"
-        ]
-      },
-      {
-        "key": "testing-why",
-        "label": "What a test can and cannot show",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p17",
-          "li-2026"
-        ]
-      },
-      {
-        "key": "neighbour-words",
-        "label": "Ecological and old tree are other words",
-        "sourceIds": [
-          "global-tea-hut-2018-09-p61"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oriental-beauty",
-    "slug": "oriental-beauty",
-    "kind": "tea_type",
-    "label": "Oriental Beauty",
-    "visibility": "public",
-    "nativeName": "东方美人",
-    "parentId": "oolong",
-    "madeIn": [
-      "hsinchu"
-    ],
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cho-2007",
-      "global-tea-hut-2012-06-p1",
-      "mei-2017",
-      "qin-2015",
-      "scott-2020",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Oriental Beauty is",
-        "sourceIds": [
-          "cho-2007",
-          "wikipedia-dongfang-meiren-2026",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How it is made",
-        "sourceIds": [
-          "global-tea-hut-2012-06-p1",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "leafhopper-why",
-        "label": "Why a bite makes it smell of honey",
-        "sourceIds": [
-          "cho-2007",
-          "mei-2017",
-          "scott-2020"
-        ]
-      },
-      {
-        "key": "leafhopper-name",
-        "label": "One insect under three names",
-        "sourceIds": [
-          "cho-2007",
-          "qin-2015"
-        ]
-      },
-      {
-        "key": "beauty-history",
-        "label": "The queen in the name",
-        "sourceIds": [
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "wikipedia-dongfang-meiren-2026",
-          "wikipedia-zh-oriental-beauty-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "osmanthus-scented",
-    "slug": "osmanthus-scented",
-    "kind": "leaf_grade",
-    "label": "Osmanthus scented tea",
-    "visibility": "public",
-    "nativeName": "桂花茶",
-    "classOf": "any",
-    "leaf": "oolong",
-    "sourceIds": [
-      "beta-ionone-2021",
-      "global-tea-hut-2017-04-p21",
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024",
-      "osmanthus-moisture-2026",
-      "wikipedia-zh-huacha"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Flowers lending their scent",
-        "sourceIds": [
-          "osmanthus-longjing-2024",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Scenting, yin zhi",
-        "sourceIds": [
-          "osmanthus-black-2026",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Ming recipe",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p21",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "living-flower-why",
-        "label": "The flower is still working",
-        "sourceIds": [
-          "osmanthus-moisture-2026"
-        ]
-      },
-      {
-        "key": "natural-why",
-        "label": "Osmanthus smell without osmanthus",
-        "sourceIds": [
-          "beta-ionone-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "osmanthus-black-2026",
-          "osmanthus-longjing-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pasha",
-    "slug": "pasha",
-    "kind": "tea_area",
-    "label": "Pasha",
-    "visibility": "public",
-    "nativeName": "帕沙",
-    "parentId": "menghai-county",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p41",
-      "sina-pasha-visit-2011",
-      "sohu-pasha-2019",
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Pasha is",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p17",
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "A high, misty mountain",
-        "sourceIds": [
-          "wang-xishuangbanna-metabolomics-2026"
-        ]
-      },
-      {
-        "key": "gardens-and-people",
-        "label": "Hani gardens around the villages",
-        "sourceIds": []
-      },
-      {
-        "key": "tied-branches-story",
-        "label": "They tied the branches down",
-        "sourceIds": [
-          "sina-pasha-visit-2011",
-          "sohu-pasha-2019"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "The quieter neighbour",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p41"
-        ]
-      },
-      {
-        "key": "height-why",
-        "label": "Why the high sample smelled more of flowers",
-        "sourceIds": [
-          "wang-xishuangbanna-metabolomics-2026"
-        ]
       }
     ]
   }

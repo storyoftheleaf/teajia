@@ -5,6 +5,842 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "kaihua-longding:general-story",
+    "pageId": "kaihua-longding",
+    "sectionKey": "general-story",
+    "label": "Tea from a camp on the mountain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "kaihua",
+        "quzhou",
+        "zhejiang"
+      ],
+      "name_any": [
+        "longding",
+        "kaihua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "劉伯溫",
+        "pinyin": "liú bówēn",
+        "gloss": "Liu Bowen"
+      },
+      {
+        "original": "明處士茶園",
+        "pinyin": "míng chǔshì cháyuán",
+        "gloss": "the tea garden of a Ming gentleman who never took office"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
+    "sourceIds": [
+      "paper-longding-2024",
+      "sohu-longding-craft-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1362, the story goes, Zhu Yuanzhang was still fighting for the throne. His adviser Liu Bowen took part of the army over the mountains into Kaihua, in the west of Zhejiang, and made camp on Dalong. The men were worn out. The old farmers up there gave them tea of their own. Liu Bowen sent some on to Zhu Yuanzhang as a present.\n\nHe became the first Ming emperor, and they say that he never forgot it.\n\nThat’s a legend. But the county’s own books do say that in 1631 it sent the court four jin of bud tea, about two kilos. And in a tea garden in the county a stone tablet came out of the ground with a dragon carved on it and five characters: the tea garden of a Ming gentleman who never took office. Nobody knows who it was.\n\nThe county went on sending tea every year until the last emperor was gone.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B92FEABB89D7CE520E614439",
+          "EVIDENCE-D0CDD1C447D0C56798216DDB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kamairicha:definition",
+    "pageId": "kamairicha",
+    "sectionKey": "definition",
+    "label": "Japanese green tea from a hot pan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan",
+        "kagoshima prefecture"
+      ],
+      "name_any": [
+        "kamairi",
+        "kamairicha",
+        "ureshino",
+        "pan fired",
+        "pan-fired"
+      ]
+    },
+    "terms": [
+      {
+        "original": "釜炒り茶",
+        "pinyin": "kamairicha",
+        "gloss": "tea fired in a pan"
+      },
+      {
+        "original": "玉緑茶",
+        "pinyin": "tamaryokucha",
+        "gloss": "curled green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
+    "sourceIds": [
+      "sina-japanese-tea-places",
+      "wikipedia-tamaryokucha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Nearly all Japanese green tea is steamed. This one is tossed in a hot iron pan, the way it’s done in China. It’s milder than most Japanese green tea, and the leaves curl up instead of lying straight like needles.\n\nIt’s made in Kyushu, the big island in the south, in places like Ureshino and Takachiho. Chinese settlers planted tea at Ureshino about five hundred years ago, and the pan came some time after them. If you see the name tamaryokucha or guricha, that means the curled leaf. It can be fired in a pan or steamed.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-5FA58B3E8591BBBED922FE17",
+          "EVIDENCE-08459A58F58A4875D2A8DE89"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kamairicha:oura-story",
+    "pageId": "kamairicha",
+    "sectionKey": "oura-story",
+    "label": "The oil seller’s daughter",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan",
+        "kagoshima prefecture"
+      ],
+      "name_any": [
+        "kamairi",
+        "kamairicha",
+        "ureshino",
+        "pan fired",
+        "pan-fired"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大浦慶",
+        "pinyin": "ōura kei",
+        "gloss": "Oura Kei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
+    "sourceIds": [
+      "sohu-oura-kei-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "One of the first people to sell Japanese tea to the English was a woman from Kyushu.\n\nOura Kei came from a rich family of oil merchants in Nagasaki. When she was fifteen a fire took nearly everything they had. Someone told her that the English and the Americans were mad about tea.\n\nIn those days a Japanese person who left the country could be punished for it. At twenty she hid on a merchant ship and got to Shanghai. She learned about tea there, slipped back into Japan and began to sell it to the English. Soon she was rich again. She gave a lot of it away to young men who wanted to bring down the shogun. One of them was later prime minister, twice.\n\nIn 1871 a man she knew asked her to sign for him in a tobacco deal. There was no tobacco. He got ten years in jail, and she had to pay the English buyer. It ruined her a second time.\n\nPeople didn’t forget her, though. When Ulysses S. Grant came through Nagasaki in 1879, after he had been president, there was a dinner on his ship. She was the only Japanese woman invited. Five years later the government gave her an award, with twenty yen. She died a week after it came.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-257A21C7E21375A317E23ABA",
+          "EVIDENCE-7A13A9BC1DE4BDF86F1F0BA4",
+          "EVIDENCE-DAE3A1547754521AE8166E95"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:chloroplast-why",
+    "pageId": "kanayamidori",
+    "sectionKey": "chloroplast-why",
+    "label": "A test of which parent gives what",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Maternal inheritance of chloroplast DNA",
+    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Maternal inheritance of chloroplast DNA",
+        "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read: six cultivars, 61 progeny; seven maternities in the 2021 text",
+        "evidenceIds": [
+          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
+          "EVIDENCE-D2FE9FA1421C19B6D2388C55"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:definition",
+    "pageId": "kanayamidori",
+    "sectionKey": "definition",
+    "label": "What Kanayamidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "かなやみどり",
+        "pinyin": "Kanayamidori",
+        "gloss": "Kanaya green"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and season",
+    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, breeding, parents and season",
+        "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the study table; 1970 and cold resistance in the 1971 journal abstract",
+        "evidenceIds": [
+          "EVIDENCE-931E2B0721D188E937BEA9E9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:offspring",
+    "pageId": "kanayamidori",
+    "sectionKey": "offspring",
+    "label": "What it passed on",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "はるみどり",
+        "pinyin": "Harumidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Kanayamidori",
+    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars descended from Kanayamidori",
+        "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both biparental results named in the study text; Koshun cross also in its breeding abstract",
+        "evidenceIds": [
+          "EVIDENCE-85FF15FD617825F2FA63240D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kang-brick:definition",
+    "pageId": "kang-brick",
+    "sectionKey": "definition",
+    "label": "What a Kang brick is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "康砖",
+        "pinyin": "kang zhuan",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hong tai",
+        "gloss": "reddish stem, literally red moss"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named brick within Sichuan border tea.",
+    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+    "sourceIds": [
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named brick within Sichuan border tea.",
+        "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three sources opened; leaf and stem balance agrees with the live Sichuan page and the standards table",
+        "evidenceIds": [
+          "EVIDENCE-BBF6B31F3A1D9FD22692228C",
+          "EVIDENCE-DE04DC045DF97EA931BACDD3",
+          "EVIDENCE-243683B0C2FF0D9A5FA53495"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kang-brick:old-leaf-why",
+    "pageId": "kang-brick",
+    "sectionKey": "old-leaf-why",
+    "label": "What old leaf stores",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "边销茶",
+        "pinyin": "bianxiao cha",
+        "gloss": "border-sale tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
+    "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
+    "sourceIds": [
+      "cao-1998"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fluorine in border bricks from old leaf, sampled in the 1990s in Hunan and Sichuan, not Kang brick alone.",
+        "text": "Choosing mature leaf decides more than the look of a brick. A tea plant draws fluorine from the soil and stores it in its leaves, and the longer a leaf lives the more it gathers. A 1998 study measured this in two kinds of brick: pu'er brick tea from Yunnan, made from tender leaf, and border brick tea from Hunan and Sichuan, made from old, tough leaf. Water-soluble fluorine averaged 77 milligrams per kilogram in the first and 441 in the second, almost six times as much. The authors put the difference down to the age of the leaf. They sampled border bricks as a group, so the figure is not one for the Kang brick alone.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: PubMed abstract read; both numbers and the ratio are in it; health sentences removed",
+        "evidenceIds": [
+          "EVIDENCE-8EB842E5C11D882957C0899A",
+          "EVIDENCE-F7CA3EA2BEEC64506EFFB73B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:common-impressions",
+    "pageId": "keemun",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Classic Keemun",
+    "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Classic Keemun",
+        "text": "People often notice a scent of orchid, honey and fruit, sometimes a little pine or smoke, a cocoa or malt depth, a smooth sweet cup with gentle grip, and a bright red liquor.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:definition",
+    "pageId": "keemun",
+    "sectionKey": "definition",
+    "label": "What Keemun is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "祁门红茶",
+        "pinyin": "Qimen hongcha",
+        "gloss": "Qimen red tea"
+      },
+      {
+        "original": "工夫红茶",
+        "pinyin": "gongfu hongcha",
+        "gloss": "red tea made with skill and labour"
+      }
+    ],
+    "rev": 1,
+    "scope": "The type and its names",
+    "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
+    "sourceIds": [
+      "wiki-keemun-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The type and its names",
+        "text": "Keemun is the red tea of Qimen county in southern Anhui, in its classic form a gongfu red tea: whole young leaf rolled into thin, tight, dark strips and then sorted with great patience. Gongfu here means skill and labour, not the small pot way of making tea, and the older English trade word congou comes from it. The English spelling Keemun is an old rendering of Qimen. The same craft is practised in neighbouring counties, and newer shapes now sit beside the classic one.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Name cited; gongfu and congou also in Global Tea Hut",
+        "evidenceIds": [
+          "EVIDENCE-3CCFD682CF187E02D39CFB27"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:history",
+    "pageId": "keemun",
+    "sectionKey": "history",
+    "label": "The two men behind Keemun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "池州",
+        "pinyin": "Chizhou",
+        "gloss": "a neighbouring city of southern Anhui"
+      },
+      {
+        "original": "胡元龙",
+        "pinyin": "hú yuánlóng",
+        "gloss": "Hu Yuanlong"
+      },
+      {
+        "original": "余干臣",
+        "pinyin": "yú gānchén",
+        "gloss": "Yu Ganchen"
+      }
+    ],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p37",
+      "netease-keemun-origins",
+      "wiki-qihong-zh",
+      "xinhua-keemun-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Founding dispute and export history",
+        "text": "The red tea dates from the Guangxu reign, around 1875, but even the home is argued: some Chinese accounts give it to Qimen, and others to neighbouring Chizhou. What followed is clearer. It went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama exposition of 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dispute, tonnage and award read in the sources",
+        "evidenceIds": [
+          "EVIDENCE-E68C0CFC16B87B8621EDCA36",
+          "EVIDENCE-074C6A1535CAA15E42A3D9D9"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-E68C0CFC16B87B8621EDCA36",
+          "EVIDENCE-074C6A1535CAA15E42A3D9D9",
+          "EVIDENCE-E1F3AE0E8DEA92474A0D853F",
+          "EVIDENCE-37AAF03A3168C8123DEB5F27"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:leaf",
+    "pageId": "keemun",
+    "sectionKey": "leaf",
+    "label": "Many mountains and little sun",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
+    "sourceIds": [
+      "xinhua-keemun-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-893BB53AC35240851CBA0E92"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:making",
+    "pageId": "keemun",
+    "sectionKey": "making",
+    "label": "Why it is called gongfu",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "精制",
+        "pinyin": "jingzhi",
+        "gloss": "refining, the sorting and finishing"
+      },
+      {
+        "original": "毛茶",
+        "pinyin": "maocha",
+        "gloss": "rough tea before finishing"
+      }
+    ],
+    "rev": 1,
+    "scope": "Classic gongfu Keemun",
+    "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Classic gongfu Keemun",
+        "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Refinement as the difference is cited and was read",
+        "evidenceIds": [
+          "EVIDENCE-416D2CA50A4D5A6AC56D1F2C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:shapes",
+    "pageId": "keemun",
+    "sectionKey": "shapes",
+    "label": "Congou, Hao Ya and the newer shapes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毫芽",
+        "pinyin": "hao ya",
+        "gloss": "fine downy bud"
+      },
+      {
+        "original": "香螺",
+        "pinyin": "xiang luo",
+        "gloss": "fragrant snail"
+      },
+      {
+        "original": "金针",
+        "pinyin": "jin zhen",
+        "gloss": "golden needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Grades and styles sold as Keemun",
+    "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Grades and styles sold as Keemun",
+        "text": "The classic strip is graded by number and name, with Hao Ya, fine bud Keemun, near the top and often split into A and B for export. Over the last three decades makers added three styles that do without the long finishing: Mao Feng, a slightly curled whole shoot, Xiang Luo, rolled into snails, and Jin Zhen, shaped into golden needles. All are Keemun by place and leaf, but they do not taste or look like the old export tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three newer types cited; grades also on the English page",
+        "evidenceIds": [
+          "EVIDENCE-1EE6C01B9D2616C6FDDF0A53"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "keemun:shapes-why",
+    "pageId": "keemun",
+    "sectionKey": "shapes-why",
+    "label": "Same leaf, different scent",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "keemun",
+        "qimen",
+        "qihong",
+        "hong",
+        "congou"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Four Keemun styles from one study",
+    "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
+    "sourceIds": [
+      "xu-keemun-processing-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Four Keemun styles from one study",
+        "text": "A 2023 study compared the four shapes, made from a bud and one leaf of the Zhuye Zhong bush with the same withering, rolling and oxidation, so that the difference lay mainly in shaping and finishing. The classic Congou gave the most volatile compounds in the cup, then the snail, the needle and Mao Feng. Geraniol, the rose note, hardly moved the overall picture, while beta ionone, a violet scent that comes from the leaf's orange pigments, changed sharply. It was strongest in the Congou, and the authors suspect that the long hot shaping of the snail and the needle drives some of it off.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Full text read; order of totals and beta ionone findings confirmed",
+        "evidenceIds": [
+          "EVIDENCE-0B8F63D18F9B1C2ABEEE82B9",
+          "EVIDENCE-8A8EF8D52DF166C90C0CB094",
+          "EVIDENCE-C0582F7FDB673B4A66F05CFE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kirari-31:definition",
+    "pageId": "kirari-31",
+    "sectionKey": "definition",
+    "label": "What Kirari 31 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kirari-31"
+    },
+    "terms": [
+      {
+        "original": "きらり31",
+        "pinyin": "Kirari 31",
+        "gloss": "cultivar name; kirari suggests a glint"
+      },
+      {
+        "original": "さきみどり",
+        "pinyin": "Sakimidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Breeding, season, use and weakness",
+        "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Breeders 2015 abstract read in search, two specialist pages agree",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The number comes from its trial number, Miyazaki 31, and the breeders also read the 31 as plenty of sun.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "kirari-31:family",
     "pageId": "kirari-31",
     "sectionKey": "family",
@@ -102,873 +938,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study table and Kyoto Prefecture papers agree on Uji selection",
         "evidenceIds": [
           "EVIDENCE-E30D3FBFFBD66C09D7B0185B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "komakage:kyoto-list-history",
-    "pageId": "komakage",
-    "sectionKey": "kyoto-list-history",
-    "label": "On the Kyoto list of 1954",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 1954 recommended list and what followed",
-    "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The 1954 recommended list and what followed",
-        "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: List and present tencha plants stated in several Kyoto Prefecture papers, seen in search",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "komakage:name-history",
-    "pageId": "komakage",
-    "sectionKey": "name-history",
-    "label": "Tea seeds in a horse’s hoofprints",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "明恵",
-        "pinyin": "Myoe",
-        "gloss": "the monk"
-      },
-      {
-        "original": "駒の蹄影",
-        "pinyin": "Koma no Ashikage",
-        "gloss": "the marks of the horse’s feet"
-      },
-      {
-        "original": "栂尾",
-        "pinyin": "Toganoo",
-        "gloss": "hills northwest of Kyoto"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Komakage was picked out of the seed-grown tea by Hirano Jinnojo, and the name is said to come from the garden it was taken from, the one nearest a stone in Uji that remembers an old story. The name has also been read as small shoots and shade.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-coin-tea:definition",
-    "pageId": "korean-coin-tea",
-    "sectionKey": "definition",
-    "label": "Tea you can string like coins",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "korea",
-        "south korea"
-      ],
-      "name_any": [
-        "doncha",
-        "cheongtaejeon",
-        "tteokcha",
-        "coin tea",
-        "ddokcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "靑苔錢",
-        "pinyin": "cheongtaejeon",
-        "gloss": "green moss coin"
-      },
-      {
-        "original": "錢茶",
-        "pinyin": "jeoncha",
-        "gloss": "money tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27",
-      "wikipedia-korean-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4E7C5D1CF91D0517DAD5FA3F",
-          "EVIDENCE-A574E0D0447DEE442471A756"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-coin-tea:wages-story",
-    "pageId": "korean-coin-tea",
-    "sectionKey": "wages-story",
-    "label": "Three months’ pay for a parcel of tea",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "korea",
-        "south korea"
-      ],
-      "name_any": [
-        "doncha",
-        "cheongtaejeon",
-        "tteokcha",
-        "coin tea",
-        "ddokcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "崔致遠",
-        "pinyin": "choe chiwon",
-        "gloss": "Choe Chiwon"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "More than a thousand years ago all tea in Korea came in cakes, and the best came from China.\n\nChoe Chiwon was a Korean who had been in China for many years. He worked in the office of a general in Yangzhou. One day a ship from home came in. He hadn’t seen his parents for eighteen years, and it was a long time since there had been anybody to carry a letter.\n\nHe wanted to send them tea and medicine, and he had no money. So he wrote to the general about his next three months’ pay. It’s a very elegant letter, and we still have it.",
-    "sourceIds": [
-      "liu-mingshan-korea-tea-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "More than a thousand years ago all tea in Korea came in cakes, and the best came from China.\n\nChoe Chiwon was a Korean who had been in China for many years. He worked in the office of a general in Yangzhou. One day a ship from home came in. He hadn’t seen his parents for eighteen years, and it was a long time since there had been anybody to carry a letter.\n\nHe wanted to send them tea and medicine, and he had no money. So he wrote to the general about his next three months’ pay. It’s a very elegant letter, and we still have it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4215172E73AFB0AA8E39F88B",
-          "EVIDENCE-383C38DF1EF9BEA0E94160D2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:definition",
-    "pageId": "korean-green-tea",
-    "sectionKey": "definition",
-    "label": "What Korean green tea is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-32AD3FB6F4E8A307B1193F30"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:forgotten",
-    "pageId": "korean-green-tea",
-    "sectionKey": "forgotten",
-    "label": "A tea a king did not know",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
-    "sourceIds": [
-      "wikipedia-korean-tea",
-      "wikipedia-korean-tea-ceremony"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-C642C951512A599EBAFB49F9",
-          "EVIDENCE-D93C9206CC91767B6310F0AB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:history",
-    "pageId": "korean-green-tea",
-    "sectionKey": "history",
-    "label": "The man who begged for tea in a poem",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-    "sourceIds": [
-      "wikipedia-cho-ui",
-      "wikipedia-chong-yagyong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-2346A02F7718E502EC4A9AFA",
-          "EVIDENCE-F79DDA9ADA2A249A9A50D822"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:cherry-leaf",
-    "pageId": "koshun",
-    "sectionKey": "cherry-leaf",
-    "label": "A trace of cherry leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "静7132",
-        "pinyin": "Shizu-7132",
-        "gloss": "trial number; the first character stands for Shizuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "Coumarin in Koshun",
-    "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Coumarin in Koshun",
-        "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; Koushun named and levels compared",
-        "evidenceIds": [
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:definition",
-    "pageId": "koshun",
-    "sectionKey": "definition",
-    "label": "What Koshun is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "かなやみどり",
-        "pinyin": "Kanayamidori",
-        "gloss": "Kanaya green"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.\n\nThe name is the fragrance of Suruga. The first character is scent, and the second comes from Suruga, the old name for the middle of Shizuoka.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding, growth and use",
-        "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1999 breeding abstract gives the 1970 cross, yield, cold and anthracnose; parents in the study",
-        "evidenceIds": [
-          "EVIDENCE-85FF15FD617825F2FA63240D"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.\n\nThe name is the fragrance of Suruga. The first character is scent, and the second comes from Suruga, the old name for the middle of Shizuoka.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-85FF15FD617825F2FA63240D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:notice",
-    "pageId": "koshun",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common tasting notes",
-    "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common tasting notes",
-        "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three places agree on a strong floral aroma",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:parentage-why",
-    "pageId": "koshun",
-    "sectionKey": "parentage-why",
-    "label": "A pedigree that passed the test",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "DNA confirmation of both parents and the mother",
-    "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA confirmation of both parents and the mother",
-        "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; Koushun named among biparental and maternal confirmations",
-        "evidenceIds": [
-          "EVIDENCE-ED2CA724DC227FAE214DBA43"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kukicha:definition",
-    "pageId": "kukicha",
-    "sectionKey": "definition",
-    "label": "The tea made of stems",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "kukicha",
-        "bocha",
-        "karigane",
-        "shiraore"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雁ヶ音",
-        "pinyin": "karigane",
-        "gloss": "stems from gyokuro"
-      },
-      {
-        "original": "棒茶",
-        "pinyin": "bōcha",
-        "gloss": "stick tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "When sencha, gyokuro or matcha is made, the stems are sorted out. Kukicha is those stems. It’s light, a little nutty and a little creamy. The stems from gyokuro have a name of their own, karigane. In Kyushu they’re called shiraore.\n\nAnother name for stem tea is bōcha, stick tea. In Kaga, on the west coast, people roast it until it’s brown.",
-    "sourceIds": [
-      "wikipedia-kukicha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "When sencha, gyokuro or matcha is made, the stems are sorted out. Kukicha is those stems. It’s light, a little nutty and a little creamy. The stems from gyokuro have a name of their own, karigane. In Kyushu they’re called shiraore.\n\nAnother name for stem tea is bōcha, stick tea. In Kaga, on the west coast, people roast it until it’s brown.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-962F08B94FB3E0F68B8D8756",
-          "EVIDENCE-E81B5B8FBCBB569250FDFED7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kukicha:emperor-story",
-    "pageId": "kukicha",
-    "sectionKey": "emperor-story",
-    "label": "Stems for the emperor",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "kukicha",
-        "bocha",
-        "karigane",
-        "shiraore"
-      ]
-    },
-    "terms": [
-      {
-        "original": "加賀棒茶",
-        "pinyin": "kaga bōcha",
-        "gloss": "Kaga stick tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Kukicha is made of tea stems, and in the town of Kaga roasted stems were always the cheap tea, the one you drank every day.\n\nIn 1983 Emperor Hirohito was coming to that part of Japan to plant trees. He was eighty-two, and he stayed away from strong drinks. The hotel asked a tea roaster in Kaga for the best roasted tea he could make.\n\nHe stayed with stems. But he took them from the first spring picking, all the way from Kagoshima, and worked out a new way of roasting just for them. The emperor liked it so much that he took some home to Tokyo.\n\nThe next year it went on sale. It was expensive for roasted stems, and for four years it sold badly. Then a magazine wrote about it, and in one month four hundred orders came in from all over Japan.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Kukicha is made of tea stems, and in the town of Kaga roasted stems were always the cheap tea, the one you drank every day.\n\nIn 1983 Emperor Hirohito was coming to that part of Japan to plant trees. He was eighty-two, and he stayed away from strong drinks. The hotel asked a tea roaster in Kaga for the best roasted tea he could make.\n\nHe stayed with stems. But he took them from the first spring picking, all the way from Kagoshima, and worked out a new way of roasting just for them. The emperor liked it so much that he took some home to Tokyo.\n\nThe next year it went on sale. It was expensive for roasted stems, and for four years it sold badly. Then a magazine wrote about it, and in one month four hundred orders came in from all over Japan.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:common-impressions",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:mother-story",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "mother-story",
-    "label": "The mother who bought the emperor's tea garden",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "匡志英",
-        "pinyin": "kuāng zhìyīng",
-        "gloss": "Kuang Zhiying"
-      },
-      {
-        "original": "李兴昌",
-        "pinyin": "lǐ xìngchāng",
-        "gloss": "Li Xingchang"
-      }
-    ],
-    "rev": 1,
-    "scope": "Li Xingchang’s own account of his mother.",
-    "text": "Kunlu's tea has a light, graceful scent and turns sweet after you swallow. It comes from tall old trees, with big leaves and small leaves growing side by side.\n\nIn 1987 Kuang Zhiying was about eighty. There was an old tea garden on Kunlu that the village collective had run for years, and she bought it for 800 yuan. Her family was against it.\n\nShe told her son, Li Xingchang, what it was. In the days of the emperors, officials sent people every spring to guard that garden. Nobody could pick there until the tribute tea was made. Then she taught him how the tribute tea was made, step by step, and told him to follow it exactly.\n\nTwenty years later, in April 2007, one of the palace's old tea balls came home to Pu'er. The Forbidden City had kept it for more than a century. Li Xingchang went to see it. The shape, the size and the weight were almost exactly what his mother had described.",
-    "sourceIds": [
-      "china-news-li-xingchang-2010"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Li Xingchang’s own account of his mother.",
-        "text": "Kunlu's tea has a light, graceful scent and turns sweet after you swallow. It comes from tall old trees, with big leaves and small leaves growing side by side.\n\nIn 1987 Kuang Zhiying was about eighty. There was an old tea garden on Kunlu that the village collective had run for years, and she bought it for 800 yuan. Her family was against it.\n\nShe told her son, Li Xingchang, what it was. In the days of the emperors, officials sent people every spring to guard that garden. Nobody could pick there until the tribute tea was made. Then she taught him how the tribute tea was made, step by step, and told him to follow it exactly.\n\nTwenty years later, in April 2007, one of the palace's old tea balls came home to Pu'er. The Forbidden City had kept it for more than a century. Li Xingchang went to see it. The shape, the size and the weight were almost exactly what his mother had described.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-F5A65A4F96E18014AFC7D66D",
-          "EVIDENCE-1F860E4D9B8DEAA46E0191BE",
-          "EVIDENCE-62F5DEEFD7D23AB49D915EB5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:trees",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "trees",
-    "label": "The trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "The trees are tall and mostly unpruned. Wild, transitional and planted types grow together, with large, medium and small leaves mixed. The trade knows the mountain for these old trees.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:tribute-history",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "tribute-history",
-    "label": "Tribute tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:where",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "where",
-    "label": "Where Kunlu Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "困鹿山",
-        "pinyin": "kùnlù shān",
-        "gloss": "Kunlu Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:chen-peiren-story",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "chen-peiren-story",
-    "label": "The man they left off the list",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "陈佩仁",
-        "pinyin": "chén pèirén",
-        "gloss": "Chen Peiren"
-      }
-    ],
-    "rev": 1,
-    "scope": "Told by a later factory where Chen worked, with a second account beside it.",
-    "text": "People who drink a lot of ripe pu'er talk about two old tastes, Menghai's and Kunming's. Kunming's first tonne was made by a man who wasn't allowed to go and learn how.\n\nChen Peiren grew up in his father's tea shop in Kunming. In the 1940s they noticed another shop selling a strange red tea that the city's Cantonese loved. It looked like tea that had been rained on. The Chens bought some, decided somebody had done it on purpose, and worked out how to make it themselves. But they had nobody to sell it to.\n\nIn 1956 the shop was folded into the state factory. The father went to the warehouse and the son to the tasting room.\n\nIn 1973 the province chose people to go to Guangdong and learn wet piling. The Kunming factory put Chen on its list. The company crossed him off, because his family had owned a shop and that made him a capitalist.\n\nSo he asked the factory for a tonne of old, coarse leaf that had gone damp in storage, and he did what he had done as a young man. It worked, and the tea was sold to Hong Kong. The people who had made the trip came home and failed several times, until they changed the warm water for cold.\n\nThe story of the list comes from a later Kunming factory where Chen was chief tea maker. A second account agrees that he went first, and that the group went to Guangdong because one man's tonne wasn't enough.",
-    "sourceIds": [
-      "sohu-chuncheng-factory-2024",
-      "sohu-kunming-ripe-tea-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Told by a later factory where Chen worked, with a second account beside it.",
-        "text": "People who drink a lot of ripe pu'er talk about two old tastes, Menghai's and Kunming's. Kunming's first tonne was made by a man who wasn't allowed to go and learn how.\n\nChen Peiren grew up in his father's tea shop in Kunming. In the 1940s they noticed another shop selling a strange red tea that the city's Cantonese loved. It looked like tea that had been rained on. The Chens bought some, decided somebody had done it on purpose, and worked out how to make it themselves. But they had nobody to sell it to.\n\nIn 1956 the shop was folded into the state factory. The father went to the warehouse and the son to the tasting room.\n\nIn 1973 the province chose people to go to Guangdong and learn wet piling. The Kunming factory put Chen on its list. The company crossed him off, because his family had owned a shop and that made him a capitalist.\n\nSo he asked the factory for a tonne of old, coarse leaf that had gone damp in storage, and he did what he had done as a young man. It worked, and the tea was sold to Hong Kong. The people who had made the trip came home and failed several times, until they changed the warm water for cold.\n\nThe story of the list comes from a later Kunming factory where Chen was chief tea maker. A second account agrees that he went first, and that the group went to Guangdong because one man's tonne wasn't enough.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-A9B4B367DA46E75647B07226",
-          "EVIDENCE-A8EAFEE06880B85DDB94AC3E",
-          "EVIDENCE-1BAF0A496EE87371B987FFB6",
-          "EVIDENCE-E2D8E9CFC77267359F61CB1B",
-          "EVIDENCE-EE9BC6A39FC66DBD2CD254DD"
         ]
       }
     ],

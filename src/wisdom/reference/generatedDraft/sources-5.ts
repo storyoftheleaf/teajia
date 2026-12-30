@@ -302,6 +302,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
   },
   {
+    "sourceId": "people-deang-and-tea-2018",
+    "publisher": "People’s Daily Overseas Edition",
+    "publisherRoleLabel": "Newspaper",
+    "title": "The De’ang and tea, by a De’ang writer",
+    "author": "",
+    "publishedDate": "2018-01-06",
+    "url": "https://paper.people.com.cn/rmrbhwb/html/2018-01/06/content_1828093.htm"
+  },
+  {
     "sourceId": "peoples-daily-an-cha-2019",
     "publisher": "People’s Daily Overseas Edition",
     "publisherRoleLabel": "History feature",
@@ -824,6 +833,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://blog.sina.com.cn/s/blog_1730c0e8c0102zgnv.html"
   },
   {
+    "sourceId": "sina-bangwai-picking-2019",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The Bangwai king tree is picked, 2019",
+    "author": "",
+    "publishedDate": "2019-03-28",
+    "url": "https://k.sina.cn/article_2653397301_9e27a13500100dz5x.html"
+  },
+  {
     "sourceId": "sina-bingdao-origins",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2020-05-18",
     "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
-  },
-  {
-    "sourceId": "sina-golden-needle-2013",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Where Golden Needle White Lotus came from",
-    "author": "",
-    "publishedDate": "2013-12-27",
-    "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
-  },
-  {
-    "sourceId": "sina-gu-hua-cha-2015",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "What grain flower tea is",
-    "author": "",
-    "publishedDate": "2015-10-18",
-    "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
   }
 ];

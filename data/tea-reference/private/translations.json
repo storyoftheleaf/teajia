@@ -4800,6 +4800,125 @@
               "section_key": "history"
             }
           ]
+        },
+        {
+          "evidence_id": "EVIDENCE-807B6AAA8328E4E024CB976F",
+          "locator": {
+            "heading": "Poppy Changed the Landscape of Tea",
+            "section": "Poppy Changed the Landscape of Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "807b6aaa8328e4e024cb976ff6a8828495c536bf7eb8da17c0e526462b77933d",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A4532C4B70261CB143295235",
+          "locator": {
+            "heading": "Third-Generation Tea Plantations",
+            "section": "Third-Generation Tea Plantations",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a4532c4b70261cb1432952350b3e2b041b15e3ca20690b27572a92bf4a2ddcc3",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C138D8C3C092C44D63D36801",
+          "locator": {
+            "heading": "Dehong",
+            "section": "Dehong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c138d8c3c092c44d63d3680173ae5b6cf3db3e44c2be1500eccd0129bf8b3456",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4A92EE4DE724C3AF414B4DC0",
+          "locator": {
+            "heading": "The border",
+            "section": "The border",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4a92ee4de724c3af414b4dc00d86fb564d09943fd4244f6e30e0b324600300d5",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6C857B6ABE2B4916D07EFA62",
+          "locator": {
+            "heading": "Wild tea in the mountains",
+            "section": "Wild tea in the mountains",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6c857b6abe2b4916d07efa621266dcc6bd3412c9580aea9e2e1ae9bf822d141f",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-ancestors-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C884A755C202E8828B3A1993",
+          "locator": {
+            "heading": "Famous Historical Teas",
+            "section": "Famous Historical Teas",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c884a755c202e8828b3a19935f595eff8850eb220b649c9cad211d3f7cb2af67",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "buried-sour-tea"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EE1B541D91611C341046FA15",
+          "locator": {
+            "heading": "Offering Free Tea",
+            "section": "Offering Free Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ee1b541d91611c341046fa15ac87213f2ad6bac08c51360e81fd31a066256230",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "roadside-tea"
+            }
+          ]
         }
       ]
     },
@@ -62632,6 +62751,1264 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "sohu-bangwai-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Bangwai, home of the tea king tree",
+        "url": "https://www.sohu.com/a/123045414_388929",
+        "published_date": "2016-12-30"
+      },
+      "original_title": "1700年茶王树的故乡：邦崴",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4395E55FA5D516C156EECDF1",
+          "locator": {
+            "heading": "Where it is",
+            "section": "Where it is",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4395e55fa5d516c156eecdf12ec7a5d292ed3b5d0c5d1a21d9a10865fb351ccc",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CBDC19B114031795D5FCED6D",
+          "locator": {
+            "heading": "The gardens",
+            "section": "The gardens",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "cbdc19b114031795d5fced6d08c13219040b3c6443e27eea74598732f619a0f0",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-21D6ADB67A3747444241BF7B",
+          "locator": {
+            "heading": "The height",
+            "section": "The height",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "21d6adb67a3747444241bf7bd5d63367dcb5dbe1174023718039dcbc66444f6e",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C108E1E10DB6746AB905B26E",
+          "locator": {
+            "heading": "In the cup",
+            "section": "In the cup",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c108e1e10db6746ab905b26e121ca17871d8aa5c69953c57779d8b197e43e34c",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3F4142897AF14DD7EA63ECEA",
+          "locator": {
+            "heading": "The meeting of 1992",
+            "section": "The meeting of 1992",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3f4142897af14dd7ea63eceacb67e83f3efb1b423dacb62018f09ffa01fdc4b8",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "between-wild-and-garden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-tea-king-trees-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "How Yunnan’s tea king trees were found",
+        "url": "https://m.sohu.com/a/501907918_121124792/",
+        "published_date": "2021-11-18"
+      },
+      "original_title": "云南茶王树发现史 ，你根本想不到的树龄秘密",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C72247463751ABCDDD628434",
+          "locator": {
+            "heading": "The trade meeting",
+            "section": "The trade meeting",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c72247463751abcddd6284347e8abebcea3f8f534df7569dcb9538e8d15b9a20",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3333014D430517E959B7DF2E",
+          "locator": {
+            "heading": "Zhao Yunhua",
+            "section": "Zhao Yunhua",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3333014d430517e959b7df2ee7e7e87125b39e190abf61f26bb6af21edce584a",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B8D67C7732AABC54FB33F2B7",
+          "locator": {
+            "heading": "Zhao Yunhua",
+            "section": "Zhao Yunhua",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b8d67c7732aabc54fb33f2b75443e8cfcd3480cefa028e05591f00a6e8cd4533",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2B37606981AC55DBD36F8DBF",
+          "locator": {
+            "heading": "The village rule",
+            "section": "The village rule",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2b37606981ac55dbd36f8dbf40d2b9c6c04223969f2e0df91e0f413b28e88bd0",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9A602C2A4BB4EC346135550A",
+          "locator": {
+            "heading": "The sale",
+            "section": "The sale",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9a602c2a4bb4ec346135550a7ba6d8a5e7703046b809c94f671a77ee0ad54a3e",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-CA508EE65331E364BC88B850",
+          "locator": {
+            "heading": "Wang Jiudi",
+            "section": "Wang Jiudi",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ca508ee65331e364bc88b850849769469e461ef914800c0ffe85ed90e814d21c",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "who-had-it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-tea-stamps-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Stamp collector",
+        "title": "The tea stamps of 8 April 1997",
+        "url": "https://blog.sina.com.cn/s/blog_c0ea7bf30102z55x.html",
+        "published_date": "2022-04-08"
+      },
+      "original_title": "新中国邮票发行史上的今天|4月8日《茶》特种邮票",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B84B2AD58D352B2C5C4CE671",
+          "locator": {
+            "heading": "The first stamp",
+            "section": "The first stamp",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b84b2ad58d352b2c5c4ce671f37aa1183010ec71528874efe220ddc03307632a",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "chop-down-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-old-tea-kings-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Spring City Evening News, on Sina Blog",
+        "publisher_role_label": "Newspaper",
+        "title": "The old tea kings of Yunnan",
+        "url": "https://blog.sina.com.cn/s/blog_48dbe8570102eb08.html",
+        "published_date": "2013-02-20"
+      },
+      "original_title": "归去来兮 古茶传奇",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EA3EC86C69303F33BC074724",
+          "locator": {
+            "heading": "The age",
+            "section": "The age",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ea3ec86c69303f33bc07472424cc30687d208ba37a8f1215aa27fd2ed9a15e9e",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "between-wild-and-garden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-bangwai-picking-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina News",
+        "publisher_role_label": "Tea writer",
+        "title": "The Bangwai king tree is picked, 2019",
+        "url": "https://k.sina.cn/article_2653397301_9e27a13500100dz5x.html",
+        "published_date": "2019-03-28"
+      },
+      "original_title": "2019邦崴千年茶王树今日开采，带你了解被低估的邦崴古树茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BBB517AAADB98867511B65C6",
+          "locator": {
+            "heading": "The picking",
+            "section": "The picking",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bbb517aaadb98867511b65c6be9015bd1569a3df79c950b217b57d53350d202f",
+          "uses": [
+            {
+              "page_id": "bangwai",
+              "section_key": "between-wild-and-garden"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-baiying-museum-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Lincang Today, on Sohu",
+        "publisher_role_label": "Local news",
+        "title": "Baiying Mountain, a museum of old tea",
+        "url": "https://www.sohu.com/a/734246937_121123807",
+        "published_date": "2023-11-06"
+      },
+      "original_title": "一山一味·临沧茶 | 云县白莺山：世界古茶博物馆",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E85AFDE20F3CDCB5CD517AC9",
+          "locator": {
+            "heading": "Where it is",
+            "section": "Where it is",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e85afde20f3cdcb5cd517ac9f4f30361bccfd7e12576e046c820c5a4216a4608",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F1467ECE89B3962EF60FEA52",
+          "locator": {
+            "heading": "The clouds",
+            "section": "The clouds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f1467ece89b3962ef60fea52c2af6c18707112149781f33da6ae41828c323c0f",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-52675161B00D6ACD97B2C1F8",
+          "locator": {
+            "heading": "The first tea",
+            "section": "The first tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "52675161b00d6acd97b2c1f882a5fb2e6c613ec66edb3b1053e4bcfb7967887a",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "twelve-kinds"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AB18BD76DF884E2736B789B9",
+          "locator": {
+            "heading": "The kinds",
+            "section": "The kinds",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ab18bd76df884e2736b789b9e335f36b021f125f2821f6693a12d59f98ce0c3a",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "twelve-kinds"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-87C53717D600DAFC00877CA4",
+          "locator": {
+            "heading": "The meeting of 2006",
+            "section": "The meeting of 2006",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "87c53717d600dafc00877ca455fe7ac0a09730561ec39e307ee046fe6235654e",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "twelve-kinds"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-baiying-character-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "What Baiying tea is like",
+        "url": "https://www.sohu.com/a/202159929_398249",
+        "published_date": "2017-11-03"
+      },
+      "original_title": "白莺山古树普洱茶的特点",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-DEF642C30D256C648D20AC3F",
+          "locator": {
+            "heading": "In the cup",
+            "section": "In the cup",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "def642c30d256c648d20ac3f52f3272aed24edd6557ec11cc4fd72ba0d34d2f8",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "bride-tree-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9098B4E78621E840E8378E08",
+          "locator": {
+            "heading": "The customs",
+            "section": "The customs",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9098b4e78621e840e8378e084847bc95ad7481d182be4bf9d681f82dea2fb81a",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "bride-tree-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FEB88BC647E4E9B1112F731A",
+          "locator": {
+            "heading": "The proposal",
+            "section": "The proposal",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "feb88bc647e4e9b1112f731a0e4daa8e97ecf6ac5cabe1680f50799b3f5a63b3",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "bride-tree-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-533DEBE2B6F2B88F3F9908FB",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "533debe2b6f2b88f3f9908fb2a9dfef7b9b2898854b95922895d79e79f6189b9",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "eagle-name-legend"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-baiying-village-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Travel guide",
+        "title": "Baiying Mountain village",
+        "url": "https://www.sohu.com/a/522379754_121123807",
+        "published_date": "2022-02-12"
+      },
+      "original_title": "乡村旅游之白莺山村",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-EA16A0A08486DC747D493EF5",
+          "locator": {
+            "heading": "The temple",
+            "section": "The temple",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ea16a0a08486dc747d493ef5360f2fc299d43da15ba44cbe522eaacdc1f2ace3",
+          "uses": [
+            {
+              "page_id": "baiying-mountain",
+              "section_key": "temple-tea"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-xiaohusai-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Why Xiaohusai is compared with Bingdao",
+        "url": "https://www.sohu.com/a/615044734_100297486",
+        "published_date": "2022-12-08"
+      },
+      "original_title": "小户赛普洱茶为何被誉为“赛冰岛”？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4EE62FB7496077C7C9B41D5D",
+          "locator": {
+            "heading": "The hamlets",
+            "section": "The hamlets",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4ee62fb7496077c7c9b41d5d474f438b720f27714d1f48916ee4c241361a2b87",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-95D8BE0F0B78E009E4815BD1",
+          "locator": {
+            "heading": "Who came first",
+            "section": "Who came first",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "95d8be0f0b78e009e4815bd15bebf7dd55c53070d6f1d21443ed937e4a72c0bc",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4830EE4DA5E48E887F794425",
+          "locator": {
+            "heading": "In the cup",
+            "section": "In the cup",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4830ee4da5e48e887f79442550684263f32172c97f5ba5db6820b8d1f198e960",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "rivers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1992F6FC70B55BCC7D6F3229",
+          "locator": {
+            "heading": "The streams",
+            "section": "The streams",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1992f6fc70b55bcc7d6f3229ea59ee98679e4a855f6108ddfc6b5e67d437b706",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "rivers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-188408F44B38042D78B78243",
+          "locator": {
+            "heading": "The rains",
+            "section": "The rains",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "188408f44b38042d78b78243a705bc703c83f3cc53cac4860ace2df42aa23d89",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "rivers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FD70993628DEF84D36B205A4",
+          "locator": {
+            "heading": "The village",
+            "section": "The village",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fd70993628def84d36b205a42b24779a230e7ac9814603ff361d03380f48a774",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "rivers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BEB686B243E3EF106B2D3312",
+          "locator": {
+            "heading": "The gardens",
+            "section": "The gardens",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "beb686b243e3ef106b2d3312ef4f29b974ce98e0947e6d05787deff97af28a7a",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "rivers-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C4284B5A06659CEBEFBCD040",
+          "locator": {
+            "heading": "Chen Zhongde",
+            "section": "Chen Zhongde",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c4284b5a06659cebefbcd040c7e480ecf1c4e2d819cc9a31b85517e761ca7ba1",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "han-arrive"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F6B5B15A16521DA044FCCDAD",
+          "locator": {
+            "heading": "Rice and liquor",
+            "section": "Rice and liquor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f6b5b15a16521da044fccdad5964a8e0cc7d5c897efe689f44f526003241e63e",
+          "uses": [
+            {
+              "page_id": "xiaohusai",
+              "section_key": "han-arrive"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-dongguo-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Dongguo, sweet after bitter",
+        "url": "https://www.sohu.com/a/578902662_120865726",
+        "published_date": "2022-08-22"
+      },
+      "original_title": "懂过古树茶，苦尽甘来的口感如何？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D889E6FAFEC78BAE0E5FFA98",
+          "locator": {
+            "heading": "Where it is",
+            "section": "Where it is",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d889e6fafec78bae0e5ffa98b0056e2e3f88353901848710f96942e01c07a1fd",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-692CB1FDABD40D2B83AD96EF",
+          "locator": {
+            "heading": "Molie",
+            "section": "Molie",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "692cb1fdabd40d2b83ad96ef20770453ce41ec2686e21ec4fdd79543f315cbf9",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D8D0034B3C6AF6DC1BF3FC6A",
+          "locator": {
+            "heading": "In the cup",
+            "section": "In the cup",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d8d0034b3c6af6dc1bf3fc6a539a8426bd7f2bac3c8b4d0d76378e581580bb5b",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "liquor-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-A2C99ECCE013628375FC029D",
+          "locator": {
+            "heading": "The least like Mengku",
+            "section": "The least like Mengku",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a2c99ecce013628375fc029d0844b5cf910969dbfd0aef5edfb04b22c9567275",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "liquor-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-B11DDF515314562445C99F60",
+          "locator": {
+            "heading": "The trade",
+            "section": "The trade",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b11ddf515314562445c99f601dd709381d44065c2e0f03541eea5bbd58bd54df",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "liquor-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-2010359B19828F2777A1C8FF",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2010359b19828f2777a1c8ffad96e10f4939bd3503919d05341987ef0025de56",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "liquor-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-dongguo-old-gardens-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Mengku’s tea places: Dongguo",
+        "url": "https://www.sohu.com/a/339889011_822855",
+        "published_date": "2019-09-09"
+      },
+      "original_title": "普洱茶从入门到精通（懂过篇）",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1AB762DCF62D3E5CC156E9E6",
+          "locator": {
+            "heading": "Before the 1800s",
+            "section": "Before the 1800s",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1ab762dcf62d3e5cc156e9e6b12b85cd2cd217ff40662b0be722f8c3bcab330f",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "liquor-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D8A322B7D489B45F51671A45",
+          "locator": {
+            "heading": "The Lahu families",
+            "section": "The Lahu families",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d8a322b7d489b45f51671a450e14a0c886577ef23058eb455ee5aa31988814ae",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "who-stayed"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D09E976C91996F8B1A0492DD",
+          "locator": {
+            "heading": "The inner hamlet",
+            "section": "The inner hamlet",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d09e976c91996f8b1a0492ddc2937dec7013757f88d42458b7ad41a7684350cf",
+          "uses": [
+            {
+              "page_id": "dongguo",
+              "section_key": "who-stayed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-huilong-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Yunnan television news, on Sohu",
+        "publisher_role_label": "Regional news",
+        "title": "Huilong tea of Lianghe",
+        "url": "https://www.sohu.com/a/246134606_248772",
+        "published_date": "2018-08-09"
+      },
+      "original_title": "干了这碗“千年文化”茶！梁河“回龙茶”了解一下",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1F47B4BBFA1ABA83ABA82388",
+          "locator": {
+            "heading": "The old trees",
+            "section": "The old trees",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1f47b4bbfa1aba83aba823880097b4fc90d272cd2212c24b936b06536148d397",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "where-it-is"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F6FDE595BBD1A82223326C7D",
+          "locator": {
+            "heading": "In the cup",
+            "section": "In the cup",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f6fde595bbd1a82223326c7d858d0598faa22e75538a0cdbd594852d39f1a475",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F50CE3B254C029E7F7E0030A",
+          "locator": {
+            "heading": "Sun Chaoqin",
+            "section": "Sun Chaoqin",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f50ce3b254c029e7f7e0030a6dd76046a6d5fb2a167b0bc854e9fd51287373fd",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DD25BAE033172D1149809859",
+          "locator": {
+            "heading": "Feng Weide",
+            "section": "Feng Weide",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dd25bae033172d1149809859cbcdc55fef3ab957a37662bc2e536daa297fbb14",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-06C3C691FA1A7A3EB7E4EC43",
+          "locator": {
+            "heading": "The notice",
+            "section": "The notice",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "06c3c691fa1a7a3eb7e4ec43819afff060ce90db5dd22c5dc27405f2ce03464d",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5CA96421B8C5182F2A0FD5F6",
+          "locator": {
+            "heading": "In 2017",
+            "section": "In 2017",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5ca96421b8c5182f2a0fd5f6e1d93405d37df8b9f8feaae1195a5cd0648239f8",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-lianghe-travel-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Minzu Times, on Sohu",
+        "publisher_role_label": "Regional newspaper",
+        "title": "A visit to Lianghe",
+        "url": "https://www.sohu.com/a/743144233_100121976",
+        "published_date": "2023-12-11"
+      },
+      "original_title": "梁河：游“葫芦丝之乡” 体验惬意的诗意生活",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-84C5A25BD0AD9221F67ADBEC",
+          "locator": {
+            "heading": "The county",
+            "section": "The county",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "84c5a25bd0ad9221f67adbec1ceef985ac193104ca803ae27f1c1ebbe01b7af1",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "where-it-is"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "thepaper-puchuan-tea-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "Local government",
+        "title": "Tea in Puchuan, Tengchong",
+        "url": "https://www.thepaper.cn/newsDetail_forward_7130137",
+        "published_date": "2020-04-23"
+      },
+      "original_title": "腾冲蒲川：把春天揉进茶里，把思念揉进心里",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BDBD3D5B007A74926ACA7FFB",
+          "locator": {
+            "heading": "The Feng family",
+            "section": "The Feng family",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bdbd3d5b007a74926aca7ffbef9d93bea74516986f997f0a372b85e42b046c27",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "poppy-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "thepaper-huilong-feast-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Dehong news, on The Paper",
+        "publisher_role_label": "Local news",
+        "title": "The Huilong tea feast",
+        "url": "https://www.thepaper.cn/newsDetail_forward_14291822",
+        "published_date": "2021-08-31"
+      },
+      "original_title": "茶叶还能做八大碗？不愧是德宏茶叶名寨！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B1E2A224A659811BA373F8A2",
+          "locator": {
+            "heading": "The chicken",
+            "section": "The chicken",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b1e2a224a659811ba373f8a259b6867dd9cc9438c7d429a89a99ac30be542c96",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "tea-feast"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0CDF317A7C8CE33EE37B4C75",
+          "locator": {
+            "heading": "The fried leaf",
+            "section": "The fried leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0cdf317a7c8ce33ee37b4c7592ee96b47b855b024d34cc1fddba711b34084877",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "tea-feast"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "zhwiki-dachang-township-2026",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Wikipedia",
+        "publisher_role_label": "Encyclopedia",
+        "title": "Dachang township",
+        "url": "https://zh.wikipedia.org/zh-hans/%E5%A4%A7%E5%8E%82%E4%B9%A1",
+        "published_date": "2026"
+      },
+      "original_title": "大厂乡",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4C603B65AC8E7A0083B4C400",
+          "locator": {
+            "heading": "Tea",
+            "section": "Tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4c603b65ac8e7a0083b4c400f0e97edace05493aa6c94edee3e10a0623a08b4f",
+          "uses": [
+            {
+              "page_id": "lianghe",
+              "section_key": "huilong-name-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "people-deang-and-tea-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Overseas Edition",
+        "publisher_role_label": "Newspaper",
+        "title": "The De’ang and tea, by a De’ang writer",
+        "url": "https://paper.people.com.cn/rmrbhwb/html/2018-01/06/content_1828093.htm",
+        "published_date": "2018-01-06"
+      },
+      "original_title": "德昂与茶（TA说民族）",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-A28EF7FFDF9BAAEA7CA8371C",
+          "locator": {
+            "heading": "The leaves",
+            "section": "The leaves",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "a28ef7ffdf9baaea7ca8371c7467dd519d010686728c29d94b011d31f767d3c7",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-ancestors-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-96DA8AA1776D498539E08689",
+          "locator": {
+            "heading": "The couple who stayed",
+            "section": "The couple who stayed",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "96da8aa1776d498539e08689884a2356c5b7aa37cf9e9ed7e776b4f1d0e1350f",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-ancestors-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-ACCD5032E47E2427956BAE74",
+          "locator": {
+            "heading": "The belt",
+            "section": "The belt",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "accd5032e47e2427956bae74f180cd55d533130badb175c1f99ce24802fc5662",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-ancestors-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-562440A0DF439FFCDE3FAAB3",
+          "locator": {
+            "heading": "The bracelet",
+            "section": "The bracelet",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "562440a0df439ffcde3faab316ac6f96a6fd8c4f2fb7872dc6816d54a7d5a7c6",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-ancestors-legend"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6B4EFD46532733F1AD19428C",
+          "locator": {
+            "heading": "The packet",
+            "section": "The packet",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6b4efd46532733f1ad19428cf4619ddbc9f6d04caa51381316b9f2020a3d526e",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-invitation"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-95BD6FE7F3FCCDECAEB3D168",
+          "locator": {
+            "heading": "Growing up",
+            "section": "Growing up",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "95bd6fe7f3fccdecaeb3d168e549863fc4257b73549f6a50c74140b9f7afc815",
+          "uses": [
+            {
+              "page_id": "dehong",
+              "section_key": "tea-invitation"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -79464,6 +80841,1009 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-29"
+    },
+    {
+      "evidence_id": "EVIDENCE-4395E55FA5D516C156EECDF1",
+      "source_id": "sohu-bangwai-2016",
+      "locator": {
+        "heading": "Where it is",
+        "section": "Where it is",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "邦崴古茶山地处澜沧、双江、景谷三县交界处的澜沧江畔",
+      "english": "The Bangwai tea mountain is on the Lancang river, where Lancang, Shuangjiang and Jinggu counties meet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-CBDC19B114031795D5FCED6D",
+      "source_id": "sohu-bangwai-2016",
+      "locator": {
+        "heading": "The gardens",
+        "section": "The gardens",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "全村有茶叶6200余亩，古茶面积1650多亩",
+      "english": "The village has over 6,200 mu of tea, over 1,650 of it old.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-21D6ADB67A3747444241BF7B",
+      "source_id": "sohu-bangwai-2016",
+      "locator": {
+        "heading": "The height",
+        "section": "The height",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "海拔在1900-2300米之间",
+      "english": "Between 1,900 and 2,300 metres.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C108E1E10DB6746AB905B26E",
+      "source_id": "sohu-bangwai-2016",
+      "locator": {
+        "heading": "In the cup",
+        "section": "In the cup",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "香气高锐持久，香甜质重饱满，滋味浓烈。",
+      "english": "The scent is high, sharp and lasting, sweet, heavy and full, and the taste is strong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C72247463751ABCDDD628434",
+      "source_id": "sohu-tea-king-trees-2021",
+      "locator": {
+        "heading": "The trade meeting",
+        "section": "The trade meeting",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "很大很茂盛，树冠可以停一架直升机",
+      "english": "Very big and leafy, with a crown you could land a helicopter on.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-3333014D430517E959B7DF2E",
+      "source_id": "sohu-tea-king-trees-2021",
+      "locator": {
+        "heading": "Zhao Yunhua",
+        "section": "Zhao Yunhua",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "她小时候看到的树就这么大，现在还是这么大",
+      "english": "When she was small the tree was this big, and it is still this big.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-B8D67C7732AABC54FB33F2B7",
+      "source_id": "sohu-tea-king-trees-2021",
+      "locator": {
+        "heading": "Zhao Yunhua",
+        "section": "Zhao Yunhua",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“春茶季过后准备砍丢了，太影响农作物生产，整不着吃。”",
+      "english": "After the spring tea we are going to chop it down. It is too bad for the crops, and we get nothing to eat.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-2B37606981AC55DBD36F8DBF",
+      "source_id": "sohu-tea-king-trees-2021",
+      "locator": {
+        "heading": "The village rule",
+        "section": "The village rule",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "恳求他们把保护大茶树列为村规民约",
+      "english": "He begged them to write protecting the tree into the village rules.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9A602C2A4BB4EC346135550A",
+      "source_id": "sohu-tea-king-trees-2021",
+      "locator": {
+        "heading": "The sale",
+        "section": "The sale",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当年12月思茅外贸局拨款5000元买下了邦崴大茶树",
+      "english": "That December the Simao foreign trade bureau paid 5,000 yuan and bought the tree.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-B84B2AD58D352B2C5C4CE671",
+      "source_id": "sina-tea-stamps-2022",
+      "locator": {
+        "heading": "The first stamp",
+        "section": "The first stamp",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "茶树 50分 3149.75万枚",
+      "english": "The tea tree, 50 fen, 31.4975 million printed.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-3F4142897AF14DD7EA63ECEA",
+      "source_id": "sohu-bangwai-2016",
+      "locator": {
+        "heading": "The meeting of 1992",
+        "section": "The meeting of 1992",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "认为邦崴大茶树既有野生大茶树的花果种子形态特征，又有栽培茶树芽叶枝梢特点，是野生型与栽培型之间的过渡型",
+      "english": "They found that the tree has the flowers, fruit and seed of a wild tea tree and the buds, leaves and shoots of a garden one, a type between the two.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-EA3EC86C69303F33BC074724",
+      "source_id": "sina-old-tea-kings-2013",
+      "locator": {
+        "heading": "The age",
+        "section": "The age",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "树龄在1000年左右",
+      "english": "About 1,000 years old.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-BBB517AAADB98867511B65C6",
+      "source_id": "sina-bangwai-picking-2019",
+      "locator": {
+        "heading": "The picking",
+        "section": "The picking",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "今年邦崴茶王树共采得鲜叶29.4公斤",
+      "english": "This year the king tree gave 29.4 kg of fresh leaf in all.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-CA508EE65331E364BC88B850",
+      "source_id": "sohu-tea-king-trees-2021",
+      "locator": {
+        "heading": "Wang Jiudi",
+        "section": "Wang Jiudi",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "92岁的老太太王九娣回忆说，很早的时候树属于铁巴巴（拉祜族）的，后来卖给了魏家，她年轻的时候还帮魏家打过工，茶树上茶叶很好吃。",
+      "english": "Wang Jiudi, 92, remembered that long ago the tree belonged to Tie Baba, a Lahu, and was later sold to the Wei family. She worked for the Weis when she was young, and the tea from the tree was very good.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-E85AFDE20F3CDCB5CD517AC9",
+      "source_id": "sohu-baiying-museum-2023",
+      "locator": {
+        "heading": "Where it is",
+        "section": "Where it is",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在海拔1800米至2300米、背靠大丙山的区域，形成了近3万亩的白莺山古茶园",
+      "english": "Between 1,800 and 2,300 metres, with Dabing mountain behind, are nearly 30,000 mu of old tea garden.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F1467ECE89B3962EF60FEA52",
+      "source_id": "sohu-baiying-museum-2023",
+      "locator": {
+        "heading": "The clouds",
+        "section": "The clouds",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一年中有一半的时间云雾绕山",
+      "english": "Clouds circle the mountain for half the year.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-DEF642C30D256C648D20AC3F",
+      "source_id": "sohu-baiying-character-2017",
+      "locator": {
+        "heading": "In the cup",
+        "section": "In the cup",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "没有涩味 ，苦味非常淡",
+      "english": "No roughness, and very little bitterness.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9098B4E78621E840E8378E08",
+      "source_id": "sohu-baiying-character-2017",
+      "locator": {
+        "heading": "The customs",
+        "section": "The customs",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "他们盖新房要洒“土地茶”，挖房基要垫“奠基茶”，竖房架要挂“上梁茶”",
+      "english": "For a new house they scatter earth tea, lay foundation tea under the footings and hang beam tea when the frame goes up.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-FEB88BC647E4E9B1112F731A",
+      "source_id": "sohu-baiying-character-2017",
+      "locator": {
+        "heading": "The proposal",
+        "section": "The proposal",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "据说60多年前，一个年轻人向他心爱的姑娘求婚，但这个年轻人家里穷，他便以家中的一棵大茶树为聘礼，向姑娘作出承诺，如果成婚，这棵茶树每年所采的茶换来的钱都由她来支配。60年后，这颗茶树上采的茶卖了9800元。",
+      "english": "They say that over sixty years ago a young man asked the girl he loved to marry him. His family was poor, so he offered a big tea tree of theirs as the bride gift and promised that if they married, the money from its tea each year would be hers. Sixty years later the tea from that tree sold for 9,800 yuan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-533DEBE2B6F2B88F3F9908FB",
+      "source_id": "sohu-baiying-character-2017",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "说最早是叫白鹰山，常有白色的鹰在此栖息，宛若一树树的白花，因此被称为白鹰山，但“鹰”经常啄食村民的家禽，发生了人鹰之战。后来当地人把“鹰”改为了“莺”，白鹰也便慢慢地消失了。",
+      "english": "It was first called White Eagle Mountain. White eagles roosted here like trees full of white flowers. But they often took the villagers’ poultry, and there was a war between people and eagles. Later people changed the character for eagle to the one for warbler, and the white eagles slowly disappeared.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-52675161B00D6ACD97B2C1F8",
+      "source_id": "sohu-baiying-museum-2023",
+      "locator": {
+        "heading": "The first tea",
+        "section": "The first tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "他们在采集“野茶”的同时将其引种，俗称本山茶",
+      "english": "While gathering wild tea they planted some of it, and it is called benshan tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-AB18BD76DF884E2736B789B9",
+      "source_id": "sohu-baiying-museum-2023",
+      "locator": {
+        "heading": "The kinds",
+        "section": "The kinds",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "于是有了黑条子茶、白芽子茶、藤子茶、柳叶茶",
+      "english": "So came black strip tea, white bud tea, vine tea and willow leaf tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-87C53717D600DAFC00877CA4",
+      "source_id": "sohu-baiying-museum-2023",
+      "locator": {
+        "heading": "The meeting of 2006",
+        "section": "The meeting of 2006",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "白莺山是目前为止发现的，可以看到茶树从野生到家种整个变化过程的地区",
+      "english": "Baiying Mountain is the area found so far where the whole change from wild to home-planted tea can be seen.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-EA16A0A08486DC747D493EF5",
+      "source_id": "sohu-baiying-village-2022",
+      "locator": {
+        "heading": "The temple",
+        "section": "The temple",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "僧众们在讲经修行的同时，也广种茶叶，为全国各地寺院专供佛茶",
+      "english": "While the monks taught and practised they also planted a great deal of tea, for temples all over the land.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4EE62FB7496077C7C9B41D5D",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "The hamlets",
+        "section": "The hamlets",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "小户赛现有200多户人家，由三个寨子组成，一个汉族寨，两个拉祜族寨",
+      "english": "Xiaohusai has over 200 households in three hamlets, one Han and two Lahu.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-95D8BE0F0B78E009E4815BD1",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "Who came first",
+        "section": "Who came first",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "拉祜族在没来之前，小户赛，公弄一带是布朗族居住",
+      "english": "Before the Lahu came, the Bulang lived around Xiaohusai and Gongnong.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4830EE4DA5E48E887F794425",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "In the cup",
+        "section": "In the cup",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "蜜香醇馥，入口绵，落口甜，涩不凝，苦不滞",
+      "english": "A rich honey scent, soft in the mouth and sweet at the end, neither rough nor bitter for long.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1992F6FC70B55BCC7D6F3229",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "The streams",
+        "section": "The streams",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "小户赛人将这两条溪流分别取名叫茶山沟和茶山河，这个叫法从先辈留传下来不知有多少辈了",
+      "english": "They call the two streams Tea Mountain Ditch and Tea Mountain River, names handed down for no one knows how many generations.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-188408F44B38042D78B78243",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "The rains",
+        "section": "The rains",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每逢下雨，河水流量加大，人与骡马难通过，六至九月雨季，土公路泞烂连汽车也无法进去，两条河的阻挡减慢了小户赛老茶园改造的速度",
+      "english": "When it rained the rivers rose and people and mules could hardly cross. In the rains from June to September the dirt road was such mud that even trucks could not get in. The two rivers slowed down the remaking of the old gardens.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-FD70993628DEF84D36B205A4",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "The village",
+        "section": "The village",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "说不清到底是寨子建在茶林里，还是茶树种在寨子里",
+      "english": "You cannot say if the village was built in the tea or the tea planted in the village.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-BEB686B243E3EF106B2D3312",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "The gardens",
+        "section": "The gardens",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "小户赛的这片古茶园面积太大，走三个小时也走不完",
+      "english": "This old garden is so big that three hours’ walk does not get to the end.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C4284B5A06659CEBEFBCD040",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "Chen Zhongde",
+        "section": "Chen Zhongde",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清道光年间汉人陈忠德带着家眷从与小户赛隔河相望的豆腐寨迁来，在离拉祜寨约一公里的地方搭起竹棚住下",
+      "english": "In the Daoguang years a Han man, Chen Zhongde, moved with his family from Doufuzhai, across the river, and put up a bamboo hut about a kilometre from the Lahu hamlet.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F6B5B15A16521DA044FCCDAD",
+      "source_id": "sohu-xiaohusai-2022",
+      "locator": {
+        "heading": "Rice and liquor",
+        "section": "Rice and liquor",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "汉人们向拉祜头人们送米、送酒换得开山权，汉人们在自己住的寨子边烧出一片坡地，建起了茶园",
+      "english": "The Han gave the Lahu headmen rice and liquor in return for the right to clear land, burned off a slope by their hamlet and made a tea garden.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D889E6FAFEC78BAE0E5FFA98",
+      "source_id": "sohu-dongguo-2022",
+      "locator": {
+        "heading": "Where it is",
+        "section": "Where it is",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "懂过距勐库镇约莫19公里",
+      "english": "Dongguo is about 19 km from Mengku town.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-692CB1FDABD40D2B83AD96EF",
+      "source_id": "sohu-dongguo-2022",
+      "locator": {
+        "heading": "Molie",
+        "section": "Molie",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有着“小冰岛”之称的磨烈，茶价在整个懂过茶园是最高的",
+      "english": "Molie, called Little Bingdao, has the highest tea price in all of Dongguo.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D8D0034B3C6AF6DC1BF3FC6A",
+      "source_id": "sohu-dongguo-2022",
+      "locator": {
+        "heading": "In the cup",
+        "section": "In the cup",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "苦底较重，回甘快而持久",
+      "english": "The bitterness is rather heavy, and the sweetness comes back fast and lasts.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A2C99ECCE013628375FC029D",
+      "source_id": "sohu-dongguo-2022",
+      "locator": {
+        "heading": "The least like Mengku",
+        "section": "The least like Mengku",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "最不像勐库茶的勐库茶",
+      "english": "The Mengku tea least like Mengku tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-B11DDF515314562445C99F60",
+      "source_id": "sohu-dongguo-2022",
+      "locator": {
+        "heading": "The trade",
+        "section": "The trade",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "于是拿大片大片的土地和茶园与汉人换酒。土地被换去的拉祜族，只能迁去别处重新建寨。",
+      "english": "So they traded great stretches of land and tea garden to the Han for liquor. The Lahu who had lost their land could only move away and build a village somewhere else.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-2010359B19828F2777A1C8FF",
+      "source_id": "sohu-dongguo-2022",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "懂过，也是懂得过去的意思吧",
+      "english": "Dongguo also means understanding the past, perhaps.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1AB762DCF62D3E5CC156E9E6",
+      "source_id": "sohu-dongguo-old-gardens-2019",
+      "locator": {
+        "heading": "Before the 1800s",
+        "section": "Before the 1800s",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "清道光年间以前，懂过是没有汉族的，是纯粹的拉祜族",
+      "english": "Before the Daoguang years there were no Han in Dongguo. It was purely Lahu.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D8A322B7D489B45F51671A45",
+      "source_id": "sohu-dongguo-old-gardens-2019",
+      "locator": {
+        "heading": "The Lahu families",
+        "section": "The Lahu families",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这20多户拉祜族比汉族早来懂过几百年",
+      "english": "These twenty or so Lahu families came to Dongguo hundreds of years before the Han.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D09E976C91996F8B1A0492DD",
+      "source_id": "sohu-dongguo-old-gardens-2019",
+      "locator": {
+        "heading": "The inner hamlet",
+        "section": "The inner hamlet",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "以寨的大片古茶林均为拉祜族人种下",
+      "english": "The big old tea groves of the inner hamlet were all planted by the Lahu.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-84C5A25BD0AD9221F67ADBEC",
+      "source_id": "sohu-lianghe-travel-2023",
+      "locator": {
+        "heading": "The county",
+        "section": "The county",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "梁河县是德宏州唯一没有边境线的边疆县",
+      "english": "Lianghe is the only county of Dehong with no border line.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1F47B4BBFA1ABA83ABA82388",
+      "source_id": "sohu-huilong-2018",
+      "locator": {
+        "heading": "The old trees",
+        "section": "The old trees",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "梁河县海拔1500~2200米地带，现存的古茶树有3万余亩",
+      "english": "Between 1,500 and 2,200 metres Lianghe has over 30,000 mu of old tea trees.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F6FDE595BBD1A82223326C7D",
+      "source_id": "sohu-huilong-2018",
+      "locator": {
+        "heading": "In the cup",
+        "section": "In the cup",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "香气高爽、栗香浓郁，滋味醇厚，浓酽而不烈",
+      "english": "A high, fresh scent with strong chestnut, a full taste, strong and not harsh.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F50CE3B254C029E7F7E0030A",
+      "source_id": "sohu-huilong-2018",
+      "locator": {
+        "heading": "Sun Chaoqin",
+        "section": "Sun Chaoqin",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "带回一箩大叶良种茶籽，用育苗和直播两种方法，在大厂回龙寨种植了两亩多茶地",
+      "english": "He brought back a basket of large leaf tea seed and planted a little over two mu at Huilong in Dachang.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-DD25BAE033172D1149809859",
+      "source_id": "sohu-huilong-2018",
+      "locator": {
+        "heading": "Feng Weide",
+        "section": "Feng Weide",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "先后从双江勐库及其家乡选运茶籽30余驮，设圃育苗，分配栽种，并编撰《种茶浅说》500本",
+      "english": "He brought more than thirty mule loads of seed from Mengku and from his home, raised seedlings and shared them out, and had 500 copies of his Simple Talks on Growing Tea made.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-06C3C691FA1A7A3EB7E4EC43",
+      "source_id": "sohu-huilong-2018",
+      "locator": {
+        "heading": "The notice",
+        "section": "The notice",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "次年八月，封维德颁布了《梁河设治局为禁绝鸦片改种茶林告民众书》，并在大厂回龙寨附近购买了一块约8亩坡地种茶",
+      "english": "The next August he issued a notice to the people of Lianghe on ending opium and planting tea, and bought about eight mu of slope near Huilong to plant.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5CA96421B8C5182F2A0FD5F6",
+      "source_id": "sohu-huilong-2018",
+      "locator": {
+        "heading": "In 2017",
+        "section": "In 2017",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "全县共有基地茶园面积5.3万亩",
+      "english": "The county had 53,000 mu of tea garden.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-BDBD3D5B007A74926ACA7FFB",
+      "source_id": "thepaper-puchuan-tea-2020",
+      "locator": {
+        "heading": "The Feng family",
+        "section": "The Feng family",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "民国元年（1912），龙江绅士封镇国（沛藩）开辟龙江茶区",
+      "english": "In 1912 Feng Zhenguo opened the Long river tea area.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4C603B65AC8E7A0083B4C400",
+      "source_id": "zhwiki-dachang-township-2026",
+      "locator": {
+        "heading": "Tea",
+        "section": "Tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "周恩来称赞道“回龙寨，回龙茶，好茶啊！”消息传回梁河大厂，当地人民遂将当地种植加工的茶叶命名为“回龙茶”",
+      "english": "Zhou Enlai said, Huilong village, Huilong tea, good tea! The news came back to Dachang, and the people there named their tea Huilong tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-B1E2A224A659811BA373F8A2",
+      "source_id": "thepaper-huilong-feast-2021",
+      "locator": {
+        "heading": "The chicken",
+        "section": "The chicken",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "经过半小时轻揉慢捻\n嫩茶在整鸡里跳跃\n大片花椒叶包裹这“珍物”",
+      "english": "After half an hour of gentle rubbing the young tea dances inside the whole chicken, and big pepper leaves wrap it up.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-0CDF317A7C8CE33EE37B4C75",
+      "source_id": "thepaper-huilong-feast-2021",
+      "locator": {
+        "heading": "The fried leaf",
+        "section": "The fried leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一芽一叶\n形似游鱼",
+      "english": "One bud and one leaf, shaped like a swimming fish.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-A28EF7FFDF9BAAEA7CA8371C",
+      "source_id": "people-deang-and-tea-2018",
+      "locator": {
+        "heading": "The leaves",
+        "section": "The leaves",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "单数的茶叶变成了51个精明能干的小伙子，双数的茶叶变成了51个美丽的姑娘",
+      "english": "The odd leaves became 51 clever and able young men, the even leaves 51 beautiful young women.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-96DA8AA1776D498539E08689",
+      "source_id": "people-deang-and-tea-2018",
+      "locator": {
+        "heading": "The couple who stayed",
+        "section": "The couple who stayed",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "有50对夫妻返回了天界，只有最小的一对留在地上，他们就是德昂人的始祖",
+      "english": "Fifty couples went back to heaven. Only the youngest stayed on the ground, and they are the first ancestors of the De’ang.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-ACCD5032E47E2427956BAE74",
+      "source_id": "people-deang-and-tea-2018",
+      "locator": {
+        "heading": "The belt",
+        "section": "The belt",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因为她的腰箍始终被阿哥达楞紧挽着而无法让她腾空飞走",
+      "english": "Because Daleng had tight hold of her belt all the time, she could not fly away.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-562440A0DF439FFCDE3FAAB3",
+      "source_id": "people-deang-and-tea-2018",
+      "locator": {
+        "heading": "The bracelet",
+        "section": "The bracelet",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "手镯由孩子的姑姑用红布缝成，红布中间放七片茶叶和七颗糯米",
+      "english": "The bracelet is sewn by the child’s aunt from red cloth, with seven tea leaves and seven grains of sticky rice inside.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-6B4EFD46532733F1AD19428C",
+      "source_id": "people-deang-and-tea-2018",
+      "locator": {
+        "heading": "The packet",
+        "section": "The packet",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一旦接到这份集体请柬的村寨，整个村寨的人们都会应邀前往参加赶摆",
+      "english": "When a village gets this invitation, everyone in it goes to the festival.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-95BD6FE7F3FCCDECAEB3D168",
+      "source_id": "people-deang-and-tea-2018",
+      "locator": {
+        "heading": "Growing up",
+        "section": "Growing up",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就会收到被称作首冒的青年领头人送来的一小包茶叶",
+      "english": "They get a small packet of tea from the leader of the young people, who is called the shoumao.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
     }
   ]
 }

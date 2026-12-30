@@ -1,0 +1,12 @@
+{
+  "id": "bangwai",
+  "name": "Bangwai",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": "1,900 to 2,300 metres",
+  "climate": null,
+  "description": "A village in Lancang with the old tea tree that stands between wild and garden tea.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

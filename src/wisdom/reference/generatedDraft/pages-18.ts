@@ -5,6 +5,246 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shui-xian",
+    "slug": "shui-xian",
+    "kind": "cultivar",
+    "label": "Shui Xian",
+    "visibility": "public",
+    "nativeName": "水仙",
+    "growsIn": "fujian",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p55",
+      "li-cp-2021",
+      "liu-2022-oolong-chloroplast",
+      "wiki-shuixian-zh",
+      "zhang-wuyi-2024",
+      "zheng-laocong-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A big-leafed bush from northern Fujian",
+        "sourceIds": [
+          "wiki-shuixian-zh",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The tree by the temple",
+        "sourceIds": [
+          "wiki-shuixian-zh"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "li-cp-2021"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "A small tree left unpruned",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "li-cp-2021"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "One bush, several teas",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p55",
+          "wiki-shuixian-zh"
+        ]
+      },
+      {
+        "key": "old-bush-why",
+        "label": "What the old bushes smell of",
+        "sourceIds": [
+          "zheng-laocong-2025"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "Phoenix Shui Xian is another plant",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "zheng-laocong-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "si-ji-chun",
+    "slug": "si-ji-chun",
+    "kind": "cultivar",
+    "label": "Si Ji Chun (Four Seasons Spring)",
+    "visibility": "public",
+    "nativeName": "四季春",
+    "growsIn": "muzha",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2013-06-p2",
+      "global-tea-hut-2016-09-p29",
+      "global-tea-hut-2019-11-p4",
+      "hu-tea-germplasm-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Si Ji Chun is",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29",
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "first-bush",
+        "label": "The first bush",
+        "sourceIds": [
+          "global-tea-hut-2016-09-p29"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "Why DNA points to Qing Xin",
+        "sourceIds": [
+          "global-tea-hut-2019-11-p4",
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush",
+        "sourceIds": [
+          "global-tea-hut-2013-06-p2",
+          "global-tea-hut-2016-09-p29"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2013-06-p2",
+          "global-tea-hut-2019-11-p4"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "sichuan-dark",
+    "slug": "sichuan-dark",
+    "kind": "tea_type",
+    "label": "Sichuan border tea",
+    "visibility": "public",
+    "nativeName": "南路边茶",
+    "parentId": "dark",
+    "madeIn": [
+      "ya-an"
+    ],
+    "sourceIds": [
+      "thepaper-ganxipo-porter-2024",
+      "xinhua-tianquan-porters-2019"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Sichuan border tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "porter-story",
+        "label": "Tea on a man’s back",
+        "sourceIds": [
+          "thepaper-ganxipo-porter-2024",
+          "xinhua-tianquan-porters-2019"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How Sichuan border tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "kangzhuan-jinjian",
+        "label": "Kangzhuan and Jinjian",
+        "sourceIds": []
+      },
+      {
+        "key": "tea-horse-road",
+        "label": "The Tea Horse Road",
+        "sourceIds": []
+      },
+      {
+        "key": "packing",
+        "label": "Strip packs and yak hide",
+        "sourceIds": []
+      },
+      {
+        "key": "butter-tea",
+        "label": "Butter tea",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Sichuan border tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Sichuan border tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Sichuan border tea kept for years",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "single-bush",
+    "slug": "single-bush",
+    "kind": "leaf_grade",
+    "label": "Single bush",
+    "visibility": "public",
+    "nativeName": "单株",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What single bush means",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why one bush stands apart",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "small-yellow-mark",
     "slug": "small-yellow-mark",
     "kind": "leaf_grade",
@@ -714,269 +954,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Peel from the emperor’s day",
         "sourceIds": [
           "netease-old-peel-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tanyang-gongfu",
-    "slug": "tanyang-gongfu",
-    "kind": "tea_type",
-    "label": "Tanyang Gongfu",
-    "visibility": "public",
-    "nativeName": "坦洋工夫",
-    "parentId": "red",
-    "madeIn": [
-      "fu-an-city-fujian"
-    ],
-    "leaf": "red-dark",
-    "sourceIds": [
-      "fujian-daily-tanyang-2023",
-      "netease-tanyang-legends-2024",
-      "ningde-tanyang-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Tanyang Gongfu is",
-        "sourceIds": [
-          "fujian-daily-tanyang-2023"
-        ]
-      },
-      {
-        "key": "inn-story",
-        "label": "A sick man at an inn",
-        "sourceIds": [
-          "fujian-daily-tanyang-2023",
-          "netease-tanyang-legends-2024"
-        ]
-      },
-      {
-        "key": "letter-story",
-        "label": "Tanyang, China",
-        "sourceIds": [
-          "fujian-daily-tanyang-2023",
-          "ningde-tanyang-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "tay-con-linh",
-    "slug": "tay-con-linh",
-    "kind": "tea_area",
-    "label": "Tay Con Linh",
-    "visibility": "public",
-    "nativeName": "Tây Côn Lĩnh",
-    "parentId": "northern-vietnam-highlands",
-    "leaf": "sheng",
-    "sourceIds": [
-      "wikipedia-mac-dang-dung-2026"
-    ],
-    "sections": [
-      {
-        "key": "mac-tea-legend",
-        "label": "The fisherman who followed a fish",
-        "sourceIds": [
-          "wikipedia-mac-dang-dung-2026"
-        ]
-      },
-      {
-        "key": "tree-001-story",
-        "label": "Tree number 001",
-        "sourceIds": []
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Tay Con Linh is",
-        "sourceIds": []
-      },
-      {
-        "key": "kept-over-the-fire",
-        "label": "The bamboo tube over the fire",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tea-heads",
-    "slug": "tea-heads",
-    "kind": "tea_type",
-    "label": "Tea heads",
-    "visibility": "public",
-    "nativeName": "老茶头",
-    "parentId": "puer",
-    "sourceIds": [
-      "jiemian-tea-heads-2017"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tea heads are",
-        "sourceIds": []
-      },
-      {
-        "key": "formation",
-        "label": "How they form",
-        "sourceIds": []
-      },
-      {
-        "key": "tea-monk-story",
-        "label": "Named after the monk who boiled the tea",
-        "sourceIds": [
-          "jiemian-tea-heads-2017"
-        ]
-      },
-      {
-        "key": "old",
-        "label": "Why \"old\"",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tender-bud",
-    "slug": "tender-bud",
-    "kind": "leaf_grade",
-    "label": "Tender bud",
-    "visibility": "public",
-    "nativeName": "嫩芽",
-    "classOf": "any",
-    "leaf": "shou",
-    "sourceIds": [
-      "cao-trichomes-2020",
-      "catechin-stages-2017",
-      "shoot-metabolism-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What tender bud means",
-        "sourceIds": []
-      },
-      {
-        "key": "why-bud-is-valued",
-        "label": "Why the trade values bud",
-        "sourceIds": [
-          "cao-trichomes-2020",
-          "catechin-stages-2017",
-          "shoot-metabolism-2026"
-        ]
-      },
-      {
-        "key": "on-pu-er",
-        "label": "What it means on pu'er",
-        "sourceIds": []
-      },
-      {
-        "key": "what-it-tells-you",
-        "label": "What the word does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "thai-nguyen-tea",
-    "slug": "thai-nguyen-tea",
-    "kind": "tea_type",
-    "label": "Thai Nguyen tea",
-    "visibility": "public",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-vietnamese-tea"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Vietnam’s bitter, then sweet green tea",
-        "sourceIds": [
-          "wikipedia-vietnamese-tea"
-        ]
-      },
-      {
-        "key": "sergeant-story",
-        "label": "Sergeant Five and the two cranes",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "three-cranes",
-    "slug": "three-cranes",
-    "kind": "leaf_grade",
-    "label": "Three Cranes",
-    "visibility": "public",
-    "nativeName": "三鹤",
-    "parentId": "liu-bao",
-    "classOf": "liu-bao",
-    "sourceIds": [
-      "sohu-liubao-revival-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A factory's mark, not a style or a place",
-        "sourceIds": []
-      },
-      {
-        "key": "own-money-story",
-        "label": "When the workers paid for the leaf",
-        "sourceIds": [
-          "sohu-liubao-revival-2021"
-        ]
-      },
-      {
-        "key": "reading-the-label",
-        "label": "What the mark tells a buyer, and what it does not",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tian-jian",
-    "slug": "tian-jian",
-    "kind": "leaf_grade",
-    "label": "Tianjian",
-    "visibility": "public",
-    "nativeName": "天尖",
-    "parentId": "anhua-dark",
-    "classOf": "anhua-dark",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p4",
-      "yu-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What the name means",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "leaf",
-        "label": "Young leaf in a mature leaf family",
-        "sourceIds": [
-          "global-tea-hut-2019-04-p4"
-        ]
-      },
-      {
-        "key": "piling-why",
-        "label": "A pile measured in hours",
-        "sourceIds": [
-          "yu-2026"
         ]
       }
     ]

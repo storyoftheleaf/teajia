@@ -5,6 +5,267 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "laoshan-green",
+    "slug": "laoshan-green",
+    "kind": "tea_type",
+    "label": "Laoshan green",
+    "visibility": "public",
+    "nativeName": "嶗山綠茶",
+    "parentId": "green",
+    "leaf": "green",
+    "sourceIds": [
+      "paper-laoshan-spring-2020",
+      "paper-lu-qi-2024",
+      "peoples-daily-laoshan-2023",
+      "sohu-laoshan-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "It tastes of peas",
+        "sourceIds": [
+          "paper-laoshan-spring-2020",
+          "sohu-laoshan-2021"
+        ]
+      },
+      {
+        "key": "mother-story",
+        "label": "Three years of dead tea",
+        "sourceIds": [
+          "paper-lu-qi-2024"
+        ]
+      },
+      {
+        "key": "north-story",
+        "label": "Five thousand plants, all dead",
+        "sourceIds": [
+          "peoples-daily-laoshan-2023",
+          "sohu-laoshan-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lapsang",
+    "slug": "lapsang",
+    "kind": "tea_type",
+    "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
+    "visibility": "public",
+    "nativeName": "正山小种",
+    "parentId": "red",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33",
+      "paper-tongmu-park-2019",
+      "sanlian-tongmu-red-2014",
+      "souchong-smoking-stages-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Lapsang Souchong is",
+        "sourceIds": []
+      },
+      {
+        "key": "leaf",
+        "label": "Tea trees that grow half wild",
+        "sourceIds": [
+          "paper-tongmu-park-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The night an army slept on the tea",
+        "sourceIds": [
+          "sanlian-tongmu-red-2014"
+        ]
+      },
+      {
+        "key": "smoke",
+        "label": "Smoked and unsmoked",
+        "sourceIds": []
+      },
+      {
+        "key": "smoke-history",
+        "label": "Smoke by accident",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p33"
+        ]
+      },
+      {
+        "key": "smoke-why",
+        "label": "What the pine smoke leaves behind",
+        "sourceIds": [
+          "souchong-smoking-stages-2024"
+        ]
+      },
+      {
+        "key": "pine",
+        "label": "The pine is harder to come by",
+        "sourceIds": [
+          "paper-tongmu-park-2019"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How Lapsang is made",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Lapsang",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Lapsang",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Lapsang kept for years",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "lei-kou-chai",
+    "slug": "lei-kou-chai",
+    "kind": "cultivar",
+    "label": "Lei Kou Chai",
+    "visibility": "public",
+    "nativeName": "雷扣柴",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tree that was struck",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "li-shan",
+    "slug": "li-shan",
+    "kind": "tea_area",
+    "label": "Li Shan",
+    "visibility": "public",
+    "nativeName": "梨山",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "taiwan-tea-news-dayuling-2014",
+      "wikipedia-zh-fushoushan",
+      "wikipedia-zh-lishan-tea"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Li Shan is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Li Shan tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "From orchards to tea",
+        "sourceIds": []
+      },
+      {
+        "key": "soldiers-story",
+        "label": "A hundred soldiers on foot",
+        "sourceIds": [
+          "taiwan-tea-news-dayuling-2014",
+          "wikipedia-zh-fushoushan",
+          "wikipedia-zh-lishan-tea"
+        ]
+      },
+      {
+        "key": "taichung-or-nantou",
+        "label": "Taichung or Nantou",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Li Shan on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "lianghe",
+    "slug": "lianghe",
+    "kind": "tea_area",
+    "label": "Lianghe",
+    "visibility": "public",
+    "nativeName": "梁河",
+    "parentId": "dehong",
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2017-08-p21",
+      "sohu-huilong-2018",
+      "sohu-lianghe-travel-2023",
+      "thepaper-huilong-feast-2021",
+      "thepaper-puchuan-tea-2020",
+      "zhwiki-dachang-township-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Lianghe is",
+        "sourceIds": [
+          "sohu-huilong-2018",
+          "sohu-lianghe-travel-2023"
+        ]
+      },
+      {
+        "key": "poppy-story",
+        "label": "Pull up the poppies, plant tea",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p21",
+          "sohu-huilong-2018",
+          "thepaper-puchuan-tea-2020"
+        ]
+      },
+      {
+        "key": "huilong-name-story",
+        "label": "The tea that had no name",
+        "sourceIds": [
+          "zhwiki-dachang-township-2026"
+        ]
+      },
+      {
+        "key": "tea-feast",
+        "label": "The feast made of tea",
+        "sourceIds": [
+          "thepaper-huilong-feast-2021"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lincang",
     "slug": "lincang",
     "kind": "major_region",
@@ -710,240 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
           "guapian-grain-rain-2024",
           "guapian-roasting-2026",
           "guapian-varieties-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lugu",
-    "slug": "lugu",
-    "kind": "tea_area",
-    "label": "Lugu",
-    "visibility": "public",
-    "nativeName": "鹿谷",
-    "parentId": "nantou",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wikipedia-zh-dong-ding"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lugu is",
-        "sourceIds": []
-      },
-      {
-        "key": "contest-story",
-        "label": "Four months’ pay for a pound of tea",
-        "sourceIds": [
-          "wikipedia-zh-dong-ding"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "Why people value Lugu tea",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How tea came to Lugu",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding-and-dalunshan",
-        "label": "Dong Ding and the higher gardens",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Lugu on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "lushan-yunwu",
-    "slug": "lushan-yunwu",
-    "kind": "tea_type",
-    "label": "Lushan cloud tea",
-    "visibility": "public",
-    "nativeName": "庐山云雾",
-    "parentId": "green",
-    "leaf": "green",
-    "sourceIds": [
-      "paper-bai-juyi-lushan",
-      "paper-lushan-clouds-2024",
-      "peoples-daily-lushan-2023",
-      "tea-society-lushan-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Lushan cloud tea is",
-        "sourceIds": [
-          "paper-lushan-clouds-2024",
-          "tea-society-lushan-2021"
-        ]
-      },
-      {
-        "key": "monks",
-        "label": "The tea the monks climbed for",
-        "sourceIds": [
-          "peoples-daily-lushan-2023",
-          "tea-society-lushan-2021"
-        ]
-      },
-      {
-        "key": "bai-juyi",
-        "label": "A letter from the hut",
-        "sourceIds": [
-          "paper-bai-juyi-lushan"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "luxi",
-    "slug": "luxi",
-    "kind": "tea_area",
-    "label": "Luxi",
-    "visibility": "public",
-    "nativeName": "芦溪乡",
-    "parentId": "qimen",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p15",
-      "global-tea-hut-2017-03-p19",
-      "global-tea-hut-2017-03-p3",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2017-03-p41",
-      "yao-2022",
-      "zh-wikipedia-luxi-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Luxi is",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15",
-          "global-tea-hut-2017-03-p35",
-          "yao-2022",
-          "zh-wikipedia-luxi-2026"
-        ]
-      },
-      {
-        "key": "land-and-river",
-        "label": "River, forest and tea ground",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15"
-        ]
-      },
-      {
-        "key": "tea-and-bushes",
-        "label": "One bush, several teas",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p19",
-          "global-tea-hut-2017-03-p3"
-        ]
-      },
-      {
-        "key": "river-history",
-        "label": "A port on the way south",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15"
-        ]
-      },
-      {
-        "key": "lost-and-revived",
-        "label": "The lost decades and the return",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p35",
-          "global-tea-hut-2017-03-p41"
-        ]
-      },
-      {
-        "key": "river-why",
-        "label": "Why a village tea was known far away",
-        "sourceIds": [
-          "global-tea-hut-2017-03-p15",
-          "global-tea-hut-2017-03-p35"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lychee-red",
-    "slug": "lychee-red",
-    "kind": "tea_type",
-    "label": "Lychee red",
-    "visibility": "public",
-    "nativeName": "荔枝紅茶",
-    "parentId": "red",
-    "madeIn": [
-      "guangdong"
-    ],
-    "leaf": "red",
-    "sourceIds": [
-      "sina-lychee-tea-siyi-2015"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Dried with the shells",
-        "sourceIds": [
-          "sina-lychee-tea-siyi-2015"
-        ]
-      },
-      {
-        "key": "empress-story",
-        "label": "The empress who never drank it",
-        "sourceIds": [
-          "sina-lychee-tea-siyi-2015"
-        ]
-      },
-      {
-        "key": "garden-story",
-        "label": "Two hundred and twenty lychees",
-        "sourceIds": [
-          "sina-lychee-tea-siyi-2015"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mae-salong-chiang-rai",
-    "slug": "mae-salong-chiang-rai",
-    "kind": "tea_area",
-    "label": "Mae Salong",
-    "visibility": "public",
-    "nativeName": "美斯乐",
-    "parentId": "chiang-rai-province",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wikipedia-doi-mae-salong",
-      "wikipedia-santikhiri"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A Chinese village on a Thai ridge",
-        "sourceIds": [
-          "wikipedia-santikhiri"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The army that stayed",
-        "sourceIds": [
-          "wikipedia-santikhiri"
-        ]
-      },
-      {
-        "key": "tea",
-        "label": "Tea from Taiwan in place of opium",
-        "sourceIds": [
-          "wikipedia-doi-mae-salong",
-          "wikipedia-santikhiri"
         ]
       }
     ]

@@ -621,7 +621,17 @@
     <changefreq>monthly</changefreq>
   </url>
   <url>
+    <loc>https://teajia.com/wisdom/region/baiying-mountain</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://teajia.com/wisdom/region/ban-komaen</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/region/bangwai</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -767,6 +777,11 @@
   </url>
   <url>
     <loc>https://teajia.com/wisdom/region/dong-ding</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/region/dongguo</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -1027,6 +1042,11 @@
   </url>
   <url>
     <loc>https://teajia.com/wisdom/region/li-shan</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/region/lianghe</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
   </url>
@@ -1487,6 +1507,11 @@
   </url>
   <url>
     <loc>https://teajia.com/wisdom/region/xiaguan</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://teajia.com/wisdom/region/xiaohusai</loc>
     <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
   </url>

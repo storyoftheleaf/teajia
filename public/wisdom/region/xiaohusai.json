@@ -1,0 +1,12 @@
+{
+  "id": "xiaohusai",
+  "name": "Xiaohusai",
+  "country": "China",
+  "province": "Yunnan",
+  "altitude": null,
+  "climate": null,
+  "description": "Three hamlets under the snow mountain of Mengku, with old tea trees around the houses.",
+  "holding": "regions",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}
