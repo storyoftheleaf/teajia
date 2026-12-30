@@ -4,7 +4,7 @@ kg:
   id: teajia:tea-system-map
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:direction", "teajia:curate", "teajia:purchases", "teajia:money-rules", "teajia:wisdom-base", "teajia:tea-writing-style", "teajia:payment-notices"]
 ---

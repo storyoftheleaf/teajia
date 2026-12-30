@@ -5,963 +5,953 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "dancong:definition",
-    "pageId": "dancong",
+    "claimId": "cha-wang-shu:definition-why",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "definition-why",
+    "label": "How a tree gets the title, and loses it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
+    "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
+        "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: No shared standard, told or estimated ages that differ widely, the Nannuo tree of about 800 years that died in the 1990s with Banpo taking the name, and fenced, sparingly picked trees are all in the research (points 2 and 7 and the disagreements).",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:harvest",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "harvest",
+    "label": "One tree, very little tea",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "How little one king tree yields and how its picking right is sold",
+    "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How little one king tree yields and how its picking right is sold",
+        "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: A small harvest from one tree, leaf made on its own and picking rights sold by auction or contract are agreed (points 4 and 6), with no single-tree figure claimed.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:harvest-why",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "harvest-why",
+    "label": "Why the finished weight is so small",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh to dry weight and reported single-tree harvests",
+    "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh to dry weight and reported single-tree harvests",
+        "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Four to five kilos of fresh leaf to one of finished tea is agreed (point 5) and common trade knowledge, and the text rightly gives no single harvest figure since reports differ.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "cha-wang-shu:on-a-label",
+    "pageId": "cha-wang-shu",
+    "sectionKey": "on-a-label",
+    "label": "Tree or garden",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "cha-wang-shu"
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "chá wáng shù",
+        "gloss": "tea king tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "A label may mean the single tree or the garden named for it",
+    "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A label may mean the single tree or the garden named for it",
+        "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
+        "approvedAt": "2026-12-23",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-23: Agreed point 8 supports Guafengzhai's Cha Wang Shu being a forest garden and tea under the name coming from its trees, and the section claims nothing more about any lot.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:charcoal",
+    "pageId": "charcoal-roast",
+    "sectionKey": "charcoal",
+    "label": "Embers under ash",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "traditional charcoal roasting in Taiwan",
+    "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2013-11-p03"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "traditional charcoal roasting in Taiwan",
+        "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-001C2EAC83CE613B51296F8B",
+          "EVIDENCE-F1900DD4646EAF396FEC8242"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:definition",
+    "pageId": "charcoal-roast",
     "sectionKey": "definition",
-    "label": "What Phoenix Dancong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
+    "label": "A second craft after making",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
+      "grade": "charcoal-roast"
     },
     "terms": [
       {
-        "original": "凤凰单丛",
-        "pinyin": "fènghuáng dāncóng",
-        "gloss": "Phoenix single bush"
+        "original": "焙火",
+        "pinyin": "bei huo",
+        "gloss": "roasting tea"
       },
       {
-        "original": "乌岽",
-        "pinyin": "wūdōng",
-        "gloss": "Wudong peak"
+        "original": "炭焙",
+        "pinyin": "tan bei",
+        "gloss": "charcoal roasting"
       }
     ],
     "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-    "sourceIds": [],
+    "scope": "roasting of finished oolong",
+    "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p19"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Phoenix Dancong is the oolong of Phoenix Mountain, Fenghuang Shan, in Chao'an, Chaozhou, in eastern Guangdong. Wudong is the peak named most often as its heart. The dry leaf is a long strip, twisted tight, dark and glossy, not rolled into a ball.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
+        "scope": "roasting of finished oolong",
+        "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-D406F874433135A32053FC55"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "dancong:history",
-    "pageId": "dancong",
+    "claimId": "charcoal-roast:electric",
+    "pageId": "charcoal-roast",
+    "sectionKey": "electric",
+    "label": "Charcoal and electric",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the two heat sources",
+    "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+    "sourceIds": [
+      "global-tea-hut-2012-06-p01",
+      "global-tea-hut-2015-01-p19",
+      "graphene-reheat-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the two heat sources",
+        "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-E8EA4520FA1B8EF823D179BB",
+          "EVIDENCE-04B280ED09FCCA3AE118FB79",
+          "EVIDENCE-80D62352F9DAAEFEE3BC2687"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:heat-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "heat-why",
+    "label": "What a hotter fire trades away",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "Tieguanyin",
+        "gloss": "oolong cultivar and tea"
+      },
+      {
+        "original": "奇丹",
+        "pinyin": "Qidan",
+        "gloss": "Wuyi tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "volatile changes with roasting temperature and time in two studies",
+    "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "volatile changes with roasting temperature and time in two studies",
+        "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-30A76BE37879E45EC8366D8B",
+          "EVIDENCE-D4586211C5F8B3B8A8CE017F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:history",
+    "pageId": "charcoal-roast",
     "sectionKey": "history",
-    "label": "The local tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "cháozhōu gōngfu chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "The old tea of the mountain was called bird-beak tea, and later Shuixian. Dancong is the everyday tea of Chaozhou, and gongfu brewing is tied to Chaozhou, where Chaozhou gongfu tea is still made with small vessels, set ways of pouring, and three cups.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:history-tcm",
-    "pageId": "dancong",
-    "sectionKey": "history-tcm",
-    "label": "What the old Bird Beak tea was for",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the old Bird Beak tea was for",
-    "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p11"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the old Bird Beak tea was for",
-        "text": "On Phoenix Mountain people drank tea from the old Bird Beak trees as a remedy as much as a drink: to quench thirst, clear the head, help digestion, loosen phlegm and ease a cough.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-80B9310848F6D1F14AFFF9A0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:making",
-    "pageId": "dancong",
-    "sectionKey": "making",
-    "label": "How Dancong is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "The leaf is withered in the sun and cooled indoors, then shaken and rested in rounds; this is the step that bruises the leaf edge and builds the scent. It is fixed fast at high heat in a hot pan or drum, rolled into strips, dried, and roasted again as it is refined, sometimes over more than one round. Charcoal is the traditional fire. The roast is a main difference between teas: a light roast keeps the floral scent bright, a heavier one gives a deeper, sweeter cup with caramel in it.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "mi-lan-xiang",
-    "label": "Mi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "mi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蜜兰香",
-        "pinyin": "mìlán xiāng",
-        "gloss": "honey orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Mi Lan Xiang, honey orchid, is one of the traditional ten aroma types and one of the most widely made, often named as a good first Dancong. It is described as honey-sweet with an orchid scent, with a cooked sweet potato note, and a liquor from golden amber to orange-red, depending on the roast. The one name covers a range of teas.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mother-tree",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree",
-    "label": "Mother tree",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "母树",
-        "pinyin": "mǔshù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mu shu, mother tree",
-    "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mu shu, mother tree",
-        "text": "Mu shu, mother tree, is the original tree a Dancong strain was taken from. Since most named Dancong today grows from cuttings or grafts of one chosen tree, a whole grove can share one mother, and the word says the leaf came from that first tree rather than from its younger offspring. A mother tree gives little leaf, which is why the word is prized.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; restates dancong:name and phoenix-mountain:old-trees (little leaf, younger offspring).",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:mother-tree-history",
-    "pageId": "dancong",
-    "sectionKey": "mother-tree-history",
-    "label": "The Song emperor's tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "of the Song"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Song Zhong legend and the mountain's old trees",
-    "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-    "sourceIds": [
-      "phoenix-mountain-wiki",
-      "song-zhong-legend"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Song Zhong legend and the mountain's old trees",
-        "text": "The mountain tells one story about its oldest trees. The last Song emperor, Zhao Bing, a boy fleeing the Mongols in 1278, is said to have come through Chaozhou thirsty and been revived by tea from a tree here, which he named Song Cha, Song tea; the trees grown from it were called Song Zhong, of the Song. The records put the boy at sea with his fleet, so it is a legend, but the name Song Zhong is still in use. More than 3,000 old tea trees stand on the mountain today, many of them 200 to 400 years old.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:30 ('Okay, let's ship these') on the five chip kinds, thread Create a tea writing schema. History chip; legend told as legend (Rishi Tea), old-tree count from Wikipedia, Phoenix Mountain (Chaozhou).",
-        "evidenceIds": [
-          "EVIDENCE-79D84092FA38865C2B2573A5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:name",
-    "pageId": "dancong",
-    "sectionKey": "name",
-    "label": "Single bush",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "单丛",
-        "pinyin": "dāncóng",
-        "gloss": "single bush"
-      },
-      {
-        "original": "单枞",
-        "pinyin": "dāncōng",
-        "gloss": "single bush, other spelling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Dancong means single bush: the leaf of one bush picked and made on its own, never mixed with others. The bushes are chosen from the old Phoenix Shuixian plants of the mountain. Today a named Dancong is mostly grown from cuttings or grafts of a chosen bush, so one name no longer means one tree, though some very old trees are still made on their own.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:notice-aged",
-    "pageId": "dancong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Dancong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What people often notice in aged Dancong",
-    "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What people often notice in aged Dancong",
-        "text": "A smoother, rounder cup with less bite, a sweetness that stays, the flower scent quieter but still there under it, wood or dried fruit, and a deeper amber liquor.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:old-bushes",
-    "pageId": "dancong",
-    "sectionKey": "old-bushes",
-    "label": "Old bushes and Song tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老丛",
-        "pinyin": "lǎocóng",
-        "gloss": "old bush"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Old bushes, laocong, are prized for depth and a lasting sweetness, and give little leaf; no age is agreed for when a bush counts as old. Song variety, songzhong, is a market label for the oldest named lines, Huangzhi above all, not a proven age. A legend gives the old trees their name: the last Song emperor, fleeing as a boy, was given tea on the mountain by a phoenix.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:ya-shi-xiang",
-    "pageId": "dancong",
-    "sectionKey": "ya-shi-xiang",
-    "label": "Ya Shi Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_any": [
-        "ya",
-        "duck"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鸭屎香",
-        "pinyin": "yā shǐ xiāng",
-        "gloss": "duck dung aroma"
-      },
-      {
-        "original": "银花香",
-        "pinyin": "yínhuā xiāng",
-        "gloss": "silver flower aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Phoenix Dancong style kit",
-        "text": "Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Phoenix Dancong kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dancong:zhi-lan-xiang",
-    "pageId": "dancong",
-    "sectionKey": "zhi-lan-xiang",
-    "label": "Zhi Lan Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_includes": [
-        "zhi",
-        "lan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "芝兰香",
-        "pinyin": "zhīlánxiāng",
-        "gloss": "orchid aroma"
-      },
-      {
-        "original": "八仙",
-        "pinyin": "bāxiān",
-        "gloss": "eight immortals"
-      },
-      {
-        "original": "鸡笼刊",
-        "pinyin": "jīlóngkān",
-        "gloss": "chicken-coop cover"
-      }
-    ],
-    "rev": 1,
-    "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
-    "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Zhi Lan Xiang, the orchid scent of Dancong",
-        "text": "Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most praised: likened to wild orchid, quiet, clear and long rather than loud. Ba Xian, eight immortals, is the strain most often named for it. Other strains share the scent under their own names, among them Jilong Kan, chicken coop, named for the shape of its old tree.",
-        "approvedAt": "2026-12-15",
-        "reason": "Adrian, 2026-12-15 14:09 ('So far this is looking great') on the merged Dancong proof, thread Create a tea writing schema. From the Dancong thread's draft; 'line' made 'strain', aroma type said as scent; Jilong Kan as a Zhi Lan Xiang strain per the Chaozhou standard T/CZTTBZ 002-2021.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "daping-anxi:mao-xie-home",
-    "pageId": "daping-anxi",
-    "sectionKey": "mao-xie-home",
-    "label": "Home of Mao Xie",
-    "axis": "place",
+    "label": "From the shop to the farm",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
+      "grade": "charcoal-roast"
     },
     "terms": [
       {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "village"
+        "original": "冻顶",
+        "pinyin": "Dong Ding",
+        "gloss": "Frozen Summit"
       }
     ],
     "rev": 1,
-    "scope": "The Maoxie cultivar and its home.",
-    "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
+    "scope": "roasting practice in Taiwan",
+    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wiki-maoxie-zh"
+      "global-tea-hut-2013-11-p03",
+      "global-tea-hut-2015-01-p19"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Maoxie cultivar and its home.",
-        "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
+        "scope": "roasting practice in Taiwan",
+        "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tea article and magazine page opened; agrees with the live Mao Xie page",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
         "evidenceIds": [
-          "EVIDENCE-420CB377797DE25DA9DCFC2E",
-          "EVIDENCE-D9CED9F2DFACF7D67F15ED63"
+          "EVIDENCE-CC6FDE87B6A894B49610FA8E",
+          "EVIDENCE-388026C06C91B7247A0899AA"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "daping-anxi:where-it-is",
-    "pageId": "daping-anxi",
-    "sectionKey": "where-it-is",
-    "label": "A township of Anxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "daping township"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Administrative make-up.",
-    "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
-    "sourceIds": [
-      "wiki-daping-anxi-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Administrative make-up.",
-        "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Village list read in the township article",
-        "evidenceIds": [
-          "EVIDENCE-078E45D442C38DE5D810CD0E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "darjeeling:flushes",
-    "pageId": "darjeeling",
-    "sectionKey": "flushes",
-    "label": "Four flushes and the muscatel",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The seasonal pluckings as usually described",
-    "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The seasonal pluckings as usually described",
-        "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Flushes and insects read in the tea article",
-        "evidenceIds": [
-          "EVIDENCE-02957EA7EE0E898DCB8041A9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "darjeeling:history",
-    "pageId": "darjeeling",
-    "sectionKey": "history",
-    "label": "China bushes on a Himalayan slope",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Founding of the gardens and the planting stock",
-    "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Founding of the gardens and the planting stock",
-        "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1841, plant types and workers read in the tea article",
-        "evidenceIds": [
-          "EVIDENCE-F5C87DCFCD7FCA62894EF109"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "darjeeling:season-why",
-    "pageId": "darjeeling",
-    "sectionKey": "season-why",
-    "label": "What the season changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Six samples from two gardens in one study",
-    "text": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. ",
-    "sourceIds": [
-      "de-darjeeling-seasons-2026"
-    ],
-    "reviewState": "pending",
-    "pendingText": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year.",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Six samples from two gardens in one study",
-        "text": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. ",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; six sample limit stated",
-        "evidenceIds": [
-          "EVIDENCE-84A64DAC6A76CB5D63948D77"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "darjeeling:where-it-is",
-    "pageId": "darjeeling",
-    "sectionKey": "where-it-is",
-    "label": "Where Darjeeling is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "darjeeling"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, height, climate and protected name",
-    "text": "Darjeeling tea comes from the hill country of Darjeeling and Kalimpong in the north of West Bengal, on the Himalayan slopes between Nepal, Bhutan and Sikkim. The gardens lie between about 600 and 2,000 metres. Winters are cool and dry, the monsoon is heavy, cloud often hangs on the slopes and the steep ground drains fast. The name is a registered geographical indication, India's first, granted in 2004.",
-    "sourceIds": [
-      "wikipedia-darjeeling-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, height, climate and protected name",
-        "text": "Darjeeling tea comes from the hill country of Darjeeling and Kalimpong in the north of West Bengal, on the Himalayan slopes between Nepal, Bhutan and Sikkim. The gardens lie between about 600 and 2,000 metres. Winters are cool and dry, the monsoon is heavy, cloud often hangs on the slopes and the steep ground drains fast. The name is a registered geographical indication, India's first, granted in 2004.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Heights, climate and 2004 registration read in the tea article",
-        "evidenceIds": [
-          "EVIDENCE-D37C3449A8E2D418A7962B00"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:ageing",
-    "pageId": "dark",
-    "sectionKey": "ageing",
-    "label": "Dark tea and age",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:brewing",
-    "pageId": "dark",
-    "sectionKey": "brewing",
-    "label": "Brewing dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea takes boiling water. Its leaf is mature and dense, so it gives up its flavour slowly and is hard to overbrew. Rinse it first with boiling water and pour that off within seconds: the rinse wakes the leaf and washes off dust and any stale smell from storage, and an old tea may take a second rinse. In a small pot use plenty of leaf, about 7 grams to 120 ml, then steep very briefly at first and a little longer each time; a good dark tea gives many cups.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:brewing-pressed",
-    "pageId": "dark",
-    "sectionKey": "brewing-pressed",
-    "label": "Breaking a pressed dark tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Dark tea in general",
-    "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "From a brick, cake or basket, ease the leaf off along the edge or from the top with a pick rather than snapping it. Whole pieces give up their flavour steadily; crumbs release it all at once and cloud the cup.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "dark:brewing-simmer",
-    "pageId": "dark",
-    "sectionKey": "brewing-simmer",
-    "label": "",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark"
-    },
-    "terms": [
-      {
-        "original": "煮",
-        "pinyin": "zhǔ",
-        "gloss": "simmering"
-      }
-    ],
-    "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "Older or coarse dark tea is often simmered rather than steeped: the leaf goes into a pot of water, comes to a gentle boil and simmers for a few minutes. Thick leaf and long-aged tea release their flavour slowly, and the steady heat gives a fuller, smoother cup than short steeps do.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "Older or coarse dark tea is often simmered rather than steeped: the leaf goes into a pot of water, comes to a gentle boil and simmers for a few minutes. Thick leaf and long-aged tea release their flavour slowly, and the steady heat gives a fuller, smoother cup than short steeps do.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-11-29",
-      "reason": "Adrian, 2026-11-29: no large-pot or simmering advice anywhere; gongfu only"
-    }
-  },
-  {
-    "claimId": "dark:common-impressions",
-    "pageId": "dark",
-    "sectionKey": "common-impressions",
+    "claimId": "charcoal-roast:notice",
+    "pageId": "charcoal-roast",
+    "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Dark"
+      "grade": "charcoal-roast"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Dark tea in general",
-    "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker.",
-    "sourceIds": [],
+    "scope": "general impressions of roasted oolong",
+    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+    "sourceIds": [
+      "global-tea-hut-2015-01-p19",
+      "qidan-kinetics-2025"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Dark tea in general",
-        "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "scope": "general impressions of roasted oolong",
+        "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-507B8F61300AACD99D31AEAB",
+          "EVIDENCE-143D47DBDFE208927BAAD796"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "charcoal-roast:theanine-why",
+    "pageId": "charcoal-roast",
+    "sectionKey": "theanine-why",
+    "label": "Where the theanine goes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "charcoal-roast"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "theanine loss on roasting",
+    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+    "sourceIds": [
+      "qidan-kinetics-2025",
+      "tieguanyin-roast-2021",
+      "wuyi-roast-levels-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "theanine loss on roasting",
+        "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-3D6E09E64C1772B3C2C71F43",
+          "EVIDENCE-25AA1C861A012FCF965E6064",
+          "EVIDENCE-B0F0E91912C35E26A53506B7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:assam-and-miang",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "assam-and-miang",
+    "label": "An older tea that is eaten",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miang across northern Thailand, not only this province",
+    "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+    "sourceIds": [
+      "unban-miang-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miang across northern Thailand, not only this province",
+        "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; the province placed on the western side as the study has it",
+        "evidenceIds": [
+          "EVIDENCE-ECF6560F76C97A1B7228DEF5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:opium-to-tea",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "opium-to-tea",
+    "label": "From poppies to tea and coffee",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Crop substitution in the hills",
+    "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri",
+      "zhwiki-chiang-rai-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Crop substitution in the hills",
+        "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three articles opened and in agreement",
+        "evidenceIds": [
+          "EVIDENCE-20F75E8C887BDF8DC4131364",
+          "EVIDENCE-5041FE0693C9E9B14927D576",
+          "EVIDENCE-C7812BB33A0B26351C6C8BEB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiang-rai-province:where-it-is",
+    "pageId": "chiang-rai-province",
+    "sectionKey": "where-it-is",
+    "label": "Thailand's northern corner",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiang rai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location and terrain",
+    "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+    "sourceIds": [
+      "wikipedia-chiang-rai-province",
+      "wikipedia-santikhiri"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and terrain",
+        "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
+        "evidenceIds": [
+          "EVIDENCE-A11583D4A685449E173F0D19",
+          "EVIDENCE-48A3AA98391852CACC634FD9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:high-ground",
+    "pageId": "chiayi-county",
+    "sectionKey": "high-ground",
+    "label": "One of the two high tea counties",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "High mountain tea acreage in Chiayi and Nantou",
+    "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+    "sourceIds": [
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "High mountain tea acreage in Chiayi and Nantou",
+        "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Height band and counties read in the Taiwan tea article",
+        "evidenceIds": [
+          "EVIDENCE-63DFAA1446572E2B072EFD7A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:meishan-history",
+    "pageId": "chiayi-county",
+    "sectionKey": "meishan-history",
+    "label": "Bamboo hills turned to tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan, plum mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of high mountain tea planting in Meishan",
+    "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-meishan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of high mountain tea planting in Meishan",
+        "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and township article both opened",
+        "evidenceIds": [
+          "EVIDENCE-55DE5F68241F1049C4123D04",
+          "EVIDENCE-95DCFC909C924787875C1CCF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chiayi-county:where-it-is",
+    "pageId": "chiayi-county",
+    "sectionKey": "where-it-is",
+    "label": "From the coast to Yushan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "chiayi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "a li shan",
+        "gloss": "Alishan"
+      },
+      {
+        "original": "竹崎",
+        "pinyin": "zhu qi",
+        "gloss": "Zhuqi township"
+      },
+      {
+        "original": "番路",
+        "pinyin": "fan lu",
+        "gloss": "Fanlu township"
+      },
+      {
+        "original": "梅山",
+        "pinyin": "mei shan",
+        "gloss": "Meishan township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chiayi County geography and tea townships",
+    "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+    "sourceIds": [
+      "wikipedia-zh-chiayi"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chiayi County geography and tea townships",
+        "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Geography cited; townships match the live Alishan page",
+        "evidenceIds": [
+          "EVIDENCE-E53015E788B3610BC0EDBC62"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chin-hsin:definition",
+    "pageId": "chin-hsin",
+    "sectionKey": "definition",
+    "label": "Number 22",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [
+      {
+        "original": "沁玉",
+        "pinyin": "qin yu",
+        "gloss": "seeping jade"
+      }
+    ],
+    "rev": 1,
+    "scope": "TTES 22",
+    "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "TTES 22",
+        "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2023 Table 1 opened; name gloss is plain Chinese",
+        "evidenceIds": [
+          "EVIDENCE-A131AB63B57BB07EF0819060"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chin-hsin:not-qing-xin",
+    "pageId": "chin-hsin",
+    "sectionKey": "not-qing-xin",
+    "label": "Not Chin Hsin",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [
+      {
+        "original": "青心",
+        "pinyin": "qing xin",
+        "gloss": "green heart"
+      }
+    ],
+    "rev": 1,
+    "scope": "The spelling confusion between Chin Hsin and Qin Yu",
+    "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+    "sourceIds": [
+      "global-tea-hut-2014-08-p7"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The spelling confusion between Chin Hsin and Qin Yu",
+        "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p9 opened; agrees with live Qing Xin page",
+        "evidenceIds": [
+          "EVIDENCE-204754815218F1A30C65729E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "chin-hsin:protected",
+    "pageId": "chin-hsin",
+    "sectionKey": "protected",
+    "label": "A protected variety",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "chin-hsin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Legal and DNA identification of TTES 22",
+    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+    "sourceIds": [
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Legal and DNA identification of TTES 22",
+        "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hu 2023 abstract and introduction opened",
+        "evidenceIds": [
+          "EVIDENCE-AC10B4A2809F6C26BD10266C",
+          "EVIDENCE-E0977039BB08346078138A34",
+          "EVIDENCE-D6BEE5CFF7CE40A0FF086EB5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:logo-contest-story",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "logo-contest-story",
+    "label": "A prize for the best drawing",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曹承熙",
+        "pinyin": "cáo chéngxī",
+        "gloss": "Cao Chengxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trademark notice of March 1951, as the company tells it.",
+    "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+    "sourceIds": [
+      "thepaper-red-eight-zhong-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The trademark notice of March 1951, as the company tells it.",
+        "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-BBD318E213A48E9E1E580432",
+          "EVIDENCE-0BF6540BD5D4EA510504EF89",
+          "EVIDENCE-D7B7D3CB21D6A961B44352E9",
+          "EVIDENCE-AE0DF858CA9A1FFA4A42D8EB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:many-factories",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "many-factories",
+    "label": "Many factories, one mark",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "ticket pressed into the cake"
+      }
+    ],
+    "rev": 2,
+    "scope": "pu'er wrappers of the state era",
+    "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2017-11-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which makers produced pu'er under the mark, and how that changed",
+        "text": "Through the state era, pu’er from several Yunnan factories reached the market under the Zhong Cha mark, chiefly Kunming, Menghai and Xiaguan. The company was the trader and brand owner, and the factories made the tea. After the factories moved to their own brands in the 1980s and 1990s, Zhong Cha was also put on tea from smaller and newer makers. For that reason the mark belongs to the company, not to one factory or one style of tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "pu'er wrappers of the state era",
+        "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; claim about unchanged recipes removed because one source contradicts it",
+        "evidenceIds": [
+          "EVIDENCE-E09ADA10A363CB4E5A9BFF75",
+          "EVIDENCE-FCFA1DEBFF78654E14641210"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "china-national-tea-corporation:seal-names-why",
+    "pageId": "china-national-tea-corporation",
+    "sectionKey": "seal-names-why",
+    "label": "Why the old cakes have colour names",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "zhongcha",
+        "cnnp"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红印",
+        "pinyin": "hong yin",
+        "gloss": "red seal"
+      },
+      {
+        "original": "蓝印",
+        "pinyin": "lan yin",
+        "gloss": "blue seal"
+      }
+    ],
+    "rev": 1,
+    "scope": "names such as Red Seal and Blue Seal",
+    "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "names such as Red Seal and Blue Seal",
+        "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: two opened specialist articles support each step",
+        "evidenceIds": [
+          "EVIDENCE-51BF753D5B8142E5D28113BB",
+          "EVIDENCE-D8A3DF053BF067521864E32E"
+        ]
       }
     ],
     "pageVisibility": "public"

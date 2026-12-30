@@ -3,956 +3,955 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "huoshan-huangya:notice",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common sensory notes",
-    "text": "People often notice a chestnut smell, a mellow, sweet and nutty taste, and a liquor between green and yellow.",
-    "sourceIds": [
-      "wiki-huoshan-zh",
-      "wikipedia-huoshan-huangya-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huoshan-huangya:yellowing-why",
-    "pageId": "huoshan-huangya",
-    "sectionKey": "yellowing-why",
-    "label": "Warmer, damper, shorter",
+    "claimId": "green:ageing",
+    "pageId": "green",
+    "sectionKey": "ageing",
+    "label": "Keeping green tea",
     "axis": "type",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Green tea family kit",
+    "text": "Green tea is a tea to drink fresh. The sources read give its best time as within about a year of picking, and a shelf life of a year or two when it is sealed. After that it goes flat: the fresh smell fades and the cup turns dull. Nothing read describes a tradition of ageing green tea, and it does not mature the way pu’er or white tea can. Keep it sealed, dark, dry and away from strong smells. If a green tea is sold as old, what counts is how it was kept, because the type itself does not promise anything.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "green:anhui",
+    "pageId": "green",
+    "sectionKey": "anhui",
+    "label": "Anhui green tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "huangya",
-        "huoshan"
-      ],
+      "type": "Green",
       "origin_includes": [
         "anhui"
       ]
     },
-    "terms": [],
-    "rev": 1,
-    "scope": "One processing optimisation of Huoshan Huangya as reported in a 2025 paper",
-    "text": "How a maker sets the yellowing shows in the cup. In one trial on Huoshan Huangya, reported in a 2025 paper on another yellow tea, the leaf was yellowed warmer, damper and for less time: 34 degrees Celsius where it had been 20, 67 percent humidity where it had been 55, and 16 hours where it had been 48. Yellowness rose by 40.5 percent and sweetness by 43.2 percent. Several aroma compounds also sat at suitable levels, among them dimethyl sulfide, which can smell of cooked corn, and the floral geraniol and linalool. All three settings moved together, so the trial does not show which one did the most.",
-    "sourceIds": [
-      "pingyang-yellowing-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huqiu-township-anxi:huang-jin-gui-history",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "huang-jin-gui-history",
-    "label": "Where Huang Jin Gui began",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
     "terms": [
       {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "the cultivar"
-      },
-      {
-        "original": "黄金桂",
-        "pinyin": "huang jin gui",
-        "gloss": "golden osmanthus"
+        "original": "黄山毛峰",
+        "pinyin": "huángshān máofēng",
+        "gloss": "Huangshan Maofeng"
       }
     ],
     "rev": 1,
-    "scope": "Origin legends of the cultivar.",
-    "text": "Huqiu is the home of Huang Dan, the bush whose oolong is called Huang Jin Gui, golden osmanthus. One legend of about 1860 says a bride named Wang Dan brought a seedling from her family home, and that the tea's name echoes hers. Another gives it to a grower who noticed a golden bush beside a brook a decade earlier. Both are stories, and both put the start in the middle of the nineteenth century.",
-    "sourceIds": [
-      "wikipedia-en-huangjin-gui-2023"
-    ],
+    "scope": "Green tea family kit",
+    "text": "Anhui is one of the main green tea provinces of China. Its best-known green tea is Huangshan Maofeng, from the Huangshan mountains: a slightly curled leaf covered in fine white down, fixed and then dried over gentle heat rather than in a pan, which is why it counts as oven-dried and not pan-fired.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "huqiu-township-anxi:one-garden-why",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "one-garden-why",
-    "label": "One garden, six bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "本山",
-        "pinyin": "ben shan",
-        "gloss": "Ben Shan"
-      },
-      {
-        "original": "梅占",
-        "pinyin": "mei zhan",
-        "gloss": "Mei Zhan"
-      },
-      {
-        "original": "大叶乌龙",
-        "pinyin": "da ye wu long",
-        "gloss": "Big Leaf Oolong"
-      },
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "Mao Xie"
-      }
-    ],
-    "rev": 1,
-    "scope": "Design of the six cultivar study.",
-    "text": "Comparing Anxi bushes is hard because the ground changes as well as the plant. A 2026 study got round that by picking six of them, Tie Guan Yin, Huang Jin Gui, Mao Xie, Ben Shan, Mei Zhan and Big Leaf Oolong, from a single plantation in Huqiu in May 2024, so that soil and weather were shared. Differences in smell between them could then be put down more to the plant, each bush showing its own marker compounds.",
-    "sourceIds": [
-      "wang-anxi-six-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huqiu-township-anxi:where-it-is",
-    "pageId": "huqiu-township-anxi",
-    "sectionKey": "where-it-is",
-    "label": "The town called Huqiu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huqiu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湖邱",
-        "pinyin": "Hu Qiu",
-        "gloss": "lake mound"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and make-up.",
-    "text": "Huqiu is a town of Anxi county in southern Fujian. Its name began with the village where the town government sits, Hu Qiu, lake mound, a spot ringed by hills on four sides like a lake. It was later dressed up into the characters that echo Tiger Hill, the well known sight at Suzhou. Luoyan and Meizhuang are among its eighteen villages.",
-    "sourceIds": [
-      "wiki-huqiu-town-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:history",
-    "pageId": "india",
-    "sectionKey": "history",
-    "label": "How an industry was built",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Colonial founding of the industry and its labour",
-    "text": "The Singpho people of the north east were drinking tea from local plants before the British took an interest. The first British tea garden followed at Chabua in Upper Assam in 1837, and commercial making began with the Assam Tea Company around 1840. Between 1848 and 1851 Robert Fortune carried plants and skilled workers out of China. Most of the plants died, and the workers' skill mattered more. The plantations relied heavily on indentured labour, much of it women, often recruited by coercion or trickery.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:known-for",
-    "pageId": "india",
-    "sectionKey": "known-for",
-    "label": "Three names, three landscapes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Character of Assam, Darjeeling and Nilgiri",
-    "text": "Three place names carry most of India's reputation. Assam is warm, low river country planted with its own large-leaf tea, the base of many strong red teas. Darjeeling is steep, cool hill country that grows mostly bushes of Chinese descent. The Nilgiris have two monsoons a year and spells of fog, and their brisk, fragrant tea goes largely into blends. Much of what the country grows it drinks itself, more than 70 percent of it.",
-    "sourceIds": [
-      "wikipedia-history-tea-india",
-      "wikipedia-nilgiri-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:two-teas-why",
-    "pageId": "india",
-    "sectionKey": "two-teas-why",
-    "label": "Two teas domesticated apart",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "DNA of sampled cultivated tea in China and India",
-    "text": "Why do Indian gardens hold such different bushes? A 2016 study read 23 DNA markers in 392 samples from China and India and found three distinct groups: China type, Chinese Assam type and Indian Assam type. The authors conclude that each was probably domesticated on its own, so India's large-leaf tea is a line apart from Yunnan's. The China type sampled in India appears to have come straight from China. About 30 percent of all samples were mixtures of the types, the sign of how freely they cross once planted near one another.",
-    "sourceIds": [
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "india:where-it-is",
-    "pageId": "india",
-    "sectionKey": "where-it-is",
-    "label": "Where India's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "india"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "States and regions that grow tea",
-    "text": "Tea in India is grown in several far apart regions. The large ones are in the north east, above all Assam, and in West Bengal, where Darjeeling sits in the foothills of the Himalayas. In the far south the Nilgiri hills of Tamil Nadu and the hills of Kerala grow it too. Smaller areas include Sikkim and Himachal Pradesh. The industry as a whole, from growing to export, is overseen by the Tea Board of India.",
-    "sourceIds": [
-      "wikipedia-history-tea-india"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "inzatsu-131:aroma-why",
-    "pageId": "inzatsu-131",
-    "sectionKey": "aroma-why",
-    "label": "The grape note",
-    "axis": "plant",
-    "basis": "sourced",
+    "claimId": "green:brewing",
+    "pageId": "green",
+    "sectionKey": "brewing",
+    "label": "Brewing green tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "そうふう",
-        "pinyin": "Sofu",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma compound and inheritance to Sofu",
-    "text": "Its child of note is Sofu, a cross with Yabukita in which Inzatsu 131 gave the pollen. Sofu smells unlike other Japanese tea, and in 2004 researchers traced this to methyl anthranilate, the compound that gives Concord grapes their smell. Of the Japanese cultivars they tested, Sofu alone had it. They then found it in Inzatsu 131 as well, and concluded that it had come down from the Assam side of the family. A later study added methyl jasmonate, a jasmine-like compound, to the explanation: the one gives the fruit, the other the flower.",
-    "sourceIds": [
-      "japan-volatiles-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "inzatsu-131:definition",
-    "pageId": "inzatsu-131",
-    "sectionKey": "definition",
-    "label": "What Inzatsu 131 is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "印雑",
-        "pinyin": "inzatsu",
-        "gloss": "Indian hybrid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, origin and parentage",
-    "text": "Inzatsu 131, in full Shizu Inzatsu 131, is a Shizuoka tea plant with Indian blood. The name records it: inzatsu is short for Indian hybrid. It was chosen from the seedlings of an introduced plant called Manipur No. 5, left to be pollinated freely, so its mother is known and its father is not. A 2024 genome study likewise set it apart from the tight group of Japanese green tea cultivars. The Assam side gives it a floral character unlike the usual Japanese green tea, and breeders have used it for that.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "seimei-genome-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "inzatsu-131:mapping",
-    "pageId": "inzatsu-131",
-    "sectionKey": "mapping",
-    "label": "A parent of the first tea gene map",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "inzatsu-131"
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use in the first tea genetic map",
-    "text": "The plant has served science as well. A genetic map is drawn by crossing two plants and following which stretches of DNA travel together into the offspring, and it works only where the parents differ. The first such map of the tea plant was made from the offspring of Yabukita and Inzatsu 131.",
-    "sourceIds": [
-      "tea-ssr-map-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:history",
-    "pageId": "japan",
-    "sectionKey": "history",
-    "label": "How tea came to Japan",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "the Uji grower credited with the sencha method"
-      }
-    ],
-    "rev": 1,
-    "scope": "Early history of tea in Japan",
-    "text": "Tea came from China with Buddhist monks. Kukai and Saicho may have brought the first seeds in the early 9th century, though the record is uncertain. In 1191 the Zen monk Eisai came back with seeds, and he is credited with making powdered tea, whisked in the bowl, known in Japan. He gave some of the seed to the monk Myoe, who planted it at Toganoo near Kyoto. Rolled leaf for infusing came much later: Nagatani Soen, of the Uji area, worked out the method in 1738.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-en-history-of-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:known-for",
-    "pageId": "japan",
-    "sectionKey": "known-for",
-    "label": "What Japan is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "煎茶",
-        "pinyin": "sencha",
-        "gloss": "steamed and rolled green leaf"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Japanese tea types in general",
-    "text": "Japan is a green tea country, and its green is steamed. Steam stops oxidation where much of China uses a hot pan, and the leaf stays deep green. Sencha, rolled into fine needles, is the everyday form. Gyokuro and tencha, the leaf ground into matcha, come from bushes shaded before picking. Bancha, from later and coarser leaf, roasted hojicha and the pan-fired kamairicha of Kyushu widen the range.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:plants-why",
-    "pageId": "japan",
-    "sectionKey": "plants-why",
-    "label": "Why Uji and Shizuoka differ in their old bushes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "seed-grown local tea, not a named cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of Japanese seed-grown tea",
-    "text": "Before named cultivars, Japanese gardens were grown from seed, and those old mixed plantings are called zairai. A 2019 study read more than ten thousand single-letter DNA differences in 167 tea plants from Japan and abroad. The old teas of Uji fell into one genetic group and those of Shizuoka into two others. The authors suggest the two areas received their tea from China by different routes. So what looks like one national tea plant began as several. Today one Shizuoka selection, Yabukita, covers 62 percent of the country's tea ground, and breeders warn that leaning on it so heavily has narrowed the variety.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "japan:where-it-is",
-    "pageId": "japan",
-    "sectionKey": "where-it-is",
-    "label": "Where Japan's tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "japan"
-      ]
+      "type": "Green"
     },
     "terms": [],
-    "rev": 1,
-    "scope": "Tea geography of Japan",
-    "text": "Japan is a long chain of islands, and its tea reaches far along it, from Akita in the north to Okinawa in the south. Most of it grows where summers are hot and humid and winters cold and dry. Shizuoka on the main island has the most tea ground, with Kagoshima on Kyushu second and Mie third. In 2024 Kagoshima passed Shizuoka for the first time in the weight of tea it makes. Uji, in Kyoto, has far less ground and the older name.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
+    "rev": 2,
+    "scope": "Green tea family kit",
+    "text": "Use about 3 to 5 grams to 100 ml in a gaiwan or a small glass, with water well below the boil, about 80 to 85°C, because hotter water scalds the tender leaf and draws out bitterness. A rinse is optional; if you give one, keep it to a few seconds. Start with 10 to 15 seconds and add a few seconds each round. It gives fewer infusions than oolong, usually four or five. The youngest bud teas like the cooler end; larger, older leaf can take a little more heat and time. If a cup turns bitter, cool the water or pour sooner.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "jasmine-tea:definition",
-    "pageId": "jasmine-tea",
-    "sectionKey": "definition",
-    "label": "Tea that has slept with flowers",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "茉莉花茶",
-        "pinyin": "mo li hua cha",
-        "gloss": "jasmine flower tea"
-      },
-      {
-        "original": "香片",
-        "pinyin": "xiang pian",
-        "gloss": "fragrant slices, a northern name"
-      }
-    ],
-    "rev": 1,
-    "scope": "What it is, its base teas and names",
-    "text": "Jasmine tea is finished tea scented with fresh blossoms of Jasminum sambac, a shrub of the olive family. The base is most often a baked green tea, though white, oolong and red teas are used too, so the name says what was done to the tea and not which family it came from. Dry leaf takes up the scent from living flowers, which are then sifted out. Leaf sprayed with jasmine essence is a different product. An older northern name, xiang pian, fragrant slices, means the same tea.",
-    "sourceIds": [
-      "wikipedia-en-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:history",
-    "pageId": "jasmine-tea",
-    "sectionKey": "history",
-    "label": "From a sealed jar to Fuzhou",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "福州",
-        "pinyin": "Fuzhou",
-        "gloss": "capital of Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Arrival of the plant, Ming recipe, Qing spread, listings",
-    "text": "Jasmine is a southern plant, believed to have reached China by way of India. A sixteenth century Ming tea manual lists it among the flowers to layer with tea, starting from three parts tea to one of blossom, picked before fully open. Jasmine tea became widespread only under the Qing, and Fuzhou grew into its great centre. The city's jasmine and tea system was named a Globally Important Agricultural Heritage System in 2014. Its scenting craft is part of the Chinese tea making traditions that UNESCO listed in 2022.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "jasmine-rounds-2023",
-      "wikipedia-en-jasmine-tea-2026",
-      "wikipedia-zh-jasmine-tea-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:night-why",
-    "pageId": "jasmine-tea",
-    "sectionKey": "night-why",
-    "label": "Why the work is done at night",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jasmine-tea"
-    },
-    "terms": [
-      {
-        "original": "含苞",
-        "pinyin": "han bao",
-        "gloss": "still in bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Flower opening and emission in one jasmine cultivar",
-    "text": "A jasmine flower opens once, usually between 6 and 8 in the evening, and lasts less than a day. Pickers gather closed buds in daylight and judge which will open that same night. A bud that has opened already is no use, and neither is one that never opens. A 2017 study in Fujian's most planted jasmine shows why. Closed buds gave off very little. As the petals began to move, linalool, a fresh floral compound also found in tea, jumped more than tenfold. Then, with the flower open, alpha farnesene and benzyl acetate reached their height, and by the time the petals faded all three had dropped. The scent is made as the flower opens and is not stored in the bud, so the tea has to be waiting when it happens.",
-    "sourceIds": [
-      "jasmine-stages-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jasmine-tea:notice",
-    "pageId": "jasmine-tea",
-    "sectionKey": "notice",
+    "claimId": "green:common-impressions",
+    "pageId": "green",
+    "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "jasmine-tea"
+      "type": "Green"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions of the kind",
-    "text": "In jasmine tea people often notice the scent before the first sip, then a soft, sweet finish under the flowers. A few dry petals are sometimes left in the leaf, and they say little about how well a tea was scented.",
+    "scope": "Green tea family kit",
+    "text": "A fresh, clean cup that many call crisp, with a sweet, soft finish, and a pale green to yellow-green liquor. The smell runs from fresh leaf to flowers, and steamed teas lean grassy or seaweed-like. Too much heat or too long a steep turns the cup bitter and drying.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "jasmine-tea:rounds",
-    "pageId": "jasmine-tea",
-    "sectionKey": "rounds",
-    "label": "Round after round",
+    "claimId": "green:definition",
+    "pageId": "green",
+    "sectionKey": "definition",
+    "label": "What green tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green"
+    },
+    "terms": [
+      {
+        "original": "绿茶",
+        "pinyin": "lǜ chá",
+        "gloss": "green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Green tea family kit",
+    "text": "Green tea is the tea whose leaf is never allowed to oxidise. Soon after picking, the leaf is heated, and the heat stops the leaf’s own enzymes before they can turn it brown, so it keeps its green colour and its fresh, leafy taste. That sets it apart from red tea, where the change is let run to the end, and from oolong, where it is stopped halfway. Green tea is made in many provinces of China, Zhejiang, Jiangsu and Anhui among them, and in Japan, Taiwan and elsewhere.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "green:making",
+    "pageId": "green",
+    "sectionKey": "making",
+    "label": "How green tea is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green"
+    },
+    "terms": [
+      {
+        "original": "杀青",
+        "pinyin": "shā qīng",
+        "gloss": "fixing, killing the green"
+      },
+      {
+        "original": "揉捻",
+        "pinyin": "róu niǎn",
+        "gloss": "rolling"
+      }
+    ],
+    "rev": 1,
+    "scope": "Green tea family kit",
+    "text": "Green tea is made in three steps, and each has a reason. First the leaf is fixed, heated fast in a hot pan or drum, or with steam, to stop the enzymes; the Chinese trade calls this killing the green, and it is the step that makes the tea green. Then the leaf is rolled, twisted and pressed, so it takes its shape and lets out a little juice. Last it is dried, by pan, oven heat or sun, until only a few percent of water is left, so it keeps and does not go mouldy.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "green:styles",
+    "pageId": "green",
+    "sectionKey": "styles",
+    "label": "The main styles",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green"
+    },
+    "terms": [
+      {
+        "original": "炒青",
+        "pinyin": "chǎo qīng",
+        "gloss": "pan-fired green tea"
+      },
+      {
+        "original": "蒸青",
+        "pinyin": "zhēng qīng",
+        "gloss": "steamed green tea"
+      },
+      {
+        "original": "烘青",
+        "pinyin": "hōng qīng",
+        "gloss": "oven-dried green tea"
+      },
+      {
+        "original": "晒青",
+        "pinyin": "shài qīng",
+        "gloss": "sun-dried green tea"
+      },
+      {
+        "original": "西湖龙井",
+        "pinyin": "xī hú lóngjǐng",
+        "gloss": "West Lake Longjing"
+      },
+      {
+        "original": "碧螺春",
+        "pinyin": "bìluóchūn",
+        "gloss": "Biluochun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Green tea family kit",
+    "text": "Green tea is sorted by how it is fixed and how it is dried. Pan-fired tea is dried in the pan and is the usual Chinese way; West Lake Longjing from Zhejiang, flat and straight, is the best-known example, and Biluochun from Jiangsu is curled into small snails. Steamed tea is fixed with steam, which is the usual Japanese way, and it gives a deeper green leaf and a grassier, sometimes seaweed-like taste. Oven-dried tea is dried over gentle heat after fixing, which leaves the leaf looser and keeps more of its white down. Sun-dried tea is dried in sunlight.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gu-hua-cha:definition",
+    "pageId": "gu-hua-cha",
+    "sectionKey": "definition",
+    "label": "What gu hua means",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "jasmine-tea"
+      "grade": "gu-hua-cha"
     },
     "terms": [
       {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting"
-      },
-      {
-        "original": "窨次",
-        "pinyin": "yin ci",
-        "gloss": "number of scenting rounds"
-      },
-      {
-        "original": "提花",
-        "pinyin": "ti hua",
-        "gloss": "the last, undried scenting round"
+        "original": "谷花",
+        "pinyin": "gu hua",
+        "gloss": "grain flower"
       }
     ],
     "rev": 1,
-    "scope": "Layering, drying, repeated scenting and the final round",
-    "text": "Spring tea waits for the summer flowers. Leaf and blossom are laid together for about 12 hours, the spent flowers are sifted out, and the leaf is dried again before the next round with fresh flowers. A last, lighter round of 4 to 6 hours, called tihua, is left undried. A 2023 study in Fuzhou found the scent grew fresher, stronger, purer and longer lasting with each round. The biggest gain came in the first two, with smaller gains in the third and fourth, and tihua did most for freshness.",
+    "scope": "Yunnan pu'er raw leaf",
+    "text": "Gu hua, grain flower, is the Yunnan name for the autumn picking of pu'er leaf. It names a season and nothing else. A gu hua tea can come from any mountain, from old trees or from garden bushes, and it can be sold loose, pressed raw or made into ripe tea.",
     "sourceIds": [
-      "jasmine-rounds-2023"
+      "wikipedia-zh-puer"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "jasmine-tea:two-homes",
-    "pageId": "jasmine-tea",
-    "sectionKey": "two-homes",
-    "label": "Fuzhou and Hengzhou",
+    "claimId": "gu-hua-cha:dry-rice-story",
+    "pageId": "gu-hua-cha",
+    "sectionKey": "dry-rice-story",
+    "label": "Named by the rice in the next field",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "gu-hua-cha"
+    },
+    "terms": [
+      {
+        "original": "谷花",
+        "pinyin": "gǔhuā",
+        "gloss": "grain flower"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the name means and what happened to it in 1958.",
+    "text": "Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.\n\nThat was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.\n\nThe other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.\n\nIn 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same.",
+    "sourceIds": [
+      "sina-gu-hua-cha-2015"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gu-hua-cha:season-why",
+    "pageId": "gu-hua-cha",
+    "sectionKey": "season-why",
+    "label": "Why autumn leaf differs from spring",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "jasmine-tea"
+      "grade": "gu-hua-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "season effects in Chinese tea generally",
+    "text": "The clearest difference that has been measured is in the amino acids, which carry much of tea's sweetness and savour. A 2025 analysis of 2,983 Chinese teas of seven types, raw pu'er among them, found the most in spring tea, well above summer and autumn. A second study in 2025 made white tea from two cultivars grown on one Sichuan plantation, in spring and again in autumn. The spring tea had more amino acids and soluble sugar, and the autumn tea more caffeine and polyphenols. Neither study looked at gu hua pu'er by itself, so this is the pattern of the seasons and not a measurement of any autumn cake.",
+    "sourceIds": [
+      "huang-2025",
+      "li-amino-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gu-hua-cha:seasons",
+    "pageId": "gu-hua-cha",
+    "sectionKey": "seasons",
+    "label": "Its place in the year",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "gu-hua-cha"
+    },
+    "terms": [
+      {
+        "original": "二水",
+        "pinyin": "er shui",
+        "gloss": "second water, summer tea"
+      },
+      {
+        "original": "春尖",
+        "pinyin": "chun jian",
+        "gloss": "spring tips"
+      }
+    ],
+    "rev": 1,
+    "scope": "the season names",
+    "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year.",
+    "sourceIds": [
+      "wikipedia-zh-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:forest-neighbours-why",
+    "pageId": "guafengzhai",
+    "sectionKey": "forest-neighbours-why",
+    "label": "What tree neighbours do to a tea leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "氨基酸",
+        "pinyin": "ānjīsuān",
+        "gloss": "amino acids"
+      },
+      {
+        "original": "板栗",
+        "pinyin": "bǎnlì",
+        "gloss": "Chinese chestnut"
+      }
+    ],
+    "rev": 1,
+    "scope": "A chestnut intercropping study, not Guafengzhai leaf",
+    "text": "A tea tree among other trees shares their shade and their fallen leaves. A 2021 study measured what company does to the leaf, comparing tea grown among Chinese chestnut trees since the 1980s with tea grown alone in the same region. Of the amino acids it tracked, 21 were higher in the leaf from under the chestnuts and only 3 lower, and about half of the ones that rose are good for taste. Sugars were higher too, and some bitter flavonoids lower. Tasters ranked that tea above the other. A chestnut orchard is not an old forest and the tea was a green tea, so this shows the direction of the effect and not its size at Guafengzhai.",
+    "sourceIds": [
+      "chestnut-tea-intercrop-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:history-history",
+    "pageId": "guafengzhai",
+    "sectionKey": "history-history",
+    "label": "A young name in tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "How the village came to sell tea",
+    "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:known-for",
+    "pageId": "guafengzhai",
+    "sectionKey": "known-for",
+    "label": "What Guafengzhai is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "丁家寨",
+        "pinyin": "Dīngjiā zhài",
+        "gloss": "Dingjiazhai, a neighbouring Yao village"
+      }
+    ],
+    "rev": 1,
+    "scope": "General reputation, not any lot",
+    "text": "Tea King Tree is the ground that made the village's name, liked for sweetness, freshness and vigour with a fragrance that lingers. Within Yiwu, old tree leaf from Guafengzhai and Dingjiazhai has drawn the highest prices. The draw is the setting: tea trees scattered among other trees, filtered light and slow spring growth, too spread out for anyone to spray.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p25",
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:regrown-trees",
+    "pageId": "guafengzhai",
+    "sectionKey": "regrown-trees",
+    "label": "Trees that look like bushes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Old tea in the Tea King Tree grounds",
+    "text": "Some of the old tea in the Tea King Tree forest has no visible trunk and could be taken for shrubs. The villagers' explanation is fire. Forest fires, some of them from clearing land to farm, burned the trunks away, but the roots lived and new stems rose from them. So a thin stem there may be standing on a much older root.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:salt-walk-story",
+    "pageId": "guafengzhai",
+    "sectionKey": "salt-walk-story",
+    "label": "Three days for a sack of salt",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Ma Xuewen’s own memories of the village.",
+    "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:tea-grounds",
+    "pageId": "guafengzhai",
+    "sectionKey": "tea-grounds",
+    "label": "One name, several forests",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "茶王树",
+        "pinyin": "Chá wáng shù",
+        "gloss": "Tea King Tree garden"
+      },
+      {
+        "original": "茶坪",
+        "pinyin": "Chápíng",
+        "gloss": "tea flat"
+      },
+      {
+        "original": "白沙河",
+        "pinyin": "Báishā hé",
+        "gloss": "white sand river"
+      }
+    ],
+    "rev": 1,
+    "scope": "The main tea grounds of the village",
+    "text": "No old tea grows at the village itself. Most of it comes from Tea King Tree, a forest ground nearly 20 km to the north west. Chaping, the tea flat, is about 18 km to the south, and Baisha River about 10 km to the south west, with several smaller grounds besides. They do not cost the same, and Baisha River has been the cheapest, so the village name alone leaves out something worth knowing: which forest the leaf came from.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p37",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guafengzhai:where-it-is",
+    "pageId": "guafengzhai",
+    "sectionKey": "where-it-is",
+    "label": "A Yao village by the Laos border",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guafengzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "刮风寨",
+        "pinyin": "Guāfēng zhài",
+        "gloss": "windy village"
+      },
+      {
+        "original": "瑶族",
+        "pinyin": "Yáo zú",
+        "gloss": "the Yao people"
+      },
+      {
+        "original": "曼撒",
+        "pinyin": "Mànsā",
+        "gloss": "Mansa, one of the old six mountains"
+      }
+    ],
+    "rev": 1,
+    "scope": "The village and where it sits",
+    "text": "Guafengzhai is a village of about a hundred Yao families in the Yiwu mountains, deep in old forest near the border with Laos. The name means windy village, for the mountain pass it sits in. A road to Yiwu was only opened in 2001. The Yao here once moved every few years as their fields wore out, and were settled in this one place in the 1950s. Tea King Tree, the tea ground most often named, belonged in Qing times to Mansa, the sixth of the old tea mountains, whose place in the list Yiwu later took.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p17",
+      "global-tea-hut-2021-06-p21"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:drinking-culture",
+    "pageId": "guangdong",
+    "sectionKey": "drinking-culture",
+    "label": "How Guangdong drinks tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "工夫茶",
+        "pinyin": "gōngfu chá",
+        "gloss": "gongfu tea"
+      },
+      {
+        "original": "饮茶",
+        "pinyin": "yǐn chá",
+        "gloss": "yum cha, drinking tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chaozhou gongfu tea and yum cha as drinking habits of the province; not a rule for every household",
+    "text": "Tea is a daily habit here, in two very different forms. In the east, Chaozhou gongfu tea is the local way of brewing: small pots and cups, quick infusions, and a tea station at the front of many shops and homes. In Guangzhou and the delta, tea is drunk at yum cha, the morning or midday meal of a pot of tea with small dishes of dim sum. Pu'er, chrysanthemum and other teas are served this way, and pu'er has long been an everyday tea for ordinary people across the province.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:known-for",
+    "pageId": "guangdong",
+    "sectionKey": "known-for",
+    "label": "What Guangdong is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush; Phoenix oolong"
+      },
+      {
+        "original": "英德红茶",
+        "pinyin": "Yīngdé hóngchá",
+        "gloss": "Yingde black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two teas Guangdong is known for as a tea producer; not volume or the other teas made in the province",
+    "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:phoenix-dancong",
+    "pageId": "guangdong",
+    "sectionKey": "phoenix-dancong",
+    "label": "Phoenix Mountain and dancong",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰单丛",
+        "pinyin": "Fènghuáng dāncóng",
+        "gloss": "Phoenix single-bush oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Mountain oolong as Guangdong's best known tea; details left to the phoenix-mountain page",
+    "text": "The oolong of Phoenix Mountain, in Chaozhou in the east, is the province's best known tea. It is valued for its strong scent, floral or fruity depending on the bush, and for old trees that give each tea its own character. The mountain, its villages and its trees have their own page, so this page does not repeat them. On a label, Guangdong alone says very little, and the mountain or village name is what points to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:storage",
+    "pageId": "guangdong",
+    "sectionKey": "storage",
+    "label": "Hong Kong and Guangdong storage",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "香港仓",
+        "pinyin": "Xiānggǎng cāng",
+        "gloss": "Hong Kong storage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong and Guangzhou as named places of traditional pu'er storage; not a guarantee about any labelled tea",
+    "text": "Hong Kong and Guangzhou are the places the trade names when it talks about traditionally stored pu'er. Both are hot and humid, which ages tea faster and darker than a dry climate does. Old pu'er sat for decades in the storerooms of Hong Kong teahouses and restaurants, and the \"Hong Kong storage\" label grew out of that. Whether a given tea sold under that name was really kept in Hong Kong, and how damp it was, is not something the label settles. See the pu'er pages for what storage does to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:trade-hub",
+    "pageId": "guangdong",
+    "sectionKey": "trade-hub",
+    "label": "A trading province",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芳村",
+        "pinyin": "Fāngcūn",
+        "gloss": "Fangcun, tea market in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangzhou and Fangcun as a tea trading centre; not a statement about where tea is grown",
+    "text": "Guangdong's weight in tea comes as much from its ports and markets as from its gardens. Guangzhou has been a gateway for tea leaving China, and its Fangcun market is described as the largest tea trading centre in the south, with thousands of shops and merchants from many provinces, Hong Kong and Taiwan. Pu'er in particular moves through Guangzhou, and for most of the last century its main buyers were in Hong Kong and Taiwan. A tea sold in Guangzhou is therefore not a tea grown in Guangdong.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:where-it-is",
+    "pageId": "guangdong",
+    "sectionKey": "where-it-is",
+    "label": "Where Guangdong is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "广东",
+        "pinyin": "Guǎngdōng",
+        "gloss": "Guangdong"
+      },
+      {
+        "original": "广州",
+        "pinyin": "Guǎngzhōu",
+        "gloss": "Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangdong as a province: position, climate, where tea is grown",
+    "text": "Guangdong is a large province on the south coast of China, built around the Pearl River Delta. Its capital is Guangzhou, the old Canton, and Hong Kong and Macao sit beside it. The climate is hot and humid, with a rainy season and a drier one. Tea is grown mostly in the hills of the east and the north, away from the delta.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangdong:yingde-black",
+    "pageId": "guangdong",
+    "sectionKey": "yingde-black",
+    "label": "Yingde black tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "英德红茶",
+        "pinyin": "Yīngdé hóngchá",
+        "gloss": "Yingde black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Yingde black tea only; not Guangdong's other teas",
+    "text": "Yingde, north of Guangzhou, makes the province's black tea. It is a young style by Chinese standards: machine production began in the late 1950s, and much of it has been sold abroad. Writers describe it as sweet, with a cocoa or chocolate note, and a malty, slightly peppery finish. It is not a mountain tea in the way Phoenix oolong is, and it should not be read as a fact about the province's other teas.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangxi:hengzhou-jasmine",
+    "pageId": "guangxi",
+    "sectionKey": "hengzhou-jasmine",
+    "label": "Hengzhou jasmine tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
     },
     "terms": [
       {
         "original": "横州",
-        "pinyin": "Hengzhou",
-        "gloss": "city in Guangxi, formerly Heng County"
+        "pinyin": "Héngzhōu",
+        "gloss": "Hengzhou"
+      },
+      {
+        "original": "茉莉花茶",
+        "pinyin": "mòlìhuā chá",
+        "gloss": "jasmine tea"
       }
     ],
     "rev": 1,
-    "scope": "The two centres and where base tea comes from",
-    "text": "Fuzhou lies in a river basin ringed by mountains, with jasmine planted near the rivers and tea on the slopes above. Most jasmine tea is now made farther southwest, in Hengzhou in Guangxi, which Chinese Wikipedia credits with about 80 percent of China's output. Hengzhou grows the flowers on a large scale and also scents tea brought in from other regions, so the garden that grew the leaf and the town that scented it can be far apart.",
-    "sourceIds": [
-      "hengzhou-zhwiki",
-      "wikipedia-en-jasmine-tea-2026"
-    ],
+    "scope": "Hengzhou jasmine scenting and flower growing; not Guangxi's other teas",
+    "text": "The other tea Guangxi is known for is jasmine tea from Hengzhou, a county-level city. Hengzhou is described as the largest jasmine growing area in China, and a very large part of the country's jasmine flowers are picked there, which is why so much scented tea starts from its flowers. This is a scented tea of a different kind from Liu Bao, and the two share nothing but the province.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "jia-ji:blue-seal",
-    "pageId": "jia-ji",
-    "sectionKey": "blue-seal",
-    "label": "Grade A and B on early cakes",
-    "axis": "grade",
-    "basis": "sourced",
+    "claimId": "guangxi:hengzhou-jasmine-history",
+    "pageId": "guangxi",
+    "sectionKey": "hengzhou-jasmine-history",
+    "label": "China's jasmine capital",
+    "axis": "place",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "jia-ji"
+      "origin_includes": [
+        "guangxi"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "grades on Blue Seal and Red Seal cakes",
-    "text": "The clearest case is the Blue Seal family of raw pu'er cakes of the 1950s, some printed grade A and some grade B. Buyers' prejudice between the two caused trouble, so the grades were stamped over with a dark blue block and the cakes sold mixed. Chen Zhitong, a long student of these cakes, finds little difference between them in the cup. Red Seal is another matter: the few cakes marked grade A he reads as blended with more buds. The same two words can mean almost nothing on one wrapper and something real on another.",
+    "scope": "China's jasmine capital",
+    "text": "Hengzhou is known in the tea trade and the press as China's capital of jasmine flowers. Chinese Wikipedia puts its jasmine tea at about 80 percent of China's output, the first in the country, and notes that it also scents tea made elsewhere into jasmine tea. Such shares move from year to year and with what is counted, so read it as a scale, not an exact figure.",
     "sourceIds": [
-      "global-tea-hut-2018-12-p43",
-      "global-tea-hut-2018-12-p53"
+      "hengzhou-zhwiki"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "jia-ji:definition",
-    "pageId": "jia-ji",
+    "claimId": "guangxi:known-for-liu-bao",
+    "pageId": "guangxi",
+    "sectionKey": "known-for-liu-bao",
+    "label": "What Guangxi is known for in dark tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangxi's reputation for Liu Bao only; the style itself is on liu-bao",
+    "text": "Guangxi is known above all for Liu Bao, a dark tea the trade values for how it ages. It matters to buyers as the one famous dark tea of the south, made for the hot, humid life of Chinese workers in Southeast Asia, and Wuzhou has grown it into a large industry with its own protected name. The style, its making and its aged stock are on the Liu Bao page, so this page does not repeat them.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangxi:land-and-climate",
+    "pageId": "guangxi",
+    "sectionKey": "land-and-climate",
+    "label": "What the land gives the tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and setting of the Wuzhou area, as the trade links them to Liu Bao ageing; not the whole province",
+    "text": "Wuzhou sits near the Tropic of Cancer, with a warm, wet, subtropical monsoon climate, plenty of rain, and hills and forest all around. People in the trade link this damp, steady warmth to the way Liu Bao ages slowly in cool storehouses, because the microbes that shape a dark tea like it. The soils are acidic, and the trade sees the setting as part of why Liu Bao is made here and not simply anywhere.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangxi:on-a-label",
+    "pageId": "guangxi",
+    "sectionKey": "on-a-label",
+    "label": "Guangxi on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reading Guangxi, Wuzhou, Cangwu and Liubao as place words on a label",
+    "text": "Guangxi on a label names a region, not a style. A Guangxi dark tea is most often Liu Bao, but a tea from Guangxi can also be jasmine, and a tea made like Liu Bao elsewhere is not from Guangxi. The finer names, Wuzhou, Cangwu and Liubao, tell you more than the province does.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangxi:where-it-is",
+    "pageId": "guangxi",
+    "sectionKey": "where-it-is",
+    "label": "Where Guangxi is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "广西",
+        "pinyin": "Guǎngxī",
+        "gloss": "Guangxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangxi as a province-level region and its two best known teas",
+    "text": "Guangxi is a province-level region in the south of China, officially the Guangxi Zhuang Autonomous Region, and it borders Guangdong on its eastern side. Its tea is not one thing. Two very different teas carry its name: Liu Bao, an aged dark tea from the east, and jasmine tea from Hengzhou.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "guangxi:wuzhou-and-cangwu",
+    "pageId": "guangxi",
+    "sectionKey": "wuzhou-and-cangwu",
+    "label": "How Wuzhou and Cangwu sit inside it",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu"
+      },
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "Liubao"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Wuzhou city, Cangwu county and Liubao town nest inside Guangxi, as place names on Liu Bao",
+    "text": "Wuzhou is the city in eastern Guangxi that anchors the Liu Bao trade, and Cangwu is a county under it. Liubao town, which gave the tea its name, lies in Cangwu. When a label says Wuzhou it names the wider tea area and the city's factories, and when it says Cangwu or Liubao it points to the original home of the tea. Making has since spread to other counties around Wuzhou, so the three names are nested rather than interchangeable.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gui-fei:consort-name",
+    "pageId": "gui-fei",
+    "sectionKey": "consort-name",
+    "label": "Which consort",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
+      ]
+    },
+    "terms": [
+      {
+        "original": "楊貴妃",
+        "pinyin": "yáng guìfēi",
+        "gloss": "Yang Guifei"
+      },
+      {
+        "original": "荔枝",
+        "pinyin": "lìzhī",
+        "gloss": "lychee"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Gui fei was a title at the Chinese court, for a consort who ranked just below the empress. The record kept in Taiwan says the tea was called that for its grace and splendor, and a taste that goes on and on.\n\nBut say gui fei to anyone Chinese and they think of one woman, Yang Guifei, whom an emperor of the Tang dynasty loved so much that he forgot to govern. She was mad about lychees. They grew far away in the south and spoil in days, so riders brought them to her, changing horses all the way. A poet wrote that when she saw the dust of a horse on the road she smiled, and nobody else knew that it was the lychees coming.\n\nThe tea smells of lychee. The record doesn’t say that this is why they chose the name, but it fits her well.",
+    "sourceIds": [
+      "ncmb-guifei"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "gui-fei:definition",
+    "pageId": "gui-fei",
     "sectionKey": "definition",
-    "label": "What the words mean",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [
-      {
-        "original": "甲级",
-        "pinyin": "jia ji",
-        "gloss": "grade A"
-      },
-      {
-        "original": "乙级",
-        "pinyin": "yi ji",
-        "gloss": "grade B, a different word from the yi ji that means first grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "meaning and use of the word",
-    "text": "Jia is the first of the ten old counting signs that China uses much as English uses A, B and C, and ji means grade. So jia ji on a wrapper reads as grade A, with grade B below it. Grade B is also spelled yi ji, but it is a different word from the yi ji that means first grade. The mark ranks a tea within one maker's own line. It names no place, year, tree or way of making.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jia-ji:tuo",
-    "pageId": "jia-ji",
-    "sectionKey": "tuo",
-    "label": "On the tuo from Xiaguan",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "jia-ji"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Xiaguan Jia Ji tuocha",
-    "text": "The name many drinkers meet it on is the Jia Ji tuo cha of the Xiaguan factory, a small bowl shaped cake of raw pu'er that has been made for decades. Here the grade has become part of a product's name, and it points to a recipe as much as to a sorting of leaf.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:beiyuan-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "beiyuan-history",
-    "label": "North Park, the Song tribute gardens",
-    "axis": "place",
+    "label": "Bitten, then roasted",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "jianou"
+        "taiwan",
+        "lugu",
+        "nantou"
+      ],
+      "name_any": [
+        "gui fei",
+        "guifei"
       ]
     },
     "terms": [
       {
-        "original": "北苑",
-        "pinyin": "Bei Yuan",
-        "gloss": "North Park"
+        "original": "貴妃茶",
+        "pinyin": "guìfēi chá",
+        "gloss": "consort tea"
       },
       {
-        "original": "凤凰山",
-        "pinyin": "Feng Huang Shan",
-        "gloss": "Phoenix Mountain"
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "the little green leafhopper"
       }
     ],
     "rev": 1,
-    "scope": "The Song tribute gardens. This Phoenix Mountain is not the Chaozhou one.",
-    "text": "Beiyuan, North Park, is the reason tea history keeps returning here. In 933 a grower named Zhang Tinghui gave his gardens on Phoenix Mountain to the King of Min, who made them a royal estate and left Zhang to run it. Under the Northern Song this became the main source of the court's tribute cakes, and Emperor Huizong praised their dragon rounds and phoenix cakes in his treatise on tea of 1107.",
+    "scope": "public Tea Wisdom page",
+    "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
     "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:end-of-cakes-history",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "end-of-cakes-history",
-    "label": "The order that ended the cakes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The 1391 decree.",
-    "text": "The end came from the Ming founder. In 1391 Zhu Yuanzhang ordered Jianning to stop making dragon rounds, whose kneading and pressing into silver moulds weighed heavily on the people, and to send whole buds instead. He named four kinds of bud tea and set aside five hundred tea households, freed from forced labour, to grow them. Whole leaf tea was already widely drunk by then, and the order put an end to the court's demand for pressed cakes.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jian-ou-city-fujian:where-it-is",
-    "pageId": "jian-ou-city-fujian",
-    "sectionKey": "where-it-is",
-    "label": "The old seat of northern Fujian",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "建州",
-        "pinyin": "Jianzhou",
-        "gloss": "the Tang prefecture"
-      },
-      {
-        "original": "建宁",
-        "pinyin": "Jianning",
-        "gloss": "the later prefecture name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and old name.",
-    "text": "Jian'ou is a county level city of Nanping in northern Fujian, south east of the Wuyi range on the upper Min river. It was once Jianzhou, and the old name Jianning in court records points here too. It is the largest county level area in the province, with wide bamboo forest beside its tea and fruit.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p53",
-      "wiki-jianou-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:beside-yiwu",
-    "pageId": "jiangcheng",
-    "sectionKey": "beside-yiwu",
-    "label": "Next door to Yiwu",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trade with neighbouring Yiwu",
-    "text": "Jiangcheng borders the old tea mountains of Xishuangbanna on their north side, and some of its leaf crosses that line. One writer on Yiwu noted that terrace tea brought in from Jiangcheng was cheap enough to keep down the price of Yiwu's own. So the two places meet in the market as well as on the map, though the old reputation belongs to Yiwu and its mountains and not to the county next door.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p25",
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:land",
-    "pageId": "jiangcheng",
-    "sectionKey": "land",
-    "label": "Warm, wet and mixed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "整董",
-        "pinyin": "Zhěngdǒng",
-        "gloss": "Zhengdong town"
-      }
-    ],
-    "rev": 1,
-    "scope": "County-wide climate and crops",
-    "text": "The county lies at the tail end of the Wuliang mountains, falling from about 2,200 metres to river valleys not much above 300. It is warm and wet, near 19 degrees Celsius on average, with around 2,000 mm of rain a year and no frost. Tea is one crop among many here, beside rubber, coffee, rice, corn and bananas. Zhengdong, one of its towns, is home to a herd of about 44 wild Asian elephants.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:places-why",
-    "pageId": "jiangcheng",
-    "sectionKey": "places-why",
-    "label": "How much can a county explain?",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study of 26 mountains across Pu'er City; not a test of Jiangcheng",
-    "text": "Jiangcheng is a county, not a mountain, so what does a county's name tell you about a tea? A 2024 study asked something close to that. It took raw pu'er from 26 tea mountains across Pu'er City, all made with the same settings, and measured 225 aroma compounds. County turned out to matter more than latitude, longitude or height for the type of aroma a tea had. The authors suspect that is partly people: growers in one county tend their trees in similar ways. Yet all four factors together explained only about 37% of the differences in aroma. The rest has to come from somewhere closer to the leaf, such as the trees themselves and the garden they stand in.",
-    "sourceIds": [
-      "puer-mountain-aroma-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jiangcheng:where-it-is",
-    "pageId": "jiangcheng",
-    "sectionKey": "where-it-is",
-    "label": "Where Jiangcheng is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jiangcheng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "江城",
-        "pinyin": "Jiāngchéng",
-        "gloss": "river town"
-      },
-      {
-        "original": "李仙江",
-        "pinyin": "Lǐxiān Jiāng",
-        "gloss": "Lixian River"
-      },
-      {
-        "original": "曼老江",
-        "pinyin": "Mànlǎo Jiāng",
-        "gloss": "Manlao River"
-      },
-      {
-        "original": "勐野江",
-        "pinyin": "Měngyě Jiāng",
-        "gloss": "Mengye River"
-      },
-      {
-        "original": "一城连三国",
-        "pinyin": "yī chéng lián sān guó",
-        "gloss": "one town joining three countries"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county, its name and borders",
-    "text": "Jiangcheng, river town, is a county of Pu'er City in the far south of Yunnan. It takes its name from the three rivers around it, the Lixian, the Manlao and the Mengye. It is the only county in China that borders both Laos and Vietnam, so people call it one town joining three countries. The county was set up in 1929 from parts of Ning'er, Mojiang and Yuanjiang, and is now a Hani and Yi autonomous county.",
-    "sourceIds": [
-      "cao-jiangcheng-plants-2020",
-      "zhwiki-jiangcheng-county-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jianyang:hares-fur-why",
-    "pageId": "jianyang",
-    "sectionKey": "hares-fur-why",
-    "label": "Why the glaze grows fur",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Jian ware glaze",
-    "text": "The lines are not painted. The potters used local clay rich in iron, and mixed the glaze from much the same clay with wood ash to make it melt. At about 1,300 degrees the molten glaze separates, excess iron is forced out of it, and the pattern called hare's fur appears. The glaze is also on the move: where a bowl stood tilted in the kiln, it ran down the side in drips and pooled, and stayed that way when it cooled. The kiln decided the pattern, which is why the effects fall at random and no potter could draw the same bowl twice.",
-    "sourceIds": [
-      "wikipedia-en-jian-ware-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jianyang:jian-ware",
-    "pageId": "jianyang",
-    "sectionKey": "jian-ware",
-    "label": "The black bowls of Shuiji",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "jianyang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水吉",
-        "pinyin": "Shuiji",
-        "gloss": "the town of the kilns"
-      },
-      {
-        "original": "建盏",
-        "pinyin": "jian zhan",
-        "gloss": "Jian tea bowl"
-      },
-      {
-        "original": "天目",
-        "pinyin": "tian mu",
-        "gloss": "tenmoku in Japanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "Jian ware kilns at Shuiji",
-    "text": "At Shuiji, in Jianyang, stood the Jian kilns, known for black-glazed tea bowls. In the Song dynasty people whisked tea and judged it in contests, and the experts at these contests were fond of the black bowls, with glazes lined like rabbit fur or spotted like oil. The court and high officials valued them too, and kilns all over Fujian began to imitate them. Pale froth shows up well against a dark glaze. Japan knows this family of wares as tenmoku. Since the 1990s potters near Shuiji have been making the bowls again from the original clay.",
-    "sourceIds": [
-      "global-tea-hut-2018-05-p25",
-      "wikipedia-en-jian-ware-2026"
+      "ncmb-guifei"
     ],
     "reviewState": "approved"
   }

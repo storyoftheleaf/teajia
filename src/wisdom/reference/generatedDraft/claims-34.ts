@@ -5,953 +5,961 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "mansong:small-leaf",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf",
-    "label": "The small leaf",
-    "axis": "place",
+    "claimId": "jin-mu-dan:aroma",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit over the roast",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小叶种",
-        "pinyin": "xiaoye zhong",
-        "gloss": "small leaf type"
-      }
-    ],
-    "rev": 1,
-    "scope": "Leaf forms on Yibang including Mansong",
-    "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf forms on Yibang including Mansong",
-        "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Mixed forms and crossing cited",
-        "evidenceIds": [
-          "EVIDENCE-11FAB2C29A3C0C4A10B59B96"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:small-leaf-why",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf-why",
-    "label": "Why a small leaf stays, and why it drifts",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
+      "cultivar": "jin-mu-dan"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-    "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
+    "scope": "One comparison of finished teas",
+    "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
     "sourceIds": [
-      "huangshan-landraces-2025",
-      "leaf-size-gwas-2020"
+      "yue-2023-wuyi-aroma"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-        "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened; limit stated in the text",
+        "scope": "One comparison of finished teas",
+        "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
         "evidenceIds": [
-          "EVIDENCE-1AB10C8E2526273419FCDE8E",
-          "EVIDENCE-AE2535F861B396D0F73CCE6E",
-          "EVIDENCE-033730E331E270BABA2E2AD7"
+          "EVIDENCE-D34E1BFAEF4C615B3311C954"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mansong:tribute-history",
-    "pageId": "mansong",
-    "sectionKey": "tribute-history",
-    "label": "Tea for the court",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea history of Yibang and the claim for Mansong",
-    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tea history of Yibang and the claim for Mansong",
-        "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang tribute and 1735 read in the sources; fires and war line cut",
-        "evidenceIds": [
-          "EVIDENCE-2B4EF46DC595770EB4ED4821",
-          "EVIDENCE-F2F69E0DB3041C2FF4D7CAE4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:where-it-is",
-    "pageId": "mansong",
-    "sectionKey": "where-it-is",
-    "label": "A village on Yibang",
-    "axis": "place",
+    "claimId": "jin-mu-dan:definition",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "definition",
+    "label": "A glossy leaf with a purple bud",
+    "axis": "plant",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
+      "cultivar": "jin-mu-dan"
     },
     "terms": [
       {
-        "original": "王子山",
-        "pinyin": "Wangzi Shan",
-        "gloss": "Prince Mountain"
-      },
-      {
-        "original": "背阴山",
-        "pinyin": "Beiyin Shan",
-        "gloss": "the shaded back mountain"
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
       }
     ],
     "rev": 1,
-    "scope": "Location and old tea ground of Mansong",
-    "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
+    "scope": "How the leaf looks",
+    "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Location and old tea ground of Mansong",
-        "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four of six places in the note; no opened source covers the village itself",
+        "scope": "How the leaf looks",
+        "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "manzhuan:gardens",
-    "pageId": "manzhuan",
-    "sectionKey": "gardens",
-    "label": "Manlin and the forest trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "jin-mu-dan:story",
+    "pageId": "jin-mu-dan",
+    "sectionKey": "story",
+    "label": "The flower that refused an empress",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
+      "cultivar": "jin-mu-dan"
     },
     "terms": [
       {
-        "original": "曼林",
-        "pinyin": "Mànlín",
-        "gloss": "Manlin village"
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "golden peony"
       }
     ],
     "rev": 1,
-    "scope": "Old gardens of Manzhuan",
-    "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p35"
-    ],
+    "scope": "The legend of the peony, told as a legend, and how the plant was bred",
+    "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Old gardens of Manzhuan",
-        "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Picking figures checked; they belong to a village near Xiangming, now said so",
-        "evidenceIds": [
-          "EVIDENCE-7F129F04E049873E5A491B13"
-        ]
+        "scope": "The legend of the peony, told as a legend, and how the plant was bred",
+        "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "manzhuan:history-history",
-    "pageId": "manzhuan",
-    "sectionKey": "history-history",
-    "label": "A rich mountain before the fires",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼庄",
-        "pinyin": "Mànzhuāng",
-        "gloss": "Manzhuang village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing trade and decline",
-    "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing trade and decline",
-        "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All dates checked in two opened articles",
-        "evidenceIds": [
-          "EVIDENCE-3A01A0E6187F2BF64E9551E1",
-          "EVIDENCE-0146BBBC54FAC0CB028B188E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:known-for",
-    "pageId": "manzhuan",
-    "sectionKey": "known-for",
-    "label": "What Manzhuan is known for",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "General reputation, not any lot",
-    "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "General reputation, not any lot",
-        "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Leaf description corrected to the source; both strength claims cited",
-        "evidenceIds": [
-          "EVIDENCE-A826FEE065C970DE50209750",
-          "EVIDENCE-6D165B22D6F30634B58C259F",
-          "EVIDENCE-5BF4DE3987EE7259F3D2CD4F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:tree-shape-why",
-    "pageId": "manzhuan",
-    "sectionKey": "tree-shape-why",
-    "label": "What a tree left to grow does",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶氨酸",
-        "pinyin": "chá ānsuān",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-    "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-    "sourceIds": [
-      "unpruned-tea-trees-yunnan-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A Yunnan pruning trial, not Manzhuan leaf",
-        "text": "The tall, unclipped trees of these old mountains grow a different leaf from clipped bushes, and a trial in Pu'er City measured part of the difference. Two plantations set out in 1980 had some of their trees left unpruned from 2010, while the rest were kept low. Leaf from both was made into the same sun dried green tea. The unpruned trees gave more theanine, the amino acid behind savoury sweetness, with less caffeine and fewer flavonols, and tasters found that tea less bitter and astringent. These were 40 year old plantation trees, so the trial shows what pruning does and says nothing about great age. It also makes Manzhuan's bitterness more interesting, since it must come from something other than clipping.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; tree age and pruning years corrected",
-        "evidenceIds": [
-          "EVIDENCE-D050A08BBC21F5383A77FAC6",
-          "EVIDENCE-4F39617B817D214CFF94ECF1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "manzhuan:where-it-is",
-    "pageId": "manzhuan",
-    "sectionKey": "where-it-is",
-    "label": "Where Manzhuan is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "manzhuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮砖",
-        "pinyin": "Mánzhuān",
-        "gloss": "Manzhuan"
-      },
-      {
-        "original": "彝族",
-        "pinyin": "Yí zú",
-        "gloss": "the Yi people"
-      }
-    ],
-    "rev": 1,
-    "scope": "Place, name and people",
-    "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p9"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Place, name and people",
-        "text": "Manzhuan is one of the old Six Great Tea Mountains, in Xiangming township of Mengla County, beside Yibang, Gedeng and Mangzhi. Legend says Zhuge Liang left an iron brick here, and the name is read as brick to this day. There are about twenty villages on the mountain. Most are Yi, settled by families who came from Sichuan, with one Yao village and two Dai villages among them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three opened articles agree; legend told as legend",
-        "evidenceIds": [
-          "EVIDENCE-101B8660F7E64E4AA42696C7",
-          "EVIDENCE-401B5D3E58159FD025637BEB",
-          "EVIDENCE-8BC6402D130E22462F1DFB88"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:as-a-grade",
-    "pageId": "mao-jian",
-    "sectionKey": "as-a-grade",
-    "label": "As a rung on a grade ladder",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "毛茶",
-        "pinyin": "mao cha",
-        "gloss": "rough tea"
-      },
-      {
-        "original": "安茶",
-        "pinyin": "An Cha",
-        "gloss": "basket tea of Qimen"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-    "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-03-p35",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mao jian as a grade on An Cha and in Qing pu'er; the difference from mao cha",
-        "text": "Mao jian can also be a grade and not a tea's name. On An Cha, the basket tea of Qimen, it is usually counted the third of five grades, below special tribute and tribute tip. In Qing records of pu'er it is the fine white buds picked in February for the court, before anyone else's harvest was allowed. It is not mao cha, the rough tea that all pu'er starts from. There the same character, mao, means rough, and it promises no tips.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-43C287BF7AE9FFD329F62095",
-          "EVIDENCE-2904226CD8D59944D149853E",
-          "EVIDENCE-5D3A1AC5907CBBB555810D37"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:definition",
-    "pageId": "mao-jian",
+    "claimId": "jin-xuan:definition",
+    "pageId": "jin-xuan",
     "sectionKey": "definition",
-    "label": "Down and point",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "毛尖",
-        "pinyin": "mao jian",
-        "gloss": "downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "the meaning of the word across tea types",
-    "text": "Mao jian is a name made of two plain words: mao, the fine down on a young shoot, and jian, a point or tip. It describes what the leaf looks like, small sharp shoots showing pale hair, more than where it grew or how it was made. It is most familiar on green teas, and the same words also name yellow teas, so read it together with the place or type beside it.",
-    "sourceIds": [
-      "wikipedia-en-maojian",
-      "wikipedia-zh-maojian"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the meaning of the word across tea types",
-        "text": "Mao jian is a name made of two plain words: mao, the fine down on a young shoot, and jian, a point or tip. It describes what the leaf looks like, small sharp shoots showing pale hair, more than where it grew or how it was made. It is most familiar on green teas, and the same words also name yellow teas, so read it together with the place or type beside it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C77AA8B57766EB5C95C77E4F",
-          "EVIDENCE-EAD4D3DD9223C7B9CF56D800"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:down-why",
-    "pageId": "mao-jian",
-    "sectionKey": "down-why",
-    "label": "What the down holds",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the chemistry of tea trichomes, measured in white and black tea",
-    "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-    "sourceIds": [
-      "trichome-black-2024",
-      "trichome-white-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the chemistry of tea trichomes, measured in white and black tea",
-        "text": "The pale hairs on a young shoot are called trichomes, and they are not just more leaf. A 2024 study separated the hairs from white tea and compared the two. The hairs carried about 16 times less caffeine than the stripped leaf, and many times less of the two main galloyl catechins, which taste bitter and grip the mouth. All three fell below the level a tongue picks up. The hairs did carry fruit and flower aromas, several at about one and a half to two times the level in the leaf. In black tea, another 2024 study judged that the hairs add little to the smell, though they brighten the liquor. So down is first a sign of young picking, and what it gives the cup depends on how the tea was made.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-FF57571E8F1DB26008DBEC4B",
-          "EVIDENCE-C781E3F7A6AB37A128163565"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:greens",
-    "pageId": "mao-jian",
-    "sectionKey": "greens",
-    "label": "Xinyang, Duyun and others",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [
-      {
-        "original": "信阳毛尖",
-        "pinyin": "Xinyang mao jian",
-        "gloss": "Xinyang downy tips"
-      },
-      {
-        "original": "都匀毛尖",
-        "pinyin": "Duyun mao jian",
-        "gloss": "Duyun downy tips"
-      }
-    ],
-    "rev": 1,
-    "scope": "named teas that carry Mao Jian",
-    "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-maojian",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "named teas that carry Mao Jian",
-        "text": "Xinyang Maojian, from southern Henan, is made into thin, straight, smooth strips showing white down, with a smell of cooked chestnut. Duyun Maojian comes from Guizhou, grown on Yunwu Mountain where Duyun meets Guiding County, and it is curled where Xinyang is straight. Huangshan and Qintang have their own green mao jian, while Beigang and Luyuan use the words for yellow teas.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (3 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-46E5ED67137C07207DC94649",
-          "EVIDENCE-27689FCB6F23CABFAFD395C7",
-          "EVIDENCE-9E48EB358FC9833EB15BCAC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:picking",
-    "pageId": "mao-jian",
-    "sectionKey": "picking",
-    "label": "What actually gets picked",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "picking standards of Xinyang and Duyun Maojian",
-    "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-    "sourceIds": [
-      "duyun-grades-2026",
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "picking standards of Xinyang and Duyun Maojian",
-        "text": "The word does not fix a picking standard. For Xinyang the special grade is one bud with one leaf just opening, grade one is a bud with two young leaves, and lower grades take two or three. For Duyun the top grade is single unopened buds, the next two are a bud with one leaf, and the last two are a bud with two leaves. The same two words can therefore cover quite different leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-B215D81B3BDACA1B7E2C52B3",
-          "EVIDENCE-689F63D15F11E2FAE355758F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-jian:xinyang-history",
-    "pageId": "mao-jian",
-    "sectionKey": "xinyang-history",
-    "label": "When Xinyang took the name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mao-jian"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the history of the name Xinyang Maojian",
-    "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the history of the name Xinyang Maojian",
-        "text": "Xinyang's teas went by other names before this one: sheet tea and loose tea under the Song, bud tea and leaf tea under the Ming. The name Xinyang Maojian was settled in the Qing. The style drunk today is generally dated to the early twentieth century, when eight new tea societies opened gardens in the hills and worked out its firing. So the tea country is old, but the tea in its present form is a little over a hundred years old.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-BB70E77FAC1BA08506795324"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-xie:aroma",
-    "pageId": "mao-xie",
-    "sectionKey": "aroma",
-    "label": "What it smells of",
+    "label": "What Jin Xuan is",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
+      "cultivar": "jin-xuan"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "金萱",
+        "pinyin": "jin xuan",
+        "gloss": "golden daylily, a woman's name"
+      },
+      {
+        "original": "台茶12号",
+        "pinyin": "tai cha shi er hao",
+        "gloss": "Taiwan Tea No. 12"
+      },
+      {
+        "original": "吴振铎",
+        "pinyin": "Wu Zhenduo",
+        "gloss": "the breeder"
+      }
+    ],
     "rev": 1,
-    "scope": "Volatiles of one same-garden comparison",
-    "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
+    "scope": "Identity and name",
+    "text": "Jin Xuan is TTES 12, a small-leaf cultivar bred by Taiwan's national tea station and named in 1981. The breeder Wu Zhenduo named it after his grandmother; xuan is the daylily. Growers still call it number 27, from its trial code 2027. In a 2011 estimate it was the second most planted tea in Taiwan, after Qing Xin.",
     "sourceIds": [
-      "wang-anxi-six-2026"
+      "global-tea-hut-2015-03-p3",
+      "hu-tea-germplasm-2014",
+      "wikipedia-wu-zhenduo"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Volatiles of one same-garden comparison",
-        "text": "A 2026 study picked six Anxi bushes from one garden and made them all the same light way, so that the plant was the main difference. Mao Xie sat close to Ben Shan and Huang Jin Gui in its overall aroma, and had the least of the alcohols, the group that holds many flowery smells. What set it apart were two esters, one of them, cis-3-hexenyl isovalerate, well above the level a nose can pick up. This was one picking, in May 2024.",
+        "scope": "Identity and name",
+        "text": "Jin Xuan is TTES 12, a small-leaf cultivar bred by Taiwan's national tea station and named in 1981. The breeder Wu Zhenduo named it after his grandmother; xuan is the daylily. Growers still call it number 27, from its trial code 2027. In a 2011 estimate it was the second most planted tea in Taiwan, after Qing Xin.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Clustering, alcohol figure and the two esters checked in the paper",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming, trial code and acreage each opened in a separate source",
         "evidenceIds": [
-          "EVIDENCE-40244ACDFA92D4F5B7ED57B7",
-          "EVIDENCE-92594911294FDF05C95CD917",
-          "EVIDENCE-FD6A2218DEF6DE6D33B39803"
+          "EVIDENCE-75CA5A3B52759BA97913A95D",
+          "EVIDENCE-18F9FA4B14779ED7DC884523",
+          "EVIDENCE-B0EDE6B8F6C79EC6E0DBB802"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-xie:definition",
-    "pageId": "mao-xie",
-    "sectionKey": "definition",
-    "label": "The hairy crab bush",
+    "claimId": "jin-xuan:made-into",
+    "pageId": "jin-xuan",
+    "sectionKey": "made-into",
+    "label": "What it is made into",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
+      "cultivar": "jin-xuan"
     },
-    "terms": [
-      {
-        "original": "毛蟹",
-        "pinyin": "mao xie",
-        "gloss": "hairy crab"
-      },
-      {
-        "original": "福美",
-        "pinyin": "Fumei",
-        "gloss": "the village named as its home"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Name, home, habit and standing",
-    "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+    "scope": "Teas made from this cultivar",
+    "text": "Most Jin Xuan becomes rolled, lightly oxidised oolong, from low gardens such as Ming Jian in Nantou up into the high mountain country. It is also made into Wenshan Baozhong, Dong Ding and red oolong. Farmers keep it for its yield and its ease in the garden as much as for its scent.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "wikipedia-zh-maoxie-2026"
+      "hung-taiwan-native-teas-2026"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name, home, habit and standing",
-        "text": "Mao Xie, hairy crab, is an oolong cultivar from Fumei in Anxi County. The name is explained by the leaf: the buds are covered in down, and the edge is cut in sharp teeth that call up a crab's claw. It is a shrub with medium sized leaves, grown and sold under its own name. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+        "scope": "Teas made from this cultivar",
+        "text": "Most Jin Xuan becomes rolled, lightly oxidised oolong, from low gardens such as Ming Jian in Nantou up into the high mountain country. It is also made into Wenshan Baozhong, Dong Ding and red oolong. Farmers keep it for its yield and its ease in the garden as much as for its scent.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Home, name and 1985 list opened; habit agreed in five places in the note",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Teas checked against the table of the 2026 study; bottled drink claim removed",
         "evidenceIds": [
-          "EVIDENCE-83221C69FF3A809D6A6650BC",
-          "EVIDENCE-40D29EF72E8CDA99E1261565"
+          "EVIDENCE-0C0ED16C7187290ECA5486F8",
+          "EVIDENCE-69717C9647A1EE66C3A17B36"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-xie:notice",
-    "pageId": "mao-xie",
+    "claimId": "jin-xuan:milk",
+    "pageId": "jin-xuan",
+    "sectionKey": "milk",
+    "label": "The milk note",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [
+      {
+        "original": "奶香",
+        "pinyin": "nai xiang",
+        "gloss": "milk fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "The milky aroma and flavoured imitations",
+    "text": "The note people look for in Jin Xuan is a soft, creamy, milky scent, clear in some teas and faint in others. It belongs to the leaf, and no milk goes near it. In the unflavoured tea it is only a subtle hint in the aftertaste. Teas with milk flavouring added are also sold as milk oolong, and their scent is louder. Which compounds carry the natural note is not settled.",
+    "sourceIds": [
+      "global-tea-hut-2015-03-p3",
+      "wikipedia-jin-xuan-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The milky aroma and flavoured imitations",
+        "text": "The note people look for in Jin Xuan is a soft, creamy, milky scent, clear in some teas and faint in others. It belongs to the leaf, and no milk goes near it. In the unflavoured tea it is only a subtle hint in the aftertaste. Teas with milk flavouring added are also sold as milk oolong, and their scent is louder. Which compounds carry the natural note is not settled.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Natural trait and subtle hint quoted from two opened sources",
+        "evidenceIds": [
+          "EVIDENCE-7E1E1CFD9D63CFAE1B5DAE51",
+          "EVIDENCE-B931CF496B243AE0B82D3FAA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-xuan:notice",
+    "pageId": "jin-xuan",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "plant",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
+      "cultivar": "jin-xuan"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Commonly noticed traits",
-    "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4"
-    ],
+    "scope": "Common impressions of light Jin Xuan oolong",
+    "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Commonly noticed traits",
-        "text": "Mao Xie shows white down on the bud and sometimes on the dry tea, sharply toothed leaves once they open, and a soft floral fragrance.",
+        "scope": "Common impressions of light Jin Xuan oolong",
+        "text": "Light Jin Xuan oolong is noted for a creamy or milky scent, light flowers sometimes likened to osmanthus, a thick, smooth liquor, and a mild, sweet finish.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three traits read in the 2018 article",
-        "evidenceIds": [
-          "EVIDENCE-148235526312001EB6AB7FA6",
-          "EVIDENCE-722805A47ECAC306F95FFA32"
-        ]
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mao-xie:plant",
-    "pageId": "mao-xie",
-    "sectionKey": "plant",
-    "label": "Down and teeth",
+    "claimId": "jin-xuan:parentage-why",
+    "pageId": "jin-xuan",
+    "sectionKey": "parentage-why",
+    "label": "A grandchild of Qing Xin",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Field traits and the finished leaf",
-    "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p4",
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Field traits and the finished leaf",
-        "text": "Two things mark the bush in the field: the dense white hairs on the buds, and a leaf margin more strongly toothed than in most tea. In the finished tea the down can show as small white tufts. They are a useful clue to Mao Xie, though not every one shows them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both traits quoted from opened sources; claim of vigour removed",
-        "evidenceIds": [
-          "EVIDENCE-B2ED41E21C916E8095AF11A0",
-          "EVIDENCE-2085315836EFBF4BF0D224D9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-xie:standing",
-    "pageId": "mao-xie",
-    "sectionKey": "standing",
-    "label": "An everyday Anxi oolong",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Price, substitution and unknown parentage",
-    "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Price, substitution and unknown parentage",
-        "text": "Mao Xie is one of Anxi's everyday oolongs and costs far less than Tie Guan Yin. Because it is rolled into much the same balls, it is sometimes offered as Tie Guan Yin. The parents of the bush are not known, and neither is how closely it is related to Tie Guan Yin.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Price and substitution quoted from the 2022 study",
-        "evidenceIds": [
-          "EVIDENCE-06C767AC3A48ED3575ACA49D",
-          "EVIDENCE-695B5F83FA242A995574A5D7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mao-xie:trichomes-why",
-    "pageId": "mao-xie",
-    "sectionKey": "trichomes-why",
-    "label": "What is in the down",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mao-xie"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tea leaf hairs, measured on a different cultivar",
-    "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-    "sourceIds": [
-      "cao-trichomes-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea leaf hairs, measured on a different cultivar",
-        "text": "The hairs, called trichomes, grow mostly on the underside and stem of tender leaves and drop away as the shoot matures, so they say something about how young the picking was. They look like little pouches of flavour, but that is not what a 2020 study found when it collected fresh hairs from another cultivar, Fuding Da Bai. Most catechins, caffeine, amino acids and aroma compounds were far scarcer in the hairs than in the leaf. Caffeine was about thirty times lower. The down is a mark of the bush and of a young picking, and has not been shown to give Mao Xie its smell.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened; caffeine 31.2 against 1.01 mg per g checked",
-        "evidenceIds": [
-          "EVIDENCE-035B194BD1A2D89E683F94A4",
-          "EVIDENCE-27BC215BE20A647A0CC741DA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "matcha:colour-why",
-    "pageId": "matcha",
-    "sectionKey": "colour-why",
-    "label": "Why one powder differs so much from another",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
+      "cultivar": "jin-xuan"
     },
     "terms": [
       {
-        "original": "覆い香",
-        "pinyin": "ooika",
-        "gloss": "covering aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "theanine range and covering aroma",
-    "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "theanine range and covering aroma",
-        "text": "Because the whole leaf is drunk, everything in it reaches the bowl, and the growing shows plainly. Shade and an early picking keep theanine, the savoury amino acid, in the leaf and keep catechins down. A 2026 review compared matcha sold in Japan: the three samples richest in theanine averaged about 41 mg per gram and the three poorest about 8.5, and the poorer ones had more of the main catechin. The authors point to later harvests and short shading. The smell that recalls seaweed comes largely from dimethyl sulfide, released from a substance in shaded leaf when it is heated.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Table 2 read: 41.4 against 8.5 theanine, EGCG 57 against 80",
-        "evidenceIds": [
-          "EVIDENCE-CD411F469ACFCA8E3B7619AB",
-          "EVIDENCE-874EE700FC04639DBD43A408"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "matcha:definition",
-    "pageId": "matcha",
-    "sectionKey": "definition",
-    "label": "What matcha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "抹茶",
-        "pinyin": "matcha",
-        "gloss": "ground tea"
+        "original": "硬枝红心",
+        "pinyin": "ying zhi hong xin",
+        "gloss": "hard-stem red heart, the father"
       },
       {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "tea for grinding"
+        "original": "黄柑",
+        "pinyin": "huang gan",
+        "gloss": "an old Taiwan strain, a grandparent"
+      },
+      {
+        "original": "台农8号",
+        "pinyin": "tai nong ba hao",
+        "gloss": "the mother line"
       }
     ],
     "rev": 1,
-    "scope": "definition, tencha standard, regions",
-    "text": "Matcha is shaded green tea ground to a fine powder, so the leaf itself is drunk. The powder is made from one thing, tencha: leaf grown under cover, steamed and dried without rolling, then stripped of stem and vein. The Japanese trade's labelling standard draws that line, and calls other ground tea powdered tea. Uji near Kyoto and Nishio in Aichi are the old names for it, and Kagoshima and Shizuoka now grow much of the leaf.",
+    "scope": "Breeding record and DNA grouping",
+    "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
     "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-tencha-en"
+      "hu-tea-germplasm-2014"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "definition, tencha standard, regions",
-        "text": "Matcha is shaded green tea ground to a fine powder, so the leaf itself is drunk. The powder is made from one thing, tencha: leaf grown under cover, steamed and dried without rolling, then stripped of stem and vein. The Japanese trade's labelling standard draws that line, and calls other ground tea powdered tea. Uji near Kyoto and Nishio in Aichi are the old names for it, and Kagoshima and Shizuoka now grow much of the leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "scope": "Breeding record and DNA grouping",
+        "text": "Jin Xuan's mother was a breeding line called Tai Nong 8, and its father the old strain Ying Zhi Hong Xin. Tai Nong 8 was itself a cross of Huang Gan with Qing Xin, so Jin Xuan is a grandchild of Taiwan's main oolong bush. DNA does not simply follow the family tree. In a 2014 comparison of Taiwan teas, Jin Xuan fell on the branch with Huang Gan, its other grandparent, and apart from Qing Xin. Each seedling receives its own mix from its parents, so a grandchild can sit closer to one side of the family than the other.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cross, grandparents and branches checked in the 2014 table and tree",
         "evidenceIds": [
-          "EVIDENCE-4C43891C165020945C74825E",
-          "EVIDENCE-938A4B5FBF61B22B9E0AD616"
+          "EVIDENCE-74AC8EA817282BE694C22CAE",
+          "EVIDENCE-8B5502B6DA6E57CF7FB97269"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jin-xuan:plant",
+    "pageId": "jin-xuan",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jin-xuan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and where it grows",
+    "text": "Jin Xuan is vigorous and yields well, with rounder leaves than Qing Xin and a yellowish green cast across the field. It stands cold better than Cui Yu but not as well as Qing Xin, so it is mostly a tea of the lower and middle hills. It has also been planted outside Taiwan, where growing and production cost less.",
+    "sourceIds": [
+      "global-tea-hut-2015-03-p3",
+      "hu-taiwan-ssr-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit and where it grows",
+        "text": "Jin Xuan is vigorous and yields well, with rounder leaves than Qing Xin and a yellowish green cast across the field. It stands cold better than Cui Yu but not as well as Qing Xin, so it is mostly a tea of the lower and middle hills. It has also been planted outside Taiwan, where growing and production cost less.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Cold tolerance and planting abroad quoted from opened sources",
+        "evidenceIds": [
+          "EVIDENCE-A7C731D70ADAB61A5D61253E",
+          "EVIDENCE-FC4613A74780A45F445B4486"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu-da-bai:definition",
+    "pageId": "jinggu-da-bai",
+    "sectionKey": "definition",
+    "label": "Night on one side, moon on the other",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jinggu-da-bai"
+    },
+    "terms": [
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà bái chá",
+        "gloss": "the big white of Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu-da-bai:story",
+    "pageId": "jinggu-da-bai",
+    "sectionKey": "story",
+    "label": "One family’s trees",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "jinggu-da-bai"
+    },
+    "terms": [
+      {
+        "original": "景谷大白茶",
+        "pinyin": "jǐnggǔ dà bái chá",
+        "gloss": "the big white of Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:aroma-why",
+    "pageId": "jinggu",
+    "sectionKey": "aroma-why",
+    "label": "Why Jinggu white smells of fruit and honey",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "white tea from Jinggu as sampled in one study",
+    "text": "A 2024 study set Jinggu white tea beside white teas from elsewhere in Yunnan and from Fujian. Its trained panel found the Jinggu teas fruitier and sweeter. The chemists picked out ten compounds that carried the smell, then added single compounds back to the tea to see which ones people could notice. Two led. Linalool, which smells of citrus and lily of the valley, drove the fruit. Benzeneacetaldehyde, which smells of honey, drove the sweetness. The balance between alcohols like the first and aldehydes like the second is what the authors think sets one white tea's scent apart from another. It is a finding about the teas they sampled, not a promise about every tea from the county.",
+    "sourceIds": [
+      "jinggu-white-aroma-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "white tea from Jinggu as sampled in one study",
+        "text": "A 2024 study set Jinggu white tea beside white teas from elsewhere in Yunnan and from Fujian. Its trained panel found the Jinggu teas fruitier and sweeter. The chemists picked out ten compounds that carried the smell, then added single compounds back to the tea to see which ones people could notice. Two led. Linalool, which smells of citrus and lily of the valley, drove the fruit. Benzeneacetaldehyde, which smells of honey, drove the sweetness. The balance between alcohols like the first and aldehydes like the second is what the authors think sets one white tea's scent apart from another. It is a finding about the teas they sampled, not a promise about every tea from the county.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Full text opened; ten compounds, two leaders and their smells match",
+        "evidenceIds": [
+          "EVIDENCE-C5F05C533F590DE4BB424C34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:kuzhushan",
+    "pageId": "jinggu",
+    "sectionKey": "kuzhushan",
+    "label": "Kuzhushan and Xiaojinggu",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苦竹山",
+        "pinyin": "Kuzhushan",
+        "gloss": "Bitter Bamboo Mountain"
+      },
+      {
+        "original": "小景谷",
+        "pinyin": "Xiaojinggu",
+        "gloss": "Little Jinggu"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kuzhushan",
+    "text": "Inside the county, the name heard most for old gardens is Kuzhushan, Bitter Bamboo Mountain, in the Xiaojinggu area. Its old tea trees were planted by people and stand among mixed woodland. Accounts of their height and age do not agree. A tea that names Kuzhushan claims a single mountain, which is a narrower claim than Jinggu alone.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kuzhushan",
+        "text": "Inside the county, the name heard most for old gardens is Kuzhushan, Bitter Bamboo Mountain, in the Xiaojinggu area. Its old tea trees were planted by people and stand among mixed woodland. Accounts of their height and age do not agree. A tea that names Kuzhushan claims a single mountain, which is a narrower claim than Jinggu alone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three places agree on name, area and planted old trees; no number given",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:mooncake-story",
+    "pageId": "jinggu",
+    "sectionKey": "mooncake-story",
+    "label": "The tea that stopped rolling away",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "李文相",
+        "pinyin": "lǐ wénxiàng",
+        "gloss": "Li Wenxiang"
+      },
+      {
+        "original": "谷茶",
+        "pinyin": "gǔ chá",
+        "gloss": "the Jinggu mooncake tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
+    "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+    "sourceIds": [
+      "sohu-li-guzhuang-2022",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Li family firm’s own telling; Xiaguan’s is given beside it.",
+        "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-4132C1ED2A6543FE512ADDA9",
+          "EVIDENCE-E5E477DC1B36E001E3830EB8",
+          "EVIDENCE-736FC661BF91ACF57CE392FF",
+          "EVIDENCE-ACE8BD70466F53D22B82D16A",
+          "EVIDENCE-1582D48B5B6D8FE0B65B7724"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:soil-mark",
+    "pageId": "jinggu",
+    "sectionKey": "soil-mark",
+    "label": "A mark in the leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "leaf sampled from Jinggu gardens",
+    "text": "Where leaf grew can leave traces that a laboratory reads. A 2024 study compared pu'er leaf from Jinggu, Ning'er and Bangdong. The Jinggu leaf carried more iron, strontium and terbium, and more of the heavier form of nitrogen, than leaf from the other two. That is chemistry for tracing origin, and it says nothing about taste.",
+    "sourceIds": [
+      "puerh-origin-isotopes-foods-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "leaf sampled from Jinggu gardens",
+        "text": "Where leaf grew can leave traces that a laboratory reads. A 2024 study compared pu'er leaf from Jinggu, Ning'er and Bangdong. The Jinggu leaf carried more iron, strontium and terbium, and more of the heavier form of nitrogen, than leaf from the other two. That is chemistry for tracing origin, and it says nothing about taste.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Results section opened; quote found in full text; agrees with live Lincang page",
+        "evidenceIds": [
+          "EVIDENCE-7B4C81772AA8EB13AFDE6992"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:where-it-is",
+    "pageId": "jinggu",
+    "sectionKey": "where-it-is",
+    "label": "Where Jinggu is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "景谷",
+        "pinyin": "Jinggu",
+        "gloss": "the county"
+      }
+    ],
+    "rev": 1,
+    "scope": "county location",
+    "text": "Jinggu is a county of Pu'er City in southern Yunnan. It lies in the basin of the Weiyuan River, which feeds the Lancang, the upper Mekong, and it takes in the south western end of the Wuliang range. The tea counties of Lincang are across the Lancang to the west. The county is large, more than 7,500 square kilometres, so a village or a mountain inside it says much more than Jinggu alone.",
+    "sourceIds": [
+      "wikipedia-zh-jinggu-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "county location",
+        "text": "Jinggu is a county of Pu'er City in southern Yunnan. It lies in the basin of the Weiyuan River, which feeds the Lancang, the upper Mekong, and it takes in the south western end of the Wuliang range. The tea counties of Lincang are across the Lancang to the west. The county is large, more than 7,500 square kilometres, so a village or a mountain inside it says much more than Jinggu alone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia opened; basin, range and area match",
+        "evidenceIds": [
+          "EVIDENCE-4ECE05873C76CB50D19878DB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinggu:yang-ta-white",
+    "pageId": "jinggu",
+    "sectionKey": "yang-ta-white",
+    "label": "The big white bush of Yangta",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinggu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大白茶",
+        "pinyin": "da bai cha",
+        "gloss": "big white tea"
+      },
+      {
+        "original": "秧塔",
+        "pinyin": "Yangta",
+        "gloss": "the village"
+      },
+      {
+        "original": "民乐",
+        "pinyin": "Minle",
+        "gloss": "the township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Jinggu Da Bai Cha and Yang Ta village",
+    "text": "Jinggu has its own large-leaf bush, Jinggu Da Bai Cha, the big white tea. A 2024 study describes it as an assamica tea of the county, and the white tea made from it as silver haired on the backs of the leaves. Its home is given as Yangta, a village in Minle township, so the leaf is often sold under the village name. It is mostly met as white tea but goes into other Yunnan styles too, and the name of the bush does not say which.",
+    "sourceIds": [
+      "jinggu-white-aroma-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Jinggu Da Bai Cha and Yang Ta village",
+        "text": "Jinggu has its own large-leaf bush, Jinggu Da Bai Cha, the big white tea. A 2024 study describes it as an assamica tea of the county, and the white tea made from it as silver haired on the backs of the leaves. Its home is given as Yangta, a village in Minle township, so the leaf is often sold under the village name. It is mostly met as white tea but goes into other Yunnan styles too, and the name of the bush does not say which.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; Yangta in 3 places and on the live Yunnan white page",
+        "evidenceIds": [
+          "EVIDENCE-1340F4D341A4A317050D0A65"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:common-impressions",
+    "pageId": "jingmai",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "Sellers and drinkers most often name a strong flower or fruit fragrance and a sweetness that comes early and lasts. Some find the bitterness light and the astringency stronger. Spring tea is said to carry more fragrance than summer or autumn tea.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:companions",
+    "pageId": "jingmai",
+    "sectionKey": "companions",
+    "label": "Plants that live on the tea trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two botanical surveys; the orchid count covers three mountains",
+    "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
+    "sourceIds": [
+      "wang-jingmai-epiphytes-2017",
+      "wu-tea-garden-orchids-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two botanical surveys; the orchid count covers three mountains",
+        "text": "The old tea trees carry gardens of their own. A survey of 343 trees at Jingmai found epiphytes, plants that perch on bark, on 27% of them, 19 species in all. The wider the canopy and the thicker the base of the trunk, the more it carried. A later search of three old tea gardens, at Jingmai, Jinuo and Lao Banzhang, counted 88 kinds of orchid across them.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both abstracts opened and numbers checked",
+        "evidenceIds": [
+          "EVIDENCE-6678874FC42017268E392F41",
+          "EVIDENCE-EC6EDA29431BD1CF3F59E509"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:forest-tea",
+    "pageId": "jingmai",
+    "sectionKey": "forest-tea",
+    "label": "Forest tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "The tea grows under the shade of the forest, with little pruning, and the trees are tall. The trade values Jingmai for this forest setting and for its old trees. It is sold as Pu’er, both raw and ripe, under the mountain’s name.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:history",
+    "pageId": "jingmai",
+    "sectionKey": "history",
+    "label": "Who grew it and since when",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:keeping",
+    "pageId": "jingmai",
+    "sectionKey": "keeping",
+    "label": "How the forest gardens are tended",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Interview study of Jingmai growers, 2021 to 2022",
+    "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Interview study of Jingmai growers, 2021 to 2022",
+        "text": "A study that interviewed 93 local people in 2021 and 2022 describes light work. Nearly all of the growers weed, about half prune, mostly side branches, and a third do some pest control, chiefly by taking off diseased branches. None use fertiliser or pesticide in the old gardens. The trees stand 1.5 to 7 metres apart in the shade, and a belt of old forest about 40 metres wide is left between the gardens and the villages.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All numbers checked in the opened study",
+        "evidenceIds": [
+          "EVIDENCE-1A70A7CA66137265BFD595F4",
+          "EVIDENCE-626955AD91A20C0BF33025F5",
+          "EVIDENCE-A4D8F8C85CA8E67D7B701BF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:leaf",
+    "pageId": "jingmai",
+    "sectionKey": "leaf",
+    "label": "Big, dark and rough to look at",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-162236B0BE55E1174DED2D88"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:listing",
+    "pageId": "jingmai",
+    "sectionKey": "listing",
+    "label": "The road to World Heritage",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶林",
+        "pinyin": "gǔ chálín",
+        "gloss": "old tea forest"
+      },
+      {
+        "original": "世界文化遗产",
+        "pinyin": "shìjiè wénhuà yíchǎn",
+        "gloss": "World Cultural Heritage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dates and counts of the listing",
+    "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Dates and counts of the listing",
+        "text": "It took Jingmai thirteen years to be listed. In 2012 the old tea farming of Pu'er, Jingmai's gardens with it, was named a globally important agricultural heritage system. The mountain joined China's waiting list that same year and became a nationally protected monument in 2013. On 17 September 2023 it was inscribed, the first World Heritage site with tea as its subject. The old tea trees inside the listed ground are estimated at more than 1.2 million.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates checked in the current entry; the 2012 farming listing corrected to all of Puer",
+        "evidenceIds": [
+          "EVIDENCE-D14F5C6923D7CC5209CB8A2D",
+          "EVIDENCE-C0C7C2C54C48054AF7677803",
+          "EVIDENCE-0364AA4CD4474332D911B17D",
+          "EVIDENCE-89E342D08E0882B8FED815D7"
         ]
       }
     ],

@@ -7,6 +7,10 @@ native_name: 梨山
 parent: taiwan
 leaf: oolong-rolled
 visibility: public
+source_ids:
+  - taiwan-tea-news-dayuling-2014
+  - wikipedia-zh-fushoushan
+  - wikipedia-zh-lishan-tea
 ---
 
 ## Where Li Shan is {#where-it-is}
@@ -20,6 +24,14 @@ Li Shan is valued for cold. At this height the nights are cool, mist and cloud s
 ## From orchards to tea {#history}
 
 Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.
+
+## A hundred soldiers on foot {#soldiers-story}
+
+In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.
+
+They split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan. [cite:wikipedia-zh-fushoushan]
+
+The place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. [cite:wikipedia-zh-lishan-tea] One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea. [cite:taiwan-tea-news-dayuling-2014]
 
 ## Taichung or Nantou {#taichung-or-nantou}
 

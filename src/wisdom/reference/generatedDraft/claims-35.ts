@@ -5,939 +5,947 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "matcha:history",
-    "pageId": "matcha",
-    "sectionKey": "history",
-    "label": "A Song habit that stayed in Japan",
+    "claimId": "jingmai:nearly-lost",
+    "pageId": "jingmai",
+    "sectionKey": "nearly-lost",
+    "label": "The elder who said stop",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苏国文",
+        "pinyin": "sū guówén",
+        "gloss": "Su Guowen"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-98877FFBDD48CE86F555E7A3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:pests-why",
+    "pageId": "jingmai",
+    "sectionKey": "pests-why",
+    "label": "Why spiders matter in a tea forest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "小绿叶蝉",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "tea green leafhopper"
+      }
+    ],
+    "rev": 1,
+    "scope": "One interview study and one ecological comparison",
+    "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "meng-forest-tea-arthropods-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One interview study and one ecological comparison",
+        "text": "Growers at Jingmai leave spider webs alone on purpose, because the webs catch pests, and spiders are the animals seen most often on the old trees. A 2021 study shows why that can work. It compared tea grown for centuries among forest trees with tea planted as a single crop. The forest gardens had more kinds of plant eating insects, and more kinds of the hunters that eat them. The plantations had more insects altogether, because one pest, a small leafhopper, had multiplied there. Variety keeps any one creature from taking over. The published summary does not say which mountains were compared, so this explains the idea and does not measure Jingmai itself.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study and abstract opened; the comparison is not claimed for Jingmai",
+        "evidenceIds": [
+          "EVIDENCE-82554CD0C553C43DC8CD5BA5",
+          "EVIDENCE-47F98C370470FA928ED0E3A6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:story",
+    "pageId": "jingmai",
+    "sectionKey": "story",
+    "label": "The inheritance",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗族",
+        "pinyin": "bùlǎng zú",
+        "gloss": "Bulang people"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+    "sourceIds": [
+      "red-star-jingmai-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29: Can you continue to ship all of them? The text was checked by a separate reader against its sources.",
+        "evidenceIds": [
+          "EVIDENCE-91DEAC326DD33B2DFC9FDE94",
+          "EVIDENCE-A22CE43AB4C049CE1810735D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:villages",
+    "pageId": "jingmai",
+    "sectionKey": "villages",
+    "label": "Blang villages and Dai villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芒景",
+        "pinyin": "Mángjǐng",
+        "gloss": "Mangjing village"
+      },
+      {
+        "original": "布朗族",
+        "pinyin": "Bùlǎngzú",
+        "gloss": "Blang people"
+      },
+      {
+        "original": "傣族",
+        "pinyin": "Dǎizú",
+        "gloss": "Dai people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Communities and how they protect the forest",
+    "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
+    "sourceIds": [
+      "jingmai-ancient-teagardens-jee-2023",
+      "zhwiki-jingmai-landscape-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Communities and how they protect the forest",
+        "text": "Five of the listed old villages are Blang, also written Bulang, and four are Dai. The Dai live mainly around Jingmai and the Blang around Mangjing. Their forebears are said to have found wild tea when they reached the mountain, built their villages inside the forest and planted tea around them under the trees. Buddhist belief and village rules still shape how people treat the forest, its animals and its plants.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Counts checked in the entry; beliefs checked in the study",
+        "evidenceIds": [
+          "EVIDENCE-575D07B01F0CE4E99D907186",
+          "EVIDENCE-AB88DFF204C23735568EECFC",
+          "EVIDENCE-10CE3FBDF4B487D864CE319C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingmai:where",
+    "pageId": "jingmai",
+    "sectionKey": "where",
+    "label": "Where Jingmai is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jingmai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "景迈山",
+        "pinyin": "jǐngmài shān",
+        "gloss": "Jingmai Mountain"
+      },
+      {
+        "original": "芒景",
+        "pinyin": "mángjǐng",
+        "gloss": "Mangjing, the neighbouring village"
+      }
+    ],
+    "rev": 1,
+    "scope": "jingmai",
+    "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "jingmai",
+        "text": "Jingmai is a tea mountain in Huimin Town, Lancang Lahu Autonomous County, in Pu’er City, Yunnan. Its old tea forests and villages were listed together as a UNESCO World Heritage cultural landscape in 2023. The listing names five tea forests, nine villages and three protective forests, around the villages of Jingmai and Mangjing. Places give the height of the tea as about 1,000 to 1,600 metres.",
+        "approvedAt": "2026-11-26",
+        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jingyang-fu:closing",
+    "pageId": "jingyang-fu",
+    "sectionKey": "closing",
+    "label": "The town that lost its tea",
     "axis": "type",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Green",
+      "type": "Dark",
       "origin_includes": [
-        "japan"
+        "shaanxi"
       ],
       "name_any": [
-        "matcha"
+        "jingyang",
+        "fu"
       ]
     },
-    "terms": [
-      {
-        "original": "栄西",
-        "pinyin": "Eisai",
-        "gloss": "monk credited with bringing tea to Japan"
-      },
-      {
-        "original": "茶の湯",
-        "pinyin": "chanoyu",
-        "gloss": "the Japanese tea ceremony"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "transmission from China and start of shading",
-    "text": "Whisked powdered tea was a fashion of Song China. The monk Eisai is credited with bringing tea seed and the practice to Japan around 1191. China later turned to loose leaf, while Japan kept the powder and built the tea ceremony around it. The bright green tea of today needed one more thing, shade. It was long dated to the late 16th century in Uji, but analysis of soil from an old Uji garden now puts it in the first half of the 15th century at the latest.",
+    "scope": "public Tea Wisdom page",
+    "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
     "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-matcha-en"
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "transmission from China and start of shading",
-        "text": "Whisked powdered tea was a fashion of Song China. The monk Eisai is credited with bringing tea seed and the practice to Japan around 1191. China later turned to loose leaf, while Japan kept the powder and built the tea ceremony around it. The bright green tea of today needed one more thing, shade. It was long dated to the late 16th century in Uji, but analysis of soil from an old Uji garden now puts it in the first half of the 15th century at the latest.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "scope": "public Tea Wisdom page",
+        "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-492C667B8FFD27FC36863A75",
-          "EVIDENCE-0C0D42820D811866C7158C61"
+          "EVIDENCE-65E2DF5354F59CD62B8DD2E7",
+          "EVIDENCE-CF8CC9A81CEDE449F8FF08CC",
+          "EVIDENCE-C5E5A849AA596CADAAD58D88"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "matcha:making",
-    "pageId": "matcha",
-    "sectionKey": "making",
-    "label": "From covered bush to stone mill",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "matcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶炉",
-        "pinyin": "tencha ro",
-        "gloss": "tencha drying oven"
-      },
-      {
-        "original": "石臼",
-        "pinyin": "ishiusu",
-        "gloss": "stone mill"
-      }
-    ],
-    "rev": 1,
-    "scope": "tencha processing and grinding",
-    "text": "The bushes are covered for weeks before the spring picking. At the factory the leaf is steamed, blown up into the air to cool it and part the leaves, then carried through a long oven on wire belts. Nothing is rolled, so it comes out as flat, light flakes. Stems and hard veins are removed and the blade is cut small. The traditional mill is a pair of granite stones that turns slowly, because the heat of fast grinding spoils both the flavour and the silkiness, and one mill gives only a few spoonfuls in an hour.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p41",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "tencha processing and grinding",
-        "text": "The bushes are covered for weeks before the spring picking. At the factory the leaf is steamed, blown up into the air to cool it and part the leaves, then carried through a long oven on wire belts. Nothing is rolled, so it comes out as flat, light flakes. Stems and hard veins are removed and the blade is cut small. The traditional mill is a pair of granite stones that turns slowly, because the heat of fast grinding spoils both the flavour and the silkiness, and one mill gives only a few spoonfuls in an hour.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Mill output contradicted its cited source and was reworded; storage line cut",
-        "evidenceIds": [
-          "EVIDENCE-CBD6A11BB2109F9A35A37755",
-          "EVIDENCE-21DC1A93B8347C2CAD0B8856"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "matcha:notice",
-    "pageId": "matcha",
-    "sectionKey": "notice",
+    "claimId": "jingyang-fu:common-impressions",
+    "pageId": "jingyang-fu",
+    "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Green",
+      "type": "Dark",
       "origin_includes": [
-        "japan"
+        "shaanxi"
       ],
       "name_any": [
-        "matcha"
+        "jingyang",
+        "fu"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice a vivid green powder, a thick savoury and sweet body with some bitterness at the edge, and a smell like seaweed or fresh laver.",
+    "scope": "public Tea Wisdom page",
+    "text": "People often notice the smell of the golden flower, something like dried mushroom and old books, then a smooth, sweet cup, orange to red.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "general character of the type",
-        "text": "People often notice a vivid green powder, a thick savoury and sweet body with some bitterness at the edge, and a smell like seaweed or fresh laver.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "scope": "public Tea Wisdom page",
+        "text": "People often notice the smell of the golden flower, something like dried mushroom and old books, then a smooth, sweet cup, orange to red.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mei-zhan:aroma-why",
-    "pageId": "mei-zhan",
-    "sectionKey": "aroma-why",
-    "label": "A scent that follows the bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "cultivar aroma chemistry",
-    "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
-    "sourceIds": [
-      "he-suitability-2022",
-      "ou-meizhan-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "cultivar aroma chemistry",
-        "text": "The scent of an oolong has two sources: what the cultivar brings and what the making adds. A 2022 study compared three bushes suited to oolong, Mei Zhan among them, with three that are not. It tied part of the difference to compounds that come with the plant, such as beta-ocimene and jasmone, while nerolidol and farnesene came mainly from the making. A 2025 study made Mei Zhan into black, green and oolong tea and found a marked scent of the cultivar in all three. Linalool, geraniol, methyl salicylate, jasmine lactone and indole were among the compounds that told the versions apart.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies opened and the split between plant and making checked",
-        "evidenceIds": [
-          "EVIDENCE-C94B41E8E2E23DED82E0AC92",
-          "EVIDENCE-922F4D14FA8D168712A9A66E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:definition",
-    "pageId": "mei-zhan",
+    "claimId": "jingyang-fu:definition",
+    "pageId": "jingyang-fu",
     "sectionKey": "definition",
-    "label": "One bush, many teas",
-    "axis": "plant",
+    "label": "A tea from a town with no tea",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "mei-zhan"
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
     },
     "terms": [
       {
-        "original": "梅占",
-        "pinyin": "méi zhàn",
-        "gloss": "plum takes first place"
+        "original": "泾阳茯茶",
+        "pinyin": "jīngyáng fú chá",
+        "gloss": "Jingyang Fu tea"
       },
       {
-        "original": "梅占百花魁",
-        "pinyin": "méi zhàn bǎi huā kuí",
-        "gloss": "the plum leads the hundred flowers"
+        "original": "伏天",
+        "pinyin": "fú tiān",
+        "gloss": "the hottest days of summer"
       }
     ],
     "rev": 1,
-    "scope": "name, home, versatility",
-    "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
+    "scope": "public Tea Wisdom page",
+    "text": "Jingyang is in Shaanxi, on the dry plain north of the Qinling mountains. No tea grows there. There is a rhyme about it: north of the mountains nobody ever grew tea, only Jingyang turns out tea bricks.\n\nThe leaf came from Anhua in Hunan, far to the south. Boats and carts brought it to Jingyang, where it was sorted, pressed into bricks and sent on west by camel. A Qing official, Lu Kun, wrote that the people sorting tea there came to more than ten thousand.\n\nBreak a brick and it is speckled inside with yellow dots, like pollen. That is the golden flower, a mould people want. It makes the tea soft and mellow. The brick was made in the hottest weeks of summer, the fu days, and that is one story of its name.",
     "sourceIds": [
-      "he-suitability-2022"
+      "sohu-fu-brick-2017",
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "name, home, versatility",
-        "text": "Mei Zhan is a Fujian cultivar, usually traced to Lutian in Anxi, the county of Tie Guan Yin. The name joins the character for plum blossom to one meaning to take first place, and recalls a saying that the plum leads all the flowers. It is an adaptable bush: its national registration, number GS13004 of 1985, lists it for oolong, green and black tea, and it is made into white tea and Wuyi rock tea as well.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration and its three teas quoted from the 2022 study; home agreed in the note and on the live Anxi page",
+        "scope": "public Tea Wisdom page",
+        "text": "Jingyang is in Shaanxi, on the dry plain north of the Qinling mountains. No tea grows there. There is a rhyme about it: north of the mountains nobody ever grew tea, only Jingyang turns out tea bricks.\n\nThe leaf came from Anhua in Hunan, far to the south. Boats and carts brought it to Jingyang, where it was sorted, pressed into bricks and sent on west by camel. A Qing official, Lu Kun, wrote that the people sorting tea there came to more than ten thousand.\n\nBreak a brick and it is speckled inside with yellow dots, like pollen. That is the golden flower, a mould people want. It makes the tea soft and mellow. The brick was made in the hottest weeks of summer, the fu days, and that is one story of its name.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-418E28421EF43BCA60A029C2"
+          "EVIDENCE-2BAC4FBA6BFAF2DCDC8E1CFD",
+          "EVIDENCE-A36082E504E631B32FAA734D",
+          "EVIDENCE-0B3CCECDC40B74EE4E3A987C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mei-zhan:history",
-    "pageId": "mei-zhan",
-    "sectionKey": "history",
-    "label": "A name read off a doorway",
-    "axis": "plant",
+    "claimId": "jingyang-fu:three-cannots",
+    "pageId": "jingyang-fu",
+    "sectionKey": "three-cannots",
+    "label": "Three things you couldn’t do without",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mei-zhan"
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
     },
     "terms": [
       {
-        "original": "芦田",
-        "pinyin": "lú tián",
-        "gloss": "Lutian township"
+        "original": "三不能制",
+        "pinyin": "sān bù néng zhì",
+        "gloss": "the three cannots"
       }
     ],
     "rev": 1,
-    "scope": "origin and naming",
-    "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
+    "scope": "public Tea Wisdom page",
+    "text": "For a long time everyone said this tea could be made in one town only. Without Jingyang’s water, it can’t be made. Without Jingyang’s weather, it can’t be made. Without Jingyang’s people, it can’t be made.\n\nIt was what everyone had seen. Others tried, and the flowers didn’t come. The makers had no thermometer. They judged the heat, the damp and how tightly to pack the leaf by feel.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4"
+      "xinhua-jingyang-fu-2023",
+      "xinhua-jingyang-history-2011"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "origin and naming",
-        "text": "Two legends explain the name. In one, visitors from Xiping are asked what an unnamed tree is, look up at a couplet about the plum over a doorway and borrow two words from it. In the other, a local scholar names the tree for its scent. Both are set in the early nineteenth century. Not everyone gives Anxi as the home: one account has the bush coming from Wuyi, in the north of Fujian. In 1985 it was one of six Anxi bushes on China's first list of national tea varieties.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Legends agree in three places in the note; the Wuyi account and 1985 list opened",
+        "scope": "public Tea Wisdom page",
+        "text": "For a long time everyone said this tea could be made in one town only. Without Jingyang’s water, it can’t be made. Without Jingyang’s weather, it can’t be made. Without Jingyang’s people, it can’t be made.\n\nIt was what everyone had seen. Others tried, and the flowers didn’t come. The makers had no thermometer. They judged the heat, the damp and how tightly to pack the leaf by feel.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-22AB6E5DC8F11C2724E8255E",
-          "EVIDENCE-408B25ACD5D219E2C6A0E750"
+          "EVIDENCE-0B352C080BFDA711DD299BED",
+          "EVIDENCE-8B2BD2880B4EA5F179CB7F20"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mei-zhan:made-into",
-    "pageId": "mei-zhan",
-    "sectionKey": "made-into",
-    "label": "Where it shows up",
-    "axis": "plant",
+    "claimId": "jingyang-fu:trial-story",
+    "pageId": "jingyang-fu",
+    "sectionKey": "trial-story",
+    "label": "The men who grew the wrong mould",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "mei-zhan"
+      "type": "Dark",
+      "origin_includes": [
+        "shaanxi"
+      ],
+      "name_any": [
+        "jingyang",
+        "fu"
+      ]
     },
     "terms": [
       {
-        "original": "色种",
-        "pinyin": "sè zhǒng",
-        "gloss": "the other cultivar oolongs of Anxi"
+        "original": "陶树农",
+        "pinyin": "táo shùnóng",
+        "gloss": "Tao Shunong"
       }
     ],
     "rev": 1,
-    "scope": "teas made from the cultivar",
-    "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
+    "scope": "public Tea Wisdom page",
+    "text": "Anhua had been sending its leaf north for centuries, and wanted to make the brick at home. It started trying in 1942. In 1953 the flowers came at last.\n\nThey didn’t come well. In March 1954 the Anhua factory ran a proper trial, and a man named Tao Shunong wrote down what happened. They let some bricks rest one day before warming them, some four and some seven. They warmed them for one day, three, five or seven. They numbered every layer. When it was over they broke open twenty six bricks.\n\nRest it one day, and there was white mould and hardly any flowers. Rest it seven, and there were plenty of flowers and green mould on top. Bricks with white mould smelled oddly of wild flowers and tasted of not much. Bricks with green mould smelled so foul nobody could drink them. The best of all were the ordinary bricks, the ones nobody had experimented on, and even they had some green mould.\n\nHe says it plainly: packing a brick is a skill, and it can’t be learned in a short time.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "lin-meizhan-2022"
+      "sohu-fu-brick-2017",
+      "tao-fu-trial-1954"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "teas made from the cultivar",
-        "text": "In Anxi, Mei Zhan is one of the bushes grown beside Tie Guan Yin, with Ben Shan, Huang Dan and Mao Xie, where teas go by the name of the bush. In Wuyi it is one of the less common rock teas. It is also made into black and white tea. A 2022 comparison found the black sweet and flowery, and the white floral and fresh.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Naming custom and the black and white comparison opened",
+        "scope": "public Tea Wisdom page",
+        "text": "Anhua had been sending its leaf north for centuries, and wanted to make the brick at home. It started trying in 1942. In 1953 the flowers came at last.\n\nThey didn’t come well. In March 1954 the Anhua factory ran a proper trial, and a man named Tao Shunong wrote down what happened. They let some bricks rest one day before warming them, some four and some seven. They warmed them for one day, three, five or seven. They numbered every layer. When it was over they broke open twenty six bricks.\n\nRest it one day, and there was white mould and hardly any flowers. Rest it seven, and there were plenty of flowers and green mould on top. Bricks with white mould smelled oddly of wild flowers and tasted of not much. Bricks with green mould smelled so foul nobody could drink them. The best of all were the ordinary bricks, the ones nobody had experimented on, and even they had some green mould.\n\nHe says it plainly: packing a brick is a skill, and it can’t be learned in a short time.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-7241DC751B0ECE06469B5C71",
-          "EVIDENCE-3AF6154267C005F606FC1E22"
+          "EVIDENCE-F7A2471F4D8241F79D428006",
+          "EVIDENCE-6169D3E27504560C00992653",
+          "EVIDENCE-960F58264780CFFEAEBAE980"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mei-zhan:notice",
-    "pageId": "mei-zhan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
+    "claimId": "jinuo-mountain:history-history",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "history-history",
+    "label": "Rubber, and a new name",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "mei-zhan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions across teas of the cultivar",
-    "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
-    "sourceIds": [
-      "ou-meizhan-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions across teas of the cultivar",
-        "text": "Teas made from Mei Zhan often share a high floral scent. The oolong can carry a milky hint, and the black tea a honeyed sweetness.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Floral and milky oolong quoted; honeyed black agreed in the note",
-        "evidenceIds": [
-          "EVIDENCE-AB605EA7543A58541C8A998E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mei-zhan:plant",
-    "pageId": "mei-zhan",
-    "sectionKey": "plant",
-    "label": "Upright, with long joints",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "mei-zhan"
+      "origin_includes": [
+        "jinuo"
+      ]
     },
     "terms": [
       {
-        "original": "小乔木",
-        "pinyin": "xiǎo qiáo mù",
-        "gloss": "small tree"
+        "original": "思茅",
+        "pinyin": "Sīmáo",
+        "gloss": "Simao"
+      }
+    ],
+    "rev": 2,
+    "scope": "Political and farming history",
+    "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Political and farming history",
+        "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1729 fort in three places including Chinese Wikipedia; quotes checked",
+        "evidenceIds": [
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-625906A4FE1E6FB638F65957"
+        ]
       },
       {
-        "original": "高脚乌龙",
-        "pinyin": "gāo jiǎo wū lóng",
-        "gloss": "tall-legged oolong, a local name"
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Political and farming history",
+        "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-91AC366A2205C9728CE0FB7B"
+        ]
       }
     ],
-    "rev": 1,
-    "scope": "growth habit, season, registration",
-    "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:known-for",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "known-for",
+    "label": "First on the list",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "General reputation, not any lot",
+    "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
     "sourceIds": [
-      "global-tea-hut-2018-08-p4"
+      "global-tea-hut-2021-06-p35",
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "growth habit, season, registration",
-        "text": "Mei Zhan grows as a small upright tree with a visible trunk, thick stems, long gaps between the leaves, and large, elongated leaves. It buds in the middle of the season. A local name, gao jiao wu long, tall legged oolong, describes the habit. Its parents are not known.",
+        "scope": "General reputation, not any lot",
+        "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Habit agreed in four places in the note; leaf shape quoted",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quotes checked; list order no longer called a ranking",
         "evidenceIds": [
-          "EVIDENCE-EB182C00A8358A19523C741D"
+          "EVIDENCE-6D165B22D6F30634B58C259F",
+          "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "meiryoku:definition",
-    "pageId": "meiryoku",
-    "sectionKey": "definition",
-    "label": "What Meiryoku is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "meiryoku"
-    },
-    "terms": [
-      {
-        "original": "めいりょく",
-        "pinyin": "Meiryoku",
-        "gloss": "cultivar name"
       },
       {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, kind of plant, home, season",
-    "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Name, kind of plant, home, season",
-        "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Prefectural tables and cultivar pages agree; year kept to the decade as sources give 1986 or 1987",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "meiryoku:parentage-why",
-    "pageId": "meiryoku",
-    "sectionKey": "parentage-why",
-    "label": "A father who may not be the one on record",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "meiryoku"
-    },
-    "terms": [
-      {
-        "original": "やまとみどり",
-        "pinyin": "Yamatomidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage as read by DNA",
-    "text": "Meiryoku was recorded as Yabukita crossed with Yamatomidori. A tea flower is nearly always fertilised by another bush, though, and a breeder can be surer of the bush the seed was picked from than of the pollen that reached it. DNA markers test the record: at each point on the genome a child must share one copy with each parent. For Meiryoku the mother stands, but the father seems to be Z1, a numbered breeding plant, and not Yamatomidori. Mistakes of this kind are usually on the father’s side, for the simple reason that pollen moves and seed does not.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Parentage as read by DNA",
-        "text": "Meiryoku was recorded as Yabukita crossed with Yamatomidori. A tea flower is nearly always fertilised by another bush, though, and a breeder can be surer of the bush the seed was picked from than of the pollen that reached it. DNA markers test the record: at each point on the genome a child must share one copy with each parent. For Meiryoku the mother stands, but the father seems to be Z1, a numbered breeding plant, and not Yamatomidori. Mistakes of this kind are usually on the father’s side, for the simple reason that pollen moves and seed does not.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study text opened: Yabukita x Z1, and paternal errors commoner than maternal",
+        "scope": "General reputation, not any lot",
+        "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
         "evidenceIds": [
-          "EVIDENCE-AE1BFECAE462C816908ED33A",
-          "EVIDENCE-3E70FF2F32FC777A00D17B88"
+          "EVIDENCE-6D165B22D6F30634B58C259F",
+          "EVIDENCE-F6640B18F7CC3E4504FCBB2B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "meiryoku:plant",
-    "pageId": "meiryoku",
-    "sectionKey": "plant",
-    "label": "What growers see in it",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "meiryoku"
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yield, disease, cold",
-    "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yield, disease, cold",
-        "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yield, anthracnose and bark split frost agree in prefectural papers and cultivar pages",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-ganlu-green:aroma-why",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "aroma-why",
-    "label": "What a sweet dew smells of",
-    "axis": "type",
+    "claimId": "jinuo-mountain:land",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "land",
+    "label": "Above the rubber",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
       "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "aroma compounds from two studies",
-    "text": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. ",
-    "sourceIds": [
-      "mengding-green-aroma-2025",
-      "mengshan-ganlu-aroma-2014"
-    ],
-    "reviewState": "pending",
-    "pendingText": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges.",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "aroma compounds from two studies",
-        "text": "A 2025 study took Mengding Ganlu apart by smell, along with two other greens from the mountain, and then rebuilt the aroma from single compounds to check the answer. All three shared a set of key aromas, among them dimethyl sulfide, which smells of cooked corn, floral linalool and phenethyl alcohol, violet-like beta ionone and a roasted note from acetylpyrrole. An earlier study compared Ganlu from three protected villages on the mountain with tea made outside them. The protected leaf had more phytol and nonanal, and the smell shifted across the ground, chestnut at the centre of the area and honey and flowers toward its edges. ",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts read; matches",
-        "evidenceIds": [
-          "EVIDENCE-E5E6E57ECD70CCE41B0A4A30",
-          "EVIDENCE-9DA7951075C26BC07B61D2A2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-ganlu-green:definition",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "definition",
-    "label": "The sweet dew of Meng Mountain",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
+        "jinuo"
       ]
     },
     "terms": [
       {
-        "original": "蒙顶甘露",
-        "pinyin": "mengding ganlu",
-        "gloss": "sweet dew of Mengding"
-      }
-    ],
-    "rev": 1,
-    "scope": "name, place, form",
-    "text": "Mengding Ganlu is a green tea from Meng Mountain at Ya'an in Sichuan. The name means sweet dew of Mengding, the mountain's summit, and it echoes the title given to Wu Lizhen, the first planter there in the old story. It is made from very young spring shoots, a bud with its first leaf just opening, and the finished tea is small, curled and thick with down. It is the mountain's green counterpart to the yellow buds of Mengding Huangya.",
-    "sourceIds": [
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "name, place, form",
-        "text": "Mengding Ganlu is a green tea from Meng Mountain at Ya'an in Sichuan. The name means sweet dew of Mengding, the mountain's summit, and it echoes the title given to Wu Lizhen, the first planter there in the old story. It is made from very young spring shoots, a bud with its first leaf just opening, and the finished tea is small, curled and thick with down. It is the mountain's green counterpart to the yellow buds of Mengding Huangya.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Name and title opened; form agreed in 5 places",
-        "evidenceIds": [
-          "EVIDENCE-8C4020A2AE1387C2E2783115"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-ganlu-green:history",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "history",
-    "label": "An old name on a remade tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "name in records, revival, heritage listing",
-    "text": "The sweet dew name is tied to the mountain in writing by the Ming dynasty, and tea from Mengding was sent to the court for centuries. The craft lapsed in the troubled decades before 1949 and was rebuilt in the late 1950s from older Mengding methods. What is drunk today follows that revival, and the traditional tea craft of the mountain is now on China's national list of intangible heritage.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "name in records, revival, heritage listing",
-        "text": "The sweet dew name is tied to the mountain in writing by the Ming dynasty, and tea from Mengding was sent to the court for centuries. The craft lapsed in the troubled decades before 1949 and was rebuilt in the late 1950s from older Mengding methods. What is drunk today follows that revival, and the traditional tea craft of the mountain is now on China's national list of intangible heritage.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ming record and 1950s revival each in 3 places; uncited",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-ganlu-green:making",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "making",
-    "label": "Three pannings, three rollings",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三炒三揉",
-        "pinyin": "san chao san rou",
-        "gloss": "three fryings and three rollings"
+        "original": "龙帕",
+        "pinyin": "Lóngpà",
+        "gloss": "Longpa village, Yanuo"
       },
       {
-        "original": "红锅杀青",
-        "pinyin": "hong guo sha qing",
-        "gloss": "fixing in a red-hot pan"
+        "original": "亚诺",
+        "pinyin": "Yànuò",
+        "gloss": "Yanuo"
       }
     ],
     "rev": 1,
-    "scope": "traditional making",
-    "text": "The leaf is first fixed in a very hot pan. Then rolling and pan work take turns, the traditional craft being described as three fryings and three rollings, each round at a gentler heat than the first. The rolling curls the shoot and breaks its surface a little, and each return to the pan drives off water and sets the curl. A last shaping in the hands raises the down, and low heat dries the tea.",
-    "sourceIds": [],
+    "scope": "Where the old trees are",
+    "text": "The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p41"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "traditional making",
-        "text": "The leaf is first fixed in a very hot pan. Then rolling and pan work take turns, the traditional craft being described as three fryings and three rollings, each round at a gentler heat than the first. The rolling curls the shoot and breaks its surface a little, and each return to the pan drives off water and sets the curl. A last shaping in the hands raises the down, and low heat dries the tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Agreed in 4 places including the heritage entry; uncited trade knowledge",
-        "evidenceIds": []
+        "scope": "Where the old trees are",
+        "text": "The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes and villages checked in the opened article",
+        "evidenceIds": [
+          "EVIDENCE-E0D5B0741F0D5BA2C7CD5762"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengding-ganlu-green:notice",
-    "pageId": "mengding-ganlu-green",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "jinuo-mountain:leaf",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "leaf",
+    "label": "Strong tea from smaller leaves",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
       "origin_includes": [
-        "sichuan"
-      ],
-      "name_any": [
-        "ganlu",
-        "mengding"
+        "jinuo"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "general character",
-    "text": "People often notice small downy curls, a tender smell that can recall chestnut or fresh corn, a sweet, brisk cup with a lingering sweetness, and a clear pale green liquor.",
-    "sourceIds": [],
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p39",
+      "global-tea-hut-2021-06-p41"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "general character",
-        "text": "People often notice small downy curls, a tender smell that can recall chestnut or fresh corn, a sweet, brisk cup with a lingering sweetness, and a clear pale green liquor.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Agreed in 4 places",
-        "evidenceIds": []
+        "scope": "The leaf and the story, legends told as legends.",
+        "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-6D165B22D6F30634B58C259F",
+          "EVIDENCE-2DE39B5A6634E485BF18C7D4"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengding-huangya:definition",
-    "pageId": "mengding-huangya",
-    "sectionKey": "definition",
-    "label": "The yellow bud of Mengding",
-    "axis": "type",
+    "claimId": "jinuo-mountain:orchids-why",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "orchids-why",
+    "label": "Why orchids grow on old tea trees",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
       "origin_includes": [
-        "sichuan"
+        "jinuo"
       ]
     },
     "terms": [
       {
-        "original": "黄芽",
-        "pinyin": "huangya",
-        "gloss": "yellow bud"
+        "original": "附生植物",
+        "pinyin": "fùshēng zhíwù",
+        "gloss": "epiphytes"
+      },
+      {
+        "original": "兰科",
+        "pinyin": "lánkē",
+        "gloss": "the orchid family"
       }
     ],
     "rev": 1,
-    "scope": "Identity and look",
-    "text": "Mengding Huangya is a yellow tea made from single buds, from Meng Mountain at Ya'an in Sichuan. The name means the yellow buds of Mengding, the mountain's top. The dry tea is flat and even, with plenty of down and a tender yellow colour. It belongs with Junshan Yinzhen and Huoshan Huangya among the bud yellow teas.",
+    "scope": "A survey of three old tea gardens, Jinuo among them",
+    "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
     "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
+      "wu-tea-garden-orchids-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Identity and look",
-        "text": "Mengding Huangya is a yellow tea made from single buds, from Meng Mountain at Ya'an in Sichuan. The name means the yellow buds of Mengding, the mountain's top. The dry tea is flat and even, with plenty of down and a tender yellow colour. It belongs with Junshan Yinzhen and Huoshan Huangya among the bud yellow teas.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia lead and study text opened; agrees with yellow page",
+        "scope": "A survey of three old tea gardens, Jinuo among them",
+        "text": "Look up in an old garden on Jinuo and the tea trees are not alone. A survey published in 2024 searched three old tea gardens, on Jinuo Mountain, Jingmai Mountain and at Lao Banzhang, and counted 88 kinds of orchid across them. All but three were epiphytes, plants that perch on bark and take nothing from the tree. The gardens were more than a roof for them. Bees, flies and ants there pollinated the flowers, and seedlings of 26 kinds were found coming up. The authors put this down to gardens that kept their shade trees for hundreds of years, and argue that such places are worth protecting for the orchids alone. A clipped terrace in full sun gives an orchid little to hold on to.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: New section: abstract opened, Jinuo is one of the three gardens; replaces the maize trial",
         "evidenceIds": [
-          "EVIDENCE-D9B4EE2D6B2A916E4CB405A6",
-          "EVIDENCE-E00B0EC9A47B909E9B0AE9AC"
+          "EVIDENCE-EC6EDA29431BD1CF3F59E509",
+          "EVIDENCE-911EC7166DE690BE1FD68AD9"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengding-huangya:history",
-    "pageId": "mengding-huangya",
-    "sectionKey": "history",
-    "label": "From tribute to the Republic",
-    "axis": "type",
+    "claimId": "jinuo-mountain:people",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "people",
+    "label": "Why the name stayed quiet",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
       "origin_includes": [
-        "sichuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute, early Republic and heritage listing",
-    "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province.",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute, early Republic and heritage listing",
-        "text": "Tea from Mengding was sent to the court from the Tang, and a yellow tea is counted among it, though the name alone does not show how the leaf was made then. Among the mountain's many teas, yellow buds came to the front in the early years of the Republic, when they were the main thing made and stood for Mengding tea as a whole. The traditional craft is now listed as intangible heritage of Sichuan province.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute, Republic and heritage lines each opened; caution matches yellow page",
-        "evidenceIds": [
-          "EVIDENCE-C738F0579AAFE87087FC9387",
-          "EVIDENCE-6699B93D4AA5CE4896146CF5",
-          "EVIDENCE-2D7CDE88EE024C99689D9188"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mengding-huangya:making",
-    "pageId": "mengding-huangya",
-    "sectionKey": "making",
-    "label": "Three yellowings, three fryings",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
-      "origin_includes": [
-        "sichuan"
+        "jinuo"
       ]
     },
     "terms": [
       {
-        "original": "三炒三黄",
-        "pinyin": "san chao san huang",
-        "gloss": "three fryings and three yellowings"
+        "original": "基诺族",
+        "pinyin": "Jīnuò zú",
+        "gloss": "the Jino people"
+      },
+      {
+        "original": "凉拌茶",
+        "pinyin": "liángbàn chá",
+        "gloss": "fresh tea leaf salad"
       }
     ],
-    "rev": 1,
-    "scope": "Traditional processing",
-    "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work.",
+    "rev": 2,
+    "scope": "The Jino people and tea",
+    "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
     "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026"
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Traditional processing",
-        "text": "The traditional method is called three yellowings and three fryings. The buds are fixed with heat, then the two steps take turns: a warm rest wrapped in paper to yellow, then a spell in the pan, until each has been done three times. A long drying at low heat ends the work.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Sequence and paper wrapping quoted from both studies",
+        "scope": "The Jino people and tea",
+        "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Every line checked in three opened articles",
         "evidenceIds": [
-          "EVIDENCE-72770143D843873F25E5F4FD",
-          "EVIDENCE-3C3F14DBFA80A3537EE15BFB"
+          "EVIDENCE-01270B6FA3FF6B6E1833178A",
+          "EVIDENCE-7D4EC4BBB1F89DE76CFF467B",
+          "EVIDENCE-2DE39B5A6634E485BF18C7D4"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The Jino people and tea",
+        "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
+        "approvedAt": "2026-12-29",
+        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
+        "evidenceIds": [
+          "EVIDENCE-7D4EC4BBB1F89DE76CFF467B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengding-huangya:notice",
-    "pageId": "mengding-huangya",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
+    "claimId": "jinuo-mountain:story",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "story",
+    "label": "The people who were left behind",
+    "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
       "origin_includes": [
-        "sichuan"
+        "jinuo"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "攸乐",
+        "pinyin": "yōulè",
+        "gloss": "Youle"
+      },
+      {
+        "original": "操腰",
+        "pinyin": "cāoyāo",
+        "gloss": "Caoyao"
+      }
+    ],
     "rev": 1,
-    "scope": "Sensory panel findings",
-    "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
+    "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+    "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
     "sourceIds": [
-      "mengding-bud-yellow-aroma-2026"
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41",
+      "jino-people-zhwiki",
+      "sina-jino-mountain"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sensory panel findings",
-        "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Panel words in the aroma study; corn note also on yellow page",
+        "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+        "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
         "evidenceIds": [
-          "EVIDENCE-921E1B5FA0B8BAA6F36F3B26"
+          "EVIDENCE-01270B6FA3FF6B6E1833178A",
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-625906A4FE1E6FB638F65957",
+          "EVIDENCE-F27E242C161462AE3AF22B4C",
+          "EVIDENCE-66AF31F99A215A0BBD1EDF51"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "mengding-huangya:sweetness-why",
-    "pageId": "mengding-huangya",
-    "sectionKey": "sweetness-why",
-    "label": "Which round does the work",
-    "axis": "type",
+    "claimId": "jinuo-mountain:where-it-is",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Youle, now Jinuo",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow",
-      "name_any": [
-        "mengding"
-      ],
       "origin_includes": [
-        "sichuan"
+        "jinuo"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "基诺山",
+        "pinyin": "Jīnuò shān",
+        "gloss": "Jinuo Mountain"
+      },
+      {
+        "original": "攸乐山",
+        "pinyin": "Yōulè shān",
+        "gloss": "Youle Mountain"
+      }
+    ],
     "rev": 1,
-    "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
-    "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
+    "scope": "The mountain and its two names",
+    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
     "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026"
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
-        "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each stage claim read in the results of the two studies; third round claim narrowed to taste",
+        "scope": "The mountain and its two names",
+        "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four opened articles agree on place and names",
         "evidenceIds": [
-          "EVIDENCE-30FE294896581C498820235A",
-          "EVIDENCE-7E4EA78576F55C4D5BD02586"
+          "EVIDENCE-401B5D3E58159FD025637BEB",
+          "EVIDENCE-396B2E836B74DF69CB27EF84",
+          "EVIDENCE-4F3320A8A8DD3F188B9CC9A7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:guapian-ground",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "guapian-ground",
+    "label": "Core ground of Guapian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安瓜片",
+        "pinyin": "Lu'an Guapian",
+        "gloss": "Lu'an melon seed slices"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place of Jinzhai in Guapian production.",
+    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Place of Jinzhai in Guapian production.",
+        "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; the three areas are named in it",
+        "evidenceIds": [
+          "EVIDENCE-033575E16C44B371CCCE2E03",
+          "EVIDENCE-0C4C7493E66F54771B288604"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:local-bushes-why",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "local-bushes-why",
+    "label": "Why the local bushes matter",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+    "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic study of Lu'an germplasm including Jinzhai.",
+        "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; count corrected, 15 of the 217 plants are from Yunnan",
+        "evidenceIds": [
+          "EVIDENCE-BA35EF702D21599780B2AB7E",
+          "EVIDENCE-0847AF00654521AD50854E60",
+          "EVIDENCE-66F6B30D66BDA03793AFDFC1"
         ]
       }
     ],

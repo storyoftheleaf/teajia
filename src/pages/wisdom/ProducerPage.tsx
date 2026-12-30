@@ -7,12 +7,13 @@
  */
 import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import { findProducerById, marksOf, markNamesOf, type Producer } from '../../wisdom';
 import {
   AXIS_INDENT,
   EntryAuthorship,
-  Fact,
+  InBrief,
   FACT_CLASS,
   GROUND,
   HoldingNotFound,
@@ -25,7 +26,7 @@ import {
   SPACE,
   WisdomSubNav,
 } from './wisdomShared';
-import { ReferenceFacts } from './ReferenceFactSections';
+import { ReferenceFacts, useOpening } from './ReferenceFactSections';
 import { usePageStatements } from './pageStatements';
 import { publicWisdomData } from './wisdomPilotData';
 import { EntryResearchSection } from './EntryResearchSection';
@@ -51,6 +52,7 @@ const ProducerPage: React.FC = () => {
   const data = publicWisdomData();
   const sourced = data.pages.find(page => page.kind === 'producer' && page.id === producer?.id);
   const { statements, factDetail } = usePageStatements(sourced, data);
+  const { line, story, rest } = useOpening(sourced?.id, statements, factDetail);
 
   const structuredData = useMemo(() => {
     if (!producer) return null;
@@ -113,18 +115,18 @@ const ProducerPage: React.FC = () => {
           chineseName={producer.chineseName}
           aka={producer.altNames.length > 0 ? `Also written ${producer.altNames.join(', ')}` : undefined}
           rungFor={producer.id}
+          line={line}
+          story={story}
         />
       </div>
 
-      <div className="mt-8">
-        <Fact label="Kind">{KIND_LABEL[producer.kind]}</Fact>
-        <Fact label="Operates in">{[producer.region, producer.country].filter(Boolean).join(', ') || null}</Fact>
-        <Fact label="Founded">
-          {producer.founded ? <span className="figures-tab">{producer.founded}</span> : null}
-        </Fact>
-      </div>
+      <InBrief rows={[
+        ['Kind', KIND_LABEL[producer.kind]],
+        ['Operates in', [producer.region, producer.country].filter(Boolean).join(', ')],
+        ['Founded', producer.founded],
+      ]} />
 
-      {sourced && <ReferenceFacts facts={statements} factDetail={factDetail} />}
+      {sourced && <ReferenceFacts facts={rest} factDetail={factDetail} />}
 
       {!sourced && producer.description && (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
@@ -162,6 +164,7 @@ const ProducerPage: React.FC = () => {
 
       <Invitation subject={`Producer: ${producer.name}`} />
     </article>
+    <WisdomNext id={producer.id} />
     </WisdomPublicStateGate>
   );
 };

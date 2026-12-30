@@ -46,5 +46,16 @@ import { PART as claims43 } from './generatedPublic/claims-43';
 import { PART as claims44 } from './generatedPublic/claims-44';
 import { PART as claims45 } from './generatedPublic/claims-45';
 import { PART as claims46 } from './generatedPublic/claims-46';
+import { PART as claims47 } from './generatedPublic/claims-47';
+import { PART as claims48 } from './generatedPublic/claims-48';
+import { PART as claims49 } from './generatedPublic/claims-49';
+import { PART as claims50 } from './generatedPublic/claims-50';
+import { PART as claims51 } from './generatedPublic/claims-51';
+import { PART as claims52 } from './generatedPublic/claims-52';
+import { PART as claims53 } from './generatedPublic/claims-53';
+import { PART as claims54 } from './generatedPublic/claims-54';
+import { PART as claims55 } from './generatedPublic/claims-55';
+import { PART as claims56 } from './generatedPublic/claims-56';
+import { PART as claims57 } from './generatedPublic/claims-57';
 
-export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24, ...claims25, ...claims26, ...claims27, ...claims28, ...claims29, ...claims30, ...claims31, ...claims32, ...claims33, ...claims34, ...claims35, ...claims36, ...claims37, ...claims38, ...claims39, ...claims40, ...claims41, ...claims42, ...claims43, ...claims44, ...claims45, ...claims46];
+export const GENERATED_CLAIMS: readonly PublicClaim[] = [...claims1, ...claims2, ...claims3, ...claims4, ...claims5, ...claims6, ...claims7, ...claims8, ...claims9, ...claims10, ...claims11, ...claims12, ...claims13, ...claims14, ...claims15, ...claims16, ...claims17, ...claims18, ...claims19, ...claims20, ...claims21, ...claims22, ...claims23, ...claims24, ...claims25, ...claims26, ...claims27, ...claims28, ...claims29, ...claims30, ...claims31, ...claims32, ...claims33, ...claims34, ...claims35, ...claims36, ...claims37, ...claims38, ...claims39, ...claims40, ...claims41, ...claims42, ...claims43, ...claims44, ...claims45, ...claims46, ...claims47, ...claims48, ...claims49, ...claims50, ...claims51, ...claims52, ...claims53, ...claims54, ...claims55, ...claims56, ...claims57];

@@ -4,7 +4,7 @@ kg:
   id: teajia:site-problems
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Site problems go to the builder, not onto the page

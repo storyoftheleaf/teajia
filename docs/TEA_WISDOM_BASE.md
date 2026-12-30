@@ -4,7 +4,7 @@ kg:
   id: teajia:wisdom-base
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:tea-ladders"]
 ---
@@ -42,6 +42,10 @@ There is one Wisdom Base, at teajia.com/wisdom. It is built from two layers that
 
 **The web (one checked graph).** `scripts/wisdom-graph/build.mjs` (run by `npm run tea-reference:pages`) hands every page, claim and approved tea entry to MNSTRY Atelier (`@mnstry/atelier`, the shared helper `scripts/wisdom-graph/lib/atelier-graph.mjs`, also used by claim impact) as one graph: a page belongs to the page above it, a top place page to its country (from `origins.csv`; a country with its own page, such as Japan or Taiwan, is that page), a claim to its page, a tea to the claims its entry uses. The build refuses a tie to a missing record, a public record that leans on a private one (a public page under a draft parent), and a place that does not end in a country. It checks the chain, not the depth: a tea that only knows Yiwu is never refused for lacking a narrower place (Adrian, 2026-12-23). It writes `src/wisdom/generated/wisdomGraph.json` (public records only, tea ids and no names), which the Wisdom map reads; `src/wisdom/wisdomGraph.test.ts` keeps it current. Each tie has a name (Adrian, 2026-12-23): a page *sits in* the one above it, a grade or named tea whose `class:` names a family or type *is a kind of* it, and a word open to any tea (`class: any` or `own`) is *found on* the types of the teas that carry it, worked out from the entries, so Ginseng aroma ties to Sheng and Shou without anyone writing it. A type or named tea whose own words name its home says so in front matter (`made_in:` a list of place page ids, Tieguanyin in Anxi), and the web draws it as *made in*; a growing place may carry one of Adrian's own trip photos (`photo: /photos/wisdom/<page id>.webp`, the file in `public/photos/wisdom/`, true colour as shot, people and location data left out), which heads its page and its disc in the web; a shop tea also ties to the place pages its origin names. A tea plant says its home (`grows_in:` one place page id) and the plants it was bred from (`bred_from:` a list of plant page ids), so it sits under its place, and ties to the shop teas made from it. A page with no photo of its own names its tea type (`leaf:` green, white, yellow, oolong, red, dark, sheng or shou, or the look of that type where it has several: `oolong-rolled`, `oolong-dark`, `oolong-twisted`, `oolong-tippy`, `red-dark`, `green-needle`), and that type's dry leaf from `public/photos/pour-leaves/` shows faded behind the name until a real photo exists; one picture per type or look, never one per tea, and never a look the tea does not have (Adrian, 2026-12-24). The map at `/wisdom/map` and the corner on every tea and Wisdom page read these; what stops short shows only in Manage's Integrity review as gaps to research.
 
+**Old Yixing teapots.** `/wisdom/yixing-pots` (one story at `/wisdom/yixing-pots/:id`) reads `data/tea-wisdom-source/yixing-pot-stories.json`: seventeen stories, each with what to look for on a pot first, then the story, how it is known and its sources (Adrian, 2026-12-29). A story that rests on one person's account says so. A story may carry one `photo`, only a picture Adrian took himself or one free to publish.
+
+**The Yixing clays.** `/wisdom/yixing-clay` (`?clay=duan-ni` opens one clay), reads `src/wisdom/yixingClays.ts` (names, short facts, the wheel's order) and `src/wisdom/yixingClayWords.ts` (the longer words and their sources). A teapot's shop page reads the same two facts and links here, and the page lists the shop's teapots whose own record names the clay. The stories, measured facts, "how to know it" and their sources are in `data/tea-wisdom-source/yixing-clay-stories.json`. `src/wisdom/yixingClayGuide.ts` holds what helps a person look at a pot: "What could my pot be?" (`?color=red&feel=smooth`), the five clays to learn first, the pairs people mix up (`?compare=zhu-ni~hong-ni`) and which of Adrian's museum photographs (`public/photos/wisdom/yixing-clays/museum/`) belong to which clay. The finder never names a teapot's clay in the shop. More on a clay goes in these files, never on the teapot. A pairing with a tea says whether it was tested or is tradition.
+
 **Merging a thin record into a page:** keep every fact the record holds (altitude, Chinese name, aliases, parent region) by carrying it into the page; do not delete the CSV row, it stays the index entry.
 
 **Per-tea entries** (`data/tea-reference/entries/<productId>.json`, composed by `scripts/tea-wisdom-compose/compose.mjs`, approved with `entries-cli.mjs`) are built only from approved page claims plus the tea's own record. They never hold knowledge of their own: if an entry needs a fact, the fact goes in a page first. The tea's own facts come from its record, and its shop description is part of that record: it holds only what is true of this lot (altitude, roast, years kept, Adrian's words), never what the type is, which the entry draws from Wisdom (Adrian, 2026-12-03). Every entry ends with what people often notice in its type, headed on the tea page as "<type> in general" (Adrian, 2026-12-07; `src/wisdom/reference/noticeHeading.ts`).
@@ -78,7 +82,7 @@ Where the words live: grade and mark words are the mark rows (`name`, `chineseNa
 src/wisdom/
   vocabulary.ts          the controlled words + dialect normalizer
   regions.ts             researched origins merged with the working list
-  cultivars.ts           79 plants, matching, lineage walking, story loading
+  cultivars.ts           104 plants, matching, lineage walking, story loading
   types.ts               the record shapes
   index.ts               resolveTea() — the one call every surface makes
   generated/             built by scripts/build-wisdom.mjs, never hand-edited
@@ -118,7 +122,7 @@ Returns the type, form, variety, cultivar, region, country and year it can estab
 | Holding | Count | Source |
 |---|---|---|
 | Tea varieties | 316 | Hand-built, powers capture autocomplete |
-| Cultivars | 79 | Research corpus, all with description, 65 with breeding lineage |
+| Cultivars | 110 | Research corpus, all with description, 44 with breeding lineage. Phoenix Dancong also holds every name its bushes go by, sorted by scent, in `data/tea-wisdom-source/dancong-names.json`, and the common and rarer bushes with the story of each name in `dancong-stories.json` beside it (a short telling of what the plant page says: correct one, correct the other) (`StrainNames` on its type page). Wuyi rock tea, Fujian and Yunnan white, Tieguanyin and Taiwan oolong have the same kind of list, leaf then story, in `yancha-stories.json`, `baicha-stories.json`, `minnan-stories.json` and `taiwan-stories.json`; where a bush has its own page, correct both. Each entry has a `teaser`, and the same file holds the `threads` that tie bushes whose stories touch; Dancong keeps its own in `dancong-threads.json` |
 | Growing regions | 98 researched + working list, 182 merged | Research corpus, grown from Adrian's own write-ups |
 | Producers | 10 | Factories, houses and brands read out of Adrian's write-ups |
 | Marks | 15 | Recipe numbers, seals and labels; 8 linked to a producer we hold |

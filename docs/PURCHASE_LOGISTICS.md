@@ -4,7 +4,7 @@ kg:
   id: teajia:purchases
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Purchases, logistics services and studio arrivals

@@ -1,10 +1,23 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { api, type PublicWisdomNodeState, type PublicWisdomNodeType } from '../../lib/api';
+import type { Found } from '../../wisdom/reference/wisdomSearch';
 import { PAGE } from './frame';
 
 export type { PublicWisdomNodeState } from '../../lib/api';
 
 type WisdomEntry = { id: string; name: string };
+
+/** The owner has taken this page off the public reference. */
+export const isWithheld = (state: PublicWisdomNodeState) => state.public_state === 'hidden' || state.is_public === false;
+
+const PAGE_OF: Record<string, string[]> = { tea_type: ['type', 'family'], mark: ['mark', 'grade'], named_tea: ['named'] };
+
+/** A page an owner has hidden, and a bush whose plant page is hidden, are never found. */
+export function hiddenFrom(states: readonly PublicWisdomNodeState[]) {
+  const hidden = new Set(states.filter(isWithheld)
+    .flatMap(state => (PAGE_OF[state.node_type] ?? [state.node_type]).map(kind => `/wisdom/${kind}/${state.node_id}`)));
+  return (hit: Pick<Found, 'href' | 'at'>) => hidden.has(hit.href.split('?')[0]) || (hit.href.includes('?name=') && hidden.has(`/wisdom/cultivar/${hit.at}`));
+}
 
 export function filterPublicWisdomEntries<T extends WisdomEntry>(
   nodeType: PublicWisdomNodeType,
@@ -13,7 +26,7 @@ export function filterPublicWisdomEntries<T extends WisdomEntry>(
 ): T[] {
   const withheld = new Set(
     states
-      .filter(state => state.node_type === nodeType && (state.public_state === 'hidden' || state.is_public === false))
+      .filter(state => state.node_type === nodeType && isWithheld(state))
       .map(state => state.node_id),
   );
   return entries.filter(entry => !withheld.has(entry.id));
@@ -52,6 +65,10 @@ export function buildWisdomCollectionData<T extends WisdomEntry>({
 
 type VisibilityStatus = 'loading' | 'ready' | 'error';
 
+let asking: ReturnType<typeof api.publicWisdom.states> | null = null;
+/** One request for everything that asks while it is on its way, such as every sentence on a page. */
+const askStates = () => (asking ??= api.publicWisdom.states().finally(() => { asking = null; }));
+
 export function usePublicWisdomVisibility() {
   const [request, setRequest] = useState<{ status: VisibilityStatus; states: PublicWisdomNodeState[]; retry: number }>(() =>
     typeof window === 'undefined'
@@ -63,7 +80,7 @@ export function usePublicWisdomVisibility() {
     if (typeof window === 'undefined') return;
     let active = true;
     setRequest(current => ({ ...current, status: 'loading', states: [] }));
-    api.publicWisdom.states().then(
+    askStates().then(
       data => {
         if (active) setRequest(current => ({ ...current, status: 'ready', states: data.states }));
       },

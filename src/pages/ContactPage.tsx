@@ -1,11 +1,9 @@
 import { PageTop } from '../components/shared/PageTop';
 import { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { useQuery } from '@tanstack/react-query';
 import { Button } from '../components/shared/Button';
 import { InquiryForm } from '../components/advise/InquiryForm';
-import { fetchStore } from '../lib/storefrontApi';
-import { DEFAULT_STORE_SLUG } from '../lib/publicCartDomain';
+import { useTeajiaWhatsApp } from '../hooks/useTeajiaWhatsApp';
 import { useLocation } from 'react-router-dom';
 import { contactAbout, resolveContactChannels } from '../lib/contact';
 import { INSTAGRAM_URL } from '../lib/siteMeta';
@@ -28,9 +26,9 @@ const CONTACT_EMAIL = 'hello@teajia.com';
 export default function ContactPage() {
   const [writing, setWriting] = useState(false);
   const about = contactAbout(useLocation().search);
-  const store = useQuery({ queryKey: ['storefront', 'store', DEFAULT_STORE_SLUG], queryFn: () => fetchStore(DEFAULT_STORE_SLUG), retry: false });
+  const whatsappNumber = useTeajiaWhatsApp();
   const channels = resolveContactChannels({
-    whatsappNumber: store.data?.whatsapp_number,
+    whatsappNumber,
     email: CONTACT_EMAIL,
     subject: about ? about.charAt(0).toUpperCase() + about.slice(1) : 'Hello from teajia.com',
     message: about ? `Hello Teajia, I am writing about ${about}. ` : 'Hello Teajia, ',

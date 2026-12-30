@@ -5,964 +5,976 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "yancha:definition",
-    "pageId": "yancha",
-    "sectionKey": "definition",
-    "label": "What Wuyi rock tea is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "武夷岩茶",
-        "pinyin": "wǔyí yánchá",
-        "gloss": "Wuyi rock tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi rock tea, yan cha, is the oolong of the Wuyi mountains around Wuyishan City in northern Fujian, and only tea from that area may be sold under the name. The bushes grow among rock, in crevices, on ledges and on terraces in cliff country, in soil weathered from the rock, with much fog and rain. The leaf is twisted into long thin strips, not rolled into balls, and it is finished with a long charcoal roast.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi rock tea, yan cha, is the oolong of the Wuyi mountains around Wuyishan City in northern Fujian, and only tea from that area may be sold under the name. The bushes grow among rock, in crevices, on ledges and on terraces in cliff country, in soil weathered from the rock, with much fog and rain. The leaf is twisted into long thin strips, not rolled into balls, and it is finished with a long charcoal roast.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:growing-areas",
-    "pageId": "yancha",
-    "sectionKey": "growing-areas",
-    "label": "Where in Wuyi it grows",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "正岩",
-        "pinyin": "zhèng yán",
-        "gloss": "true rock"
-      },
-      {
-        "original": "半岩",
-        "pinyin": "bàn yán",
-        "gloss": "half rock"
-      },
-      {
-        "original": "洲茶",
-        "pinyin": "zhōu chá",
-        "gloss": "riverside tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "The trade sorts Wuyi tea by where it grew. Zheng yan, true rock, is the core rocky area and the most prized, its best-known part called the three pits and two streams. Ban yan, half rock, is the ring of edges and foothills around it, whose tea has some rock rhyme but less, and is often the better value. Zhou cha is tea from the river banks and flat land, not from rock.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "The trade sorts Wuyi tea by where it grew. Zheng yan, true rock, is the core rocky area and the most prized, its best-known part called the three pits and two streams. Ban yan, half rock, is the ring of edges and foothills around it, whose tea has some rock rhyme but less, and is often the better value. Zhou cha is tea from the river banks and flat land, not from rock.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:history",
-    "pageId": "yancha",
-    "sectionKey": "history",
-    "label": "How Wuyi rock tea began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Northern Fujian made tribute tea for the court in the Song dynasty. Early in the Ming dynasty the emperor ended the tribute of pressed tea cakes in favour of loose leaf, and tea making in the region turned to loose leaf. Oolong, partly oxidised tea, took shape in the Wuyi area between the sixteenth and seventeenth centuries, around the end of the Ming and the start of the Qing.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Northern Fujian made tribute tea for the court in the Song dynasty. Early in the Ming dynasty the emperor ended the tribute of pressed tea cakes in favour of loose leaf, and tea making in the region turned to loose leaf. Oolong, partly oxidised tea, took shape in the Wuyi area between the sixteenth and seventeenth centuries, around the end of the Ming and the start of the Qing.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:history-history",
-    "pageId": "yancha",
-    "sectionKey": "history-history",
-    "label": "The poet who disliked Wuyi tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "How Yuan Mei changed his mind",
-    "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert.",
-    "sourceIds": [
-      "global-tea-hut-2018-10-p35"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How Yuan Mei changed his mind",
-        "text": "In 1786 the poet Yuan Mei came to Wuyi disliking its tea, which he found tasted like medicine. The monks there served it in tiny cups from a tiny pot and had him smell it first, then sip slowly. He left a convert.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
-        "evidenceIds": [
-          "EVIDENCE-0AA5283DA3A51D05E51B2F93"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:making",
-    "pageId": "yancha",
-    "sectionKey": "making",
-    "label": "How Wuyi rock tea is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "炭焙",
-        "pinyin": "tàn bèi",
-        "gloss": "charcoal roasting"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi tea follows the oolong steps: it is withered in the sun and then cooled indoors, shaken and rested, fixed in a hot pan or drum, rolled into strips and given a first drying. Much of it is now made with machines guided by hand judgement, and fully hand-made tea is rare. What sets it apart is the roast: over charcoal, in several rounds with rests of weeks or months between them, not in one pass. The roast dries the tea so it keeps, and it takes away the raw, grassy taste, deepens the tea and adds fruit and a charcoal fragrance. The roast is matched to the leaf: thick, mature leaf takes a stronger roast, thin and aromatic leaf a lighter one.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:meizhan",
-    "pageId": "yancha",
-    "sectionKey": "meizhan",
-    "label": "Meizhan",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "meizhan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梅占",
-        "pinyin": "méi zhàn",
-        "gloss": "Meizhan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Meizhan is a Fujian cultivar that came from Anxi, and it is also made as Wuyi rock tea. It is less famous than Rougui and Shui Xian and is not one of the four famous bushes of Wuyi.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:notice-aged",
-    "pageId": "yancha",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Wuyi rock tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:roast-levels",
-    "pageId": "yancha",
-    "sectionKey": "roast-levels",
-    "label": "Light, medium and full roast",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "轻火",
-        "pinyin": "qīng huǒ",
-        "gloss": "light roast"
-      },
-      {
-        "original": "中火",
-        "pinyin": "zhōng huǒ",
-        "gloss": "medium roast"
-      },
-      {
-        "original": "足火",
-        "pinyin": "zú huǒ",
-        "gloss": "full roast"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Wuyi tea is labelled by its roast. Light roast keeps bright floral notes and is for drinking early. Medium roast is the balanced middle, floral and fruity together. Full roast shows the clearest charcoal and fire notes and keeps the longest. A freshly roasted tea is rested so the fire note settles, and the heavier the roast, the longer the rest.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:roast-levels-why",
-    "pageId": "yancha",
-    "sectionKey": "roast-levels-why",
-    "label": "Roast and the smell of baking",
+    "claimId": "shou-mei:gong-mei",
+    "pageId": "shou-mei",
+    "sectionKey": "gong-mei",
+    "label": "Gong Mei, the sibling",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
+      "type": "White",
       "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
       ]
     },
-    "terms": [],
-    "rev": 2,
-    "scope": "Roast and the smell of baking",
-    "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
+    "terms": [
+      {
+        "original": "贡眉",
+        "pinyin": "gong mei",
+        "gloss": "tribute eyebrow"
+      },
+      {
+        "original": "菜茶",
+        "pinyin": "cai cha",
+        "gloss": "seed grown local bushes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Difference between the two names in the trade and in the national standard",
+    "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
     "sourceIds": [
-      "qidan-roast-aroma-2024"
+      "hangzhou-gongmei-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Roast and the smell of baking",
-        "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning, among them 2-methylbutanal, 3-methylbutanal and 2-methylpyrazine, rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Foods (MDPI) 2024-05-22).",
+        "scope": "Difference between the two names in the trade and in the national standard",
+        "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition seen in search results of published group standards quoting GB/T 22291-2017 clauses 3.3 and 3.4, standard itself not opened; Hangzhou study opened",
         "evidenceIds": [
-          "EVIDENCE-138E6BF5CFCF951E4606F6BD"
+          "EVIDENCE-103745C2C20DDBD0A963ED44"
         ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou-mei:leaf-why",
+    "pageId": "shou-mei",
+    "sectionKey": "leaf-why",
+    "label": "Why mature leaf is not weak leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Infusion yield in one study and grade chemistry in another",
+    "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for.",
+    "sourceIds": [
+      "fuding-white-infusions-2018",
+      "fujian-white-cultivars-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Infusion yield in one study and grade chemistry in another",
+        "text": "It is easy to assume that coarse leaf makes a thin cup. A 2018 study measured what three Fuding white teas released into the water, looking at catechins, caffeine, theanine, amino acids and total extract, and Shou Mei and White Peony both yielded more of the main compounds than Silver Needle. What changes with maturity is the mix. In a 2026 study of Fujian white teas, a bud picked with three or four leaves had fewer amino acids and catechins than younger picks, and more flavonol glycosides and gallic acid. Tasters found more grip, less sweetness, and a scent that leaned herbal where the buds leaned floral. That herbal, sturdy side is what drinkers of Shou Mei tend to come for.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2018 abstract and 2026 full text opened; both say this",
+        "evidenceIds": [
+          "EVIDENCE-2C199EC9D1F512DC94DCA475",
+          "EVIDENCE-F15396A5A216BF6BC8380E74"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou-mei:notice",
+    "pageId": "shou-mei",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "White",
+      "name_any": [
+        "shoumei",
+        "gongmei",
+        "mei",
+        "eyebrow"
+      ],
+      "origin_includes": [
+        "fujian",
+        "yunnan",
+        "china"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the kind",
+    "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the kind",
+        "text": "In Shou Mei people often notice big leaves and twigs, a deeper colored liquor than the buddier whites, and a strong, round cup with dried fruit and herbs. Older tea leans toward jujube, honey and wood.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common trade knowledge; same notes as the live white and Fujian white pages",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:age-aged",
+    "pageId": "shou",
+    "sectionKey": "age-aged",
+    "label": "Ten years and more",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [
+      {
+        "original": "陈香",
+        "pinyin": "chén xiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ripe pu'er at ten years and more",
+    "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er at ten years and more",
+        "text": "After ten years or more, a well-kept ripe pu’er grows smooth and deep, with woody, date-like or medicinal notes the trade calls aged aroma. The leaf keeps changing slowly with the air and moisture around it, which is why storage matters as much as age: dry, clean storage keeps it bright, and damp storage leaves it musty.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:age-settling",
+    "pageId": "shou",
+    "sectionKey": "age-settling",
+    "label": "Five to ten years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Ripe pu'er at about five to ten years",
+    "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er at about five to ten years",
+        "text": "Between about five and ten years the pile note has usually aired away. With it gone, the cup turns cleaner and rounder, and its sweetness comes forward.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:age-young",
+    "pageId": "shou",
+    "sectionKey": "age-young",
+    "label": "Young ripe pu’er",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [
+      {
+        "original": "堆味",
+        "pinyin": "duī wèi",
+        "gloss": "pile taste"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ripe pu'er under about five years",
+    "text": "In its first few years a ripe pu’er often still carries the smell of the pile, a damp, earthy note left over from fermentation that the trade calls pile taste. Air carries it off, so it fades with airing and with time, and a rinse or two before drinking helps.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er under about five years",
+        "text": "In its first few years a ripe pu’er often still carries the smell of the pile, a damp, earthy note left over from fermentation that the trade calls pile taste. Air carries it off, so it fades with airing and with time, and a rinse or two before drinking helps.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:brewing",
+    "pageId": "shou",
+    "sectionKey": "brewing",
+    "label": "Brewing ripe pu’er",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Gongfu brewing of ripe pu'er in general",
+    "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Gongfu brewing of ripe pu'er in general",
+        "text": "Ripe pu’er takes boiling water: fermented, tightly packed leaf needs full heat to open, and it does not scald the way green tea can. A common start is about 7 grams to 100 ml and one quick rinse, which wakes the leaf and carries off dust and any pile smell. Then short steeps that lengthen as the leaf opens, so the cup stays clear rather than heavy; it gives eight or more good cups.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Roast and the smell of baking",
-        "text": "The nutty, toasted note of a roasted tea comes partly from Maillard reactions, the same browning between amino acids and sugars that colours bread crust. A 2024 study in Foods followed Qidan, a Wuyi cultivar, through roasting and detected 92 aroma-active compounds. Products of that browning rose as roasting time grew. Roast level on a label is partly a measure of how far that browning has gone.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
-        "evidenceIds": [
-          "EVIDENCE-138E6BF5CFCF951E4606F6BD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:rock-rhyme",
-    "pageId": "yancha",
-    "sectionKey": "rock-rhyme",
-    "label": "Rock rhyme",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "yancha",
-        "rock",
-        "rougui",
-        "meizhan",
-        "pao",
-        "xian",
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岩韵",
-        "pinyin": "yán yùn",
-        "gloss": "rock rhyme"
-      },
-      {
-        "original": "岩骨花香",
-        "pinyin": "yán gǔ huā xiāng",
-        "gloss": "rock bone and floral fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "The quality the trade prizes in Wuyi tea is called rock rhyme, yan yun. It is described as something felt in the mouth as much as tasted: aroma, taste and body together, with a lasting sweet, mouth-watering aftertaste, and it is tied to the rocky ground the tea grows in. The Chinese phrase paired with it is yan gu hua xiang, rock bone and floral fragrance.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
+        "scope": "Gongfu brewing of ripe pu'er in general",
+        "text": "Ripe pu’er takes water at a full boil: the fermented, tightly packed leaf needs the heat to open, and it is far more forgiving than raw. Use about 6 to 7 grams to 100 ml, in a small clay pot if you have one, because clay holds the heat. Rinse once or twice for 5 to 10 seconds, until the wet leaf smells clean; the rinse wakes the leaf and carries off dust and any pile smell. Keep the first steeps quick, 5 to 10 seconds, or the cup turns thick and murky, then about 20 seconds in the middle and up to a minute at the end. Drain the pot fully each time. A good ripe tea gives ten infusions or more, and an aged one wants the full boil kept up all session, since steady heat brings out its aged aroma.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yancha:rougui",
-    "pageId": "yancha",
-    "sectionKey": "rougui",
-    "label": "Rougui",
+    "claimId": "shou:brewing-pressed",
+    "pageId": "shou",
+    "sectionKey": "brewing-pressed",
+    "label": "Breaking a pressed tea",
     "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "rougui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "cassia"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its finished tea. It dates from the Qing dynasty and is now one of the most widely planted and best-selling Wuyi teas.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Rougui, cassia, is a Wuyi cultivar named for the cinnamon-bark smell of its finished tea. It dates from the Qing dynasty and is now one of the most widely planted and best-selling Wuyi teas.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:shui-xian",
-    "pageId": "yancha",
-    "sectionKey": "shui-xian",
-    "label": "Shui Xian",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_includes": [
-        "shui",
-        "xian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian"
-      },
-      {
-        "original": "老丛",
-        "pinyin": "lǎo cóng",
-        "gloss": "old bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-    "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
-        "text": "Shui Xian is the most widely grown and drunk Wuyi cultivar and usually the least expensive of the main teas. It came to Wuyi in the Qing dynasty from elsewhere in northern Fujian, and Wuyi Shui Xian is traditionally roasted a shade darker than most rock tea. Lao cong, old-bush Shui Xian, comes from older bushes, costs more and is said to carry a woody, mossy character of its own, and Shui Xian, old bush above all, is the Wuyi tea most often said to age well.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 14)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yancha:zhuangyuan-hong",
-    "pageId": "yancha",
-    "sectionKey": "zhuangyuan-hong",
-    "label": "Zhuangyuan Hong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "zhuangyuan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "状元红",
-        "pinyin": "zhuàngyuán hóng",
-        "gloss": "Zhuangyuan red; a bush name, not a red tea"
-      },
-      {
-        "original": "名丛",
-        "pinyin": "míng cóng",
-        "gloss": "named bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuyi oolong named Zhuangyuan Hong",
-    "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuyi oolong named Zhuangyuan Hong",
-        "text": "Zhuangyuan Hong is one of Wuyi’s named bushes, the mingcong, so it is a rock oolong. The hong in its name belongs to the bush’s name and does not make it a red tea. The bush takes its name from Zhuangyuan Ridge, on the path to Shuilian Dong, where it was first grown, and a zhuangyuan was the top scholar in the old imperial examinations. It is a shrub with medium-sized leaves that sprouts late, so its spring leaf is picked in early May. It is rare, and is usually given a medium roast.",
-        "approvedAt": "2026-11-30",
-        "reason": "Opus judge for Adrian, 2026-11-30: name words for the held teas, three sources each in tea-name-words/research.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow-label:definition",
-    "pageId": "yellow-label",
-    "sectionKey": "definition",
-    "label": "What Yellow Label means",
-    "axis": "grade",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "yellow-label"
+      "type": "Shou"
     },
-    "terms": [
-      {
-        "original": "黄标",
-        "pinyin": "huáng biāo",
-        "gloss": "yellow label; a name taken from the label colour"
-      }
-    ],
-    "rev": 1,
-    "scope": "yellow-label",
-    "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
+    "terms": [],
+    "rev": 2,
+    "scope": "Cakes, bricks and tuo",
+    "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "yellow-label",
-        "text": "Yellow Label is a name taken from the colour of the label on a pu’er cake or its wrapper. It is not the mark of one maker. Cakes sold as yellow label come from different factories and different years, in both ripe and raw tea, and in several cake forms. The colour alone does not say who made the tea, what leaf went into it or how old it is. For those, the maker, the recipe number and the year on the wrapper are what to read.",
-        "approvedAt": "2026-12-17",
-        "reason": "Approved by Adrian in the writing thread, 2026-12-17 05:39 UTC (\"approve both of these\")",
+        "scope": "Cakes, bricks and tuo",
+        "text": "From a cake, brick or tuo, ease a piece off along the edge with a pick rather than snapping it. Whole leaves give up their flavour steadily; broken ones release it all at once and cloud the cup.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Cakes, bricks and tuo",
+        "text": "Break a cake, brick or tuo with a pick along its layers, in flakes and small chunks rather than crumbs; dust and broken leaf make the cup muddy and harsh.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:common-impressions",
-    "pageId": "yellow",
+    "claimId": "shou:common-impressions",
+    "pageId": "shou",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "Shou"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Across the family; styles differ",
-    "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
+    "scope": "The ripe style, not any lot",
+    "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Across the family; styles differ",
-        "text": "In bud yellow teas people often notice a soft, sweet and mellow cup, a pale apricot to yellow liquor, little grassiness and little grip, and smells of fresh corn, chestnut or flowers. Large yellow tea runs toward toasted rice crust and deep roast.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
+        "scope": "The ripe style, not any lot",
+        "text": "A smooth, sweet cup with earthy or woody notes. A young ripe tea can carry a faint smell of the pile, which fades with airing or in the first steeps.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:definition",
-    "pageId": "yellow",
+    "claimId": "shou:definition",
+    "pageId": "shou",
     "sectionKey": "definition",
-    "label": "What yellow tea is",
+    "label": "What ripe pu’er is",
     "axis": "type",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "Shou"
     },
     "terms": [
       {
-        "original": "黄茶",
-        "pinyin": "huang cha",
-        "gloss": "yellow tea"
+        "original": "熟普洱",
+        "pinyin": "shú pǔ’ěr",
+        "gloss": "ripe pu’er"
+      }
+    ],
+    "rev": 1,
+    "scope": "Ripe pu'er in general",
+    "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Ripe pu'er in general",
+        "text": "Ripe pu’er is pu’er whose leaf is fermented in a warm, damp pile before it is pressed or sold loose. The pile was developed to give, in weeks, the dark and mellow cup that Hong Kong and Guangdong drinkers knew from raw pu’er aged for years. So ripe pu’er is ready to drink soon after it is made, while raw pu’er skips the pile and is usually aged for years.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:fair-hall-story",
+    "pageId": "shou",
+    "sectionKey": "fair-hall-story",
+    "label": "The tea that dried in the trade fair hall",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [
+      {
+        "original": "张成",
+        "pinyin": "zhāng chéng",
+        "gloss": "Zhang Cheng"
       },
       {
-        "original": "三黄",
-        "pinyin": "san huang",
-        "gloss": "the three yellows: dry leaf, liquor and spent leaf"
+        "original": "寿星茶",
+        "pinyin": "shòuxīng chá",
+        "gloss": "longevity tea"
       }
     ],
     "rev": 1,
-    "scope": "The family as a Chinese processing class",
-    "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
+    "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
+    "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
     "sourceIds": [
-      "wiki-huangcha-zh"
+      "ifeng-guangdong-puer-2015"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The family as a Chinese processing class",
-        "text": "Yellow tea starts as green tea does, with fresh leaf heated to stop oxidation, and then takes one step more: the warm, damp leaf is wrapped or piled and left until it turns yellow. The Chinese trade knows it by three yellows, in the dry leaf, the liquor and the spent leaf. It is made in only a few places, among them Hunan, Sichuan, Anhui, Zhejiang and Guangdong. A yellow colour alone does not make a yellow tea, since a pale green tea has never been through the wrapping or piling.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Extra step cited; three yellows also in two opened studies; size ranking cut",
+        "scope": "Zhang Cheng’s memories, told by Gui Pufang.",
+        "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
         "evidenceIds": [
-          "EVIDENCE-D959017A5DAA70941FD9F74F"
+          "EVIDENCE-129431432E8C55DB7C1350DF",
+          "EVIDENCE-9F2A0FBD23F54E6BF1CF8BD7",
+          "EVIDENCE-9383709CE8D93B2A2CC916F7",
+          "EVIDENCE-6B93FA65AC4FF41859674E4F",
+          "EVIDENCE-12BF7F0848B1424A5B521FBE"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:grades",
-    "pageId": "yellow",
-    "sectionKey": "grades",
-    "label": "Buds, small leaf, large leaf",
-    "axis": "type",
+    "claimId": "shou:hong-kong-cellars-history",
+    "pageId": "shou",
+    "sectionKey": "hong-kong-cellars-history",
+    "label": "Hong Kong tea houses and cellars",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
+    "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
+    "sourceIds": [
+      "flagstaff-puer-hong-kong-2022",
+      "yee-on-tea-company-history"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong tea-house culture and one merchant’s own cellar practice, not the listed lot.",
+        "text": "The Flagstaff House Museum of Tea Ware describes ripe pu’er as a familiar accompaniment to dim sum. Yee On dates its founding to 1973 and describes keeping pu’er in its own Hong Kong cellars.",
+        "approvedAt": "2026-12-20",
+        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+        "evidenceIds": [
+          "EVIDENCE-8C4C3754F47B402B95F37773",
+          "EVIDENCE-ABFF94B0A450324BB46F0FBB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:menghai-factory-timeline-history",
+    "pageId": "shou",
+    "sectionKey": "menghai-factory-timeline-history",
+    "label": "Menghai’s factory timeline",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
+    "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
+    "sourceIds": [
+      "mofcom-menghai-dayi-history"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai Tea Factory’s retrospective timeline, not the listed lot or its recipe.",
+        "text": "The factory’s timeline dates its successful pile fermentation trials to 1973 and the development of 7572 to 1975.",
+        "approvedAt": "2026-12-20",
+        "reason": "Approved background reading for the Fine Leaf listing, not proof about the lot.",
+        "evidenceIds": [
+          "EVIDENCE-A911B4B3C2ADA1CE17D65994"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:notice-aged",
+    "pageId": "shou",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged ripe pu’er",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "Shou"
     },
     "terms": [
       {
-        "original": "黄芽茶",
-        "pinyin": "huang ya cha",
-        "gloss": "yellow bud tea"
+        "original": "陈香",
+        "pinyin": "chén xiāng",
+        "gloss": "aged aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "The aged ripe style, not any lot",
+    "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The aged ripe style, not any lot",
+        "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:piling-1973",
+    "pageId": "shou",
+    "sectionKey": "piling-1973",
+    "label": "Yunnan learns the pile",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan state factories, 1973 to 1975",
+    "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yunnan state factories, 1973 to 1975",
+        "text": "In 1973 a team of seven from the Kunming, Menghai and Xiaguan factories went to the Guangzhou tea factory to learn its wet piling. Guangzhou piled with warm water. In Kunming’s cooler, drier air that failed, and Kunming succeeded in 1974 with cold water, sending about ten tonnes to Hong Kong that year. Menghai and Xiaguan each worked out their own ways, and by 1975 Menghai’s method had settled into the ripe pu’er made today.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:piling-history",
+    "pageId": "shou",
+    "sectionKey": "piling-history",
+    "label": "The first attempts at piling",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Trade history before 1973",
+    "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Trade history before 1973",
+        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup. Leaf was packed damp into bamboo baskets, the caravan journey could take a year, and merchants kept the tea for years more before selling it. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste, and the trade set out to hurry it. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too: dampening leaf for its pressed jin cha, and in 1958 a steam method at Xiaguan that cut fermentation to about fifteen days.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
       },
       {
-        "original": "黄小茶",
-        "pinyin": "huang xiao cha",
-        "gloss": "small yellow tea"
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Trade history before 1973",
+        "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:piling-today",
+    "pageId": "shou",
+    "sectionKey": "piling-today",
+    "label": "Piling today",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Current factory practice in general",
+    "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Current factory practice in general",
+        "text": "Most traditional factories still pile on cement floors or in tiled pits, seasoned over years of use; a new floor is first broken in with wetted tea dust until it darkens and stops smelling. Some newer makers pile off the floor on perforated steel to keep the leaf cleaner. A pile can be a hundred kilograms or twenty tonnes, and each maker decides how far to take it: a lighter fermentation keeps some of the raw leaf’s liveliness, a heavier one gives a thicker, darker cup, and taken too far the leaf turns hard and charred.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shou:rice-scent",
+    "pageId": "shou",
+    "sectionKey": "rice-scent",
+    "label": "A sticky rice scent",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Shou",
+      "grade": "sticky-rice"
+    },
+    "terms": [
+      {
+        "original": "糯米香",
+        "pinyin": "nuòmǐ xiāng",
+        "gloss": "sticky rice scent"
+      }
+    ],
+    "rev": 2,
+    "scope": "Shou (ripe pu’er)",
+    "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
+    "sourceIds": [
+      "pu-erh-pile-microbiome-2025",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Shou (ripe pu’er)",
+        "text": "A ripe pu’er can smell of cooked sticky rice with nothing added to it. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the rice smell can come from the pile itself.",
+        "approvedAt": "2026-12-03",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Every specific is in the research note: 2-AP as the scent of fragrant rice and pandan (agreed 4 of 4), its popcorn-like description from the 2-AP reviews, and the 2025 30-day pile study seeing it build up late as a main source of popcorn and roasted notes. The closing line only says the rice smell 'can' come from the pile, which is as far as the research goes, and 'with nothing added' keeps it apart from herb-scented sticky rice pu'er.",
+        "evidenceIds": [
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C"
+        ]
       },
       {
-        "original": "黄大茶",
-        "pinyin": "huang da cha",
-        "gloss": "large yellow tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The three classes by plucking",
-    "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
-    "sourceIds": [
-      "wiki-huangcha-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "The three classes by plucking",
-        "text": "The family is sorted by how old the picking is. Bud yellow tea is single buds or a bud with a barely opened leaf: Junshan Yinzhen, Mengding Huangya and Huoshan Huangya belong here. Small yellow tea takes a bud with a leaf or two, as in Weishan Maojian or Pingyang Huangtang. Large yellow tea takes long shoots with several leaves and their stems, as in western Anhui and in Guangdong's Da Ye Qing. The Anhui kind is fired far harder, which gives a roasted, sturdy cup quite unlike the bud teas.",
+        "scope": "Shou (ripe pu’er)",
+        "text": "Some ripe pu’er smells of cooked sticky rice. Most often that comes from nuomi xiang, a Yunnan herb whose leaves are added to the tea. The scent of fragrant rice and pandan leaf comes mostly from one compound, 2-acetyl-1-pyrroline, which some tasters call popcorn-like. A 2025 study that followed a ripe pu’er wet pile for 30 days found that same compound building up in the later stages, as a main source of the pile’s popcorn and roasted notes. So the pile can bring a popcorn note of its own, though a clear sticky rice scent usually means the herb.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three classes and named teas checked on the Chinese page",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": [
-          "EVIDENCE-3A641AB78AC0F23E893181C7"
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-482C4223F88E15A2B668F460"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:history",
-    "pageId": "yellow",
-    "sectionKey": "history",
-    "label": "How old it is",
-    "axis": "type",
+    "claimId": "shou:rice-scent-why",
+    "pageId": "shou",
+    "sectionKey": "rice-scent-why",
+    "label": "Why it smells of sticky rice",
+    "axis": "sensory_observation",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "Shou",
+      "grade": "sticky-rice"
     },
     "terms": [
       {
-        "original": "贡茶",
-        "pinyin": "gong cha",
-        "gloss": "tribute tea"
+        "original": "糯米香",
+        "pinyin": "nuòmǐ xiāng",
+        "gloss": "sticky rice scent"
       }
     ],
-    "rev": 1,
-    "scope": "Origin of the family; dates disputed",
-    "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
+    "rev": 2,
+    "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+    "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
     "sourceIds": [
-      "global-tea-hut-2017-06-p37",
-      "wiki-huoshan-zh"
+      "pu-erh-pile-microbiome-2025",
+      "two-ap-foods-review-2017"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Origin of the family; dates disputed",
-        "text": "Yellow buds from Huoshan appear among the tribute teas of the Tang dynasty, and many accounts date yellow tea from then. The difficulty is that an old name with yellow in it may describe pale shoots or the look of the leaf, not a smothering step. The more cautious telling is that the craft grew out of pan fired green tea in the Ming and Qing, and no record fixes the year.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both tellings now cited to opened sources; invented discovery scene cut",
+        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. It forms in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars under heat. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So the rice scent can come from the pile with nothing added.",
+        "approvedAt": "2026-12-15",
+        "reason": "Adrian said push, 2026-12-15 10:17 (thread Create a tea writing schema). The compound, its place in fragrant rice, pandan and popcorn, and its Maillard formation from proline- and ornithine-derived 1-pyrroline with sugar breakdown products are in the 2017 Food Chemistry review (PubMed 28490108); its late build-up in a 30-day ripe pile is in the 2025 Microorganisms study already cited on this page. The close says only 'can come from the pile'.",
         "evidenceIds": [
-          "EVIDENCE-32145B7B1B2E7AE474C7DACE",
-          "EVIDENCE-5AB8ADA96FA8E4F0E154F133"
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-20D8F057FA95571426728745"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yellow:junshan",
-    "pageId": "yellow",
-    "sectionKey": "junshan",
-    "label": "Junshan Yinzhen",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Yellow"
-    },
-    "terms": [
+      },
       {
-        "original": "君山银针",
-        "pinyin": "Junshan yinzhen",
-        "gloss": "silver needle of Jun mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The named tea from Junshan island",
-    "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
-    "sourceIds": [
-      "wiki-junshan-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "The named tea from Junshan island",
-        "text": "Junshan Yinzhen, the silver needle of Junshan, comes from a small island in Dongting Lake at Yueyang in Hunan. It is buds alone, picked around Qingming, and its craft wraps the part dried buds in kraft paper and boxes them twice to yellow. It was sent to the Qing court, and in the glass the buds are known for standing upright and drifting up and down. It shares the words silver needle with Fujian's white tea and nothing of its making. The island is small, and so is the harvest.",
+        "scope": "Why ripe pu'er can smell of sticky rice: 2-acetyl-1-pyrroline and the pile.",
+        "text": "The smell is mostly one molecule, 2-acetyl-1-pyrroline, the main scent of fragrant rice, also found in pandan leaf and popcorn. Rice makes it with its own enzymes as it grows. Heat forms it too, in the Maillard reaction, when 1-pyrroline, made from the amino acids proline and ornithine, meets the breakdown products of sugars. A ripe pu’er pile is a warm, damp mass of leaf, and a 2025 study that followed one for 30 days found the compound building up in its later stages. So a pile can build some of this scent by itself, while tea sold as sticky rice pu’er usually gets it from a herb.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every fact checked on the Chinese page",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
         "evidenceIds": [
-          "EVIDENCE-52AC5F971BD0E90050E29DAC",
-          "EVIDENCE-4097D8058576D85C90AA105D"
+          "EVIDENCE-E9ADAA567C30C6A67C96FD7C",
+          "EVIDENCE-20D8F057FA95571426728745",
+          "EVIDENCE-1CB32B784822A232FB6A9973"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:making",
-    "pageId": "yellow",
-    "sectionKey": "making",
-    "label": "How it is made",
+    "claimId": "shou:wet-piling",
+    "pageId": "shou",
+    "sectionKey": "wet-piling",
+    "label": "Wet piling",
     "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "Shou"
     },
     "terms": [
       {
-        "original": "闷黄",
-        "pinyin": "men huang",
-        "gloss": "smothering to yellow"
+        "original": "渥堆",
+        "pinyin": "wò duī",
+        "gloss": "wet piling"
       }
     ],
-    "rev": 1,
-    "scope": "Fix, smother, dry; variants by house and place",
-    "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
+    "rev": 2,
+    "scope": "The wet-pile process in general",
+    "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
     "sourceIds": [
-      "fan-yellowing-2022"
+      "white2tea-ripe-puer"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Fix, smother, dry; variants by house and place",
-        "text": "The leaf is fixed with heat, often rolled lightly, then smothered and dried. Makers call the smothering men huang, sealing to yellow. Some wrap the warm leaf in paper and close it in a box, some heap it under cloth, and some do it more than once with drying or light pan work between. Time, warmth and moisture set how far it goes, from a few hours to days, so two yellow teas can differ widely. Leaf that skips the step is simply green tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yellowing as the step that parts it from green tea is cited",
+        "scope": "Ripe pu’er",
+        "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved this general process passage for verified ripe pu’er types.",
         "evidenceIds": [
-          "EVIDENCE-AEA1EA2AC170AD2FB96DD9E2"
+          "EVIDENCE-B4A4CF2B45A1A698E998DFED"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "The wet-pile process in general",
+        "text": "Ripe pu’er is made by fermenting tea leaves in a damp pile, a process called wet piling. Sun-dried leaf is wetted and heaped so that heat, moisture and microbes can work on it. The heat comes from the microbes themselves, so the pile is covered to hold it in, then turned about once a week to spread it and let air in. It is kept below about 65°C, because hotter than that the leaf starts to char. After one to two months the leaf is dried. Yunnan’s state factories brought the method into production in 1973, after a joint team studied faster piling in Guangdong.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the ripe pu'er kit, 2026-11-23",
+        "evidenceIds": [
+          "EVIDENCE-B4A4CF2B45A1A698E998DFED"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "yellow:mengding-huoshan",
-    "pageId": "yellow",
-    "sectionKey": "mengding-huoshan",
-    "label": "Mengding Huangya and Huoshan Huangya",
-    "axis": "type",
+    "claimId": "shou:wet-piling-why",
+    "pageId": "shou",
+    "sectionKey": "wet-piling-why",
+    "label": "What happens in the pile",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Yellow"
+      "type": "Shou"
     },
-    "terms": [
-      {
-        "original": "蒙顶黄芽",
-        "pinyin": "Mengding huangya",
-        "gloss": "yellow buds of Mengding"
-      },
-      {
-        "original": "霍山黄芽",
-        "pinyin": "Huoshan huangya",
-        "gloss": "yellow buds of Huoshan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two named bud teas",
-    "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
+    "terms": [],
+    "rev": 2,
+    "scope": "Who lives in the pile",
+    "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
     "sourceIds": [
-      "mengding-bud-yellow-taste-2026",
-      "wiki-huoshan-zh",
-      "wiki-mengding-huangya-zh"
+      "pu-erh-microbiome-metabolites-2016",
+      "pu-erh-pile-multiomics-2025"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Two named bud teas",
-        "text": "Mengding Huangya is the yellow bud of Mengding mountain at Ya'an in Sichuan, worked in alternating rounds of smothering and pan firing, three of each in the traditional form. The result is a flat, tender yellow bud. Huoshan Huangya comes from Huoshan county in the Dabie mountains of western Anhui, a small shoot likened to a sparrow's tongue and often described as smelling of chestnut.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three rounds now cited to the study; shapes matched to the opened pages",
+        "scope": "Who lives in the pile",
+        "text": "The pile is a living mass, and researchers have counted who is in it. A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Six strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation. Ripe pu'er is the work of a changing community.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Microorganisms 2025-08-08, PLoS ONE 2016-06-23).",
         "evidenceIds": [
-          "EVIDENCE-2F6B790B6752DB611B3264F1",
-          "EVIDENCE-1C73843BD3360FE60F43AAA4",
-          "EVIDENCE-13F213F19B825ADF3A4C511F"
+          "EVIDENCE-99884FA18BB2DBEDA0E5C319"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Who lives in the pile",
+        "text": "A 2025 study in Microorganisms followed a pu'er pile across 15 time points and found Bacillus, a bacterium, and Aspergillus, a mould, among its dominant genera. Strains isolated from the pile, mainly those two, broke down polysaccharides and proteins in the lab. A 2016 PLOS ONE study found fungal diversity drops and bacterial diversity rises during fermentation.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
+        "evidenceIds": [
+          "EVIDENCE-99884FA18BB2DBEDA0E5C319"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-jin-gui:definition",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "definition",
+    "label": "The Golden Water Turtle",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      },
+      {
+        "original": "磊石寺",
+        "pinyin": "Lěishí Sì",
+        "gloss": "Leishi temple"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wuyi cultivar, the oolong made from it and its name",
+    "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "wikipedia-zh-shuijingui"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wuyi cultivar, the oolong made from it and its name",
+        "text": "Shui Jin Gui, the Golden Water Turtle, is one of Wuyi's four famous bushes, grown from cuttings and made into rock oolong. Two explanations of the name are told. In the local legend, an abbot of Leishi temple found the bush beside a ditch after heavy rain, close to a pool, and from a distance its crossing branches looked like a great golden turtle. In the other, the name comes from its dense leaves, which shine like a turtle's golden back.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both name stories opened in the Chinese encyclopedia; temple legend carried here in place of the court case",
+        "evidenceIds": [
+          "EVIDENCE-A110325CDCD0491930A01C32",
+          "EVIDENCE-5B9A13247BA8076BCB6D513C",
+          "EVIDENCE-6C1977932A79E08998460A39"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-jin-gui:leaf-why",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "leaf-why",
+    "label": "A lively leaf on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "可可碱",
+        "pinyin": "kěkě jiǎn",
+        "gloss": "theobromine"
+      },
+      {
+        "original": "茶氨酸",
+        "pinyin": "chá ānsuān",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar as measured in one study",
+    "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf of the cultivar as measured in one study",
+        "text": "Set beside 13 other Wuyi cultivars grown under the same conditions, Shui Jin Gui stood out in its chemistry. Its fresh leaf had the most caffeine of the group, 3.0 percent against a low of 1.4, and more theobromine, a close chemical cousin of caffeine, than any other. It was also one of three cultivars rich in free amino acids: 15.8 milligrams per gram, more than twice what was measured in Shui Xian or Rou Gui, most of it theanine. So the bush pairs plenty of brothy, sweet amino acid with plenty of bitter alkaloid. Making and roasting then change the balance.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened and table read; several times corrected to more than twice",
+        "evidenceIds": [
+          "EVIDENCE-6330B8057AE56134BDAB96C4",
+          "EVIDENCE-69E8556664146CAAF696FA24",
+          "EVIDENCE-7460B5E3B5F0015950499039"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "shui-jin-gui:notice",
+    "pageId": "shui-jin-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "shui-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a rich fragrance with hints of plum and osmanthus, a clear, deep orange liquor with a full body, and a long, deep aftertaste.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut opened; matches word for sense",
+        "evidenceIds": [
+          "EVIDENCE-487BC212D47BF71224B4778F"
         ]
       }
     ],

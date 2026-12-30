@@ -4,7 +4,7 @@ kg:
   id: teajia:ui-consistency
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:color-rules"]
 ---

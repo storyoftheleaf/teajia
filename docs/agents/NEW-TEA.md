@@ -4,7 +4,7 @@ kg:
   id: teajia:new-tea-steps
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:money-rules", "teajia:curate-intake", "teajia:wisdom-steps", "teajia:tea-ladders", "teajia:tea-writing-style"]
 ---

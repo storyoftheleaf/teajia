@@ -10,11 +10,12 @@ made_in:
 leaf: oolong-dark
 visibility: public
 source_ids:
-  - global-tea-hut-2022-06-p11
   - dancong-aroma-2020
+  - global-tea-hut-2022-06-p11
+  - global-tea-hut-2022-06-p23
   - oolong-storage-2021
-  - song-zhong-legend
   - phoenix-mountain-wiki
+  - song-zhong-legend
 ---
 
 ## What Phoenix Dancong is {#definition}
@@ -47,7 +48,7 @@ Zhi Lan Xiang, orchid fragrance, is one of the ten scents and one of the most pr
 
 ## Ya Shi Xiang {#ya-shi-xiang}
 
-Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.
+Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.
 
 ## Mi Lan Xiang {#mi-lan-xiang}
 
@@ -96,3 +97,11 @@ Dancong is brewed the Chaozhou way, with plenty of leaf, very hot water and fast
 ## What people often notice {#common-impressions}
 
 Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.
+
+## How the bushes got their names {#strain-names}
+
+Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next. [cite:global-tea-hut-2022-06-p23]
+
+## How many there are {#strain-count}
+
+There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. [cite:global-tea-hut-2022-06-p23] Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.

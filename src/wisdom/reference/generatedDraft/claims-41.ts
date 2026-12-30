@@ -5,303 +5,45 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "okumidori:uses",
-    "pageId": "okumidori",
-    "sectionKey": "uses",
-    "label": "What it is made into",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "okumidori"
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas made from it and what people notice",
-    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas made from it and what people notice",
-        "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources read and quoted",
-        "evidenceIds": [
-          "EVIDENCE-DD1FFB7D454E07FF0BA253B5",
-          "EVIDENCE-94C36CED1B880F5C0F4809D4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "old-tea-stems:definition",
-    "pageId": "old-tea-stems",
-    "sectionKey": "definition",
-    "label": "Stems as a tea of their own",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [
-      {
-        "original": "茶梗",
-        "pinyin": "cha geng",
-        "gloss": "tea stem"
-      },
-      {
-        "original": "老茶梗",
-        "pinyin": "lao cha geng",
-        "gloss": "old tea stems"
-      },
-      {
-        "original": "茎茶",
-        "pinyin": "kuki cha",
-        "gloss": "stem tea, Japanese"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term",
-    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
-    "sourceIds": [
-      "wikipedia-kukicha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the term",
-        "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Term agreed in four places; kukicha opened",
-        "evidenceIds": [
-          "EVIDENCE-3A1A67B5A5DC789A0E3EC01C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "old-tea-stems:notice",
-    "pageId": "old-tea-stems",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Stem against leaf in two studies",
-    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
-    "sourceIds": [
-      "huang-stems-2024",
-      "zhang-stems-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Stem against leaf in two studies",
-        "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tasting results opened",
-        "evidenceIds": [
-          "EVIDENCE-26F319955431F94FF55F5EE1",
-          "EVIDENCE-E1880D2112CDA5B0002B6D7D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "old-tea-stems:sorting",
-    "pageId": "old-tea-stems",
-    "sectionKey": "sorting",
-    "label": "Where they come from",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [
-      {
-        "original": "拣梗",
-        "pinyin": "jian geng",
-        "gloss": "sorting out stems"
-      },
-      {
-        "original": "大叶黄茶",
-        "pinyin": "da ye huang cha",
-        "gloss": "large leaf yellow tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "How stem material arises",
-    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
-    "sourceIds": [
-      "huang-stems-2024",
-      "zhang-stems-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How stem material arises",
-        "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 35 percent and yellow tea picking opened",
-        "evidenceIds": [
-          "EVIDENCE-1E59E9C373EC9728701E866D",
-          "EVIDENCE-8D2D65220DC1B9C3186D8184"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "old-tea-stems:stems-why",
-    "pageId": "old-tea-stems",
-    "sectionKey": "stems-why",
-    "label": "The sweet part of the shoot",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "old-tea-stems"
-    },
-    "terms": [
-      {
-        "original": "茶氨酸",
-        "pinyin": "cha an suan",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
-    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
-    "sourceIds": [
-      "fan-white-storage-2024",
-      "huang-stems-2024",
-      "liu-theanine-2017",
-      "zhang-stems-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Chemistry of stems against leaf, with one storage study of white tea",
-        "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four studies opened; storage finding folded in from the cut section",
-        "evidenceIds": [
-          "EVIDENCE-474EFA9F5C56667275BE346E",
-          "EVIDENCE-FFC6E1AD29109566FB96C9D9",
-          "EVIDENCE-51230231E2C28BFA7D1C829D",
-          "EVIDENCE-BC678B95E5C66CE4808B7D2C",
-          "EVIDENCE-FB4F8F80AC0F3E89E661ADE1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:ageing",
-    "pageId": "oolong",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:brewing",
-    "pageId": "oolong",
+    "claimId": "liu-an:brewing",
+    "pageId": "liu-an",
     "sectionKey": "brewing",
-    "label": "Brewing oolong",
+    "label": "Brewing Liu An",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
     "terms": [],
     "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+    "scope": "Liu An basket tea style kit",
+    "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "Liu An basket tea style kit",
+        "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket's bamboo leaf is often brewed with it. Aged tea can also be simmered in a larger pot, about 1 gram to 200 to 300 ml, for a few minutes or longer.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+        "scope": "Liu An basket tea style kit",
+        "text": "Use water at or near the boil, rinse the leaf quickly, and keep the steeps short, each a little longer than the last, in a gaiwan or clay pot; doses run from about 3 to 8 grams for 100 ml, for six to ten or more steeps. A small piece of the basket’s bamboo leaf is often brewed with it. An aged Liu An takes a full boil and a pot that holds the heat, because old, dense leaf opens slowly. If a cup runs heavy, pour sooner.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
@@ -310,632 +52,902 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:common-impressions",
-    "pageId": "oolong",
+    "claimId": "liu-an:common-impressions",
+    "pageId": "liu-an",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+    "scope": "Liu An basket tea style kit",
+    "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "Liu An basket tea style kit",
+        "text": "Bamboo leaf above all, herbal or medicinal notes, a sweetness that returns after swallowing, a cooling feel in the mouth and throat, and a smooth, thick cup with little bitterness; young tea shows some smoke or charcoal, and the liquor runs from orange-gold to red.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:definition",
-    "pageId": "oolong",
+    "claimId": "liu-an:definition",
+    "pageId": "liu-an",
     "sectionKey": "definition",
-    "label": "What oolong is",
+    "label": "What Liu An basket tea is",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
     "terms": [
       {
-        "original": "乌龙茶",
-        "pinyin": "wūlóng chá",
-        "gloss": "oolong tea"
+        "original": "六安篓茶",
+        "pinyin": "liù ān lǒu chá",
+        "gloss": "Liu An basket tea"
       },
       {
-        "original": "青茶",
-        "pinyin": "qīng chá",
-        "gloss": "blue-green tea"
+        "original": "安茶",
+        "pinyin": "ān chá",
+        "gloss": "An tea"
+      },
+      {
+        "original": "祁门",
+        "pinyin": "qímén",
+        "gloss": "Qimen"
+      },
+      {
+        "original": "六安瓜片",
+        "pinyin": "liù ān guāpiàn",
+        "gloss": "Liu An Gua Pian"
       }
     ],
     "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
+    "scope": "Liu An basket tea style kit",
+    "text": "Liu An basket tea is a dark tea packed into small bamboo baskets and kept for years. Despite its name it is made in Qimen County in southern Anhui, around Luxi and Rongkou, not in Lu'an, from the local small-leaf Qimen bush that Keemun red tea also comes from. In the south it was sold as Liu An, and sellers today use Liu An, Lu An, Lao Liu An and An tea for the same basket tea; the name is said to come from its following the Liu An way of making and trading. It is not Liu An Gua Pian, a green tea from the Lu'an area that only shares part of the name.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "Liu An basket tea style kit",
+        "text": "Liu An basket tea is a dark tea packed into small bamboo baskets and kept for years. Despite its name it is made in Qimen County in southern Anhui, around Luxi and Rongkou, not in Lu'an, from the local small-leaf Qimen bush that Keemun red tea also comes from. In the south it was sold as Liu An, and sellers today use Liu An, Lu An, Lao Liu An and An tea for the same basket tea; the name is said to come from its following the Liu An way of making and trading. It is not Liu An Gua Pian, a green tea from the Lu'an area that only shares part of the name.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:families",
-    "pageId": "oolong",
-    "sectionKey": "families",
-    "label": "The four families",
+    "claimId": "liu-an:dew-legend",
+    "pageId": "liu-an",
+    "sectionKey": "dew-legend",
+    "label": "The leaf she forgot",
     "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
+    "basis": "sourced",
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
     "terms": [
       {
-        "original": "岩韵",
-        "pinyin": "yán yùn",
-        "gloss": "rock rhyme"
+        "original": "妙静",
+        "pinyin": "miàojìng",
+        "gloss": "Miaojing"
       }
     ],
     "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:families-why",
-    "pageId": "oolong",
-    "sectionKey": "families-why",
-    "label": "Same making, different leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Same making, different leaf",
-    "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
+    "scope": "public Tea Wisdom page",
+    "text": "The night in the dew has its own story, which the old tea makers of the Sun Yi Shun firm used to tell.\n\nIn 1725 a nun named Miaojing picked some leaf from the tree beside her convent, spread it on a stone to dry and rolled it in her hands. Then she forgot about it. In the morning the ball of leaf was wet with dew and had turned black. She wrapped it in bamboo leaf from the stream, dried it and hung it on a pillar.\n\nYears later she fell ill, remembered the tea and boiled some, and she got better. After that the nuns made it for anyone who came. Soldiers burned the convent in the end, and a young nun who got away took the way of making it with her.",
     "sourceIds": [
-      "oolong-yunnan-fujian-2016"
+      "sohu-an-cha-2017"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Same making, different leaf",
-        "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (SpringerPlus 2016-05-10).",
+        "scope": "public Tea Wisdom page",
+        "text": "The night in the dew has its own story, which the old tea makers of the Sun Yi Shun firm used to tell.\n\nIn 1725 a nun named Miaojing picked some leaf from the tree beside her convent, spread it on a stone to dry and rolled it in her hands. Then she forgot about it. In the morning the ball of leaf was wet with dew and had turned black. She wrapped it in bamboo leaf from the stream, dried it and hung it on a pillar.\n\nYears later she fell ill, remembered the tea and boiled some, and she got better. After that the nuns made it for anyone who came. Soldiers burned the convent in the end, and a young nun who got away took the way of making it with her.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-B1FC216970CF4FDE25A6204A"
+          "EVIDENCE-706CCBAD6D181EFFD180E399"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:history",
-    "pageId": "oolong",
-    "sectionKey": "history",
-    "label": "How oolong began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:making",
-    "pageId": "oolong",
+    "claimId": "liu-an:making",
+    "pageId": "liu-an",
     "sectionKey": "making",
-    "label": "How oolong is made",
+    "label": "How Liu An is made",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
     "terms": [
       {
-        "original": "做青",
-        "pinyin": "zuò qīng",
-        "gloss": "tossing the leaf in rounds"
+        "original": "夜露",
+        "pinyin": "yè lù",
+        "gloss": "night dew"
       }
     ],
     "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+    "scope": "Liu An basket tea style kit",
+    "text": "Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "Liu An basket tea style kit",
+        "text": "Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:making-why",
-    "pageId": "oolong",
-    "sectionKey": "making-why",
-    "label": "What shaking does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong"
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What shaking does",
-    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
-    "sourceIds": [
-      "oolong-shaking-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What shaking does",
-        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Food and Drug Analysis 2016-04-12).",
-        "evidenceIds": [
-          "EVIDENCE-741C62F27E911582672232EE"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What shaking does",
-        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-741C62F27E911582672232EE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oolong:notice-aged",
-    "pageId": "oolong",
+    "claimId": "liu-an:notice-aged",
+    "pageId": "liu-an",
     "sectionKey": "notice-aged",
-    "label": "What people often notice in aged oolong",
+    "label": "What people often notice in Liu An kept for years",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+    "scope": "Liu An basket tea style kit",
+    "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "Liu An basket tea style kit",
+        "text": "A redder, browner liquor, the smoke gone, and the cup moving toward medicinal, woody and camphor notes, often with betel nut.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:oxidation-and-roast",
-    "pageId": "oolong",
-    "sectionKey": "oxidation-and-roast",
-    "label": "Oxidation and roast",
+    "claimId": "liu-an:old-stock",
+    "pageId": "liu-an",
+    "sectionKey": "old-stock",
+    "label": "Old baskets",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
     },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "bèi huǒ",
-        "gloss": "roasting"
-      }
-    ],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Old baskets were kept in Hong Kong and Macau tea houses, medicine shops and homes, and the oldest are treated as collector's pieces, with prices that climb steeply with age. Fakes exist, so buyers look at the tickets, the basket's shape and the story of the stock.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+        "scope": "Liu An basket tea style kit",
+        "text": "Old baskets were kept in Hong Kong and Macau tea houses, medicine shops and homes, and the oldest are treated as collector's pieces, with prices that climb steeply with age. Fakes exist, so buyers look at the tickets, the basket's shape and the story of the stock.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:parcel-story",
+    "pageId": "liu-an",
+    "sectionKey": "parcel-story",
+    "label": "The basket that came in the post",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [
+      {
+        "original": "关奋发",
+        "pinyin": "guān fènfā",
+        "gloss": "Guan Fenfa"
+      },
+      {
+        "original": "汪镇响",
+        "pinyin": "wāng zhènxiǎng",
+        "gloss": "Wang Zhenxiang"
+      },
+      {
+        "original": "汪寿康",
+        "pinyin": "wāng shòukāng",
+        "gloss": "Wang Shoukang"
+      },
+      {
+        "original": "芦溪",
+        "pinyin": "lúxī",
+        "gloss": "Luxi"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.\n\nThe letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s.\n\nThe company asked its way to Qimen, and then to the village of Luxi. People there looked at it, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.\n\nThen Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good.\n\nThe next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha.",
+    "sourceIds": [
+      "peoples-daily-an-cha-2019",
+      "sohu-an-cha-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.\n\nThe letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s.\n\nThe company asked its way to Qimen, and then to the village of Luxi. People there looked at the dark, rough leaf, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.\n\nThen Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good.\n\nThe next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B7B12C33C119840544720CB7",
+          "EVIDENCE-4802D8FF2A272FD50DAD1913"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.\n\nThe letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s.\n\nThe company asked its way to Qimen, and then to the village of Luxi. People there looked at it, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.\n\nThen Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good.\n\nThe next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-B7B12C33C119840544720CB7",
+          "EVIDENCE-4802D8FF2A272FD50DAD1913"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-an:southern-trade",
+    "pageId": "liu-an",
+    "sectionKey": "southern-trade",
+    "label": "The southern trade",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "luan",
+        "an"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu An basket tea style kit",
+    "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu An basket tea style kit",
+        "text": "Basket tea went south to Guangdong, Hong Kong, Macau and the overseas Chinese of Southeast Asia, and that is where it was known and drunk. It was kept in homes and medicine shops, added to herbal remedies, and older drinkers in the south still call it a cooling tea in the traditional Chinese sense. Production stopped in the 1930s and 1940s, as war cut the southern trade, and the tea was nearly gone for decades. In 1983 tea people from Hong Kong sent an aged basket to Anhui and asked for it to be made again, and commercial making returned in the early 1990s.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Liu An basket tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:age-aged",
+    "pageId": "liu-bao",
+    "sectionKey": "age-aged",
+    "label": "Ten years and more",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao of ten years and more",
+    "text": "After about ten years the trade counts a Liu Bao as aged. The cup turns amber to deep red-brown, thick and smooth, with woody and herbal notes, and decades-old tea is often said to take on ginseng and camphor. How it was stored matters as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao of ten years and more",
+        "text": "After about ten years the trade counts a Liu Bao as aged. The cup turns amber to deep red-brown, thick and smooth, with woody and herbal notes, and decades-old tea is often said to take on ginseng and camphor. How it was stored matters as much as how long, and the trade does not agree whether it keeps improving for decades or peaks sooner.",
         "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:age-settling",
+    "pageId": "liu-bao",
+    "sectionKey": "age-settling",
+    "label": "Five to ten years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao of about five to ten years",
+    "text": "Between about five and ten years the aged character begins to show. The pile smell has gone, the cup deepens toward red, and the woody, sweet notes the trade looks for start to come through.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao of about five to ten years",
+        "text": "Between about five and ten years the aged character begins to show. The pile smell has gone, the cup deepens toward red, and the woody, sweet notes the trade looks for start to come through.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:age-young",
+    "pageId": "liu-bao",
+    "sectionKey": "age-young",
+    "label": "Young Liu Bao",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Liu Bao under about five years",
+    "text": "Under about five years a Liu Bao is still young. Its cup is paler, yellow to orange, and it can carry a faint smell of the pile and a little brightness or bitterness that age will soften.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao under about five years",
+        "text": "Under about five years a Liu Bao is still young. Its cup is paler, yellow to orange, and it can carry a faint smell of the pile and a little brightness or bitterness that age will soften.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:brewing",
+    "pageId": "liu-bao",
+    "sectionKey": "brewing",
+    "label": "Brewing Liu Bao",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Liu Bao tea",
+    "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao takes very hot or boiling water, because its leaf is dense and gives up its depth slowly. Rinse it once or twice and pour the rinse away. Use about 5 to 8 grams to 100 ml, start with steeps of five to fifteen seconds and add a few seconds each round; a good Liu Bao gives ten cups or more.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao takes water at a full rolling boil; cooler water gives a thin cup that tastes more of storage than of tea. Use about 5 to 7 grams to 100 ml, in a round clay pot or a gaiwan, and warm everything first. Rinse quickly, a few seconds, and give an aged or storage-scented Liu Bao a second rinse of up to 10 seconds. Start at 5 to 15 seconds and add 5 to 10 seconds each round, past a minute late in the session. Keep the kettle on the heat between pours, to keep the heat up. A well-stored old Liu Bao gives fifteen or twenty infusions. If a cup runs sour or heavy, pour faster or use less leaf.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "organic:conversion",
-    "pageId": "organic",
-    "sectionKey": "conversion",
-    "label": "The waiting years",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "liu-bao:common-impressions",
+    "pageId": "liu-bao",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "conversion; exact legal length differs by scheme",
-    "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p17",
-      "global-tea-hut-2018-09-p61"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "conversion; exact legal length differs by scheme",
-        "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; three years, yield, spiders and differing waits match",
-        "evidenceIds": [
-          "EVIDENCE-EB8E4A6D77C9F4EDB01E0228",
-          "EVIDENCE-CFAA60D5FA2A9C909DBFD003"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "organic:definition",
-    "pageId": "organic",
-    "sectionKey": "definition",
-    "label": "What the word promises",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
     },
     "terms": [
       {
-        "original": "有机",
-        "pinyin": "you ji",
-        "gloss": "organic"
-      }
-    ],
-    "rev": 1,
-    "scope": "certified organic tea",
-    "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
-    "sourceIds": [
-      "dajianshan-organic-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "certified organic tea",
-        "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition and double certification both in the opened paper",
-        "evidenceIds": [
-          "EVIDENCE-CD02D31C7F1C0F1C7749B10A",
-          "EVIDENCE-0988A71C286DC326AF76F59A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "organic:neighbour-words",
-    "pageId": "organic",
-    "sectionKey": "neighbour-words",
-    "label": "Ecological and old tree are other words",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [
-      {
-        "original": "生态",
-        "pinyin": "sheng tai",
-        "gloss": "ecological"
+        "original": "红浓陈醇",
+        "pinyin": "hóng nóng chén chún",
+        "gloss": "red, thick, aged, mellow"
       },
       {
-        "original": "古树",
-        "pinyin": "gu shu",
-        "gloss": "old tree"
+        "original": "槟榔香",
+        "pinyin": "bīng láng xiāng",
+        "gloss": "betel nut aroma"
       }
     ],
     "rev": 1,
-    "scope": "difference in meaning",
-    "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p61"
-    ],
+    "scope": "Liu Bao tea",
+    "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "difference in meaning",
-        "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; organic high yield plantation and ecological garden both described there",
-        "evidenceIds": [
-          "EVIDENCE-5C7FCB7547D5D2012FD6AB91"
-        ]
+        "scope": "Liu Bao tea",
+        "text": "A sweet, smooth cup, woody and herbal, which the trade sums up as red, thick, aged and mellow. The note most often named is betel nut, faint in younger tea and clearer with age.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "organic:testing-why",
-    "pageId": "organic",
-    "sectionKey": "testing-why",
-    "label": "What a test can and cannot show",
-    "axis": "grade",
-    "basis": "sourced",
+    "claimId": "liu-bao:definition",
+    "pageId": "liu-bao",
+    "sectionKey": "definition",
+    "label": "What Liu Bao is",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "organic"
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡茶",
+        "pinyin": "liù bǎo chá",
+        "gloss": "Liu Bao tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu Bao tea",
+    "text": "Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the town of Liubao where it began. Like every dark tea, its leaf is piled after it is made, so that warmth, moisture and microbes turn it darker and softer, and then it is packed and left to age.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao is a dark tea from Cangwu County, near Wuzhou in Guangxi, named for the town of Liubao where it began. Like every dark tea, its leaf is piled after it is made, so that warmth, moisture and microbes turn it darker and softer, and then it is packed and left to age.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:history",
+    "pageId": "liu-bao",
+    "sectionKey": "history",
+    "label": "How the trade fell and returned",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "limits of testing",
-    "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p17",
-      "li-2026"
-    ],
+    "scope": "Liu Bao tea",
+    "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "limits of testing",
-        "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article and abstract opened; uncited farm inspection claim cut",
-        "evidenceIds": [
-          "EVIDENCE-1B64588C0F7EF831ACAFAAAE",
-          "EVIDENCE-17FECC2E0578A24CF493B079"
-        ]
+        "scope": "Liu Bao tea",
+        "text": "From the late 1930s war and blockade cut the river trade, and in the decades that followed production fell further as the planned economy changed who could buy and sell tea, and later as farmers left tea for other work. When the Malaysian tin mines declined, much old stock was left sitting in warehouses in Malaysia and Hong Kong. That forgotten stock is where most very old Liu Bao comes from today.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oriental-beauty:beauty-history",
-    "pageId": "oriental-beauty",
-    "sectionKey": "beauty-history",
-    "label": "The queen in the name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "liu-bao:making-factory",
+    "pageId": "liu-bao",
+    "sectionKey": "making-factory",
+    "label": "The factory way",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
-        "taiwan"
+        "guangxi"
       ],
+      "type": "Dark",
       "name_any": [
-        "oriental",
-        "dongfang"
+        "liu",
+        "liubao",
+        "liupao"
       ]
     },
     "terms": [
       {
-        "original": "膨风茶",
-        "pinyin": "pengfeng cha",
-        "gloss": "braggart's tea"
+        "original": "冷水渥堆",
+        "pinyin": "lěng shuǐ wò duī",
+        "gloss": "cold-water piling"
       }
     ],
     "rev": 1,
-    "scope": "The naming legends, told as legend.",
-    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
+    "scope": "Liu Bao tea",
+    "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "In the 1950s the Wuzhou tea factory worked out cold-water piling, around 1958: the leaf is wetted and heaped at a modest warmth and turned until it has darkened, a steadier route than the farmhouse steaming. Factory tea, too, is packed in baskets and aged before sale.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:making-factory-why",
+    "pageId": "liu-bao",
+    "sectionKey": "making-factory-why",
+    "label": "What piling does to the taste",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "What piling changes",
+    "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
     "sourceIds": [
-      "wikipedia-zh-oriental-beauty-2026"
+      "liupao-piling-du-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The naming legends, told as legend.",
-        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
+        "scope": "What piling changes",
+        "text": "In a 2022 study of Liu Bao piling, Du Jinjie and colleagues sampled tea made with cold-water piling in Cangwu County as it fermented. Tea polyphenols, thearubigin (the red pigment of black tea), free amino acids and flavonoids fell, while theabrownin, a brown pigment, rose. The taste moved from strong and irritant to mellow and smooth. Theabrownin extracts from the 40 and 60 day samples also scavenged free radicals in the lab better than the 20 day sample.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source.",
         "evidenceIds": [
-          "EVIDENCE-5E6D6822C681B965BC51D407"
+          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:definition",
-    "pageId": "oriental-beauty",
-    "sectionKey": "definition",
-    "label": "What Oriental Beauty is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "Dongfang Meiren",
-        "gloss": "Oriental Beauty"
       },
       {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wulong",
-        "gloss": "white-down oolong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity of the style and where it is made.",
-    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-    "sourceIds": [
-      "cho-2007",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "Identity of the style and where it is made.",
-        "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Style, aroma and districts each quoted; entry refetched and read",
+        "scope": "What piling changes",
+        "text": "A 2022 study by Du Jinjie and colleagues sampled Liu Bao made with cold-water piling in Cangwu County as it fermented. Tea polyphenols and free amino acids fell while theabrownin, a brown pigment, rose, and the taste moved from strong and irritant to mellow and smooth.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian 2026-12-16: every chip must add value to its tea (Fable audit)",
         "evidenceIds": [
-          "EVIDENCE-E081A04317AE0384199AE881",
-          "EVIDENCE-A70DE53030151BB4DD9E36BD",
-          "EVIDENCE-598BAEE506CE4DF2AC3B0EBB",
-          "EVIDENCE-872AD2C2174B02AE243DA41A"
+          "EVIDENCE-DDE65D2733D262E27C2F8FCC"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oriental-beauty:leafhopper-name",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-name",
-    "label": "One insect under three names",
+    "claimId": "liu-bao:making-traditional",
+    "pageId": "liu-bao",
+    "sectionKey": "making-traditional",
+    "label": "The farmhouse way",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "篓装",
+        "pinyin": "lǒu zhuāng",
+        "gloss": "basket packing"
+      }
+    ],
+    "rev": 1,
+    "scope": "Liu Bao tea",
+    "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "The older, farmhouse way of making Liu Bao leans on steam and time. The leaf is steamed to soften it, then heaped damp so it darkens and loses its bitterness, and in most accounts it is steamed again before it is pressed. It is dried slowly over a wood or pine fire, which can leave a faint smoke and keeps the leaf sound enough to age. Then it is packed tight into bamboo baskets and rested in a cool, damp, dark store for one to three years before it is sold.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:nanyang-trade",
+    "pageId": "liu-bao",
+    "sectionKey": "nanyang-trade",
+    "label": "Who drank it, and why",
     "axis": "type",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "type": "Dark",
+      "name_any": [
+        "liu",
+        "liubao",
+        "liupao"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Liu Bao tea",
+    "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade held that it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Liu Bao tea",
+        "text": "Liu Bao was made for a market far from home. Chinese miners and labourers in Malaya and across Southeast Asia drank it, above all in the tin mines, and the trade believed it eased the heat and damp of their work and settled the stomach; it was also a taste of home. The tea went by boat down the river to Wuzhou, on to Guangzhou, and out by sea. In the Qing dynasty it was already counted among China’s famous teas.",
+        "approvedAt": "2026-11-24",
+        "reason": "Adrian approved the Liu Bao kit on its approval page, 2026-11-24; one word changed after approval (held to believed) because held is a reserved review word",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "liu-bao:nanyang-trade-history",
+    "pageId": "liu-bao",
+    "sectionKey": "nanyang-trade-history",
+    "label": "Tea for the tin mines",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
-        "taiwan"
+        "guangxi"
       ],
+      "type": "Dark",
       "name_any": [
-        "oriental",
-        "dongfang"
+        "liu",
+        "liubao",
+        "liupao"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Scientific naming of the tea green leafhopper.",
-    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
+    "scope": "Tea for the tin mines",
+    "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
     "sourceIds": [
-      "cho-2007",
-      "qin-2015"
+      "global-tea-hut-2017-12-p29"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Scientific naming of the tea green leafhopper.",
-        "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three names and the conclusion quoted from the 2015 study",
+        "scope": "Tea for the tin mines",
+        "text": "Between about 1847 and 1880, the tin mines of Malaysia drew workers from Guangdong by the thousand. They brought Liu Bao with them to settle the stomach in the heat and damp of the mines, and because it tasted of home. Their thirst for it is what built Liu Bao's export trade.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-16 00:19 ('go through and do everything here'), overnight run from his Global Tea Hut archive; told in our own words, each quote checked as an exact substring of its article on his Mac.",
         "evidenceIds": [
-          "EVIDENCE-8A76E9BEC699A31CD7502961",
-          "EVIDENCE-BA9ED238938B4EA2788B5E12"
+          "EVIDENCE-4654BE661CDCCFC88C8A7FB1"
         ]
       }
     ],

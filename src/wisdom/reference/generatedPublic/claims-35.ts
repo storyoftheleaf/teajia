@@ -3,966 +3,953 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "tai-di-cha:definition",
-    "pageId": "tai-di-cha",
-    "sectionKey": "definition",
-    "label": "What garden bushes means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "claimId": "nishio-city-aichi:where-it-is",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "where-it-is",
+    "label": "Where Nishio is",
+    "axis": "place",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "tai-di-cha"
+      "origin_includes": [
+        "nishio"
+      ]
     },
     "terms": [
       {
-        "original": "台地茶",
-        "pinyin": "táidìchá",
-        "gloss": "terrace tea; garden bushes"
+        "original": "矢作川",
+        "pinyin": "Yahagi-gawa",
+        "gloss": "the Yahagi river"
       }
     ],
     "rev": 1,
-    "scope": "What garden bushes means",
-    "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
+    "scope": "Nishio city",
+    "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
+    "sourceIds": [
+      "wikipedia-en-nishio-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:beside-yunnan",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "beside-yunnan",
+    "label": "Why it is set beside Yunnan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
+    "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:old-trees",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "old-trees",
+    "label": "Shan Tuyet old trees",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山雪茶",
+        "pinyin": "shānxuě chá",
+        "gloss": "Shan Tuyet (snow mountain) tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Shan Tuyet means and how the trade describes its old trees and who tends them; ages are local estimates",
+    "text": "Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "tai-di-cha:reading",
-    "pageId": "tai-di-cha",
-    "sectionKey": "reading",
-    "label": "Reading the word",
-    "axis": "grade",
+    "claimId": "northern-vietnam-highlands:on-a-label",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "on-a-label",
+    "label": "The pu'er name on a label",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "tai-di-cha"
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Reading the word",
-    "text": "Garden does not mean poor tea. Most of the world's fine green, oolong and red tea is picked from garden bushes, where the care of the garden and the making decide the cup. In pu'er, where the age of the tree is prized, the word marks the plain end of the range.",
+    "scope": "How to read a pu'er or Shan Tuyet name on a Vietnamese ripe cake; makes no legal claim about the name",
+    "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-county-anhui:houkeng-villages",
-    "pageId": "taiping-county-anhui",
-    "sectionKey": "houkeng-villages",
-    "label": "Houkeng, Hougang and Yanjia",
+    "claimId": "northern-vietnam-highlands:ripe-tea",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "ripe-tea",
+    "label": "Ripe tea from the highlands",
     "axis": "place",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "taiping county"
+        "northern vietnam highlands"
       ]
     },
     "terms": [
       {
-        "original": "猴坑",
-        "pinyin": "Hou Keng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "猴岗",
-        "pinyin": "Hou Gang",
-        "gloss": "Hougang"
-      },
-      {
-        "original": "颜家",
-        "pinyin": "Yan Jia",
-        "gloss": "Yanjia"
-      },
-      {
-        "original": "新明乡",
-        "pinyin": "Xinming Xiang",
-        "gloss": "Xinming township"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "Taiping Houkui"
+        "original": "熟茶",
+        "pinyin": "shúchá",
+        "gloss": "ripe tea (shou)"
       }
     ],
     "rev": 1,
-    "scope": "Core villages of Houkui.",
-    "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
-    "sourceIds": [
-      "wikipedia-taiping-houkui-zh"
-    ],
+    "scope": "How sellers describe ripe pu'er style tea made in the highlands, mainly Ha Giang; seller accounts, not a standard",
+    "text": "Ripe, pu'er style tea is made here from old-tree leaf, mostly in Ha Giang, and some Lao Cai makers also list a pu'er style tea. Sellers describe a medium fermentation, which they say gives a softer cup than ripe tea from Yunnan, with woody, earthy and nutty notes and a sweet finish. Some keep it for several years in the humid mountain climate. The stated age and the trees behind a given cake are usually the seller's own account, so they are read as that and not as a standard.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-county-anhui:where-it-is",
-    "pageId": "taiping-county-anhui",
+    "claimId": "northern-vietnam-highlands:suoi-giang-story",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "suoi-giang-story",
+    "label": "The trees at Suoi Giang",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Suoi Giang, seen only through search summaries of Vietnamese news.",
+    "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:where-it-is",
+    "pageId": "northern-vietnam-highlands",
     "sectionKey": "where-it-is",
-    "label": "A county that changed its name",
+    "label": "Where the northern highlands are",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "taiping county"
+        "northern vietnam highlands"
       ]
     },
     "terms": [
       {
-        "original": "黄山区",
-        "pinyin": "Huangshan Qu",
-        "gloss": "Huangshan District"
+        "original": "山雪茶",
+        "pinyin": "shānxuě chá",
+        "gloss": "Shan Tuyet (snow mountain) tea"
       }
     ],
-    "rev": 1,
-    "scope": "Administrative history.",
-    "text": "Taiping was a county on the north side of the Huangshan peaks in southern Anhui, founded in the middle of the eighth century under the Tang. In the 1980s it was folded into the new city of Huangshan and became Huangshan District, with its seat at Gantang. Tea still carries the old county name, so Taiping on a label and Huangshan District on a map are the same country.",
+    "rev": 2,
+    "scope": "Which northern Vietnam provinces and districts the old-tree tea comes from and the rough height of the gardens; not a statement about any one garden",
+    "text": "The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Since the mergers of 2025, Ha Giang is part of Tuyen Quang province and Yen Bai part of Lao Cai. Within old Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.",
     "sourceIds": [
-      "wiki-huangshan-district-zh"
+      "wikipedia-ha-giang-2026",
+      "wikipedia-lao-cai-2026"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-houkui:bush",
-    "pageId": "taiping-houkui",
-    "sectionKey": "bush",
-    "label": "The persimmon large bush",
-    "axis": "type",
+    "claimId": "oil-tea:definition",
+    "pageId": "oil-tea",
+    "sectionKey": "definition",
+    "label": "Tea you eat",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "打油茶",
+        "pinyin": "dǎ yóuchá",
+        "gloss": "to beat oil tea"
+      },
+      {
+        "original": "阴米",
+        "pinyin": "yīn mǐ",
+        "gloss": "steamed sticky rice, dried in the shade for puffing"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Oil tea is a bowl of hot, salty, slightly bitter tea with food in it. The leaves are fried in oil, often with a handful of rice, until they smell toasted. Then they are pounded or simply boiled, and the green brown broth is poured over puffed rice, fried peanuts and beans.\n\nIt belongs to the Dong, the Yao and the Miao in the mountains where Guangxi, Hunan and Guizhou meet. They don’t say they make it or brew it. They say they beat it, da you cha.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oil-tea:gongcheng",
+    "pageId": "oil-tea",
+    "sectionKey": "gongcheng",
+    "label": "The hammer in the pan",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "恭城",
+        "pinyin": "gōngchéng",
+        "gloss": "Gongcheng"
+      },
+      {
+        "original": "一杯苦，二杯夹，三杯四杯好油茶",
+        "pinyin": "yī bēi kǔ, èr bēi jiā, sān bēi sì bēi hǎo yóuchá",
+        "gloss": "the first cup bitter, the second rough, the third and fourth good oil tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Further east, in Gongcheng, the Yao make it another way. The leaves go into a small, heavy iron pan with ginger and garlic, and are hammered there over the fire with a wooden mallet shaped like the number 7. Water goes in, it boils up, and it is strained and salted. Then more water goes on the same leaves and the hammering starts again.\n\nPeople there drink it for breakfast, and they have a way of remembering the rounds: the first is bitter, the second is rough, and the third and fourth are good oil tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oil-tea:one-chopstick",
+    "pageId": "oil-tea",
+    "sectionKey": "one-chopstick",
+    "label": "One chopstick",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "一空二圆三方四甜",
+        "pinyin": "yī kōng èr yuán sān fāng sì tián",
+        "gloss": "one empty, two round, three square, four sweet"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In a Dong house in Sanjiang you can’t have just one bowl. One is an insult. Three is the least a guest can drink.\n\nThe hostess fills the bowls and passes them round, and as soon as yours is empty it is filled again. To say you have had enough, you lay your chopstick across the top. Leave it anywhere else and another bowl is coming.\n\nIt really is one chopstick. In the old days a guest was given just one, to say that everyone at the fire was of one heart.\n\nAt New Year there are four bowls, and they have names. The first is empty, just the broth with its puffed rice. The second is round, with little rice balls in it. The third is square, with pieces of rice cake. The fourth is sweet.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oil-tea:other-oil-tea",
+    "pageId": "oil-tea",
+    "sectionKey": "other-oil-tea",
+    "label": "The other oil tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "油茶",
+        "pinyin": "yóuchá",
+        "gloss": "oil tea, and also the oil camellia"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The same two characters also name a tree. It is a camellia, a cousin of the tea bush, grown for its big oily seeds. Sanjiang has more than 41,000 hectares of it, far more than it has tea. So a bottle marked oil tea is cooking oil, and it is often what the leaves for the bowl are fried in.",
+    "sourceIds": [
+      "economic-daily-sanjiang-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oku-yutaka:definition",
+    "pageId": "oku-yutaka",
+    "sectionKey": "definition",
+    "label": "What Oku Yutaka is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [
+      {
+        "original": "おくゆたか",
+        "pinyin": "Oku Yutaka",
+        "gloss": "cultivar name; oku marks a late plant"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, station, year, share",
+    "text": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oku-yutaka:parentage",
+    "pageId": "oku-yutaka",
+    "sectionKey": "parentage",
+    "label": "An early mother, a late child",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "The recorded cross",
+    "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oku-yutaka:uses",
+    "pageId": "oku-yutaka",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from it",
+    "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okuhikari:definition",
+    "pageId": "okuhikari",
+    "sectionKey": "definition",
+    "label": "What Okuhikari is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [
+      {
+        "original": "おくひかり",
+        "pinyin": "Okuhikari",
+        "gloss": "cultivar name; oku marks a late plant"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okuhikari:parentage",
+    "pageId": "okuhikari",
+    "sectionKey": "parentage",
+    "label": "A Japanese mother, a Chinese father",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [
+      {
+        "original": "ゆめするが",
+        "pinyin": "Yumesuruga",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "The recorded cross and a descendant",
+    "text": "Okuhikari is Yabukita crossed with a plant called Shizu Cy225, which was raised in Shizuoka from Chinese tea stock. That makes it half Japan’s standard cultivar and half a line from outside the usual Japanese breeding pool. It has gone on to be a parent itself: Shizuoka crossed it with Yabukita again to make the later cultivar Yumesuruga.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okuhikari:plant",
+    "pageId": "okuhikari",
+    "sectionKey": "plant",
+    "label": "In the garden",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cold and disease",
+    "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okumidori:definition",
+    "pageId": "okumidori",
+    "sectionKey": "definition",
+    "label": "What Okumidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "おくみどり",
+        "pinyin": "Okumidori",
+        "gloss": "late green"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, purpose, share",
+    "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okumidori:parentage-why",
+    "pageId": "okumidori",
+    "sectionKey": "parentage-why",
+    "label": "A father on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Recorded and tested parentage",
+    "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okumidori:uses",
+    "pageId": "okumidori",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from it and what people notice",
+    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:definition",
+    "pageId": "old-tea-stems",
+    "sectionKey": "definition",
+    "label": "Stems as a tea of their own",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
+      "grade": "old-tea-stems"
     },
     "terms": [
       {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea bush"
+        "original": "茶梗",
+        "pinyin": "cha geng",
+        "gloss": "tea stem"
+      },
+      {
+        "original": "老茶梗",
+        "pinyin": "lao cha geng",
+        "gloss": "old tea stems"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kuki cha",
+        "gloss": "stem tea, Japanese"
       }
     ],
     "rev": 1,
-    "scope": "The Shidacha bush and its selection number 2",
-    "text": "The leaf comes from Shidacha, a local Huangshan bush with large leaves, and a finished shoot can run to 15 centimetres. Clones have been picked out of the local population. A 2024 study worked with one of them, Shidacha number 2, using bushes eight years old in 14 places across the district, so that the plant stayed the same while the ground changed. The scent and the scores still differed from place to place.",
+    "scope": "Meaning of the term",
+    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
     "sourceIds": [
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en"
+      "wikipedia-kukicha"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-houkui:common-impressions",
-    "pageId": "taiping-houkui",
-    "sectionKey": "common-impressions",
+    "claimId": "old-tea-stems:notice",
+    "pageId": "old-tea-stems",
+    "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
+      "grade": "old-tea-stems"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Teas of this type, no one lot",
-    "text": "People often notice an orchid-like scent, a fresh, mellow cup with a sweet return and little bitterness, and long, flat shoots that stay whole.",
+    "scope": "Stem against leaf in two studies",
+    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
     "sourceIds": [
-      "houkui-floral-2026",
-      "wikipedia-taiping-houkui-zh"
+      "huang-stems-2024",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-houkui:definition",
-    "pageId": "taiping-houkui",
-    "sectionKey": "definition",
-    "label": "What Taiping Houkui is",
-    "axis": "type",
+    "claimId": "old-tea-stems:sorting",
+    "pageId": "old-tea-stems",
+    "sectionKey": "sorting",
+    "label": "Where they come from",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
+      "grade": "old-tea-stems"
     },
     "terms": [
       {
-        "original": "尖茶",
-        "pinyin": "jian cha",
-        "gloss": "pointed tea"
+        "original": "拣梗",
+        "pinyin": "jian geng",
+        "gloss": "sorting out stems"
       },
       {
-        "original": "太平",
-        "pinyin": "Tai Ping",
-        "gloss": "the old county name"
+        "original": "大叶黄茶",
+        "pinyin": "da ye huang cha",
+        "gloss": "large leaf yellow tea"
       }
     ],
     "rev": 1,
-    "scope": "The tea as a type",
-    "text": "Taiping Houkui is a green tea from the old Taiping county, now the Huangshan District of Anhui. Whole shoots are made long, flat and straight, with two leaves lying along the bud. Chinese writers class it as a pointed tea, a leaf that stays straight and tapers at both ends without curling.",
+    "scope": "How stem material arises",
+    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
     "sourceIds": [
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-zh"
+      "huang-stems-2024",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-houkui:history",
-    "pageId": "taiping-houkui",
-    "sectionKey": "history",
-    "label": "From 1900, and a tale of monkeys",
-    "axis": "type",
+    "claimId": "old-tea-stems:stems-why",
+    "pageId": "old-tea-stems",
+    "sectionKey": "stems-why",
+    "label": "The sweet part of the shoot",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
+      "grade": "old-tea-stems"
     },
     "terms": [
       {
-        "original": "猴坑",
-        "pinyin": "Hou Keng",
-        "gloss": "monkey hollow"
+        "original": "茶氨酸",
+        "pinyin": "cha an suan",
+        "gloss": "theanine"
       }
     ],
     "rev": 1,
-    "scope": "Origin date and the legend of the name",
-    "text": "The tea is dated to about 1900 and centred on the village of Houkeng, whose name means monkey hollow. A legend says wild bushes grew on cliffs nobody could climb, and hill people trained monkeys to bring the leaf down. What is firmer is the ground: Houkeng, Hougang and Yanjiachun are still named as the heart of the tea.",
+    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
     "sourceIds": [
-      "wikipedia-taiping-houkui-en",
-      "wikipedia-taiping-houkui-zh"
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiping-houkui:making",
-    "pageId": "taiping-houkui",
-    "sectionKey": "making",
-    "label": "Pressed, never rolled",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "捏尖",
-        "pinyin": "nie jian",
-        "gloss": "pinching the tips straight"
-      }
-    ],
-    "rev": 1,
-    "scope": "The general method; hand and machine versions differ in detail",
-    "text": "Most green tea that is not all bud gets rolled. Houkui does not. After the leaf is fixed with heat, each shoot is drawn straight by hand, laid out in rows, pressed flat between two screens of mesh or cloth and baked gently until dry. That is why the shoot stays whole and often shows the crossed print of the net. Some is now shaped and pressed by machine.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-houkui:orchid-why",
-    "pageId": "taiping-houkui",
-    "sectionKey": "orchid-why",
-    "label": "Where the orchid comes from",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "兰花香",
-        "pinyin": "lan hua xiang",
-        "gloss": "orchid fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aroma compounds in study samples",
-    "text": "Houkui is known for a smell like orchid. A 2026 study set it beside two other Anhui greens, Shucheng Xiaolanhua and Lu'an Guapian, and picked out five odorants that separate their floral styles: linalool, geraniol, jasmone, methyl epijasmonate and a lactone. Methyl epijasmonate, a relative of the jasmine scent, is closely tied to an orchid smell, and the authors use it to explain why Houkui smelt the most strongly of orchid of the three. The 2024 study of one Houkui clone found linalool and geraniol still shifting with the plot it grew on, so the place has a hand in it too.",
-    "sourceIds": [
-      "houkui-floral-2026",
-      "taiping-houkui-regions-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:ageing",
-    "pageId": "taiwan-oolong",
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
     "sectionKey": "ageing",
-    "label": "Keeping and ageing Taiwan oolong",
+    "label": "Keeping and ageing oolong",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老茶",
-        "pinyin": "lǎo chá",
-        "gloss": "old tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and many keepers roast it again at low heat from time to time to drive out the moisture it takes in. Others never do, and rely on keeping it dry. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:baozhong",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "baozhong",
-    "label": "Baozhong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "baozhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包種",
-        "pinyin": "bāozhǒng",
-        "gloss": "wrapped kind"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Baozhong is made in the north of Taiwan, mostly in Pinglin and the nearby Wenshan area, and is the most lightly oxidised Taiwan oolong. Unlike most Taiwan oolong it is left as a long twisted strip, not rolled into balls, and it is normally dried rather than roasted. The name means wrapped kind, from the old habit of wrapping the tea in paper.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:brewing",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "brewing",
-    "label": "Brewing Taiwan oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 2,
     "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all.",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwan-oolong:common-impressions",
-    "pageId": "taiwan-oolong",
+    "claimId": "oolong:brewing",
+    "pageId": "oolong",
+    "sectionKey": "brewing",
+    "label": "Brewing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:common-impressions",
+    "pageId": "oolong",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 1,
     "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "In light high mountain tea: a sweet, floral cup, often creamy or buttery, with little bitterness and a long sweet aftertaste. In roasted Dong Ding: caramel, ripe fruit, nuts and a toasted aroma. In Baozhong: floral notes and a clear, bright liquor. In Oriental Beauty: ripe fruit and honey, with little bitterness.",
+    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwan-oolong:definition",
-    "pageId": "taiwan-oolong",
+    "claimId": "oolong:definition",
+    "pageId": "oolong",
     "sectionKey": "definition",
-    "label": "What Taiwan oolong is",
+    "label": "What oolong is",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
+      "type": "Oolong"
     },
     "terms": [
       {
-        "original": "青心烏龍",
-        "pinyin": "qīngxīn wūlóng",
-        "gloss": "Qingxin oolong"
-      },
-      {
-        "original": "金萱",
-        "pinyin": "jīnxuān",
-        "gloss": "Jinxuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:dong-ding",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "dong-ding",
-    "label": "Dong Ding",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "dong",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凍頂",
-        "pinyin": "dòngdǐng",
-        "gloss": "Dong Ding"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Dong Ding oolong comes from Lugu Township in Nantou County, and its name is also used for the style made elsewhere. The leaf is withered in the sun and indoors with tossing, fixed, rolled into balls in cloth, dried, and then roasted. Traditional Dong Ding is roasted over charcoal, longan wood among the fuels; electric roasters are used too. It grows near or below the high mountain line, so it is not counted as high mountain tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:high-mountain",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "high-mountain",
-    "label": "High mountain tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "high",
-        "mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "High mountain tea, gao shan cha, is tea from gardens at about 1,000 metres and higher. It is a label for where the tea grew, not a cultivar or a recipe. The best-known areas are Alishan in Chiayi, Lishan in Taichung, Shanlinxi and Yushan, and Dayuling. At altitude the leaf grows slowly and comes out thick and fleshy, and the trade explains its sweetness and low bitterness by that slow growth. The usual high mountain tea is lightly oxidised, rolled into balls and left unroasted or only lightly roasted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:history",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "history",
-    "label": "How Taiwan oolong grew",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong came to Taiwan with settlers from Fujian and was grown for sale in the nineteenth century. In the 1860s the Scottish merchant John Dodd, working with the Taipei merchant Li Chunsheng, sold it abroad as Formosa Oolong, and tea became one of the island’s leading exports, which it stayed under Japanese rule. In the late twentieth century the market turned inward: more Taiwan tea was drunk at home than sold abroad, and high mountain oolong became one of the island’s most prized teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:muzha",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "muzha",
-    "label": "Muzha Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "木柵鐵觀音",
-        "pinyin": "mùzhà tiěguānyīn",
-        "gloss": "Muzha Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Muzha, Taiwan",
-    "text": "Muzha, in southern Taipei, is the home of Taiwan’s traditional Tieguanyin. The tea master Zhang Naimiao is credited with bringing the cultivar there from Anxi, with a clansman, during the years of Japanese rule in Taiwan; the year is told differently. The traditional Muzha style is a more oxidised, charcoal-roasted tea, its leaf wrapped in cloth and rolled again and again.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:notice-aged",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Taiwan oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "A smooth, mellow, thick cup with little astringency, often plum or prune, sometimes something like medicinal herbs or ginseng, and an amber to red-brown liquor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:oriental-beauty",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "oriental-beauty",
-    "label": "Oriental Beauty",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "oriental",
-        "beauty"
-      ]
-    },
-    "terms": [
-      {
-        "original": "東方美人",
-        "pinyin": "dōngfāng měirén",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "膨風茶",
-        "pinyin": "pèngfēng chá",
-        "gloss": "bragging tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oriental Beauty is made from buds and leaves bitten by a small green leafhopper. The bite starts the leaf’s change on the bush and is the root of the tea’s character, which is why its growers avoid insecticide on those fields. It is picked in early summer, is far more oxidised than other Taiwan oolong, close to red tea, and comes mainly from Hsinchu County, around Beipu and Emei, and from Miaoli. Its older name is Pengfeng tea, bragging tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan:areas",
-    "pageId": "taiwan",
-    "sectionKey": "areas",
-    "label": "How the tea areas sit on the island",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南投",
-        "pinyin": "Nántóu",
-        "gloss": "Nantou"
-      },
-      {
-        "original": "嘉義",
-        "pinyin": "Jiāyì",
-        "gloss": "Chiayi"
-      },
-      {
-        "original": "坪林",
-        "pinyin": "Pínglín",
-        "gloss": "Pinglin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which counties and districts hold which tea areas, as the trade groups them; no area is described in depth",
-    "text": "The tea areas fall into a few groups. In the north, around Taipei and New Taipei, are Pinglin, home of Baozhong, and Muzha, home of Tieguanyin. Further along the north and northwest, Hsinchu and Miaoli are where Oriental Beauty is made. In the centre, Nantou is the largest tea county, with Lugu (Dong Ding), Shanlinxi and the red tea around Yuchi, and it is joined by the Taichung mountains of Lishan and Dayuling. In the southwest, Chiayi holds the Alishan area. The east coast, in Hualien and Taitung, is smaller and makes a wider mix of teas. The high mountain tea areas are mostly in Nantou, Chiayi and Taichung, and the older, lower areas are mostly in the north.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan:history",
-    "pageId": "taiwan",
-    "sectionKey": "history",
-    "label": "How tea came to Taiwan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A short account of how tea reached and grew on Taiwan; no founding dates asserted",
-    "text": "Tea came with settlers from Fujian, who brought plants and the craft of making oolong, and it grew into a trade for sale abroad in the nineteenth century, when oolong was sold overseas as Formosa Oolong. Under Japanese rule the island also turned to black tea, and in the late twentieth century more attention went to quality and to tea drunk at home, which is when high mountain oolong became so prized.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan:known-for",
-    "pageId": "taiwan",
-    "sectionKey": "known-for",
-    "label": "What Taiwan is known for in tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "烏龍茶",
+        "original": "乌龙茶",
         "pinyin": "wūlóng chá",
         "gloss": "oolong tea"
       },
       {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
+        "original": "青茶",
+        "pinyin": "qīng chá",
+        "gloss": "blue-green tea"
       }
     ],
     "rev": 1,
-    "scope": "What Taiwan's tea trade is known for across the island; not any one tea or style",
-    "text": "Taiwan is known above all for oolong. Its trade is built on rolled, bead-shaped oolong, much of it lightly oxidised, and on the high mountain teas grown above about 1,000 metres, where cool air, fog and short hours of direct sun slow the leaf and the tea tastes sweet and low in bitterness. Taiwan is also known for how many distinct styles it makes on one small island: roasted Dong Ding, the long-strip Baozhong, the heavily oxidised Oriental Beauty, and traditional Tieguanyin from Muzha. Black tea, green tea and newer oolong styles are made as well, but oolong is what the name Taiwan stands for.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwan:on-a-label",
-    "pageId": "taiwan",
-    "sectionKey": "on-a-label",
-    "label": "Taiwan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What a bare origin of Taiwan does and does not tell a buyer",
-    "text": "Taiwan on its own is a country, not a mountain, a county or a style. It tells you the tea was grown on the island and nothing more about where, at what height, from which cultivar or in which style. Two teas that both say Taiwan can be a roasted lowland oolong and a light high mountain oolong. Where a seller names a mountain or township, that is the fuller claim, and a bare Taiwan is the weaker one. The kind of tea, such as oolong, red tea or green tea, is a separate fact again.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan:where-it-is",
-    "pageId": "taiwan",
-    "sectionKey": "where-it-is",
-    "label": "Where Taiwan is",
-    "axis": "place",
+    "claimId": "oolong:families",
+    "pageId": "oolong",
+    "sectionKey": "families",
+    "label": "The four families",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
+      "type": "Oolong"
     },
     "terms": [
       {
-        "original": "台灣",
-        "pinyin": "Táiwān",
-        "gloss": "Taiwan"
+        "original": "岩韵",
+        "pinyin": "yán yùn",
+        "gloss": "rock rhyme"
       }
     ],
     "rev": 1,
-    "scope": "The island's position, its central mountain range and why gardens sit on the west side; true of Taiwan as a whole",
-    "text": "Taiwan is an island off the coast of Fujian, across the strait from mainland China, and its tea came from Fujian. A tall mountain range runs down the middle and the east, with many peaks above 2,000 metres, and the tea gardens are mostly on the western side. The range shelters that side from ocean storms, the climate is warm and wet, and the higher gardens sit in cloud and mist for much of the day.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwanese-wild-tea:definition",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "definition",
-    "label": "Taiwan's own mountain tea",
-    "axis": "plant",
+    "claimId": "oolong:families-why",
+    "pageId": "oolong",
+    "sectionKey": "families-why",
+    "label": "Same making, different leaf",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "台湾山茶",
-        "pinyin": "Taiwan shancha",
-        "gloss": "Taiwan mountain tea"
-      },
-      {
-        "original": "山茶",
-        "pinyin": "shancha",
-        "gloss": "mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity and range of the native wild tea",
-    "text": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:dna-why",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "dna-why",
-    "label": "Why DNA set it apart",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "genetic evidence for and against a separate species",
-    "text": "For much of the twentieth century this tree was filed as a variety of the tea plant or of Assam tea. DNA work in 2009 named it a species of its own. A Taiwanese study of 55 plants, published in 2014, found the eight wild ones forming their own group. On its scale of genetic distance, Chinese and Assam types stood 0.28 apart, while the wild tea stood 0.45 and 0.47 from them. A wider survey in 2025 also called it a distinct species, from only two samples. The argument is not quite closed, because some botanists fold it back into the tea plant. A 2024 study placed it in the same branch as the tea plant's own varieties, yet its samples still grouped together there.",
+    "scope": "Same making, different leaf",
+    "text": "A 2016 study in SpringerPlus compared oolong from Yunnan and Fujian. The two differed in sensory scores, caffeine and catechin content, which the authors take to mean the leaf itself was different. Yet their volatile aroma compounds were so alike that statistical analysis could not tell them apart, and they stood apart from green, black and pu'er. The authors read this as the same oolong making giving a consistent aroma from different leaves.",
     "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "hu-tea-germplasm-2014",
-      "super-barcodes-thea-2024",
-      "wikipedia-zh-formosensis"
+      "oolong-yunnan-fujian-2016"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwanese-wild-tea:history",
-    "pageId": "taiwanese-wild-tea",
+    "claimId": "oolong:history",
+    "pageId": "oolong",
     "sectionKey": "history",
-    "label": "Picked before there were gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "label": "How oolong began",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "水沙连",
-        "pinyin": "Shuishalian",
-        "gloss": "old name for the hill district around Sun Moon Lake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing-era records of wild tea at Shuishalian",
-    "text": "Written records put people drinking this leaf early. Han settlers were going into the Shuishalian hills, around today's Lugu, Yuchi and Puli, to make tea from wild trees before 1697, and the tea took the district's name. A county history of 1717 describes a great quantity of tea on those inner mountains, green in colour and grown in steep, cold ravines. The wild tree of those records is not the same as the bushes farmed in Nantou since, which came from elsewhere.",
-    "sourceIds": [
-      "global-tea-hut-2022-12-p23",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:made-into",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "made-into",
-    "label": "Red tea, and Ruby",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "红玉",
-        "pinyin": "Hong Yu",
-        "gloss": "Ruby"
-      }
-    ],
-    "rev": 1,
-    "scope": "uses of the leaf and breeding",
-    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:notice",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "recognition",
-    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "By the Qing dynasty oolong was an established craft in Fujian, refined in the Wuyi mountains and in Anxi during the 1700s, and the making of Tieguanyin in Anxi is dated to the early eighteenth century. The craft then spread to Chaozhou and to Taiwan, where oolong grew into an export tea in the second half of the nineteenth century. Where oolong first began, Wuyi or Anxi, is not settled, and the stories told about its name and its first makers are stories.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwanese-wild-tea:taitung",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "taitung",
-    "label": "A Taitung branch",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "oolong:making",
+    "pageId": "oolong",
+    "sectionKey": "making",
+    "label": "How oolong is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "type": "Oolong"
     },
     "terms": [
       {
-        "original": "永康山茶",
-        "pinyin": "Yongkang shancha",
-        "gloss": "Yongkang mountain tea"
-      },
-      {
-        "original": "台茶24号",
-        "pinyin": "Taicha ershisi hao",
-        "gloss": "TTES 24"
+        "original": "做青",
+        "pinyin": "zuò qīng",
+        "gloss": "tossing the leaf in rounds"
       }
     ],
     "rev": 1,
-    "scope": "regional variety and diversity within the wild group",
-    "text": "Not every wild tree on the island looks alike. The population in Taitung, in the southeast, differs enough in its outward form to have been named a variety of its own, the Yongkang mountain tea. The government tea station has since bred a cultivar, TTES 24, from that population alone. Across the island the wild plants in the 2014 collection were closer to one another than the cultivated Chinese and Assam types were among themselves.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in a set order, and each step has a reason. The leaf is withered, often first in the sun and then indoors, so it goes soft enough to handle without breaking. It is then tossed or shaken in rounds with rests between them. The knocking bruises the leaf’s edges, which begin to oxidise, and the rests let the change spread slowly inward while the aroma builds. That is why a well-made oolong leaf is often green in the middle with a reddish edge. High heat, in a wok or a hot drum, then stops the change at the level the maker wants. The leaf is rolled, either into long twisted strips or, by rolling again and again in cloth, into tight balls. Last, it is dried, and many oolongs are then roasted.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:making-why",
+    "pageId": "oolong",
+    "sectionKey": "making-why",
+    "label": "What shaking does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "What shaking does",
+    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
     "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-formosensis"
+      "oolong-shaking-2016"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "taiwanese-wild-tea:tell-apart",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "tell-apart",
-    "label": "Bare buds",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "oolong:notice-aged",
+    "pageId": "oolong",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in aged oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
+      "type": "Oolong"
     },
     "terms": [],
     "rev": 1,
-    "scope": "botanical features against Assam and cultivated tea",
-    "text": "The plain way to tell it from garden tea is to look closely at the growing tip. Its winter buds and the ovaries of its flowers are smooth, without hair. The leaf has a midrib with two raised edges, much like Assam tea, which makes the two easy to confuse until you see the bud: Assam's carries fine hairs and the wild tea's does not.",
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:oxidation-and-roast",
+    "pageId": "oolong",
+    "sectionKey": "oxidation-and-roast",
+    "label": "Oxidation and roast",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "焙火",
+        "pinyin": "bèi huǒ",
+        "gloss": "roasting"
+      }
+    ],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "organic:conversion",
+    "pageId": "organic",
+    "sectionKey": "conversion",
+    "label": "The waiting years",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "conversion; exact legal length differs by scheme",
+    "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
     "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-formosensis"
+      "global-tea-hut-2018-09-p17",
+      "global-tea-hut-2018-09-p61"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "takachiho:definition",
-    "pageId": "takachiho",
+    "claimId": "organic:definition",
+    "pageId": "organic",
     "sectionKey": "definition",
-    "label": "What Takachiho is",
-    "axis": "plant",
+    "label": "What the word promises",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "takachiho"
+      "grade": "organic"
     },
     "terms": [
       {
-        "original": "高千穂",
-        "pinyin": "Takachiho",
-        "gloss": "cultivar name, from a town in Miyazaki"
-      },
-      {
-        "original": "釜炒り茶",
-        "pinyin": "kamairicha",
-        "gloss": "green tea fired in a hot pan"
+        "original": "有机",
+        "pinyin": "you ji",
+        "gloss": "organic"
       }
     ],
     "rev": 1,
-    "scope": "Name, home, use",
-    "text": "Takachiho is a tea cultivar from Miyazaki in Kyushu, named for the mountain town of Takachiho and chosen from the local seed-grown tea for kamairicha, the Japanese green tea whose leaf is fixed in a hot pan where most is steamed. Pan firing is a small craft in Japan, and Kyushu is its home.",
+    "scope": "certified organic tea",
+    "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
     "sourceIds": [
-      "global-tea-hut-2020-07-p29"
+      "dajianshan-organic-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "organic:neighbour-words",
+    "pageId": "organic",
+    "sectionKey": "neighbour-words",
+    "label": "Ecological and old tree are other words",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "organic"
+    },
+    "terms": [
+      {
+        "original": "生态",
+        "pinyin": "sheng tai",
+        "gloss": "ecological"
+      },
+      {
+        "original": "古树",
+        "pinyin": "gu shu",
+        "gloss": "old tree"
+      }
+    ],
+    "rev": 1,
+    "scope": "difference in meaning",
+    "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
+    "sourceIds": [
+      "global-tea-hut-2018-09-p61"
     ],
     "reviewState": "approved"
   }

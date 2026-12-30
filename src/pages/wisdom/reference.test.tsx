@@ -706,7 +706,8 @@ describe('wayfinding', () => {
     for (const [path, sectionLabel, canonicalSection] of pages) {
       const html = await routeHtml(path);
       expect(html, path).toContain(sectionLabel);
-      expect(html, path).toContain(canonicalSection);
+      // A name in the sentence is a link to its own page.
+      expect(html.replace(/<\/?a\b[^>]*>/g, ''), path).toContain(canonicalSection);
       expect(html, path).not.toContain('Source:');
       if (path === '/wisdom/region/menghai-county') {
         expect(html).toContain('id="mengsong-naka"');
@@ -747,16 +748,13 @@ describe('wayfinding', () => {
     );
   });
 
-  it('collapses to one line on a phone and keeps every active holding reachable', () => {
+  it('keeps every section in reach, and moves the row off the top of an entry on a phone', () => {
+    // An entry opens on its photograph and its story: below sm the strip above
+    // it is hidden and the page's foot carries the sections instead.
+    const strip = /<div class="hidden sm:block border-b border-tea-border"><nav aria-label="The wisdom base"/;
+    expect(render('/wisdom/region/anhui')).toMatch(strip);
     const html = render('/wisdom/regions');
-    // The serif items need multiple rows at 390px. Below sm the strip is
-    // the holding you are in, and it opens in place.
-    expect(html).toContain('aria-controls="wisdom-holdings"');
-    expect(html).toContain(`${WISDOM_SECTIONS.length} sections`);
-    // Both shapes are in the DOM, but `hidden` is display:none, so exactly one
-    // of them is in the accessibility tree at any width.
-    expect(html).toContain('class="sm:hidden"');
-    expect(html).toContain('class="hidden sm:block"');
+    expect(html).not.toMatch(strip);
     for (const section of WISDOM_SECTIONS) {
       expect(html).toContain(`href="${section.path}"`);
     }
@@ -859,7 +857,6 @@ describe('Tea Reference type preview', () => {
     expect(index).toContain('href="/wisdom/type/sheng"');
     expect(index).toContain('href="/wisdom/types"');
     expect(index).toContain('>Types<');
-    expect(index).toContain('9 sections');
     expect(index).toContain(TEA_REFERENCE_PREVIEW_ENABLED ? '>Origins<' : '>Regions<');
 
     const family = renderPreview('/wisdom/family/puer');
@@ -1129,7 +1126,6 @@ describe('growing regions', () => {
     expect(html).not.toContain('RG 006');
     expect(html).toContain('>View map</a>');
     expect(html).not.toMatch(/>Map</);
-    expect(html).toMatch(/sm:ml-\[9rem\][^\"]*mt-1\.5/);
     expect(html).not.toContain('Apple Maps');
     expect(html).toContain('href="https://maps.apple.com/?q=Anhui%2C%20China"');
     expect(html).not.toContain('>Altitude<');
@@ -1225,7 +1221,7 @@ describe('growing regions', () => {
     expect(html).toContain('href="/wisdom/type/sheng"');
     expect(html).toContain('>View map</a>');
     expect(html).not.toMatch(/>Map</);
-    expect(html).toMatch(/sm:ml-\[9rem\][^\"]*mt-1\.5/);
+    expect(html).toMatch(/sm:ml-\[9rem\] lg:ml-\[11\.5rem\][^\"]*mt-1\.5/);
     expect(html).not.toContain('Apple Maps');
     expect(html).toContain('href="https://maps.apple.com/?q=Manxiu%2C%20Mansa%20Village%2C%20Gedeng%20Mountain%2C%20Yiwu%20Tea%20Area%2C%20Yunnan%2C%20China"');
     expect(html).not.toMatch(/Country|Province|Altitude|Climate/);
@@ -1391,7 +1387,7 @@ describe('searching every holding at once', () => {
   it('says what it searched for when a search finds nothing', () => {
     // Rendered server-side the field is empty, so this checks the copy exists
     // in the component rather than driving the input.
-    expect(render('/wisdom')).toContain('Search every holding');
+    expect(render('/wisdom')).toContain('Search a tea, a place or a word');
   });
 });
 
@@ -1492,7 +1488,8 @@ describe('what carries the grouping', () => {
     for (const path of ['/wisdom', ...INDEX_PAGES, ...DETAIL_PAGES, '/wisdom/style/xiao-qing-gan']) {
       const html = render(path);
       expect(html).not.toMatch(/bg-tea-elevated[^"]*rounded-(lg|xl)/);
-      expect(html).toContain('wisdom-ground');
+      // The front page is a photograph and a search, with nothing to ground.
+      if (path !== '/wisdom') expect(html).toContain('wisdom-ground');
     }
   });
 
@@ -1514,8 +1511,6 @@ describe('what carries the grouping', () => {
       expect(html).toContain('mt-12');
       expect(html).toContain('border-t border-tea-border');
     }
-    // The short bronze rule under a section head, 40px, stopping dead.
-    expect(render('/wisdom/cultivar/jin-xuan')).toContain('block w-10 h-px bg-tea-gold/40');
   });
 
   it('holds the measure and the one left axis', () => {
@@ -1573,12 +1568,6 @@ describe('what the extra width is for', () => {
       expect(html).toContain('lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]');
       expect(html).toContain('lg:col-start-2 lg:row-start-1');
     }
-  });
-
-  it('keeps a front-door note under its name rather than in the fact column', () => {
-    // A sentence in a column of two-word facts is not a fact.
-    const html = render('/wisdom');
-    expect(html).toMatch(/text-ui-17[^"]*text-tea-text-sec max-w-\[60ch\] block mt-1\.5/);
   });
 });
 
@@ -1657,7 +1646,9 @@ describe('three type sizes, and nothing else', () => {
     // apart and can only feel as noise. They are one size now.
     // Read's shelves above the page are the site's own row of words, shared
     // with /read and /craft, not the reference's type, so they are left out.
-    const withoutShelves = (html: string) => html.replace(/<nav[^>]*data-testid="read-shelves"[\s\S]*?<\/nav>/, '');
+    // So are the two rows of section words, which are controls and not prose.
+    const withoutShelves = (html: string) => html
+      .replace(/<nav[^>]*(?:data-testid="read-shelves"|aria-label="(?:The wisdom base|Read by kind)")[\s\S]*?<\/nav>/g, '');
     for (const path of ['/wisdom', ...INDEX_PAGES, ...DETAIL_PAGES]) {
       expect(withoutShelves(render(path))).not.toContain('text-ui-15');
     }

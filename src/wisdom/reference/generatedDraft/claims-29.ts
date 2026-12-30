@@ -5,964 +5,971 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "kunlu-mountain:tribute-history",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "tribute-history",
-    "label": "Tribute tea",
-    "axis": "maker_history",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "In the Qing period, tea from Kunlu was made as tribute tea and carried to Beijing by horse caravan, about two months along the Tea Horse Road. Making Pu’er tribute tea in Ning’er is now listed as national intangible cultural heritage. Many sellers call the mountain an imperial tea garden, but the date and the details of that role are not settled.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:where",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "where",
-    "label": "Where Kunlu Mountain is",
+    "claimId": "hsinchu:tea-townships",
+    "pageId": "hsinchu",
+    "sectionKey": "tea-townships",
+    "label": "The tea townships",
     "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "kunlu mountain"
+        "hsinchu"
       ]
     },
     "terms": [
       {
-        "original": "困鹿山",
-        "pinyin": "kùnlù shān",
-        "gloss": "Kunlu Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "Kunlu Mountain is a spur of the Wuliang Mountains in Ning’er Hani and Yi Autonomous County, Pu’er City, Yunnan. The name is also written with other characters in older writing. Its old tea trees cover a little over 10,000 mu, about 667 hectares, and places give its height as about 1,410 to 2,271 metres.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:maker-history",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "maker-history",
-    "label": "A city factory that is gone",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "复兴茶厂",
-        "pinyin": "fuxing chachang",
-        "gloss": "revival tea factory"
-      }
-    ],
-    "rev": 1,
-    "scope": "the factory from founding to closure",
-    "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
-    "sourceIds": [
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the factory from founding to closure",
-        "text": "Kunming Tea Factory began in 1938 as the Fuxing Tea Factory and was named the Kunming factory in 1960, under the Yunnan branch of the state tea company. It made brick tea for northern Yunnan and some Tibetan areas, and later ripe bricks for export. It stopped production in 1992 and closed for good in 1994, once its stock was cleared.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: dates opened in the encyclopedia entry; export of ripe bricks also in Ho King Shing",
-        "evidenceIds": [
-          "EVIDENCE-F919930A9DC9854AD503D699"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:piling-why",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "piling-why",
-    "label": "Why copying Guangzhou was not enough",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "climate and method",
-    "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p23",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "climate and method",
-        "text": "A ripe pile is a living fermentation. Water wakes the microbes, their work makes heat, and the maker has to manage both. Guangzhou is low, warm and humid, while Kunming sits on a high plateau in cooler, drier air, so a pile there loses warmth and water faster. The Yunnan factories had learned the technique, but they had to adjust it to their own temperature and moisture by experiment. The Chinese encyclopedia describes Xiaguan working out a first stage of ripening and Kunming finishing the method with added moisture and warmth. The lesson was shared, and the working recipe had to be found again in each place.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: adjustment and moisture steps opened; climate contrast is common knowledge and on the live shou page",
-        "evidenceIds": [
-          "EVIDENCE-0B07F60A6D40D65EC6C87731",
-          "EVIDENCE-3AA20C9C5198217AD972F126"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:reading-the-name",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "reading-the-name",
-    "label": "Reading 7581",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昆明砖",
-        "pinyin": "kunming zhuan",
-        "gloss": "Kunming brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "the recipe number on labels",
-    "text": "The brick tied to this factory is 7581, a ripe brick. In the four digit marks the final 1 stands for Kunming. The number outlived the works: small workshops went on pressing bricks called 7581 after the factory closed, so the number alone does not place a brick in the old factory.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the recipe number on labels",
-        "text": "The brick tied to this factory is 7581, a ripe brick. In the four digit marks the final 1 stands for Kunming. The number outlived the works: small workshops went on pressing bricks called 7581 after the factory closed, so the number alone does not place a brick in the old factory.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: factory code and later copies opened",
-        "evidenceIds": [
-          "EVIDENCE-CCE9DB690368FD43E1B94089",
-          "EVIDENCE-003D7F0CDB319282BCB294B0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:ripe-pu-er",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "ripe-pu-er",
-    "label": "Ripe pu'er at Kunming",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [
-      {
-        "original": "吴启英",
-        "pinyin": "wu qiying",
-        "gloss": "Kunming technician"
+        "original": "峨眉",
+        "pinyin": "Éméi",
+        "gloss": "Emei Township"
       },
       {
-        "original": "邹炳良",
-        "pinyin": "zou bingliang",
-        "gloss": "Menghai technician"
-      }
-    ],
-    "rev": 1,
-    "scope": "the study trip and first production",
-    "text": "Yunnan's wet piled tea was learned in Guangdong, by the usual account in 1973. Kunming, Menghai and Xiaguan all sent people, among them Wu Qiying of Kunming and Zou Bingliang of Menghai. Each factory then had to make the method work at home. Kunming became the first in Yunnan to produce and export ripe bricks.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "wikipedia-zh-kunming-factory-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the study trip and first production",
-        "text": "Yunnan's wet piled tea was learned in Guangdong, by the usual account in 1973. Kunming, Menghai and Xiaguan all sent people, among them Wu Qiying of Kunming and Zou Bingliang of Menghai. Each factory then had to make the method work at home. Kunming became the first in Yunnan to produce and export ripe bricks.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1973 matches the live shou page; names and first export opened",
-        "evidenceIds": [
-          "EVIDENCE-6FE56AEFD38F1840F6385CCF",
-          "EVIDENCE-825F4181BD2D89BCAE2F8D86",
-          "EVIDENCE-24998C6AC93CA53FF39F4DD8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunming-tea-factory:who-first",
-    "pageId": "kunming-tea-factory",
-    "sectionKey": "who-first",
-    "label": "Who was first, and why people argue",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "kunming"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the claim of invention",
-    "text": "Kunming is often named as the inventor of ripe pu'er, and the record does not go that far. Wet piling came from Guangdong, and Menghai had been running trials of its own in the 1960s. Ho King Shing, a Hong Kong merchant, recalls that Xiaguan got a pile right before Kunming did and chose not to go into production, which is why the credit went to Kunming. What is agreed is that Kunming was early in turning the lesson into ripe tea that shipped.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "the claim of invention",
-        "text": "Kunming is often named as the inventor of ripe pu'er, and the record does not go that far. Wet piling came from Guangdong, and Menghai had been running trials of its own in the 1960s. Ho King Shing, a Hong Kong merchant, recalls that Xiaguan got a pile right before Kunming did and chose not to go into production, which is why the credit went to Kunming. What is agreed is that Kunming was early in turning the lesson into ripe tea that shipped.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both accounts opened; consistent with the live shou page",
-        "evidenceIds": [
-          "EVIDENCE-660C25FCBBDDBE1EAF0265AE",
-          "EVIDENCE-26BE7A4EAA3FD62DA420EAF4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lam-dong-province:bao-loc",
-    "pageId": "lam-dong-province",
-    "sectionKey": "bao-loc",
-    "label": "Bao Loc and the name B'Lao",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bao Loc's tea name and the province's crops",
-    "text": "Bao Loc, on its own plateau, was called B'Lao, from a word in the K'ho language for land of the mu oil tree. The old name lives on in tea: B'lao tea is a registered trademark there. Tea is one of the province's main crops beside coffee and vegetables.",
-    "sourceIds": [
-      "wikipedia-bao-loc",
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bao Loc's tea name and the province's crops",
-        "text": "Bao Loc, on its own plateau, was called B'Lao, from a word in the K'ho language for land of the mu oil tree. The old name lives on in tea: B'lao tea is a registered trademark there. Tea is one of the province's main crops beside coffee and vegetables.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened",
-        "evidenceIds": [
-          "EVIDENCE-0AD88B2077E73D2CF79D023E",
-          "EVIDENCE-058F9E276094BDC628509B4B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lam-dong-province:green-and-oolong",
-    "pageId": "lam-dong-province",
-    "sectionKey": "green-and-oolong",
-    "label": "Green tea and Taiwanese oolong",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Samples in one study from Da Lat and Lam Ha",
-    "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
-    "sourceIds": [
-      "vietnam-wild-ancient-teas-molecules-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Samples in one study from Da Lat and Lam Ha",
-        "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; both sites and the polyphenol result read",
-        "evidenceIds": [
-          "EVIDENCE-61F9DF431D7CE902C605875F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lam-dong-province:where-it-is",
-    "pageId": "lam-dong-province",
-    "sectionKey": "where-it-is",
-    "label": "Where Lam Dong is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, 2025 merger and the tea plateaus",
-    "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
-    "sourceIds": [
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, 2025 merger and the tea plateaus",
-        "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Province article opened, with the 2025 borders",
-        "evidenceIds": [
-          "EVIDENCE-CF619C1D040B419C0EB3E7ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:against-neighbours",
-    "pageId": "lao-man-e",
-    "sectionKey": "against-neighbours",
-    "label": "Beside Banzhang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Comparison with Lao Banzhang.",
-    "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Comparison with Lao Banzhang.",
-        "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Kept to what the source says; price line and late sweetness removed.",
-        "evidenceIds": [
-          "EVIDENCE-D25512BA458C93092B9BF3DA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:bitter-and-sweet",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitter-and-sweet",
-    "label": "Bitter tea and sweet tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶",
-        "pinyin": "ku cha",
-        "gloss": "bitter tea"
+        "original": "北埔",
+        "pinyin": "Běipǔ",
+        "gloss": "Beipu Township"
       },
       {
-        "original": "甜茶",
-        "pinyin": "tian cha",
-        "gloss": "sweet tea"
+        "original": "橫山",
+        "pinyin": "Héngshān",
+        "gloss": "Hengshan Township"
+      },
+      {
+        "original": "竹東",
+        "pinyin": "Zhúdōng",
+        "gloss": "Zhudong Township"
       }
     ],
     "rev": 1,
-    "scope": "The two local categories of old garden tea.",
-    "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two local categories of old garden tea.",
-        "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked; praise and storage years removed.",
-        "evidenceIds": [
-          "EVIDENCE-328D5D0B9700A36356B3D094"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:bitterness-why",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitterness-why",
-    "label": "What bitterness is made of",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶碱",
-        "pinyin": "kucha jian",
-        "gloss": "theacrine, the bitter tea alkaloid"
-      }
-    ],
-    "rev": 1,
-    "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-    "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bitter compounds and two studies that sampled Lao Man'e.",
-        "text": "Caffeine is one source of bitterness in tea and catechins are another. Some Yunnan teas carry a third, theacrine, a close chemical relative of caffeine that tastes more bitter and marks the teas called kucha. A 2022 study found more of it in raw pu'er from five ancient gardens, Lao Man'e among them, than in terrace tea. In a 2026 study of 13 village teas, the Lao Man'e sample had the least total aroma, and tasters found it mellow and astringent with a sweet aftertaste. Whether theacrine is what makes the village's bitter trees bitter has not been shown.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both studies checked; the 2022 study gives no figure for this village alone.",
-        "evidenceIds": [
-          "EVIDENCE-4C7A7640D042CE0DFE671EDF",
-          "EVIDENCE-FAF3D73A758BE9C1E03501F8",
-          "EVIDENCE-41D79357F3A4796B574DC752",
-          "EVIDENCE-222F93DEE27EA1D0E2587693",
-          "EVIDENCE-42BAE89792B8D04E3F6CA10F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:history",
-    "pageId": "lao-man-e",
-    "sectionKey": "history",
-    "label": "The village the others paid",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Settlement and land relations.",
-    "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Settlement and land relations.",
-        "text": "Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-8E9DFD82FC4EBBECDF4542F7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:temple-and-trees",
-    "pageId": "lao-man-e",
-    "sectionKey": "temple-and-trees",
-    "label": "Temple and tea trees",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "布朗",
-        "pinyin": "Bulang",
-        "gloss": "the people of the village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Religion and tea ritual in the village.",
-    "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27",
-      "yan-laomane-consecration-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Religion and tea ritual in the village.",
-        "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: the auction pays for the village, not the temple, and no yearly auction is claimed.",
-        "evidenceIds": [
-          "EVIDENCE-15E48CEE7F882943F0815AB6",
-          "EVIDENCE-19ABD5C7A9777A87CA2C5D38"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lao-man-e:where-it-is",
-    "pageId": "lao-man-e",
-    "sectionKey": "where-it-is",
-    "label": "Where Lao Man'e is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "老曼峨",
-        "pinyin": "Lao Man'e",
-        "gloss": "old Man'e village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, administration and garden area.",
-    "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location, administration and garden area.",
-        "text": "Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from Lao and Xin Banzhang and lower than they are. Old gardens of more than 200 hectares lie around it. It falls under the Banzhang village committee, so in the wider local sense its tea counts as Banzhang tea, though it is its own village with its own name on a label.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Distance, area and committee checked in both articles; lower than Banzhang only, no figure.",
-        "evidenceIds": [
-          "EVIDENCE-419E9B584A7A00B9230994FA",
-          "EVIDENCE-8D58B5FD649D955759BE176E",
-          "EVIDENCE-2DEF71830C5E5A81FAB9BDE3"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:ageing",
-    "pageId": "lapsang",
-    "sectionKey": "ageing",
-    "label": "Keeping and ageing Lapsang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
+    "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
+    "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Lapsang has no recognised tradition of long ageing, and no category of decades-old red tea is described. Over its first few years in good storage the pine smoke softens and moves toward dried fruit, wood and sweetness. Keep it sealed, dry, cool and away from light and other smells; a smoky tea scents whatever is near it.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "Which townships the trade names for Oriental Beauty; relative size of Emei and Beipu is from few places.",
+        "text": "Within the county, Emei and Beipu are the two names the trade gives most often. They are neighbouring Hakka townships on the same river valley. Emei is described as the larger producer today, while Beipu has become better known as a heritage town with a historic old street and as a place to buy. Hengshan and Zhudong are also named as Oriental Beauty areas, and Guanxi is named in some accounts. Which township a tea comes from is worth reading on the label, because the county name covers all of them.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:brewing",
-    "pageId": "lapsang",
-    "sectionKey": "brewing",
-    "label": "Brewing Lapsang",
-    "axis": "type",
+    "claimId": "hsinchu:where-it-is",
+    "pageId": "hsinchu",
+    "sectionKey": "where-it-is",
+    "label": "Where Hsinchu is",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
       "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
+        "hsinchu"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "新竹",
+        "pinyin": "Xīnzhú",
+        "gloss": "Hsinchu; new bamboo"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
+    "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hsinchu County as a place: north west Taiwan, hilly, mostly Hakka; not Hsinchu City.",
+        "text": "Hsinchu is a county in the north west of Taiwan, with Taoyuan to the north, Miaoli to the south and the Taiwan Strait to the west. Most of it is hills and uplands, rising to the Xueshan and Dabajian ranges in the east. Most of its people are Hakka. Hsinchu City is a separate city and not part of the county, so on a tea record Hsinchu normally means the county, and a township such as Emei or Beipu is the finer place.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hsinchu:why-people-value-it",
+    "pageId": "hsinchu",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Hsinchu tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hsinchu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "東方美人",
+        "pinyin": "Dōngfāng měirén",
+        "gloss": "Oriental Beauty; Eastern Beauty"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
+    "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hsinchu County as home of Oriental Beauty; not every tea made in the county.",
+        "text": "Hsinchu is the home of Oriental Beauty, the honey-sweet, fruity oolong that is the county's best known tea. It is a hill country tea, grown on low to middling ground rather than on the cold high mountains of central Taiwan, and the style depends on the climate of these hills in summer, when a small insect feeds on the young shoots. A buyer who sees Hsinchu on a tea is most likely looking at Oriental Beauty, and the place matters because the tea is hard to make well anywhere else.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:basket-name",
+    "pageId": "hua-juan",
+    "sectionKey": "basket-name",
+    "label": "The name on the basket",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "李华堂",
+        "pinyin": "lǐ huátáng",
+        "gloss": "Li Huatang"
+      },
+      {
+        "original": "吕礼臻",
+        "pinyin": "lǚ lǐzhēn",
+        "gloss": "Lü Lizhen"
+      }
+    ],
     "rev": 2,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
-    "sourceIds": [],
+    "scope": "public Tea Wisdom page",
+    "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p39",
+      "national-geographic-china-anhua-2015"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "In a cup or pot, use about 3 grams for 240 ml, with water at 90 to 100°C, and steep about two to five minutes, usually around three. Gongfu style, use about 5 grams in a 100 to 110 ml gaiwan or pot, with short steeps that grow a little longer each round. Too hot or too long and the smoke turns harsh and bitter and covers the tea.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
+        "scope": "public Tea Wisdom page",
+        "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small wooden house in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory held a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-49734095B60F2686D495CFC2",
+          "EVIDENCE-76D5583064A9C4D45A0DDA0A",
+          "EVIDENCE-124CB2C42956EB416F9DA426"
+        ]
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Use about 5 grams to 100 ml in a gaiwan or small pot, with water around 90 to 95°C. It needs no rinse. Pour from a little height and pour out fast, 5 to 10 seconds for the first few steeps, then a little longer each round, for six to eight infusions. Too hot or too long and the smoke turns harsh and bitter and covers the tea, so if a cup bites, pour faster first.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
+        "scope": "public Tea Wisdom page",
+        "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-49734095B60F2686D495CFC2",
+          "EVIDENCE-76D5583064A9C4D45A0DDA0A",
+          "EVIDENCE-124CB2C42956EB416F9DA426"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:common-impressions",
-    "pageId": "lapsang",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "In the smoked tea: pine and pine resin, longan or dried longan, campfire or woodsmoke, dried fruit and a sweet aftertaste. In the unsmoked tea: honey, longan and fruit or flowers.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:definition",
-    "pageId": "lapsang",
+    "claimId": "hua-juan:definition",
+    "pageId": "hua-juan",
     "sectionKey": "definition",
-    "label": "What Lapsang Souchong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
+    "label": "What a hua juan is",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
-      ]
+      "grade": "hua-juan"
     },
     "terms": [
       {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "true mountain small kind"
+        "original": "花卷",
+        "pinyin": "hua juan",
+        "gloss": "flower roll"
       },
       {
-        "original": "桐木",
-        "pinyin": "tóngmù",
-        "gloss": "Tongmu"
-      },
-      {
-        "original": "外山",
-        "pinyin": "wàishān",
-        "gloss": "outer mountain"
+        "original": "千两茶",
+        "pinyin": "qian liang cha",
+        "gloss": "thousand tael tea"
       }
     ],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
-    "sourceIds": [],
+    "scope": "The form, its sizes and the two readings of the name.",
+    "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p33",
+      "xia-aroma-2026"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Zhengshan Xiaozhong is the red tea of Tongmu, in the Wuyi mountains of northern Fujian; its home villages and gardens lie inside the Wuyi mountains nature reserve. Zhengshan, true mountain, names the Tongmu core, and waishan, outer mountain, is tea made the same way outside it; how much that line says about quality is argued over. Lapsang Souchong is the Western name for it, taken from the Fuzhou dialect. In English the name now usually means the strongly smoked tea sold abroad, while in China Zhengshan Xiaozhong covers gentler and unsmoked tea too.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
+        "scope": "The form, its sizes and the two readings of the name.",
+        "text": "A hua juan is Anhua dark tea packed into a long, narrow bamboo basket and squeezed until it is as hard and straight as a log. The sizes are named by their old weight, and the large one, Qian Liang, is the thousand tael roll. Two readings of the name are told. One points to the lattice woven into the basket. The other says the tea is named after hua juan, a twisted steamed bread roll. The basket that shapes the tea in the pressing stays on as its wrapping.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study introduction and Global Tea Hut article opened; both name readings found in them",
+        "evidenceIds": [
+          "EVIDENCE-09040662ED02795DE90CA6F2",
+          "EVIDENCE-3DD40384302C50CC4001F223",
+          "EVIDENCE-B523845A98CABBCD3E8D57F1"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "lapsang:history",
-    "pageId": "lapsang",
-    "sectionKey": "history",
-    "label": "How Lapsang began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "type": "Red",
-      "name_any": [
-        "lapsang",
-        "zhengshan",
-        "souchong",
-        "xiaozhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "金骏眉",
-        "pinyin": "jīn jùn méi",
-        "gloss": "Jin Jun Mei"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:making",
-    "pageId": "lapsang",
+    "claimId": "hua-juan:making",
+    "pageId": "hua-juan",
     "sectionKey": "making",
-    "label": "How Lapsang is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
+    "label": "How a log is pressed",
+    "axis": "grade",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "过红锅",
-        "pinyin": "guò hóngguō",
-        "gloss": "through the hot pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:notice-aged",
-    "pageId": "lapsang",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in Lapsang kept for years",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
+      "grade": "hua-juan"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Lapsang and Wuyi red style kit",
-    "text": "The smoke softer and further back, with dried fruit coming forward.",
+    "scope": "Secondary processing of the rolls.",
+    "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Secondary processing of the rolls.",
+        "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut process account read in full; each step is in it",
+        "evidenceIds": [
+          "EVIDENCE-58EADDEAD9167A8EEBE21CE6",
+          "EVIDENCE-7FB4031445AB2D7940EFF891"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:notice",
+    "pageId": "hua-juan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions, not a promise for any lot.",
+        "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Now cited: process account for bamboo and pine, sensory study for age",
+        "evidenceIds": [
+          "EVIDENCE-64E3E349E25309C650828705",
+          "EVIDENCE-559BF2573DFA2DECF59C414C",
+          "EVIDENCE-644105FF72DF757BB39C2BE9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:palace-tea",
+    "pageId": "hua-juan",
+    "sectionKey": "palace-tea",
+    "label": "The emperor’s tea with the wrong label",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "树形普洱",
+        "pinyin": "shù xíng pǔ’ěr",
+        "gloss": "tree-shaped pu’er"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+    "sourceIds": [
+      "xinhua-palace-tea-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-62259801CA9E5CC72B9CB8AF",
+          "EVIDENCE-E3FEDE6E6BA3062907BC8AF9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:rolls-history",
+    "pageId": "hua-juan",
+    "sectionKey": "rolls-history",
+    "label": "Stopped and recovered",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "白沙溪",
+        "pinyin": "Baishaxi",
+        "gloss": "White Sand Creek, the factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two published histories; the founding date is disputed.",
+    "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p33",
+      "global-tea-hut-2019-04-p51"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two published histories; the founding date is disputed.",
+        "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both Global Tea Hut accounts read in full; every date checked, second account now cited",
+        "evidenceIds": [
+          "EVIDENCE-CF0B06481AE8BD85EF46F06A",
+          "EVIDENCE-CD5581E5CDC12236988E2A37",
+          "EVIDENCE-C11184FB04469A596176171F",
+          "EVIDENCE-2AEC38BAD382CB936850A1D8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hua-juan:storage-why",
+    "pageId": "hua-juan",
+    "sectionKey": "storage-why",
+    "label": "Why a log changes over the years",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two 2026 studies of stored Qian Liang.",
+    "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
+    "sourceIds": [
+      "xia-aroma-2026",
+      "xia-taste-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two 2026 studies of stored Qian Liang.",
+        "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both open studies read; claims match abstract, introduction and sample table",
+        "evidenceIds": [
+          "EVIDENCE-FA477ADDCC139B25C5D46ECF",
+          "EVIDENCE-2FA57176FA80C6A6C0AE83D1",
+          "EVIDENCE-C505B623CD766CB4842C5129",
+          "EVIDENCE-E61A0564E3AE1CDBCA9B2850"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hualien-county:honey-red",
+    "pageId": "hualien-county",
+    "sectionKey": "honey-red",
+    "label": "Honey scented red tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蜜香紅茶",
+        "pinyin": "mi xiang hong cha",
+        "gloss": "honey aroma black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Honey aroma black tea of Wuhe",
+    "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
+    "sourceIds": [
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Honey aroma black tea of Wuhe",
+        "text": "The main product of the Wuhe terrace today is a honey scented red tea, mi xiang hong cha. The honey note is put down to the small green leafhopper, whose bites on summer leaf also lie behind the Oriental Beauty of the northwest. There the bitten leaf becomes oolong; here it is fully oxidised. The older oolong name, Tianhe, is still in use, and coffee has come back to some of the same slopes.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Main product cited; leafhopper cause agreed in three places and common tea knowledge",
+        "evidenceIds": [
+          "EVIDENCE-D71835D146CB51EA2A9748C0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hualien-county:where-it-is",
+    "pageId": "hualien-county",
+    "sectionKey": "where-it-is",
+    "label": "The long east coast county",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "舞鶴",
+        "pinyin": "wu he",
+        "gloss": "the Wuhe terrace"
+      },
+      {
+        "original": "瑞穗",
+        "pinyin": "rui sui",
+        "gloss": "Ruisui township"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hualien geography and the Wuhe terrace",
+    "text": "Hualien lies on Taiwan's east side, long and narrow between the Central Range and the Pacific, with the lower Coastal Range running down it as well. It is the largest county on the island and nearly all of it is mountain, with flat land on only about a tenth. Its main tea ground is the Wuhe terrace in Ruisui township, a raised flat between two rivers in the long valley between the ranges.",
+    "sourceIds": [
+      "wikipedia-zh-hualien",
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hualien geography and the Wuhe terrace",
+        "text": "Hualien lies on Taiwan's east side, long and narrow between the Central Range and the Pacific, with the lower Coastal Range running down it as well. It is the largest county on the island and nearly all of it is mountain, with flat land on only about a tenth. Its main tea ground is the Wuhe terrace in Ruisui township, a raised flat between two rivers in the long valley between the ranges.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened articles carry it",
+        "evidenceIds": [
+          "EVIDENCE-C604E48C699BB893BD7FC18C",
+          "EVIDENCE-2316AA1BFD26A7D4A2D4B607"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "hualien-county:wuhe-history",
+    "pageId": "hualien-county",
+    "sectionKey": "wuhe-history",
+    "label": "A tea terrace from 1973",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "hualien"
+      ]
+    },
+    "terms": [
+      {
+        "original": "天鶴茶",
+        "pinyin": "tian he cha",
+        "gloss": "Tianhe tea, heavenly crane"
+      },
+      {
+        "original": "錢天鶴",
+        "pinyin": "qian tian he",
+        "gloss": "Qian Tianhe, a researcher"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuhe terrace tea history",
+    "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
+    "sourceIds": [
+      "wikipedia-zh-ruisui"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuhe terrace tea history",
+        "text": "Farmers on the Wuhe terrace had grown coffee, dry rice, citronella, cassava and pineapple. In 1973, with government agricultural agencies guiding them, they turned to tea. In 1979 the chairman of the farm development council, Li Chongdao, tasted it on a visit and named it Tianhe tea, honouring the tea researcher Qian Tianhe. Growers mostly made and sold their own, in semi oxidised styles.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates, agencies and naming read in the Ruisui article",
+        "evidenceIds": [
+          "EVIDENCE-B30D536613293A80B5130683",
+          "EVIDENCE-294088DE7D7AE56C3A8F5C0A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:aroma",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "aroma",
+    "label": "What it does as rock tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      }
+    ],
+    "rev": 1,
+    "scope": "One comparison of finished teas",
+    "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One comparison of finished teas",
+        "text": "The fragrance carries through to the finished tea. When one tea master made rock oolong from 16 cultivars for a 2023 study, Huang Guan Yin was among those that scored high for floral and fruity smell, and it had one of the two highest totals of aroma compounds. The older Wuyi bushes in the same test, Tie Luo Han among them, leaned to roast instead.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: floral and fruity group, highest totals with one other",
+        "evidenceIds": [
+          "EVIDENCE-BB7AB7973AEDFCB85F081082",
+          "EVIDENCE-40E882CB8B132D897492F9B2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:definition",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "definition",
+    "label": "A modern cross with an old family",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "黄观音",
+        "pinyin": "huáng guānyīn",
+        "gloss": "yellow Guanyin"
+      },
+      {
+        "original": "茗科2号",
+        "pinyin": "míngkē èr hào",
+        "gloss": "Ming Ke No. 2, the breeding name"
+      },
+      {
+        "original": "黄棪",
+        "pinyin": "huáng dàn",
+        "gloss": "Huang Dan, also called Huang Jin Gui"
+      },
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "Tie Guan Yin, iron Guanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "The registered cultivar",
+    "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The registered cultivar",
+        "text": "Huang Guan Yin, Yellow Guanyin, is a modern cultivar, also known as Ming Ke No. 2. It is not one of the old cliff bushes. It came out of a planned breeding programme in Fujian that used two Anxi bushes, and it was registered as a national variety in 2002. It is now grown in Wuyi for rock oolong. The name joins its two parents: huang from Huang Dan and guan yin from Tie Guan Yin.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Registration GS2002015 opened; second name and Wuyi planting agreed by three places",
+        "evidenceIds": [
+          "EVIDENCE-0F17B7B7030CB1B55F85A024"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:heterosis-why",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "heterosis-why",
+    "label": "When a child outsmells its parents",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "杂种优势",
+        "pinyin": "zázhǒng yōushì",
+        "gloss": "hybrid vigour"
+      },
+      {
+        "original": "金观音",
+        "pinyin": "jīn guānyīn",
+        "gloss": "Jin Guan Yin, golden Guanyin"
+      }
+    ],
+    "rev": 1,
+    "scope": "Fresh leaf of the cultivar against its parents",
+    "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
+    "sourceIds": [
+      "zheng-2019-heterosis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Fresh leaf of the cultivar against its parents",
+        "text": "Crossing two good tea plants can give a seedling that does more than average them. Breeders call this hybrid vigour. A 2019 study measured the fresh leaf of Huang Guan Yin and its sibling Jin Guan Yin beside both parents. In Huang Guan Yin the clear rise was in terpenes, the family of molecules behind many floral and woody smells, both the light ones and the heavier sesquiterpenes. Gene activity told the same story: several genes for building terpenes worked harder in the two offspring than in either parent. That is a finding about fresh leaf, and it gives the maker more scent to work with.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: mono and sesquiterpenes above both parents, gene list checked",
+        "evidenceIds": [
+          "EVIDENCE-A28788A826030D64E49CABEF",
+          "EVIDENCE-3654D60DCAE717E401629B31"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:notice",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of the style, never one lot",
+    "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Lapsang and Wuyi red style kit",
-        "text": "The smoke softer and further back, with dried fruit coming forward.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved the Lapsang and Wuyi red kit 2026-11-24",
+        "scope": "Common impressions of the style, never one lot",
+        "text": "People often notice a high, forward floral scent, at times like gardenia or osmanthus, a bright orange-yellow liquor and a fresh, sweet, mellow taste, more perfumed than the old cliff bushes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three or more places agree, and the 2023 panel found the same floral lead",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:parentage",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "parentage",
+    "label": "Mother and father",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [
+      {
+        "original": "铁观音",
+        "pinyin": "tiě guānyīn",
+        "gloss": "Tie Guan Yin, iron Guanyin"
+      },
+      {
+        "original": "黄棪",
+        "pinyin": "huáng dàn",
+        "gloss": "Huang Dan, also called Huang Jin Gui"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huáng jīn guì",
+        "gloss": "Huang Jin Gui, golden osmanthus"
+      },
+      {
+        "original": "金观音",
+        "pinyin": "jīn guānyīn",
+        "gloss": "Jin Guan Yin, golden Guanyin"
+      },
+      {
+        "original": "金牡丹",
+        "pinyin": "jīn mǔdān",
+        "gloss": "Jin Mu Dan, golden peony"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage of the cultivar",
+    "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "zheng-2019-heterosis"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Parentage of the cultivar",
+        "text": "The mother is Tie Guan Yin, the bush behind the Anxi oolong of the same name. The father is Huang Dan, an early, very fragrant Anxi cultivar whose tea is sold as Huang Jin Gui. Jin Guan Yin comes from the same cross. Jin Mu Dan belongs to the same breeding programme. Each grew from its own seed, so each drew its own mix from the parents.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: Tie Guan Yin female parent, Huang Dan male",
+        "evidenceIds": [
+          "EVIDENCE-6AE28944BC45745D288367A5",
+          "EVIDENCE-4B65122DEA6FD8ABB036D49F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-guan-yin:plant",
+    "pageId": "huang-guan-yin",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-guan-yin"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and uses of the cultivar",
+    "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit and uses of the cultivar",
+        "text": "Huang Guan Yin grows as a small tree with medium-sized leaves and buds early in spring. It crops well and stands up to cold and drought. One bush can serve for oolong, black and green tea, which helps explain why it is grown well beyond the cliffs of Wuyi.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three separate Chinese variety pages agree; details only one gives were removed",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:aroma-why",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "aroma-why",
+    "label": "Why it smells so strongly",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic and measured basis of fragrance",
+    "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
+    "sourceIds": [
+      "wang-2021-huangdan-genome",
+      "wang-anxi-six-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetic and measured basis of fragrance",
+        "text": "Much of a flower's smell is made of terpenes, and the leaf builds them with enzymes called terpene synthases. When Huang Dan's genome was read in 2021, it carried 93 genes of this family against 72 in Shu Cha Zao, a green tea cultivar, and the authors propose that the larger set lies behind the fragrance. A later study picked six Anxi bushes from one garden and made them the same way. Huang Jin Gui carried the most aroma compounds by weight, 69 micrograms in each gram of tea, and also the greatest number present strongly enough to smell.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Gene counts and the 69.01 figure checked in the two papers",
+        "evidenceIds": [
+          "EVIDENCE-228A3AAAB158D7562D89CF73",
+          "EVIDENCE-B4A3017D44CD459FE0F3F0BE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:definition",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "definition",
+    "label": "One bush, two names",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "the cultivar, also written with a rarer second character"
+      },
+      {
+        "original": "黄金桂",
+        "pinyin": "huang jin gui",
+        "gloss": "golden osmanthus"
+      },
+      {
+        "original": "虎邱",
+        "pinyin": "Huqiu",
+        "gloss": "the township of origin in Anxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Names, home, habit and approval",
+    "text": "Huang Dan is the cultivar, and Huang Jin Gui, golden osmanthus, is the name its oolong goes by, although the two are often used as one. The leaf is thinner and more delicate than Tie Guan Yin's. The bush comes from Anxi County, from Huqiu township, and wakes early in spring, ahead of Tie Guan Yin. It was approved as a national variety in 1985 and is made into oolong, green and black tea.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "wang-2021-huangdan-genome"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Names, home, habit and approval",
+        "text": "Huang Dan is the cultivar, and Huang Jin Gui, golden osmanthus, is the name its oolong goes by, although the two are often used as one. The leaf is thinner and more delicate than Tie Guan Yin's. The bush comes from Anxi County, from Huqiu township, and wakes early in spring, ahead of Tie Guan Yin. It was approved as a national variety in 1985 and is made into oolong, green and black tea.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Names, approval and uses opened; early sprouting agreed in four places in the note",
+        "evidenceIds": [
+          "EVIDENCE-E4835AB4AE67DD83F19513C3",
+          "EVIDENCE-BC1E66D67AB5E23E6F5B3D94"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "huang-jin-gui:history",
+    "pageId": "huang-jin-gui",
+    "sectionKey": "history",
+    "label": "A bride's seedling, or a farmer's find",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huang-jin-gui"
+    },
+    "terms": [
+      {
+        "original": "王淡",
+        "pinyin": "Wang Dan",
+        "gloss": "the bride of one account"
+      },
+      {
+        "original": "魏珍",
+        "pinyin": "Wei Zhen",
+        "gloss": "the farmer of the other"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin legends and the trade name",
+    "text": "Two legends explain the bush, both set around the middle of the 1800s. In one, a bride named Wang Dan brings a seedling to her husband's village, and the plant takes a name that sounds like hers. In the other a farmer, Wei Zhen, spots an unusual golden bush and takes it home. Each story has its own mother bush, in villages that were once one. Golden osmanthus is a later trade name, chosen to help the tea sell.",
+    "sourceIds": [
+      "wikipedia-en-huangjin-gui-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin legends and the trade name",
+        "text": "Two legends explain the bush, both set around the middle of the 1800s. In one, a bride named Wang Dan brings a seedling to her husband's village, and the plant takes a name that sounds like hers. In the other a farmer, Wei Zhen, spots an unusual golden bush and takes it home. Each story has its own mother bush, in villages that were once one. Golden osmanthus is a later trade name, chosen to help the tea sell.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both legends and the two mother bushes read in the encyclopedia entry",
+        "evidenceIds": [
+          "EVIDENCE-2EC755273643B52804E834BA",
+          "EVIDENCE-142382B8397F1BC1A139A0BB"
+        ]
       }
     ],
     "pageVisibility": "public"

@@ -11,6 +11,8 @@ source_ids:
   - global-tea-hut-2014-09-p15
   - global-tea-hut-2018-12-p19
   - li-pile-aroma-2024
+  - sina-golden-needle-2013
+  - sohu-human-puer-2019
 ---
 
 ## What the name means {#definition}
@@ -20,6 +22,16 @@ White Needle Golden Lotus, bai zhen jin lian, is a name for a ripe pu'er of smal
 ## Two orders of the same words {#two-names}
 
 The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.
+
+## The name that was the wrong way round {#swapped-name-story}
+
+The tea is made of thin, tight buds with gold down on them, and the leaf around them is chestnut brown with a pale grey cast. People smell lotus in it.
+
+The Menghai factory had an old tea in mind when they made it. In the Qing dynasty there was a pu'er called maidens' tea, picked by unmarried girls and sent to the palace.
+
+For years the tea was sold loose, and people called it White Needle Golden Lotus. One writer says that Hong Kong tea merchants gave it the name. [cite:sohu-human-puer-2019] Then the blenders at Menghai looked again at what was in front of them. The needles were gold. The pale part was the leaf, and the leaf was where the lotus scent came from. The name had the colours on the wrong things.
+
+So they swapped them, and registered it as Golden Needle White Lotus. In October 2005 it won a gold medal at a tea fair. Plenty of people still call it by the old name. [cite:sina-golden-needle-2013]
 
 ## An older lotus {#lotus}
 

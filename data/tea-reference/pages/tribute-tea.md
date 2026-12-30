@@ -15,6 +15,7 @@ source_ids:
   - global-tea-hut-2018-12-p19
   - global-tea-hut-2021-06-p25
   - global-tea-hut-2021-06-p31
+  - sina-palace-puer
   - wikipedia-zh-gongcha
 ---
 
@@ -33,6 +34,18 @@ In 1391 the first Ming emperor ordered the dragon rounds abolished, because maki
 ## Pu'er on the road to Beijing {#puer-history}
 
 Under the Qing, the court also took tea from Yunnan. Pu'er went to Beijing as tribute from 1726 at the latest until the dynasty fell in 1911, as balls and cakes of set weights, loose buds and a dark tea extract. [cite:global-tea-hut-2018-12-p19] This is how the old Six Great Tea Mountains first made their name. In 1735 a local official, Cao Dangzhai, was put in charge of the region and of gathering the court's tea. [cite:global-tea-hut-2021-06-p25] In the early and middle Qing most of it came from Yibang. [cite:global-tea-hut-2021-06-p31]
+
+## The emperor's leftover tea {#palace-story}
+
+The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.
+
+When the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.
+
+On 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.
+
+Tea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.
+
+A few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan. [cite:sina-palace-puer]
 
 ## Why an honour was a burden {#burden-why}
 

@@ -11,7 +11,7 @@ export type PaidStockResult = { state: 'not_due' | 'already_deducted' | 'deducte
  *
  * `takenByHand` is the seller's word that the order's tea and pieces already
  * left the shelf outside the invoice (a hand-over counted off in Stock before
- * the money came, as with Max's TJB-00008). The order is settled exactly as a
+ * the money came). The order is settled exactly as a
  * paid order is, ready to mark handed over, but no stock moves a second time.
  * A later cancel still returns the goods, because they come back physically.
  */

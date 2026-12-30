@@ -3,950 +3,945 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "fujian:on-a-label",
-    "pageId": "fujian",
-    "sectionKey": "on-a-label",
-    "label": "Fujian on a label",
+    "claimId": "daping-anxi:mao-xie-home",
+    "pageId": "daping-anxi",
+    "sectionKey": "mao-xie-home",
+    "label": "Home of Mao Xie",
     "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fujian"
+        "daping township"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛蟹",
+        "pinyin": "mao xie",
+        "gloss": "hairy crab"
+      },
+      {
+        "original": "福美",
+        "pinyin": "Fumei",
+        "gloss": "village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Maoxie cultivar and its home.",
+    "text": "Daping's name in tea is Mao Xie, hairy crab, which comes from Fumei. It is counted among the four main teas of Anxi, it can be made into oolong, green or red tea, and under the Republic it was also written Mao Wai. In 1985 it was among six Anxi plants on China's first list of national varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wiki-maoxie-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "daping-anxi:where-it-is",
+    "pageId": "daping-anxi",
+    "sectionKey": "where-it-is",
+    "label": "A township of Anxi",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "daping township"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Reading Fujian on a label as a province name, not a style or an area",
-    "text": "Fujian on a label is a province, not a style. It can sit on oolong, white, black, green or scented tea, and the teas differ in leaf, roast, oxidation and price. It also does not say which of the main areas the tea came from. For that, look for Wuyi, Anxi, Fuding or Zhenghe, and for the tea's own name. A white tea that names Fujian only may come from either of the two white tea counties, or from another county that makes it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:where-it-is",
-    "pageId": "fujian",
-    "sectionKey": "where-it-is",
-    "label": "Where Fujian is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福建",
-        "pinyin": "Fújiàn",
-        "gloss": "Fujian"
-      }
+    "scope": "Administrative make-up.",
+    "text": "Daping is a township of Anxi county in southern Fujian, made up of seven villages, Daping, Pingzhou, Fumei, Shuangmei, Qianyang, Xianglun and Maoshan. It is one of the Anxi places whose name is tied to a bush other than Tie Guan Yin.",
+    "sourceIds": [
+      "wiki-daping-anxi-zh"
     ],
-    "rev": 1,
-    "scope": "Fujian as a province, its capital and the four tea areas that have their own pages",
-    "text": "Fujian is a coastal province in south-east China, facing Taiwan across the strait. Most of it is mountain and hill country, with short rivers running to the sea, and the provincial capital is Fuzhou. Tea grows in nearly every part of the province, and four areas stand out: the Wuyi Mountains in the north-west, Anxi in the south, Fuding on the north-east coast and Zhenghe in the north. Each has its own page.",
-    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fujian:why-diverse",
-    "pageId": "fujian",
-    "sectionKey": "why-diverse",
-    "label": "Why so many teas come from one province",
+    "claimId": "darjeeling:flushes",
+    "pageId": "darjeeling",
+    "sectionKey": "flushes",
+    "label": "Four flushes and the muscatel",
     "axis": "place",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fujian"
+        "darjeeling"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Why Fujian makes many distinct styles: climate and separated mountain pockets, as sellers explain it",
-    "text": "Fujian is warm and wet, with a subtropical monsoon climate, mist on the hills and mild winters. Its mountains and valleys cut the province into pockets with their own weather, and before modern roads the makers in each pocket worked on their own. Over centuries each area settled on its own plant varieties and its own way of making tea. That is the reason sellers give for Fujian making more distinct styles than any other Chinese province, and it is why Fujian on its own says little about what a tea is.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "fujian:word-tea",
-    "pageId": "fujian",
-    "sectionKey": "word-tea",
-    "label": "The word tea",
-    "axis": "terminology",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶",
-        "pinyin": "chá",
-        "gloss": "tea; the Mandarin word"
-      },
-      {
-        "original": "茶",
-        "pinyin": "tê",
-        "gloss": "tea; the southern Fujian pronunciation"
-      }
+    "scope": "The seasonal pluckings as usually described",
+    "text": "The year runs from March to November in four pluckings, called flushes. The first, after winter dormancy, is light, floral and a little astringent. The second, in May and June, follows attacks by a leafhopper and a small moth, and carries the muscatel note that Darjeeling is known for. Monsoon leaf grows fast, is milder in flavour and often goes into blends. The autumn flush echoes the second more quietly.",
+    "sourceIds": [
+      "wikipedia-darjeeling-tea"
     ],
-    "rev": 1,
-    "scope": "The southern Fujian origin of the English word tea",
-    "text": "The English word tea comes from the southern Fujian pronunciation of the Chinese word, close to te, which Dutch traders carried home from the coast around Xiamen. Languages that received tea by sea mostly say some form of tea, and those that received it overland say some form of cha. It is a small reason people link Fujian with the early overseas tea trade.",
-    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "fukuoka-prefecture:finishing",
-    "pageId": "fukuoka-prefecture",
-    "sectionKey": "finishing",
-    "label": "A warmer finishing fire",
+    "claimId": "darjeeling:history",
+    "pageId": "darjeeling",
+    "sectionKey": "history",
+    "label": "China bushes on a Himalayan slope",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fukuoka"
+        "darjeeling"
       ]
     },
-    "terms": [
-      {
-        "original": "火入れ",
-        "pinyin": "hiire",
-        "gloss": "the finishing fire"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Regional finishing style",
-    "text": "Japanese makers give finished leaf a last drying heat, called hiire, and regions differ in how far they take it. Around Kyoto it is kept moderate and discreet. Around Yame it is meant to be clearly noticed, adding a toasted, nutty, sweet note over the green of the leaf. It is a regional habit more than a rule, and each maker decides.",
+    "scope": "Founding of the gardens and the planting stock",
+    "text": "Archibald Campbell, an East India Company officer developing the district as a hill station, planted Chinese tea there in 1841. Both Chinese and Assam plants were tried, and the small-leaf Chinese kind took to the cool slopes while Assam tea wanted more warmth and rain. Commercial gardens followed in the 1850s, worked largely by Gorkha and Lepcha people who came from Nepal and Sikkim. Newer plantings mostly come from cuttings of a few selected bushes and less from seed.",
     "sourceIds": [
-      "global-tea-hut-2020-07-p29"
+      "wikipedia-darjeeling-tea"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "fukuoka-prefecture:shaded-teas",
-    "pageId": "fukuoka-prefecture",
-    "sectionKey": "shaded-teas",
-    "label": "A home of shaded tea",
+    "claimId": "darjeeling:season-why",
+    "pageId": "darjeeling",
+    "sectionKey": "season-why",
+    "label": "What the season changes in the leaf",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fukuoka"
+        "darjeeling"
       ]
     },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      },
-      {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Gyokuro and kabusecha in Fukuoka",
-    "text": "Yame is the largest home of gyokuro, the shaded leaf rolled into needles: more than 40 percent of Japan's comes from here, and Uji is the other great name for it. Fukuoka is also one of the two chief prefectures, with Mie, for kabusecha, which is shaded for a shorter time and less heavily. Both rest on the same idea: less light before picking keeps more of the sweet amino acids in the leaf and checks the catechins.",
+    "scope": "Six samples from two gardens in one study",
+    "text": "How different are the seasons chemically? A 2026 study profiled six samples of Darjeeling orthodox red tea from gardens at two heights, plucked in spring, the summer monsoon and autumn. The metabolite profiles separated clearly by season. Aspartic acid and proline, which are amino acids, the catechins behind much of tea's bite, and sugars such as sucrose and raffinose all rose and fell with the time of year. ",
     "sourceIds": [
-      "japan-green-tea-compounds-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-gyokuro"
+      "de-darjeeling-seasons-2026"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "fukuoka-prefecture:where-it-is",
-    "pageId": "fukuoka-prefecture",
+    "claimId": "darjeeling:where-it-is",
+    "pageId": "darjeeling",
     "sectionKey": "where-it-is",
-    "label": "Where Yame is",
+    "label": "Where Darjeeling is",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "fukuoka"
+        "darjeeling"
       ]
     },
-    "terms": [
-      {
-        "original": "八女茶",
-        "pinyin": "Yame-cha",
-        "gloss": "Yame tea"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Yame and Fukuoka",
-    "text": "Fukuoka is the northern prefecture of Kyushu, and its tea name is Yame, a city in the mountainous south of the prefecture. Yame tea is grown in the city and the land around it and is known throughout Japan. On a label the word Yame usually says more than the word Fukuoka.",
+    "scope": "Location, height, climate and protected name",
+    "text": "Darjeeling tea comes from the hill country of Darjeeling and Kalimpong in the north of West Bengal, on the Himalayan slopes between Nepal, Bhutan and Sikkim. The gardens lie between about 600 and 2,000 metres. Winters are cool and dry, the monsoon is heavy, cloud often hangs on the slopes and the steep ground drains fast. The name is a registered geographical indication, India's first, granted in 2004.",
     "sourceIds": [
-      "wikipedia-en-yame-2026"
+      "wikipedia-darjeeling-tea"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "gaba:brewing",
-    "pageId": "gaba",
-    "sectionKey": "brewing",
-    "label": "Brewing GABA oolong",
+    "claimId": "dark:ageing",
+    "pageId": "dark",
+    "sectionKey": "ageing",
+    "label": "Dark tea and age",
     "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
+      "type": "Dark"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dark tea in general",
+    "text": "Dark tea is made to be kept, and the trade values it more with age. Over years it turns darker and redder in the cup and grows mellower and sweeter. How fast it changes depends on how it is stored, and the trade does not agree on one way: some keep it cool and dry for a slow, clean change, others warmer and more humid for a faster, deeper one. When a tea counts as young or aged differs from style to style, so each style sets its own measure.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dark:brewing",
+    "pageId": "dark",
+    "sectionKey": "brewing",
+    "label": "Brewing dark tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark"
     },
     "terms": [],
     "rev": 2,
-    "scope": "GABA oolong process kit",
-    "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
+    "scope": "Dark tea in general",
+    "text": "Dark tea takes water at a full boil, because its mature, dense leaf gives up its flavour slowly, and a thick clay pot helps by holding the heat. Use about 5 to 7 grams to 100 ml. Rinse once or twice with boiling water and pour it off within a few seconds; it wakes the leaf and washes off dust and storage smell. Start with steeps of 10 to 20 seconds. Tight or old leaf can take a little longer on the first; once the leaf has loosened, pour faster, and lengthen again as it tires. A good dark tea gives ten to twenty infusions.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "gaba:common-impressions",
-    "pageId": "gaba",
+    "claimId": "dark:brewing-pressed",
+    "pageId": "dark",
+    "sectionKey": "brewing-pressed",
+    "label": "Breaking a pressed dark tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Dark tea in general",
+    "text": "From a brick, cake or basket, ease the leaf off with a pick along a natural crack between the layers, and lift it in flakes rather than snapping it. Crumbs release everything at once and cloud the cup.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dark:common-impressions",
+    "pageId": "dark",
     "sectionKey": "common-impressions",
     "label": "What people often notice",
-    "axis": "type",
+    "axis": "sensory_observation",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
+      "type": "Dark"
     },
     "terms": [],
     "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
+    "scope": "Dark tea in general",
+    "text": "A smooth, mellow cup with low bitterness and a deep red colour, often sweet and woody or earthy, sometimes with herbal or medicinal notes. A young dark tea can still smell of the pile or of storage; an aged one is usually redder, sweeter and thicker.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "gaba:definition",
-    "pageId": "gaba",
+    "claimId": "dark:definition",
+    "pageId": "dark",
     "sectionKey": "definition",
-    "label": "What GABA oolong is",
+    "label": "What dark tea is",
     "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
+      "type": "Dark"
     },
     "terms": [
       {
-        "original": "佳葉龍茶",
-        "pinyin": "jiāyèlóng chá",
-        "gloss": "Jiayelong tea"
-      },
-      {
-        "original": "γ-氨基丁酸",
-        "pinyin": "γ ānjī dīngsuān",
-        "gloss": "gamma-aminobutyric acid"
+        "original": "黑茶",
+        "pinyin": "hēi chá",
+        "gloss": "dark tea"
       }
     ],
     "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
+    "scope": "Dark tea in general",
+    "text": "Dark tea is Chinese tea whose leaf, after it is heated and rolled, is left to change in warmth and moisture, where microbes and the leaf’s own chemistry slowly darken and mellow it. Because that change comes after the leaf is made, the trade calls it post-fermented. In Chinese it is hei cha, “black tea”, which is not the English black tea; that tea is red tea, hong cha, in Chinese.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "gaba:history",
-    "pageId": "gaba",
+    "claimId": "dark:history",
+    "pageId": "dark",
     "sectionKey": "history",
-    "label": "How GABA tea began",
-    "axis": "type",
+    "label": "How the trade grew",
+    "axis": "process",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
+      "type": "Dark"
     },
     "terms": [],
     "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
+    "scope": "Dark tea in general",
+    "text": "The first records of dark tea by name are from the Ming dynasty, in Hunan around Anhua and in Sichuan, and in the late Ming it became a state-managed tea sent to the north-west in exchange for horses. In the Qing dynasty merchants carried the craft to more regions and more shapes, and some styles were made for new markets: Guangxi’s Liu Bao, for one, went to the tin mines of Southeast Asia. In the twentieth century state factories took over much of the making and settled the brick shapes that are sold today.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "gaba:making",
-    "pageId": "gaba",
+    "claimId": "dark:making",
+    "pageId": "dark",
     "sectionKey": "making",
-    "label": "How GABA oolong is made",
+    "label": "How dark tea is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark"
+    },
+    "terms": [
+      {
+        "original": "渥堆",
+        "pinyin": "wò duī",
+        "gloss": "piling"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dark tea in general",
+    "text": "Most dark tea shares four steps, each with a reason. The leaf is heated first, the kill-green, to stop its own enzymes from browning it; coarse leaf is often sprinkled with a little water so it heats evenly. It is rolled gently, because the large, mature leaf used for dark tea is tough and breaks if it is worked hard. It is then piled, and in the pile warmth, moisture and microbes do the darkening and mellowing, so the heap is turned to keep its heat in range. Finally it is dried, which stops the change and makes the tea stable enough to keep. Many styles then steam the leaf and press it, or pack it into baskets, and let it age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dark:why",
+    "pageId": "dark",
+    "sectionKey": "why",
+    "label": "Why it was made",
     "axis": "type",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
+      "type": "Dark"
+    },
+    "terms": [
+      {
+        "original": "边销茶",
+        "pinyin": "biān xiāo chá",
+        "gloss": "border tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dark tea in general",
+    "text": "Dark tea was made for people who lived far from where tea grows: Tibet, Mongolia, China’s north-west and, later, Central Asia and Russia. The trade called it border tea. The tea had to survive months on the road, so it was pressed into bricks, cakes and logs, or packed tight in baskets. A dense, even shape is easier to carry, stack and strap to a pack animal, and it keeps better than loose leaf. Some dark tea is still sold loose.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:cliff-tea",
+    "pageId": "dayao-mountain",
+    "sectionKey": "cliff-tea",
+    "label": "The cliff tea that isn’t tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
       ]
     },
     "terms": [
       {
-        "original": "厭氧",
-        "pinyin": "yànyǎng",
-        "gloss": "without oxygen"
+        "original": "石崖茶",
+        "pinyin": "shí yá chá",
+        "gloss": "stone cliff tea"
+      },
+      {
+        "original": "亮叶杨桐",
+        "pinyin": "liàng yè yángtóng",
+        "gloss": "Adinandra nitida"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The other famous leaf here is shiya cha, stone cliff tea. It grows on rock faces so steep that, the story goes, monkeys were once trained to pick it. It is thick, pale green and sweet.\n\nIt isn’t tea, though. The bush is Adinandra nitida, from a different plant family, and it has almost no caffeine.",
+    "sourceIds": [
+      "adinandra-nitida-2024",
+      "sina-shiya-tea-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:coin-story",
+    "pageId": "dayao-mountain",
+    "sectionKey": "coin-story",
+    "label": "Chewing the money",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白牛茶",
+        "pinyin": "báiniú chá",
+        "gloss": "White Ox tea"
+      },
+      {
+        "original": "郭小未",
+        "pinyin": "guō xiǎowèi",
+        "gloss": "Guo Xiaowei"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man in the hamlet of Bainiu, White Ox, likes to greet visitors with a trick. He takes a copper coin, lets everyone look at it, wraps it in fresh tea leaves and puts it in his mouth. He chews for a while. Then he spits it out, and the coin is in pieces.\n\nHis name is Guo Xiaowei. He was in primary school in 1985 when experts from the tea institute in Guilin came to look at the old trees, and he saw one of them do it. He never forgot.\n\nLater he went off to Yunnan to learn to make tea, and came to think the leaf at home was better. Nobody could buy it, because no road went there. In 2011 he came home anyway, put in all his savings and borrowed the rest. The road was surfaced in 2018. By 2020 he was making about five tonnes a year, and the fourteen families of Bainiu had a use for their trees.\n\nThe local newspaper that watched the coin break didn’t say why it does.",
+    "sourceIds": [
+      "laibin-daily-bainiu-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:tiger-trap-story",
+    "pageId": "dayao-mountain",
+    "sectionKey": "tiger-trap-story",
+    "label": "A hundred and eight days",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王同惠",
+        "pinyin": "wáng tónghuì",
+        "gloss": "Wang Tonghui"
+      },
+      {
+        "original": "费孝通",
+        "pinyin": "fèi xiàotōng",
+        "gloss": "Fei Xiaotong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the autumn of 1935 two young scholars from Beijing walked up into Dayao Mountain. Fei Xiaotong was twenty five. Wang Tonghui was twenty four. They had come to live with the Yao and write down how they lived, and they had married in August so that they could travel together.\n\nThey stayed with one branch of the Yao, and then another. In December they set out for the next, the Tea Mountain Yao. The guide got too far ahead, it grew dark and they took a wrong turn. In a bamboo wood Fei saw something like a doorway. He stepped in, and logs and stones came down on him. It was a tiger trap.\n\nWang dragged the stones off him, got him clear and went for help. She didn’t come back.\n\nIn the morning he crawled until he found a cow, and waited beside it, because someone would come looking for it. Someone did. Every man in the village over sixteen went out to search. On the seventh day they found Wang in a mountain stream, under a cliff. They had been married a hundred and eight days.\n\nEight villagers carried the two of them down off the mountain. He put up a stone for her in Wuzhou, and had it carved there that he had dreamed she was in the water. Then he sat down with the notes they had made together and turned them into a book. He became one of China’s best known students of village life, and more than forty years later he went back to this mountain.",
+    "sourceIds": [
+      "peoples-digest-fei-xiaotong-2012"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dayao-mountain:where-it-is",
+    "pageId": "dayao-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Where Dayao Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "dayao",
+        "jinxiu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大瑶山",
+        "pinyin": "dà yáo shān",
+        "gloss": "Great Yao Mountain"
+      },
+      {
+        "original": "金秀",
+        "pinyin": "jīnxiù",
+        "gloss": "Jinxiu"
+      },
+      {
+        "original": "茶山瑶",
+        "pinyin": "cháshān yáo",
+        "gloss": "the Tea Mountain Yao"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Dayao means Great Yao. It is a block of steep forest in the middle of Guangxi, in Jinxiu county, with peaks near 2,000 metres, and the Yao have lived up there for centuries. There are five branches of them on the one mountain, each with its own clothes and customs. One is called the Tea Mountain Yao.\n\nTea grows wild in the ravines and is made into green tea and, more and more, red.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:ageing",
+    "pageId": "dian-hong",
+    "sectionKey": "ageing",
+    "label": "Keeping Dian Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong changes in storage, but the trade treats it as best in its first one to three years. It is kept for freshness rather than for age.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:brewing",
+    "pageId": "dian-hong",
+    "sectionKey": "brewing",
+    "label": "Brewing Dian Hong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Use about 5 grams to 100 ml in a white porcelain gaiwan, with water around 85 to 95°C. Golden-bud Dian Hong likes the cooler end, as delicate bud teas do. A quick rinse is optional. Keep the first several steeps almost in and out, then add 5 to 10 seconds each round. Good Yunnan red gives eight to ten infusions or more. If a cup turns harsh, pour faster before you lower the heat.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:common-impressions",
+    "pageId": "dian-hong",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "A full, sweet cup, often described as malty, with chocolate or cocoa and honey notes and sometimes something floral. The liquor runs golden to bright red, and a good grade has little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:definition",
+    "pageId": "dian-hong",
+    "sectionKey": "definition",
+    "label": "What Dian Hong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "滇红",
+        "pinyin": "diān hóng",
+        "gloss": "Yunnan red"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong is red tea from Yunnan, made from the province’s large-leaf tea trees. Its home is Fengqing County in Lincang, in the south-west of the province, and it is also made in other parts of Lincang and in Menghai, Pu’er, Baoshan and Dehong. Golden buds through the dry leaf are the mark of the style.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:definition-tcm",
+    "pageId": "dian-hong",
+    "sectionKey": "definition-tcm",
+    "label": "Yang to pu'er's yin",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yang to pu'er's yin",
+    "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+    "sourceIds": [
+      "global-tea-hut-2017-02-p3"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:history",
+    "pageId": "dian-hong",
+    "sectionKey": "history",
+    "label": "The tea that was meant to buy guns",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冯绍裘",
+        "pinyin": "féng shàoqiú",
+        "gloss": "Feng Shaoqiu"
+      },
+      {
+        "original": "云红",
+        "pinyin": "yún hóng",
+        "gloss": "Yun Hong, cloud red"
       }
     ],
     "rev": 2,
-    "scope": "GABA oolong process kit",
-    "text": "The fresh leaf is kept for some hours without oxygen, in a sealed chamber or drum filled with nitrogen or emptied to a vacuum. Without oxygen the leaf turns its glutamic acid into GABA and cannot break it down again, so it builds up. The leaf is then made in the usual way for its type; for oolong that means withering and tossing, fixing, rolling, drying and sometimes a roast. Taiwan's oolong method alternates rounds without oxygen and rounds in air, rather than one long spell.",
-    "sourceIds": [],
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
+    "sourceIds": [
+      "paper-dian-hong-war-2020"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "gaba:threshold",
-    "pageId": "gaba",
-    "sectionKey": "threshold",
-    "label": "The 150 milligram line",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "The figure most often given for calling a tea GABA tea is at least 150 mg of GABA in every 100 grams of dry tea. It is repeated widely for Japan and Taiwan, though no standard document behind it is quoted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:history-history",
-    "pageId": "gedeng-and-mangzhi",
+    "claimId": "dian-hong:history-history",
+    "pageId": "dian-hong",
     "sectionKey": "history-history",
-    "label": "The market at Niuguntang",
-    "axis": "place",
+    "label": "The first batch to London",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "gedeng and mangzhi"
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
       ]
     },
-    "terms": [
-      {
-        "original": "牛滚塘",
-        "pinyin": "Niúgǔntáng",
-        "gloss": "buffalo wallow pond, an old market village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Trade history of Mangzhi and its neighbours",
-    "text": "In the Qing tea years, four market streets grew up on these mountains: Yibang, Mangong, Manzhuan and Niuguntang. Niuguntang, the buffalo wallow, was Mangzhi's, and horse caravans carried tea back and forth between it and the others. When the older mountains declined in the nineteenth century, Yiwu took over their trade. In 1912 the Yiwu area made more tea than Yibang, Mansa, Manzhuan and Gedeng put together.",
+    "terms": [],
+    "rev": 3,
+    "scope": "The first batch to London",
+    "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "global-tea-hut-2021-06-p31"
+      "global-tea-hut-2017-08-p21",
+      "zhwiki-dianhong"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "gedeng-and-mangzhi:mountain-taste-why",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "mountain-taste-why",
-    "label": "Can you taste a mountain",
-    "axis": "place",
+    "claimId": "dian-hong:large-leaf",
+    "pageId": "dian-hong",
+    "sectionKey": "large-leaf",
+    "label": "Why the large leaf matters",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金毫",
+        "pinyin": "jīn háo",
+        "gloss": "golden buds"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:making",
+    "pageId": "dian-hong",
+    "sectionKey": "making",
+    "label": "How Dian Hong is made",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "金芽",
+        "pinyin": "jīn yá",
+        "gloss": "golden bud"
+      }
+    ],
+    "rev": 1,
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Dian Hong follows the steps of every red tea: the leaf is withered, then rolled to break its cells so oxidation can begin, then left to oxidise until it turns from green to reddish brown, and then dried with heat, which fixes it and keeps the leaf golden. It is then sorted into grades. There are two broad kinds: gongfu, whole or strip leaf, and broken. The gongfu grades use one bud with one to three leaves, and teas of buds alone, sold as golden bud or golden needle, sit at the top. A grade name says nothing about where the leaf grew or how old the trees were.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dian-hong:making-why",
+    "pageId": "dian-hong",
+    "sectionKey": "making-why",
+    "label": "What the leaf does while it is made",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "gedeng and mangzhi"
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "A study of Pu'er City mountains, not these two",
-    "text": "The trade has a saying, one mountain, one flavour. A 2024 study tested it on raw pu'er from 26 tea mountains in Pu'er City, north of these two, with all the leaf made the same way so that only place and plant could speak. It measured 225 aroma compounds. The mountains did differ, and the county a tea came from explained its aroma type far better than its altitude did. Yet location in every form, county, altitude, latitude and longitude together, accounted for only about 37% of the differences in aroma, and the authors found the variation smaller than the saying implies. So a mountain leaves a mark on the leaf, but a lighter one than its name suggests.",
+    "scope": "What the leaf does while it is made",
+    "text": "A 2024 study in Food Chemistry: X followed a large-leaf black tea, the assamica cultivar Yunkang 10, through withering and fermentation. Fragrant compounds such as linalool oxides, geraniol and methyl salicylate rose, giving rose and honey notes, while 80 grassy-smelling volatiles fell and 24 new compounds appeared. Catechins decreased, and theaflavins rose at first and then declined. The red leaf is a different chemistry from the green one it started as.",
     "sourceIds": [
-      "puer-mountain-aroma-2024"
+      "black-tea-assamica-processing-metabolomics-2024"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "gedeng-and-mangzhi:tea-king-tree",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "tea-king-tree",
-    "label": "The king trees of Gedeng",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "dian-hong:old-tree-and-sun-dried",
+    "pageId": "dian-hong",
+    "sectionKey": "old-tree-and-sun-dried",
+    "label": "Old-tree and sun-dried red",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "gedeng and mangzhi"
+        "yunnan"
+      ],
+      "type": "Red",
+      "name_any": [
+        "dian",
+        "dianhong"
       ]
     },
     "terms": [
       {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
+        "original": "古树",
+        "pinyin": "gǔ shù",
+        "gloss": "old trees"
       },
       {
-        "original": "阮福",
-        "pinyin": "Ruǎn Fú",
-        "gloss": "Ruan Fu, Qing writer on Pu'er tea"
+        "original": "晒红",
+        "pinyin": "shài hóng",
+        "gloss": "sun-dried red"
       }
     ],
     "rev": 1,
-    "scope": "The Qing record of the Gedeng tea trees",
-    "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19"
-    ],
+    "scope": "All red tea; Dian Hong where the origin is Yunnan",
+    "text": "Two newer branches sell under the Yunnan red name. Old-tree red is made from old tea trees; it is priced higher, and there is no agreed definition or standard for it. Sun-dried red is red tea whose last drying is done in the strong spring sun of the mountains rather than over heat, a choice of process and not a separate kind of tea. The trade does not agree whether either should be called Dian Hong.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "gedeng-and-mangzhi:the-tea",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "the-tea",
-    "label": "The trees and the tea",
-    "axis": "place",
+    "claimId": "dong-ding:after-quake",
+    "pageId": "dong-ding",
+    "sectionKey": "after-quake",
+    "label": "A honeyed offshoot",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
+      "type": "Oolong",
       "origin_includes": [
-        "gedeng and mangzhi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Trees and reputation of both mountains",
-    "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37",
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gedeng-and-mangzhi:where-it-is",
-    "pageId": "gedeng-and-mangzhi",
-    "sectionKey": "where-it-is",
-    "label": "Two neighbours",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "gedeng and mangzhi"
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
       ]
     },
     "terms": [
       {
-        "original": "革登",
-        "pinyin": "Gédēng",
-        "gloss": "Gedeng"
-      },
-      {
-        "original": "莽枝",
-        "pinyin": "Mǎngzhī",
-        "gloss": "Mangzhi"
+        "original": "贵妃茶",
+        "pinyin": "guifei cha",
+        "gloss": "consort tea"
       }
     ],
     "rev": 1,
-    "scope": "Both mountains, location and names",
-    "text": "Gedeng and Mangzhi are two of the old Six Great Tea Mountains, side by side in Xiangming township of Mengla County, with Yibang and Manzhuan next to them. They are separate mountains with a shared history. Legend names each for something Zhuge Liang left behind on his journey, a leather stirrup at Gedeng and a copper cauldron at Mangzhi.",
+    "scope": "Guifei style",
+    "text": "After the 1999 earthquake and a 2001 typhoon battered Lugu, growers let leafhoppers bite the summer leaf and worked it with Dong Ding methods, giving a style with lychee and honey scents called Guifei, or consort, tea. It gave a new use to summer leaf, which had been slipping out of the market as a cheap grade.",
     "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p9"
+      "wikipedia-zh-dongding"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "genmaicha:definition",
-    "pageId": "genmaicha",
+    "claimId": "dong-ding:competition-history",
+    "pageId": "dong-ding",
+    "sectionKey": "competition-history",
+    "label": "The contest that set the taste",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
+    },
+    "terms": [
+      {
+        "original": "红水",
+        "pinyin": "hongshui",
+        "gloss": "red water"
+      }
+    ],
+    "rev": 1,
+    "scope": "competitions and changing style",
+    "text": "Lugu's farmers' cooperative ran its first tea competition in 1976, and by 1986 it drew more than 3,000 entries. The first judge, Wu Zhenduo, gave top place to a tea that joined the flower scent of light Baozhong with the fuller body of Tieguanyin. One account traces the island's swing toward lighter, greener oolong to that choice. Traditional makers kept the darker style, and many dislike calling it red water, a phrase they used for a roast gone wrong.",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "global-tea-hut-2022-12-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dong-ding:definition",
+    "pageId": "dong-ding",
     "sectionKey": "definition",
-    "label": "What genmaicha is",
+    "label": "A hill's oolong",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
+      "type": "Oolong",
       "origin_includes": [
-        "japan"
+        "taiwan"
       ],
       "name_any": [
-        "genmaicha"
+        "dongding",
+        "ding"
       ]
     },
     "terms": [
       {
-        "original": "玄米茶",
-        "pinyin": "genmaicha",
-        "gloss": "brown rice tea"
+        "original": "冻顶乌龙",
+        "pinyin": "Dongding wulong",
+        "gloss": "Dong Ding oolong"
       },
       {
-        "original": "抹茶入り玄米茶",
-        "pinyin": "matcha iri genmaicha",
-        "gloss": "genmaicha with matcha added"
+        "original": "青心乌龙",
+        "pinyin": "qingxin wulong",
+        "gloss": "Green Heart oolong"
       }
     ],
     "rev": 1,
-    "scope": "definition and blend",
-    "text": "Genmaicha, brown rice tea, is Japanese green tea blended with roasted rice. The tea is usually bancha or sencha. Some grains burst in the pan like popcorn, which gives the white flecks among the dark leaf. A version with matcha added comes out greener and stronger. The rice brings a warm, toasted, nutty side to the grassy one, so the cup sits between a tea and a roasted grain drink.",
+    "scope": "identity and bushes",
+    "text": "Dong Ding is the rolled oolong of Lugu in Nantou, named for a hill above the Qilin pond. Green Heart oolong is its classic bush, though Wuyi stock, Four Seasons Spring and TTES 12 and 13 are also used. The finished leaf is kneaded into tight, partly rounded pellets and then dried and roasted. The older style was let oxidise past flowers toward ripe fruit, and the roast added an aroma of its own.",
     "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-genmaicha-en"
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "genmaicha:history",
-    "pageId": "genmaicha",
-    "sectionKey": "history",
-    "label": "Rice that stretched the tea",
+    "claimId": "dong-ding:name",
+    "pageId": "dong-ding",
+    "sectionKey": "name",
+    "label": "Frozen peak, or just the top",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Green",
+      "type": "Oolong",
       "origin_includes": [
-        "japan"
+        "taiwan"
       ],
       "name_any": [
-        "genmaicha"
+        "dongding",
+        "ding"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "崠顶",
+        "pinyin": "dongding",
+        "gloss": "mountain summit, older spelling"
+      },
+      {
+        "original": "冻脚",
+        "pinyin": "dongjiao",
+        "gloss": "frozen feet"
+      }
+    ],
     "rev": 1,
-    "scope": "why it spread; origin legends",
-    "text": "Rice was cheaper than leaf, so the blend made tea go further, and for a long time genmaicha was the tea of people without much money. An old nickname for it is people's tea. Today it is drunk all over Japan. Who first mixed the two is told in more than one way, and none of the stories is proven.",
+    "scope": "the place name and its early spelling",
+    "text": "The characters read as frozen top, which has given rise to the tale that early settlers climbed it barefoot on stiffened toes. A county survey of the Guangxu years spells it differently, with a character from Hakka speech for a mountain summit. An 1878 family inheritance paper uses that older spelling too, and lists old Dong Ding tea bushes among the property.",
     "sourceIds": [
-      "wikipedia-genmaicha-en"
+      "global-tea-hut-2022-12-p23",
+      "wikipedia-zh-dongding"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "genmaicha:notice",
-    "pageId": "genmaicha",
+    "claimId": "dong-ding:notice",
+    "pageId": "dong-ding",
     "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "genmaicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice a smell of toasted rice and popcorn over fresh green leaf, a mild, nutty, slightly sweet cup with little astringency, and a pale yellow to light green liquor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "genmaicha:rice-why",
-    "pageId": "genmaicha",
-    "sectionKey": "rice-why",
-    "label": "Where the toast smell comes from",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "genmaicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "rice aroma from a study of rice-only tea",
-    "text": "The toasted smell belongs to the rice. Heat joins its sugars and amino acids in browning reactions, the same family that works on crust and coffee. A 2023 study of roasted rice tea, made from rice alone, found 67 volatile compounds in all. Furans gave sweet notes, 13 different pyrazines gave roasted and nutty ones, and aldehydes something greener and more floral. How much bran was left on the grain changed the mix: rice with a light 2 percent polish kept the most aroma compounds. So the choice and roast of the rice shape a genmaicha as much as the leaf does.",
-    "sourceIds": [
-      "brown-rice-tea-milling-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:coating",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "coating",
-    "label": "The coating",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "making",
-    "text": "Finished oolong is coated with a fine powder of ginseng and licorice root, which clings to the rolled leaf. Licorice is sweet in its own right, so part of what people take for ginseng is not ginseng at all. Recipes differ: the root is often American ginseng, some makers use an extract, and no shared rule fixes the proportions.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:definition",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "definition",
-    "label": "What ginseng oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "人参乌龙",
-        "pinyin": "ren shen wu long",
-        "gloss": "ginseng oolong"
-      },
-      {
-        "original": "兰贵人",
-        "pinyin": "lan gui ren",
-        "gloss": "a trade name for it"
-      }
-    ],
-    "rev": 1,
-    "scope": "the style",
-    "text": "Ginseng oolong is a ball rolled oolong wearing a coating. The pellets look dusty and hard, more like small stones than leaf, and the cup has a strong sweetness that sits in the throat in a way plain oolong does not. In Chinese it often goes by the name Lan Gui Ren. It is a flavoured tea, so its taste says little about the leaf underneath.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:ginseng-name",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "ginseng-name",
-    "label": "Which ginseng",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the word ginseng in trade",
-    "text": "Ginseng is one word for several plants. Asian ginseng and American ginseng are close relatives, while the one called Siberian ginseng belongs to another genus altogether. A 2016 study of material traded as ginseng warns that the shared name makes it easy for one to be swapped for another. On a ginseng oolong, the word alone does not say which was used.",
-    "sourceIds": [
-      "sandasi-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ginseng-oolong:sweetness-why",
-    "pageId": "ginseng-oolong",
-    "sectionKey": "sweetness-why",
-    "label": "Why the sweetness lasts",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "ginseng",
-        "renshen",
-        "languiren"
-      ],
-      "origin_includes": [
-        "taiwan",
-        "fujian",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "four commercial samples only",
-    "text": "The long sweetness may not come from ginseng. In 2018 chemists took ginseng oolong apart to find its sweet compounds. What they found were abrusosides, sweet saponins known from the leaves of Abrus precatorius, a climbing vine and no relation of ginseng, along with six new relatives of them. They then compared four teas bought on the market with the vine's own leaves and found the same family of compounds. The original ginsenosides, the saponins that mark true ginseng, were not detected in their extract. The authors suggest the abrusosides stand in for them as the source of the sweet taste. Four teas are not every ginseng oolong, but in those the name and the sweetness came from different plants.",
-    "sourceIds": [
-      "stavrianidi-2018"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "goko:definition",
-    "pageId": "goko",
-    "sectionKey": "definition",
-    "label": "What Goko is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "goko"
-    },
-    "terms": [
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin and use",
-    "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "goko:landrace",
-    "pageId": "goko",
-    "sectionKey": "landrace",
-    "label": "Out of the seed gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "goko"
-    },
-    "terms": [
-      {
-        "original": "在来",
-        "pinyin": "zairai",
-        "gloss": "native, long established; tea grown from seed"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the Uji selections were made",
-    "text": "Before there were cultivars, Uji tea was zairai, grown from seed. Tea rarely sets seed with its own pollen, so every seedling is a new mixture and a single garden was made of many slightly different bushes. A bush whose shaded leaf stood out could only be kept by taking cuttings, which copy it exactly. Goko is one of those chosen bushes, and its parents are unknown.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "goko:notice",
-    "pageId": "goko",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "goko"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common tasting notes for shaded Goko",
-    "text": "In shaded Goko people often notice a distinct perfume of its own, a thick, rounded, sometimes milky body, deep savoury sweetness and little astringency.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:chemistry-why",
-    "pageId": "golden-flower",
-    "sectionKey": "chemistry-why",
-    "label": "Why it changes the tea",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "菌花香",
-        "pinyin": "jūn huā xiāng",
-        "gloss": "fungal flower aroma"
-      },
-      {
-        "original": "茶多酚",
-        "pinyin": "chá duōfēn",
-        "gloss": "tea polyphenols"
-      }
-    ],
-    "rev": 1,
-    "scope": "Studies of Fu brick, not other flowered teas",
-    "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
-    "sourceIds": [
-      "hu-2024",
-      "ma-2026",
-      "yan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:definition",
-    "pageId": "golden-flower",
-    "sectionKey": "definition",
-    "label": "What golden flowers are",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "金花",
-        "pinyin": "jīn huā",
-        "gloss": "golden flower"
-      },
-      {
-        "original": "茯砖",
-        "pinyin": "fú zhuān",
-        "gloss": "Fu brick"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the specks are and which teas carry them",
-    "text": "Golden flowers are the tiny yellow specks that grow inside some dark teas, above all Fu brick. They are a fungus, and the yellow is the colour of its small round fruiting bodies. In Hunan brick tea the growth is wanted and raised on purpose, and a brick without it is thought the lesser one. It turns up now and then in Liu Bao, some Liu Bao and Liu An are now made to encourage it, and it is very rare on pu'er.",
-    "sourceIds": [
-      "ge-2016",
-      "global-tea-hut-2015-12-p11"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:flowering",
-    "pageId": "golden-flower",
-    "sectionKey": "flowering",
-    "label": "How the flowering is raised",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "发花",
-        "pinyin": "fā huā",
-        "gloss": "raising the flowers"
-      }
-    ],
-    "rev": 1,
-    "scope": "Conditions for flowering",
-    "text": "Flowering is a stage of its own, after the tea is piled and pressed and before it is dried. The bricks stay in a warm, damp room for some weeks while the fungus grows through them. One study of Jingyang Fu brick followed 28 days of it. The yellow bodies are the fungus in its sexual stage. In the laboratory it makes them on a medium with little salt, while a very salty one stops them and leaves only the other, asexual spores.",
-    "sourceIds": [
-      "ge-2016",
-      "yan-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:fungus-name",
-    "pageId": "golden-flower",
-    "sectionKey": "fungus-name",
-    "label": "The name of the fungus",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "golden-flower"
-    },
-    "terms": [
-      {
-        "original": "冠突散囊菌",
-        "pinyin": "guāntū sǎnnáng jūn",
-        "gloss": "the golden flower fungus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taxonomy and strain variety",
-    "text": "The fungus goes by two names. Older writing calls it Eurotium cristatum, because fungi used to carry a separate name for their sexual form. That rule has gone, Eurotium has been folded into Aspergillus, and the accepted name is now Aspergillus cristatus. It is not the same everywhere. A 2024 study of 70 strains from dark teas in six provinces sorted them by their form into four groups, DNA from a sample of them agreed, and strains differed clearly in how strongly their enzymes work.",
-    "sourceIds": [
-      "chen-2017",
-      "hu-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "golden-flower:notice",
-    "pageId": "golden-flower",
-    "sectionKey": "notice",
-    "label": "What people often notice",
+    "label": "What to notice",
     "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "golden-flower"
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan"
+      ],
+      "name_any": [
+        "dongding",
+        "ding"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions, not a promise for any lot",
-    "text": "In teas with golden flowers, people often notice a note of dried mushroom and herbs, a sweeter and rounder cup, and the yellow specks themselves where a brick is broken open.",
+    "scope": "recognition",
+    "text": "Look for tight dark green pellets with an oily shine, leaf and young stem joined when they open, a liquor anywhere from golden to orange, and a roast that lingers in the throat. Light and traditional versions share the name.",
     "sourceIds": [
-      "global-tea-hut-2015-12-p11",
-      "yan-2026"
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-dongding"
     ],
     "reviewState": "approved"
   }

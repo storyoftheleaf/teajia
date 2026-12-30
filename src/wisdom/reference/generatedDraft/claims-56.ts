@@ -5,520 +5,79 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "tieguanyin:brewing",
-    "pageId": "tieguanyin",
-    "sectionKey": "brewing",
-    "label": "Brewing Tieguanyin",
-    "axis": "type",
+    "claimId": "phoenix-mountain:wudong-and-villages",
+    "pageId": "phoenix-mountain",
+    "sectionKey": "wudong-and-villages",
+    "label": "Wudong and the other gardens",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Tieguanyin is usually brewed gongfu style with water at or near the boil, about 95 to 100°C; the light green style is often taken a little cooler, about 85 to 95°C. Use about 4 to 8 grams of leaf in a 100 to 150 ml gaiwan or pot, about a third full. A quick rinse, poured off at once, is common. Steeps start short, about 10 to 30 seconds, and grow a few seconds longer each round, and a good Tieguanyin gives about six to eight. In a larger pot, use about 2.5 to 5 grams for 240 to 350 ml and steep two to three minutes.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Use about 7 grams in a 110 to 120 ml gaiwan. Tieguanyin takes water at or near the boil, 95 to 100°C, because the tight balls need the heat to open. Rinse quickly and pour it off to wake the leaf. Start with 10 to 20 seconds and add 5 to 10 seconds each round. A good Tieguanyin still has aroma in its seventh. Drain the gaiwan completely each time, or the leaf keeps stewing and the next cup turns bitter. An aged Tieguanyin takes a full boil, in a clay pot that holds the heat.",
-        "approvedAt": "2026-11-29",
-        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:common-impressions",
-    "pageId": "tieguanyin",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "In the light style: orchid and other flowers, a fresh, clean cup and a sweet aftertaste. In the roasted style: toast and charcoal, caramel or honey, stone or dried fruit, nuts, and a liquor that runs from gold to amber.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "In the light style: orchid and other flowers, a fresh, clean cup and a sweet aftertaste. In the roasted style: toast and charcoal, caramel or honey, stone or dried fruit, nuts, and a liquor that runs from gold to amber.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:definition",
-    "pageId": "tieguanyin",
-    "sectionKey": "definition",
-    "label": "What Tieguanyin is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
+        "phoenix mountain"
       ]
     },
     "terms": [
       {
-        "original": "铁观音",
-        "pinyin": "tiě guānyīn",
-        "gloss": "iron Guanyin"
+        "original": "乌岽",
+        "pinyin": "Wūdōng",
+        "gloss": "Wudong"
       },
       {
-        "original": "安溪",
-        "pinyin": "ānxī",
-        "gloss": "Anxi"
+        "original": "大庵",
+        "pinyin": "Dà'ān",
+        "gloss": "Da'an"
       },
       {
-        "original": "西坪",
-        "pinyin": "xīpíng",
-        "gloss": "Xiping"
+        "original": "石古坪",
+        "pinyin": "Shígǔpíng",
+        "gloss": "Shiguping"
       }
     ],
     "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Tieguanyin is the name of a tea cultivar and of the oolong made from it. The tea comes from Anxi County in southern Fujian, where the name is protected as Anxi Tieguanyin, and the trade names Xiping township in Anxi as the place it began; Gande is another of the best-known Anxi townships. The name joins iron and Guanyin, the bodhisattva of mercy. The finished leaf is usually rolled into tight balls that open slowly in the cup. Outside Anxi, in Taiwan above all, the name can mean a way of making the tea rather than the plant.",
+    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
+    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Tieguanyin is the name of a tea cultivar and of the oolong made from it. The tea comes from Anxi County in southern Fujian, where the name is protected as Anxi Tieguanyin, and the trade names Xiping township in Anxi as the place it began; Gande is another of the best-known Anxi townships. The name joins iron and Guanyin, the bodhisattva of mercy. The finished leaf is usually rolled into tight balls that open slowly in the cup. Outside Anxi, in Taiwan above all, the name can mean a way of making the tea rather than the plant.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
+        "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tieguanyin:grades",
-    "pageId": "tieguanyin",
-    "sectionKey": "grades",
-    "label": "Grades",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "特级",
-        "pinyin": "tèjí",
-        "gloss": "special grade"
-      },
-      {
-        "original": "一级",
-        "pinyin": "yījí",
-        "gloss": "first grade"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Anxi Tieguanyin has a national standard, GB 19598, first in force in 2005 and since replaced by a 2025 version. Brands print grade words such as tèjí, special grade, and yījí, first grade, in their names and listings.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Anxi Tieguanyin has a national standard, GB 19598, first in force in 2005 and since replaced by a 2025 version. Brands print grade words such as tèjí, special grade, and yījí, first grade, in their names and listings.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:guanyin-rhyme",
-    "pageId": "tieguanyin",
-    "sectionKey": "guanyin-rhyme",
-    "label": "Guanyin rhyme",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "guānyīn yùn",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "The quality the trade prizes in good Tieguanyin is called Guanyin rhyme, guanyin yun. It is a tasting word for the whole effect: an orchid or floral fragrance, a thick, sweet taste, and an aftertaste and throat feeling that lingers. Good Tieguanyin is said to stay fragrant after seven infusions, a trade saying rather than a tested limit.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "The quality the trade prizes in good Tieguanyin is called Guanyin rhyme, guanyin yun. It is a tasting word for the whole effect: an orchid or floral fragrance, a thick, sweet taste, and an aftertaste and throat feeling that lingers. Good Tieguanyin is said to stay fragrant after seven infusions, a trade saying rather than a tested limit.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:history",
-    "pageId": "tieguanyin",
-    "sectionKey": "history",
-    "label": "How Tieguanyin began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:making",
-    "pageId": "tieguanyin",
-    "sectionKey": "making",
-    "label": "How Tieguanyin is made",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "绿叶红镶边",
-        "pinyin": "lǜyè hóng xiāngbiān",
-        "gloss": "green leaf, red rim"
-      },
-      {
-        "original": "包揉",
-        "pinyin": "bāo róu",
-        "gloss": "cloth-wrap rolling"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "The leaf is picked when the shoot has opened, withered in the late-afternoon sun, cooled, then shaken and rested in rounds. Shaking bruises the leaf edges so they turn red while the middle stays green, the green leaf with a red rim. The leaf is fixed in a hot pan or drum and rolled. To make the balls, it is wrapped in cloth, rolled and pressed, dried a little, and wrapped again, several times over, each round tightening it. It is finished with a slow drying at low heat.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "The leaf is picked when the shoot has opened, withered in the late-afternoon sun, cooled, then shaken and rested in rounds. Shaking bruises the leaf edges so they turn red while the middle stays green, the green leaf with a red rim. The leaf is fixed in a hot pan or drum and rolled. To make the balls, it is wrapped in cloth, rolled and pressed, dried a little, and wrapped again, several times over, each round tightening it. It is finished with a slow drying at low heat.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:notice-aged",
-    "pageId": "tieguanyin",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "A smoother, rounder, softer cup with the fire gone, a liquor turned orange-red or reddish-brown, and often a soft fruity sourness.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:osmanthus",
-    "pageId": "tieguanyin",
-    "sectionKey": "osmanthus",
-    "label": "Osmanthus Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "anxi"
-      ],
-      "name_includes": [
-        "osmanthus"
-      ]
-    },
-    "terms": [
-      {
-        "original": "桂花铁观音",
-        "pinyin": "guìhuā tiěguānyīn",
-        "gloss": "osmanthus Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tieguanyin:styles",
-    "pageId": "tieguanyin",
-    "sectionKey": "styles",
-    "label": "Light, roasted and aged",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "tieguanyin",
-        "guanyin",
-        "guan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "清香",
-        "pinyin": "qīngxiāng",
-        "gloss": "light fragrance"
-      },
-      {
-        "original": "浓香",
-        "pinyin": "nóngxiāng",
-        "gloss": "strong fragrance"
-      },
-      {
-        "original": "陈香",
-        "pinyin": "chénxiāng",
-        "gloss": "aged fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
-        "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tong-tian-xiang:definition",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "definition",
-    "label": "What Tong Tian Xiang is",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
-    },
-    "terms": [
-      {
-        "original": "通天香",
-        "pinyin": "tong tian xiang",
-        "gloss": "fragrance reaching the sky"
-      },
-      {
-        "original": "姜花香",
-        "pinyin": "jiang hua xiang",
-        "gloss": "ginger flower fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two names and what they mean.",
-    "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two names and what they mean.",
-        "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places agree; matches live Dancong list",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tong-tian-xiang:family",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "family",
-    "label": "Ginger among the ten scents",
+    "claimId": "phoenix-shui-xian:classes",
+    "pageId": "phoenix-shui-xian",
+    "sectionKey": "classes",
+    "label": "Dark leaf and pale leaf",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
+      "cultivar": "phoenix-shui-xian"
     },
     "terms": [
       {
-        "original": "黄柏梓",
-        "pinyin": "huang bai zi",
-        "gloss": "Phoenix tea scholar"
+        "original": "乌叶",
+        "pinyin": "wu ye",
+        "gloss": "dark leaf"
+      },
+      {
+        "original": "白叶",
+        "pinyin": "bai ye",
+        "gloss": "pale leaf"
       }
     ],
     "rev": 1,
-    "scope": "The ten fragrance sorting and its limits.",
-    "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
+    "scope": "The 1964 sorting",
+    "text": "In 1964 China's Tea Research Institute sorted Phoenix Shui Xian into thirteen kinds, and most were classed as either wu ye, dark leaf, or bai ye, pale leaf. The same words still run through Dancong names today, in Da Wu Ye, big dark leaf, and in Bai Ye, the pale bush behind much honey orchid tea.",
     "sourceIds": [
       "global-tea-hut-2022-06-p23"
     ],
@@ -527,39 +86,39 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The ten fragrance sorting and its limits.",
-        "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 opened",
+        "scope": "The 1964 sorting",
+        "text": "In 1964 China's Tea Research Institute sorted Phoenix Shui Xian into thirteen kinds, and most were classed as either wu ye, dark leaf, or bai ye, pale leaf. The same words still run through Dancong names today, in Da Wu Ye, big dark leaf, and in Bai Ye, the pale bush behind much honey orchid tea.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 1964 and thirteen categories read there",
         "evidenceIds": [
-          "EVIDENCE-EE80FEA4E9E8368A73030B1F",
-          "EVIDENCE-0A03FA3DF061A75A5063977C"
+          "EVIDENCE-073146D40709B8ACC03F09B4",
+          "EVIDENCE-28325009004D3D51A7A43E25"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tong-tian-xiang:lookalikes",
-    "pageId": "tong-tian-xiang",
-    "sectionKey": "lookalikes",
-    "label": "Jiang Mu Xiang, its near namesake",
+    "claimId": "phoenix-shui-xian:definition",
+    "pageId": "phoenix-shui-xian",
+    "sectionKey": "definition",
+    "label": "The stock all Dancong came from",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tong-tian-xiang"
+      "cultivar": "phoenix-shui-xian"
     },
     "terms": [
       {
-        "original": "姜母香",
-        "pinyin": "jiang mu xiang",
-        "gloss": "mother ginger fragrance"
+        "original": "凤凰水仙",
+        "pinyin": "feng huang shui xian",
+        "gloss": "phoenix narcissus"
       }
     ],
     "rev": 1,
-    "scope": "The related name and its uncertain boundary.",
-    "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
+    "scope": "Identity and relation to Dancong",
+    "text": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
     "sourceIds": [
       "global-tea-hut-2022-06-p23",
       "liu-2022-oolong-chloroplast"
@@ -569,379 +128,812 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The related name and its uncertain boundary.",
-        "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 and Liu 2022 sample list opened",
+        "scope": "Identity and relation to Dancong",
+        "text": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Both sources opened; origin of the strains and the mixed population matched",
         "evidenceIds": [
-          "EVIDENCE-521D1FDD0243757336C9973B",
-          "EVIDENCE-4FFF94A67D342A8894B03B99"
+          "EVIDENCE-9F4D89E79BDEC617F34EF1EA",
+          "EVIDENCE-26E5914A3C40B1AEC1D18E74"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongmu-village-wuyi:bushes-why",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "bushes-why",
-    "label": "What the DNA of the old bushes shows",
-    "axis": "place",
+    "claimId": "phoenix-shui-xian:name",
+    "pageId": "phoenix-shui-xian",
+    "sectionKey": "name",
+    "label": "From bird beak to narcissus",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
+      "cultivar": "phoenix-shui-xian"
     },
     "terms": [
       {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha, vegetable tea"
+        "original": "鸟嘴茶",
+        "pinyin": "niao zui cha",
+        "gloss": "bird beak tea"
       },
       {
-        "original": "星村",
-        "pinyin": "Xīngcūn",
-        "gloss": "Xingcun, a town on the rock tea side"
-      },
-      {
-        "original": "桐木关",
-        "pinyin": "Tóngmù Guān",
-        "gloss": "Tongmu pass"
-      },
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
+        "original": "红茵",
+        "pinyin": "hong yin",
+        "gloss": "an older local tea bush"
       }
     ],
     "rev": 1,
-    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
-    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
+    "scope": "Names through time",
+    "text": "The mountain people called it Niao Zui, bird beak, after the hooked tip of the leaf. The name Shui Xian, narcissus, is said to have been in use as early as 1915, and tea officials made it the formal one in 1956. In 1985 it was certified as a national variety of China. A local scholar describes an older ancestor, a local bush called Hong Yin, from which growers raised the bird beak tea.",
     "sourceIds": [
-      "liu-2022-wuyi-snp"
+      "global-tea-hut-2022-06-p23"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
-        "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: groups, sample count and the authors suggestion all found in the text",
+        "scope": "Names through time",
+        "text": "The mountain people called it Niao Zui, bird beak, after the hooked tip of the leaf. The name Shui Xian, narcissus, is said to have been in use as early as 1915, and tea officials made it the formal one in 1956. In 1985 it was certified as a national variety of China. A local scholar describes an older ancestor, a local bush called Hong Yin, from which growers raised the bird beak tea.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Huang Bai Zi article opened; 1915, 1956, 1985 and Hong Yin read there",
         "evidenceIds": [
-          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
-          "EVIDENCE-FE570DF1EA8401F8E060C0A5"
+          "EVIDENCE-9403BED1E3E8E5A80EC43E24",
+          "EVIDENCE-5DCE1FAD22A4A76A7265FC38",
+          "EVIDENCE-ACB417C7AEAE281A2259D784",
+          "EVIDENCE-49984DD0EE3E63A8512A919B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongmu-village-wuyi:forest",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "forest",
-    "label": "Tea inside a reserve",
-    "axis": "place",
+    "claimId": "phongsali:border-story",
+    "pageId": "phongsali",
+    "sectionKey": "border-story",
+    "label": "The trees that ended up in another country",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "tongmu"
+        "phongsali"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Protected forest around the village",
-    "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+    "scope": "Phongsali and the farmer Insay, as told in 2012 and 2015.",
+    "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
     "sourceIds": [
-      "global-tea-hut-2017-06-p33",
-      "wiki-wuyi-en"
+      "global-tea-hut-2012-11-p02",
+      "global-tea-hut-2015-10-p03"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Protected forest around the village",
-        "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Reserve area 56,527 ha and pine fires opened; the claim about the largest forest in the world removed",
+        "scope": "Phongsali and the farmer Insay, as told in 2012 and 2015.",
+        "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
         "evidenceIds": [
-          "EVIDENCE-42CB94A7CD6BADD843CB76B5",
-          "EVIDENCE-223F80237A18639A88D328A8"
+          "EVIDENCE-A738745BDEE657D7061B769B",
+          "EVIDENCE-6F50AC198529F88B5AC39081",
+          "EVIDENCE-BF305E02155ED2C16913E11B",
+          "EVIDENCE-6968EF924A02917BEE9CAD61"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongmu-village-wuyi:new-tea",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "new-tea",
-    "label": "A village that changed its tea",
-    "axis": "place",
+    "claimId": "phongsali:caravan-history",
+    "pageId": "phongsali",
+    "sectionKey": "caravan-history",
+    "label": "On the road out of Yiwu",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "tongmu"
+        "phongsali"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Smoked and unsmoked styles",
-    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+    "scope": "The old caravan road from Yiwu through Phongsali.",
+    "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
     "sourceIds": [
-      "lapsang-enwiki"
+      "global-tea-hut-2018-12-p19"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Smoked and unsmoked styles",
-        "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia opened; early this century agrees with about 2005 on the live Lapsang page",
+        "scope": "The old caravan road from Yiwu through Phongsali.",
+        "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
         "evidenceIds": [
-          "EVIDENCE-8D9A0DDF752633A2EC575BBB"
+          "EVIDENCE-736A590985B0EF902F6AFB8F"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongmu-village-wuyi:weather",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "weather",
-    "label": "Cold, wet and short of sun",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and soil of the Tongmu growing area",
-    "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
-    "sourceIds": [
-      "wiki-xiaozhong-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Climate and soil of the Tongmu growing area",
-        "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened: rain, fog days, soil and tender shoots all in the same passage",
-        "evidenceIds": [
-          "EVIDENCE-9650FE1B0F923FB25203423B",
-          "EVIDENCE-6D2AE9DE17DD7A89624D9AF2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:where-it-is",
-    "pageId": "tongmu-village-wuyi",
+    "claimId": "phongsali:where-it-is",
+    "pageId": "phongsali",
     "sectionKey": "where-it-is",
-    "label": "Where Tongmu is",
+    "label": "Where Phongsali is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phongsali"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Where the province is, its capital and weather.",
+    "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
+    "sourceIds": [
+      "global-tea-hut-2015-10-p03"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the province is, its capital and weather.",
+        "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-B52256F1884278AF834D5B5B",
+          "EVIDENCE-514BCB106BE60A0122474BFD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:emperor-legend",
+    "pageId": "phou-san",
+    "sectionKey": "emperor-legend",
+    "label": "Three stories about an emperor",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "People who sell Phou San tea like to say that it was picked once a year for the emperor of China. Which emperor, and how the leaf travelled so far, the tellings we found don’t say.\n\nThe first outsider known to have studied it came much later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:war-history",
+    "pageId": "phou-san",
+    "sectionKey": "war-history",
+    "label": "What the old trees stood through",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+    "sourceIds": [
+      "wikipedia-xiangkhouang-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. Any tree on Phou San that is a hundred years old was already standing then.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-9DCE880221E729B94A00AB37"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-9DCE880221E729B94A00AB37"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:where-it-is",
+    "pageId": "phou-san",
+    "sectionKey": "where-it-is",
+    "label": "Where Phou San is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of it stands wild in the forest, in among the other trees, and some are said to be several hundred years old. The rest is in gardens, most of them planted with seed from those wild trees.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "phou-san:whole-trees",
+    "pageId": "phou-san",
+    "sectionKey": "whole-trees",
+    "label": "When buyers wanted the whole tree",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phou san",
+        "phousan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chinese traders buy more than nine tenths of the tea from this province, most of it as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinghe-county-fujian:grades-why",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "grades-why",
+    "label": "What separates the grades",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "tongmu"
+        "pinghe"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Six competition samples of different grades.",
+    "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
+    "sourceIds": [
+      "baiyaqilan-grades-2026"
+    ],
+    "reviewState": "pending",
+    "pendingText": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas.",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Six competition samples of different grades.",
+        "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; six sample limit stated",
+        "evidenceIds": [
+          "EVIDENCE-A81C472FEE4F9D6E9A547E81",
+          "EVIDENCE-0C12B62D99D073F79945BA76"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinghe-county-fujian:the-teas",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "the-teas",
+    "label": "An oolong county",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
       ]
     },
     "terms": [
       {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
+        "original": "白芽奇兰",
+        "pinyin": "bai ya qi lan",
+        "gloss": "White Bud Qi Lan"
       },
       {
-        "original": "桐木关",
-        "pinyin": "Tóngmù Guān",
-        "gloss": "Tongmu pass"
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "Huang Dan"
       },
       {
-        "original": "正山小种",
-        "pinyin": "Zhèngshān Xiǎozhǒng",
-        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+        "original": "奇兰",
+        "pinyin": "qi lan",
+        "gloss": "Qi Lan"
+      },
+      {
+        "original": "八仙茶",
+        "pinyin": "ba xian cha",
+        "gloss": "Eight Immortals"
       }
     ],
     "rev": 1,
-    "scope": "Location and setting",
-    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+    "scope": "Teas of the county.",
+    "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
     "sourceIds": [
-      "wiki-wuyi-en",
-      "wiki-xiaozhong-zh"
+      "baiyaqilan-grades-2026",
+      "wikipedia-zh-pinghe"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Location and setting",
-        "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+        "scope": "Teas of the county.",
+        "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County article and paper opened; pellet shape removed",
+        "evidenceIds": [
+          "EVIDENCE-17EFAAE0A085D71E4E2C0789",
+          "EVIDENCE-FCA262101D6E4FB914DEADBF",
+          "EVIDENCE-2DA94935168C7E3A5DFB9955"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinghe-county-fujian:where-it-is",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "where-it-is",
+    "label": "Hill county of south western Zhangzhou",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Position and crops.",
+    "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
+    "sourceIds": [
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and crops.",
+        "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Borders, tongues and pomelo read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-F6EE2D47D1E421EC77419917",
+          "EVIDENCE-000DBE29CA4D9E9AE5591340"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:history",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "history",
+    "label": "From indigo to tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大菁",
+        "pinyin": "da jing",
+        "gloss": "Assam indigo, a dye plant"
+      },
+      {
+        "original": "南港",
+        "pinyin": "Nan Gang",
+        "gloss": "Taipei district where fragrant Baozhong was worked out"
+      }
+    ],
+    "rev": 1,
+    "scope": "Settlement, crops and markets",
+    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
+    "sourceIds": [
+      "gth-tw-history-2016",
+      "wiki-pinglin-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Settlement, crops and markets",
+        "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both encyclopedias opened; location agrees with the live Wuyi and Lapsang pages",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1821 opening, indigo and export trade read in the entry; Nangang makers read in the 2016 article",
         "evidenceIds": [
-          "EVIDENCE-3316A1755E4018757CB35FB9",
-          "EVIDENCE-568BA4019E212143F8CCE3CA"
+          "EVIDENCE-82C7B7DDC9290940C64F0026",
+          "EVIDENCE-AFBFEF7869EB0F3AFA1D9520"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongqinghao:antique-cakes",
-    "pageId": "tongqinghao",
-    "sectionKey": "antique-cakes",
-    "label": "Antique cakes and the price of the name",
-    "axis": "maker_history",
+    "claimId": "pinglin-district-new-taipei:land",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "land",
+    "label": "Mist on acid slopes",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
+        "pinglin"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "standing of antique cakes",
-    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
+    "scope": "Soil, weather and the look of the gardens",
+    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "global-tea-hut-2018-06-p43"
+      "gth-north-2016",
+      "li-water-2024",
+      "wiki-pinglin-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "standing of antique cakes",
-        "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
+        "scope": "Soil, weather and the look of the gardens",
+        "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, height, mist and gardens each quoted from an opened source",
         "evidenceIds": [
-          "EVIDENCE-E97C739B4CB7C3FFF7015C93",
-          "EVIDENCE-7DA84AAEDDE353CD9D32A80F"
+          "EVIDENCE-85CD2B1EAA2E2F64EC39F7D4",
+          "EVIDENCE-3502DAA74DEB4FEF7B5E230E",
+          "EVIDENCE-695D3429C242B41AF7F77DB8"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongqinghao:cakes-history",
-    "pageId": "tongqinghao",
-    "sectionKey": "cakes-history",
-    "label": "Loose pressing, a white horse and two lions",
-    "axis": "maker_history",
+    "claimId": "pinglin-district-new-taipei:water",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "water",
+    "label": "Tea above the city's water",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
+        "pinglin"
       ]
     },
     "terms": [
       {
-        "original": "龙马同庆",
-        "pinyin": "long ma tong qing",
-        "gloss": "dragon horse mark"
+        "original": "翡翠水库",
+        "pinyin": "Fei Cui Shui Ku",
+        "gloss": "Feitsui, or Jade, Reservoir"
       },
       {
-        "original": "双狮旗图",
-        "pinyin": "shuang shi qi tu",
-        "gloss": "twin lions and flags mark"
-      },
-      {
-        "original": "刘葵光",
-        "pinyin": "Liu Kuiguang",
-        "gloss": "head of the house about 1920"
+        "original": "水源保护区",
+        "pinyin": "shui yuan bao hu qu",
+        "gloss": "water source protection area"
       }
     ],
     "rev": 1,
-    "scope": "pressing, inner slips, bridge",
-    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+    "scope": "Reservoir watershed and farming",
+    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "wikipedia-tongqinghao-zh"
+      "gth-north-2016",
+      "hsieh-lowp-2014",
+      "li-water-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "pressing, inner slips, bridge",
-        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "scope": "Reservoir watershed and farming",
+        "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Population, sewage share and run-off quoted from two studies",
         "evidenceIds": [
-          "EVIDENCE-6E6142476C37D2CAA833C416",
-          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
-          "EVIDENCE-DFF82C4158B828363596A8C1"
+          "EVIDENCE-D2DDB2A8259F3D1BA7BFD906",
+          "EVIDENCE-6C3A50992897D482DB9E15F9",
+          "EVIDENCE-48D5089AC0FAA44B33BDE006"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tongqinghao:old-and-new",
-    "pageId": "tongqinghao",
-    "sectionKey": "old-and-new",
-    "label": "The old house and the name today",
-    "axis": "maker_history",
+    "claimId": "pinglin-district-new-taipei:water-why",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "water-why",
+    "label": "Less phosphorus, same harvest",
+    "axis": "place",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "tongqinghao",
-        "tongqing"
+        "pinglin"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "end of private house, modern company",
-    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "scope": "One fertiliser trial in the Feitsui watershed",
+    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "wikipedia-tongqinghao-zh"
+      "hsieh-lowp-2014"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "end of private house, modern company",
-        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "scope": "One fertiliser trial in the Feitsui watershed",
+        "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fertiliser, run-off, yield, theanine and scores checked in the 2014 study",
         "evidenceIds": [
-          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
-          "EVIDENCE-9CCD5A991250CF9E28BC177B"
+          "EVIDENCE-0CA1E8621BD3673008C7CCC4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:where-it-is",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "where-it-is",
+    "label": "Where Pinglin is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北势溪",
+        "pinyin": "Bei Shi Xi",
+        "gloss": "north stream"
+      },
+      {
+        "original": "文山",
+        "pinyin": "Wen Shan",
+        "gloss": "old district name covering Pinglin and neighbours"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and the Wenshan name",
+    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
+    "sourceIds": [
+      "gth-north-2016",
+      "wiki-pinglin-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and the Wenshan name",
+        "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location quoted; the share of Baozhong quoted from the 2016 article",
+        "evidenceIds": [
+          "EVIDENCE-821949965B7D23438E8D9262",
+          "EVIDENCE-56BBAE079847F4E73A577425"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pingyang-huang-tang:definition",
+    "pageId": "pingyang-huang-tang",
+    "sectionKey": "definition",
+    "label": "Yellow three times",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "pingyang",
+        "wenzhou"
+      ],
+      "name_any": [
+        "huang tang",
+        "pingyang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "平陽黃湯",
+        "pinyin": "píngyáng huáng tāng",
+        "gloss": "Pingyang yellow soup"
+      },
+      {
+        "original": "九烘九悶",
+        "pinyin": "jiǔ hōng jiǔ mèn",
+        "gloss": "nine warmings, nine closings"
+      },
+      {
+        "original": "悶黃",
+        "pinyin": "mèn huáng",
+        "gloss": "closing the leaf up warm until it yellows"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
+    "sourceIds": [
+      "netease-pingyang-2022",
+      "sohu-pingyang-visit-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-463F72EC4780D2C43A023DA7",
+          "EVIDENCE-CEE477EE4634EEE8F29E7577"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pingyang-huang-tang:mistake-story",
+    "pageId": "pingyang-huang-tang",
+    "sectionKey": "mistake-story",
+    "label": "Two stories of a mistake",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "pingyang",
+        "wenzhou"
+      ],
+      "name_any": [
+        "huang tang",
+        "pingyang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
+    "sourceIds": [
+      "netease-pingyang-2022",
+      "sohu-ten-yellow-teas-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-5D0B3DC51B23BE72710AE93C",
+          "EVIDENCE-5890FDD238505EA3BC784A8A"
         ]
       }
     ],

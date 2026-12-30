@@ -7,7 +7,7 @@ import { INQUIRY_OPTIONS, NOTE_TOPICS, InquiryFormData } from '../../types/advis
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useReducedMotion } from '../../hooks/useReducedMotion';
-import { fetchWithTimeout, getApiOrigin } from '../../lib/api';
+import { sendConsultInquiry } from '../../lib/consultInquiry';
 import { isEmailAddress } from '../../lib/checkoutDetails';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
 import {
@@ -242,7 +242,6 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
 
     const entry = { ...formData, timestamp: new Date().toISOString(), guidanceService: service, guidanceAnswers };
     const payload = {
-      source: 'consult',
       name: formData.name,
       email: formData.email,
       whatsapp: formData.whatsapp,
@@ -253,15 +252,8 @@ export const InquiryForm: React.FC<InquiryFormProps> = ({ isOpen, onClose, prese
     };
 
     // Keep an offline draft, but only show success after confirmed API delivery.
-    const apiUrl = getApiOrigin();
     try {
-      if (!apiUrl) throw new Error('API origin is not configured');
-      const res = await fetchWithTimeout(`${apiUrl}/api/inquiries`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      });
-      if (!res.ok) throw new Error(`API responded ${res.status}`);
+      await sendConsultInquiry(payload);
       setSubmitted(true);
       try { localStorage.removeItem('teajia_inquiry_draft'); } catch { /* delivery still succeeded */ }
       setTimeout(handleClose, 1500);

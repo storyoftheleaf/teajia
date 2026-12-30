@@ -14,28 +14,43 @@ source_ids:
   - global-tea-hut-2021-06-p39
   - global-tea-hut-2021-06-p41
   - jino-people-zhwiki
+  - sina-jino-mountain
   - wu-tea-garden-orchids-2024
 ---
+
+## Strong tea from smaller leaves {#leaf}
+
+The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad. [cite:global-tea-hut-2021-06-p41] [cite:global-tea-hut-2021-06-p39]
+
+## The people who were left behind {#story}
+
+The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.
+
+In 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.
+
+In 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.
+
+In 1979 China recognised the Jino as a people of their own. They were the last to be added. [cite:global-tea-hut-2018-12-p19] [cite:global-tea-hut-2021-06-p41] [cite:jino-people-zhwiki] [cite:sina-jino-mountain]
 
 ## Youle, now Jinuo {#where-it-is}
 
 Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, [cite:global-tea-hut-2021-06-p41] while the other five are all in Mengla County. [cite:global-tea-hut-2018-06-p43] Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name. [cite:global-tea-hut-2018-12-p19]
 
-## The Jino and their tea {#people}
+## Why the name stayed quiet {#people}
 
-The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. [cite:global-tea-hut-2018-12-p19] Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. [cite:global-tea-hut-2021-06-p39] Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known. [cite:global-tea-hut-2021-06-p41]
+Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known. [cite:global-tea-hut-2021-06-p41]
 
-## A fort, then rubber {#history-history}
+## Rubber, and a new name {#history-history}
 
-In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. [cite:jino-people-zhwiki] Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone. [cite:global-tea-hut-2021-06-p41]
+One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone. [cite:global-tea-hut-2021-06-p41]
 
 ## Above the rubber {#land}
 
 The lower slopes are a patchwork of rubber and terraced tea, with some of the tea planted under the rubber. Old tea trees begin at about 1,200 metres. Most stand around Longpa, which the Jino call Yanuo, and Balai. Xiaopuxi is the highest of the tea grounds at 1,320 metres, and the Lude ground beyond it is protected old forest, where tea and tall trees grow together. [cite:global-tea-hut-2021-06-p41]
 
-## What Youle is known for {#known-for}
+## First on the list {#known-for}
 
-Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. [cite:global-tea-hut-2021-06-p41] Manzhuan is called the strongest of the six as well, so the title is shared. [cite:global-tea-hut-2021-06-p35]
+Old lists of the six mountains often begin with Youle. [cite:global-tea-hut-2021-06-p41] It is called the strongest of the six, and so is Manzhuan. [cite:global-tea-hut-2021-06-p35]
 
 ## Why orchids grow on old tea trees {#orchids-why}
 

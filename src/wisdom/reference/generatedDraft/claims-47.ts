@@ -5,952 +5,966 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "ruicaokui:making",
-    "pageId": "ruicaokui",
-    "sectionKey": "making",
-    "label": "The tea today",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "ruicaokui",
-        "ruicao",
-        "rui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "地理标志",
-        "pinyin": "dili biaozhi",
-        "gloss": "geographical indication"
-      }
-    ],
-    "rev": 1,
-    "scope": "Present day tea and its protected status",
-    "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Present day tea and its protected status",
-        "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Rests on three independent places in the note, none opened by the researcher; plain facts only",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ruicaokui:name-history",
-    "pageId": "ruicaokui",
-    "sectionKey": "name-history",
-    "label": "A name borrowed from a poem",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "ruicaokui",
-        "ruicao",
-        "rui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "横纹茶",
-        "pinyin": "heng wen cha",
-        "gloss": "cross marked tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of the name; the link to the poem is unproven",
-    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
-    "sourceIds": [
-      "wiki-langxi-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin of the name; the link to the poem is unproven",
-        "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute claim cited and given as the county's; doubt over the poem stated once",
-        "evidenceIds": [
-          "EVIDENCE-A83DC9CF63FF5295A0BCF354"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ruicaokui:old-record",
-    "pageId": "ruicaokui",
-    "sectionKey": "old-record",
-    "label": "Ya Mountain in the old books",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "ruicaokui",
-        "ruicao",
-        "rui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雅山",
-        "pinyin": "Ya shan",
-        "gloss": "the older writing of the mountain name"
-      },
-      {
-        "original": "建平",
-        "pinyin": "Jianping",
-        "gloss": "old name of Langxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Historical mention of Yashan tea",
-    "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
-    "sourceIds": [
-      "global-tea-hut-2019-11-p24"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Historical mention of Yashan tea",
-        "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Passage and note 78 read in the source text; author of the essay added",
-        "evidenceIds": [
-          "EVIDENCE-8A534D1F81CAE68B048F2DDA",
-          "EVIDENCE-81EADB295673592CDE3041FC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ruicaokui:shape-why",
-    "pageId": "ruicaokui",
-    "sectionKey": "shape-why",
-    "label": "What straightening does",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "anhui"
-      ],
-      "name_any": [
-        "ruicaokui",
-        "ruicao",
-        "rui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "A shaping trial on Zhejiang leaf, not this tea",
-    "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
-    "sourceIds": [
-      "tang-shaping-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A shaping trial on Zhejiang leaf, not this tea",
-        "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; limits stated",
-        "evidenceIds": [
-          "EVIDENCE-8497F1E81608BA0ADF377F93"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "saemidori:definition",
-    "pageId": "saemidori",
-    "sectionKey": "definition",
-    "label": "What Saemidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "saemidori"
-    },
-    "terms": [
-      {
-        "original": "さえみどり",
-        "pinyin": "Saemidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name, season, home, share",
-    "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
-    "sourceIds": [
-      "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name, season, home, share",
-        "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Year, share and most planted cross all quoted from the 2026 review",
-        "evidenceIds": [
-          "EVIDENCE-64FE829AD01038493CACB0B1",
-          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
-          "EVIDENCE-A67BDA453205AF9DBFE0B5D8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "saemidori:parentage-why",
-    "pageId": "saemidori",
-    "sectionKey": "parentage-why",
-    "label": "A cross that DNA confirms",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "saemidori"
-    },
-    "terms": [
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage test",
-    "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Parentage test",
-        "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened: known pedigree case, no incongruence, maternity confirmed",
-        "evidenceIds": [
-          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
-          "EVIDENCE-CF6C330444A063A8B62EE9ED",
-          "EVIDENCE-D8E5C67D381D6BCD59165C62"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "saemidori:plant",
-    "pageId": "saemidori",
-    "sectionKey": "plant",
-    "label": "Why growers take it up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "saemidori"
-    },
-    "terms": [
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Use to growers, lookalike name",
-    "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Use to growers, lookalike name",
-        "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Labour purpose and the Samidori origin both quoted",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C",
-          "EVIDENCE-5E36546363A7F9C2D8D9516A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "saitama-prefecture:cold",
-    "pageId": "saitama-prefecture",
-    "sectionKey": "cold",
-    "label": "Tea near its northern edge",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "saitama"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and leaf of Sayama",
-    "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
-    "sourceIds": [
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Climate and leaf of Sayama",
-        "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-3F1AC6D262B4A32C1F223785",
-          "EVIDENCE-0E8CFD08F9BB18665E3F62E7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "saitama-prefecture:history",
-    "pageId": "saitama-prefecture",
-    "sectionKey": "history",
-    "label": "Lost and revived",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "saitama"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狭山火入れ",
-        "pinyin": "Sayama hiire",
-        "gloss": "the Sayama finishing fire"
-      },
-      {
-        "original": "吉川温恭",
-        "pinyin": "Yoshikawa Yoshizumi",
-        "gloss": "a reviver of Sayama tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sayama tea history",
-    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
-    "sourceIds": [
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sayama tea history",
-        "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; it cites the Iruma tea museum",
-        "evidenceIds": [
-          "EVIDENCE-DD61997629A1C9750E2AD9F8",
-          "EVIDENCE-9DF0A5273496FB2BF61CFF88"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "saitama-prefecture:where-it-is",
-    "pageId": "saitama-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Sayama tea grows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "saitama"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狭山茶",
-        "pinyin": "Sayama-cha",
-        "gloss": "Sayama tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Sayama tea area",
-    "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
-    "sourceIds": [
-      "wikipedia-en-iruma-2026",
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sayama tea area",
-        "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-0AA1F72812BF2714A8321D8C",
-          "EVIDENCE-9D685DFE65945FB0CCE5686A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "samidori:definition",
-    "pageId": "samidori",
-    "sectionKey": "definition",
-    "label": "What Samidori is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "samidori"
-    },
-    "terms": [
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, use, share",
-    "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, use, share",
-        "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Private selection and share quoted; breeder and 1954 from Kyoto Prefecture pages",
-        "evidenceIds": [
-          "EVIDENCE-DBA8AEC50589F4AD4AEDA63C",
-          "EVIDENCE-3DA672E0D1B27DB7CEF030D9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "samidori:notice",
-    "pageId": "samidori",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "samidori"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf colour and what people notice",
-    "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf colour and what people notice",
-        "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "samidori:relatives",
-    "pageId": "samidori",
-    "sectionKey": "relatives",
-    "label": "Its children",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "samidori"
-    },
-    "terms": [
-      {
-        "original": "鳳春",
-        "pinyin": "Houshun",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "展茗",
-        "pinyin": "Tenmyo",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "ろくろう",
-        "pinyin": "Rokurou",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Offspring and their fathers",
-    "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Offspring and their fathers",
-        "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Fathers and the gray blight inheritance read in the study",
-        "evidenceIds": [
-          "EVIDENCE-B5AC4532E72586B1CFCA3D62",
-          "EVIDENCE-434F73C7D4C9C14FBC4FCE81"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:aging-warehouse",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "aging-warehouse",
-    "label": "A warehouse built for aging",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
-    "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
-    "sourceIds": [
-      "cns-wuzhou-aging-warehouse"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
-        "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-AC2A67D3B1B5B15ED4E41970"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:basket-weavers",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "basket-weavers",
-    "label": "The basket makers",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Baskets used by Wuzhou Tea Factory.",
-    "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
-    "sourceIds": [
-      "china-coop-san-he-baskets"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Baskets used by Wuzhou Tea Factory.",
-        "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-01935FA9B3ED16A899C96AE0",
-          "EVIDENCE-3C9F563CB37502F0AAAE5274"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:cold-water-piling",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "cold-water-piling",
-    "label": "Water and the Wuzhou pile",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory’s documented processing history.",
-    "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
-    "sourceIds": [
-      "mofcom-three-cranes"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuzhou Tea Factory’s documented processing history.",
-        "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-8214350D25B5D7AAC7EC2C99",
-          "EVIDENCE-15FF408CEBEE1FB22D9133A5",
-          "EVIDENCE-032891B0557E265ACEF9BA27",
-          "EVIDENCE-5A3694521BEEDB837DC86DA9"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:export-buyers",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "export-buyers",
-    "label": "What buyers wanted from the leaf",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Cangwu County export trade in 1959.",
-    "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
-    "sourceIds": [
-      "guangxi-archives-liubao"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Cangwu County export trade in 1959.",
-        "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-E2B7E17EF2EC4C244C0DE398",
-          "EVIDENCE-FC7A270106D6F64BE874A1FA",
-          "EVIDENCE-3390025E05FABA35E65109A2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "san-he-liu-bao:three-cranes",
-    "pageId": "san-he-liu-bao",
-    "sectionKey": "three-cranes",
-    "label": "The three cranes",
-    "axis": "named_tea_history",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "named_tea": "san-he-liu-bao"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
-    "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
-    "sourceIds": [
-      "mofcom-three-cranes"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
-        "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
-        "approvedAt": "2026-11-23",
-        "reason": "Verified the retained source and reviewed the scope for the named-tea listing.",
-        "evidenceIds": [
-          "EVIDENCE-AEDB9F86CC043681D5AA7735",
-          "EVIDENCE-5A42B40D3004267C273C17CB",
-          "EVIDENCE-D7706B13A0199430490E0D3A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sencha:definition",
-    "pageId": "sencha",
-    "sectionKey": "definition",
-    "label": "What sencha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "sencha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "煎茶",
-        "pinyin": "sencha",
-        "gloss": "simmered or infused tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "name, process family, share of production, difference from matcha and gyokuro",
-    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-sencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "name, process family, share of production, difference from matcha and gyokuro",
-        "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-78784A94801BB220ADBA16A4",
-          "EVIDENCE-CF0FB57E8E99A283A5562B46"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sencha:history",
-    "pageId": "sencha",
-    "sectionKey": "history",
-    "label": "A way of rolling from 1738",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "sencha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "永谷宗円",
-        "pinyin": "Nagatani Soen",
-        "gloss": "Uji tea maker credited with the method"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of the rolling method and mechanisation",
-    "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "origin of the rolling method and mechanisation",
-        "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full; Ujitawara made to agree with the Uji page",
-        "evidenceIds": [
-          "EVIDENCE-DE5B5EFA705D82B5421824C0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sencha:making",
-    "pageId": "sencha",
-    "sectionKey": "making",
-    "label": "Steam, then needles",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "sencha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蒸熱",
-        "pinyin": "jonetsu",
-        "gloss": "steaming"
-      },
-      {
-        "original": "揉切り",
-        "pinyin": "momikiri",
-        "gloss": "rolling into needles"
-      },
-      {
-        "original": "火入れ",
-        "pinyin": "hiire",
-        "gloss": "final firing"
-      }
-    ],
-    "rev": 1,
-    "scope": "mechanised sencha processing",
-    "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "mechanised sencha processing",
-        "text": "Steam stops the leaf's enzymes soon after picking. The rest is one long act of drying while shaping: beating in a drum of hot air, kneading without heat, a second drum to toss and loosen, and a last rolling in which brushes sweep the leaf over a ridged board until it lies as needles. A final drying takes the moisture to about 5 percent, and the heat of that step sets how toasty the finished tea is.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full; every step matches",
-        "evidenceIds": [
-          "EVIDENCE-9C697F05464C1F6A65F8B935"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sencha:notice",
-    "pageId": "sencha",
+    "claimId": "mengding-huangya:notice",
+    "pageId": "mengding-huangya",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
-    "basis": "trade_knowledge",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
+      "type": "Yellow",
       "name_any": [
-        "sencha"
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "general character of the type",
-    "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
+    "scope": "Sensory panel findings",
+    "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
+    "sourceIds": [
+      "mengding-bud-yellow-aroma-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sensory panel findings",
+        "text": "People often notice a sweet, mellow and savoury cup, a bright yellow liquor and a tender, sweet smell that can recall fresh corn.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Panel words in the aroma study; corn note also on yellow page",
+        "evidenceIds": [
+          "EVIDENCE-921E1B5FA0B8BAA6F36F3B26"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-huangya:sweetness-why",
+    "pageId": "mengding-huangya",
+    "sectionKey": "sweetness-why",
+    "label": "Which round does the work",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "mengding"
+      ],
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
+    "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
+    "sourceIds": [
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Taste, colour and aroma through processing, Fuxuan 9 buds",
+        "text": "Two 2026 studies from Sichuan followed this tea from fresh bud to finish. The taste went from grassy and astringent to sweet and mellow. Sweetness and savour rose clearly after the second yellowing, and by the third they had stopped changing much. The colour turned most visibly between the first and second. The sweet smell kept climbing through all three rounds, while the clean, fresh note slipped a little. The chemists named beta ionone, linalool and a handful of aldehydes among the main compounds behind the aroma. The taste study used buds of one modern cultivar, Fuxuan 9, so other bushes may behave differently.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each stage claim read in the results of the two studies; third round claim narrowed to taste",
+        "evidenceIds": [
+          "EVIDENCE-30FE294896581C498820235A",
+          "EVIDENCE-7E4EA78576F55C4D5BD02586"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:cloud-why",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "cloud-why",
+    "label": "What cloud and height do",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Altitude and leaf chemistry, measured on Lushan and not on Mengding",
+    "text": "Drinkers credit Mengding's sweetness to mist and height, and there is chemistry behind the idea, though it was measured elsewhere. A 2026 study of green tea on Lushan, another misty mountain, found that leaf from middle and higher ground had more of the savoury and sweet amino acids, and the highest ground gave more aromatic compounds. In the first spring picking, caffeine and catechins, which taste bitter and astringent, fell as altitude rose. The authors tie the pattern to temperature and light. The second picking did not follow it, so season matters too.",
+    "sourceIds": [
+      "lushan-altitude-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Altitude and leaf chemistry, measured on Lushan and not on Mengding",
+        "text": "Drinkers credit Mengding's sweetness to mist and height, and there is chemistry behind the idea, though it was measured elsewhere. A 2026 study of green tea on Lushan, another misty mountain, found that leaf from middle and higher ground had more of the savoury and sweet amino acids, and the highest ground gave more aromatic compounds. In the first spring picking, caffeine and catechins, which taste bitter and astringent, fell as altitude rose. The authors tie the pattern to temperature and light. The second picking did not follow it, so season matters too.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract opened; cause reworded to what the authors say",
+        "evidenceIds": [
+          "EVIDENCE-E8733D43DA5542F2FFDCA8F4",
+          "EVIDENCE-DC11B80EF951F4D6F70F9FE9",
+          "EVIDENCE-35CAB58D72D459E98E50D25F",
+          "EVIDENCE-70F92BB8808ADF0D1F7AD5B7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:five-peaks",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "five-peaks",
+    "label": "Five peaks in Mingshan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶",
+        "pinyin": "Mengding",
+        "gloss": "the summit of Meng Mountain"
+      },
+      {
+        "original": "上清峰",
+        "pinyin": "Shangqing feng",
+        "gloss": "the highest of the five peaks"
+      }
+    ],
+    "rev": 1,
+    "scope": "Landform of the mountain",
+    "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
+    "sourceIds": [
+      "wikipedia-mengding-shan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Landform of the mountain",
+        "text": "Mengding, the top of Meng Mountain, rises in Mingshan district on the south western rim of the Sichuan Basin. Its summit is a cluster of five peaks, Shangqing, Yunu, Jingquan, Ganlu and Lingjiao, the highest at 1,456 metres. It is very wet country, with more than 2,000 millimetres of rain in most years and long spells of cloud. Temples stand among the tea, and the old tribute garden sits up among the peaks.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peaks, height, rain and temples all on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-ACE14FA5FCFD68ADA3516918"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:many-teas",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "many-teas",
+    "label": "One mountain, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "蒙顶甘露",
+        "pinyin": "Mengding Ganlu",
+        "gloss": "sweet dew of Mengding"
+      },
+      {
+        "original": "蒙顶黄芽",
+        "pinyin": "Mengding Huangya",
+        "gloss": "Mengding yellow bud"
+      },
+      {
+        "original": "石花",
+        "pinyin": "shihua",
+        "gloss": "stone flower"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made on the mountain",
+    "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made on the mountain",
+        "text": "The mountain keeps several old tea names. Mengding Ganlu is a small, tightly curled, downy green. Mengding Huangya is a yellow tea made from single buds, rested warm and damp between short firings. Shihua is a flat bud tea. The bushes are not all ancient stock: a 2026 study of Huangya plucked buds of Fuxuan 9, a modern clone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Huangya buds and cultivar read in the study; comparisons with other mountains cut",
+        "evidenceIds": [
+          "EVIDENCE-C03E1DB4C0E93DC78353247D",
+          "EVIDENCE-D9B4EE2D6B2A916E4CB405A6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:seven-bushes-history",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "seven-bushes-history",
+    "label": "Seven bushes and a title",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吴理真",
+        "pinyin": "Wu Lizhen",
+        "gloss": "the planter of the legend"
+      },
+      {
+        "original": "皇茶园",
+        "pinyin": "huang cha yuan",
+        "gloss": "Imperial Tea Garden"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Wu Lizhen legend",
+    "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
+    "sourceIds": [
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Wu Lizhen legend",
+        "text": "The founding legend is told of Wu Lizhen, who planted seven tea bushes on the mountain in the Ganlu years of the Han, 53 to 50 BCE. Much later a Song emperor gave him a religious title containing the words for sweet dew, and the mountain's most widely known tea took that name. The story is repeated at the Imperial Tea Garden, and it does not settle where people first grew tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Legend named once as legend; dates and title on the cited page",
+        "evidenceIds": [
+          "EVIDENCE-F83475CBA17BFBF65BEAD0C5",
+          "EVIDENCE-1FFE32E4492270F694FB183C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengding-mountain-ya-an:tribute-history",
+    "pageId": "mengding-mountain-ya-an",
+    "sectionKey": "tribute-history",
+    "label": "Three hundred and sixty leaves",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengding mountain"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tribute tea from Mengding",
+    "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
+    "sourceIds": [
+      "mengding-bud-yellow-taste-2026",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tribute tea from Mengding",
+        "text": "From the Tang dynasty into the Qing, tea from Mengding went to the court as tribute. The detail people remember is how small the most honoured portion was: by tradition 360 leaves, picked and prepared each spring by the monks of the mountain and used by the emperor as a ceremonial offering. The long run of tribute, more than the legend, is why the mountain's name carries such weight.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Tribute cited twice; 360 leaves told as tradition",
+        "evidenceIds": [
+          "EVIDENCE-737EBF6AC682A5123C7DF52A",
+          "EVIDENCE-24BD2564493E7834CD0F7D0B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:common-character",
+    "pageId": "menghai-county",
+    "sectionKey": "common-character",
+    "label": "A forceful reputation",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "attribution": {
+      "sourceId": "teadb-menghai-county",
+      "sourceRole": "specialist_editorial",
+      "sample": "Regional convention reported in specialist writing about Menghai County"
+    },
+    "terms": [],
+    "rev": 3,
+    "scope": "Menghai County",
+    "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Specialist writing often contrasts Menghai’s strength and bitterness with the gentler reputation of eastern Xishuangbanna. That comparison is a broad regional convention: tree material, craft, blend, age, and storage still create large differences within the county.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai raw pu’er has a reputation for strength and bitterness, set against the gentler teas of eastern Xishuangbanna. Treat that as a regional convention rather than a rule: tree age, craft, blend, age and storage all make large differences within the county.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s forceful reputation belongs mostly to its Bulang side, where raw pu’er is strong and bitter at first, then turns sweet and stays. Nannuo is softer and more floral, so the county is not one taste, and a strong Menghai set against a gentler east is a trade convention more than a rule. Tree age, craft, blend and storage change the cup a great deal within every mountain.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every claim has support in the research note: Bulang is strong and bitter before turning sweet, Nannuo is softer and more floral, and the county-wide contrast is called only a trade convention, as the note asks. Tree age, craft, blend and storage changing the cup is also supported. It follows rule 3 (clear, with the substance kept) and is more precise and truer than the live text.",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:county-and-factory",
+    "pageId": "menghai-county",
+    "sectionKey": "county-and-factory",
+    "label": "Menghai the place, Menghai Tea Factory the maker",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐海茶厂",
+        "pinyin": "Měnghǎi Cháchǎng",
+        "gloss": "Menghai Tea Factory"
+      },
+      {
+        "original": "大益",
+        "pinyin": "Dàyì",
+        "gloss": "Dayi"
+      }
+    ],
+    "rev": 1,
+    "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
+    "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "general character of the type",
-        "text": "People often notice dark green needles, a smell of fresh grass or seaweed, a savoury sweetness with a clean astringency, and a liquor from clear yellow green to a cloudy deep green.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 places",
+        "scope": "How a Menghai label can mean the county or Menghai Tea Factory; says nothing about any one tea's leaf source.",
+        "text": "Menghai on a label can mean the county where the leaf grew, or Menghai Tea Factory, which sits in the county and is part of the Dayi group. They are not the same claim. The factory buys and blends leaf from several Menghai mountains, and some of its ripe tea uses leaf from outside the county, such as Lincang. Its recipes and its history belong to its own cakes. A Menghai tea from a village or a small maker is not a factory tea, and a factory cake is not a single mountain unless it says so.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:history",
+    "pageId": "menghai-county",
+    "sectionKey": "history",
+    "label": "Why the name is so well known",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "The establishment of Menghai Tea Factory and the post-1950 shift toward large-scale production made the county central to twentieth-century Pu’er. Regional leaf increasingly entered factory blends, connecting Menghai with many benchmark raw and ripe productions.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-FEBD2174326734F21F2CFF3B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:mengsong-naka",
+    "pageId": "menghai-county",
+    "sectionKey": "mengsong-naka",
+    "label": "Mengsong and Naka",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ],
+      "name_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Měngsòng",
+        "gloss": "Mengsong township"
+      },
+      {
+        "original": "那卡",
+        "pinyin": "Nàkǎ",
+        "gloss": "Naka village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka village in Mengsong, Menghai County",
+    "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Naka village in Mengsong, Menghai County",
+        "text": "Naka is a village in Mengsong, one of Menghai County’s tea-growing areas.",
+        "approvedAt": "2026-11-23",
+        "reason": "Adrian approved the listing wording and requested that the verified place lead.",
+        "evidenceIds": [
+          "EVIDENCE-44D0521EB5689FC6FA0D2B95"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:old-gardens",
+    "pageId": "menghai-county",
+    "sectionKey": "old-gardens",
+    "label": "Old trees, left to grow",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "古茶园",
+        "pinyin": "gǔ cháyuán",
+        "gloss": "old tea garden"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
+    "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the old-tree gardens of Menghai County are generally kept, as against plantation bushes; not a statement about any single tea's garden.",
+        "text": "What sets the old Menghai gardens apart is how they are kept. The trees are allowed to grow tall, with little pruning, and farmers use little or no fertiliser or spray. They give far less leaf than pruned plantation bushes, which are picked again and again through the season. People who buy old-garden Menghai tea are paying for that slow, low-yield leaf, and it is why the same mountain can taste so different from its plantation tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:ox-factory-story",
+    "pageId": "menghai-county",
+    "sectionKey": "ox-factory-story",
+    "label": "The factory that ran on an ox",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "佛海",
+        "pinyin": "fóhǎi",
+        "gloss": "Fohai, the old name of Menghai"
+      },
+      {
+        "original": "范和钧",
+        "pinyin": "fàn héjūn",
+        "gloss": "Fan Hejun"
+      },
+      {
+        "original": "张石城",
+        "pinyin": "zhāng shíchéng",
+        "gloss": "Zhang Shicheng"
+      }
+    ],
+    "rev": 1,
+    "scope": "The first years of the Fohai factory, from one Chinese chronology.",
+    "text": "In 1940 most of the tea pressed in Menghai for its new factory and the office beside it was for Tibet. It came to about fifty tonnes of tight tea, against twenty tonnes of round cakes.\n\nThe town was called Fohai then. At the end of the 1930s two men were sent from Kunming to build the factory. Fan Hejun had studied in Paris, Zhang Shicheng at Tsinghua in Beijing. To reach the south of their own province they had to leave the country. They went west into Burma, down to Rangoon and back up through Kengtung. They set out on 1 April and arrived on 26 May.\n\nIt had electric generators, two tea dryers and a cutting machine. The factory's rolling machine was turned by an ox.\n\nIn 1942 Japan took Burma, and that was the road the tea left by. Planes bombed the town. Most of the workers were pulled out and a few people stayed behind to look after the place. Some of the tea waiting for Tibet was destroyed. The rest was spread among the tea shops, where it sat until 1946. Then it was sold, thousands of loads of it, and all of it went to Tibet.\n\nOne of the men who stayed was Zhou Guangze. In 1947, with the factory still shut, he used its printing machine to start a local newspaper. It ran for ten issues.",
+    "sourceIds": [
+      "sina-menghai-factory-history",
+      "sohu-four-factories-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The first years of the Fohai factory, from one Chinese chronology.",
+        "text": "In 1940 most of the tea pressed in Menghai for its new factory and the office beside it was for Tibet. It came to about fifty tonnes of tight tea, against twenty tonnes of round cakes.\n\nThe town was called Fohai then. At the end of the 1930s two men were sent from Kunming to build the factory. Fan Hejun had studied in Paris, Zhang Shicheng at Tsinghua in Beijing. To reach the south of their own province they had to leave the country. They went west into Burma, down to Rangoon and back up through Kengtung. They set out on 1 April and arrived on 26 May.\n\nIt had electric generators, two tea dryers and a cutting machine. The factory's rolling machine was turned by an ox.\n\nIn 1942 Japan took Burma, and that was the road the tea left by. Planes bombed the town. Most of the workers were pulled out and a few people stayed behind to look after the place. Some of the tea waiting for Tibet was destroyed. The rest was spread among the tea shops, where it sat until 1946. Then it was sold, thousands of loads of it, and all of it went to Tibet.\n\nOne of the men who stayed was Zhou Guangze. In 1947, with the factory still shut, he used its printing machine to start a local newspaper. It ran for ten issues.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-D6B9CA7E941611F3678A0539",
+          "EVIDENCE-9A21AFADE87BE3C37D68C546",
+          "EVIDENCE-A454EE738D0FDD2BFFF7F27E",
+          "EVIDENCE-194B0155A5AF9291FFB0517A",
+          "EVIDENCE-2B295D7E40004017B821798E",
+          "EVIDENCE-5DE4A249DFB398B193F59D5D",
+          "EVIDENCE-1DCF2C0355AA58E977888341",
+          "EVIDENCE-9178E1E8ECF511E832BAF7F4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:peoples",
+    "pageId": "menghai-county",
+    "sectionKey": "peoples",
+    "label": "Who tends the mountains",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布朗族",
+        "pinyin": "Bùlǎngzú",
+        "gloss": "Bulang people"
+      },
+      {
+        "original": "拉祜族",
+        "pinyin": "Lāhùzú",
+        "gloss": "Lahu people"
+      },
+      {
+        "original": "哈尼族",
+        "pinyin": "Hānízú",
+        "gloss": "Hani people"
+      }
+    ],
+    "rev": 1,
+    "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
+    "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which peoples are tied to Bulang, Nannuo and Mengsong within Menghai County; not every garden or village.",
+        "text": "Menghai’s tea mountains are not one community. Bulang Mountain is the home of the Bulang people, and the Bulang are widely credited as some of the first to grow and make tea here. Nannuo is mostly tended by Hani families today (the Aini branch), although the Bulang are said to have planted its earliest trees. In Mengsong, most of the old gardens were planted by Lahu villagers. Who planted and who picks shapes each mountain’s gardens and its tea, so a mountain name is a better guide to a cup than the county name.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:ripe-origins",
+    "pageId": "menghai-county",
+    "sectionKey": "ripe-origins",
+    "label": "Where ripe pu’er began",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year it was first made, 7 for the main leaf grade in the blend, 2 for Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Ripe pu’er was born in the early 1970s, when Yunnan’s state factories learned to speed up ageing by wet piling the leaf, and Menghai Tea Factory was one of the first to master it. Its 7572 cake became the benchmark ripe recipe, the cup other ripe teas are still judged against. The number reads as the recipe itself: 75 for the year the recipe began, 7 for the main leaf grade in the blend, 2 for the Menghai factory.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific is in the research note's agreed list: ripe pu'er by wet piling in the early 1970s, Menghai Tea Factory among the first to make it, 7572 as the ripe cake others are compared with, and the 75/7/2 reading. It keeps the hedged forms the note asks for ('the year the recipe began', 'main leaf grade'), follows rules 1 to 3 and matches Adrian's own worked example.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:ripe-origins-history",
+    "pageId": "menghai-county",
+    "sectionKey": "ripe-origins-history",
+    "label": "A factory before a name",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 1,
+    "scope": "A factory before a name",
+    "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+    "sourceIds": [
+      "menghai-factory-zhwiki",
+      "menghai-factory-zhwiki-wetpile",
+      "wodui-menghai-enwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A factory before a name",
+        "text": "Sources disagree on dates. Chinese Wikipedia says the Fohai experimental tea factory, forerunner of Menghai Tea Factory, was founded in 1940, that wet-pile fermentation tests began in 1964 and a basic process was finished in 1966. English Wikipedia says Menghai and Kunming first developed wo dui, the wet piling, in 1973, with mass production of ripe tea from 1975. Either way, the work on ripe tea came decades after the factory began.",
+        "approvedAt": "2026-12-16",
+        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Chinese Wikipedia None, Chinese Wikipedia None, English Wikipedia None).",
+        "evidenceIds": [
+          "EVIDENCE-82D63DD77B6FB343677C886E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:scope",
+    "pageId": "menghai-county",
+    "sectionKey": "scope",
+    "label": "Western Xishuangbanna",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {},
+    "terms": [],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
+    "sourceIds": [
+      "teadb-menghai-county"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai County anchors much of western Xishuangbanna’s Pu’er landscape. Names such as Nannuo, Bulang, Mengsong, Hekai, Pasha, and Bada describe distinct mountain areas within the county rather than interchangeable synonyms for Menghai.",
+        "approvedAt": "2026-11-23",
+        "reason": "Backfilled from pages",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "Menghai County is the core of pu’er country in western Xishuangbanna. Nannuo, Bulang, Mengsong, Hekai, Pasha and Bada are distinct mountain areas within it, each with its own tea, not interchangeable names for Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": [
+          "EVIDENCE-5F496A300F5E710FC8FA80B0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-county:why-people-value-it",
+    "pageId": "menghai-county",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Menghai",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "menghai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐海",
+        "pinyin": "Měnghǎi",
+        "gloss": "Menghai"
+      }
+    ],
+    "rev": 2,
+    "scope": "Menghai County",
+    "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in warm, wet hills, and many of the trees are centuries old. That old-tree leaf is what tea people mean by Menghai’s mountain character: a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan, most of all on Bulang, while Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Menghai County",
+        "text": "For its trees, above all. Menghai’s old gardens grow in and beside living forest, in a warm, wet climate, and many of the trees are centuries old. That old-tree leaf is what gives its mountains their name among buyers. On Bulang it makes a strong cup whose bitterness turns quickly into a sweet, lasting finish, the quality the trade calls huigan. Nannuo gives a softer, more floral tea. The factory history made the name famous, but the trees are why buyers seek out its mountains.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-27: Every specific in the section is in the research note's agreed list: old gardens in and beside forest, a warm wet climate, centuries-old trees, Bulang's bitterness turning quickly sweet (huigan) and Nannuo being softer and more floral. It follows rule 1 by answering why people value Menghai, with history given as the reason the name is known. It has no stray numbers and keeps Bulang and Nannuo apart as places.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:green-88-story",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "green-88-story",
+    "label": "The 88 Green, the cake that proved dry storage",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "88青饼",
+        "pinyin": "bābā qīng bǐng",
+        "gloss": "88 Green cake"
+      },
+      {
+        "original": "陈国义",
+        "pinyin": "chén guóyì",
+        "gloss": "Chen Guoyi"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 88 Green cake; two accounts differ on why it stayed in Yunnan.",
+    "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+    "sourceIds": [
+      "jianshu-88-green",
+      "netease-88-green-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 88 Green cake; two accounts differ on why it stayed in Yunnan.",
+        "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": [
+          "EVIDENCE-8B19AD94E253B0D073B051AD",
+          "EVIDENCE-FF740CF81F958038FCC76FE0",
+          "EVIDENCE-20039AC598D94A6749700336",
+          "EVIDENCE-F080D71C90891AC91385FD88",
+          "EVIDENCE-DEECA5840D81ED3C79347F5C",
+          "EVIDENCE-78AE6175D81772E39AA38740",
+          "EVIDENCE-22C5AB0BB6D5B46C9581A7C7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:maker-history",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "From Fohai to Menghai",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "佛海茶厂",
+        "pinyin": "fohai chachang",
+        "gloss": "Fohai Tea Factory"
+      },
+      {
+        "original": "范和钧",
+        "pinyin": "fan hejun",
+        "gloss": "first director"
+      }
+    ],
+    "rev": 1,
+    "scope": "founding to the state era",
+    "text": "The factory was founded in 1940 as the Fohai experimental tea factory, with Fan Hejun as its director. War stopped production in 1942. It came back to work in the early 1950s under the state tea company, and when Fohai County was renamed Menghai the factory took the new name too. Through the 1970s and 1980s it was one of the three main state makers of pu'er, with Xiaguan and Kunming.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p43",
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "founding to the state era",
+        "text": "The factory was founded in 1940 as the Fohai experimental tea factory, with Fan Hejun as its director. War stopped production in 1942. It came back to work in the early 1950s under the state tea company, and when Fohai County was renamed Menghai the factory took the new name too. Through the 1970s and 1980s it was one of the three main state makers of pu'er, with Xiaguan and Kunming.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1940 and Fan Hejun in two opened sources; restart year given as early 1950s because they differ by one year",
+        "evidenceIds": [
+          "EVIDENCE-503E1D7D855B907E18C912A1",
+          "EVIDENCE-96BEEE8E8458DFDF95701583",
+          "EVIDENCE-FEDEE379DFE57203AA69398A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "menghai-tea-factory:piling-why",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "piling-why",
+    "label": "Why its pile behaved differently",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the effect of climate on piling",
+    "text": "Wet piling is a fermentation, so the weather around the heap is part of the recipe. The method Yunnan's factories learned in Guangdong did not carry over unchanged: temperature and moisture were different, and they reached a good result by trial and error. Ho King Shing, a Hong Kong merchant who has handled pu'er for decades, puts Menghai's later strength in ripe tea down to where the factory stands. Xishuangbanna is subtropical, warm and damp enough for a pile to work well. He offers this as a guess, and it has not been measured, but it fits what makers say about piling: the same leaf and the same steps can give a different tea in another town.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p19",
+      "global-tea-hut-2017-11-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the effect of climate on piling",
+        "text": "Wet piling is a fermentation, so the weather around the heap is part of the recipe. The method Yunnan's factories learned in Guangdong did not carry over unchanged: temperature and moisture were different, and they reached a good result by trial and error. Ho King Shing, a Hong Kong merchant who has handled pu'er for decades, puts Menghai's later strength in ripe tea down to where the factory stands. Xishuangbanna is subtropical, warm and damp enough for a pile to work well. He offers this as a guess, and it has not been measured, but it fits what makers say about piling: the same leaf and the same steps can give a different tea in another town.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; the opinion is told as one person's guess",
+        "evidenceIds": [
+          "EVIDENCE-AE269A0D5FE51A8D56DA0614",
+          "EVIDENCE-48CD4864831EFF986DB1B510"
+        ]
       }
     ],
     "pageVisibility": "public"

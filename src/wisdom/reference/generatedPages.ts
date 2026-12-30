@@ -12,7 +12,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "\"\"",
       "parentId": "shou",
       "classOf": "shou",
-      "sourceIds": [],
+      "sourceIds": [
+        "global-tea-hut-2018-12-p43"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -27,6 +29,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "before-numbers-story",
+          "label": "Before the numbers",
+          "text": "A cake of 7572 should taste like the last one: dark, smooth and sweet. That sounds ordinary now. Before the numbers it was unusual.\n\nIn the years of Red Seal, the blend changed with whoever was ordering. Hong Kong's old merchants remembered that a buyer's wishes could decide what went into a cake. One order was made to taste like Blue Label Song Pin, an old private brand. Two cakes in the same wrapper could be full of buds or full of big leaves.\n\nIn the middle of the 1970s the factories began to write their recipes down and give them numbers. 7572 was one of the first, with the raw cakes 7532 and 7542. From then on you could ask for a tea by its number and expect to know what you would get.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p43"
+          ]
+        },
+        {
           "key": "what-it-does-not-say",
           "label": "What the number does not tell you",
           "text": "The 75 is the year of the recipe, not the year of the cake. A 7572 pressed in 2010 and one pressed in 2023 carry the same number, so the year of pressing has to come from the wrapper or the batch record. The number also does not say how old the tea is, how it was stored, or whether it is a good example of the recipe. Young cakes can still taste of piling, while well stored older ones have settled and softened, so two cakes with the same number can drink quite differently.",
@@ -37,6 +47,81 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Recipe, not grade of quality",
           "text": "Although the number carries a leaf grade, 7572 is not a quality grade like Gong Ting. It names a whole blend, and the 7 describes the main body of the leaf, not how fine or valuable the tea is. A ripe tea of smaller leaf is not a better 7572, and a cake sold as 7572 shows the factory’s recipe, not a mark of rank.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "aged-liu-bao",
+      "slug": "aged-liu-bao",
+      "kind": "leaf_grade",
+      "label": "Aged Liu Bao",
+      "nativeName": "陈年六堡",
+      "parentId": "liu-bao",
+      "classOf": "liu-bao",
+      "leaf": "dark",
+      "sourceIds": [
+        "global-tea-hut-2015-12-p25",
+        "global-tea-hut-2016-12-p29",
+        "global-tea-hut-2016-12-p45",
+        "jiemian-liubao-labels-2017",
+        "liupao-aging-2026",
+        "rmzxw-ipoh-liubao-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What aged Liu Bao is",
+          "text": "Aged Liu Bao is dark tea from Guangxi that has rested for about ten years or more. The leaf is black-brown and often still packed the way it travelled, pressed into a bamboo basket. The cup is deep red, smooth and sweet, with old wood and herbs in it, and at its best a scent the trade calls betel nut.",
+          "sourceIds": []
+        },
+        {
+          "key": "betel-nut",
+          "label": "What the betel nut scent is like",
+          "text": "Liao Jinliang comes from Ipoh, a Malaysian mining town where his family has drunk Liu Bao since his grandfather’s time. He once tried to describe the old tea that drinkers there count closest to betel nut. To him it smells like rain landing on hot sand, after a long day of fierce sun.",
+          "sourceIds": [
+            "rmzxw-ipoh-liubao-2021"
+          ]
+        },
+        {
+          "key": "ipoh-history",
+          "label": "The canteen vat",
+          "text": "In the tin mines of Ipoh, in Malaysia, the canteen cook boiled a great vat of Liu Bao each day and let it cool. Every man filled his flask before he went down. A miner from Sungai Lembing, on the other coast, said that an owner who gave no tea could find nobody to work for him.\n\nLiao’s grandfather brewed his at home, in a clay pot with a single hole the size of a teacup. Leaf and water went in through it, and the inside could never be washed. Liao never worked out how he got the used leaves out.\n\nFrom the late 1970s the tin stopped selling and the mines closed, one after another. The tea sat where it was. Some thirty years later people understood what that had done to it, and the hunt began: medicine shops and grocers first, then old collectors and the storerooms of restaurants. One man Liao met had dozens of baskets put away.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p29",
+            "rmzxw-ipoh-liubao-2021"
+          ]
+        },
+        {
+          "key": "shelters",
+          "label": "Rafts, then air raid shelters",
+          "text": "In the old days the ageing began on the journey. The tea left the hills on bamboo rafts, splashed by the river and warmed by the sun, and arrived a little changed.\n\nIn Wuzhou, where it is finished, the tea is usually rested for two or three years in old air raid shelters, where the air stays cool and damp.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p45"
+          ]
+        },
+        {
+          "key": "labels",
+          "label": "Reading an old box",
+          "text": "On Wuzhou’s old export codes, GX stands for Guangxi aged tea, which is what Hong Kong called Liu Bao. The last number is the grade: GX801 is first grade, GX802 second, GX803 third.\n\nOne tea in a black box is known as Liu Bao without earth. It was made for Japan, where the tea sold as a slimming tea, and the boxes were printed there. The character bao, fort, has the sign for earth at its foot. The Japanese printers left it off, and drinkers in China have called the tea by the missing piece ever since.",
+          "sourceIds": [
+            "jiemian-liubao-labels-2017"
+          ]
+        },
+        {
+          "key": "dating",
+          "label": "Why its age is so hard to prove",
+          "text": "Even experts struggle to date an old basket. When the tea came in, nobody thought its papers or dates were worth keeping. Some of it was packed in Hong Kong, or in Ipoh itself, by firms whose codes no one can read any more. After 1958, when Wuzhou made little tea, Hong Kong firms packed leaf from Yunnan and Sichuan under the Liu Bao name, and in the 1980s Malaysian shops did the same with leaf from Thailand and Myanmar.\n\nThe basket is one clue. The better it is made, the older it tends to be. But there is a saying: you can’t tell the year from the package, and you can’t tell new from old by the leaves.",
+          "sourceIds": [
+            "global-tea-hut-2015-12-p25"
+          ]
+        },
+        {
+          "key": "taste-why",
+          "label": "Three teas, up to twenty years old",
+          "text": "In 2026 researchers compared three Liu Baos from one Wuzhou company, all kept in the same kind of shelter for 8, 13 and 20 years. An electronic tongue, a set of sensors that reads taste, found the oldest the sweetest, and the least sour and bitter.\n\nNot everything rose or fell steadily, though. Catechins, which taste bitter, and amino acids, which taste savoury, were highest in the middle tea, at 13 years, and lower on both sides of it. Caffeine hardly changed. The liquor grew brighter with age, and less red, where earlier studies had found it turning redder. It is only three teas, as the authors point out themselves.",
+          "sourceIds": [
+            "liupao-aging-2026"
+          ]
         }
       ]
     },
@@ -91,6 +176,159 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "aged-tea",
+      "slug": "aged-tea",
+      "kind": "leaf_grade",
+      "label": "Aged tea",
+      "nativeName": "老茶",
+      "classOf": "any",
+      "leaf": "dark",
+      "sourceIds": [
+        "beijing-news-undated-cakes-2025",
+        "chenxiang-tieguanyin-2026",
+        "global-tea-hut-2013-11-p5",
+        "liquor-bomb-pulse-2016",
+        "puer-vintage-nir-2025",
+        "sohu-old-tie-guan-yin-2023",
+        "wikipedia-bomb-pulse"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What the word promises",
+          "text": "Aged means a tea has been kept. It doesn’t say for how long, or where, or whether anyone looked after it. For old Tie Guan Yin the Chinese standard asks for five years. Some people who drink old oolong save the word for about thirty.\n\nOld tea costs more than new, so there is money in adding a few years. And you can’t see a year by looking at a leaf. Researchers who studied old Tie Guan Yin in 2026 wrote that there is no standard way to check the year on the label, and that wrong labels are common.",
+          "sourceIds": [
+            "chenxiang-tieguanyin-2026",
+            "global-tea-hut-2013-11-p5",
+            "sohu-old-tie-guan-yin-2023"
+          ]
+        },
+        {
+          "key": "shop-story",
+          "label": "The factory forgot to print the date",
+          "text": "Someone in China bought four stacks of pu’er cakes online for 2,880 yuan. The wrappers had everything on them, the name, the weight, the factory and its address. Only the date was missing, and by then one cake had been started.\n\nThe shop had an answer. The factory forgot to print it. This tea is from 2008. If you don’t like it, send it back, and keep the one you have started as a present.\n\nThe buyer wrote to the market office for the place named on the wrapper. The office went to look. There was no tea factory at that address, and no factory of that name in the area.\n\nSo it went to court. The shop said it had bought the cakes from a middleman and couldn’t have known. The judges said that with a tea like this the year is one of the main things being sold. In 2025 the shop had to give the money back, and ten times the price on top: 28,800 yuan.",
+          "sourceIds": [
+            "beijing-news-undated-cakes-2025"
+          ]
+        },
+        {
+          "key": "paper-clues",
+          "label": "What the paper can tell you",
+          "text": "A wrapper can only tell you how old the wrapper is. But it can still catch a lie.\n\nLook for the standard number, a line of small print that starts with GB. It ends with the year the standard came out. The one for pu’er ends in 2008. If a cake says it was wrapped in 2004 and carries that number, the paper is newer than the story.\n\nLook at who made it, and whether they were in business yet. And ask where the tea has been all this time. Someone who really kept it can usually tell you.",
+          "sourceIds": []
+        },
+        {
+          "key": "laboratory-why",
+          "label": "What a laboratory can see",
+          "text": "Two recent studies let a computer guess the year. In one, researchers shone infrared light on two hundred samples of pu’er from Wuliang Mountain, made in five different years, and when the computer was given samples it hadn’t met before it was right almost every time. In the other it sorted Tie Guan Yin labelled from 5 to 40 years old, and was right about 93 times in a hundred.\n\nBut the pu’er all came from one place and had all been kept cool, sealed and dry. The Tie Guan Yin all came from one supplier’s warehouse. A cake that spent ten years in Hong Kong and ten in Beijing is a much harder question, and nobody has shown that a machine can answer it.\n\nThe Tie Guan Yin study found something else. Between about ten years and twenty five, the mix of scents in the leaf stayed much the same, even though people tasting it found flowers and fruit slowly turning to wood and herbs. Ten and twenty look very alike from the inside.",
+          "sourceIds": [
+            "chenxiang-tieguanyin-2026",
+            "puer-vintage-nir-2025"
+          ]
+        },
+        {
+          "key": "bomb-why",
+          "label": "The bombs in the leaf",
+          "text": "There is one clock nobody can wind back. In the 1950s and early 1960s hundreds of nuclear bombs were tested above ground. They almost doubled the amount of one rare kind of carbon in the air, carbon 14. Most testing in the open stopped in 1963, and the level has been falling ever since. A leaf is built out of the air of the year it grew in, so it carries that year’s level for good.\n\nIn 2016 scientists used this to check the age of old Chinese liquor. It worked for bottles from the last fifty years, though with one kind the answer was two or three years out. Tea is a leaf, so it ought to work on tea too. As far as we know, nobody has published a test.",
+          "sourceIds": [
+            "liquor-bomb-pulse-2016",
+            "wikipedia-bomb-pulse"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What you can notice yourself",
+          "text": "People often notice that a tea really kept for years is quiet: soft, dark and sweet, with wood, dried fruit or herbs, and wet leaves that still open and bend.\n\nLeaf that was baked hard to look old is black and shiny, smells burnt, and stays stiff in the pot. Leaf that was kept damp to hurry it smells of a cellar.",
+          "sourceIds": [
+            "sohu-old-tie-guan-yin-2023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "aged-white-tea",
+      "slug": "aged-white-tea",
+      "kind": "leaf_grade",
+      "label": "Aged white tea",
+      "nativeName": "老白茶",
+      "classOf": "white",
+      "leaf": "white",
+      "sourceIds": [
+        "aged-new-white-mice-2026",
+        "netease-fuding-white-2022",
+        "sina-old-shoumei-2014",
+        "sohu-white-tea-cakes-2017",
+        "white-tea-storage-years-2024",
+        "xu-white-tea-storage-2019"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What aged white tea is",
+          "text": "Aged white tea, lao bai cha, is white tea that has been kept for years. Many drinkers start using the name at five or six. The silver down on the buds dulls to grey, and the leaves turn different colours at different speeds, so green, yellow, brown and black can all lie in one handful.\n\nThe cup goes from pale to amber and then red, and the taste from fresh and flowery to dates, honey and herbs. A lot of it is Shou Mei, the big, late, leafy pick.",
+          "sourceIds": [
+            "sina-old-shoumei-2014"
+          ]
+        },
+        {
+          "key": "tea-house-story",
+          "label": "The cheap tea in the back of the tea house",
+          "text": "There used to be a joke about how to make Shou Mei. Sweep up the leaves in the front yard, let them dry in the sun, and it’s done.\n\nIt was the cheapest white tea there was. The tea houses of Hong Kong and Macau bought it in bulk and poured it with the dim sum. It could be brewed again and again, and people said it cooled you down in the heat. When Macau put its tea drinking on four postage stamps in 2000, the one for the tea house had Shou Mei on it.\n\nWith that much coming in, some of it got left at the back for years, and nobody meant anything by it.\n\nThen people learned to pay for old pu’er, and buyers began to wonder what else might have got better while no one was looking. Most white tea had been sent abroad, so there was hardly any old stock in China. The price went up several times over.\n\nA collector who tells this story used to buy Shou Mei as an everyday summer tea. When the fakes came in, the collector stopped. What is left, some of it in yellow boxes from about the 1990s, gets drunk slowly.",
+          "sourceIds": [
+            "sina-old-shoumei-2014"
+          ]
+        },
+        {
+          "key": "cake-story",
+          "label": "The first cakes nobody wanted",
+          "text": "White tea used to be sold loose. In the later 1990s somebody in Guangdong had a warehouse full that wasn’t moving, and pressed some of it into cakes, the way pu’er is pressed. The cakes didn’t move either. A tea company in Fuding took them off their hands in about 2000, cheap.\n\nSomebody else who liked old tea had bought leaf from about 2003 from the same company, and in 2007 had eleven thousand cakes pressed from it in Yunnan. Some of them grew golden flowers, which nobody had planned. Soon after, the Fuding company pressed cakes of its own from White Peony it had kept since 1994, and wrote on the wrapper: China’s first white tea cake.\n\nIt wasn’t, quite. But it was the first that shops could sell, and it sold out. That is how someone who later worked for the company tells it.",
+          "sourceIds": [
+            "sohu-white-tea-cakes-2017"
+          ]
+        },
+        {
+          "key": "road-pavilions",
+          "label": "A vat for whoever was walking past",
+          "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in some of the granny tea and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+          "sourceIds": [
+            "sina-old-shoumei-2014"
+          ]
+        },
+        {
+          "key": "saying",
+          "label": "Is it really medicine at three years?",
+          "text": "One year a tea, three years a medicine, seven years a treasure. Everyone who sells white tea knows the line, and nobody seems to know who said it first.\n\nFujian did use white tea as medicine long before the line was on every box. A twentieth century record of Taimu Mountain calls the mountain’s downy bud tea cooling, compares it to rhinoceros horn, and names it the great cure for measles. That was belief, and it says nothing about how old the tea should be.\n\nWhen laboratories did test old against young, the answers were mixed. In 2019 a laboratory compared white tea kept for one, three and five years, and the older the tea, the weaker it was as an antioxidant. In 2026 mice on a fatty diet were given either new white tea or ten year old white tea for four weeks. The new tea did more to keep their weight down. The old tea did more for the liver and the cholesterol. We found no trial that asked the question with people.",
+          "sourceIds": [
+            "aged-new-white-mice-2026",
+            "netease-fuding-white-2022",
+            "xu-white-tea-storage-2019"
+          ]
+        },
+        {
+          "key": "clock-why",
+          "label": "The clock inside the leaf",
+          "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, and the fifteen year old teas had several times as much of it as the new ones.",
+          "sourceIds": [
+            "white-tea-storage-years-2024"
+          ]
+        },
+        {
+          "key": "fakes",
+          "label": "How new tea is made to look old",
+          "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens fast. Shao Keping, a senior technician at a white tea research centre in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf matters most. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+          "sourceIds": [
+            "sina-old-shoumei-2014"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "In aged white tea people often notice dried dates, honey, old wood and Chinese herbs, an amber to red cup, and a thick, soft, sweet taste. The flowers of the young tea are mostly gone.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "ailao-mountain",
       "slug": "ailao-mountain",
       "kind": "tea_area",
@@ -100,6 +338,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "enwiki-ailao-mountains-2026",
+        "global-tea-hut-2016-07-p23",
         "global-tea-hut-2018-09-p81",
         "global-tea-hut-2018-12-p19",
         "jingdong-market-plants-2025",
@@ -141,6 +380,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2018-09-p81",
             "jingdong-market-plants-2025"
+          ]
+        },
+        {
+          "key": "kucong-story",
+          "label": "Auntie Ai's tea for important guests",
+          "text": "Auntie Ai is Kucong, one of the peoples of the Ailao mountains. She makes tea the way it was once made for important guests. She roasts raw pu'er leaves in a dry clay jar, and holds it out so everyone can smell them. She pops rice that has been dyed yellow with flowers. She melts brown sugar and pine resin over the coals until they bubble. Then it all goes into the jar with water and boils. Everyone gets one small cup, and she apologises that it is so little.",
+          "sourceIds": [
+            "global-tea-hut-2016-07-p23"
           ]
         },
         {
@@ -197,6 +444,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Alishan on a label",
           "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "alishan-zhulu",
+      "slug": "alishan-zhulu",
+      "kind": "tea_type",
+      "label": "Alishan Zhulu",
+      "nativeName": "阿里山珠露",
+      "parentId": "oolong",
+      "madeIn": [
+        "alishan"
+      ],
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "ncmb-shizhuo",
+        "ncmb-zhulu-1997",
+        "ncmb-zhulu-name"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Zhulu is",
+          "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+          "sourceIds": [
+            "ncmb-zhulu-1997"
+          ]
+        },
+        {
+          "key": "stone-table-story",
+          "label": "The immortal’s footprint",
+          "text": "Shizhuo means stone table. There was a great flat rock there, square and thick like a table, and in the top of it was a footprint, far too big for a person. The villagers knew whose it was. An immortal had left it there long ago.\n\nUntil 1961 whatever they grew went down the mountain on somebody’s back. That year the villagers cut a farm road themselves, and in 1982 the Alishan highway came through.",
+          "sourceIds": [
+            "ncmb-shizhuo"
+          ]
+        },
+        {
+          "key": "vice-president-story",
+          "label": "Someone famous has to name it",
+          "text": "Tea was new here. The village planted its first Qingxin at the beginning of the 1980s, and it did well. Then the middlemen came and the prices they offered were bad. So in 1986 the growers got together to sell as one.\n\nThe next year they took a stall at a big tea show in Taipei. The guest of honor was Xie Dongmin, a former vice president. He cut the ribbon, walked round and stopped at their stall to taste. He liked it very much. The growers saw their chance and asked him to give it a name.\n\nHe called it Zhulu, pearl dew, for the drops that hang on the leaves in the early morning. In the township they have another name for it. They call it green gold.",
+          "sourceIds": [
+            "ncmb-zhulu-name"
+          ]
         }
       ]
     },
@@ -534,7 +824,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Asahi is",
-          "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
+          "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.\n\nAsahi asks a lot of its growers. They speak of a modest crop and a short time to pick it, and in Uji the leaf is picked by hand. Kyoto Prefecture notes that it is much used for competition teas.",
           "sourceIds": [
             "japan-ssr-parentage-2021",
             "wikipedia-gyokuro"
@@ -674,6 +964,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "awa-bancha",
+      "slug": "awa-bancha",
+      "kind": "tea_type",
+      "label": "Awa bancha",
+      "nativeName": "阿波晩茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [
+        "awa-bancha-bacteria-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A tea made the way you make pickles",
+          "text": "Most tea is picked young. This one waits until the middle of July, when the leaves are big and thick. That is the ban in its name: late.\n\nIt comes from the hill towns of Tokushima, on Shikoku, above all Kamikatsu and Naka. Every leaf is stripped off the bush, some pickers winding wire round their gloves to do it. The leaves are boiled, rubbed to scratch their skins and packed into a tub under a heavy stone for two weeks or more. Then they dry in the sun. The cup is pale gold, light and gently sour, and low in caffeine.",
+          "sourceIds": []
+        },
+        {
+          "key": "history",
+          "label": "Every house its own",
+          "text": "One story says the great monk Kobo Daishi taught it to the villagers some twelve hundred years ago. Nobody can show that he did.\n\nDown along the Naka river it was made to sell, and went to other parts of Japan. Up in Kamikatsu it was mostly made for the house. Each family boils and rubs and weighs down its tea in the way its grandparents did, and no two houses taste quite the same.",
+          "sourceIds": []
+        },
+        {
+          "key": "house-why",
+          "label": "The house is in the tea",
+          "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
+          "sourceIds": [
+            "awa-bancha-bacteria-2021"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice a soft lemony sourness, dry grass and a clean, sweet finish.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "ba-xian",
       "slug": "ba-xian",
       "kind": "cultivar",
@@ -702,6 +1032,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2022-06-p23"
           ]
+        },
+        {
+          "key": "story",
+          "label": "Eight cuttings that lived",
+          "text": "The story most often told begins in 1898, when a grower from Li Zai Ping, on Wudong, took cuttings from an old dark leafed tree and eight of them lived. They were planted in different gardens and grew into different shapes, yet the tea from all eight was as good as the mother tree's. In 1958 visitors came to see them and were reminded of the eight immortals, each crossing the sea in their own way. Accounts differ on who the visitors were.",
+          "sourceIds": []
         },
         {
           "key": "plant",
@@ -986,6 +1322,95 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "bai-ya-qi-lan",
+      "slug": "bai-ya-qi-lan",
+      "kind": "tea_type",
+      "label": "Bai Ya Qi Lan",
+      "nativeName": "白芽奇兰",
+      "parentId": "oolong",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "fujian-daily-qilan-2025",
+        "fujian-yanhuang-qilan-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "White bud, rare orchid",
+          "text": "Bai ya is white bud and qi lan is rare orchid. The young shoots are yellow green with white down on the tips, and the finished tea smells of orchid. The grown leaf is dark green and narrow, like a bamboo leaf. It is made as a rolled oolong, and the orchid is what the makers try to keep.\n\nIt is from Pinghe, a mountain county in the south of Fujian that is better known for fruit.",
+          "sourceIds": [
+            "fujian-daily-qilan-2025"
+          ]
+        },
+        {
+          "key": "well-story",
+          "label": "The bush by the well, and the one by the stream",
+          "text": "They say that in the Qianlong years, some two hundred and fifty years ago, a strange tea bush grew beside an old well in the village of Pengxi. The tips had white down on them, and in the cup it smelled of orchids.\n\nWhat happened next is on record. It was the autumn of 1981. He Jinneng, an old tea grower in the same village, was looking through the bushes on the bank of the stream and stopped at one. It was nearly two metres high and three across, far stronger than the rest, with white down on its buds. New plants were raised from it, and experts gave them the name.\n\nForestry experts have since put the mother trees at more than two hundred and fifty years, which would make them as old as the story. Two of them are still standing in a tea farm there.",
+          "sourceIds": [
+            "fujian-daily-qilan-2025",
+            "fujian-yanhuang-qilan-2020"
+          ]
+        },
+        {
+          "key": "pomelo-story",
+          "label": "Too high for pomelos",
+          "text": "Pinghe is pomelo country, with hundreds of thousands of tonnes of the flowers alone every spring. In 2015 a farmer named Zhu Caifa rented a hillside at 930 metres and planted it with them. It was too cold. The fruit was poor and so was the money. So a few years ago he changed to tea, and the next spring it brought him more than 200,000 yuan. The county wants the rest of the high ground to go the same way.\n\nThe two have met again, in the flowers. A pomelo tree makes far too many blossoms, and a large part of them have to be picked off so that the fruit can grow. Now some of them go to the tea makers, who lay them in with the finished Qi Lan and let the tea take up the scent, as jasmine tea is made.",
+          "sourceIds": [
+            "fujian-daily-qilan-2025"
+          ]
+        },
+        {
+          "key": "lin-yutang-story",
+          "label": "The second cup",
+          "text": "Lin Yutang, who explained China to America in the 1930s in best selling books, was from Pinghe. He is the one who said that a Chinese person with a teapot is happy anywhere.\n\nHe also said tea is at its best on the second infusion. The first is like a girl of twelve or thirteen, the second a girl of sixteen, and the third a married woman.\n\nA writer who spent three years in a tea village there says Lin grew up on this tea and learned to taste from it. If he did, he had another name for it. Bai Ya Qi Lan was only named after he died.",
+          "sourceIds": [
+            "fujian-yanhuang-qilan-2020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bailin-gongfu",
+      "slug": "bailin-gongfu",
+      "kind": "tea_type",
+      "label": "Bailin Gongfu",
+      "nativeName": "白琳工夫",
+      "parentId": "red",
+      "madeIn": [
+        "fuding"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-bailin-2018"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red tea with white down",
+          "text": "Fuding is one of the two homes of Silver Needle, the white tea, and Bailin is one of its tea towns. The same downy bush makes this red tea. The down doesn’t vanish, it turns orange and gold, so the leaf is thin, curled and full of light threads. The tea is a bright, clear red, fresh and soft. A hundred years ago it had a name for that, ju hong, tangerine red.",
+          "sourceIds": [
+            "sohu-bailin-2018"
+          ]
+        },
+        {
+          "key": "leaf-gone-red-story",
+          "label": "A bad batch",
+          "text": "Red tea in Bailin used to be made from small old bushes. It changed early in the twentieth century.\n\nThe story they tell is about Yuan Ziqing, a tea merchant in Bailin whose tea was struggling against Keemun. One day he met a man on the road with a load of picked leaf meant for white tea. It had been carried too far in the heat and had started to go red. Nobody wanted it. Yuan bought the lot, cheap, took it home and finished it as red tea.\n\nIt was better than what he had been making on purpose. So he used the white tea bush from then on, only the youngest leaf.\n\nThe man on the road may just be a good story. The bush is not. A family named Chen in the next town, Diantou, had begun making red tea from it, and the tea house He Mao Zhi, which people say was Yuan’s, made it famous.",
+          "sourceIds": [
+            "sohu-bailin-2018"
+          ]
+        },
+        {
+          "key": "white-tea-town",
+          "label": "When red was the famous one",
+          "text": "Today people come to Bailin for white tea, and most of them have never heard of the red. It used to be the other way round. In the late nineteenth century Fuding sent out twenty thousand chests of red tea. Later it went by sea to Yingkou in the north-east, and on through the border town of Manzhouli to the Soviet Union. At the end of the 1950s buyers abroad began to want less of it. In the early 1970s the district changed over to other tea, and the red was nearly forgotten.",
+          "sourceIds": [
+            "sohu-bailin-2018"
+          ]
+        }
+      ]
+    },
+    {
       "id": "bamboo-tube",
       "slug": "bamboo-tube",
       "kind": "leaf_grade",
@@ -997,6 +1422,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "dixu-aroma-2025",
         "global-tea-hut-2017-08-p21",
         "global-tea-hut-2018-12-p19",
+        "sina-girls-tea-2020",
+        "sohu-bamboo-tea-2016",
+        "sohu-wenshan-tea-customs-2020",
         "wikipedia-puer"
       ],
       "sections": [
@@ -1016,6 +1444,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
           "sourceIds": [
             "dixu-aroma-2025"
+          ]
+        },
+        {
+          "key": "girls-tea-story",
+          "label": "The girls' tea",
+          "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
+          "sourceIds": [
+            "sina-girls-tea-2020",
+            "sohu-bamboo-tea-2016",
+            "sohu-wenshan-tea-customs-2020"
           ]
         },
         {
@@ -1039,6 +1477,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice",
           "label": "What people often notice",
           "text": "People often notice a fresh woody scent of bamboo, some charcoal or smoke from the fire, and a cup that sits between a roasted green tea and a young raw pu'er.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "ban-komaen",
+      "slug": "ban-komaen",
+      "kind": "tea_area",
+      "label": "Ban Komaen",
+      "parentId": "phongsali",
+      "leaf": "sheng",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "leaf-story",
+          "label": "Trees that may be older than the village",
+          "text": "To pick tea in Ban Komaen you climb. The trees are the large-leaf kind, up to six metres high, with trunks as thick as thirty centimetres. Phunoi pickers go up barefoot and take the leaves one by one.\n\nThe village says the oldest trees have stood for more than 400 years. Nobody has dated them, and people don’t agree on how they got there. One telling has Chinese settlers planting them. In another nobody planted them at all, and they grew by themselves.\n\nThere is a puzzle in it. Many accounts have the Phunoi arriving in Phongsali only at the end of the 1700s. If both dates are right, the trees were there first.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-it-is",
+          "label": "Where Ban Komaen is",
+          "text": "Ban Komaen is a Phunoi village in Phongsali, the far north of Laos, about 18 kilometres from the provincial town. Its tea stands on steep slopes at around 1,400 metres. China is about 80 kilometres away.",
+          "sourceIds": []
+        },
+        {
+          "key": "phunoi-history",
+          "label": "The people who kept the border",
+          "text": "The Phunoi speak a language related to those of the hill peoples of Yunnan. The rulers of the lowlands relied on them to watch the border. One line of scholarship says that this is what made them one people: guarding the same line, more than sharing the same forebears.",
+          "sourceIds": []
+        },
+        {
+          "key": "tea-cigar",
+          "label": "Tea in the shape of a cigar",
+          "text": "One tea sold here looks like something to smoke. The dried leaf is pressed into a hollow stick of bamboo and takes its shape. Visitors call it a tea cigar.",
+          "sourceIds": []
+        },
+        {
+          "key": "label-abroad",
+          "label": "What it is called once it leaves",
+          "text": "Most tea from the old trees of this region goes to China. The Swiss aid group Helvetas, which has worked with the growers, says it has been sold there as Chinese green tea.",
           "sourceIds": []
         }
       ]
@@ -1101,7 +1580,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "班章",
       "parentId": "menghai-county",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "global-tea-hut-2019-03-p17",
+        "global-tea-hut-2021-07-p17"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -1110,10 +1592,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "old-and-new",
-          "label": "Lao Banzhang and Xin Banzhang",
-          "text": "Xin Banzhang means New Banzhang. It was founded by people who moved out of the old village. The two are priced very differently, with Lao Banzhang far higher. Sellers say Xin Banzhang is less bitter, but too few places agree on that to treat it as settled.",
-          "sourceIds": []
+          "key": "leaf",
+          "label": "Trees along the village road",
+          "text": "At Lao Banzhang the buds are fat and strong. Some thirty patches of old trees lie along a road that loops about eight kilometres round the village. In 2008 the village and a tea factory spent nearly a month counting, and put the trees with trunks over thirty centimetres around at more than 110,000.",
+          "sourceIds": [
+            "global-tea-hut-2019-03-p17",
+            "global-tea-hut-2021-07-p17"
+          ]
         },
         {
           "key": "known-for",
@@ -1122,9 +1607,26 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "story",
+          "label": "Land that was given",
+          "text": "By the usual account, the Hani who tend the oldest trees at Lao Banzhang did not plant them. The village is said to be about five hundred years old, and some of its trees older than that.\n\nThey say that in 1476 a group of Hani came over from Gelanghe, looking for somewhere to live. The Bulang of a village called Lao Man’e were already here, with their tea. They gave the newcomers a piece of their land, trees and all. In return the Hani sent grain and other goods to Lao Man’e each year, a rent and a thank-you in one, and went on doing so until at least 1990.",
+          "sourceIds": [
+            "global-tea-hut-2019-03-p17"
+          ]
+        },
+        {
           "key": "history",
-          "label": "A price that rose fast",
-          "text": "Prices for fresh leaf and finished tea rose steeply from the early 2000s, and the village became one of the best known names in pu’er.",
+          "label": "From 8 yuan to 12,000",
+          "text": "Not long ago the tea was worth very little. The villagers raised cattle and grew corn. When some families left around 1980 to start another village, they gave up their old tea trees, because the walk was too long and the leaf was not worth it. In 2000 a kilo sold for 8 yuan. By 2019 it had reached 12,000.\n\nBy 2021 there was a bank at the village entrance. Gao Xiaocheng, a young village head, looked back fondly on a childhood spent herding cattle. “Things were simpler then,” he said.",
+          "sourceIds": [
+            "global-tea-hut-2019-03-p17",
+            "global-tea-hut-2021-07-p17"
+          ]
+        },
+        {
+          "key": "old-and-new",
+          "label": "Lao Banzhang and Xin Banzhang",
+          "text": "Xin Banzhang means New Banzhang. It was founded by people who moved out of the old village. The two are priced very differently, with Lao Banzhang far higher. Sellers say Xin Banzhang is less bitter, but too few places agree on that to treat it as settled.",
           "sourceIds": []
         },
         {
@@ -1212,6 +1714,36 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "batabata-cha",
+      "slug": "batabata-cha",
+      "kind": "tea_type",
+      "label": "Batabata cha",
+      "nativeName": "バタバタ茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The tea named after a busy hand",
+          "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
+          "sourceIds": []
+        },
+        {
+          "key": "birudani-story",
+          "label": "Come over, the tea is on",
+          "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "bei-dou",
       "slug": "bei-dou",
       "kind": "cultivar",
@@ -1248,6 +1780,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2018 study took fresh leaf from fourteen Wuyi cultivars grown in the same area under the same care. In thirteen of them theanine, the amino acid tied to sweetness and savour, was the leading amino acid. Bei Dou was the exception, with more glutamate, 1.2 mg per gram, than theanine, 0.8 mg. Its free amino acids came to 3.11 mg per gram in all, the lowest of the fourteen, while its EGCG, at about 116 mg, was the second highest. Da Hong Pao, measured beside it as a separate cultivar, had about three times the theanine. This is raw leaf, and withering, shaking and roasting change it a great deal.",
           "sourceIds": [
             "chen-2018-wuyi-metabolites"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beigang-maojian",
+      "slug": "beigang-maojian",
+      "kind": "tea_type",
+      "label": "Beigang Maojian",
+      "nativeName": "北港毛尖",
+      "parentId": "yellow",
+      "leaf": "yellow",
+      "sourceIds": [
+        "rmzxw-yonghu-2018",
+        "sohu-hunan-small-yellow-2023",
+        "tang-guoshi-bu"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The leaf that is patted till it sweats",
+          "text": "Beigang is flat land beside the lakes at Yueyang in Hunan. The tea is picked five or six days after Qingming, as a bud with one to three leaves, and comes out curled and full with white down on it. The cup is a clear gold, and the taste is thick and mellow.\n\nThe yellowing has a name of its own here. After the pan and the rolling, the leaf is pai han, patted till it sweats.",
+          "sourceIds": [
+            "sohu-hunan-small-yellow-2023"
+          ]
+        },
+        {
+          "key": "king-story",
+          "label": "The king’s tea shelf",
+          "text": "In the 700s Chang Lu went to Tibet as an envoy of the Tang court. One day he was boiling tea in his tent.\n\nWhat’s that? asked the king of Tibet.\n\nIt washes away your troubles and cures your thirst, said Chang Lu. It is called tea.\n\nI have some of that, said the king.\n\nHe sent for it, and pointed at them one by one. This one is from Shouzhou. This is from Shuzhou. This is from Guzhu, this from Qizhou, this from Changming. And this one is from Yonghu.\n\nYonghu is the lake at Yueyang, and Beigang is on its shore. Its tea was one of the best known in the country then, and the same book that tells this story lists it.\n\nIt isn’t the same tea. In the Tang they steamed the leaf and pressed it into cakes. But it came from the shore of the same lake, and the king had some before the man from China showed him what tea was.",
+          "sourceIds": [
+            "rmzxw-yonghu-2018",
+            "tang-guoshi-bu"
+          ]
+        },
+        {
+          "key": "monks-story",
+          "label": "What the monks sold as leftovers",
+          "text": "Across the water from Beigang is Junshan, the island whose tea went to the emperor. It’s a very small island. Once the emperor’s share was packed, the monks sold what was left over.\n\nA county gazetteer from the 1870s says how they managed. Now and then, they mixed in some Beigang.",
+          "sourceIds": [
+            "rmzxw-yonghu-2018"
           ]
         }
       ]
@@ -1381,6 +1954,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "benifuki-catechins-2019"
           ]
+        },
+        {
+          "key": "red-tea-history",
+          "label": "A red tea that began with a trip to India",
+          "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+          "sourceIds": []
         },
         {
           "key": "catechins-why",
@@ -1560,7 +2139,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "冰岛",
       "parentId": "lincang",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "china-newsweek-bingdao-2021",
+        "jiemian-lincang-tea"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -1572,18 +2154,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "where-it-is-line",
           "label": "Bingdao in one line",
           "text": "Bingdao is a tea village in Mengku Township, Lincang, known for old large leaf trees and sweet raw pu’er.",
-          "sourceIds": []
-        },
-        {
-          "key": "five-villages",
-          "label": "The five villages",
-          "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
-          "sourceIds": []
-        },
-        {
-          "key": "five-villages-line",
-          "label": "Five villages in one line",
-          "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
           "sourceIds": []
         },
         {
@@ -1600,14 +2170,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "old-trees",
-          "label": "Old trees and the seed garden",
-          "text": "Bingdao is valued for its old tea gardens. The account usually given is that in 1485 the local Mengmeng chief had tea seed planted here, and that these gardens later supplied seed across Mengku, so Bingdao is often called a home of the Mengku large leaf variety. Where the first seed came from, and whether tea already grew there, are argued. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
-          "sourceIds": []
+          "label": "The chief’s private garden",
+          "text": "The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief.\n\nSeed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
+          "sourceIds": [
+            "china-newsweek-bingdao-2021",
+            "jiemian-lincang-tea"
+          ]
         },
         {
           "key": "old-trees-line",
           "label": "Old trees in one line",
           "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "village-move",
+          "label": "The village that was told to move",
+          "text": "As the price rose, houses crowded in among the trees. In 2020 the county decided to move the whole old village out, to protect the trees, it said. Some villagers doubted that was the reason. A reporter who went there in 2021 found diggers at work among houses waiting to come down, and sixteen of the sixty-three families had refused to sign.",
+          "sourceIds": [
+            "china-newsweek-bingdao-2021"
+          ]
+        },
+        {
+          "key": "five-villages",
+          "label": "The five villages",
+          "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
+          "sourceIds": []
+        },
+        {
+          "key": "five-villages-line",
+          "label": "Five villages in one line",
+          "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
           "sourceIds": []
         },
         {
@@ -1656,9 +2249,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "people-thought",
-          "label": "Pa'aileng's gift",
-          "text": "The Bulang tell of their ancestor Pa'aileng deciding what to leave his people. Cattle die and gold is spent, so he left them tea trees, which keep giving for generations.",
+          "key": "people-story",
+          "label": "What Pa'aileng left them",
+          "text": "The tea ancestor of the Bulang is Pa'aileng. As he was dying he told his people what he was leaving them. Cattle and horses could die in a disaster. Gold and silver could be spent. So he left them tea, because their children's children would never use it all up. A Bulang child takes the mother's name after its own, and the fire in the middle of the house is never allowed to go out.",
           "sourceIds": [
             "global-tea-hut-2021-07-p23"
           ]
@@ -1752,6 +2345,55 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "butter-tea",
+      "slug": "butter-tea",
+      "kind": "leaf_grade",
+      "label": "Tibetan butter tea",
+      "nativeName": "酥油茶",
+      "classOf": "own",
+      "leaf": "dark",
+      "sourceIds": [
+        "china-news-four-churns-2025",
+        "sohu-butter-tea-legend-2022",
+        "wikipedia-en-butter-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea, butter and salt",
+          "text": "The tea is usually a pressed brick, often a dark one of old leaf and stalk like Kang brick. It is boiled for a long time until the water is nearly black. That goes into a tall wooden churn with a lump of yak butter and some salt, and somebody drives a stick up and down in it until tea and butter are one thing.\n\nIt’s thick, hot and salty, closer to soup than to anything you would call tea. Many Tibetans stir roasted barley flour into it and eat it. Tea was drunk in Tibet from the seventh century, but butter tea only became common in about the thirteenth.",
+          "sourceIds": [
+            "sohu-butter-tea-legend-2022",
+            "wikipedia-en-butter-tea"
+          ]
+        },
+        {
+          "key": "lovers-story",
+          "label": "How the tea met the salt",
+          "text": "This is an old Tibetan legend. Two tribes had fought, and they hated each other. The chief of one was a woman, and she had a daughter, Meimeicuo. The chief of the other had a son, Wendunba. They fell in love.\n\nHer mother sent a man with a poisoned arrow, and he shot Wendunba. On the day they burned his body she came, and walked into the fire.\n\nNow their ashes lay together. The mother had them parted and buried on opposite banks of a great river. Before long a red flower came up on one side and a yellow one on the other, and leaned towards each other in the wind. She had them broken off. The next year there were two trees, with a bird in each, singing across the water. She had the birds shot and the trees cut down.\n\nThen the two of them talked it over. Let’s go away, they said, and be tea and salt, and meet again.\n\nHe went north to the salt lakes and became the salt. She went to China and became the tea. And every morning, in every house in Tibet, somebody puts the tea in the churn and then the salt, and there is nothing her mother can do about it.",
+          "sourceIds": [
+            "sohu-butter-tea-legend-2022"
+          ]
+        },
+        {
+          "key": "bottle-story",
+          "label": "The bottle at school",
+          "text": "Mima Dunzhu was the second of seven children, born in the 1960s, and lives in a village near Shigatse in Tibet. His mother got up early every day to churn the tea. There often wasn’t enough butter for it. She would float a thin skin of butter on plain tea instead.\n\nWhen he went away to school she packed him barley flour for twenty-one days. If they were lucky there was a little bottle of rapeseed oil as well. At school he put a few drops of the oil into plain tea, added some flour and shook and shook the bottle. Then he pretended it was butter tea.\n\nHe laughed when he told this to the reporter.\n\nThe family has kept four generations of churns: the wooden one that did nearly four generations, the first electric one, one that was a present from the government, and the one they use now, which has a button. The old wooden one has the best place in the living room.",
+          "sourceIds": [
+            "china-news-four-churns-2025"
+          ]
+        },
+        {
+          "key": "guest-bowl",
+          "label": "Never the last drop",
+          "text": "If someone pours it for you, don’t drink straight away. Talk for a while. When they come back with the pot, pick up the bowl, dip your ring finger in and flick a few drops away, three times, for the gods, the water spirits and the spirits of the land. Blow the butter to one side. Then drink, but only about half.\n\nThey’ll fill it up again. They’ll go on filling it all day, and three bowls is the lucky number. If you have had enough, leave it full. When you get up to go, drink a good part of it, but never all. An empty bowl is bad manners.",
+          "sourceIds": [
+            "sohu-butter-tea-legend-2022"
+          ]
+        }
+      ]
+    },
+    {
       "id": "camphor-aroma",
       "slug": "camphor-aroma",
       "kind": "leaf_grade",
@@ -1762,6 +2404,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2014-12-p3",
         "raw-puer-ageing-markers-2025",
+        "sina-deng-shihai-interview",
         "wikipedia-camphor-2026",
         "wikipedia-puer",
         "zhou-2026"
@@ -1773,6 +2416,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
           "sourceIds": [
             "wikipedia-puer"
+          ]
+        },
+        {
+          "key": "teacher-story",
+          "label": "The teacher who said it was there",
+          "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
+          "sourceIds": [
+            "sina-deng-shihai-interview"
           ]
         },
         {
@@ -1909,7 +2560,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "茶王树",
       "classOf": "any",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "global-tea-hut-2021-06-p21"
+      ],
       "sections": [
         {
           "key": "definition-line",
@@ -1946,6 +2599,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Tree or garden",
           "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
           "sourceIds": []
+        },
+        {
+          "key": "burned-roots-story",
+          "label": "A king you could mistake for a bush",
+          "text": "The forest called Tea King Tree, in the hills behind Guafengzhai, gives a tea that people love for being sweet, fresh and lively. You would expect giants.\n\nGetting there used to mean the back of a motorbike, on a path along the cliffs. One visitor was told beforehand that when stones fell there you could hear them rattle for five minutes. After the path ended there was a river to cross and a climb. Then the guides stopped beside some clumps of thin branches with no trunk at all.\n\nThe trunks had been there once. The forest had burned several times, in troubled years or when fields were being cleared, and the old trees burned with it. The roots lived. Each clump is one old tree that came up again from under the ground.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p21"
+          ]
         }
       ]
     },
@@ -2169,6 +2830,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-11-p19",
         "global-tea-hut-2017-11-p23",
         "global-tea-hut-2018-12-p43",
+        "thepaper-red-eight-zhong-2021",
         "wikipedia-zh-chinatea-2026"
       ],
       "sections": [
@@ -2189,6 +2851,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p29",
             "wikipedia-zh-chinatea-2026"
+          ]
+        },
+        {
+          "key": "logo-contest-story",
+          "label": "A prize for the best drawing",
+          "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+          "sourceIds": [
+            "thepaper-red-eight-zhong-2021"
           ]
         },
         {
@@ -2215,6 +2885,38 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
           "sourceIds": [
             "wikipedia-zh-chinatea-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chuanhong",
+      "slug": "chuanhong",
+      "kind": "tea_type",
+      "label": "Sichuan red (Chuan Hong)",
+      "nativeName": "川红",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-chuanhong-2023",
+        "sohu-chuanhong-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Sichuan red is",
+          "text": "Chuan Hong is the gongfu red tea of Yibin, in the south of Sichuan, where the Yangtze begins to be called by that name. The mountains keep the cold out, and the bushes wake up about forty days before those in the west of the province. So the red tea is early too.\n\nThe leaf is thin and long with gold tips. What people love in it is a smell between orange peel and caramel.",
+          "sourceIds": [
+            "sohu-chuanhong-2025"
+          ]
+        },
+        {
+          "key": "debt-story",
+          "label": "Tea to pay a debt",
+          "text": "This one has no legend about an emperor. It was made to pay back a loan.\n\nIn 1950 China had borrowed from the Soviet Union to build itself up, and had little to pay with. The Soviets drank red tea. Sichuan made mostly green tea and dark tea for Tibet. So in March 1951 a station was opened in Junlian, in the hills south of Yibin, to teach farmers a tea most of them had never made. By the end of the same year the first of it was sent. The Soviets liked it, and it had a name.\n\nIt got very good. In 1978 one of its teas, an early picking called Zao Bai Jian, was priced at 12,000 dollars a tonne at the trade fair in Guangzhou, and the whole hall talked about it.\n\nThen the customer disappeared. The Soviet Union broke up in 1991. In 1996 the factory in Junlian stopped. It was sold in 2000, and the tea is being made again.",
+          "sourceIds": [
+            "sohu-chuanhong-2023",
+            "sohu-chuanhong-2025"
           ]
         }
       ]
@@ -2440,6 +3142,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "da-wu-ye",
+      "slug": "da-wu-ye",
+      "kind": "cultivar",
+      "label": "Da Wu Ye",
+      "nativeName": "大乌叶",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast",
+        "liu-isotope-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The big dark leaf",
+          "text": "Da Wu Ye, big dark leaf, is one of the everyday working bushes of Phoenix Mountain, grown on a good part of its slopes. The old Phoenix Shuixian bushes are mostly classed by leaf, the dark ones as wu ye and the pale ones as bai ye, and this is a dark one with a broad blade. By scent it belongs to the gardenia family, Huang Zhi Xiang. More than one bush on the mountain has been called by the name.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23",
+            "liu-isotope-2025"
+          ]
+        },
+        {
+          "key": "ba-xian-story",
+          "label": "The tree behind Ba Xian",
+          "text": "The story of Ba Xian, eight immortals, begins with a Da Wu Ye. As it is told, cuttings were taken from an old tree of that name late in the Qing dynasty, eight of them took root, and the eight became a tea of their own. A cutting is a copy of the tree it came from, yet Ba Xian is now counted an orchid tea and Da Wu Ye a gardenia one. The old tree may have been a different dark leaf from the one grown under the name today, or two close teas may simply have been sorted apart by the nose.",
+          "sourceIds": []
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "Da Wu Ye was one of 30 Dancong kinds in a 2022 study of the chloroplast, the part of the leaf cell whose DNA comes down from the seed parent alone. Its closest partner was Tuo Fu Hou, another gardenia bush. It did not pair with Ba Xian, whose neighbour was Lei Kou Chai, although the story says Ba Xian grew from Da Wu Ye cuttings. The genomes of all these teas are very alike, and the bush sampled need not be the old tree in the story, so the study neither proves the story nor ends it.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "da-xue-shan",
       "slug": "da-xue-shan",
       "kind": "tea_area",
@@ -2447,7 +3188,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "大雪山",
       "parentId": "yunnan",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "jiemian-lincang-2017",
+        "thepaper-tea-mountains-2022"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -2468,6 +3212,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "dry-year-story",
+          "label": "The year the bamboo died",
+          "text": "The wild tea on Da Xue Shan grows high and in thick forest, and until 1997 hardly anyone knew how much of it there was.\n\nBamboo was the reason. It grew so densely across the mountain above Mengku that it worked like a wall. In 1997 there was a drought. The bamboo dried up and died, and gaps opened. People from Dahusai, the village below, began to go up through them. Behind the bamboo they found wild tea trees, and more behind those, across about 850 hectares. Scientists who came to see it said it was the highest, largest and densest wild tea forest then known.\n\nIt is hot country, with mangoes and walnuts in the valleys, so a big snow mountain sounds like a joke. But the tops are over 3,000 metres and in winter they turn white. People were wary of going up. In Yongde, on another of the mountains with this name, they tell of an American Flying Tigers plane that was shot down in the war. Everyone on board lived through the crash, the story says, and nobody ever walked out of the forest.",
+          "sourceIds": [
+            "jiemian-lincang-2017",
+            "thepaper-tea-mountains-2022"
+          ]
+        },
+        {
           "key": "wild-and-old",
           "label": "Wild tea is not the same as old garden tea",
           "text": "Wild tree tea, ancient garden tea and ordinary plantation tea are three different things, and Da Xue Shan is sold under all three. A cake described as wild arbor may come from trees tens of years old rather than from the ancient forest itself. Sellers describe raw tea from the mountain as strong and bitter, with a lasting sweet return, but taste varies by which mountain and which trees.",
@@ -2478,6 +3231,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Da Xue Shan on a label",
           "text": "Treat Da Xue Shan on a label as a lead, not a source. Ask which county the leaf came from, whether the trees are wild, ancient or planted, and what the seller means by wild. Menghai is sometimes named in this context, but a Da Xue Shan in Menghai is not established by the places read.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "da-ye-qing",
+      "slug": "da-ye-qing",
+      "kind": "tea_type",
+      "label": "Da Ye Qing",
+      "nativeName": "廣東大葉青",
+      "parentId": "yellow",
+      "madeIn": [
+        "guangdong"
+      ],
+      "leaf": "yellow",
+      "sourceIds": [
+        "sohu-ten-yellow-teas-2020",
+        "sohu-yellow-tea-family-2019"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Called green, made yellow",
+          "text": "The name means big leaf green, and it’s a yellow tea. It comes from Shaoguan, Zhaoqing and Zhanjiang in Guangdong, and is made from big leaves, so the dry tea is fat, tight and heavy, dark green going yellow. The cup is orange and strong and turns sweet.\n\nOne thing sets it apart. Most yellow teas go more or less straight to the heat. This one is left to wither first, the way you would begin a red tea or an oolong, and only then heated, rolled and heaped up to yellow.\n\nWe looked for its story and didn’t find one. One guide says it was first made around 1570 and doesn’t say how it knows.",
+          "sourceIds": [
+            "sohu-ten-yellow-teas-2020",
+            "sohu-yellow-tea-family-2019"
+          ]
         }
       ]
     },
@@ -2591,6 +3371,57 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "da-yu-ling",
+      "slug": "da-yu-ling",
+      "kind": "tea_area",
+      "label": "Da Yu Ling",
+      "nativeName": "大禹嶺",
+      "parentId": "taiwan",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "pts-dayuling-2015",
+        "taiwan-tea-news-105k",
+        "taiwan-tea-news-dayuling-2014",
+        "wikipedia-zh-dayuling"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "The top of the road",
+          "text": "Da Yu Ling is a pass, the place where Taiwan’s Central Cross-Island Highway goes over the spine of the island. The pass itself is at 2,636 metres, and the road goes through it in a tunnel just below. Tea grows on the slopes beside the road, and its top garden used to be the highest in Taiwan.\n\nIt is so cold that the leaf hardly grows, and it comes out thick and tender. The tea is soft, sweet and clean, gold with some green in it. Gardens here are named by the kilometre stones on the highway. 105K was the famous one.",
+          "sourceIds": [
+            "taiwan-tea-news-dayuling-2014",
+            "wikipedia-zh-dayuling"
+          ]
+        },
+        {
+          "key": "name-story",
+          "label": "The ridge of Yu the Great",
+          "text": "Yu the Great is the hero of China’s great flood story. The whole country was under water. His father had tried to stop it with walls, and failed. Yu dug channels and led the water to the sea. It took him thirteen years, and they say that three times he passed his own front door, heard his child crying inside, and didn’t go in. Afterwards they made him king.\n\nIn the 1950s the government of Taiwan set old soldiers to building a road across the mountains, mostly by hand. On 2 November 1958 Chiang Kai-shek came up to look at the hardest part. The place had a name that was awkward to say. His son Chiang Ching-kuo, who was in charge of the soldiers, gave it a new one. What these men were doing, he thought, was no easier than what Yu did.",
+          "sourceIds": [
+            "wikipedia-zh-dayuling"
+          ]
+        },
+        {
+          "key": "garden-105-story",
+          "label": "The garden at kilometre 105",
+          "text": "Chen Jindi grew fruit high up beside the mountain highway, at the stone for kilometre 105, about 2,650 metres above the sea. Between his apple trees he tried tea, from bushes brought up from Lugu. He would plant twenty thousand, and after the winter fewer than a thousand were alive. He planted again. In the 1980s he took on a partner from Lugu, Lin Congming, who knew tea, and in the end there were over four hectares of it. A jin of that tea, six hundred grams, could cost more than ten thousand Taiwan dollars.\n\nHow did a fruit grower get land up there? The families say he had come to know Chiang Kai-shek, who spent his summers nearby. The forestry office says no. He leased it in October 1979, and the lease was for growing trees.\n\nThat was the trouble. Below the slope is a reservoir, and two and a half million people in Taichung depend on it for water. The government wanted forest on the hills again. It went to court, and in 2008 it won. Then it waited seven years.\n\nHis family asked Nantou county to protect the garden as heritage. A meeting was set for 27 November 2015. On the 5th the forestry office came with machines and cut all of it down. The head of the county’s culture office said it was the worst example a government could set. The forestry office said it was following the law.",
+          "sourceIds": [
+            "pts-dayuling-2015",
+            "taiwan-tea-news-105k"
+          ]
+        },
+        {
+          "key": "what-is-left",
+          "label": "What is still sold",
+          "text": "There are a few gardens left lower down the road. Together they make about 10,000 jin a year, some six tonnes, by one tea writer’s count.\n\nIf a packet says 105K and the year on it is later than 2015, it isn’t from there. The kilometre stones have been counted again since, so today’s numbers are about two lower than the old ones.",
+          "sourceIds": [
+            "taiwan-tea-news-dayuling-2014"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dali",
       "slug": "dali",
       "kind": "major_region",
@@ -2598,7 +3429,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "大理",
       "parentId": "yunnan",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "xu-xiake-diary-dian-8"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -2623,6 +3456,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Tea grown in Dali",
           "text": "Dali makes only a small amount of tea itself. Gardens lie mainly on the Cang mountains and on the Wuliang range in Nanjian County, and what is sold locally is often green tea. Dali sits north of the zone where Yunnan’s large leaf tea trees are most concentrated, in a belt where large and smaller leaf plants grow side by side. Dali is not usually named as a source of prized pu’er leaf.",
           "sourceIds": []
+        },
+        {
+          "key": "flowering-tea-story",
+          "label": "The horse that neighed and the tree that flowered",
+          "text": "In 1639 the tea at Gantong temple, on the mountain above Dali, came out rather dark. The monks fired it and then dried it in the sun. The traveller Xu Xiake drank it there and thought it tasted very good.\n\nHe had walked in while it was being picked. The tea trees in the courtyard stood among tall pines and bamboo and were about ten metres high, and every picker was up a ladder.\n\nIn front of the hall was a stone pavilion with twelve poems in it. They had been written by an emperor. Some 250 years before, when the first Ming emperor had just taken Yunnan, a monk from this temple travelled to the capital with two presents, a white horse and a tea tree. The emperor came out to look at them. At that moment, the story goes, the horse neighed and the tea tree burst into flower.\n\nThe emperor was delighted. When the monk went home by river, he wrote him a poem for each place the boat would pass, and he told his scholars to write some too. By Xu Xiake's time the emperor's own handwriting was lost, but the poems were still there, cut in stone.",
+          "sourceIds": [
+            "xu-xiake-diary-dian-8"
+          ]
         }
       ]
     },
@@ -2640,6 +3481,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "dancong-aroma-2020",
         "global-tea-hut-2022-06-p11",
+        "global-tea-hut-2022-06-p23",
         "oolong-storage-2021",
         "phoenix-mountain-wiki",
         "song-zhong-legend"
@@ -2695,7 +3537,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "ya-shi-xiang",
           "label": "Ya Shi Xiang",
-          "text": "Ya Shi Xiang, duck dung aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck dung soil, and that duck droppings lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
+          "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
           "sourceIds": []
         },
         {
@@ -2773,6 +3615,22 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "Flowers above all, a sweetness that comes back after swallowing, a high scent that lasts, honey, often ripe fruit such as peach, and what the trade calls mountain rhyme, shan yun; a liquor from golden to orange-red or amber.",
           "sourceIds": []
+        },
+        {
+          "key": "strain-names",
+          "label": "How the bushes got their names",
+          "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "strain-count",
+          "label": "How many there are",
+          "text": "There is no final number, because every seed grown bush on the mountain is a little different and any one of them can be picked alone and named. A local scholar, Huang Bai Zi, had collected 136 names by 1999. The survey of 1996 looked at 5,120 trees and chose 123 to stand for the rest. Many of the names belong to a single old tree and its few offspring, and far fewer are grown widely enough to meet in a shop.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
         }
       ]
     },
@@ -2915,6 +3773,54 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "dayao-mountain",
+      "slug": "dayao-mountain",
+      "kind": "tea_area",
+      "label": "Dayao Mountain",
+      "nativeName": "大瑶山",
+      "parentId": "guangxi",
+      "leaf": "green",
+      "sourceIds": [
+        "adinandra-nitida-2024",
+        "laibin-daily-bainiu-2020",
+        "peoples-digest-fei-xiaotong-2012",
+        "sina-shiya-tea-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Dayao Mountain is",
+          "text": "Dayao means Great Yao. It is a block of steep forest in the middle of Guangxi, in Jinxiu county, with peaks near 2,000 metres, and the Yao have lived up there for centuries. There are five branches of them on the one mountain, each with its own clothes and customs. One is called the Tea Mountain Yao.\n\nTea grows wild in the ravines and is made into green tea and, more and more, red.",
+          "sourceIds": []
+        },
+        {
+          "key": "coin-story",
+          "label": "Chewing the money",
+          "text": "A man in the hamlet of Bainiu, White Ox, likes to greet visitors with a trick. He takes a copper coin, lets everyone look at it, wraps it in fresh tea leaves and puts it in his mouth. He chews for a while. Then he spits it out, and the coin is in pieces.\n\nHis name is Guo Xiaowei. He was in primary school in 1985 when experts from the tea institute in Guilin came to look at the old trees, and he saw one of them do it. He never forgot.\n\nLater he went off to Yunnan to learn to make tea, and came to think the leaf at home was better. Nobody could buy it, because no road went there. In 2011 he came home anyway, put in all his savings and borrowed the rest. The road was surfaced in 2018. By 2020 he was making about five tonnes a year, and the fourteen families of Bainiu had a use for their trees.\n\nThe local newspaper that watched the coin break didn’t say why it does.",
+          "sourceIds": [
+            "laibin-daily-bainiu-2020"
+          ]
+        },
+        {
+          "key": "cliff-tea",
+          "label": "The cliff tea that isn’t tea",
+          "text": "The other famous leaf here is shiya cha, stone cliff tea. It grows on rock faces so steep that, the story goes, monkeys were once trained to pick it. It is thick, pale green and sweet.\n\nIt isn’t tea, though. The bush is Adinandra nitida, from a different plant family, and it has almost no caffeine.",
+          "sourceIds": [
+            "adinandra-nitida-2024",
+            "sina-shiya-tea-2019"
+          ]
+        },
+        {
+          "key": "tiger-trap-story",
+          "label": "A hundred and eight days",
+          "text": "In the autumn of 1935 two young scholars from Beijing walked up into Dayao Mountain. Fei Xiaotong was twenty five. Wang Tonghui was twenty four. They had come to live with the Yao and write down how they lived, and they had married in August so that they could travel together.\n\nThey stayed with one branch of the Yao, and then another. In December they set out for the next, the Tea Mountain Yao. The guide got too far ahead, it grew dark and they took a wrong turn. In a bamboo wood Fei saw something like a doorway. He stepped in, and logs and stones came down on him. It was a tiger trap.\n\nWang dragged the stones off him, got him clear and went for help. She didn’t come back.\n\nIn the morning he crawled until he found a cow, and waited beside it, because someone would come looking for it. Someone did. Every man in the village over sixteen went out to search. On the seventh day they found Wang in a mountain stream, under a cliff. They had been married a hundred and eight days.\n\nEight villagers carried the two of them down off the mountain. He put up a stone for her in Wuzhou, and had it carved there that he had dreamed she was in the water. Then he sat down with the notes they had made together and turned them into a book. He became one of China’s best known students of village life, and more than forty years later he went back to this mountain.",
+          "sourceIds": [
+            "peoples-digest-fei-xiaotong-2012"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dian-hong",
       "slug": "dian-hong",
       "kind": "tea_type",
@@ -2928,6 +3834,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "black-tea-assamica-processing-metabolomics-2024",
         "global-tea-hut-2017-02-p3",
         "global-tea-hut-2017-08-p21",
+        "paper-dian-hong-war-2020",
         "zhwiki-dianhong"
       ],
       "sections": [
@@ -2938,14 +3845,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
-          "key": "definition-tcm",
-          "label": "Yang to pu'er's yin",
-          "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
-          "sourceIds": [
-            "global-tea-hut-2017-02-p3"
-          ]
-        },
-        {
           "key": "large-leaf",
           "label": "Why the large leaf matters",
           "text": "Yunnan’s large-leaf trees give a plump leaf with many buds, and a strong cup. The trade ties that strength to the leaf’s high polyphenol content, which is also why Dian Hong stands up to milk. The buds turn golden as the tea is made, so a tea heavy in buds shows more gold.",
@@ -2953,17 +3852,27 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "history",
-          "label": "How Dian Hong began",
-          "text": "When the war cut China off from its eastern tea regions, the country needed a new red tea to sell abroad, and the national tea company looked to Yunnan’s large leaf. Feng Shaoqiu reached Shunning, now Fengqing, in late 1938 and made a trial batch from one bud and two leaves. An experimental factory followed there in 1939, the start of today’s Fengqing factory. For decades nearly all Dian Hong went abroad; it was sold widely at home only from the 1980s.",
-          "sourceIds": []
+          "label": "The tea that was meant to buy guns",
+          "text": "In 1938 the war had cut China off from Keemun and the red teas of Fujian, and tea was one of the main things it could sell abroad for weapons. The tea expert Wu Juenong called it a defence good. Feng Shaoqiu and a colleague, Zheng Hechun, were sent to find out whether Yunnan could make red tea. It never had.\n\nIt took three days by road and then about ten more by horse and on foot to reach Shunning, now Fengqing. Feng found buds an inch long and grown leaves like a loquat’s. He picked some leaf, made half a kilo of red tea and half a kilo of green, and sent them to Hong Kong. Both were judged to be of high grade.\n\nThen he needed a factory. The machines were taken to pieces in Dali and came in on mules. At one river the loads were taken off, the merchants crossed on bamboo rafts, and the horses swam. Until the machines were running, people rolled the tea in wooden tubs by hand and dried it in bamboo baskets. The first tea, about 25 tons, was ready in 1939. It left in bamboo baskets, because there were no chests.\n\nFeng called it Yun Hong. Yun is for Yunnan, and it also means cloud, for the red skies there in the morning and evening. The company preferred Dian, the old short name of the province. His trial factory became today’s Fengqing factory. For decades nearly all Dian Hong went abroad, and it was sold widely at home only from the 1980s.",
+          "sourceIds": [
+            "paper-dian-hong-war-2020"
+          ]
         },
         {
           "key": "history-history",
           "label": "The first batch to London",
-          "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1938 by one account and in 1939 by another. Dian Hong is a young style from a very old tea region.",
+          "text": "The first Yunnan red tea sold abroad went out through Hong Kong to Britain, in 1939, though one account says 1938. Dian Hong is a young style from a very old tea region.",
           "sourceIds": [
             "global-tea-hut-2017-08-p21",
             "zhwiki-dianhong"
+          ]
+        },
+        {
+          "key": "definition-tcm",
+          "label": "Yang to pu'er's yin",
+          "text": "In Chinese medicine terms Dian Hong is yang: bright, warming and quick to move the qi. Aged pu'er from the same big-leaf trees is its yin partner, slower and softer.",
+          "sourceIds": [
+            "global-tea-hut-2017-02-p3"
           ]
         },
         {
@@ -3091,6 +4000,43 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "dong-fang-hong",
+      "slug": "dong-fang-hong",
+      "kind": "cultivar",
+      "label": "Dong Fang Hong",
+      "nativeName": "东方红",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "liu-2022-oolong-chloroplast",
+        "liu-isotope-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The Song tree with a modern name",
+          "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
+          "sourceIds": [
+            "liu-isotope-2025"
+          ]
+        },
+        {
+          "key": "tree",
+          "label": "What became of the tree",
+          "text": "The old tree is gone. Accounts from the mountain say it was damaged with an axe in the 1980s, was nursed along behind a fence for some thirty years, and died in 2016. Cuttings and grafts had been taken long before, so the line goes on in younger bushes.",
+          "sourceIds": []
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds. That DNA passes down from the seed parent, so it follows the mother line. Dong Fang Hong paired most closely with another bush, You Hua Xiang, and not with the sample called Song Zhong. That name covers several old trees that need not be close kin, and the result fits with that. The genomes were very alike across all 30, so the pairing is a hint and not a proof.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "dongting-mountains-suzhou",
       "slug": "dongting-mountains-suzhou",
       "kind": "major_region",
@@ -3122,6 +4068,172 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "dry-stored",
+      "slug": "dry-stored",
+      "kind": "leaf_grade",
+      "label": "Dry storage",
+      "nativeName": "干仓",
+      "classOf": "any",
+      "leaf": "dark",
+      "sourceIds": [
+        "global-tea-hut-2014-09-p49",
+        "global-tea-hut-2017-05-p31",
+        "global-tea-hut-2017-05-p35",
+        "global-tea-hut-2017-05-p45",
+        "netease-storage-cities-2024",
+        "zhang-storage-environments-2026"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Where a tea grew old",
+          "text": "Two cakes of pu’er can come out of the same press on the same day and taste nothing alike thirty years later, because one lay in Hong Kong and the other in Kunming. Leaf kept in a drier place changes slowly. It stays firm, and its scent stays lifted for longer. Leaf kept somewhere damp and hot goes dark, soft and mellow much sooner.\n\nDry storage, gan cang, means ordinary air, with no cellar and no added damp. Dry is a loose word. A dry store in Hong Kong is still a good deal damper than a house in Kunming.",
+          "sourceIds": []
+        },
+        {
+          "key": "storeroom-story",
+          "label": "The customers who didn’t mind the dust",
+          "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
+          "sourceIds": [
+            "global-tea-hut-2017-05-p31"
+          ]
+        },
+        {
+          "key": "cities",
+          "label": "Hong Kong, Guangdong, Malaysia, Kunming",
+          "text": "Hong Kong is the dampest. In April and May water comes up through the floors.\n\nGuangdong is hot and wet as well, and quick. Going by the colour of the cup, one year there is said to equal three in Kunming.\n\nMalaysia stays warm and humid all year, and many tea lovers there think that is ideal. Houses have more room than in Hong Kong, so most people simply keep their tea at home.\n\nKunming is high, cool and dry. Tea ages very slowly there, and after twenty years it is easy to tell from tea of the same age kept in Guangdong.\n\nIn 2026 a laboratory compared raw pu’er kept for thirteen years in different climates. Tea from the hot, damp places was mellower, with more of the compounds that smell aged. Tea from the cool, dry ones had stayed more savoury, and still gripped the tongue.",
+          "sourceIds": [
+            "global-tea-hut-2017-05-p31",
+            "global-tea-hut-2017-05-p45",
+            "netease-storage-cities-2024",
+            "zhang-storage-environments-2026"
+          ]
+        },
+        {
+          "key": "director-story",
+          "label": "The maker who met her own tea again",
+          "text": "Dong Guoyan had spent years in charge at tea factories in Yunnan when some tea friends brought her a few cakes to drink. She had pressed those cakes herself. They had been growing old in Malaysia.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
+          "sourceIds": [
+            "global-tea-hut-2017-05-p45"
+          ]
+        },
+        {
+          "key": "too-dry",
+          "label": "When it is too dry",
+          "text": "A tea lover from London, visiting Taiwan, drank some cakes only a few years old and was shocked. By the end of the trip he had decided that his own tea, on the shelf in England, was dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
+          "sourceIds": [
+            "global-tea-hut-2014-09-p49",
+            "global-tea-hut-2017-05-p35"
+          ]
+        },
+        {
+          "key": "notice",
+          "label": "What people often notice",
+          "text": "In dry stored tea people often notice a clean smell with no cellar in it, tight leaf with some shine, a clear cup that is lighter in colour than its age suggests, and more bite and more scent than a damp stored tea of the same year.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "enshi-yulu",
+      "slug": "enshi-yulu",
+      "kind": "tea_type",
+      "label": "Enshi Yulu",
+      "nativeName": "恩施玉露",
+      "parentId": "green",
+      "leaf": "green-needle",
+      "sourceIds": [
+        "ihchina-enshi-yulu",
+        "peoples-daily-enshi-2023",
+        "tea-society-enshi-yulu-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Enshi Yulu is",
+          "text": "Most Chinese green tea is stopped from browning in a hot pan. This one, from the mountains of western Hubei, is steamed, the way tea was made in the Tang, more than a thousand years ago. Then it is rolled by hand on a heated table until each leaf is thin, straight and smooth as a pine needle, dark green with a little white down.",
+          "sourceIds": [
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "One word changed in the war",
+          "text": "In the Qing, China’s last dynasty, a tea merchant named Lan, in the village of Huanglianxi, built his own stove and made a tea he called yu lü, jade green. One account puts him in 1680, another some decades later.\n\nIn 1939, with the war on and the provincial government moved up into these mountains, Yang Runzhi, who ran a tea factory at Qingyangba, reworked it. The new tea was greener and fresher, with down as white as jade, and he changed one word of the name. Yu lü became yu lu, jade dew.",
+          "sourceIds": [
+            "ihchina-enshi-yulu",
+            "tea-society-enshi-yulu-2020"
+          ]
+        },
+        {
+          "key": "revival",
+          "label": "Go over the old",
+          "text": "Japan has a tea with the same two characters, gyokuro, also steamed, but grown in the shade. A Japanese merchant, Shimizu, came to Enshi in 1937 with his own tools to look into it, and the war ended the visit. His son visited more than once. In 1995 he wrote the tea’s name and four more characters, wen gu zhi xin: go over the old and you learn something new.\n\nMachines had been taking over since the 1980s, and by about 2000 the hand method was nearly gone. Yang Shengwei went round the old workshops and tea makers and put it back together step by step. In 2018 more than twenty of merchant Lan’s descendants opened a tea company in his name.",
+          "sourceIds": [
+            "peoples-daily-enshi-2023",
+            "tea-society-enshi-yulu-2020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "farmhouse-liu-bao",
+      "slug": "farmhouse-liu-bao",
+      "kind": "leaf_grade",
+      "label": "Farmhouse Liu Bao",
+      "nativeName": "农家六堡茶",
+      "parentId": "liu-bao",
+      "classOf": "liu-bao",
+      "leaf": "dark",
+      "sourceIds": [
+        "sina-lao-cha-po-2018",
+        "sohu-farmhouse-liubao-2017",
+        "sohu-farmhouse-market-2017"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Liu Bao that never went to a factory",
+          "text": "Farmhouse Liu Bao is made by families in and around Liubao, in Guangxi, most of them working with small gardens on steep hills. The leaf is heated in a pan, rolled, left in a heap overnight and dried. The heap is small and lasts one night, so the leaf only yellows a little and loses some of its bite. Many families now skip even that, because leaf heaped badly turns sour. A factory wets a great pile of leaf and lets it work for weeks.\n\nThat makes it to factory Liu Bao roughly what raw pu’er is to ripe. Young, it is yellow to orange in the cup, strong and rather bitter. It darkens over the years.\n\nOlder accounts describe a slower way, with the leaf steamed, heaped damp and dried over a wood fire. Few families still work like that.",
+          "sourceIds": [
+            "sohu-farmhouse-market-2017"
+          ]
+        },
+        {
+          "key": "chicken-story",
+          "label": "White chicken and soy sauce chicken",
+          "text": "Someone asked a tea farmer in Liubao why so little of the town’s own leaf ends up in factory tea. The farmer answered with a question. Have you ever eaten white cut chicken?\n\nWhite cut chicken is just poached, so you taste the bird, and it has to be a good one. With soy sauce chicken it hardly matters. Put in enough sauce and you can use a cheap one.\n\nThe leaf from the town’s own bushes is dear. The gardens are small and steep, and the bushes are grown from seed, so they don’t all wake up on the same day. In spring one family may climb the same hill several times in a day. After a big factory pile the difference is hard to taste. So most of it stays farmhouse tea.\n\nIt asks for patience, though. New, it can be too bitter to enjoy, and people usually give it at least five years. One garden owner had been making tea since 2012 and in 2017 still hadn’t sold any. It was all sitting in the storeroom, waiting.",
+          "sourceIds": [
+            "sohu-farmhouse-market-2017"
+          ]
+        },
+        {
+          "key": "old-tea-wife",
+          "label": "The old tea wife",
+          "text": "Farmhouse tea is sold by when it was picked. There is tea from before the spring festival of the earth god, tea from before Qingming, summer tea and autumn tea.\n\nThe one people talk about is lao cha po, the old tea wife. It is picked after Frost’s Descent, in late October. Sellers like to say the older the leaf the better, but one tea writer calls that misleading and says it should still be tender. It is usually dipped in boiling water where other tea is heated in a pan, and dried without rolling. New, it tastes of grass. After five years or so it turns very smooth and sweet, with a smell of medicine.\n\nIt can only be made once a year. The families who make it drink it themselves as it ages, so there is not much left that is over ten years old.",
+          "sourceIds": [
+            "sina-lao-cha-po-2018",
+            "sohu-farmhouse-liubao-2017"
+          ]
+        },
+        {
+          "key": "kitchen-smoke",
+          "label": "Smoke from the stove",
+          "text": "Some farmhouse Liu Bao is dried over a wood fire and tastes of it. Some was never near one and tastes of smoke all the same. Some families keep their tea up high, and what is underneath is the stove. The smoke of every meal goes up into it. It fades with the years, and not every family’s tea has it.",
+          "sourceIds": [
+            "sohu-farmhouse-liubao-2017"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice how different one is from the next: smoke, pine, dried grass, a barn full of grain, then sweetness at the end. It can change from one day’s making to the next in the same house.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "fengqing",
       "slug": "fengqing",
       "kind": "tea_area",
@@ -3131,6 +4243,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "red",
       "sourceIds": [
         "lincang-genomes-2022",
+        "xu-xiake-diary-dian-12",
         "zhwiki-fengqing-county-2026",
         "zhwiki-fengqing-large-leaf-2026"
       ],
@@ -3152,9 +4265,17 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "xu-xiake-story",
+          "label": "The innkeeper who made tea for a stranger",
+          "text": "The tea in this story was called Taihua, after a mountain beside Kunming. Nobody in it says how it tasted, only that it was made with care.\n\nIn 1639 Xu Xiake, the great traveller of the Ming dynasty, was walking across Yunnan. On the night before the Mid-Autumn Festival he was still on the road after dark. He came to a small place above the Lancang river, in what is now Fengqing, and found a bed.\n\nHe wrote in his diary: the innkeeper, an old man named Mei, was very good at comforting a guest, and he made Taihua tea specially for me to drink.\n\nAt first light he went down to the river. It ran muddy and fast. The ferry was just coming in, so he crossed without waiting for his pack horses. He had to keep moving. But he had stopped to write down the tea, and the old man's name.",
+          "sourceIds": [
+            "xu-xiake-diary-dian-12"
+          ]
+        },
+        {
           "key": "history",
-          "label": "A cup in 1639",
-          "text": "The traveller Xu Xiake reached Fengqing in 1639 and wrote that his host, a shopkeeper named Mei, served him Taihua tea, so tea was part of hospitality here before the Qing. In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
+          "label": "Where Dian Hong began",
+          "text": "In 1938 the tea technician Feng Shaoqiu was sent to Yunnan to try making red tea for export, to help pay for the war with Japan. He judged that the Fengqing large leaf made the red tea he wanted, and Dian Hong began here.",
           "sourceIds": [
             "zhwiki-fengqing-large-leaf-2026"
           ]
@@ -3293,6 +4414,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "tanyang-aroma-2025"
           ]
+        }
+      ]
+    },
+    {
+      "id": "fu-an-da-bai",
+      "slug": "fu-an-da-bai",
+      "kind": "cultivar",
+      "label": "Fu’an Da Bai",
+      "nativeName": "福安大白茶",
+      "growsIn": "fu-an-city-fujian",
+      "leaf": "white",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Few buds, and fat ones",
+          "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "Once called emperor tea",
+          "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
+          "sourceIds": []
         }
       ]
     },
@@ -3474,6 +4619,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "fujian-white-cultivars-2026"
           ]
+        }
+      ]
+    },
+    {
+      "id": "fuding-da-hao",
+      "slug": "fuding-da-hao",
+      "kind": "cultivar",
+      "label": "Fuding Da Hao",
+      "nativeName": "福鼎大毫茶",
+      "growsIn": "fuding",
+      "leaf": "white",
+      "sourceIds": [
+        "fddh-genome-2026"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The bigger of Fuding’s two bushes",
+          "text": "This is the bigger of Fuding’s two white tea bushes. The leaf is long, deep green and glossy, and the buds are fat and silver with hair. A hundred young shoots, each a bud with three leaves, weigh about 104 grams, against 63 for Fuding Da Bai. One reason may be inside. Most tea plants carry two sets of chromosomes, and when its genome was read in 2026 this one had three. Older Chinese books count two.",
+          "sourceIds": [
+            "fddh-genome-2026"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "Big, or downy",
+          "text": "The county’s own record passes on a finder and a year. It is said that in 1880 Lin Shengsong, from the village of Wangjiayang, came on a tea plant at Wupuling, at the foot of Taimu Mountain, and moved it home. It gave more tea than the others and better, and it spread from garden to garden.\n\nPeople called it da hao bai mao cha, the big-size white-hair tea. In that name hao means size. Today the name is written with another character that sounds almost the same and means fine down. Perhaps that is how the big one became the downy one. Both are true.",
+          "sourceIds": []
         }
       ]
     },
@@ -3712,12 +4885,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "yunnan",
       "leaf": "sheng",
       "sourceIds": [
+        "dao-zhengyan-zhwiki",
         "global-tea-hut-2018-06-p37",
         "global-tea-hut-2018-06-p43",
         "global-tea-hut-2018-12-p19",
         "global-tea-hut-2021-06-p31",
         "global-tea-hut-2021-06-p9",
-        "puer-mountain-aroma-2024"
+        "jino-people-zhwiki",
+        "puer-mountain-aroma-2024",
+        "sohu-gedeng-2018",
+        "sohu-gedeng-kongming-2026"
       ],
       "sections": [
         {
@@ -3730,6 +4907,41 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "gedeng-leaf",
+          "label": "Gedeng: the leaf",
+          "text": "Guides disagree about Gedeng. Some say its leaf is mostly large, others mostly small and medium. The dry tea is black and glossy, and the liquor is golden and smooth, with a bitterness that has sweetness inside it.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p37",
+            "sohu-gedeng-2018",
+            "sohu-gedeng-kongming-2026"
+          ]
+        },
+        {
+          "key": "gedeng-story",
+          "label": "Gedeng: the mountain of the king tree",
+          "text": "Gedeng is the smallest of the six mountains, and it had the most famous tree. The old records of the region say it stood taller than every tea tree around it, and that nobody picked until wine had been poured for it.\n\nPeople said Zhuge Liang had left it there. He was the great strategist of the Three Kingdoms, who marched south about 1,800 years ago, and tea growers here still honour him as the father of tea. The tree faced a mountain that carries his other name, Kongming.\n\nIn the Qing, they say, thousands of people came to the long grassy slope beside the tree. They bowed towards Kongming Mountain, poured wine, sang and danced. Whatever you sang from that ridge, the mountain sang back.\n\nThe tree died about a hundred years ago. What is left is the hole where it stood. People call it the king tree pit, and villagers still come and make offerings to it.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p19",
+            "sohu-gedeng-2018"
+          ]
+        },
+        {
+          "key": "mangzhi-leaf",
+          "label": "Mangzhi: the leaf",
+          "text": "Chinese guides to the mountain describe small and medium leaf for the most part, with some large leaf mixed in. The tea is soft and flowery. The bitterness is short, and sweetness comes quickly after it.",
+          "sourceIds": []
+        },
+        {
+          "key": "mangzhi-story",
+          "label": "Mangzhi: where a killing changed who ruled the tea",
+          "text": "In 1728 a tea merchant from Jiangxi was buying on Mangzhi. He insulted the wife of a local man named Ma Bupeng, and Ma killed him. Some tell it as an affair.\n\nIt could have ended there. But Ortai, the governor-general, wanted these mountains under the emperor's own officials, and a powerful Dai lord named Dao Zhengyan stood in the way. Ortai blamed the killing on him and sent in soldiers.\n\nMa ran. The soldiers chased him as far as Yibang, and the Dai and Hani people there rose up against them. They were beaten and scattered across the Mekong. Ma and Dao were both caught, taken to Kunming and executed as rebels.\n\nThe next year, 1729, the government set up Pu'er prefecture, and put a fort with five hundred soldiers on the mountain of Youle. The tea takes its name from the town of Pu'er, and from then on the town had the tea mountains under it.",
+          "sourceIds": [
+            "dao-zhengyan-zhwiki",
+            "global-tea-hut-2018-12-p19",
+            "jino-people-zhwiki"
+          ]
+        },
+        {
           "key": "history-history",
           "label": "The market at Niuguntang",
           "text": "In the Qing tea years, four market streets grew up on these mountains: Yibang, Mangong, Manzhuan and Niuguntang. Niuguntang, the buffalo wallow, was Mangzhi's, and horse caravans carried tea back and forth between it and the others. When the older mountains declined in the nineteenth century, Yiwu took over their trade. In 1912 the Yiwu area made more tea than Yibang, Mansa, Manzhuan and Gedeng put together.",
@@ -3739,17 +4951,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
-          "key": "tea-king-tree",
-          "label": "The king trees of Gedeng",
-          "text": "Gedeng is remembered for its king trees. Ruan Fu, writing about Pu'er tea in the Qing, recorded tea trees on the mountain that were taller and larger than the rest. Local people said Zhuge Liang had left them, and made offerings to them before the first picking of the year. It is a legend about particular trees of that time, and tells nothing about the age of the trees behind a Gedeng tea today.",
-          "sourceIds": [
-            "global-tea-hut-2018-12-p19"
-          ]
-        },
-        {
           "key": "the-tea",
-          "label": "The trees and the tea",
-          "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through, and Gedeng is one of the places known for them. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan. Today neither Gedeng nor Mangzhi has a character people agree on as they do for Yiwu or Yibang.",
+          "label": "The old gardens",
+          "text": "The trees on these eastern mountains are mostly large leaf, with small leaf trees scattered through. Old gardens survive only in patches between younger plantings. A Qing book of medicines set Gedeng with Youle as warm and fragrant teas, against a bitter Manzhuan.",
           "sourceIds": [
             "global-tea-hut-2018-06-p37",
             "global-tea-hut-2018-12-p19"
@@ -3859,6 +5063,36 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "goishi-cha",
+      "slug": "goishi-cha",
+      "kind": "tea_type",
+      "label": "Goishi cha",
+      "nativeName": "碁石茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The black stones on the mat",
+          "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
+          "sourceIds": []
+        },
+        {
+          "key": "salt-story",
+          "label": "The tea its own village didn’t drink",
+          "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "goko",
       "slug": "goko",
       "kind": "cultivar",
@@ -3873,7 +5107,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Goko is",
-          "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.",
+          "text": "Goko is an Uji tea cultivar, chosen from the local seed-grown tea by the Kyoto prefectural tea institute in the 1950s. It is a plant for shade. Covered before picking, its leaf is made into gyokuro, or left unrolled as tencha for matcha. Kyoto named it among the plants it recommended to its growers in 1954, in the same list as Asahi, Samidori and Ujihikari.\n\nThe name is said to mean the halo of light behind a Buddha.",
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
@@ -3904,10 +5138,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "dark",
       "sourceIds": [
         "chen-2017",
+        "chinanews-fu-brick-2014",
         "ge-2016",
         "global-tea-hut-2015-12-p11",
         "hu-2024",
         "ma-2026",
+        "netease-fu-brick-2025",
         "yan-2026"
       ],
       "sections": [
@@ -3939,6 +5175,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "three-cannots-story",
+          "label": "Three reasons it could never be made in Hunan",
+          "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
+          "sourceIds": [
+            "chinanews-fu-brick-2014",
+            "netease-fu-brick-2025"
+          ]
+        },
+        {
           "key": "chemistry-why",
           "label": "Why it changes the tea",
           "text": "The fungus feeds on the leaf. It gives off enzymes that break down cellulose, pectin and polyphenols and turn them into other things. A 2026 study of Shaanxi Fu brick measured tea before and after flowering: polyphenols, the source of most of the roughness, fell by about 13% and free amino acids by about 38%, while caffeine hardly moved. The smell changes with it. In Jingyang Fu brick, beta-ionone, which smells of violets and wood, rose from 0.29 to 1.94 mg per kg by the end of flowering. The scent people call golden flower aroma is a blend, with something of dried shiitake, herbs and earth.",
@@ -3955,6 +5200,68 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2015-12-p11",
             "yan-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gong-mei",
+      "slug": "gong-mei",
+      "kind": "tea_type",
+      "label": "Gong Mei",
+      "nativeName": "貢眉",
+      "parentId": "white",
+      "madeIn": [
+        "jianyang"
+      ],
+      "leaf": "white",
+      "sourceIds": [
+        "lin-jintuan-gong-mei",
+        "sohu-jianyang-white-wu-lin-2020",
+        "sohu-zhangdun-revival-2023",
+        "sohu-zhangdun-small-white-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Small bushes, small stars",
+          "text": "The big white teas of Fujian come from big, downy bushes that were chosen for it. Gong Mei comes from the old small ones, grown from seed, that nobody chose. Growers call them cai cha, vegetable tea. No two are quite alike.\n\nSo the leaf is small and thin and the buds are tiny, but there are a great many of them, scattered through the grey green like stars. The cup is pale yellow, fresh and sweet, with some flowers in it.\n\nShops also use the name for any better Shou Mei, whatever bush it came from.",
+          "sourceIds": [
+            "sohu-jianyang-white-wu-lin-2020",
+            "sohu-zhangdun-small-white-2020"
+          ]
+        },
+        {
+          "key": "nankeng-story",
+          "label": "The old man who knew who made it",
+          "text": "In 1990 Lin Jintuan, who had worked with white tea around Jianyang since the 1960s, went up to a hamlet called Nankeng. For years the old tea people had been saying that the first small white came from there. He wanted to know who made it.\n\nXiao Wunu was seventy-four. It was my family, he said. It was his great-great-grandfather’s generation, between 1772 and 1782. They took the small buds and leaves of the local bushes and didn’t pan them and didn’t roll them. They only let them dry. It was called Nankeng white.\n\nIf he was right, this is where the white tea we drink now began, before Silver Needle and long before White Peony. Lin doesn’t name any paper from the time. What he has is what a village remembered for two hundred years.",
+          "sourceIds": [
+            "lin-jintuan-gong-mei"
+          ]
+        },
+        {
+          "key": "name-story",
+          "label": "Not named for an emperor",
+          "text": "Gong means tribute, and mei means eyebrow, so people say it was sent to the emperor. Lin Jintuan went through the export lists of the 1940s. He found White Peony and Shou Mei. He didn’t find Gong Mei anywhere.\n\nSo he asked two old tasters who had worked at the state factory in Jian’ou since the 1950s. One was eighty-six by then and the other eighty-seven. The name began in 1953, one of them said. Lin worked out the rest. The best of the small white was picked out and sold as Gong Mei. What was left went on being called Shou Mei, and that is how Shou Mei came to be the cheap one.",
+          "sourceIds": [
+            "lin-jintuan-gong-mei"
+          ]
+        },
+        {
+          "key": "forgotten-story",
+          "label": "The town that made most of it",
+          "text": "In 1979 Jianyang sold more white tea abroad than ever before, and nearly eighty percent of it came from one town, Zhangdun. In the 1980s it was the only commune in the county that made ten thousand dan of tea. Then white tea became the thing to drink, and people talked about Fuding and Zhenghe. Zhangdun was so quiet about its own that it was nearly forgotten.",
+          "sourceIds": [
+            "sohu-zhangdun-revival-2023"
+          ]
+        },
+        {
+          "key": "shui-xian-white",
+          "label": "The oolong bush that became white tea",
+          "text": "There’s another white tea in Jianyang, and it is made from Shui Xian, the oolong bush. The leaf is big, thick and full of water, and hard sun turns it red. The old tea villages had a tall house at one end, two or three floors high and open from north to south, and dried the leaf upstairs in the shade. Outside the south windows was a row of bamboo racks, and the leaf went out there only in the weak sun of early morning or evening.\n\nLin Jintuan asked about it in the 1980s. It was first made in 1911 or 1912, he found, by the generation before Huang Binglun, a grower who was eighty-four in 1988. He thinks it was the first White Peony of all.",
+          "sourceIds": [
+            "lin-jintuan-gong-mei",
+            "sohu-jianyang-white-wu-lin-2020"
           ]
         }
       ]
@@ -4056,6 +5363,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "yunnan",
       "leaf": "sheng",
       "sourceIds": [
+        "global-tea-hut-2015-01-p09",
+        "global-tea-hut-2018-06-p43",
+        "sina-zhen-chun-ya",
+        "sina-zhen-chun-ya-lin",
         "six-tea-mountains-enwiki",
         "six-tea-mountains-names-enwiki",
         "teadb-greater-yiwu",
@@ -4079,6 +5390,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "return-story",
+          "label": "How Yiwu came back",
+          "text": "Yiwu's old-tree tea is soft where Menghai's is strong. The old private houses pressed it by hand under stone, wrapped seven cakes in bamboo sheath, and used no paper around each cake.\n\nIn the 1980s Lü Lizhen sold oolong from Taiwan to Hong Kong. He had tried only ripe pu'er and didn't think much of it. Then a friend poured him an old cake. \"My friend said it was Song Pin Hao. But at the time, that didn't mean anything to me.\"\n\nIn 1994 he and about twenty other tea people from Taiwan left a conference in Kunming and went to find where those cakes had come from. They reached Yiwu and found that tea making had all but ended. But they met Zhang Yi, the township head, who had spent ten years studying the old way. He showed them the tea houses, the tools and the old gardens.\n\nThey tried to make tea that year and refused all the leaf. Farmers had picked everything together, big, small and old. In 1995 they got one bud and three leaves. By 1996 there was enough to press, under stone, by hand. Guiding them was Zhang Guanshou, said to be the last man alive who had worked at Song Pin Hao before the war. The cakes were called Zhen Chun Ya.\n\nLü hardly sold any of it. He was putting it away for people who would want aged Yiwu one day. He knew what waiting could do. He once sold a friend some aged tea for 200,000, and twenty years later bought the same tea back for 30 million.",
+          "sourceIds": [
+            "global-tea-hut-2015-01-p09",
+            "sina-zhen-chun-ya",
+            "sina-zhen-chun-ya-lin"
+          ]
+        },
+        {
           "key": "history",
           "label": "Trade history",
           "text": "Yiwu became an important collection and distribution point for tea from the old Six Famous Tea Mountains. Its trade connected local leaf, merchant networks, tribute routes, and later some of the best-known early twentieth-century tea firms.",
@@ -4094,6 +5415,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "six-tea-mountains-enwiki",
             "six-tea-mountains-names-enwiki",
             "yiwu-tribute-tea-enwiki"
+          ]
+        },
+        {
+          "key": "plaque-story",
+          "label": "Two families and one plaque",
+          "text": "The tea was rich and mellow, and they say an emperor loved it.\n\nOn the old street of Yiwu hangs a wooden board that reads: an auspicious tribute to the Celestial Empire. The Che family say it was given to them. Their ancestor, Che Shunlai, went to Beijing for the imperial exams, and sent some of his own tea to the palace to say thank you. The Daoguang emperor liked it so much that he sent back the board and asked for the tea every year.\n\nOthers say it was Li Kaiji. In 1894 he gave some tea balls to an official who was going to court. The words came back to him on a scroll, and he had them carved and hung over his door.\n\nThe board on the street is a copy. One writer had to go looking for the real one, and paid 20 yuan to take its picture. The next time he came, the copy was hanging by the road, and nobody was looking at it.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p43"
           ]
         },
         {
@@ -4179,6 +5508,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "huang-2025",
         "li-amino-2025",
+        "sina-gu-hua-cha-2015",
         "wikipedia-zh-puer"
       ],
       "sections": [
@@ -4196,6 +5526,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year.",
           "sourceIds": [
             "wikipedia-zh-puer"
+          ]
+        },
+        {
+          "key": "dry-rice-story",
+          "label": "Named by the rice in the next field",
+          "text": "Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.\n\nThat was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.\n\nThe other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.\n\nIn 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same.",
+          "sourceIds": [
+            "sina-gu-hua-cha-2015"
           ]
         },
         {
@@ -4246,9 +5584,17 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "history-history",
           "label": "A young name in tea",
-          "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. They did not yet know how to fire the leaf and at first added water to the pan, as if cooking dinner. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
+          "text": "Guafengzhai made very little tea before about 2003. The villagers found that leaf carried down to Mahei could be sold, and set off into the forest to look for more. Whoever found a patch of tea trees owned it. In 2004 they also began planting young tea around the village, and those bushes now give many times more than the old trees. Tea sold under the village's name can be either.",
           "sourceIds": [
             "global-tea-hut-2018-06-p25",
+            "global-tea-hut-2021-06-p21"
+          ]
+        },
+        {
+          "key": "salt-walk-story",
+          "label": "Three days for a sack of salt",
+          "text": "Tea from the old trees of Guafengzhai is sweet and fresh, with a scent that stays in the mouth. The first tea the village sold tasted of something else.\n\nMa Xuewen grew up there. Salt was the only seasoning on the table, and fetching it took three days. You walked over the ridges to Mahei and slept there. The next day you walked to Yiwu and back to Mahei, and slept there again. Lamp oil came home in a piece of bamboo with a hole drilled in it. In the early 1980s some villagers brought two empty beer bottles back from Yiwu, and everyone thought they must be rich.\n\nThe road came in 2001. Ma sold fourteen cattle to buy a tractor.\n\nWhen they heard that tea could be sold, they carried their cooking pans nearly twenty kilometres up the mountain to the trees. Nobody knew how to fry tea. They thought it was like making dinner, so they added water. Down in Yiwu, people said the tea from Guafengzhai had a special Yao flavour. It was a while before the village found out why.\n\nMa used to earn fifty yuan a month. Now he pays out hundreds of thousands a year in wages. Aiyo, yo, yo, as the Yao say.",
+          "sourceIds": [
             "global-tea-hut-2021-06-p21"
           ]
         },
@@ -4391,6 +5737,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "gui-fei",
+      "slug": "gui-fei",
+      "kind": "tea_type",
+      "label": "Gui Fei",
+      "nativeName": "貴妃茶",
+      "parentId": "oolong",
+      "madeIn": [
+        "lugu"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "ncmb-guifei"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Bitten, then roasted",
+          "text": "Rolled oolong from Lugu that tastes of honey or smells of lychee, and it owes that to an insect. A tiny green leafhopper sucks at the leaves, and the bush answers with a scent.\n\nOriental Beauty is made from bitten leaf too. That one is left loose. Gui Fei is made like a Dong Ding, rolled into balls and roasted, so there is some fire under the honey.",
+          "sourceIds": [
+            "ncmb-guifei"
+          ]
+        },
+        {
+          "key": "quake-story",
+          "label": "The summer after the earthquake",
+          "text": "At 1:47 in the morning on 21 September 1999 an earthquake hit the middle of Taiwan. More than two thousand four hundred people died. Lugu, the town where Dong Ding comes from, was close by.\n\nPeople had houses to put back up, and nobody had time for the gardens. The leafhoppers moved in and fed on them.\n\nThe growers picked the bitten leaf anyway and made it the way they knew, a Dong Ding way, oxidised a little further and then roasted. It came out smelling of honey.\n\nIn 2000 a dozen or so of the younger growers formed a group just to make it, and a few years later they showed it to the public.",
+          "sourceIds": [
+            "ncmb-guifei"
+          ]
+        },
+        {
+          "key": "consort-name",
+          "label": "Which consort",
+          "text": "Gui fei was a title at the Chinese court, for a consort who ranked just below the empress. The record kept in Taiwan says the tea was called that for its grace and splendor, and a taste that goes on and on.\n\nBut say gui fei to anyone Chinese and they think of one woman, Yang Guifei, whom an emperor of the Tang dynasty loved so much that he forgot to govern. She was mad about lychees. They grew far away in the south and spoil in days, so riders brought them to her, changing horses all the way. A poet wrote that when she saw the dust of a horse on the road she smiled, and nobody else knew that it was the lychees coming.\n\nThe tea smells of lychee. The record doesn’t say that this is why they chose the name, but it fits her well.",
+          "sourceIds": [
+            "ncmb-guifei"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gui-hua-xiang",
       "slug": "gui-hua-xiang",
       "kind": "cultivar",
@@ -4431,6 +5818,97 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "guiping-xishan",
+      "slug": "guiping-xishan",
+      "kind": "tea_type",
+      "label": "Guiping Xishan",
+      "nativeName": "桂平西山茶",
+      "parentId": "green",
+      "madeIn": [
+        "guangxi"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "netease-xishan-letters-2025",
+        "netease-xishan-nuns-2025",
+        "sohu-guiping-xishan-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A tea grown among boulders",
+          "text": "Xishan means West Hill. It stands over the river town of Guiping, in Guangxi, with temples and huge boulders all the way up, and this small, curled green tea grows in the gaps between the rocks.\n\nThe county’s old history book describes the bushes: low, planted here and there, their roots drinking the marrow of the stone and their leaves catching the rising sun. The cup is pale green, fresh and soft.",
+          "sourceIds": [
+            "sohu-guiping-xishan-2020"
+          ]
+        },
+        {
+          "key": "nuns-story",
+          "label": "The nuns who borrowed hoes",
+          "text": "In the autumn of 1949 a nun named Kuanneng came to live in the Stone Washing Convent on Xishan. She was in her fifties. With her was another nun, Changhui. There were fourteen in the convent, and most days they ate thin rice porridge. A monk had planted tea on the hill some years before, but the Japanese army came, he had to flee, and his garden went wild.\n\nSoon the new government took away the temples’ land, and with it the old ways of living: money for incense, money for prayers, begging.\n\nSo they borrowed sickles and hoes from the farmers. They cleared the thorns behind the convent and planted sweet potatoes, peanuts and sesame. They had no manure, so they carried it up the hill in buckets from the toilets in town. And they went back to the tea.\n\nThe first year’s tea came to about eight and a half kilos. Three years later it was four times that. Changhui stood at the pan and got better at it every year, and from 1954 the tea was sold abroad again.\n\nFor about ten years Kuanneng picked out a pound or two of the finest each spring and posted it to Mao Zedong. Three letters came back from his office, thanking the nuns and telling them to keep going. With one of them came twenty yuan, to pay for the tea, because officials were no longer allowed to take presents. The nuns bought cloth with it, and each had a new jacket made.\n\nIn the Cultural Revolution the statues were smashed and the nuns were driven out of the convent. When it was over Kuanneng came back and put it together again. She lived there until she died in 1989, at ninety-three. The convent is still known for its tea.",
+          "sourceIds": [
+            "netease-xishan-letters-2025",
+            "netease-xishan-nuns-2025",
+            "sohu-guiping-xishan-2020"
+          ]
+        },
+        {
+          "key": "chess-legend",
+          "label": "One game of chess",
+          "text": "High on the hill is a huge rock called the Chessboard. The story goes that a woodcutter once came by and found two old men playing there. He loved the game, so he stopped to watch. They gave him a cup of tea, and when he praised it, a tea seed to take home.\n\nWhen he picked up his axe the handle had rotted away. In the village nobody knew him. They did have a story about a man who went up the hill for firewood a hundred years ago and never came home.\n\nHe felt in his pocket for the seed, and it was gone. He went back up to look, and under the Chessboard, where it must have dropped, there were tea bushes everywhere.",
+          "sourceIds": [
+            "sohu-guiping-xishan-2020"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice a clean, light fragrance with a little chestnut or orchid, a soft fresh taste, and a sweetness that comes back.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "gunpowder",
+      "slug": "gunpowder",
+      "kind": "tea_type",
+      "label": "Gunpowder",
+      "nativeName": "珠茶",
+      "parentId": "green",
+      "madeIn": [
+        "zhejiang"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "wikipedia-gunpowder-tea",
+        "wikipedia-maghrebi-mint-tea"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What gunpowder tea is",
+          "text": "Each leaf is rolled into a small, hard, grey-green ball that opens in the water. In China it is zhu cha, pearl tea. The best known is Pingshui, named for the market town near Shaoxing where it was gathered, finished and sent on.\n\nThe English name is old. A Worcester newspaper in 1767 wrote of a fine tea called gunpowder “from the roundness of the grain”.",
+          "sourceIds": [
+            "wikipedia-gunpowder-tea"
+          ]
+        },
+        {
+          "key": "dyed-green",
+          "label": "The men with blue hands",
+          "text": "Buyers abroad wanted green tea of every kind to look evenly green, so some workshops made it so. When the Scottish plant hunter Robert Fortune watched green tea being finished for export in the middle of the 1800s, the workmen’s hands were blue. The man in charge was grinding Prussian blue, a paint colour, with gypsum, the mineral in plaster, and the powder went into the leaf. The people there did not colour the tea they drank themselves.",
+          "sourceIds": []
+        },
+        {
+          "key": "morocco",
+          "label": "How it came to Morocco",
+          "text": "Gunpowder found its lasting home in Morocco, with fresh mint and sugar. The usual story is that the Crimean War shut British merchants out of the Baltic in the 1850s, and they sold their tea in Moroccan ports instead. A historian of Moroccan tea, Graham Cornwell, went looking for the source of that story and found that nobody who tells it gives one. A British traveller in the 1840s, James Richardson, already found tea being drunk there all day long.",
+          "sourceIds": [
+            "wikipedia-maghrebi-mint-tea"
+          ]
+        }
+      ]
+    },
+    {
       "id": "gushu",
       "slug": "gushu",
       "kind": "leaf_grade",
@@ -4439,7 +5917,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "any",
       "leaf": "sheng",
       "sourceIds": [
-        "ancient-tea-plantations-2022"
+        "ancient-tea-plantations-2022",
+        "ma-zhefeng-tea-kings-2017",
+        "sohu-fengqing-tree-2016"
       ],
       "sections": [
         {
@@ -4447,6 +5927,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Gushu means",
           "text": "Gushu means old tree. On a label it says the leaf came from old tea trees rather than plantation bushes. It names the trees, not a tea style: the same word is used on raw pu’er, ripe pu’er, red tea and white tea.",
           "sourceIds": []
+        },
+        {
+          "key": "tree-kings-story",
+          "label": "How old are the ancient trees, really?",
+          "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
+          "sourceIds": [
+            "ma-zhefeng-tea-kings-2017",
+            "sohu-fengqing-tree-2016"
+          ]
         },
         {
           "key": "age-and-plantation",
@@ -4536,6 +6025,90 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ha-gu-lao",
+      "slug": "ha-gu-lao",
+      "kind": "cultivar",
+      "label": "Ha Gu Lao",
+      "nativeName": "蛤古捞",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The toad",
+          "text": "Ha Gu Lao is a Phoenix Mountain bush with a homely name, in the same spirit as duck shit. Ha gu is a local word for a toad. Some accounts say the name comes from the blistered surface of the leaf, others from the squat, knotted shape of the old tree. Some accounts make it another name for Tuo Fu Hou. Lists do not agree on its scent, and more than one old tree has gone by the name.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "hai-di-lao-zhen",
+      "slug": "hai-di-lao-zhen",
+      "kind": "cultivar",
+      "label": "Hai Di Lao Zhen",
+      "nativeName": "海底捞针",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A needle from the sea",
+          "text": "Hai Di Lao Zhen, to fish a needle from the sea, is the Chinese saying for looking for something almost impossible to find. On Phoenix Mountain it is also a tea bush. The story told of the name is about its strength of scent: a very little of this leaf, lost in a big batch of other tea, could still be picked out by smell. It is one of the few strains a local scholar sets apart for having a name of its own kind. Most lists place it in the gardenia family.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hei-brick",
+      "slug": "hei-brick",
+      "kind": "tea_type",
+      "label": "Hei brick",
+      "nativeName": "黑磚",
+      "parentId": "dark",
+      "madeIn": [
+        "anhua"
+      ],
+      "leaf": "dark",
+      "sourceIds": [
+        "sohu-baishaxi-qianliang-2021",
+        "sohu-peng-xianze",
+        "sohu-three-bricks-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The plain black brick of Anhua",
+          "text": "Hei zhuan means black brick. It is a two kilo slab of Anhua dark tea, 35 centimetres long, flat, smooth and glossy black, and pressed much tighter than a Fu brick. There are no golden flowers in it and there aren’t meant to be. The cup is a yellowish red, strong and smooth.",
+          "sourceIds": [
+            "sohu-three-bricks-2020"
+          ]
+        },
+        {
+          "key": "peng-story",
+          "label": "The man who proved them wrong",
+          "text": "For hundreds of years Anhua’s dark tea left home loose. It was trodden into baskets of eighty kilos, put on boats, taken across Dongting Lake and up the Han River, and carried to Jingyang in Shaanxi. There it was pressed into bricks for the people of the north west. Everybody knew you couldn’t press a brick in Anhua. The water was wrong. It would go moldy.\n\nThen Japan invaded, and the road was cut. In Anhua the tea piled up, and within a few years more than twenty thousand of the long rolls were stuck there. In the north west, where people drank it every day, there was none.\n\nPeng Xianze was from Anhua. He had studied farming for eight years, in Japan as it happened, and had written a book about rice. He was given the job of setting up a brick works for the province. A brick is small and hard and far easier to carry than a great soft bale. People told him what everybody knew. Others had tried it, and they had all failed.\n\nHe wrote back in the newspaper, taking their reasons apart one at a time. He rented the rooms of two tea firms at Jiangnan, had a screw press copied at a machine shop in Xiangtan, and pressed the bricks himself, again and again. In December 1939 he had two hundred good ones.\n\nIn July 1941 a hundred thousand bricks reached Lanzhou. By 1943 the order from Russia alone was for six million. In 1950 the factory moved to Baishaxi, and he was its first director there.",
+          "sourceIds": [
+            "sohu-peng-xianze"
+          ]
+        },
+        {
+          "key": "hua-brick",
+          "label": "Hua brick, the roll made flat",
+          "text": "The other brick of Anhua has slanting lines pressed round its edge. It is called hua zhuan, and it used to be a log. In 1958 the factory was told to turn out more with less labor. So they put the leaf of the thousand tael roll in a machine and pressed it flat. The name fits twice. The roll was called hua juan, and hua also means a pattern. It was decades before anyone made the rolls regularly again.",
+          "sourceIds": [
+            "sohu-baishaxi-qianliang-2021",
+            "sohu-three-bricks-2020"
+          ]
+        }
+      ]
+    },
+    {
       "id": "hekai",
       "slug": "hekai",
       "kind": "tea_area",
@@ -4581,6 +6154,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2021-07-p39",
             "global-tea-hut-2021-07-p41"
+          ]
+        },
+        {
+          "key": "lahu-story",
+          "label": "The people who came out of a gourd",
+          "text": "The Lahu say their god Esha brought the first people out of a gourd. Many houses have two fires, one for the elders and one for cooking. You don't step over the fire or spit into it. The first bowl of new rice each year goes to Esha. Many Lahu went to live high up to get away from stronger neighbours, and that is where the old tea trees were.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p39"
           ]
         },
         {
@@ -4794,6 +6375,48 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "hong-shui",
+      "slug": "hong-shui",
+      "kind": "tea_type",
+      "label": "Hong Shui",
+      "nativeName": "紅水烏龍",
+      "parentId": "oolong",
+      "madeIn": [
+        "lugu"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2016-01-p11",
+        "wikipedia-zh-hongshui"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Red water",
+          "text": "Hong shui means red water, water being what tea people call the liquor in the cup. It is Dong Ding the way it was before Taiwan’s oolong went green: riper leaf, oxidised further and roasted over charcoal. The cup isn’t simply red. It goes from red in the middle to orange, gold and yellow at the edge. The scent is somewhere between fruit and flowers, the taste stays in the throat, and the tea keeps well.",
+          "sourceIds": [
+            "global-tea-hut-2016-01-p11",
+            "wikipedia-zh-hongshui"
+          ]
+        },
+        {
+          "key": "poet-story",
+          "label": "A poet and the wrong word",
+          "text": "In 1976 the first tea contest in Lugu was won by a tea with flowers in it as well as body. After that the oolong of Taiwan went lighter and greener, and the old dark Dong Ding became the rare one.\n\nA poet named Ji Ye missed it. He went to the villages, found growers and old tea makers who would work with him, and had them make it as it used to be made. In 1987 he showed it to the public and called it red water oolong.\n\nThe growers and tea makers of Dong Ding hated it. They already had those words. Red water was what they said when somebody got the roast wrong and the cup turned reddish. It was the name of a mistake. Their old tea was traditional oolong, and that was what it should be called.\n\nThe shops and tea fairs took up the poet’s word anyway, and it stuck. In those green years a grower who still made the old tea was laughed at by the others. Now more and more of them make it too.",
+          "sourceIds": [
+            "global-tea-hut-2016-01-p11",
+            "wikipedia-zh-hongshui"
+          ]
+        },
+        {
+          "key": "not-red-oolong",
+          "label": "Not red oolong",
+          "text": "Red oolong, hong wulong, is a different tea. It is from Taitung in the south-east, it is newer, and it is oxidised so far that it is nearly a red tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "hong-yu",
       "slug": "hong-yu",
       "kind": "cultivar",
@@ -4966,10 +6589,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "anhua-dark",
       "sourceIds": [
         "global-tea-hut-2019-04-p33",
+        "global-tea-hut-2019-04-p39",
         "global-tea-hut-2019-04-p4",
         "global-tea-hut-2019-04-p51",
+        "national-geographic-china-anhua-2015",
         "xia-aroma-2026",
-        "xia-taste-2026"
+        "xia-taste-2026",
+        "xinhua-palace-tea-2021"
       ],
       "sections": [
         {
@@ -4996,6 +6622,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2019-04-p33",
             "global-tea-hut-2019-04-p51"
+          ]
+        },
+        {
+          "key": "basket-name",
+          "label": "The name on the basket",
+          "text": "In 1980 a tea man from Taiwan, Lü Lizhen, was shown a tall log of tea in a shop in Hong Kong. There were only two like it in the world, the owner told him, this one and one in a museum in Tokyo.\n\nAbout ten years later he went to see a tea company in Changsha on business. More than ten of them were standing in the reception room. Over the next few years he tracked down several hundred and shipped them to Taiwan.\n\nSome had two characters brushed on the bamboo, and a date with no year. One of the names was Hua Tang. Was it an old tea firm, or a man? It took the collectors close to ten years to find out.\n\nIt was a man. Li Huatang was still alive, in a small cabin in Anhua. In October 2009 the tea teacher He Jian went to see him and carried some of the tea back with him. The room was packed, and people stood outside. For a few minutes the old man tried to speak and couldn’t.\n\nThen he explained. In 1953 the factory ran a contest to see who pressed the best log. Each log was marked with its maker’s name and the day, so the judges would know whose it was. He had been twenty six.\n\nHe Jian made the tea in a small white cup. Li Huatang was eighty two, and he drank it and said it twice, very quietly: this is the tea I made.",
+          "sourceIds": [
+            "global-tea-hut-2019-04-p39",
+            "national-geographic-china-anhua-2015"
+          ]
+        },
+        {
+          "key": "palace-tea",
+          "label": "The emperor’s tea with the wrong label",
+          "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+          "sourceIds": [
+            "xinhua-palace-tea-2021"
           ]
         },
         {
@@ -5206,7 +6849,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2015-05-p21",
         "global-tea-hut-2019-04-p4",
-        "li-2016"
+        "li-2016",
+        "sina-huang-pian-2017",
+        "sohu-huang-pian-2018"
       ],
       "sections": [
         {
@@ -5227,6 +6872,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "shennong-story",
+          "label": "What fell into Shennong's pot",
+          "text": "These are the big, loose, yellowish leaves that won't roll up. They are sweet and hardly bitter at all.\n\nThey are picked out of the good tea one by one with chopsticks, because they spoil the look of it. They never sold for much. Tea farmers put a handful in their own big mugs every day and drank it themselves.\n\nThere is a joke about them in the pu'er world, and a Taiwanese tea man is supposed to have started it. Everyone knows how tea was discovered. Shennong, who tasted every plant to find out what it did, had poisoned himself. He drank from a pot of water where some leaves had blown in from a tree, and he got better.\n\nSo which leaves were they? Nobody had picked them. They had come down by themselves, and young buds don't do that. The first tea anyone ever drank, he said, must have been huang pian.",
+          "sourceIds": [
+            "sina-huang-pian-2017",
+            "sohu-huang-pian-2018"
+          ]
+        },
+        {
           "key": "leaf-age-why",
           "label": "What changes as a leaf grows old",
           "text": "A leaf's chemistry shifts with its place on the shoot. A 2016 study compared tea leaves from young to mature and found that nitrogen fell steadily, mainly because caffeine and amino acids dropped away. Soluble sugar fell as well, while starch built up. Less caffeine, which is bitter, fits the mild cup people describe in yellow leaf. The sweetness they also describe is harder to explain, because the mature leaf in that study had less free sugar than the young, not more. It may simply be easier to taste when there is less bitterness in the way. The study measured fresh leaf, not finished huang pian.",
@@ -5239,6 +6893,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "In huang pian people often notice a mild, sweet cup with little bitterness and a lighter body than the same tea made from young shoots.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "huang-zhi-xiang",
+      "slug": "huang-zhi-xiang",
+      "kind": "cultivar",
+      "label": "Huang Zhi Xiang",
+      "nativeName": "黄枝香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-isotope-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The gardenia scent",
+          "text": "Huang Zhi Xiang is the gardenia scent of Phoenix Dancong, one of the ten the trade counts. Huang zhi is the mountain's name for the gardenia bush, and written with other characters it reads as yellow sprig, the English name it often goes by. It is a family of plants and not one plant: the bushes in it differ in leaf, in season and in strength of scent, and a tea usually carries the bush or the village first and Huang Zhi Xiang after.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "strains",
+          "label": "The largest of the families",
+          "text": "More named bushes belong here than to any other scent. Of twelve Dancong plants compared in a 2025 study, seven were of this family, among them Song Zhong, Da Wu Ye, Wu Ye, Dong Fang Hong and Ya Shi Xiang. So the famous duck shit tea is, by scent, a gardenia tea, and so are many of the old Song trees. Lao Xian Weng, Zong Suo Xie and Hai Di Lao Zhen are usually placed here as well.",
+          "sourceIds": [
+            "liu-isotope-2025"
+          ]
         }
       ]
     },
@@ -5425,6 +7110,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "huoshan-huangdacha",
+      "slug": "huoshan-huangdacha",
+      "kind": "tea_type",
+      "label": "Huoshan Huangdacha",
+      "nativeName": "霍山黃大茶",
+      "parentId": "yellow",
+      "madeIn": [
+        "anhui"
+      ],
+      "leaf": "yellow",
+      "sourceIds": [
+        "anqing-evening-huangdacha-2023",
+        "sohu-lao-gan-hong-2026",
+        "tea-society-yellow-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Enough stalk to pole a boat",
+          "text": "Most teas are proud of how small they are. This one is a bud with four or five leaves and the whole stalk, ten centimetres long or more. The people who grow it have a joke about it. The stalk can pole a boat, they say, and the leaf can wrap your salt.\n\nIt is a yellow tea from the Dabie Mountains in the west of Anhui, and the last fire is what makes it. The stalks go gold, the leaves go brown with a pale bloom on them, and everything snaps when you bend it. It smells of the crust at the bottom of the rice pot.",
+          "sourceIds": [
+            "anqing-evening-huangdacha-2023",
+            "tea-society-yellow-2021"
+          ]
+        },
+        {
+          "key": "basket-story",
+          "label": "The men who trod the baskets",
+          "text": "A man who grew up in Yuexi in the 1960s wrote down how it was done. Everyone picked together in the morning and worked the pans together in the afternoon, stirring with a brush of bamboo twigs a metre long. One woman, whom he called little grandmother, wasn’t much good at the pan. She dried the leaf over charcoal, and she was always the last to get home.\n\nThen it was sold to the state supply co-op, where it lay heaped up in a hot room for days and turned yellow.\n\nThe last fire was the hard one. It was June or July. The charcoal was burning with a flame, and two men lifted a big basket with twelve kilos of tea in it on and off the fire, turning the tea every few seconds. Sometimes it began to smoke, and they had to be quick, because nobody wants tea that tastes of smoke. While it was still hot they trod it down into bamboo baskets with their feet. It was baking inside and baking outside, and their faces were black. By the end of the season each of them had lost more than five kilos.\n\nIn 1985 the county brought out a green tea that sold for far more. The co-op was being reorganised as well, and it stopped buying the yellow. Young people there, he says, don’t know what it is any more.",
+          "sourceIds": [
+            "anqing-evening-huangdacha-2023"
+          ]
+        },
+        {
+          "key": "laiwu-story",
+          "label": "“What tea is this?”",
+          "text": "Many of the people who drank it lived far away, in Shandong. At the end of the Qing the Shandong merchants came down to buy it in the hill towns themselves. At home it was the tea for people who sweated at their work and ate salty food. When a family made its thin pancakes on the griddle, a clay jar stood beside it with a handful of the big leaves in, and they drank it when the pancakes were done.\n\nIn Laiwu they tell of a merchant named Lü Qingmei, two hundred years ago. One year he was bringing his tea north and it rained, day after day, and the damp got into the bales. So he put it all back over charcoal, a fire with no flame, and roasted it again and again until it came out brown and smelling of toast.\n\nHis customers liked it better than what he usually sold. What tea is this? they asked. He said the first thing that came into his head: old dry roast.\n\nLao gan hong is still what they drink in Laiwu. Later the Laiwu merchants took their way of roasting back to the mountains in Anhui and had it done there.",
+          "sourceIds": [
+            "sohu-lao-gan-hong-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "huoshan-huangya",
       "slug": "huoshan-huangya",
       "kind": "tea_type",
@@ -5575,6 +7304,53 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "insect-tea",
+      "slug": "insect-tea",
+      "kind": "leaf_grade",
+      "label": "Insect tea",
+      "nativeName": "虫茶",
+      "classOf": "own",
+      "leaf": "dark",
+      "sourceIds": [
+        "insect-tea-hawk-tea-2026",
+        "liubao-insect-tea-2024",
+        "sina-lao-cha-po-2018"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Yes, it is droppings",
+          "text": "Insect tea looks like coarse black sand. Each grain is the dropping of a small caterpillar that has eaten nothing but leaves. In hot water the grains sink one by one and trail a thread of dark red behind them. The cup is clear and smooth, with a taste of old wood and medicine and hardly any bitterness.\n\nIn Guangxi people say it straight, chong shi cha, insect shit tea. Shops prefer dragon pearl tea.",
+          "sourceIds": [
+            "insect-tea-hawk-tea-2026"
+          ]
+        },
+        {
+          "key": "making-story",
+          "label": "A basket nobody opened",
+          "text": "It is a tea of the hill peoples of southern China, the Miao, the Dong and the Yao, where Hunan, Guizhou and Guangxi meet.\n\nIn the mountains of Chengbu, in Hunan, they don’t use tea leaves at all. They fill a basket or a barrel with the leaves of wild trees, a crab apple most of all, wet it with rice water and shut it away somewhere warm. Moths find it. Their eggs hatch, and the caterpillars eat until only the ribs of the leaves are left. What lies at the bottom is sieved, dried in the sun and roasted.\n\nNobody knows who first poured water on it. The usual guess is a family who opened an old basket, found the leaves gone and only black grains in their place, and couldn’t afford to throw them away. Chengbu says its tea was later sent to the emperor.",
+          "sourceIds": []
+        },
+        {
+          "key": "liubao",
+          "label": "The one that is really tea",
+          "text": "In Liubao the insects eat tea. They like the old tea wife best, the late autumn leaf that lies in the loft for years. Nobody has to bring them. A family opens the basket, sees holes in the leaves and black grains underneath, and has two teas.\n\nThe insect there is a small brown moth, Hydrillodes repugnalis.",
+          "sourceIds": [
+            "liubao-insect-tea-2024",
+            "sina-lao-cha-po-2018"
+          ]
+        },
+        {
+          "key": "science-why",
+          "label": "Fifty days of eating",
+          "text": "In 2026 researchers raised one of these caterpillars on hawk tea, the leaf of a wild laurel from the south-west. It needed fifty two or fifty three days to grow up, whatever it was given.\n\nBut it was fussy. They had made the same leaf four ways, like green tea, oolong, red tea and the old local way. On the green one more than a quarter of the caterpillars died in their first days, and the rest left much less behind. On the other three about nine in ten lived through that first stage.",
+          "sourceIds": [
+            "insect-tea-hawk-tea-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "inzatsu-131",
       "slug": "inzatsu-131",
       "kind": "cultivar",
@@ -5613,6 +7389,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "tea-ssr-map-2014"
           ]
+        }
+      ]
+    },
+    {
+      "id": "ishizuchi-kurocha",
+      "slug": "ishizuchi-kurocha",
+      "kind": "tea_type",
+      "label": "Ishizuchi kurocha",
+      "nativeName": "石鎚黒茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [
+        "japan-dark-tea-bacteria-2026"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Mould first, then the tub",
+          "text": "This black tea is fermented twice. The leaf is steamed and left in a box for a few days to a week, where mould grows on it. Then it is rubbed and packed tightly in a tub for a couple of weeks more, shut away from the air, where it turns sour, and is dried in the sun. It ends up as dark, crinkled leaves with a sharp smell, and a yellow, sour, fruity cup.\n\nIt is made at the foot of Mount Ishizuchi in Saijo, on Shikoku.",
+          "sourceIds": []
+        },
+        {
+          "key": "last-maker-story",
+          "label": "The last man in Ishizuchi village",
+          "text": "Ishizuchi village lay high on the mountain, and making this tea was part of summer there. Then people took to green tea, and the young left. By 2004 there were four houses and six people.\n\nBy 1996 only one of them still made the tea, Sogabe Masaki, and he made it for himself.\n\nDown in the town there was a women’s group called Satsuki-kai, formed in 1975 to work on local food and ways of living. They thought the tea shouldn’t end with him, so in 1997 they asked him to teach them, and he did.\n\nIn 2023 Japan put the making of the tea on its national list of living heritage. Another group that learned from him goes up to the empty village to look after the path to his old house.",
+          "sourceIds": []
+        },
+        {
+          "key": "sour-why",
+          "label": "What can live in the tub",
+          "text": "Tea protects itself. Its catechins stop many bacteria from growing. In a 2026 laboratory test they stopped a common one that makes people ill, and hardly bothered the two kinds that sour this tea. Those two even seemed to change the catechins.\n\nAs they work they make the tub more and more acid, until they can hardly grow in it either.",
+          "sourceIds": [
+            "japan-dark-tea-bacteria-2026"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice a bright sourness like citrus or green apple, a smell of pickles that fades in the cup, and a light body.",
+          "sourceIds": []
         }
       ]
     },
@@ -5817,6 +7633,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "jiang-hua-xiang",
+      "slug": "jiang-hua-xiang",
+      "kind": "cultivar",
+      "label": "Jiang Hua Xiang",
+      "nativeName": "姜花香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-isotope-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The ginger flower scent",
+          "text": "Jiang Hua Xiang is the ginger flower scent of Phoenix Dancong, one of the ten the trade counts. The flower is the white ginger lily, not the kitchen root. Some lists call the same scent Jiang Mu Xiang, after mature ginger root, for the light warmth some people find in the liquor, while others keep the root and the flower apart as different bushes. Tong Tian Xiang, the scent that reaches the sky, is the strain most often named for it.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "strains",
+          "label": "Two plants behind one scent",
+          "text": "A 2025 study compared twelve Dancong plants and placed two of them under ginger flower: Xia Pu Jiang Xiang and Nan Jiang Xiang. They fell into one group with the orchid plant Zhi Lan Xiang, apart from the gardenia bushes. The measure was the balance of light and heavy atoms in the leaf, which is used to tell where and how a tea grew, so it shows likeness and not family.",
+          "sourceIds": [
+            "liu-isotope-2025"
+          ]
+        }
+      ]
+    },
+    {
       "id": "jiangcheng",
       "slug": "jiangcheng",
       "kind": "tea_area",
@@ -5829,6 +7676,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2018-06-p25",
         "global-tea-hut-2018-06-p37",
         "puer-mountain-aroma-2024",
+        "sina-jiangcheng-houses-2014",
         "zhwiki-jiangcheng-county-2026"
       ],
       "sections": [
@@ -5839,6 +7687,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "cao-jiangcheng-plants-2020",
             "zhwiki-jiangcheng-county-2026"
+          ]
+        },
+        {
+          "key": "stone-lion-story",
+          "label": "The stone lion on the hill",
+          "text": "Old Jiangcheng cakes are famous for being soft. The tea from the Jingchang house is so fine in the mouth that it seems to melt.\n\nIn the 1920s this small border town was rich. Mule and ox trains filled the main street, and the tea went by boat down the Lixian river to Vietnam and on to Hong Kong. Li Yangyao sent out tea and brought back kerosene lamps, umbrellas, flashlights and gramophones. He had his house painted and carved by the best men in town.\n\nThen he and his son wanted to be the greatest family on the street. They had a lion cut from stone and set it on the ridge above the town, to press down everyone else. The ridge is still called Lion Ridge. Li died in 1931, his son a few years later, and the family sank. In the 1960s, when the ridge was dug away for a public hall, the lion's body came out of the ground. The head was gone.\n\nAnother house, Tongxingchang, went in about 1942. A servant was looking for something at night with a burning pine stick, and the tea caught. The back building was full of loose leaf, and it burned for three days. Eight folding iron chairs from Vietnam were all that came through.\n\nBy then the trade was over anyway. Japan had taken Indochina, the river road was cut, and the tea gardens went wild.",
+          "sourceIds": [
+            "sina-jiangcheng-houses-2014"
           ]
         },
         {
@@ -5979,6 +7835,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "red",
       "sourceIds": [
         "niu-three-black-teas-2022",
+        "sanlian-tongmu-red-2014",
         "wiki-jinjunmei-zh"
       ],
       "sections": [
@@ -5992,9 +7849,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "history",
-          "label": "A tea with a birth year",
-          "text": "Few Chinese teas can be dated so closely. In 2005 guests from Beijing staying in Tongmu suggested making the highest grade of Xiaozhong from buds alone. The Tongmu tea maker Jiang Yuanxun and his team worked it out that year, with the maker Liang Junde credited for the first batches. It sold at prices red tea had not seen at home and set off a wave of Chinese interest in unsmoked red tea, with bud red teas soon made in many other provinces.",
+          "label": "One yuan more for a kilo",
+          "text": "In 1997 Jiang Yuanxun ran the village tea factory in Tongmu. He asked the export company to pay one yuan more for a kilo of tea, 23 instead of 22. They refused, and he resigned. The next year he opened his own factory, and found out how hard red tea was to sell. People were letting their fresh leaf go to be made into rock tea, the oolong of the Wuyi cliffs. He tried that too, and in 2001 he had 25 tons of it unsold in his warehouse and no money for wages.\n\nHe still had the red tea his family had made for generations. In 2005 guests from Beijing suggested making it from buds alone. He and his team worked it out that year, with the maker Liang Junde credited for the first batches, and they left out the pine smoke. It sold at prices red tea had not seen at home, and bud red teas were soon made in many other provinces.",
           "sourceIds": [
+            "sanlian-tongmu-red-2014",
             "wiki-jinjunmei-zh"
           ]
         },
@@ -6027,6 +7885,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "People often notice a honeyed, floral and fruity smell, sometimes sweet potato or longan, a thick, sweet, smooth cup with very little bitterness, a golden orange to amber liquor, and small buds standing whole in the spent leaf.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "jin-mu-dan",
+      "slug": "jin-mu-dan",
+      "kind": "cultivar",
+      "label": "Jin Mu Dan",
+      "nativeName": "金牡丹",
+      "growsIn": "wuyi-mountains",
+      "bredFrom": [
+        "tie-guan-yin",
+        "huang-jin-gui"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "yue-2023-wuyi-aroma"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A glossy leaf with a purple bud",
+          "text": "The leaf is a green oval with a raised, glossy surface, and the buds are green touched with purple, with little down. It opens early in spring. Both of its parents, Tie Guan Yin and Huang Dan, are known for scent, and it has plenty of its own.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "The flower that refused an empress",
+          "text": "One winter day the empress Wu Zetian wanted to walk among flowers, and she ordered every plant in the palace garden to bloom. By morning they had obeyed, all but the peony. She banished it to Luoyang. In a later telling she had the peonies burned as well, and they flowered again from the black stems.\n\nIt is a legend, and people tell it to explain why Luoyang is the city of peonies. The early version, in a book begun in the eleventh century, says only that the peony was late. The defiance and the fire came later. The tea is far younger. The tea institute in Fujian began the cross in 1978, with Tie Guan Yin as the mother and Huang Dan as the father, and it took more than twenty years to finish. While it was being tested it went by a number. Nobody seems to have written down why it was given the peony's name.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma",
+          "label": "Flowers and fruit over the roast",
+          "text": "Every rock tea is roasted, but Jin Mu Dan's own scent comes through. When one tea master made rock tea from 16 bushes for a 2023 study, it was one of six that scored high for both flowers and fruit. Older Wuyi bushes in the same test, such as Tie Luo Han and Bei Dou, leaned to roast instead.",
+          "sourceIds": [
+            "yue-2023-wuyi-aroma"
+          ]
         }
       ]
     },
@@ -6110,7 +8006,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "jinggu-white-aroma-2024",
         "puerh-origin-isotopes-foods-2024",
-        "wikipedia-zh-jinggu-2026"
+        "sohu-li-guzhuang-2022",
+        "wikipedia-zh-jinggu-2026",
+        "wikipedia-zh-xiaguan-tuocha-2026"
       ],
       "sections": [
         {
@@ -6144,12 +8042,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "mooncake-story",
+          "label": "The tea that stopped rolling away",
+          "text": "Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.\n\nLi Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.\n\nThey sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.\n\nIn Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang.",
+          "sourceIds": [
+            "sohu-li-guzhuang-2022",
+            "wikipedia-zh-xiaguan-tuocha-2026"
+          ]
+        },
+        {
           "key": "soil-mark",
           "label": "A mark in the leaf",
           "text": "Where leaf grew can leave traces that a laboratory reads. A 2024 study compared pu'er leaf from Jinggu, Ning'er and Bangdong. The Jinggu leaf carried more iron, strontium and terbium, and more of the heavier form of nitrogen, than leaf from the other two. That is chemistry for tracing origin, and it says nothing about taste.",
           "sourceIds": [
             "puerh-origin-isotopes-foods-2024"
           ]
+        }
+      ]
+    },
+    {
+      "id": "jinggu-da-bai",
+      "slug": "jinggu-da-bai",
+      "kind": "cultivar",
+      "label": "Jinggu Da Bai",
+      "nativeName": "景谷大白茶",
+      "growsIn": "jinggu",
+      "leaf": "white",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Night on one side, moon on the other",
+          "text": "This is the main leaf behind Moonlight White. It is a Yunnan plant, with large, soft leaves, fat buds, and silver hair on the back of the leaf. When it withers the top turns dark and the back stays pale, so one leaf is night on one side and moon on the other. The trees bear fruit every year in their home village, and people there say it never ripens.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "One family’s trees",
+          "text": "The big white tea comes from Yangta, a village in the hills of Jinggu, and the village gives its trees to one family, the Chens.\n\nIn one telling, Chen Liujiu was on his way home from trading when he came to a grove of tea and picked some of its fruit to plant. In another it was 1840, and the seeds came from the tea country of Mengku, a few dozen of them, hidden in a hollow bamboo carrying pole. When they sprouted, one plant had yellow shoots, unlike the rest. It was moved to the garden beside the house, and the big white tea is said to come from it. Not everyone in the village counts that way. Some of the trees are said to be more than 500 years old.\n\nThey say the tea was rare and prized. It was made in the shape of an ear of grain and handed to the local chieftain, and he sent it on to the emperor under the name White Dragon’s Beard.\n\nMoonlight White is the name of the tea, not the tree. Some say it is for the leaf, dark above and pale below. The other story is that young women picked it and dried it by the light of the moon, with no sun ever touching it.",
+          "sourceIds": []
         }
       ]
     },
@@ -6164,6 +8095,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "jingmai-ancient-teagardens-jee-2023",
         "meng-forest-tea-arthropods-2021",
+        "red-star-jingmai-2021",
         "wang-jingmai-epiphytes-2017",
         "wu-tea-garden-orchids-2024",
         "zhwiki-jingmai-landscape-2026"
@@ -6182,9 +8114,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "leaf",
+          "label": "Big, dark and rough to look at",
+          "text": "The old leaf is big, dark and rough to look at. In the early 2000s buyers preferred the neater leaf of the terraces.",
+          "sourceIds": [
+            "red-star-jingmai-2021"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The inheritance",
+          "text": "The Bulang tell of a long migration, and of a sickness that nearly ended them on the way. One man, close to death, picked a leaf from a tree, put it in his mouth and fell asleep. When he woke, he was better. The others did the same. From then on, wherever they stopped, they looked for tea trees first, and where there were none they moved on.\n\nAt Jingmai they stayed. The tea ancestor they honour there is said to have left them these words: I could leave you cattle, but they might die in a disaster. I could leave you gold and silver, but you would spend it. So I leave you tea trees, and your children’s children will never use them up.",
+          "sourceIds": [
+            "red-star-jingmai-2021"
+          ]
+        },
+        {
+          "key": "nearly-lost",
+          "label": "The elder who said stop",
+          "text": "The trees were nearly lost all the same. In 2004 there was hardly a market for their tea, weeds stood higher than the bushes, and people were cutting the forest to plant grain. Su Guowen, a Bulang elder, told them to stop.",
+          "sourceIds": [
+            "red-star-jingmai-2021"
+          ]
+        },
+        {
           "key": "history",
           "label": "Who grew it and since when",
-          "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years. An oral story names an ancestor of the Bulang as the first to tend the wild tea, but it is a story, not a record.",
+          "text": "The Bulang and Dai peoples have grown tea on the mountain for a thousand years or more. The date most often given for the start is about the tenth century, though one local source says thirteen hundred years.",
           "sourceIds": []
         },
         {
@@ -6240,6 +8196,66 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "jingyang-fu",
+      "slug": "jingyang-fu",
+      "kind": "tea_type",
+      "label": "Jingyang Fu tea",
+      "nativeName": "泾阳茯茶",
+      "parentId": "dark",
+      "leaf": "dark",
+      "sourceIds": [
+        "sohu-fu-brick-2017",
+        "tao-fu-trial-1954",
+        "xinhua-jingyang-fu-2023",
+        "xinhua-jingyang-history-2011"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A tea from a town with no tea",
+          "text": "Jingyang is in Shaanxi, on the dry plain north of the Qinling mountains. No tea grows there. There is a rhyme about it: north of the mountains nobody ever grew tea, only Jingyang turns out tea bricks.\n\nThe leaf came from Anhua in Hunan, far to the south. Boats and carts brought it to Jingyang, where it was sorted, pressed into bricks and sent on west by camel. A Qing official, Lu Kun, wrote that the people sorting tea there came to more than ten thousand.\n\nBreak a brick and it is speckled inside with yellow dots, like pollen. That is the golden flower, a mould people want. It makes the tea soft and mellow. The brick was made in the hottest weeks of summer, the fu days, and that is one story of its name.",
+          "sourceIds": [
+            "sohu-fu-brick-2017",
+            "xinhua-jingyang-fu-2023",
+            "xinhua-jingyang-history-2011"
+          ]
+        },
+        {
+          "key": "three-cannots",
+          "label": "Three things you couldn’t do without",
+          "text": "For a long time everyone said this tea could be made in one town only. Without Jingyang’s water, it can’t be made. Without Jingyang’s weather, it can’t be made. Without Jingyang’s people, it can’t be made.\n\nIt was what everyone had seen. Others tried, and the flowers didn’t come. The makers had no thermometer. They judged the heat, the damp and how tightly to pack the leaf by feel.",
+          "sourceIds": [
+            "xinhua-jingyang-fu-2023",
+            "xinhua-jingyang-history-2011"
+          ]
+        },
+        {
+          "key": "trial-story",
+          "label": "The men who grew the wrong mould",
+          "text": "Anhua had been sending its leaf north for centuries, and wanted to make the brick at home. It started trying in 1942. In 1953 the flowers came at last.\n\nThey didn’t come well. In March 1954 the Anhua factory ran a proper trial, and a man named Tao Shunong wrote down what happened. They let some bricks rest one day before warming them, some four and some seven. They warmed them for one day, three, five or seven. They numbered every layer. When it was over they broke open twenty six bricks.\n\nRest it one day, and there was white mould and hardly any flowers. Rest it seven, and there were plenty of flowers and green mould on top. Bricks with white mould smelled oddly of wild flowers and tasted of not much. Bricks with green mould smelled so foul nobody could drink them. The best of all were the ordinary bricks, the ones nobody had experimented on, and even they had some green mould.\n\nHe says it plainly: packing a brick is a skill, and it can’t be learned in a short time.",
+          "sourceIds": [
+            "sohu-fu-brick-2017",
+            "tao-fu-trial-1954"
+          ]
+        },
+        {
+          "key": "closing",
+          "label": "The town that lost its tea",
+          "text": "So Anhua could do it now, and it got better at it. Carrying leaf all the way to Shaanxi to press it, and then carrying it on, now looked like a waste. In 1958 the government closed the Fu tea factory in Shaanxi and gave all the work to Hunan.\n\nFor more than fifty years nobody in Jingyang made the tea the town was known for. Then people there began again, and in 2011 Shaanxi put the craft on its list of things worth keeping. Now there is a whole Fu tea quarter near the town, and the district makes about 3,600 tonnes a year. The leaf still has to come from somewhere else.",
+          "sourceIds": [
+            "xinhua-jingyang-fu-2023",
+            "xinhua-jingyang-history-2011"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice the smell of the golden flower, something like dried mushroom and old books, then a smooth, sweet cup, orange to red.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "jinuo-mountain",
       "slug": "jinuo-mountain",
       "kind": "tea_area",
@@ -6254,9 +8270,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2021-06-p39",
         "global-tea-hut-2021-06-p41",
         "jino-people-zhwiki",
+        "sina-jino-mountain",
         "wu-tea-garden-orchids-2024"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "Strong tea from smaller leaves",
+          "text": "The old trees lean towards small and medium leaf, but the tea is strong. It starts bitter and a little drying, then turns sweet, and the fragrance is there the whole way through. The people of the mountain also eat it, fresh shoots dressed like a salad.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p39",
+            "global-tea-hut-2021-06-p41"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The people who were left behind",
+          "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p19",
+            "global-tea-hut-2021-06-p41",
+            "jino-people-zhwiki",
+            "sina-jino-mountain"
+          ]
+        },
         {
           "key": "where-it-is",
           "label": "Youle, now Jinuo",
@@ -6269,21 +8306,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "people",
-          "label": "The Jino and their tea",
-          "text": "The Jino have grown tea on this mountain for centuries. They tell that their forebears were left behind when Zhuge Liang marched south, and that he gave them a handful of tea seed to live by. Tea is food here as well as drink: soft fresh shoots are dressed as a cold dish, like a salad. Until about 2013 most growers sold their leaf fresh and left the making to others, which is part of why the name stayed quiet while its neighbours became known.",
+          "label": "Why the name stayed quiet",
+          "text": "Until about 2013 most growers here sold their leaf fresh and left the making to others, which is part of why Youle stayed quiet while its neighbours became known.",
           "sourceIds": [
-            "global-tea-hut-2018-12-p19",
-            "global-tea-hut-2021-06-p39",
             "global-tea-hut-2021-06-p41"
           ]
         },
         {
           "key": "history-history",
-          "label": "A fort, then rubber",
-          "text": "In 1729 the Qing court put an official on Youle with a brick wall and 500 soldiers. Rebellion and malaria drove the office back to Simao within about seven years. In the Republic, a quarrel with merchants over tea brought in troops, and the people fled. Rubber came with the state farms of the 1960s and took over many slopes. Then in 1979 the Jino were recognised as one of China's peoples and the mountain took their name, which left buyers unsure where Youle had gone.",
+          "label": "Rubber, and a new name",
+          "text": "One account tells the Republic years differently. The Jino and their neighbours stood against the Han tea merchants of Yibang, troops put them down, and people fled. Rubber came with the state farms of the 1960s and took over many slopes. When the mountain took the name of the Jino in 1979, buyers were left unsure where Youle had gone.",
           "sourceIds": [
-            "global-tea-hut-2021-06-p41",
-            "jino-people-zhwiki"
+            "global-tea-hut-2021-06-p41"
           ]
         },
         {
@@ -6296,8 +8330,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "known-for",
-          "label": "What Youle is known for",
-          "text": "Old lists of the six mountains often begin with Youle. Its tea is described as robust: a vigorous liquor with a certain gentleness in it, clear bitterness and some astringency that turn sweet, and a fragrance that stays throughout. The old trees lean toward the small and medium leaf that Yibang is known for. Manzhuan is called the strongest of the six as well, so the title is shared.",
+          "label": "First on the list",
+          "text": "Old lists of the six mountains often begin with Youle. It is called the strongest of the six, and so is Manzhuan.",
           "sourceIds": [
             "global-tea-hut-2021-06-p35",
             "global-tea-hut-2021-06-p41"
@@ -6348,6 +8382,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The old tea bushes of these hills differ a good deal from one another. A 2025 study genotyped 217 tea plants, 202 of them from Lu'an, with 81 from Jinzhai, and 15 from Yunnan for comparison, using over 300,000 single letter DNA differences. The whole set fell into three groups. When outside varieties were tried in the past they did not suit the local ways of making, the old character of Guapian was lost and quality fell, which is one reason the native plants matter to the county now.",
           "sourceIds": [
             "guapian-germplasm-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jiu-qu-hong-mei",
+      "slug": "jiu-qu-hong-mei",
+      "kind": "tea_type",
+      "label": "Jiu Qu Hong Mei",
+      "nativeName": "九曲红梅",
+      "parentId": "red",
+      "madeIn": [
+        "west-lake-hangzhou"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-jiuqu-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Longjing’s red twin",
+          "text": "Hangzhou means Longjing, flat, pale and green. This is what the same bushes give when the leaf is turned red. It is picked in the same gardens, a little later, around Grain Rain in April, and the leaf is so fine and curled that it hooks together when you lift it. The cup is a bright orange red, with a smell of plum and honey and sometimes a breath of pine smoke.\n\nHong mei is the red plum blossom that opens in the snow. Jiu qu is Nine Bends, and that is not a place in Hangzhou at all.",
+          "sourceIds": [
+            "sohu-jiuqu-2020"
+          ]
+        },
+        {
+          "key": "nine-bends-story",
+          "label": "A river they had left behind",
+          "text": "Nine Bends is the stream that winds through the Wuyi mountains in Fujian, far to the south-west, where red tea is said to have begun.\n\nIn the 1850s and 1860s the Taiping war emptied whole valleys around Hangzhou. In those years farmers came up from the south to take the empty land. Some of them were from around Wuyi. They settled on Dawu hill, by the river west of the city, planted grain and tea, and made the tea they knew how to make. They named it after the river at home.\n\nThere is a love story too. A tea farmer from Wuyi named Wu Sheng ended up on the hill with nothing, and married a girl there called Ruo Mei. He put his river and her name together and had a name for his tea.",
+          "sourceIds": [
+            "sohu-jiuqu-2020"
+          ]
+        },
+        {
+          "key": "chest-story",
+          "label": "Under the wedding bed",
+          "text": "In the 1920s and 1930s it was the smart tea to order. When a teahouse got in a good one, men came in suits and women in silk dresses to drink it. Wu Juenong, the great tea scholar of the time, wrote of Hangzhou’s red tea that its color, scent and taste were excellent and that it was a pity it cost so much.\n\nIn the villages where it was made it had another use. When a son or daughter married, some of it went into the bottom of the chest and some was spread under the bed. It was red, and red is luck.",
+          "sourceIds": [
+            "sohu-jiuqu-2020"
           ]
         }
       ]
@@ -6617,8 +8692,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2017-06-p3",
         "global-tea-hut-2017-06-p37",
+        "netease-keemun-origins",
         "wiki-keemun-en",
         "wiki-qihong-zh",
+        "xinhua-keemun-2023",
         "xu-keemun-processing-2023"
       ],
       "sections": [
@@ -6631,20 +8708,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "leaf",
+          "label": "Many mountains and little sun",
+          "text": "Qimen has many mountains, much cloud, mist and rain, and little direct sun.",
+          "sourceIds": [
+            "xinhua-keemun-2023"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The two men behind Keemun",
+          "text": "Until about 1875 Qimen made only green tea, and it sold badly. Hu Yuanlong, from the south of the county, built a workshop, used leaf from his own land and brought in a master to try making red tea. He kept changing it until it was good.\n\nOthers name Yu Ganchen. He had been an official in Fujian, lost his post, came home to Anhui and began making red tea the Fujian way. He is said to have started in a neighbouring county, now part of Chizhou, and gone on to Qimen. Chizhou claims the tea too. People still argue over which of them was first, and some say it was neither man alone.\n\nWhat followed is clearer. The tea went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama-Pacific exposition in San Francisco in 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
+          "sourceIds": [
+            "global-tea-hut-2017-06-p37",
+            "netease-keemun-origins",
+            "wiki-qihong-zh",
+            "xinhua-keemun-2023"
+          ]
+        },
+        {
           "key": "making",
           "label": "Why it is called gongfu",
           "text": "Fresh leaf is withered, rolled, left to oxidise in warm damp air and dried, as with any red tea. What sets the classic Keemun apart comes after: the dried tea is sieved, cut to length, winnowed, picked over and fired again, then the sorted parts are blended back into grades. This finishing is long hand and machine work, and it gives the even, needle fine look. Buyers look for dark glossy strips with some golden tips.",
           "sourceIds": [
             "global-tea-hut-2017-06-p3"
-          ]
-        },
-        {
-          "key": "history",
-          "label": "Who can claim its birth",
-          "text": "The red tea dates from the Guangxu reign, around 1875, but even the home is argued: some Chinese accounts give it to Qimen, and others to neighbouring Chizhou. What followed is clearer. It went abroad quickly, reached more than three thousand tonnes a year around 1911, took a top award at the Panama exposition of 1915, and became a familiar base of English breakfast blends. Its craft is now among the Chinese tea skills listed by UNESCO in 2022.",
-          "sourceIds": [
-            "global-tea-hut-2017-06-p37",
-            "wiki-qihong-zh"
           ]
         },
         {
@@ -6687,7 +8774,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Kirari 31 is",
-          "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.",
+          "text": "Kirari 31 is a recent green tea cultivar from Miyazaki, on Kyushu. It was crossed in 1994 from Sakimidori and Saemidori at the prefecture’s tea station and released about twenty years later. It buds early and is picked a few days before Yabukita, yields well and comes through winter cold in good shape. It goes to sencha and also to shaded teas. Its weak side is disease, anthracnose in particular.\n\nKirari is a flash of light. The 31 is from its trial name, Miyazaki 31.",
           "sourceIds": []
         },
         {
@@ -6722,10 +8809,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "name-history",
+          "label": "Tea seeds in a horse’s hoofprints",
+          "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
+          "sourceIds": []
+        },
+        {
           "key": "kyoto-list-history",
           "label": "On the Kyoto list of 1954",
           "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "korean-green-tea",
+      "slug": "korean-green-tea",
+      "kind": "tea_type",
+      "label": "Korean green tea",
+      "nativeName": "녹차",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "global-tea-hut-2016-05-p27",
+        "wikipedia-cho-ui",
+        "wikipedia-chong-yagyong",
+        "wikipedia-korean-tea",
+        "wikipedia-korean-tea-ceremony"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Korean green tea is",
+          "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
+          "sourceIds": [
+            "global-tea-hut-2016-05-p27"
+          ]
+        },
+        {
+          "key": "forgotten",
+          "label": "A tea a king did not know",
+          "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
+          "sourceIds": [
+            "wikipedia-korean-tea",
+            "wikipedia-korean-tea-ceremony"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The man who begged for tea in a poem",
+          "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
+          "sourceIds": [
+            "wikipedia-cho-ui",
+            "wikipedia-chong-yagyong"
+          ]
         }
       ]
     },
@@ -6745,7 +8882,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Koshun is",
-          "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
+          "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.\n\nThe name is the fragrance of Suruga. The first character is scent, and the second comes from Suruga, the old name for the middle of Shizuoka.",
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
@@ -6782,7 +8919,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "困鹿山",
       "parentId": "yunnan",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "china-news-li-xingchang-2010"
+      ],
       "sections": [
         {
           "key": "where",
@@ -6803,6 +8942,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "mother-story",
+          "label": "The mother who bought the emperor's tea garden",
+          "text": "Kunlu's tea has a light, graceful scent and turns sweet after you swallow. It comes from tall old trees, with big leaves and small leaves growing side by side.\n\nIn 1987 Kuang Zhiying was about eighty. There was an old tea garden on Kunlu that the village collective had run for years, and she bought it for 800 yuan. Her family was against it.\n\nShe told her son, Li Xingchang, what it was. In the days of the emperors, officials sent people every spring to guard that garden. Nobody could pick there until the tribute tea was made. Then she taught him how the tribute tea was made, step by step, and told him to follow it exactly.\n\nTwenty years later, in April 2007, one of the palace's old tea balls came home to Pu'er. The Forbidden City had kept it for more than a century. Li Xingchang went to see it. The shape, the size and the weight were almost exactly what his mother had described.",
+          "sourceIds": [
+            "china-news-li-xingchang-2010"
+          ]
+        },
+        {
           "key": "common-impressions",
           "label": "What people often notice",
           "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
@@ -6821,6 +8968,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2014-09-p29",
         "global-tea-hut-2017-11-p19",
         "global-tea-hut-2017-11-p23",
+        "sohu-chuncheng-factory-2024",
+        "sohu-kunming-ripe-tea-2025",
         "wikipedia-zh-kunming-factory-2026"
       ],
       "sections": [
@@ -6840,6 +8989,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2017-11-p19",
             "global-tea-hut-2017-11-p23",
             "wikipedia-zh-kunming-factory-2026"
+          ]
+        },
+        {
+          "key": "chen-peiren-story",
+          "label": "The man they left off the list",
+          "text": "People who drink a lot of ripe pu'er talk about two old tastes, Menghai's and Kunming's. Kunming's first tonne was made by a man who wasn't allowed to go and learn how.\n\nChen Peiren grew up in his father's tea shop in Kunming. In the 1940s they noticed another shop selling a strange red tea that the city's Cantonese loved. It looked like tea that had been rained on. The Chens bought some, decided somebody had done it on purpose, and worked out how to make it themselves. But they had nobody to sell it to.\n\nIn 1956 the shop was folded into the state factory. The father went to the warehouse and the son to the tasting room.\n\nIn 1973 the province chose people to go to Guangdong and learn wet piling. The Kunming factory put Chen on its list. The company crossed him off, because his family had owned a shop and that made him a capitalist.\n\nSo he asked the factory for a tonne of old, coarse leaf that had gone damp in storage, and he did what he had done as a young man. It worked, and the tea was sold to Hong Kong. The people who had made the trip came home and failed several times, until they changed the warm water for cold.\n\nThe story of the list comes from a later Kunming factory where Chen was chief tea maker. A second account agrees that he went first, and that the group went to Guangdong because one man's tonne wasn't enough.",
+          "sourceIds": [
+            "sohu-chuncheng-factory-2024",
+            "sohu-kunming-ripe-tea-2025"
           ]
         },
         {
@@ -6945,6 +9103,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "salt-story",
+          "label": "Fifty kilos of tea for one of salt",
+          "text": "Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.\n\nIn the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.\n\nThen it turned around. Dai people now climb the mountain to work as tea pickers.\n\nWhen the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p27"
+          ]
+        },
+        {
           "key": "temple-and-trees",
           "label": "Temple and tea trees",
           "text": "The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom.",
@@ -6981,6 +9147,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "lao-xian-weng",
+      "slug": "lao-xian-weng",
+      "kind": "cultivar",
+      "label": "Lao Xian Weng",
+      "nativeName": "老仙翁",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The old immortal",
+          "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+          "sourceIds": []
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "lapsang",
       "slug": "lapsang",
       "kind": "tea_type",
@@ -6993,6 +9187,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "red-dark",
       "sourceIds": [
         "global-tea-hut-2017-06-p33",
+        "paper-tongmu-park-2019",
+        "sanlian-tongmu-red-2014",
         "souchong-smoking-stages-2024"
       ],
       "sections": [
@@ -7003,6 +9199,22 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "leaf",
+          "label": "Tea trees that grow half wild",
+          "text": "The tea trees around Tongmu, high in the Wuyi reserve, grow scattered on the slopes among the forest, more like something wild than a garden. People there call it ye cha, wild tea.",
+          "sourceIds": [
+            "paper-tongmu-park-2019"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "The night an army slept on the tea",
+          "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, though the dates given for it differ. Late in the Ming, they say, an army passed through Tongmu in picking season and stopped for the night. The soldiers slept on the fresh leaf. By morning it had begun to turn red. The villagers had little choice, so they rolled it, dried it over burning pine, and carried it 45 kilometres to the market at Xingcun, where they sold it cheaply. The next year a buyer came back asking for more, and offered two or three times the price. In some tellings the leaf had spoiled, and the buyers were Dutch. The story is told, not recorded.\n\nA reporter who went to the village thought the weather explained more than the soldiers. A tea maker there told of one season with two clear days in a month. Leaf that has to be dried needs a fire, and pine is what grows on the mountain.\n\nThe tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
+          "sourceIds": [
+            "sanlian-tongmu-red-2014"
+          ]
+        },
+        {
           "key": "smoke",
           "label": "Smoked and unsmoked",
           "text": "The traditional tea is dried over a fire of local pine, and the pine smoke gives it its main aroma, with longan fruit said to sit in the same note. The work is done in a qinglou, a wooden house of several floors with the fire at the bottom and the leaf on bamboo mats above, so the heat and smoke rise through the leaf. The strongly smoked style was made for export and never took hold in China. An unsmoked Tongmu red tea now sits beside it, built up from about 2005 and made widely for the Chinese market. Cheap Lapsang from outside Tongmu is often flavoured or smoked by a shortcut rather than made in a qinglou.",
@@ -7011,7 +9223,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "smoke-history",
           "label": "Smoke by accident",
-          "text": "Homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
+          "text": "By another account, homes in Tongmu were short of room, so tea was withered in the loft above the pine fires used for cooking and warmth. The smoke rose through the rafters into the leaf, and what began as necessity became the style.",
           "sourceIds": [
             "global-tea-hut-2017-06-p33"
           ]
@@ -7025,15 +9237,17 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "pine",
+          "label": "The pine is harder to come by",
+          "text": "The village’s own trees are protected, and wood from outside has been tightly controlled to keep out a disease that kills pines. In 2019 people in Tongmu were worried the smoked tea would not last.",
+          "sourceIds": [
+            "paper-tongmu-park-2019"
+          ]
+        },
+        {
           "key": "making",
           "label": "How Lapsang is made",
           "text": "The leaf is withered, rolled and left to oxidise in covered baskets or cloth bags for some hours, until it turns reddish-brown to copper. It then goes into a hot pan, guo hong guo, which stops the oxidation fast, lifts the aroma and gives a sweeter, rounder cup, and is rolled again while hot, which shapes the strip and helps it take up smoke. In the traditional way the leaf is withered with pine heat in the qinglou and dried over the pine fire for most of a day.",
-          "sourceIds": []
-        },
-        {
-          "key": "history",
-          "label": "How Lapsang began",
-          "text": "Zhengshan Xiaozhong is called the oldest red tea, the ancestor of red tea, born in Tongmu; the dates given for it differ. The usual story is of soldiers camped among the picked leaf in the harvest season: the leaf spoiled, the villagers dried it over pine fire, and the smoky tea was sold to Dutch buyers. The story is told, not recorded. The tea reached Europe first through Dutch and then British trade, under names such as Bohea and Souchong. In 2005 Tongmu makers devised Jin Jun Mei, a red tea of buds alone made the Lapsang way but not smoked, and it changed the village’s trade.",
           "sourceIds": []
         },
         {
@@ -7063,6 +9277,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "lei-kou-chai",
+      "slug": "lei-kou-chai",
+      "kind": "cultivar",
+      "label": "Lei Kou Chai",
+      "nativeName": "雷扣柴",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The tree that was struck",
+          "text": "Lei Kou Chai means wood struck by lightning. The story told of its mother tree on Phoenix Mountain is that lightning struck it and it slowly died, but cuttings were taken in time, and the bushes grown from them carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
+          "sourceIds": []
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "A 2022 study compared the chloroplast genomes of 30 Dancong kinds, DNA that comes down from the seed parent. Lei Kou Chai paired most closely with Ba Xian, eight immortals, a well known orchid tea. Lists disagree on whether Lei Kou Chai smells of orchid or of ginger flower, and this does not decide it, since bushes from different scent families paired in the same study. The genomes were very alike across all the teas and the pollen side is unseen, so the pairing is a hint of kinship and no more.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "li-shan",
       "slug": "li-shan",
       "kind": "tea_area",
@@ -7070,7 +9312,11 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "梨山",
       "parentId": "taiwan",
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "taiwan-tea-news-dayuling-2014",
+        "wikipedia-zh-fushoushan",
+        "wikipedia-zh-lishan-tea"
+      ],
       "sections": [
         {
           "key": "where-it-is",
@@ -7089,6 +9335,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "From orchards to tea",
           "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
           "sourceIds": []
+        },
+        {
+          "key": "soldiers-story",
+          "label": "A hundred soldiers on foot",
+          "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
+          "sourceIds": [
+            "taiwan-tea-news-dayuling-2014",
+            "wikipedia-zh-fushoushan",
+            "wikipedia-zh-lishan-tea"
+          ]
         },
         {
           "key": "taichung-or-nantou",
@@ -7113,8 +9369,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "yunnan",
       "leaf": "sheng",
       "sourceIds": [
+        "netease-lincang-journey-2022",
         "puerh-origin-isotopes-foods-2024",
         "puerh-origin-isotopes-sites-2024",
+        "sohu-tuo-caravan-2020",
         "teadb-lincang"
       ],
       "sections": [
@@ -7124,6 +9382,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Lincang lies north of Pu’er Prefecture and against Myanmar to the west. Its tea geography includes Mengku, Yongde, Fengqing, Bangdong, Bingdao, and Xigui, with repeated place names such as Daxueshan making precise labels especially important.",
           "sourceIds": [
             "teadb-lincang"
+          ]
+        },
+        {
+          "key": "nameless-story",
+          "label": "The tea inside everybody else's tea",
+          "text": "Lincang's teas are strong. They come on thick and bitter, and then they turn sweet.\n\nFor most of the last century you could drink one and never be told. The best tuo cha from Xiaguan was six parts Mengku leaf and four parts Fengqing, and both come from Lincang. Mengku leaf also went into Yunnan's red tea and was sold all over the world, and hardly anyone who drank it knew the name.\n\nOne village there was called Bingdao. In Dai it means a place where people scooped moss out of the river for the chief's table. A writer who went through the old tea reports found Mengku in all of them and Bingdao in none. As the name of a tea, it only began to appear on wrappers around 2004.\n\nHe was there in 2022 and stopped for beef at a roadside place. The owner was from Lincang and made tens of thousands of yuan in a tea season. In old Bingdao, he reckoned, that would buy about half a kilo of the best leaf.",
+          "sourceIds": [
+            "netease-lincang-journey-2022",
+            "sohu-tuo-caravan-2020"
           ]
         },
         {
@@ -7154,6 +9421,82 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ling-tou-dancong",
+      "slug": "ling-tou-dancong",
+      "kind": "cultivar",
+      "label": "Ling Tou Dancong",
+      "nativeName": "岭头单丛",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The pale leaf from Raoping",
+          "text": "Ling Tou Dancong is also called Bai Ye, white leaf, because its leaf is a paler, yellower green than that of the dark leafed bushes. It was picked out of Phoenix Shuixian at Ling Tou village in Raoping, the county beside Phoenix Mountain, and is now a national variety. Much of what is sold as Mi Lan Xiang, honey orchid, is made from it, and its own scent is honey.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "Picked out at Ling Tou",
+          "text": "The bush was picked out at Ling Tou around 1961, by most accounts, because it budded early and its young leaf was so yellow a green. Accounts differ on who first found it. It is recorded as a provincial variety in 1988 and a national one in 2002.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "lingyun-bai-hao",
+      "slug": "lingyun-bai-hao",
+      "kind": "tea_type",
+      "label": "Lingyun Bai Hao",
+      "nativeName": "凌云白毫",
+      "parentId": "green",
+      "madeIn": [
+        "guangxi"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "cao-tea-hairs-2020",
+        "sohu-lingyun-2022"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The tree with furry leaves",
+          "text": "Bai hao means white down, and this leaf has so much of it that the dry tea looks frosted. The buds are fat, and the cup is strong and fragrant and stays that way for many pours.\n\nIt comes from the misty mountains of Lingyun, in the north west of Guangxi, near Yunnan and Guizhou. A book of local products from 1937 says the trees were wild. The big ones stood six or seven metres high. Their young leaves were like silver needles, the old ones long and pointed. Some old trees still stand in those hills.",
+          "sourceIds": [
+            "sohu-lingyun-2022"
+          ]
+        },
+        {
+          "key": "six-teas",
+          "label": "One leaf, six teas",
+          "text": "People in Lingyun make this leaf into all six families, green, red, white, yellow, oolong and dark, and they say of it: one tea, a thousand changes. So the name on the packet tells you the tree. It doesn’t tell you which tea is inside. Green is the usual one.",
+          "sourceIds": [
+            "sohu-lingyun-2022"
+          ]
+        },
+        {
+          "key": "down-why",
+          "label": "What is in the down",
+          "text": "The down on a tea bud is a coat of tiny hairs. In 2020 researchers in Fujian froze fresh shoots, shook the hairs off and tested them alone. The catechins, the caffeine and most of the scents were far lower in the hairs than in the leaf. They didn’t test the Lingyun tree. But it means the down does more for how a tea looks than for how it tastes. It tells you that the bush is a hairy kind and that the leaf was picked young.",
+          "sourceIds": [
+            "cao-tea-hairs-2020"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice a full, thick cup, chestnut and flowers, fine down floating in it, and a sweet aftertaste.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "liu-an",
       "slug": "liu-an",
       "kind": "tea_type",
@@ -7168,6 +9511,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-03-p3",
         "global-tea-hut-2017-03-p35",
         "global-tea-hut-2017-03-p41",
+        "peoples-daily-an-cha-2019",
+        "sohu-an-cha-2017",
         "wikipedia-ionone-2026",
         "yao-2022",
         "ye-2025"
@@ -7184,6 +9529,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Liu An is made",
           "text": "Spring leaf, picked around Grain Rain, is first made much like a green tea: withered, fixed, rolled and dried into rough tea, which rests through the summer. In early autumn it is sorted, graded, blended and fired over charcoal. Then comes the step most accounts single out: the fired tea is spread on bamboo mats outdoors for one night to take the dew, and gathered before sunrise. It is steamed soft, packed into baskets lined with bamboo leaf, tied into bundles and fired a last time over charcoal, and it is sold only after resting for some years, commonly three.",
           "sourceIds": []
+        },
+        {
+          "key": "parcel-story",
+          "label": "The basket that came in the post",
+          "text": "One day in 1983 the state tea company in Anhui opened a parcel from Hong Kong. Inside was a small bamboo basket of very old tea, and a letter. This is An Cha, it said. It comes from Qimen, in your province. Nobody has seen it for decades, and old tea drinkers here miss it. Please make it again. I am sending you a basket so that you know what it is.\n\nThe letter was from Guan Fenfa. Nobody at the company knew the name, and nobody knew the tea. He was a tea merchant from a Fujian tea family, who had been making tea in Wuyi at thirteen. The war with Japan had cut the river road the baskets travelled by, and he had to go into other business. He never stopped thinking about the tea. The basket he sent was from the 1930s.\n\nThe company asked its way to Qimen, and then to the village of Luxi. People there looked at it, took it for a rough, old-leaf tea, and tried to make it out of leftovers. It tasted wrong. In 1988 he wrote again. They tried again, and it was still wrong.\n\nThen Wang Zhenxiang, who looked after the township’s small factories, went to see an old man named Wang Shoukang, who had learned the craft from the old firm Sun Yi Shun. Wang Zhenxiang used young leaf, picked before the end of April. He brought the old man into the workshop to watch and correct, and went round to the last few others who remembered. In 1991 a new sample went to Hong Kong, and the answer came back that it was very good.\n\nThe next year Luxi was making it for sale. By 2018 more than five hundred of the village’s 585 families worked with An Cha.",
+          "sourceIds": [
+            "peoples-daily-an-cha-2019",
+            "sohu-an-cha-2017"
+          ]
+        },
+        {
+          "key": "dew-legend",
+          "label": "The leaf she forgot",
+          "text": "The night in the dew has its own story, which the old tea makers of the Sun Yi Shun firm used to tell.\n\nIn 1725 a nun named Miaojing picked some leaf from the tree beside her convent, spread it on a stone to dry and rolled it in her hands. Then she forgot about it. In the morning the ball of leaf was wet with dew and had turned black. She wrapped it in bamboo leaf from the stream, dried it and hung it on a pillar.\n\nYears later she fell ill, remembered the tea and boiled some, and she got better. After that the nuns made it for anyone who came. Soldiers burned the convent in the end, and a young nun who got away took the way of making it with her.",
+          "sourceIds": [
+            "sohu-an-cha-2017"
+          ]
         },
         {
           "key": "basket",
@@ -7399,6 +9761,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-12-p15",
         "global-tea-hut-2017-12-p29",
         "wiki-liubao-town-zh",
+        "xiangcun-zhu-xuelan-2026",
         "yao-liupao-2025"
       ],
       "sections": [
@@ -7409,6 +9772,38 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2017-12-p15",
             "wiki-liubao-town-zh"
+          ]
+        },
+        {
+          "key": "black-stone-story",
+          "label": "The two trees at Black Stone",
+          "text": "Heishi, which means Black Stone, is the most famous tea hill in Liubao. It stands in Tangping village. The people there tell how it got its tea.\n\nThe Jade Emperor, who rules heaven, sent the Queen Mother of the West down to see how people lived. She is one of China’s most ancient goddesses. She was tired and thirsty, and the spring at Heishi was so good that she decided to build the villagers a dam. Her fairies worked through the night, moving stones that glowed in every colour, and the sky grew so bright that a woman in the village thought it was morning. She got up and started beating out her dustpan. The fairies heard it, took it for dawn and fled, and the stones dropped beside the village.\n\nSo the village got a cliff and no dam. To make up for it the goddess had two tea seeds put into a crack in the rock, with a dog to guard them. Rain and sun turned the bright stone black, and the two trees grew. Some old people in Heishi say they are still up there, somewhere, and hard to find.",
+          "sourceIds": [
+            "global-tea-hut-2016-12-p17"
+          ]
+        },
+        {
+          "key": "shanping-history",
+          "label": "The girl who was not meant to learn",
+          "text": "Shanping is a Yao village high above the town. Zhu Xuelan was born there in 1971, into a family with its own way of making Liu Bao, and a rule about it. It was never taught to outsiders, and it went to sons, never to daughters.\n\nAt sixteen she learned it anyway, from her mother’s father. She picked before daylight and sat up nights beside the heaped leaf, feeling how warm it was.\n\nThen she broke the other half of the rule and taught anyone who asked, for nothing. If a family had nowhere to work, she brought the lesson to them. When people asked how she would earn a living once everyone knew how, she said that if only she got rich, that was no kind of rich. More than eighty tea makers have learned from her.",
+          "sourceIds": [
+            "xiangcun-zhu-xuelan-2026"
+          ]
+        },
+        {
+          "key": "king-tree-story",
+          "label": "The man who cut down the king",
+          "text": "There is another story about a single great tree. High on Heishi, a mountain in Liubao, growing out of a crack in the cliff, there was a tree people called the King of Tea Trees. The trunk was about thirty centimetres through. The other tea in Liubao was said to be its children.\n\nThere was no doctor in the hills. When someone was very ill the family went up to the king, sometimes at night. A man was let down the cliff on a rope to pick a few leaves, and they were boiled for the sick. Many of them got better, and the stories spread. In the 1930s a temple to the god of tea was built nearby, and every spring and autumn people thanked him there.\n\nIn 1959, at a meeting of the commune, a committee member named Yi Xiecheng stood up and said he had cut it down. People were risking their necks on the cliff, he said, and then going home and spreading superstition. He had done it for their own good.\n\nNobody at the meeting said a word. In that year it may not have felt safe to. Most of Liubao only found out later that the king was gone.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
+          ]
+        },
+        {
+          "key": "fifty-catties-story",
+          "label": "Fifty catties by morning",
+          "text": "Late in the autumn of 1936 a man came to Liubao to buy Xiadou, the tea from one mountain valley that Guangdong and Hong Kong would pay almost anything for. He had been sent by a senior man at the Hongkong and Shanghai Bank, who wanted presents for officials. He would take fifty catties, about twenty five kilos, and pay sixty dollars for each, far more than it was worth.\n\nXing Sheng was the house famous for it. Its tea master, Guo, let nobody watch him make it, and turned down gold bracelets from a rival who wanted to know how. That day he had not one leaf of it left, and the owner was away in Guangzhou.\n\nSo Guo had the buyer taken to the casino, and after that to the brothel. While the man was busy, he bought the tea from the shop that competed with him, at a high price, and his men sat up all night putting it into Xing Sheng’s baskets.\n\nIn the morning the buyer paid three thousand dollars and took it home. When word got round, Xiadou was more famous than ever.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
           ]
         },
         {
@@ -7443,6 +9838,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
           "sourceIds": [
             "yao-liupao-2025"
+          ]
+        },
+        {
+          "key": "boats-history",
+          "label": "Thirteen boats, and a road with robbers",
+          "text": "At its busiest thirteen wooden boats worked the river out of Liubao. People call the way they went the tea boat road: small bamboo boats down to the town of Libu, then bigger wooden ones.\n\nThere was a second way out, on foot, over the mountains towards Wuzhou. It was about sixty five kilometres, steep and narrow, and robbers waited on it. Traders went in groups and paid men from a Wuzhou martial arts school to walk with them.",
+          "sourceIds": [
+            "global-tea-hut-2017-12-p29"
           ]
         },
         {
@@ -7539,6 +9942,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "longjing-altitude-2024",
             "longjing-peptides-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "longji-tea",
+      "slug": "longji-tea",
+      "kind": "tea_type",
+      "label": "Longji tea",
+      "nativeName": "龙脊茶",
+      "parentId": "green",
+      "madeIn": [
+        "guangxi"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "guilin-daily-tea-2022"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea from the Dragon’s Backbone",
+          "text": "Longji means dragon’s backbone. It is the ridge in Longsheng, in the north of Guangxi, where rice terraces climb the mountain in hundreds of narrow steps. Zhuang and Yao villages sit among them, and above the rice there is tea.\n\nThe bushes are a large-leaf kind of the north of Guangxi, and they stand above 800 metres, where it is cool, wet and foggy. The tea has a light smell of fruit.",
+          "sourceIds": [
+            "guilin-daily-tea-2022"
+          ]
+        },
+        {
+          "key": "stone-story",
+          "label": "The villagers who took it to the prefecture",
+          "text": "They say an official from the court once walked up the terraces in ordinary clothes, came across the tea and couldn’t get over it. He had some sent to the palace. That was the start of the trouble.\n\nOnce the emperor was drinking Longji tea, it was taken instead of tax, and nobody was allowed to sell any at market. So the better the tea was, the less good it did the people who grew it.\n\nIn 1792 a villager named Pan Tianhong and some others had had enough. They wrote to the prefecture at Liuzhou. That November an answer came back. They had won. Longji could sell its own tea.\n\nThey didn’t leave it at a piece of paper. They had the order cut into stone and stood it up in one of the Longji villages. Its title says the old way is forbidden for ever.",
+          "sourceIds": [
+            "guilin-daily-tea-2022"
+          ]
+        },
+        {
+          "key": "liudong-story",
+          "label": "The neighbours did it too",
+          "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
+          "sourceIds": [
+            "guilin-daily-tea-2022"
           ]
         }
       ]
@@ -7734,6 +10178,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "lushan-yunwu",
+      "slug": "lushan-yunwu",
+      "kind": "tea_type",
+      "label": "Lushan cloud tea",
+      "nativeName": "庐山云雾",
+      "parentId": "green",
+      "leaf": "green",
+      "sourceIds": [
+        "paper-bai-juyi-lushan",
+        "paper-lushan-clouds-2024",
+        "peoples-daily-lushan-2023",
+        "tea-society-lushan-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Lushan cloud tea is",
+          "text": "Lushan rises straight up beside the Yangtze and Poyang Lake, in Jiangxi, and the damp air off the water turns to cloud on its slopes. Some years have more than two hundred days of fog. Spring comes late up there, so the bushes wait until after Grain Rain, late in April, to put out buds. The leaf is thick, soft and downy.",
+          "sourceIds": [
+            "paper-lushan-clouds-2024",
+            "tea-society-lushan-2021"
+          ]
+        },
+        {
+          "key": "monks",
+          "label": "The tea the monks climbed for",
+          "text": "Birds are said to have brought the first seeds and dropped them among the rocks. The monks who lived up there climbed the cliffs to pick the wild leaf, and one old name for it is zuan lin cha, roughly the tea you push through the forest for. The story goes that some sixteen centuries ago the monk Huiyuan, of Donglin temple on Lushan, found wild tea on a cliff, carried the seeds home and planted them in the temple garden.",
+          "sourceIds": [
+            "peoples-daily-lushan-2023",
+            "tea-society-lushan-2021"
+          ]
+        },
+        {
+          "key": "bai-juyi",
+          "label": "A letter from the hut",
+          "text": "Four centuries later the poet Bai Juyi was sent away from the capital to a minor post at Jiujiang, below the mountain. He built a thatched hut under Incense Burner Peak and planted tea beside it.\n\nOne night in 817 he sat at its window and wrote to his closest friend, Yuan Zhen, whom he had not seen for three years. By the time he sealed the letter it was nearly light. A monk or two sat or slept near him, and gibbons were calling in the valley.",
+          "sourceIds": [
+            "paper-bai-juyi-lushan"
+          ]
+        }
+      ]
+    },
+    {
       "id": "luxi",
       "slug": "luxi",
       "kind": "tea_area",
@@ -7856,10 +10343,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "greater-yiwu",
       "leaf": "sheng",
       "sourceIds": [
+        "global-tea-hut-2018-06-p43",
         "ma-zhefeng-mahei-road",
-        "mengla-mahei-spring"
+        "mengla-mahei-spring",
+        "sohu-yiwu-villages-2016"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "Yiwu at its clearest",
+          "text": "Mahei leaf is broad, thick and dark green, and it dries to tight, black, glossy strips. The village stands inside the forest, with old tea trees among the other trees. One Chinese guide holds it up as the clearest example of Yiwu in the cup: a lifted scent and a soft liquor.",
+          "sourceIds": [
+            "sohu-yiwu-villages-2016"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The village that came from Shiping",
+          "text": "Much of Xishuangbanna is home to the Dai, the Hani, the Bulang and other peoples. Mahei is Han, and its families came for the tea.\n\nThey came from Shiping, a county to the northeast. Until about 1789 the Shiping people came and went with no settled home, in hills an old inscription remembers for their malarial mists. A man named He Jincheng stayed. He settled on a hillside at Songshulin, Pine Forest, and opened a tea shop, Cheng Xing Chang. His two sons went on to a place called Shimenkan, Stone Gate, and planted a great deal of tea. Some time before 1967 the family moved once more, to Mahei. The writer Zhou Chonglin counts seven generations of the He family.\n\nWhen Zhou wrote in 2018, the village had sixty-three households, and nearly every one traced itself to Shiping. They still talk the Shiping way.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p43"
+          ]
+        },
         {
           "key": "village-road-and-harvest",
           "label": "The road through Mahei",
@@ -7944,7 +10449,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2021-06-p25",
         "global-tea-hut-2021-06-p31",
         "huangshan-landraces-2025",
-        "leaf-size-gwas-2020"
+        "leaf-size-gwas-2020",
+        "sina-mansong-tears-2017",
+        "sina-mansong-village-2018"
       ],
       "sections": [
         {
@@ -7960,6 +10467,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2021-06-p25",
             "global-tea-hut-2021-06-p31"
+          ]
+        },
+        {
+          "key": "burned-garden-story",
+          "label": "The village that burned its own tea",
+          "text": "Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.\n\nThe emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.\n\nSo the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.\n\nThat is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.\n\nSince 2006 the village has been planting again, with cuttings taken from the old trees.",
+          "sourceIds": [
+            "sina-mansong-tears-2017",
+            "sina-mansong-village-2018"
           ]
         },
         {
@@ -8003,9 +10519,27 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2021-06-p35",
         "global-tea-hut-2021-06-p41",
         "global-tea-hut-2021-06-p9",
+        "netease-manzhuan-2021",
         "unpruned-tea-trees-yunnan-2022"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "One of the two strong ones",
+          "text": "This is one of the two strong ones, with Youle. The dry leaf is very dark. The liquor is powerful, and the bitterness sits inside something sweet and smooth and takes its time to show itself.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p35"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The tea inside other people’s cakes",
+          "text": "Qing writers put Manzhuan beside Yibang as the best tasting of the six. Yet much of its tea was sold under someone else's name.\n\nIt had plenty of tea gardens and very few tea companies. So by the late Qing, the famous houses in Yiwu were buying Manzhuan leaf and pressing it under their own names. There is a saying about it: half of a Yiwu cake is Manzhuan tea.\n\nThree families did well here, the Fengs, the Weis and the Quans. The foundation stones of the Feng house ran more than forty metres. Then came the fires, and then the war, and the trade fell away. Today only about twenty households live in Manzhuang, the old main village, and nearly all of them are still Feng, Wei or Quan.\n\nGrowers remember when tea made a poor present. Relatives who lived far away wanted cured pork. Now they ask for the tea.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p35",
+            "netease-manzhuan-2021"
+          ]
+        },
         {
           "key": "where-it-is",
           "label": "Where Manzhuan is",
@@ -8019,7 +10553,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "history-history",
           "label": "A rich mountain before the fires",
-          "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then. Qing writers named Yibang and Manzhuan together as the mountains with the good taste. Several fires and other disasters later broke the trade and scattered the people.",
+          "text": "Traders from Jiangxi and Sichuan were buying tea in Manzhuang, the main village, by the end of the Ming. By the early Qianlong years, in the 1730s and 1740s, it had more than 300 households. Tea paid for large family houses and for a school, which was unusual on these mountains then.",
           "sourceIds": [
             "global-tea-hut-2021-06-p25",
             "global-tea-hut-2021-06-p35"
@@ -8035,8 +10569,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "known-for",
-          "label": "What Manzhuan is known for",
-          "text": "Manzhuan is known as one of the strong teas of the six mountains: a very dark leaf and a powerful liquor, with bitterness folded into a sweet, smooth body that opens slowly. The reputation is old. A Qing book of medicines already called its tea bitter and potent. Youle, across the county line in Jinghong, is called the strongest of the six just as often.",
+          "label": "An old reputation",
+          "text": "A Qing book of medicines already called Manzhuan tea bitter and potent. People still name it the strongest of the six. Youle, across the county line in Jinghong, is called the strongest just as often.",
           "sourceIds": [
             "global-tea-hut-2018-12-p19",
             "global-tea-hut-2021-06-p35",
@@ -8346,7 +10880,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Meiryoku is",
-          "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.",
+          "text": "Meiryoku is a Japanese cultivar for green tea, used mainly for sencha. It came out of the national tea research station at Kanaya in Shizuoka and was registered in the middle of the 1980s. In the season it stands close to Yabukita, the cultivar Japan measures all others against.\n\nThe name is tea green. Mei is an old word for tea, and ryoku is one way of saying the character for green.",
           "sourceIds": []
         },
         {
@@ -8553,6 +11087,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "menghai-factory-zhwiki",
         "menghai-factory-zhwiki-wetpile",
+        "sina-menghai-factory-history",
+        "sohu-four-factories-2016",
         "teadb-menghai-county",
         "wodui-menghai-enwiki"
       ],
@@ -8585,6 +11121,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Menghai’s fame also comes from its factory. Menghai Tea Factory was founded in the 1940s, and as pu’er grew into a large state industry the county’s leaf went into factory blends, so many benchmark raw and ripe cakes trace back to Menghai.",
           "sourceIds": [
             "teadb-menghai-county"
+          ]
+        },
+        {
+          "key": "ox-factory-story",
+          "label": "The factory that ran on an ox",
+          "text": "In 1940 most of the tea pressed in Menghai for its new factory and the office beside it was for Tibet. It came to about fifty tonnes of tight tea, against twenty tonnes of round cakes.\n\nThe town was called Fohai then. At the end of the 1930s two men were sent from Kunming to build the factory. Fan Hejun had studied in Paris, Zhang Shicheng at Tsinghua in Beijing. To reach the south of their own province they had to leave the country. They went west into Burma, down to Rangoon and back up through Kengtung. They set out on 1 April and arrived on 26 May.\n\nIt had electric generators, two tea dryers and a cutting machine. The factory's rolling machine was turned by an ox.\n\nIn 1942 Japan took Burma, and that was the road the tea left by. Planes bombed the town. Most of the workers were pulled out and a few people stayed behind to look after the place. Some of the tea waiting for Tibet was destroyed. The rest was spread among the tea shops, where it sat until 1946. Then it was sold, thousands of loads of it, and all of it went to Tibet.\n\nOne of the men who stayed was Zhou Guangze. In 1947, with the factory still shut, he used its printing machine to start a local newspaper. It ran for ten issues.",
+          "sourceIds": [
+            "sina-menghai-factory-history",
+            "sohu-four-factories-2016"
           ]
         },
         {
@@ -8643,7 +11188,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-11-p19",
         "global-tea-hut-2017-11-p23",
         "global-tea-hut-2018-12-p43",
-        "menghai-factory-zhwiki"
+        "jianshu-88-green",
+        "menghai-factory-zhwiki",
+        "netease-88-green-2024"
       ],
       "sections": [
         {
@@ -8654,6 +11201,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2014-09-p29",
             "global-tea-hut-2018-12-p43",
             "menghai-factory-zhwiki"
+          ]
+        },
+        {
+          "key": "green-88-story",
+          "label": "The 88 Green, the cake that proved dry storage",
+          "text": "The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.\n\nThe 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.\n\nIn the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.\n\nHe named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.\n\nIt never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.\n\nIn early 2003 a cake cost 250 yuan. By 2007 it was 12,000.",
+          "sourceIds": [
+            "jianshu-88-green",
+            "netease-88-green-2024"
           ]
         },
         {
@@ -8702,7 +11258,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "lincang-resequencing-frontiers-2022",
-        "mengku-daye-zhwiki"
+        "mengku-daye-zhwiki",
+        "sina-bingdao-origins",
+        "sohu-tea-notes-bingdao-2023"
       ],
       "sections": [
         {
@@ -8727,6 +11285,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
           "sourceIds": [
             "mengku-daye-zhwiki"
+          ]
+        },
+        {
+          "key": "carrying-pole-story",
+          "label": "Seeds inside a carrying pole",
+          "text": "The leaf is long, thick and very large, and the tea is strong. The story says that it was smuggled in.\n\nA trader called Li San lived at Bingdao in the 1480s. He had been in the south, where he saw people growing tea, and as he crossed the famous tea mountains he picked up some seeds. At the river crossing on the way home the guards searched him and took them.\n\nThe Dai chief at Mengmeng heard about it. In 1485 he sent Li San back with four other men, Yan Xin, Yan Zhuang, San Pa and Ni Bo. This time they brought their loads home on bamboo carrying poles. They had knocked through the joints inside the bamboo, and the poles were full of seeds.\n\nThere were a little over 200. At Bingdao about 150 of them grew.\n\nThe seeds travelled again in 1761, and nobody had to hide them. A later chief's daughter married the chief at Fengqing, and her dowry included several hundred pounds of tea seed. The large leaf tea of Fengqing is said to come from it.",
+          "sourceIds": [
+            "sina-bingdao-origins",
+            "sohu-tea-notes-bingdao-2023"
           ]
         },
         {
@@ -8761,7 +11328,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "ancient-tea-plantations-2022",
-        "mengku-daye-zhwiki"
+        "mengku-daye-zhwiki",
+        "netease-lincang-journey-2022",
+        "sohu-shuangjiang-tea-2020"
       ],
       "sections": [
         {
@@ -8770,6 +11339,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Mengku is a township of Shuangjiang County in Lincang, in south-western Yunnan. It is a wide tea district with many villages on the slopes around one valley, so a wrapper that says only Mengku leaves a good deal open. The village of Bingdao sits inside it, and so does the Mengku side of Daxue Mountain, with its forest of wild tea.",
           "sourceIds": [
             "ancient-tea-plantations-2022"
+          ]
+        },
+        {
+          "key": "peng-kun-story",
+          "label": "Everyone came for the seed",
+          "text": "Mengku tea is big in the leaf and thick in the cup, and the sweetness stays a long time.\n\nIts name was made by a man in charge of the district, Peng Kun. Growing tea on a large scale began there around 1900, in his time, and he pushed it for some twenty years. Between 1908 and 1923 officials and local people came from Fengqing, Lincang, Zhenkang, Yunxian, Baoshan and Tengchong, one after another, to take tea seed home. By about 1930 the whole province knew Mengku.\n\nThere is an old way of picking there that takes a lifetime to show. When the spring shoots come, only two buds are left at the end of each branch, and everything else is rubbed off. The branch grows about ten centimetres a year. After ten or twenty years it is long, thin and twisted like a vine, with two fat buds at the tip. It gives little tea, and the tea it gives is all young bud and leaf.",
+          "sourceIds": [
+            "netease-lincang-journey-2022",
+            "sohu-shuangjiang-tea-2020"
           ]
         },
         {
@@ -8843,6 +11421,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "tree-picker-story",
+          "label": "The old man in the tea tree",
+          "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+          "sourceIds": [
+            "global-tea-hut-2018-03-p25"
+          ]
+        },
+        {
           "key": "people-history",
           "label": "Traders and a wartime factory",
           "text": "Lahu villagers planted most of the old gardens, and Han traders followed the leaf. In the 1930s merchants from Yiwu settled in Mengsong, opened tea shops and pressed tea. In 1941 the Fohai factory, in what is now Menghai, set up processing and buying here. Records from that time give more than 330 hectares of old gardens, against a little over 200 reported in recent years.",
@@ -8864,6 +11450,57 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A 2026 study compared sun dried leaf from thirteen places across Xishuangbanna, all processed the same way. The two Menghai samples picked highest, at 2,050 and 1,800 metres, stood out for more amino acids, theanine among them, the compounds behind a brothy sweetness. They also carried more floral terpenes such as linalool. The authors point to diffuse light at height, which favours the plant's nitrogen chemistry. Two of the thirteen came from this Mengsong, Baotang at 1,700 metres and Banglong at 1,610, and neither was among the standouts. The tasters found their fruity scent weak and the Baotang tea heavier and thicker, so the mountain's name alone does not promise what height can give.",
           "sourceIds": [
             "wang-xishuangbanna-metabolomics-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mi-brick",
+      "slug": "mi-brick",
+      "kind": "tea_type",
+      "label": "Mi brick",
+      "nativeName": "米磚",
+      "parentId": "red",
+      "leaf": "red",
+      "sourceIds": [
+        "national-humanity-history-yangloudong-2023",
+        "sina-flea-market-brick",
+        "sohu-hankou-tea-port-2026",
+        "sohu-mi-brick-2021",
+        "wikipedia-zh-xintai-factory"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A brick with a picture on it",
+          "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+          "sourceIds": [
+            "sohu-mi-brick-2021"
+          ]
+        },
+        {
+          "key": "hankou-story",
+          "label": "The Russians on the river",
+          "text": "These bricks were first made in the hill town of Yangloudong, pressed by hand with a wooden lever. The best customers were a long way off, in Mongolia and Siberia. In the 1860s Russian merchants came to the town and set up brick works of their own.\n\nAbout 1874 three of the works moved down to the port of Hankou on the Yangtze and put in steam engines and presses. At one of these, Xintai, the people who pressed the bricks worked in three shifts, day and night. On paper it was Russian. The one who actually ran it was a Chinese manager, Liang Lichen, and if anything went wrong the manager paid.\n\nIn April 1891 Xintai gave a party for its twenty-fifth year. The guest was the crown prince of Russia, twenty-two years old, who was on a long trip round the East. He was the one who became Nicholas II, the last tsar.\n\nIn 1917 there was a revolution in Russia, and the brick factories closed one after another. An English firm took over Xintai. Only its water tower is left, in the middle of a housing estate.",
+          "sourceIds": [
+            "sohu-hankou-tea-port-2026",
+            "wikipedia-zh-xintai-factory"
+          ]
+        },
+        {
+          "key": "money-story",
+          "label": "Better than money",
+          "text": "Beyond Lake Baikal, one old account says, people would rather be paid in brick tea than in cash, because they knew that anyone, anywhere, would take it from them. They drank it with bread in the morning and didn’t go to work without it. Some had it five times a day, and some people got through ten or fifteen cups.\n\nFurther south it was the same. In Mongolia a brick could buy a sheep.",
+          "sourceIds": [
+            "national-humanity-history-yangloudong-2023"
+          ]
+        },
+        {
+          "key": "flea-market-story",
+          "label": "Twenty pounds",
+          "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
+          "sourceIds": [
+            "sina-flea-market-brick"
           ]
         }
       ]
@@ -8902,6 +11539,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2018-07-p4",
             "global-tea-hut-2022-06-p23"
           ]
+        },
+        {
+          "key": "sweet-potato-tree",
+          "label": "The sweet potato tree",
+          "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+          "sourceIds": []
         },
         {
           "key": "plant",
@@ -9118,6 +11761,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "mo-li-xiang-dancong",
+      "slug": "mo-li-xiang-dancong",
+      "kind": "cultivar",
+      "label": "Mo Li Xiang Dancong",
+      "nativeName": "茉莉香单丛",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Jasmine without the flower",
+          "text": "Mo Li Xiang is the jasmine scent of Phoenix Dancong. It is easy to mistake for jasmine tea, but the two are made in different ways: jasmine tea is laid with fresh blossoms until it takes their smell, and this is an oolong whose own leaf recalls the flower. It is the tenth in most lists of the ten scents, and it is a small family, with a couple of named bushes.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        }
+      ]
+    },
+    {
       "id": "moc-chau-son-la",
       "slug": "moc-chau-son-la",
       "kind": "tea_area",
@@ -9154,6 +11819,119 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "wikipedia-moc-chau"
           ]
+        }
+      ]
+    },
+    {
+      "id": "mogan-huangya",
+      "slug": "mogan-huangya",
+      "kind": "tea_type",
+      "label": "Mogan Huangya",
+      "nativeName": "莫干黃芽",
+      "parentId": "yellow",
+      "madeIn": [
+        "zhejiang"
+      ],
+      "leaf": "yellow",
+      "sourceIds": [
+        "huzhou-mogan-shen-2022",
+        "netease-mogan-2024",
+        "tea-museum-mogan-2020",
+        "wikipedia-en-gan-jiang",
+        "wikipedia-zh-gan-jiang"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Two teas with one name",
+          "text": "Mogan Mountain is in the north of Zhejiang and covered in bamboo. Its tea is small and curled, with a pale yellow cup and a mild, sweet taste. As a yellow tea it smells like soft, sticky corn.\n\nBut look at what you are buying, because two teas are sold under this name. One is yellow, closed up warm until it turns. The other is green. In the 1990s people who didn’t know yellow tea took it for old green tea that had been lying about, so many growers left out the yellowing and kept the name. The green one gives a clear green cup, the yellow one a yellow cup and a yellow leaf.",
+          "sourceIds": [
+            "tea-museum-mogan-2020"
+          ]
+        },
+        {
+          "key": "swords-story",
+          "label": "The mountain of two swords",
+          "text": "The mountain is named after a husband and wife. Gan Jiang was a swordsmith and Mo Ye was his wife, and the king of Wu ordered a sword from them. They built the fire, and the iron wouldn’t melt.\n\nMo Ye asked what could be done. When this happened to the old master Ou Yezi, said Gan Jiang, he gave a woman to the god of the furnace, and then the iron ran. In the gentler telling, Mo Ye cut off her hair and her nails and threw them in. In the other one she jumped. The iron ran, and it made two swords. They were called Gan Jiang and Mo Ye.\n\nIn some tellings he gave the king one and hid the other, and the king had him killed for it.\n\nThe mountain’s name, Mogan, is Mo Ye and Gan Jiang put together.\n\nPeople on the mountain say this is where they built the fire.",
+          "sourceIds": [
+            "wikipedia-en-gan-jiang",
+            "wikipedia-zh-gan-jiang"
+          ]
+        },
+        {
+          "key": "seller-story",
+          "label": "Who was the seller?",
+          "text": "In 1956 the tea professor Zhuang Wanfang came up the mountain for a rest. In the street he found somebody selling a tea that smelled wonderful, as good as any famous tea he knew. He wrote a poem about it. Where is the old tea of Tashan now, it asks at the end, and where did the seller come from? I still don’t know.\n\nTwenty-two years later he came back with another professor, Zhang Tangheng. This time they noticed that the leaf and the cup were a little yellow. That is a yellow tea, they thought. The next spring, in 1979, they helped the growers work out how to make it again.",
+          "sourceIds": [
+            "netease-mogan-2024",
+            "tea-museum-mogan-2020"
+          ]
+        },
+        {
+          "key": "cloth-story",
+          "label": "Five hours over the fire",
+          "text": "Shen Yunhe’s father made tea in a state factory. In the 1980s Shen took over a hilltop on Mogan Mountain and made his own garden there.\n\nHe does the yellowing by hand. The leaf is wrapped in cotton cloth and set over charcoal, and every ten minutes he opens the bundle and turns it. That goes on for five hours or more. A maker who is good at it can finish fifteen kilos in a day. The pan before that is over 200 degrees and he uses no gloves, so his hands are all calluses and scars.",
+          "sourceIds": [
+            "huzhou-mogan-shen-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "moonlight-white",
+      "slug": "moonlight-white",
+      "kind": "tea_type",
+      "label": "Moonlight White",
+      "nativeName": "月光白",
+      "parentId": "white",
+      "madeIn": [
+        "jinggu"
+      ],
+      "leaf": "white",
+      "sourceIds": [
+        "global-tea-hut-2016-04-p03",
+        "sina-moonlight-white-2019",
+        "sohu-moonlight-white-2016"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Black on one side, white on the other",
+          "text": "Turn over a leaf of Moonlight White and it changes colour. The face is nearly black and the back is covered in silver down.\n\nIt comes from Yunnan, first of all from Jinggu and its big white tea trees. The leaf is laid out indoors, in the shade, and left until it is dry. It is never fired and never rolled. The cup is golden and sweet, with honey, flowers and ripe fruit.",
+          "sourceIds": [
+            "sina-moonlight-white-2019",
+            "sohu-moonlight-white-2016"
+          ]
+        },
+        {
+          "key": "name-story",
+          "label": "The basket somebody forgot",
+          "text": "The best loved story has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty.\n\nAnother story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.\n\nNeither story can be checked. The second at least explains how the tea is made, which is by leaving it alone.",
+          "sourceIds": [
+            "sohu-moonlight-white-2016"
+          ]
+        },
+        {
+          "key": "pu-er-years",
+          "label": "The years it was sold as pu’er",
+          "text": "From about 2000 to 2008 anything from Yunnan sold if it was called pu’er, and hardly anyone was asking for white tea. So Moonlight White went out as raw pu’er. That is why people still argue about which one it is. It has the leaf of a pu’er and the making of a white tea.",
+          "sourceIds": [
+            "sina-moonlight-white-2019"
+          ]
+        },
+        {
+          "key": "darker-cup",
+          "label": "Why some of it pours almost red",
+          "text": "How long the leaf is left to wither decides the colour of the cup. A batch left longer comes out darker and redder, somewhere between a white tea and a red one.",
+          "sourceIds": [
+            "global-tea-hut-2016-04-p03"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice honey, apricot or other ripe fruit, flowers and a little hay, in a soft, full cup with very little bitterness.",
+          "sourceIds": []
         }
       ]
     },
@@ -9198,6 +11976,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2014-09-p15",
         "global-tea-hut-2020-05-p5",
+        "wang-xin-panchen-2016",
         "wikipedia-puer",
         "wikipedia-zh-puer"
       ],
@@ -9210,6 +11989,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2014-09-p15",
             "wikipedia-puer",
             "wikipedia-zh-puer"
+          ]
+        },
+        {
+          "key": "panchen-story",
+          "label": "The Panchen Lama's tea",
+          "text": "This is tea pressed into the shape of a heart, with a stem to hold. It was made for Tibet, where it is boiled hard and churned with butter and salt.\n\nThe shape came from Menghai to the town of Xiaguan in the 1920s, and its brand was Baoyan, the precious flame. Then it stopped. For almost twenty years no hearts were pressed.\n\nIn 1986 the tenth Panchen Lama came to Xiaguan and visited the factory. After his visit the hearts were made again. Tea people still call them Panchen tea.\n\nTwenty years later the eleventh Panchen Lama came to the same factory and wrote a line for them: tea ties for generations, Tibetans and Han in shared joy.",
+          "sourceIds": [
+            "wang-xin-panchen-2016"
           ]
         },
         {
@@ -9272,6 +12059,85 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "muzha-tie-guan-yin",
+      "slug": "muzha-tie-guan-yin",
+      "kind": "tea_type",
+      "label": "Muzha Tie Guan Yin",
+      "nativeName": "木柵鐵觀音",
+      "parentId": "oolong",
+      "madeIn": [
+        "muzha"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "ncmb-muzha-1997",
+        "ncmb-muzha-zhengcong",
+        "taiwan-tea-news-tieguanyin-2025",
+        "wikipedia-zh-taiwan-tieguanyin"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The dark one",
+          "text": "If the Tie Guan Yin you know is green and smells of flowers, this will surprise you. Muzha’s is brown, heavy and roasted, with a cup the color of amber. It tastes of ripe fruit and fire, with a little sourness that turns sweet.\n\nThe leaf is wrapped in a square of cloth and squeezed into a ball. The ball is rolled by hand and then put over a slow fire, still in its cloth. Then it is opened and wrapped again. This goes on over and over while the leaves curl up tight, and today few people still do all of it.\n\nThe bush has a nickname, red heart, crooked tail peach, for its purple red buds and the leaf tip that bends to one side.",
+          "sourceIds": [
+            "ncmb-muzha-1997",
+            "ncmb-muzha-zhengcong"
+          ]
+        },
+        {
+          "key": "twelve-bushes-story",
+          "label": "Twelve bushes in the rock",
+          "text": "Zhang Naimiao was born in the hills above Muzha in 1875. His family had come over from Anxi in Fujian, and he went back to visit his relatives. There he tasted Tie Guan Yin. He liked it so much that he asked for twelve bushes to take home.\n\nHe planted them behind his house, in the cracks of the rock. One of Anxi’s two legends says the first Tie Guan Yin was found just like that, growing from a crack in the rocks.\n\nThe head of the local tea company liked good tea, and he saw what this could be. He sent Zhang back to Anxi with his cousin Naiqian to buy a thousand more. They were planted on the hill opposite the school, and once there were enough of them they were shared out among the growers of Muzha.\n\nEveryone agrees about the man. The year is another matter. Some say the first bushes came in 1895. Taiwan’s own tea research station says 1919.",
+          "sourceIds": [
+            "ncmb-muzha-1997",
+            "taiwan-tea-news-tieguanyin-2025",
+            "wikipedia-zh-taiwan-tieguanyin"
+          ]
+        },
+        {
+          "key": "mayor-story",
+          "label": "The mayor opens the hills",
+          "text": "Muzha is part of Taipei, and the city wanted its people to come up and drink the tea where it grows. In 1980 the mayor opened the first gardens to visitors, with fifty three families. Now there is a cable car, and people go up at night to drink tea and look down at the lights.\n\nThe mayor was Lee Teng-hui. Eight years later he was president of Taiwan.",
+          "sourceIds": [
+            "taiwan-tea-news-tieguanyin-2025"
+          ]
+        },
+        {
+          "key": "what-is-left",
+          "label": "What is in the packet",
+          "text": "In 2019 there were only about thirty hectares of it. In Taiwan the name has come to mean the way it is made as well. Leaf from other bushes, Jin Xuan or Four Seasons Spring, is rolled and roasted the same way and sold as Tie Guan Yin. Tea from the real bush is called zheng cong, true bush, and that is the word to look for.",
+          "sourceIds": [
+            "ncmb-muzha-1997",
+            "wikipedia-zh-taiwan-tieguanyin"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "myanmar",
+      "slug": "myanmar",
+      "kind": "major_region",
+      "label": "Myanmar",
+      "nativeName": "မြန်မာ",
+      "leaf": "green",
+      "sourceIds": [
+        "myanmar-tea-shops-2024",
+        "wikipedia-lahpet-2026"
+      ],
+      "sections": [
+        {
+          "key": "lahpet-story",
+          "label": "The country that eats its tea",
+          "text": "In Myanmar tea is a food as much as a drink. Young leaves are steamed, pressed and left to ferment, then eaten with oil, garlic, chilli and fried nuts. This is lahpet.\n\nThey say a king gave tea seeds to a poor Ta'ang farmer high on a mountain. The farmer took them with one hand. One hand is lat-ta-phet, and that is how the leaf got its name. Which king depends on who is telling it. Many say Alaungsithu of Pagan, nine hundred years ago.\n\nThe Ta'ang are still thought of as the first to grow it. A saying goes that if you want good tea, climb the Palaung's hill slowly. Palaung is the name other people give them.\n\nLahpet used to make peace. Kingdoms at war exchanged it and ate it when they settled. In court, after the judge had spoken, lahpet was served. If you ate it, you accepted the verdict.",
+          "sourceIds": [
+            "myanmar-tea-shops-2024",
+            "wikipedia-lahpet-2026"
+          ]
+        }
+      ]
+    },
+    {
       "id": "naka",
       "slug": "naka",
       "kind": "tea_area",
@@ -9318,6 +12184,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "history",
           "label": "Bamboo tubes and tribute",
           "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+          "sourceIds": [
+            "global-tea-hut-2018-03-p04",
+            "global-tea-hut-2018-03-p15"
+          ]
+        },
+        {
+          "key": "school-story",
+          "label": "Six hours to school, with tea to trade",
+          "text": "Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.\n\nWhen Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.\n\nAt bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.\n\nIn 2003 the tea from their village sold for more than Banzhang's.",
           "sourceIds": [
             "global-tea-hut-2018-03-p04",
             "global-tea-hut-2018-03-p15"
@@ -9426,6 +12301,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "hani-story",
+          "label": "The cabin beside the house",
+          "text": "Beside many Hani houses stands a small cabin. The family builds it so a young couple can be together before they marry. When he asks for her hand he brings tea, and she brings tea in her dowry, because tea grows stronger the longer it brews. After the wedding, husband and wife have separate bedrooms, and in some houses separate stairs.",
+          "sourceIds": [
+            "global-tea-hut-2021-07-p13"
+          ]
+        },
+        {
           "key": "history",
           "label": "A seed garden and a factory",
           "text": "Nannuo turns up in other mountains' stories. The Lahu of Hekai are said to have carried Nannuo seed home to enlarge their own old forest. In the late 1930s one of Yunnan's early machine tea factories was built on the mountain. In the 1950s a very old planted tea tree was recorded here and became known as the tea king. It died in the 1990s, and another old tree near Banpo now carries the name.",
@@ -9479,6 +12362,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "ctma-nanqiao-company"
           ]
+        }
+      ]
+    },
+    {
+      "id": "nanshan-bai-mao",
+      "slug": "nanshan-bai-mao",
+      "kind": "tea_type",
+      "label": "Nanshan Bai Mao",
+      "nativeName": "南山白毛茶",
+      "parentId": "green",
+      "madeIn": [
+        "guangxi"
+      ],
+      "leaf": "green",
+      "sourceIds": [
+        "wikipedia-jianwen"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "White hair tea from the jasmine town",
+          "text": "Hengzhou, in the south of Guangxi, is where China grows most of its jasmine. It has an older tea of its own, and this is it. The leaf is small and curled, with white down on the back, and people find lotus in its scent.\n\nIt grows on Nanshan, South Hill, around a temple.",
+          "sourceIds": []
+        },
+        {
+          "key": "emperor-story",
+          "label": "The emperor who may have got away",
+          "text": "In 1402 the Ming emperor Jianwen lost his throne to his uncle. The uncle’s army came into Nanjing and the palace burned down. Three bodies were found, and people were told they were the emperor, his wife and their son. But the rumours began at once, and for centuries there were stories that he had slipped out, dressed as a monk, and was living quietly somewhere far away.\n\nHengzhou says it was here. The story goes that he lived fifteen years in the temple on Nanshan and planted seven tea bushes he had carried with him. The temple is named Yingtian, answering heaven, and the tea is still called the sacred seed.\n\nEarly this century there were six or seven old trees beside the temple, with trunks as thick as a bowl. Nobody seems to have tested how old they were. In 2003 the county’s farm office sawed the trunks down, hoping that new shoots would give it young plants to grow.",
+          "sourceIds": [
+            "wikipedia-jianwen"
+          ]
+        },
+        {
+          "key": "medal",
+          "label": "The medal from a fair that wasn’t there",
+          "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
+          "sourceIds": []
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice lotus or a light flower scent, a fresh green taste and a clean, cool finish.",
+          "sourceIds": []
         }
       ]
     },
@@ -9590,6 +12516,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "ninghong",
+      "slug": "ninghong",
+      "kind": "tea_type",
+      "label": "Ninghong",
+      "nativeName": "宁红",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "netease-ninghong-2026",
+        "xunyang-evening-xiushui-2013"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Ninghong is",
+          "text": "The old red tea of Jiangxi, from the mountains of Xiushui in the north-west of the province. The county used to be called Ningzhou, so this is Ning red. It was being made in the first half of the nineteenth century, before Keemun and long before Dian Hong.\n\nThe leaf is thin, tight and dark with a red shine. It is a gentle tea, sweet and round.",
+          "sourceIds": [
+            "netease-ninghong-2026"
+          ]
+        },
+        {
+          "key": "prince-story",
+          "label": "The firewood seller and the prince",
+          "text": "Luo Kunhua was born poor in 1845, in the hills of Xiushui. As a boy he worked for other people and sold firewood. At thirty he went to learn tea from a merchant from Guangdong, who was soon letting him help run the place. After forty he opened his own.\n\nIn 1891 he sent a hundred chests of his best down the river to Hankou, where the Russians bought their tea. The crown prince of Russia happened to be in town. He was twenty two, on a long tour of Asia, and three years later he would be Nicholas II, the last tsar.\n\nThey say he drank Luo’s tea and had a board made for him with gold letters. It said that this tea stood above all others in China and was worth more than any under heaven. After that the Russians paid a hundred taels of silver a chest. The usual price was fifty.\n\nThe prince really was in Hankou that April. The board is Xiushui’s own story. But people still call it the prince’s tea.",
+          "sourceIds": [
+            "xunyang-evening-xiushui-2013"
+          ]
+        },
+        {
+          "key": "chest-story",
+          "label": "Nobody opens a chest yet",
+          "text": "There was a saying in the tea ports: until the Ninghong is here, no chest is opened.\n\nIt goes back to Mo Xuemin, one of four brothers in the trade. He was small and thin and walked with a limp, and he was a great talker. In the 1930s they made a tea called dragon’s beard, long strands of leaf tied into a little bundle with colored thread. They put five of them, or twenty four, on top of the tea in every chest, so it was the first thing a buyer saw.\n\nIn Hong Kong the teas of the other provinces would be there for days already. The buyers waited, and the chests stayed closed, until his came in.",
+          "sourceIds": [
+            "xunyang-evening-xiushui-2013"
+          ]
+        }
+      ]
+    },
+    {
       "id": "nishio-city-aichi",
       "slug": "nishio-city-aichi",
       "kind": "tea_area",
@@ -9641,6 +12606,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Northern Vietnam highlands",
       "leaf": "sheng",
       "sourceIds": [
+        "global-tea-hut-2017-11-p49",
         "wikipedia-ha-giang-2026",
         "wikipedia-lao-cai-2026"
       ],
@@ -9661,10 +12627,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         },
         {
+          "key": "suoi-giang-story",
+          "label": "The trees at Suoi Giang",
+          "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.",
+          "sourceIds": []
+        },
+        {
           "key": "beside-yunnan",
           "label": "Why it is set beside Yunnan",
-          "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea crossed the border, and how much of it is traded across it today, is not established here. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
-          "sourceIds": []
+          "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+          "sourceIds": [
+            "global-tea-hut-2017-11-p49"
+          ]
         },
         {
           "key": "ripe-tea",
@@ -9677,6 +12651,46 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The pu'er name on a label",
           "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "oil-tea",
+      "slug": "oil-tea",
+      "kind": "leaf_grade",
+      "label": "Oil tea",
+      "nativeName": "油茶",
+      "classOf": "own",
+      "leaf": "green",
+      "sourceIds": [
+        "economic-daily-sanjiang-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Tea you eat",
+          "text": "Oil tea is a bowl of hot, salty, slightly bitter tea with food in it. The leaves are fried in oil, often with a handful of rice, until they smell toasted. Then they are pounded or simply boiled, and the green brown broth is poured over puffed rice, fried peanuts and beans.\n\nIt belongs to the Dong, the Yao and the Miao in the mountains where Guangxi, Hunan and Guizhou meet. They don’t say they make it or brew it. They say they beat it, da you cha.",
+          "sourceIds": []
+        },
+        {
+          "key": "one-chopstick",
+          "label": "One chopstick",
+          "text": "In a Dong house in Sanjiang you can’t have just one bowl. One is an insult. Three is the least a guest can drink.\n\nThe hostess fills the bowls and passes them round, and as soon as yours is empty it is filled again. To say you have had enough, you lay your chopstick across the top. Leave it anywhere else and another bowl is coming.\n\nIt really is one chopstick. In the old days a guest was given just one, to say that everyone at the fire was of one heart.\n\nAt New Year there are four bowls, and they have names. The first is empty, just the broth with its puffed rice. The second is round, with little rice balls in it. The third is square, with pieces of rice cake. The fourth is sweet.",
+          "sourceIds": []
+        },
+        {
+          "key": "gongcheng",
+          "label": "The hammer in the pan",
+          "text": "Further east, in Gongcheng, the Yao make it another way. The leaves go into a small, heavy iron pan with ginger and garlic, and are hammered there over the fire with a wooden mallet shaped like the number 7. Water goes in, it boils up, and it is strained and salted. Then more water goes on the same leaves and the hammering starts again.\n\nPeople there drink it for breakfast, and they have a way of remembering the rounds: the first is bitter, the second is rough, and the third and fourth are good oil tea.",
+          "sourceIds": []
+        },
+        {
+          "key": "other-oil-tea",
+          "label": "The other oil tea",
+          "text": "The same two characters also name a tree. It is a camellia, a cousin of the tea bush, grown for its big oily seeds. Sanjiang has more than 41,000 hectares of it, far more than it has tea. So a bottle marked oil tea is cooking oil, and it is often what the leaves for the bowl are fried in.",
+          "sourceIds": [
+            "economic-daily-sanjiang-2020"
+          ]
         }
       ]
     },
@@ -9727,7 +12741,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Okuhikari is",
-          "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
+          "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
           "sourceIds": []
         },
         {
@@ -10136,6 +13150,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2021-07-p17",
         "global-tea-hut-2021-07-p41",
+        "sina-pasha-visit-2011",
+        "sohu-pasha-2019",
         "wang-xishuangbanna-metabolomics-2026"
       ],
       "sections": [
@@ -10161,6 +13177,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Hani gardens around the villages",
           "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
           "sourceIds": []
+        },
+        {
+          "key": "tied-branches-story",
+          "label": "They tied the branches down",
+          "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
+          "sourceIds": [
+            "sina-pasha-visit-2011",
+            "sohu-pasha-2019"
+          ]
         },
         {
           "key": "against-neighbours",
@@ -10228,6 +13253,124 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "people",
           "label": "The people of the mountain",
           "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "phoenix-shui-xian",
+      "slug": "phoenix-shui-xian",
+      "kind": "cultivar",
+      "label": "Phoenix Shui Xian",
+      "nativeName": "凤凰水仙",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The stock all Dancong came from",
+          "text": "Phoenix Shui Xian is the old seed grown tea of Phoenix Mountain, and every Dancong strain was picked out of it by growers. It is a whole population and not one plant: leaves differ in shape and colour from bush to bush, and so does the time they are ready to pick. It is not the Shui Xian of Fujian, which only shares the name. When the leaf is not good enough to be kept apart as a single bush tea, it is still sold plainly as Shui Xian.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23",
+            "liu-2022-oolong-chloroplast"
+          ]
+        },
+        {
+          "key": "name",
+          "label": "From bird beak to narcissus",
+          "text": "The mountain people called it Niao Zui, bird beak, after the hooked tip of the leaf. The name Shui Xian, narcissus, is said to have been in use as early as 1915, and tea officials made it the formal one in 1956. In 1985 it was certified as a national variety of China. A local scholar describes an older ancestor, a local bush called Hong Yin, from which growers raised the bird beak tea.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "classes",
+          "label": "Dark leaf and pale leaf",
+          "text": "In 1964 China's Tea Research Institute sorted Phoenix Shui Xian into thirteen kinds, and most were classed as either wu ye, dark leaf, or bai ye, pale leaf. The same words still run through Dancong names today, in Da Wu Ye, big dark leaf, and in Bai Ye, the pale bush behind much honey orchid tea.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phongsali",
+      "slug": "phongsali",
+      "kind": "major_region",
+      "label": "Phongsali",
+      "nativeName": "ຜົ້ງສາລີ",
+      "leaf": "sheng",
+      "sourceIds": [
+        "global-tea-hut-2012-11-p02",
+        "global-tea-hut-2015-10-p03",
+        "global-tea-hut-2018-12-p19"
+      ],
+      "sections": [
+        {
+          "key": "border-story",
+          "label": "The trees that ended up in another country",
+          "text": "The large-leaf trees don't stop at the Chinese line. The old name for leaf from the other side was border tea, and it was meant as an insult.\n\nPhongsali is the far north of Laos, pushed up between Yunnan and Vietnam. It was once part of Xishuangbanna. When the French drew their border, the trees ended up in another country.\n\nIn the village of Ban Payasi, at 1,500 metres, a farmer named Insay had tea trees said to be 300 to 400 years old. Reaching him took about three days, much of it by river. Some Russian tea lovers found him and helped carry his tea to the world. Because buyers looked down on border tea, the big money that changed Yunnan's villages stayed away for years.",
+          "sourceIds": [
+            "global-tea-hut-2012-11-p02",
+            "global-tea-hut-2015-10-p03"
+          ]
+        },
+        {
+          "key": "where-it-is",
+          "label": "Where Phongsali is",
+          "text": "Phongsali is the northernmost province of Laos, with Yunnan on one side and Vietnam on the other. Its capital, also called Phongsali, sits on the slopes of a mountain named Phu Fa, 1,625 metres high. Winters are cold and foggy, summers warm and rainy.",
+          "sourceIds": [
+            "global-tea-hut-2015-10-p03"
+          ]
+        },
+        {
+          "key": "caravan-history",
+          "label": "On the road out of Yiwu",
+          "text": "One of the old roads out of Yiwu came through here. Horse caravans carried pu'er to Phongsali, then on to Hanoi, where a train took it to the sea at Haiphong.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p19"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phou-san",
+      "slug": "phou-san",
+      "kind": "major_region",
+      "label": "Phou San",
+      "leaf": "sheng",
+      "sourceIds": [
+        "wikipedia-xiangkhouang-2026"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Phou San is",
+          "text": "Phou San is a mountain of 2,218 metres in Xieng Khouang, a high province in the north-east of Laos. The tea here is the large-leaf kind, the same variety that grows in Yunnan. Some of the tea trees stand wild in the forest, and a few are said to be several hundred years old. Others grow in gardens, planted with seed from the wild ones.",
+          "sourceIds": []
+        },
+        {
+          "key": "emperor-legend",
+          "label": "Three stories about an emperor",
+          "text": "Phou San has three legends, and there is a Chinese court in each of them. In the first, the tea reached the emperor two hundred years ago, and he liked it so much that he sent for more. The second turns the road around: the emperor sent the seed here, as a gift, and that is how the trees began. In the third, a French trader posted a sample to the Empress Dowager in the last years of the old China.\n\nNone of them has a paper to prove it. What is known starts later. In the early 1930s, when Laos was a French colony, an agronomist named du Pasquier was sent to find the wild tea and judge whether there was money in it.",
+          "sourceIds": []
+        },
+        {
+          "key": "war-history",
+          "label": "What the old trees stood through",
+          "text": "In the 1960s and 1970s Xieng Khouang was the most heavily bombed province in Laos. How much of it fell on the mountain itself we don’t know. But any tree on Phou San that is a hundred years old was already standing then.",
+          "sourceIds": [
+            "wikipedia-xiangkhouang-2026"
+          ]
+        },
+        {
+          "key": "whole-trees",
+          "label": "When buyers wanted the whole tree",
+          "text": "Chinese traders buy most of the tea from this province, and much of it leaves as fresh leaf. For a time some of them bought whole trees as well.\n\nThe province now counts its old trees, more than 300,000 by its own figures, and has begun putting a label on them one at a time. The villages have been planting too. In 2015 and 2016, 63 families put 93,000 young tea plants in the ground.",
           "sourceIds": []
         }
       ]
@@ -10337,6 +13480,79 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "pingyang-huang-tang",
+      "slug": "pingyang-huang-tang",
+      "kind": "tea_type",
+      "label": "Pingyang Huang Tang",
+      "nativeName": "平陽黃湯",
+      "parentId": "yellow",
+      "madeIn": [
+        "zhejiang"
+      ],
+      "leaf": "yellow",
+      "sourceIds": [
+        "netease-pingyang-2022",
+        "sohu-pingyang-visit-2023",
+        "sohu-ten-yellow-teas-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Yellow three times",
+          "text": "The name means Pingyang yellow soup, and soup is just the old word for the liquor. The leaf is small, a bud with one or two leaves, thin and tight. The dry leaf is yellow, the cup is the color of apricots and the wet leaf is a soft yellow too. It smells of young sweet corn.\n\nYellow tea is green tea that has been shut up warm and damp until it turns. Most makers do that once or a few times. Here one maker does it nine times, warming the leaf over the fire and then closing it up again, nine rounds in all.",
+          "sourceIds": [
+            "netease-pingyang-2022",
+            "sohu-pingyang-visit-2023"
+          ]
+        },
+        {
+          "key": "mistake-story",
+          "label": "Two stories of a mistake",
+          "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
+          "sourceIds": [
+            "netease-pingyang-2022",
+            "sohu-ten-yellow-teas-2020"
+          ]
+        },
+        {
+          "key": "teacher-story",
+          "label": "The teacher in the workshop",
+          "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
+          "sourceIds": [
+            "sohu-pingyang-visit-2023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "po-tou",
+      "slug": "po-tou",
+      "kind": "cultivar",
+      "label": "Po Tou",
+      "nativeName": "陂头",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Named for its village",
+          "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+          "sourceIds": []
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
       "id": "pre-qingming",
       "slug": "pre-qingming",
       "kind": "leaf_grade",
@@ -10388,6 +13604,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "global-tea-hut-2014-09-p11",
+        "global-tea-hut-2021-06-p25",
         "li-ancient-tea-trees-2024",
         "wikipedia-en-puer-city-2026",
         "zhwiki-puer-city-2026"
@@ -10407,6 +13624,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The old town of Pu'er gave the tea its name because, under the Ming and Qing, it was where tea from south west Yunnan gathered to be sent on. The Qing made it the seat of a prefecture in 1729. In modern times the region was known as Simao, and in 2007 the city took back the name Pu'er. The old Pu'er county became Ning'er, and Simao stayed on as the name of the central district. Older books and labels may say Simao.",
           "sourceIds": [
             "zhwiki-puer-city-2026"
+          ]
+        },
+        {
+          "key": "caravan-story",
+          "label": "168 days to Beijing",
+          "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p25"
           ]
         },
         {
@@ -10434,7 +13659,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "label": "Pu’er",
       "nativeName": "普洱茶",
       "sourceIds": [
-        "ctma-puer-history-2021"
+        "china-news-puer-2010",
+        "china-securities-puer-2007",
+        "ctma-puer-history-2021",
+        "global-tea-hut-2017-11-p49"
       ],
       "sections": [
         {
@@ -10451,6 +13679,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Tea moved from Yunnan toward Tibet and farther markets along trading networks that are often grouped under the Tea Horse Road. That commerce supported mountain production, market towns, and enduring links between tea-growing communities and distant drinkers.",
           "sourceIds": [
             "ctma-puer-history-2021"
+          ]
+        },
+        {
+          "key": "hong-kong-story",
+          "label": "How Hong Kong made aged pu'er by accident",
+          "text": "Raw pu'er is pressed hard, and young it is bitter and rough. Decades later the same cake can pour dark red, smooth and sweet. For a long time nobody planned that. It happened to the cakes nobody wanted.\n\nUntil the 1970s, Hong Kong's tea houses were mostly for men talking business. Each had his own gaiwan of Shui Xian, Tie Guan Yin or Shou Mei. Then the factories filled up, women went out to work, and families had money for dim sum at the weekend. Children couldn't manage gaiwans and might break them, so restaurants changed to big pots. Shui Xian left sitting in a big pot turned bitter. Pu'er didn't mind the wait, and it was cheap.\n\nWhat the shops wanted was ripe pu'er. Raw cakes were called troublesome tea. They were hard as stone and unpleasant to drink. To get rid of them, wholesalers slipped a few bundles into orders for ripe tea and acted as if they hadn't noticed. Shopkeepers sent them back.\n\nSo the raw cakes piled up. Some went into damp underground stores to hurry them along. Many were broken up and mixed into cheap restaurant tea, including the Yellow Marks that collectors now hunt for. Some restaurant tea came out so musty that people added chrysanthemum to cover it, and that became a drink of its own.\n\nThen the old tea houses began to close. When their storerooms were cleared, the forgotten cakes came out, and by then collectors from Taiwan were looking for them. The tea a shopkeeper couldn't give away had turned into treasure.\n\nPeople in Hong Kong still have their own word for going out to tea. They don't say drink. They say tancha, to sigh over tea.",
+          "sourceIds": [
+            "global-tea-hut-2017-11-p49"
+          ]
+        },
+        {
+          "key": "crash-story",
+          "label": "2007, the year pu'er crashed",
+          "text": "The tea everyone was trading was a plain young raw cake, Dayi 7542, sold by the 30-kilo case. Much of it was bought to store and sell on, not to drink.\n\nOn 8 April 2007 the city of Simao changed its name to Pu'er. The tea had never been worth more. In Guangzhou a case of 7542 had reached about 23,000 yuan.\n\nTwelve days later it dropped to around 17,000, in one day. On 20 May it fell from 16,000 to 11,000, also in one day. By November a case was a little over 8,000.\n\nMa Bo had sold tea on Beijing's tea street for fourteen years. He told a reporter he had known all along that someone was working the price and that it would end. \"I just didn't expect it so soon.\" He had planned to sell everything by the end of the year. He lost several hundred thousand yuan.\n\nA Lincang tea maker had a friend who wasn't in the trade at all and had bought ten tonnes. Three years later it was still piled up in his house.\n\nIn the villages it was worse. By 2008 and 2009 a day's picking earned about 40 yuan, less than it cost to hire the picker. Some farmers left for work in the cities. Some cut their tea trees down.",
+          "sourceIds": [
+            "china-news-puer-2010",
+            "china-securities-puer-2007"
           ]
         },
         {
@@ -10530,6 +13775,40 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What people often notice",
           "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "qi-dan",
+      "slug": "qi-dan",
+      "kind": "cultivar",
+      "label": "Qi Dan",
+      "nativeName": "奇丹",
+      "growsIn": "wuyi-mountains",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "yue-2023-wuyi-aroma"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A bush that comes up red",
+          "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "The stand-in for Da Hong Pao",
+          "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma",
+          "label": "Flowers and fruit in the roast",
+          "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
+          "sourceIds": [
+            "yue-2023-wuyi-aroma"
+          ]
         }
       ]
     },
@@ -10691,9 +13970,13 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "global-tea-hut-2014-09-p15",
+        "global-tea-hut-2015-10-p03",
         "global-tea-hut-2017-03-p19",
         "global-tea-hut-2017-05-p35",
+        "global-tea-hut-2018-12-p19",
         "global-tea-hut-2020-05-p5",
+        "sohu-fuyuanchang-auction-2",
+        "sohu-fuyuanchang-auction-2019",
         "wikipedia-puer",
         "wikipedia-zh-puer",
         "wikipedia-zh-qizi-bing"
@@ -10717,6 +14000,17 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2014-09-p15",
             "global-tea-hut-2017-05-p35",
             "wikipedia-puer"
+          ]
+        },
+        {
+          "key": "auction-story",
+          "label": "The most expensive pot of pu'er",
+          "text": "Seven cakes, wrapped together in bamboo around 1920 and never separated. The leaf is wide, thick and chestnut brown. It came from Fuyuanchang, a tea house in Yiwu run by a man named Yu Fusheng.\n\nOn 27 May 2019 the bundle went up for auction in Hong Kong. It sold for 26.32 million Hong Kong dollars. That is 3.76 million a cake. If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.\n\nPrices like that bring fakes, and pu'er is easy to fake because so much of it is a name on paper. In the 2010s Lao Banzhang picked perhaps seven tonnes of spring tea a year. In Guangzhou's market, more than three thousand tonnes had its name on the label.\n\nIt isn't new either. A Chinese book from 1765 already warned that tea from Sichuan was being passed off as pu'er. It gave a way to tell: the fakes were not pressed as tight, and not as green.",
+          "sourceIds": [
+            "global-tea-hut-2015-10-p03",
+            "global-tea-hut-2018-12-p19",
+            "sohu-fuyuanchang-auction-2",
+            "sohu-fuyuanchang-auction-2019"
           ]
         },
         {
@@ -11129,6 +14423,59 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "red-oolong",
+      "slug": "red-oolong",
+      "kind": "tea_type",
+      "label": "Red oolong",
+      "nativeName": "紅烏龍",
+      "parentId": "oolong",
+      "madeIn": [
+        "taiwan"
+      ],
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "business-weekly-red-oolong",
+        "moa-red-oolong-2012",
+        "pts-red-oolong-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What red oolong is",
+          "text": "Red oolong is a tea from Taitung, on Taiwan’s southeast side, rolled into round, glossy, nearly black balls. It is withered hard, oxidised more than any other oolong, then roasted, and the liquor is orange-red.",
+          "sourceIds": [
+            "moa-red-oolong-2012"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A tea made to save a district",
+          "text": "Luye is a tea district in Taitung. In the 1980s its early spring and late winter tea was sought after, and at the height there were fifty or sixty factories. Then drinkers turned to high mountain tea, and tea came in from abroad. In time only a dozen or so factories were left, and gardens went wild.\n\nIn 2008 Wu Shengshun and his team at the government tea station in Taitung offered the farmers something new. It combined the making of oolong with the making of red tea. Many tea makers did not want it. The liquor was red, and nobody knew who would buy that. A few tried it all the same, there was a competition that same year, and the gardens began to grow again.",
+          "sourceIds": [
+            "business-weekly-red-oolong",
+            "moa-red-oolong-2012"
+          ]
+        },
+        {
+          "key": "patent",
+          "label": "A claim from across the water",
+          "text": "Twelve years after it was invented, farmers in Luye found that someone in China had applied for a patent on how to make it. Taiwan’s agriculture ministry prepared an objection.",
+          "sourceIds": [
+            "pts-red-oolong-2021"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice ripe fruit and honey, a full, round, sweet cup, and a clear orange-red liquor.",
+          "sourceIds": [
+            "business-weekly-red-oolong",
+            "moa-red-oolong-2012"
+          ]
+        }
+      ]
+    },
+    {
       "id": "red-seal",
       "slug": "red-seal",
       "kind": "leaf_grade",
@@ -11165,6 +14512,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "wrapper-why",
           "label": "Why the printing helps to date a cake",
           "text": "The wrappers were printed by hand from carved wooden blocks, in red ink on handmade cotton or long fibre paper. A carved edge wears. The more sheets a block had printed, the more the ink feathered around the strokes, and after a time the block had to be trimmed, which left the characters thinner. So collectors sort the cakes by stroke width: the broader the red characters, the earlier the cake. A few carry two more characters below the ring, Grade A. Chen Zhitong finds those blended with more buds than the ordinary Red Seal. These are readings of surviving wrappers and cakes, and no factory record is offered to confirm them.",
+          "sourceIds": [
+            "global-tea-hut-2018-12-p43"
+          ]
+        },
+        {
+          "key": "grade-a-story",
+          "label": "The words somebody cut out",
+          "text": "The best Red Seal is packed with buds. It is thick and strong, with a scent of orchid. When it was new it was so harsh that Hong Kong drinkers didn't want it.\n\nTwo small words were printed on those wrappers, under the ring: Grade A. You would think that helped to sell them. But old Hong Kong tea house owners remember cakes where the seller had cut the two words out and pasted plain white paper over the hole. Perhaps the tea wouldn't sell, or it was going to a different buyer.\n\nThe patched cakes and the whole ones went into the same bamboo tubes. Today a case of twelve tubes may have ten or fifteen cakes with the words still there. It is the same tea inside, but those are the ones that cost the most, and their owners don't like to let them go.",
           "sourceIds": [
             "global-tea-hut-2018-12-p43"
           ]
@@ -11269,6 +14624,74 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "rou-gui-xiang",
+      "slug": "rou-gui-xiang",
+      "kind": "cultivar",
+      "label": "Rou Gui Xiang",
+      "nativeName": "肉桂香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The cinnamon scent",
+          "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rui-xiang",
+      "slug": "rui-xiang",
+      "kind": "cultivar",
+      "label": "Rui Xiang",
+      "nativeName": "瑞香",
+      "growsIn": "wuyi-mountains",
+      "bredFrom": [
+        "huang-jin-gui"
+      ],
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "yue-2023-wuyi-aroma"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Easy to grow, easy to like",
+          "text": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+          "sourceIds": []
+        },
+        {
+          "key": "story",
+          "label": "The scent that woke a monk",
+          "text": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
+          "sourceIds": []
+        },
+        {
+          "key": "aroma",
+          "label": "Flowers and fruit in the cup",
+          "text": "One tea master made rock tea from 16 different bushes for a 2023 study. Five of them were modern ones bred from Huang Dan, Rui Xiang and Jin Mu Dan among them. Compared two by two, most of the scent compounds that differed were stronger in Rui Xiang than in its four relatives, though one of them, Huang Guan Yin, had more scent in all. Tasters scored Rui Xiang high for both flowers and fruit.",
+          "sourceIds": [
+            "yue-2023-wuyi-aroma"
+          ]
+        }
+      ]
+    },
+    {
       "id": "ruicaokui",
       "slug": "ruicaokui",
       "kind": "tea_type",
@@ -11341,7 +14764,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Saemidori is",
-          "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.",
+          "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.\n\nThe name is clear green. Sae is brightness and midori is green, for the colour of the young leaf and of the finished tea.",
           "sourceIds": [
             "japan-breeding-review-2026"
           ]
@@ -11422,7 +14845,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Samidori is",
-          "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.",
+          "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves.\n\nKoyama was the third head of the Uji tea house Yamamasa Koyamaen, and he picked the plant out together with a farmer, Hirano Jinnojo.",
           "sourceIds": [
             "japan-breeding-review-2026",
             "japan-ssr-parentage-2021"
@@ -11496,6 +14919,81 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
           "sourceIds": [
             "cns-wuzhou-aging-warehouse"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sanjiang",
+      "slug": "sanjiang",
+      "kind": "tea_area",
+      "label": "Sanjiang",
+      "nativeName": "三江",
+      "parentId": "guangxi",
+      "leaf": "green",
+      "sourceIds": [
+        "peoples-daily-buyang-2019"
+      ],
+      "sections": [
+        {
+          "key": "where-it-is",
+          "label": "Where Sanjiang is",
+          "text": "Sanjiang means three rivers. It is a Dong county in the far north of Guangxi, where it meets Hunan and Guizhou, a place of wooden villages, drum towers and covered bridges built without nails.\n\nWinter is short, and the tea wakes up early. In some years the first green tea is ready in February, a week or more ahead of the famous gardens further north, and that is what Sanjiang sells: the first taste of spring. It is small, green and brisk.",
+          "sourceIds": []
+        },
+        {
+          "key": "buyang-story",
+          "label": "The village no one would marry into",
+          "text": "In the 1970s there was a song about Buyang. If you have a daughter, it went, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare. No money, no grain, and in the end you go begging somewhere else.\n\nIn 1988 a person in Buyang lived on about 150 yuan a year. By then the village had begun to cut a road, clear the waste ground and plant tea. Thirty years later it was more than 15,000 yuan a head, and there were about 250 hectares of tea where the bare slopes had been.\n\nThe children of the first planters opened the gardens to visitors, and nearly a third of the village put money into guesthouses. Now people pay to come and see Buyang when the clouds lie below it in the morning.",
+          "sourceIds": [
+            "peoples-daily-buyang-2019"
+          ]
+        },
+        {
+          "key": "oil-tea-home",
+          "label": "What Sanjiang drinks at home",
+          "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "se-zhong",
+      "slug": "se-zhong",
+      "kind": "tea_type",
+      "label": "Se Zhong",
+      "nativeName": "色种",
+      "parentId": "oolong",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "jianshu-se-zhong-2020",
+        "mindu-overseas-tea-2026",
+        "netease-anxi-four-2024"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Everything that isn’t Tie Guan Yin",
+          "text": "Se zhong means something like assorted kinds. In the 1950s the tea trade sorted the oolong of Anxi into three heaps. One was Tie Guan Yin. One was Oolong, from the bush of that name. Everything else went into the third, and that was Se Zhong. There are more than fifty kinds of bush in Anxi, so it was a big heap.\n\nThe best known are Ben Shan, Mao Xie, Huang Jin Gui and Mei Zhan. A tea sold as Se Zhong is usually a blend. It is rolled into tight balls like Tie Guan Yin, and most of it is lighter.",
+          "sourceIds": [
+            "jianshu-se-zhong-2020",
+            "netease-anxi-four-2024"
+          ]
+        },
+        {
+          "key": "singapore-story",
+          "label": "The tea the overseas Chinese drank",
+          "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
+          "sourceIds": [
+            "mindu-overseas-tea-2026"
+          ]
+        },
+        {
+          "key": "in-its-place",
+          "label": "Sold under a better name",
+          "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
+          "sourceIds": [
+            "jianshu-se-zhong-2020"
           ]
         }
       ]
@@ -11649,6 +15147,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "plants-altitude-2025",
             "wang-altitude-2024"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shan-qie-ye",
+      "slug": "shan-qie-ye",
+      "kind": "cultivar",
+      "label": "Shan Qie Ye",
+      "nativeName": "山茄叶",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A leaf like wild eggplant",
+          "text": "Shan Qie Ye, mountain eggplant leaf, is a Dancong bush named for a leaf that looked to growers like that of a wild eggplant. A local scholar counts it among about twenty-five Phoenix strains named for their leaves, along with pomelo leaf, persimmon leaf and bamboo leaf. The name fixes the leaf and not the scent: different lists put it with cinnamon, with ginger flower, and in a class of its own.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
           ]
         }
       ]
@@ -11939,10 +15459,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "A cultivar with a number for a name",
-          "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
+          "text": "Shizu-7132 is a Shizuoka tea plant that officially still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.\n\nThe stalks are thick, which makes the leaf hard to roll.",
           "sourceIds": [
             "coumarin-japan-green-tea-2009"
           ]
+        },
+        {
+          "key": "name-history",
+          "label": "The picker who gave it her name",
+          "text": "A farmer in the hills of Shimizu, Mochizuki Tetsuro, planted this one from the trial gardens because it stood up to disease. The cherry scent was noticed later.\n\nA woman who came to help with the picking heard that the plant had no name. She felt sorry for it, and gave it hers. In Shimizu the tea is still sold as Machiko.",
+          "sourceIds": []
         },
         {
           "key": "aroma-why",
@@ -12027,6 +15553,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "parentId": "puer",
       "sourceIds": [
         "flagstaff-puer-hong-kong-2022",
+        "ifeng-guangdong-puer-2015",
         "mofcom-menghai-dayi-history",
         "pu-erh-microbiome-metabolites-2016",
         "pu-erh-pile-microbiome-2025",
@@ -12065,6 +15592,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The first attempts at piling",
           "text": "Before 1949, pu’er already reached Hong Kong and Guangzhou red in the cup: the caravan journey could take a year, and merchants kept the tea for years more. When faster transport brought fresher tea in the 1950s, those drinkers missed the old taste. In Macau and Hong Kong, Lu Zhuxun sprinkled leaf with water to speed its change. From 1959 the Guangdong tea company in Guangzhou developed a faster fermentation, often blending Yunnan leaf with Guangdong leaf. Yunnan had its own beginnings too, and in 1958 a steam method at Xiaguan cut fermentation to about fifteen days.",
           "sourceIds": []
+        },
+        {
+          "key": "fair-hall-story",
+          "label": "The tea that dried in the trade fair hall",
+          "text": "Good ripe pu'er pours a deep, bright red. It smells old in a pleasant way, and it is thick and sweet to swallow. In Guangzhou older people called it longevity tea.\n\nYunnan is where people look for its beginnings, but in 1955 the state tea company in Guangzhou put three people on the job. One of them was Zhang Cheng. Local merchants already knew how to darken tea with water, each in his own workshop, and they wouldn't show him. Private traders were under suspicion then, and nobody wanted to be blamed for a spoiled batch. So the three worked it out by trying. The hard part was heat. When a pile reached 40 or 50°C it had to be opened up, or the leaf burned.\n\nIn the spring of 1957 a batch had to be spread out at once and the drying room had a leaking roof. Across town the first Canton Fair was packing up. They carried the wet tea into the fair's hall, laid it on bamboo mats and set big fans around it.\n\nBy the 1980s Guangdong was making so much that it was stored in old air raid tunnels. When the tunnels were too dry, workers covered the heaps with sacks and sprayed them.\n\nZhang Cheng was about eighty when pu'er became a craze, and he kept reading that it was all Yunnan's doing. His asthma was so bad that he couldn't leave the house. At night, when he remembered something, he sent it as a text message to Gui Pufang, who had worked with him. The next day she typed it up. The book came out in 2006. It has 49 pages.",
+          "sourceIds": [
+            "ifeng-guangdong-puer-2015"
+          ]
         },
         {
           "key": "piling-1973",
@@ -12543,7 +16078,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2014-09-p15",
         "global-tea-hut-2014-09-p29",
         "global-tea-hut-2014-09-p49",
-        "global-tea-hut-2018-12-p53"
+        "global-tea-hut-2018-12-p53",
+        "sina-small-yellow-mark-2013"
       ],
       "sections": [
         {
@@ -12562,6 +16098,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p29",
             "global-tea-hut-2014-09-p49"
+          ]
+        },
+        {
+          "key": "faded-ink-story",
+          "label": "It used to be green",
+          "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
+          "sourceIds": [
+            "sina-small-yellow-mark-2013"
           ]
         },
         {
@@ -12608,7 +16152,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Sofu is",
-          "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
+          "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.\n\nThe name is green wind, or fresh breeze.",
           "sourceIds": []
         },
         {
@@ -12699,7 +16243,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "糯米香",
       "classOf": "any",
       "leaf": "shou",
-      "sourceIds": [],
+      "sourceIds": [
+        "sohu-sticky-rice-herb-2017"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -12712,6 +16258,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "The herb",
           "text": "Nuo mi xiang is a plant of the acanthus family that grows in the forest of southern Yunnan, around Mengla in Xishuangbanna. Sellers often give it the botanical name Semnostachya menglaensis, which botanists now file under Strobilanthes tonkinensis. The Dai people have long put its leaf in their tea, and only a small share of herb goes in.",
           "sourceIds": []
+        },
+        {
+          "key": "beside-the-house-story",
+          "label": "Growing beside the house",
+          "text": "The smell of fresh cooked rice in this tea comes from a small plant that likes deep shade and puts out only a few leaves.\n\nIn Xishuangbanna the Dai used to pick it in the forest. They dried the leaves, stored them at home and dropped a few into the tea bowl. They liked it so much that they planted it around their bamboo houses, so that they only had to step outside.\n\nIt doesn't need rolling or firing. The leaves are dried in the shade and mixed in, one part to ten parts of tea, and everything is shut up together until the tea smells of rice.",
+          "sourceIds": [
+            "sohu-sticky-rice-herb-2017"
+          ]
         },
         {
           "key": "common-impressions",
@@ -12729,7 +16283,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "酸柑茶",
       "classOf": "own",
       "leaf": "oolong-dark",
-      "sourceIds": [],
+      "sourceIds": [
+        "moa-suan-gan-cha-2014"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -12742,6 +16298,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How it is made",
           "text": "It starts with the tiger head citrus, a big, thick-skinned fruit far too sour to eat. The top is cut open and the flesh scooped out, then mixed back with tea leaf and herbs, most often perilla and liquorice, and packed into the empty skin. The fruit is then steamed, pressed, roasted and dried in the sun over and over, for about half a year, until it is as hard as a stone. It is made in the Hakka hill country of Hsinchu and Miaoli, and sellers call it Taiwan’s own pressed tea.",
           "sourceIds": []
+        },
+        {
+          "key": "altar-fruit-story",
+          "label": "The fruit nobody could eat",
+          "text": "This tea is black and as hard as a rock. You need a hammer to get a piece off. In the cup it is mellow, a little sour, and it smells of orange peel.\n\nIt starts with the most handsome fruit on the New Year altar. Tiger head citrus is huge, thick-skinned and bright orange, and it can sit in front of the ancestors for a month without going bad. It is also so sour that nobody can eat it. When the holiday was over most families threw it away.\n\nHakka families couldn't bear to. They also had a pile of broken leaf left from making tea. So they put one inside the other, and steamed it, pressed it and dried it again and again until it would keep for ten years.\n\nThen people had money for medicine from a shop, and the tea was nearly forgotten. Xu Shiwen of Toufen hadn't forgotten it. When he was a boy with a cough, his mother used to make him a cup. He went round asking the old tea makers how it was done. His takes three months and nine steamings. Each fruit is tied up in wire, and the wire has to be taken off and tied again each time, because the fruit keeps getting smaller.",
+          "sourceIds": [
+            "moa-suan-gan-cha-2014"
+          ]
         },
         {
           "key": "what-it-tells",
@@ -12758,6 +16322,43 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "sun-moon-lake-red",
+      "slug": "sun-moon-lake-red",
+      "kind": "tea_type",
+      "label": "Sun Moon Lake red",
+      "nativeName": "日月潭紅茶",
+      "parentId": "red",
+      "madeIn": [
+        "yuchi"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "wikipedia-zh-arai"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Sun Moon Lake red is",
+          "text": "Taiwan’s own red tea, from the hills around the lake in Yuchi. It comes in two main kinds. One is from Assam bushes, strong and malty. The other is Ruby, a cross of Burmese tea and Taiwan’s wild mountain tea, and it smells of cinnamon and mint. The leaf is long, dark and twisted, left whole.",
+          "sourceIds": []
+        },
+        {
+          "key": "arai-story",
+          "label": "The man who stayed",
+          "text": "Arai Kokichiro came to Taiwan from Japan in 1926, at twenty two, to work at a tea station. Ten years later he moved his family to the hills above Sun Moon Lake. The government wanted red tea there, to sell against the British. He and his men cleared seventy one hectares by hand, planted it, and built a factory like the ones in Ceylon. In 1941 he was made head of the station.\n\nIn 1945 Japan lost the war, and the Japanese in Taiwan were sent home. Arai handed over everything, his research, his methods and his job, to Chen Weizhen, who took his place. Then he chose to stay, as a technician.\n\nTaiwan had already taken his wife and both his sons. In the summer of 1946 he caught malaria and died, at forty two. They cremated him at the station. His daughter Reiko, a teenager, set out for Japan with his ashes. The ship was wrecked. She was saved. The ashes went down.\n\nIn 1949 the people at the station put up a stone for him among the tea. In Japan nobody knew. Reiko hardly spoke of it. When her family were invited over after her death to see a statue unveiled, they found that for sixty years the tea workers had been going up the hill to bow to him as its guardian.",
+          "sourceIds": [
+            "wikipedia-zh-arai"
+          ]
+        },
+        {
+          "key": "earthquake-story",
+          "label": "The earthquake that brought it back",
+          "text": "By the 1980s hardly anyone made it. Wages had gone up, red tea from elsewhere was cheap, and growers pulled out the bushes and put in betel nut palms.\n\nOn 21 September 1999 the ground shook for about a hundred seconds. The centre was close to the lake, and Yuchi was one of the places hit hardest. What could the town live on now? There were still old Assam bushes on the hills. And that same year the station had brought out a new plant it had been working on for about fifty years, the one now called Ruby. Yuchi went back to red tea.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "tai-di-cha",
       "slug": "tai-di-cha",
       "kind": "leaf_grade",
@@ -12765,13 +16366,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "台地茶",
       "classOf": "any",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "sohu-terrace-tea-2017"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What garden bushes means",
           "text": "Garden bushes, tai di cha in Chinese, terrace tea, are low tea plants set close in rows on terraces and kept clipped to about waist height, planted for yield and easy picking. In Yunnan most were planted from about the 1970s. They are the other end of the range from gushu, old trees left to grow tall.",
           "sourceIds": []
+        },
+        {
+          "key": "salt-officer-story",
+          "label": "The salt officer who planted tea in rows",
+          "text": "Rows of clipped bushes look like the oldest way to grow tea. In Yunnan they are newer than the radio.\n\nIn 1932 the province sent a man called Bai Mengyu to its far south to look after salt and taxes. He looked around and decided that the place should live from tea. He went to Hunan and Hubei to see how it was grown there, then to Japan to study. In 1938 he planted 100,000 tea plants on Nannuo Mountain, most of them in level rows along the slope. The old trees of Nannuo stood scattered in the forest. His are said to be the first tea rows in Yunnan.\n\nThe rows spread twenty years later. In 1958 Mao Zedong visited a commune in Anhui, pointed at the hills and said that more tea should be planted on the slopes. After that it was planted everywhere. At first about a thousand bushes went into one mu, a plot of about 670 square metres. Later it was three to five thousand.\n\nNow some of that is being undone. On Jingmai Mountain, from 2010, farmers cut out every second bush or more, planted shade trees between the rest and let them grow up.",
+          "sourceIds": [
+            "sohu-terrace-tea-2017"
+          ]
         },
         {
           "key": "reading",
@@ -13118,13 +16729,100 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "tanyang-gongfu",
+      "slug": "tanyang-gongfu",
+      "kind": "tea_type",
+      "label": "Tanyang Gongfu",
+      "nativeName": "坦洋工夫",
+      "parentId": "red",
+      "madeIn": [
+        "fu-an-city-fujian"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "fujian-daily-tanyang-2023",
+        "netease-tanyang-legends-2024",
+        "ningde-tanyang-2022"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Tanyang Gongfu is",
+          "text": "A thin, tight, black leaf with a little gold in it, from the village of Tanyang in Fu’an, in the north-east of Fujian. The cup is clear and bright red. People look for one smell in it above all, dried longan, a sweet, dark fruit a little like a raisin.\n\nIt is one of the three famous gongfu reds of Fujian. The others are Bailin and Zhenghe. Gongfu in the name means work. Most of it is in the sorting at the end.",
+          "sourceIds": [
+            "fujian-daily-tanyang-2023"
+          ]
+        },
+        {
+          "key": "inn-story",
+          "label": "A sick man at an inn",
+          "text": "Tanyang used to make green tea. The village has a hill of osmanthus trees, and when they flowered in autumn the whole place smelled of them, the tea too. It sold well. Then it stopped selling.\n\nThey say that in 1851 a tea merchant from the village, a man named Hu, stopped at an inn on the road and found another merchant there, badly ill with dysentery. What Hu had with him was tea. He made it hot, with ginger and brown sugar, and got it into him. The man lived.\n\nHe was from the north of Fujian and had a way of his own to make red tea. He made Hu his sworn brother and taught it to him. Hu went home and tried it on Tanyang leaf, and everyone who tasted it praised it.\n\nThere is another version, a hundred years older. In that one young Hu is on his way to Guangdong when his boat turns over in the wind. Another boat picks him up, with a mother and daughter on it. The father works for an English trading house. He likes the boy, and has a tip for someone from a tea village: the foreigners will pay a fortune for red tea. He tells him how it is made, and Hu goes home and tries.",
+          "sourceIds": [
+            "fujian-daily-tanyang-2023",
+            "netease-tanyang-legends-2024"
+          ]
+        },
+        {
+          "key": "letter-story",
+          "label": "Tanyang, China",
+          "text": "At its height a letter from abroad needed no province and no county on it. Tanyang, China was enough, and it arrived. An old watchtower in the village has a giant envelope on its wall now, with a postmark, to remember it by.\n\nThe street was less than half a kilometre long and was packed with tea firms. An old song tells what it was like when the tea came in. People slept on tea sacks laid out on the road, the lamps burned all night, the opera company sang until morning, and new clothes were worn to threads from pushing through the crowd. Silver was measured out by the bushel.\n\nIt ended with the war against Japan, when there was no way to sell abroad. The trade came back in the 1950s, and at the end of the 1960s the district was changed over to green tea. In this century Tanyang has become a red tea village again.",
+          "sourceIds": [
+            "fujian-daily-tanyang-2023",
+            "ningde-tanyang-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tay-con-linh",
+      "slug": "tay-con-linh",
+      "kind": "tea_area",
+      "label": "Tay Con Linh",
+      "nativeName": "Tây Côn Lĩnh",
+      "parentId": "northern-vietnam-highlands",
+      "leaf": "sheng",
+      "sourceIds": [
+        "wikipedia-mac-dang-dung-2026"
+      ],
+      "sections": [
+        {
+          "key": "mac-tea-legend",
+          "label": "The fisherman who followed a fish",
+          "text": "The buds here are covered in white down, and the tea is called shan tuyet, snow mountain. It has an older name in stories, Mac tea.\n\nMac Dang Dung was a fisherman’s son from the coast. The story goes that he chased one great fish day after day, always about to catch it, until he had no idea where he was. One morning he woke under mountains he had never seen. At a small stall by the river an old man gave him fresh tea, made from leaves carried down from the top of Tay Con Linh. He drank three bowls and his strength came back.\n\nThe fisherman’s son became a palace guard, and in 1527 he had two kings of the old line killed and took the throne. The Mac family say that when he lay dying he asked for two things beside him: his great long-handled blade, and a big cup of that tea.\n\nIn another telling he was a hunter lost in the forest, and there was no fish.",
+          "sourceIds": [
+            "wikipedia-mac-dang-dung-2026"
+          ]
+        },
+        {
+          "key": "tree-001-story",
+          "label": "Tree number 001",
+          "text": "Hoang Sung Keng’s family are Dao, and they are the ninth generation on the same hillside at Nam Pien, in Hoang Su Phi. Beside their house stood a tea tree said to be more than 600 years old.\n\nIn spring a priest came and spoke to it. He knew the words by heart, and they took more than an hour. A chicken was offered at the roots, and afterwards everyone ate and drank together.\n\nIn 2019 the tree was named a heritage tree of Vietnam and given a stone plaque with the number 001. People came from far away to see it. Then its leaves wilted, and the branches died one after another. When the newspaper Thanh Nien went there in 2026, the plaque was in perfect condition and the tree was dead.\n\nNobody has settled why. Some blame the feet of all those visitors, and some the earth and cement laid over its roots.",
+          "sourceIds": []
+        },
+        {
+          "key": "where-it-is",
+          "label": "Where Tay Con Linh is",
+          "text": "Tay Con Linh is the highest mountain in the north-east of Vietnam, a little over 2,400 metres, close to the border with Yunnan. Hoang Su Phi lies on its western side and Vi Xuyen on its eastern. Both were in Ha Giang province, which became part of Tuyen Quang in 2025. For the La Chi, one of the peoples who live around it, the mountain is sacred.",
+          "sourceIds": []
+        },
+        {
+          "key": "kept-over-the-fire",
+          "label": "The bamboo tube over the fire",
+          "text": "Families in Hoang Su Phi used to make mostly yellow tea. Some of it they sold. The rest went into a length of bamboo that hung over the kitchen fire, and they took from it as they needed. In Tung San, up on the mountain, Dao and Co Lao families have a teapot made from old bamboo too.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
       "id": "tea-heads",
       "slug": "tea-heads",
       "kind": "tea_type",
       "label": "Tea heads",
       "nativeName": "老茶头",
       "parentId": "puer",
-      "sourceIds": [],
+      "sourceIds": [
+        "jiemian-tea-heads-2017"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -13137,6 +16835,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How they form",
           "text": "Pectin from the leaf, with heat and the weight of the pile, glues leaf into lumps, and microbes keep working inside them. After piling, workers pick the lumps out and try to loosen them. Lumps too tight to break without crushing the leaf are set aside as tea heads. They are about 0.8 to 1.5 percent of a batch.",
           "sourceIds": []
+        },
+        {
+          "key": "tea-monk-story",
+          "label": "Named after the monk who boiled the tea",
+          "text": "Tea heads don't open like other leaf. They stay in hard little lumps and give thick, sweet tea for a long time, and they are very good boiled.\n\nFor about thirty years nobody sold them as a tea of their own. They were the lumps left over from a ripe pile, and they were chopped up and mixed into cheap tea.\n\nAround 2005 a tea maker called Li Wenhua thought that was a waste. He had them cut, sieved and picked clean, steamed them longer than usual and pressed them into cakes. Then he needed a name. One idea was Li Li Xiang, which means fragrant in every grain.\n\nHe chose an older word. In the great temples of the past, the monk who made the tea for everyone was called the cha tou, the tea head, and he made it by boiling. Li added lao, old, out of respect, because he pictured an elderly monk who had been doing it for years. So the old in the name belongs to the monk. The tea can be quite young.",
+          "sourceIds": [
+            "jiemian-tea-heads-2017"
+          ]
         },
         {
           "key": "old",
@@ -13278,6 +16984,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "aw-puerh-storage-2026",
         "global-tea-hut-2014-09-p15",
         "ma-storage-2026",
+        "sohu-kunming-iron-cake-2024",
         "wikipedia-puer"
       ],
       "sections": [
@@ -13297,6 +17004,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p15",
             "wikipedia-puer"
+          ]
+        },
+        {
+          "key": "closed-factory-story",
+          "label": "The factory that closed and kept working",
+          "text": "An iron cake from Kunming is strong tea, with camphor and honey in the scent. It is so hard and flat that you look for a way in and there isn't one.\n\nThe Kunming factory was making them in the 1960s, when most people knew it for bricks. In 1995 it went bankrupt. That should have been the end of the Kunming iron cake, but there are Kunming iron cakes from 2001.\n\nSome of the workers had rented a building on the edge of the city, at a place called Shilipu. They used the factory's name, took orders and went on pressing tea until 2004. A year later the provincial company took the name back and opened a new factory.\n\nSo for nine years there was a Kunming Tea Factory that had closed and was still making tea. A cake from those years was pressed by some of the same people as before, in a factory that officially wasn't there.",
+          "sourceIds": [
+            "sohu-kunming-iron-cake-2024"
           ]
         },
         {
@@ -13349,7 +17064,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "origin",
           "label": "Two first bushes",
-          "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shiliang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
+          "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
           "sourceIds": [
             "global-tea-hut-2018-08-p23",
             "guo-tieguanyin-benshan-2019"
@@ -13496,7 +17211,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "anxi"
       ],
       "leaf": "oolong-rolled",
-      "sourceIds": [],
+      "sourceIds": [
+        "chenxiang-tieguanyin-2026",
+        "sohu-old-tie-guan-yin-2023"
+      ],
       "sections": [
         {
           "key": "definition",
@@ -13539,6 +17257,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "How Tieguanyin began",
           "text": "Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.",
           "sourceIds": []
+        },
+        {
+          "key": "old-jar",
+          "label": "The jar in the corner",
+          "text": "Before Tie Guan Yin was green and flowery, it was roasted dark, and Anxi families kept some of it. They dried it slowly over a low fire and put it away in a clay jar. It was medicine for a cold or a bad stomach.\n\nThey tell a story about it. An old gentleman named Lin Fulong had a belly so swollen that he couldn’t eat, and no doctor could help. One night an immortal spoke to him in a dream. In the morning the family turned the old house upside down, and in a corner of a room they found some tea gone black with age. They boiled it, he drank it, and he was well.\n\nPeople now call it lao tie, old iron. A study in 2026 compared teas labelled from 5 years old to 40. The flowers and fruit go first, and wood and medicine come up in their place. By thirty or forty there is much less scent in the leaf altogether, and what is left is mostly the old part.\n\nLeaf roasted hard and fast to pass for old tastes burnt, and when it is wet it stays black and stiff.",
+          "sourceIds": [
+            "chenxiang-tieguanyin-2026",
+            "sohu-old-tie-guan-yin-2023"
+          ]
         },
         {
           "key": "ageing",
@@ -13592,6 +17319,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2022-06-p23"
           ]
+        },
+        {
+          "key": "story",
+          "label": "A scent that goes up",
+          "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
+          "sourceIds": []
         },
         {
           "key": "lookalikes",
@@ -13689,10 +17422,18 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "cakes-history",
           "label": "Loose pressing, a white horse and two lions",
-          "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
+          "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
           "sourceIds": [
             "global-tea-hut-2018-06-p43",
             "wikipedia-tongqinghao-zh"
+          ]
+        },
+        {
+          "key": "bridge-story",
+          "label": "The bridge that kept washing away",
+          "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p43"
           ]
         },
         {
@@ -13739,6 +17480,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2018-12-p19",
         "global-tea-hut-2021-06-p25",
         "global-tea-hut-2021-06-p31",
+        "sina-palace-puer",
         "wikipedia-zh-gongcha"
       ],
       "sections": [
@@ -13780,6 +17522,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "palace-story",
+          "label": "The emperor's leftover tea",
+          "text": "The palace's pu'er was wrapped in cloth and twisted into balls. The big ones were the size of a watermelon. The small ones were like tennis balls or ping-pong balls. After a century they were brown-black, with no mould, and you could still see the weave of the cloth on them.\n\nWhen the last emperor was gone, there were still tonnes of tribute tea in the Forbidden City. In 1963 the palace cleared out more than two tonnes of it.\n\nOn 23 October that year a tea man named Wang Yufeng happened to be at the Beijing tea factory and saw it there. He put one of the big balls on a scale. It weighed two and three quarter kilos.\n\nTea was short in the early 1960s, and the shops needed something to sell. So the emperor's pu'er was smashed, sieved, mixed into ordinary loose tea and sold. Somewhere in Beijing, people drank it without ever knowing.\n\nA few balls were kept. Experts brewed a little of one, and said the liquor had colour but the tea was old and thin. When one travelled back to Pu'er in 2007, it and two other pieces of palace tea were insured for 19.99 million yuan.",
+          "sourceIds": [
+            "sina-palace-puer"
+          ]
+        },
+        {
           "key": "burden-why",
           "label": "Why an honour was a burden",
           "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
@@ -13809,6 +17559,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2014-09-p15",
         "liu-2019",
         "luo-2025",
+        "sina-tuo-origins-2017",
+        "sohu-tuo-caravan-2020",
         "wikipedia-compressed-tea-2026",
         "wikipedia-puer",
         "wikipedia-zh-tuocha",
@@ -13825,6 +17577,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "liu-2019",
             "luo-2025",
             "wikipedia-compressed-tea-2026"
+          ]
+        },
+        {
+          "key": "sorting-story",
+          "label": "A thousand people picking over leaves",
+          "text": "A good raw tuo is strong and lasts. In Sichuan's teahouses most teas were thin by the second pour, and people noticed that this one still had taste at the fifth.\n\nIt was made for them, a long way off. Yan Zizhen of Xiaguan had been buying leaf from farmers on the road since he was about thirteen. His firm, Yongchangxiang, made a name for the tuo and sold it in Sichuan. For years the pressing was given out to others, and the firm opened a tuo workshop of its own only around 1930.\n\nMost of the work was looking. Every leaf was sorted by hand for size and colour, with the straw and grit picked out, and a sorter got through only a few pounds in a day. At its height the firm needed more than a thousand people for that alone, most of them women from around Xiaguan.\n\nThe recipe was written down. Six parts of leaf came from Mengku and four from Fengqing. The finest went on the face of the tuo, the middling inside it, and the coarsest at the bottom.\n\nIn Yibin, on the Yangtze, the merchants had a saying for it: water from the Tuo river, tea from Xiaguan. People say that Yan invented the shape. One of his own sons said that tea in this shape was probably around in Yunnan already, and that what his father did was settle it, in about 1917, and make it something everybody could buy.",
+          "sourceIds": [
+            "sina-tuo-origins-2017",
+            "sohu-tuo-caravan-2020"
           ]
         },
         {
@@ -13853,6 +17614,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "A pressed tuo leaves the steam damp and has to be dried, and the way it is done marks the tea. A 2025 study of Chongqing raw tuo tried two orders of work. Tea that was baked first and then dried in the sun scored higher with tasters than tea that was sunned first and then baked. Longer baking raised the amino acids, including the savoury and sweet ones, and lowered the flavonoid glycosides.",
           "sourceIds": [
             "luo-2025"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tuo-fu-hou",
+      "slug": "tuo-fu-hou",
+      "kind": "cultivar",
+      "label": "Tuo Fu Hou",
+      "nativeName": "托富后",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "liu-2022-oolong-chloroplast",
+        "liu-isotope-2025"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The bush behind the hollow",
+          "text": "Tuo Fu Hou is a gardenia bush of Phoenix Mountain, named for the spot where its mother tree grew: behind a hollow in the ground, near Dan Hu village. The local word for the hollow has no settled spelling, so the same tea is written with several sets of characters, some of them chosen because they contain the word for wealth. Ao Fu Hou is this tea too. A 2025 study lists a gardenia bush as Tuo Fu Xiang, which appears to be this one.",
+          "sourceIds": [
+            "liu-isotope-2025"
+          ]
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "In a 2022 study that read the chloroplast genome of 30 Dancong kinds, Tuo Fu Hou came out beside Da Wu Ye, the big dark leaf. Both are gardenia teas, so for once the nose and the mother line point the same way. The chloroplast carries only the seed parent's side, and the genomes of all 30 teas were very alike, so this is a hint of kinship and does not say which bush came first.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
           ]
         }
       ]
@@ -13923,7 +17715,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Ujihikari is",
-          "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
+          "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
           "sourceIds": [
             "japan-ssr-parentage-2021"
           ]
@@ -13987,7 +17779,6 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "forest-terrace-tea-sandu-2026",
-        "global-tea-hut-2018-06-p25",
         "global-tea-hut-2018-06-p37",
         "global-tea-hut-2021-06-p17"
       ],
@@ -14001,17 +17792,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
-          "key": "wangong-history",
-          "label": "The village that vanished",
-          "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
+          "key": "leaf",
+          "label": "Mansa: tea from deep forest",
+          "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p17"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "The mountain that lost its name to Yiwu",
+          "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
           "sourceIds": [
             "global-tea-hut-2021-06-p17"
           ]
         },
         {
           "key": "found-again-history",
-          "label": "Found again",
-          "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+          "label": "Who picks it now",
+          "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p17"
+          ]
+        },
+        {
+          "key": "yao-story",
+          "label": "The soybeans and the watermelon",
+          "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
           "sourceIds": [
             "global-tea-hut-2021-06-p17"
           ]
@@ -14019,9 +17826,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "forest-and-cup",
           "label": "Slow trees, small harvests",
-          "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
+          "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
           "sourceIds": [
-            "global-tea-hut-2018-06-p25",
             "global-tea-hut-2018-06-p37"
           ]
         },
@@ -14074,6 +17880,49 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "wikipedia-en-wazuka-2026",
             "wikipedia-zh-wazuka-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weishan-maojian",
+      "slug": "weishan-maojian",
+      "kind": "tea_type",
+      "label": "Weishan Maojian",
+      "nativeName": "溈山毛尖",
+      "parentId": "yellow",
+      "leaf": "yellow",
+      "sourceIds": [
+        "sohu-guishan-lingyou-2018",
+        "sohu-hunan-small-yellow-2023",
+        "sohu-weishan-ningxiang-2016",
+        "sohu-yellow-tea-family-2019"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Yellow, and smoked",
+          "text": "Weishan is a high basin in the mountains of Ningxiang in Hunan, and it is nearly always in cloud. The tea is a bud with one or two leaves. They stay joined and open out, with the edges just curling, so a dry leaf looks a little like an orchid flower.\n\nWhat nobody expects is the smoke. It is warmed and closed up to yellow like other yellow teas, and right at the end it is smoked. That is what sets it apart from the other yellow teas. The cup is orange yellow, sweet, and smells of pine.",
+          "sourceIds": [
+            "sohu-hunan-small-yellow-2023",
+            "sohu-yellow-tea-family-2019"
+          ]
+        },
+        {
+          "key": "koan-story",
+          "label": "Shaking the tea bush",
+          "text": "In the ninth century the Chan master Lingyou lived on this mountain, and the monks picked their own tea. One day he was out picking with his student Huiji.\n\nAll day long I have heard your voice, said the master, and I haven’t seen you. Show yourself.\n\nHuiji shook a tea bush.\n\nYou have shown me what it does, said the master. You haven’t shown me what it is.\n\nAnd you, Master? asked Huiji.\n\nThe master said nothing for a long time.\n\nYou have shown me what it is, said Huiji, and not what it does.\n\nI’ll let you off thirty blows, said the master.\n\nHuiji later taught on a mountain called Yangshan. One of the five schools of Chan is named after the two mountains, Wei and Yang.",
+          "sourceIds": [
+            "sohu-guishan-lingyou-2018",
+            "sohu-weishan-ningxiang-2016"
+          ]
+        },
+        {
+          "key": "temple-story",
+          "label": "The bushes in the temple yard",
+          "text": "Lingyou’s temple is called Miyin, and it’s still there. A gazetteer from before 1949 says the tea of Weishan gives nothing away to Wuyi or Longjing, and that the best of it comes from a few bushes inside the temple yard.\n\nThe same book says where it was sold: in Gansu and Xinjiang, far away in the north west, and it earned good money for a long time. People there thought of it as the best tea to give as a present.",
+          "sourceIds": [
+            "sohu-weishan-ningxiang-2016"
           ]
         }
       ]
@@ -14274,6 +18123,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "year-unknown-story",
+          "label": "A tea called Year Unknown",
+          "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
+          "sourceIds": [
+            "global-tea-hut-2017-11-p49"
+          ]
+        },
+        {
           "key": "water-why",
           "label": "What the water switches on",
           "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
@@ -14376,7 +18233,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2014-09-p15",
         "global-tea-hut-2018-12-p19",
-        "li-pile-aroma-2024"
+        "li-pile-aroma-2024",
+        "sina-golden-needle-2013",
+        "sohu-human-puer-2019"
       ],
       "sections": [
         {
@@ -14390,6 +18249,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Two orders of the same words",
           "text": "The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.",
           "sourceIds": []
+        },
+        {
+          "key": "swapped-name-story",
+          "label": "The name that was the wrong way round",
+          "text": "The tea is made of thin, tight buds with gold down on them, and the leaf around them is chestnut brown with a pale grey cast. People smell lotus in it.\n\nThe Menghai factory had an old tea in mind when they made it. In the Qing dynasty there was a pu'er called maidens' tea, picked by unmarried girls and sent to the palace.\n\nFor years the tea was sold loose, and people called it White Needle Golden Lotus. One writer says that Hong Kong tea merchants gave it the name. Then the blenders at Menghai looked again at what was in front of them. The needles were gold. The pale part was the leaf, and the leaf was where the lotus scent came from. The name had the colours on the wrong things.\n\nSo they swapped them, and registered it as Golden Needle White Lotus. In October 2005 it won a gold medal at a tea fair. Plenty of people still call it by the old name.",
+          "sourceIds": [
+            "sina-golden-needle-2013",
+            "sohu-human-puer-2019"
+          ]
         },
         {
           "key": "lotus",
@@ -14568,7 +18436,10 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "无量山",
       "parentId": "yunnan",
       "leaf": "sheng",
-      "sourceIds": [],
+      "sourceIds": [
+        "sohu-wuliang-2016",
+        "thepaper-tea-mountains-2022"
+      ],
       "sections": [
         {
           "key": "where",
@@ -14587,6 +18458,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Old trees, wild and planted",
           "text": "Wuliang Mountain is known for old tea trees, both wild ones in the forest and older planted ones in village gardens. Jingdong and Zhenyuan are the counties most often named for them. Tree age, leaf variety and garden height are quoted differently from seller to seller, so none of them is settled for the range as a whole.",
           "sourceIds": []
+        },
+        {
+          "key": "pepper-tea-story",
+          "label": "Boiled with pepper and ginger",
+          "text": "Wuliang tea is known today for being fragrant and soft. In one of the oldest accounts of it, tea from these mountains was boiled with pepper, ginger and cinnamon.\n\nThat was in 864. A Chinese official named Fan Chuo was writing a book about the peoples of the south, and he gave their tea one short passage. It came from the mountains around Yinsheng, he said. It was picked loose, with no special way of making it. The Mengshe people cooked it with the spices and drank it.\n\nYinsheng was a seat of the Nanzhao kingdom, where the town of Jingdong is now. Wuliang rises on one side of the valley and Ailao on the other.\n\nThe Yi who live on Wuliang keep count in families. They say they have been there for fifty-seven generations.",
+          "sourceIds": [
+            "sohu-wuliang-2016",
+            "thepaper-tea-mountains-2022"
+          ]
         },
         {
           "key": "name",
@@ -14830,6 +18710,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "下关茶厂",
       "leaf": "sheng",
       "sourceIds": [
+        "china-news-tuocha-france-2021",
         "global-tea-hut-2014-09-p29",
         "global-tea-hut-2017-11-p19",
         "global-tea-hut-2017-11-p23",
@@ -14873,6 +18754,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "france-story",
+          "label": "The bird's nest sold in French pharmacies",
+          "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
+          "sourceIds": [
+            "china-news-tuocha-france-2021"
+          ]
+        },
+        {
           "key": "reading-the-name",
           "label": "What the Xiaguan name tells you",
           "text": "Xiaguan on a wrapper names a town and a maker. It says where the tea was pressed and by whom, and leaves open where the leaf grew and how old the trees were. The factory has pressed tight tea, tuo, cakes and squares, under its own marks and under Zhong Cha, so each piece has to be read from its own wrapper.",
@@ -14891,6 +18780,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "shou",
       "sourceIds": [
         "deng-2023",
+        "sina-ganpu-doubts-2022",
+        "sohu-ganpu-luo-tianchi-2018",
         "xiao-2021",
         "zheng-2021"
       ],
@@ -14918,6 +18809,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Citrus peel and tea were already drunk together in the Tang dynasty, in the eighth century, and dried mandarin peel has a long life of its own in Chinese medicine and cooking. The stuffed fruit as a tea to buy is much newer. It took off in China from about 2015: the value of Ganpu tea made in 2016 was put at about 1.6 billion yuan, nearly three times the year before, and in 2017 more than 2,000 new Ganpu businesses were registered in Xinhui.",
           "sourceIds": [
             "xiao-2021"
+          ]
+        },
+        {
+          "key": "cold-in-autumn-story",
+          "label": "The wrong water in the pot",
+          "text": "The green skin is full of bright, sharp oil, and it goes surprisingly well with dark, earthy tea. The story says that somebody found this out by mistake.\n\nLuo Tianchi was a painter and an official from Xinhui. He retired in 1847, and he brought home very little apart from a lot of pu'er. That autumn he caught a cold. He sat in his study with a book, and his wife boiled dried mandarin peel for his cough and carried it in.\n\nHe didn't look up. He thought it was hot water for his tea, and he poured it into the pot. Then he smelled it. He couldn't bear to throw away good pu'er, so he tasted it, and he liked it. The next day he asked his wife to make the peel water again.\n\nLater a cousin brought him mandarins. He tried wrapping tea in the peel, but it fell out. So he cut a lid in the fruit, took out the flesh, filled it with tea, put the lid back and left it in the sun.\n\nThat is the story told about his village, and not everyone believes it. One writer on mandarin peel went looking in the old medical books and the histories, and found no full account of stuffed fruit in either.",
+          "sourceIds": [
+            "sina-ganpu-doubts-2022",
+            "sohu-ganpu-luo-tianchi-2018"
           ]
         },
         {
@@ -14950,7 +18850,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "chen-2005-yunnan",
         "global-tea-hut-2018-06-p19",
         "global-tea-hut-2021-06-p31",
-        "jingmai-ancient-teagardens-jee-2023"
+        "jingmai-ancient-teagardens-jee-2023",
+        "sohu-standing-tea-2025"
       ],
       "sections": [
         {
@@ -14958,6 +18859,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What small leaf means in Yunnan",
           "text": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
           "sourceIds": []
+        },
+        {
+          "key": "standing-bud-story",
+          "label": "The bud that stood up in the jug",
+          "text": "Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.\n\nOne day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.\n\nEveryone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.\n\nIt isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look.",
+          "sourceIds": [
+            "sohu-standing-tea-2025"
+          ]
         },
         {
           "key": "plant",
@@ -15018,7 +18927,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "lincang-genomes-2022",
-        "puerh-aroma-regions-2025"
+        "puerh-aroma-regions-2025",
+        "sohu-xigui-tuancha-2017"
       ],
       "sections": [
         {
@@ -15046,6 +18956,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "An old name on the river",
           "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
           "sourceIds": []
+        },
+        {
+          "key": "altar-story",
+          "label": "Tea for the altar",
+          "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
+          "sourceIds": [
+            "sohu-xigui-tuancha-2017"
+          ]
         },
         {
           "key": "known-for",
@@ -15199,6 +19117,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "wikipedia-zh-xinyang",
             "xinyang-compare-2026",
             "xinyang-shaping-2026"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "xiong-di-zai",
+      "slug": "xiong-di-zai",
+      "kind": "cultivar",
+      "label": "Xiong Di Zai",
+      "nativeName": "兄弟仔",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Two trees picked as one",
+          "text": "Xiong Di Zai, the brothers, is a Phoenix Mountain tea that began as two trees and not one. They grew close together at Li Zai Ping on Wudong, with leaves so alike that growers picked and made them as a single tea. One of the pair has since died, and the tea on sale is grown from cuttings. A Phoenix Mountain scholar counts it among the few strains with a name of their own kind, taken from neither scent nor leaf. Lists place it under gardenia or under orchid.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
           ]
         }
       ]
@@ -15359,7 +19299,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "own",
       "leaf": "sheng",
       "sourceIds": [
-        "camellia-purine-alkaloids-foods-2022"
+        "camellia-purine-alkaloids-foods-2022",
+        "sina-bud-tea-brewing"
       ],
       "sections": [
         {
@@ -15367,6 +19308,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "What Ya Bao is",
           "text": "Ya bao means bud pod: the fat, tightly closed winter bud of a wild tree in Yunnan, picked before it opens. It is a tea of its own. Sellers often file it under white tea or pu’er because of how simply it is dried, but it is a different part of the plant, and sometimes a different plant altogether.",
           "sourceIds": []
+        },
+        {
+          "key": "used-buds-story",
+          "label": "The buds that were sold twice",
+          "text": "The bud looks like a tiny bamboo shoot, wrapped in layer after layer. It tastes light and clean, a little sour and a little sweet.\n\nAround 2005 hardly anybody knew what it was, and collectors went mad for it. Half a kilo sold for close to 6,000 yuan. Then more of it turned up, and the price fell to 4,000, then 2,000, then a little over 1,000.\n\nIn the winter of 2006 a tea man went round the markets of Beijing and Shanxi to see what was being sold. He watched dealers take buds that had already been brewed, spread them out to dry, and mix them in with the new ones.\n\nPeople argued about it online. One said that what he had seen sold was no tea at all. It was a tree they call red hair tree in Banna, he wrote, with two buds side by side where tea has one, and it was poisonous. He begged people not to drink it. Others loved the tea and wrote about its honey scent.\n\nHe himself had some put away in a porcelain jar, and he came across it again two years later. He set a table, took pictures and brewed it.",
+          "sourceIds": [
+            "sina-bud-tea-brewing"
+          ]
         },
         {
           "key": "how-made-and-sold",
@@ -15429,7 +19378,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "One bush with a rude name",
-          "text": "Ya Shi Xiang, duck dung aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
+          "text": "Ya Shi Xiang, duck shit aroma, is a single Phoenix Dancong strain and the tea made from it. It was picked out of the Phoenix Shuixian population by the growers of the mountain and then spread by grafting, so the gardens that carry the name go back to one mother bush. That sets it apart from a name such as Zhi Lan Xiang, orchid aroma, which several different strains share. Its newer name is Yin Hua Xiang, silver flower aroma, after the honeysuckle.",
           "sourceIds": [
             "liu-2022-oolong-chloroplast",
             "wikipedia-zh-ya-shi-xiang"
@@ -15438,7 +19387,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "origin-history",
           "label": "From Lizaiping to Pingkengtou",
-          "text": "The mother bush grows at about 900 metres in Pingkengtou village, in the Fengxi part of Fenghuang town, but it did not start there. It was brought down in the 1920s from Lizaiping, a village above 1,000 metres on Wudong. The most detailed account of the name begins with its new ground, a yellow earth that local people call duck dung soil. The grower used the ugly name on purpose, so that nobody would want to steal cuttings of a bush that smelled so good. It spread all the same.",
+          "text": "The mother bush grows at about 900 metres in Pingkengtou village, in the Fengxi part of Fenghuang town, but it did not start there. It was brought down in the 1920s from Lizaiping, a village above 1,000 metres on Wudong. The most detailed account of the name begins with its new ground, a yellow earth that local people call duck shit soil. The grower used the ugly name on purpose, so that nobody would want to steal cuttings of a bush that smelled so good. It spread all the same.",
           "sourceIds": [
             "wikipedia-zh-ya-shi-xiang"
           ]
@@ -15521,7 +19470,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "first-bush-history",
           "label": "The bush beside the bamboo",
-          "text": "Sugiyama Hikosaburo, a private breeder in Shizuoka, looked for single plants that did better than their neighbours. In 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings.",
+          "text": "Sugiyama Hikosaburo walked the tea fields in Shizuoka at the end of the 1800s, going from bush to bush, looking for the one better than its neighbours. He crawled about among the bushes so much that people mocked him as the weasel.\n\nIn 1908 he marked two beside a bamboo grove, one on the north side and one on the south. They became Yabukita, north of the grove, and Yabuminami, south of the grove, and it was the north one that conquered Japan. He had also seen that a good bush’s character is lost when its seed is sown, so that the only way to keep it is to grow it on from cuttings.\n\nA rich tea merchant, Otani Kahei, had paid for land where he could test his plants. In 1934, after that support had ended, the land went to the prefecture. Sugiyama was 77. The bushes he had raised there for more than twenty years were pulled up. Accounts say they were burned, or carried off for firewood. He bought land with his own money and began again.\n\nHe died in 1941, before Yabukita was registered, and never saw it cover Japan. The first bush had stood on his family’s own land. It was made a natural monument of the prefecture in 1963, and it now grows near the Shizuoka Prefectural Museum of Art.",
           "sourceIds": [
             "global-tea-hut-2020-07-p13"
           ]
@@ -15584,7 +19533,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "oolong-dark",
       "sourceIds": [
         "global-tea-hut-2018-10-p35",
-        "qidan-roast-aroma-2024"
+        "netease-old-rock-tea-2025",
+        "qidan-roast-aroma-2024",
+        "rougui-storage-2026"
       ],
       "sections": [
         {
@@ -15670,6 +19621,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
+          "key": "last-years-tea",
+          "label": "Showing off last year’s tea",
+          "text": "In the 1600s an official named Zhou Lianggong was posted to Fujian and wrote a set of poems about its tea. One of them is about a fashion. The new tea is good, he says, but it is too new. The fire is still in it, so keep it away from your lips. Lay it by until it is deep red and it is worth three times the price, and house after house shows off last year’s tea.\n\nHe meant the roast. Rock tea comes off the charcoal tasting of it, and a few months in a jar lets the rest of the tea come through. That is still done. Keeping it ten or twenty years is another thing, and people in Wuyi don’t agree about it. Some prize it. Others say most rock tea is at its best in its first years and only the finest is worth putting away.\n\nSomething does change inside. A 2026 study compared Rou Gui made in ten different years. The oldest had more than two and a half times as much gallic acid, one of the leaf’s sharp plant acids, as the newest. They were ten different harvests, though, so not all of that has to be age.",
+          "sourceIds": [
+            "netease-old-rock-tea-2025",
+            "rougui-storage-2026"
+          ]
+        },
+        {
           "key": "ageing",
           "label": "Keeping and ageing Wuyi rock tea",
           "text": "Well-made medium to full roast Wuyi tea is the kind kept for years; light roast is for early drinking and is the most likely to go green again, a raw, sour or muddy taste that comes from damp or under-dried tea and is the main fault of stored rock tea. The heavier the roast, the longer the tea is said to stay good. With age the sharp roast softens, the liquor grows thicker and smoother and the high aroma fades. A tea that has gone green can be roasted again at low heat to drive out the moisture, a skilled job that costs some quality each time. Keep it sealed, dry, cool and away from strong smells, and look at it now and then.",
@@ -15691,6 +19651,34 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "key": "notice-aged",
           "label": "What people often notice in aged Wuyi rock tea",
           "text": "A smoother, thicker liquor with less sharpness, the roast softened and the high aroma faded.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "ye-lai-xiang",
+      "slug": "ye-lai-xiang",
+      "kind": "cultivar",
+      "label": "Ye Lai Xiang",
+      "nativeName": "夜来香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The scent that comes at night",
+          "text": "Ye Lai Xiang is the night flower scent of Phoenix Dancong, one of the ten the trade counts. The name means the fragrance that comes at night, and it is given to flowers that open their scent after dark, tuberose among them. The bush named most often for it grew at Po Tou, so its tea is sold as Po Tou Ye Lai Xiang. The family is small.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "Why the night",
+          "text": "Two reasons are given for the name. One is the flower: the finished tea recalls a blossom that opens its scent after dark. The other comes from the workroom. Dancong leaf is picked by day and shaken by night, and some growers say that with this one the fragrance rises through the small hours, stronger after each round, until the leaf goes into the hot pan.",
           "sourceIds": []
         }
       ]
@@ -15813,9 +19801,30 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2018-12-p19",
         "global-tea-hut-2021-06-p25",
         "global-tea-hut-2021-06-p31",
-        "global-tea-hut-2021-06-p9"
+        "global-tea-hut-2021-06-p9",
+        "ma-zhefeng-yibang-2022",
+        "peoples-daily-yibang-steles-2022"
       ],
       "sections": [
+        {
+          "key": "leaf",
+          "label": "The small leaf",
+          "text": "Most old tea in southern Yunnan has big leaves. Yibang is known for small ones. The smallest are round and tiny, and people call them cat's ear. The tea is fragrant and light, and it stays in the mouth for a long time.\n\nOld trees of cat’s ear grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
+          "sourceIds": [
+            "global-tea-hut-2018-06-p19",
+            "global-tea-hut-2021-06-p31",
+            "ma-zhefeng-yibang-2022"
+          ]
+        },
+        {
+          "key": "story",
+          "label": "Where the rules were carved in stone",
+          "text": "Yibang was the town that ran the tea mountains, and most of the emperor's pu'er was its own. In the good years about 90,000 people lived on the mountain. By the start of the twentieth century, fewer than a thousand were left on its main street.\n\nWhat those years were like is written on three stones. A local family, the Xus, gathered them from the ruins of the old government office and guild hall and kept them against a wall in their yard.\n\nThe first is from 1738. Officials and soldiers had been forcing growers to sell cheap, and the stone forbids it. The land is thin and grows no rice, it says. The people are poor, and tea is all they have to live on.\n\nThe second is from 1848. Sickness had come through two years running, and two out of every three pickers were dead. The tribute tea could not be sent on time, so every load sold was charged a little silver to help pay for it.\n\nThe third is from 1888. Fever, wild animals and bandits killed many of the hired men who carried the tea, and families and bosses argued over the money. The stone settles it: a dead man's wages stop on the day the news reaches his family.",
+          "sourceIds": [
+            "global-tea-hut-2021-06-p31",
+            "peoples-daily-yibang-steles-2022"
+          ]
+        },
         {
           "key": "where-it-is",
           "label": "Where Yibang is",
@@ -15827,18 +19836,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           ]
         },
         {
-          "key": "leaf",
-          "label": "The small leaf",
-          "text": "Old tea across southern Yunnan is mostly large leaf. Yibang is the mountain known for its small leaf. The smallest form is called cat's ear, and old trees of it grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
-          "sourceIds": [
-            "global-tea-hut-2018-06-p19",
-            "global-tea-hut-2021-06-p31"
-          ]
-        },
-        {
           "key": "history-history",
           "label": "The capital of the tea mountains",
-          "text": "In the early and middle Qing, Yibang was the seat from which the Six Great Tea Mountains were run, and most of the tea they sent to the court was its own. In 1735 Cao Dangzhai was put in charge, and his family looked after the mountains for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it. By the early twentieth century fewer than a thousand people lived on Yibang Street.",
+          "text": "In 1735 Cao Dangzhai was put in charge of the Six Great Tea Mountains, with his seat at Yibang, and his family looked after them for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it.",
           "sourceIds": [
             "global-tea-hut-2021-06-p25",
             "global-tea-hut-2021-06-p31"
@@ -15914,6 +19914,44 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The same two characters are a grade name well beyond Hunan, and each scheme sets its own lines. In pu'er the grade numbers follow leaf size, with low numbers for buds and small leaves, and factories have not all drawn them alike. First grade on another kind of tea follows that tea's rules, not Anhua's.",
           "sourceIds": [
             "global-tea-hut-2014-09-p29"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yihong",
+      "slug": "yihong",
+      "kind": "tea_type",
+      "label": "Yihong",
+      "nativeName": "宜红",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "shimen-taihehe-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yihong is",
+          "text": "The red tea of the mountains where Hubei and Hunan meet, a poor, steep country west of Dongting Lake. The leaf is thin and dark with some gold, the cup is red and brisk. When it cools it often turns cloudy, and tea people take that as a good sign.\n\nYi is for Yishi, the small town in Hunan where the man who gave it the name had his tea house. It is for Yichang too, the river port in Hubei, because all these hills counted as Yichang tea country. Another town, Yuyangguan in Hubei, says it was making red tea long before him, with a merchant from Guangdong in 1824.",
+          "sourceIds": [
+            "shimen-taihehe-2020"
+          ]
+        },
+        {
+          "key": "lu-story",
+          "label": "Empty hands",
+          "text": "Lu Cilun came to these mountains in 1889 to dig copper. He was from Xiangshan in Guangdong, the same village as Sun Yat-sen. The mine failed. He was stuck in Yishi, a small place at the end of a goat path, and one day the owner of a shop gave him a cup of the local tea.\n\nHe went home for money and came back with a plan. The farmers made a plain tea for themselves. He wanted red, for England. They didn’t trust it. So he told them that if they lost anything by it, he would pay. He brought masters from Keemun to teach them.\n\nIt worked. By the third year he was buying across the border in five counties of Hubei as well. He called the house Taihehe. There was still no road, so he built one, hundreds of kilometres of stone slabs wide enough for a sedan chair and a horse to pass, and blew up the rocks in the river that wrecked the boats. A thousand mules carried his tea. He paid for a school, free ferries, rice in bad years and coffins for the poor.\n\nOnce the English buyers in Hankou tried to force his price down. He burned the whole shipment on the wharf.\n\nIn 1916 bandits came, three times. The last time there were five hundred of them. They burned the tea house and half the street and seized his whole family. Meanwhile India was selling more tea than China.\n\nIn 1917 he left the tea house in the care of his best pupil and got on a boat with his family. Several hundred people came down to the river. He never came back. When he died in Guangdong in 1929 the pupil sent a couplet for the funeral. He came with empty hands, it said, and he left with empty hands.",
+          "sourceIds": [
+            "shimen-taihehe-2020"
+          ]
+        },
+        {
+          "key": "song-of-the-sorters",
+          "label": "The town that sang",
+          "text": "The sorting room was the noisy part of Taihehe. Everyone was welcome, women, old people, children of six or seven. You picked stalks out of the tea, got a counter for each tray, and changed the counters for money the same evening. And they sang while they did it.\n\nLu thought the songs people sang in the fields were too rude. So he had new words written to the old tunes. He also brought fiddles and flutes from Guangdong, and an opera company, and rebuilt the stage by the temple. Some of those songs are still sung.",
+          "sourceIds": [
+            "shimen-taihehe-2020"
           ]
         }
       ]
@@ -15997,6 +20035,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "yingde-red",
+      "slug": "yingde-red",
+      "kind": "tea_type",
+      "label": "Yingde red",
+      "nativeName": "英德红茶",
+      "parentId": "red",
+      "madeIn": [
+        "guangdong"
+      ],
+      "leaf": "red",
+      "sourceIds": [
+        "chinanews-li-mingshan-2023",
+        "nanfang-yinghong-2013",
+        "paper-yinghong-jinhao",
+        "xinhua-yingde-red-2023"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yingde red is",
+          "text": "The first bushes were grown from Yunnan’s big-leaf seed, planted in the red earth of northern Guangdong. The best known plant today is Yinghong No. 9, picked out from those Yunnan bushes by the province’s tea institute.\n\nIt grows fast, and its buds are thick with down, which turns gold in the finished tea. The cup is deep red, full and sweet.",
+          "sourceIds": [
+            "paper-yinghong-jinhao",
+            "xinhua-yingde-red-2023"
+          ]
+        },
+        {
+          "key": "history",
+          "label": "A tea that people starting again made their own",
+          "text": "The seed came in 1956, and by 1959 there was red tea to send abroad. For thirty years most of it left the country as broken leaf, tea chopped small.\n\nLi Mingshan, a tea grower there now, was nine when he left Vietnam with his father in September 1978. More than ten thousand ethnic Chinese who had to leave Vietnam were settled on the Yingde tea farm around then. When Li finished school in 1987 he learned tea there, like his father. Four years later the state gave up its hold on buying and selling tea, and Yingde’s trade in broken leaf collapsed. No. 9 was growing in little more than the institute’s own plots. Around 2002 Li gave up and planted fruit.\n\nIn 2008 the city offered farmers No. 9 and free teaching. Many doubted it, because nobody had yet made it pay. Li rented four mu, about a quarter of a hectare, and the leaf sold as soon as it was picked. By 2023 every household in his village was growing tea.",
+          "sourceIds": [
+            "chinanews-li-mingshan-2023",
+            "nanfang-yinghong-2013",
+            "paper-yinghong-jinhao"
+          ]
+        }
+      ]
+    },
+    {
       "id": "yiwu-da-ye-zhong",
       "slug": "yiwu-da-ye-zhong",
       "kind": "cultivar",
@@ -16057,6 +20134,98 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "yixing-red",
+      "slug": "yixing-red",
+      "kind": "tea_type",
+      "label": "Yixing red",
+      "nativeName": "宜兴红茶",
+      "parentId": "red",
+      "leaf": "red-dark",
+      "sourceIds": [
+        "sohu-yixing-red-2020"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Yixing red is",
+          "text": "Yixing is the town the teapots come from, and it is an old tea district as well. In the Tang dynasty its tea went to the emperor. That was green. According to the county’s own records it was still mainly green in 1937, and changed to red after 1945.\n\nIt is made from small leaf, thin and black, with a soft, plain, sweet taste. Most of it never leaves. Yixing people drink it.",
+          "sourceIds": [
+            "sohu-yixing-red-2020"
+          ]
+        },
+        {
+          "key": "potter-story",
+          "label": "What the potters drink",
+          "text": "Buyers come to Dingshan, where the pots are made, and sit down at a table with a dozen pots on it. A pot for this tea, a pot for that. But look at what the potter is drinking. It is always the same, Yixing red.\n\nAsk why, and it isn’t about the tea at all. It’s best for the pot, they say. Drink it for a month and the clay has a glow. And besides, it tastes good.\n\nThey say the first to drink it were the kiln workers. Scholars liked their tea green, light and a little bitter. The kiln workers knew the pots better than anyone, and they took to red.",
+          "sourceIds": [
+            "sohu-yixing-red-2020"
+          ]
+        },
+        {
+          "key": "woodcutter-story",
+          "label": "The monk and the woodcutter",
+          "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
+          "sourceIds": [
+            "sohu-yixing-red-2020"
+          ]
+        },
+        {
+          "key": "two-yihongs",
+          "label": "Not the other Yihong",
+          "text": "Both names can be shortened to yi hong. The other one is from Hubei and Hunan, some eight hundred kilometres to the west. If a packet says only yi hong, it is nearly always that one.",
+          "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "yongchun-fo-shou",
+      "slug": "yongchun-fo-shou",
+      "kind": "tea_type",
+      "label": "Yongchun Fo Shou",
+      "nativeName": "永春佛手",
+      "parentId": "oolong",
+      "leaf": "oolong-rolled",
+      "sourceIds": [
+        "sina-tiger-alley-2009",
+        "sohu-yongchun-foshou-2017"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A leaf like a hand",
+          "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
+          "sourceIds": [
+            "sohu-yongchun-foshou-2017"
+          ]
+        },
+        {
+          "key": "temple-story",
+          "label": "The monks’ tea and the clan’s book",
+          "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
+          "sourceIds": [
+            "sohu-yongchun-foshou-2017"
+          ]
+        },
+        {
+          "key": "hongyi-story",
+          "label": "The monk who wrote its name",
+          "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
+          "sourceIds": [
+            "sohu-yongchun-foshou-2017"
+          ]
+        },
+        {
+          "key": "tiger-alley-story",
+          "label": "Tiger Alley",
+          "text": "Yongchun is a place people leave. Its people and their descendants abroad, in Hong Kong and in Taiwan come to 1.2 million, far more than live in the county, and most of them are in Southeast Asia.\n\nIn 1917, or 1919 by another account, a few of them who lived in Malaya started a tea company back home. Their land was at Huxiang, Tiger Alley, a crack between two rocks as narrow as a lane, where somebody once saw a tiger jump across. An old grower from Anxi gave them fifteen Fo Shou bushes to start with.\n\nThe tea went back out to Southeast Asia and became the taste of home. The gardens were let go in the 1980s and grew wild for twenty years. But old people overseas still ask for it by name, Tiger Alley Fo Shou.\n\nA tea seller from Yongchun with a shop in Kuala Lumpur tells of a customer who moved to Vietnam with his whole family. Once a year he got on a plane to Kuala Lumpur, bought a few pounds of Fo Shou and flew back.",
+          "sourceIds": [
+            "sina-tiger-alley-2009",
+            "sohu-yongchun-foshou-2017"
+          ]
+        }
+      ]
+    },
+    {
       "id": "yongde",
       "slug": "yongde",
       "kind": "tea_area",
@@ -16068,6 +20237,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "assamica-ancient-trees-plant-diversity-2024",
         "lincang-resequencing-frontiers-2022",
         "liu-2012-taliensis",
+        "sina-yongde-tasting",
+        "sohu-mangfei-name-2018",
+        "sohu-mangfei-village-2022",
         "wikipedia-zh-yongde-2026"
       ],
       "sections": [
@@ -16077,6 +20249,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Yongde is a county of Lincang, in western Yunnan. Its own Da Xue Shan, big snow mountain, is one of several in Lincang with that name, and one of the county's townships is called after it. Tea grows here both in old village gardens and in newer plantings. A tea that names the county alone has not said which village or slope it came from.",
           "sourceIds": [
             "wikipedia-zh-yongde-2026"
+          ]
+        },
+        {
+          "key": "three-friends-story",
+          "label": "Three friends sent away to die",
+          "text": "Mangfei is the best known tea of Yongde. It is thick and strong, bitter and drying at first, and then the sweetness comes back. The two characters of its name read as busy and lung.\n\nThey tell a story about that. Three friends from Mengban had no work, so they went to Burma and got jobs growing hemp. The air there was dry and full of dust. After some years all three were coughing, and they came home with tuberculosis.\n\nPeople were afraid of catching it. The three were sent to live by themselves at the foot of Dajian hill. They knew they did not have long, and that made them calm. They cleared some land and planted it, and now and then they brought back wild tea from behind the hill and boiled it.\n\nThey didn't die. They got stronger, noticed it, and drank more of the tea. In time all three were well, and the village that grew up there was called the place where tea cured the lungs.\n\nThat is the legend. The name itself is Dai, and it has been explained as a ridge between river valleys, or as a village that dammed a stream to bring water in.",
+          "sourceIds": [
+            "sina-yongde-tasting",
+            "sohu-mangfei-name-2018",
+            "sohu-mangfei-village-2022"
           ]
         },
         {
@@ -16100,6 +20282,72 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "For a 2022 study researchers read the genomes of 1,350 tea plants, most of them from the eight tea areas of Lincang and 187 from Yongde. They could sort Lincang tea into three groups, but those groups did not follow the county lines. Plants from the eight areas had crossed so much that the differences between one county and the next were too small to count. Tea sets seed mostly with pollen from another plant, and seed travels with people, so neighbouring gardens keep mixing. Yongde tea is better understood as a place and the hands that make it than as a separate breed of bush.",
           "sourceIds": [
             "lincang-resequencing-frontiers-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yu-lan-xiang",
+      "slug": "yu-lan-xiang",
+      "kind": "cultivar",
+      "label": "Yu Lan Xiang",
+      "nativeName": "玉兰香",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The magnolia scent",
+          "text": "Yu Lan Xiang is the magnolia scent of Phoenix Dancong, one of the ten the trade counts. The flower meant is the white magnolia grown around houses and temples in the south, which has a sweet, high scent. Nothing is added to the leaf. It is one of the smaller families, with only a few named bushes, and the one named most is Guan Mu Shi, called after the place on the mountain where its old tree stood.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "yuan-an-luyuan",
+      "slug": "yuan-an-luyuan",
+      "kind": "tea_type",
+      "label": "Luyuan Maojian",
+      "nativeName": "遠安鹿苑",
+      "parentId": "yellow",
+      "leaf": "yellow",
+      "sourceIds": [
+        "hubei-daily-luyuan-2025",
+        "netease-small-yellow-2023",
+        "sohu-ten-yellow-teas-2020",
+        "sohu-yichang-yuanan-2016",
+        "tea-society-yellow-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A ring with fish roe on it",
+          "text": "Each leaf dries into a little hook or ring. The shape is known as huanzi jiao, ring feet. The color is a dark green with gold in it, and the surface has tiny blisters like fish roe. It is picked as a bud with one or two leaves, heated in the pan, and left in a closed heap to yellow.\n\nIt smells of cooked chestnuts, and the taste is fresh and thick and turns sweet.",
+          "sourceIds": [
+            "netease-small-yellow-2023",
+            "tea-society-yellow-2021"
+          ]
+        },
+        {
+          "key": "deer-story",
+          "label": "The deer garden",
+          "text": "Luyuan means deer garden. In Yuan’an, in the west of Hubei, a stream runs down through red cliffs, and herds of deer used to live there. People say the place was never quiet for the sound of them.\n\nIn 1225 a temple was built by the stream and took the name, and the tea took its name from the temple. It was a good name for a temple anyway. The Buddha gave his first teaching in a deer park.",
+          "sourceIds": [
+            "hubei-daily-luyuan-2025",
+            "sohu-ten-yellow-teas-2020"
+          ]
+        },
+        {
+          "key": "sleep-story",
+          "label": "The army of sleep",
+          "text": "In 1883 a monk named Jintian came to the temple to teach. They gave him the tea, and he wrote a poem about it.\n\nIt is the spirit of the mountain and the juice of the rock, he says. One smell of it fills your whole face. It clears the heart and brightens the eyes. And when you sit down to meditate, it beats back the army of sleep.\n\nA monk would see the joke. Mara sent an army of demons to pull the Buddha off his seat. What most people have to fight is their own eyelids.",
+          "sourceIds": [
+            "sohu-yichang-yuanan-2016"
           ]
         }
       ]
@@ -16219,8 +20467,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         },
         {
           "key": "moonlight-white",
-          "label": "Moonlight White",
-          "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too. Two explanations are given for the name: the look of the leaf, dark on top and silver beneath, like the moon in a dark sky, and a story that it was picked or withered by moonlight.",
+          "label": "The tree behind Moonlight White",
+          "text": "Moonlight White, yue guang bai, is the best-known Yunnan white. Its home is Jinggu County in Pu’er City, and the Jinggu tea is made from the Jinggu Da Bai Cha variety, whose mother tree grows in Yangta village; other Yunnan makers use the name too.",
           "sourceIds": []
         },
         {
@@ -16267,7 +20515,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         {
           "key": "definition",
           "label": "What Yutakamidori is",
-          "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.",
+          "text": "Yutakamidori is an early Japanese green tea cultivar and the second most planted in the country, though with 6.0% of the tea ground it stands far behind Yabukita. Its stronghold is the warm south of Kyushu, Kagoshima above all, and Miyazaki, where its early buds can be put to use.\n\nThe name is rich, plentiful green. At first it was only Y-2, a number in a trial garden in Shizuoka. It was Kagoshima, in the far south, that gave it the name in 1966.",
           "sourceIds": [
             "global-tea-hut-2016-05-p33",
             "japan-breeding-review-2026"
@@ -16343,6 +20591,50 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "global-tea-hut-2016-05-p33",
             "global-tea-hut-2020-07-p13"
           ]
+        }
+      ]
+    },
+    {
+      "id": "zhangping-shui-xian",
+      "slug": "zhangping-shui-xian",
+      "kind": "tea_type",
+      "label": "Zhangping Shui Xian",
+      "nativeName": "漳平水仙",
+      "parentId": "oolong",
+      "leaf": "oolong",
+      "sourceIds": [
+        "fujian-daily-zhangping-2021"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "The oolong in a paper packet",
+          "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
+          "sourceIds": [
+            "fujian-daily-zhangping-2021"
+          ]
+        },
+        {
+          "key": "two-villages-story",
+          "label": "Two villages, one square",
+          "text": "In the last years of the Qing, Liu Yongfa brought Shui Xian plants home from northern Fujian to his village, Dahui. A man from the next village, Deng Guanjin, heard about them. He came over, bought some plants and learned how to make the tea. In time his was nearly as good as his teacher’s.\n\nThe tea was long, loose and bulky, and it took up damp on the road. So somebody began squeezing it into balls, and then pressing it in a mould.\n\nDahui says it was Liu. Zhongcun says it was Deng, and so does the museum in the city, which gives the year as 1934. Other accounts give other years, from 1914 to 1920.\n\nNobody disputes what Deng did next. He settled the size, six centimetres by six, and sold the packets to Zhangzhou, Chaozhou and Shantou, and some went on to Taiwan and South East Asia.",
+          "sourceIds": [
+            "fujian-daily-zhangping-2021"
+          ]
+        },
+        {
+          "key": "half-day-sun",
+          "label": "Half a day of sun",
+          "text": "Deng left a description of where the bush likes to live. He wanted a slope with sun for half the day and shade for the other half, trees around it to break the wind, cloud to keep the soil from drying, and loose earth that holds water without drowning the roots.\n\nOn a mountain above Zhongcun there are a few dozen old Shui Xian trees. The tallest is over seven metres.",
+          "sourceIds": [
+            "fujian-daily-zhangping-2021"
+          ]
+        },
+        {
+          "key": "common-impressions",
+          "label": "What people often notice",
+          "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
+          "sourceIds": []
         }
       ]
     },
@@ -16554,6 +20846,47 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "zhenghe-gongfu",
+      "slug": "zhenghe-gongfu",
+      "kind": "tea_type",
+      "label": "Zhenghe Gongfu",
+      "nativeName": "政和工夫",
+      "parentId": "red",
+      "madeIn": [
+        "zhenghe"
+      ],
+      "leaf": "red-dark",
+      "sourceIds": [
+        "fujian-yanhuang-jinping-2018"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "What Zhenghe Gongfu is",
+          "text": "The thick, heavy one among Fujian’s three gongfu reds. The leaf comes from the Da Bai bush that also makes Zhenghe’s white tea, and it brews a deep red, sweet and full.\n\nIt began smaller. By the usual account it was 1874 when a merchant named Zhao came over from Jiangxi and made red tea from the little mountain bushes of one village, Suiyingchang. In the 1890s Ye Zhixiang, a tea merchant of the village, tried the new Da Bai bush, and called what he got Zhenghe Gongfu.",
+          "sourceIds": [
+            "fujian-yanhuang-jinping-2018"
+          ]
+        },
+        {
+          "key": "water-story",
+          "label": "A bowl of plain water",
+          "text": "Suiyingchang was a silver mine before it was a tea village. They dug there for more than three hundred and fifty years, from the Song into the Ming, and the hill is still hollow.\n\nOne day in those years a silver merchant stopped at the Fan family’s house and asked for tea. They brought him a bowl of hot water. He thought that was mean, until he saw that the family were drinking hot water too. They had never heard of tea.\n\nAnd it was growing behind the village. He had seen it on his way in. He took them to the rocks at the foot of the hill, showed them which leaves to pick, and made some back at the house.\n\nNot long after, he left without a word and never came back. The bushes stood in cracks in the rock where nobody would have planted them. So people began to wonder who he had been. They called the hill the Immortal’s Rock, and the tea after it.",
+          "sourceIds": [
+            "fujian-yanhuang-jinping-2018"
+          ]
+        },
+        {
+          "key": "notice-story",
+          "label": "A warning, in English",
+          "text": "When a tea is worth copying, people copy it. In 1926 a tea house in the village, Wan Xian Chun, put out a notice for its customers overseas. It told them there was false Zhenghe tea about and how to know the real one. It was in English.\n\nThis was a village deep in the mountains, more than an hour on winding roads from the county town even now. Somebody there has kept a copy.",
+          "sourceIds": [
+            "fujian-yanhuang-jinping-2018"
+          ]
+        }
+      ]
+    },
+    {
       "id": "zhengyan-area-wuyi",
       "slug": "zhengyan-area-wuyi",
       "kind": "tea_area",
@@ -16691,13 +21024,23 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "nativeName": "中茶牌",
       "parentId": "shou",
       "classOf": "any",
-      "sourceIds": [],
+      "sourceIds": [
+        "xinhua-zhongcha-75-2024"
+      ],
       "sections": [
         {
           "key": "definition",
           "label": "What Zhong Cha Pai means on a cake",
           "text": "Zhong Cha Pai means “Zhong Cha brand”. It is the name pu’er drinkers give to tea sold under the mark of the China National Tea Corporation, and it appears on ripe cakes, bricks and loose tea alike. It is a brand, not a grade of leaf: it says nothing about how fine or coarse the tea is, and it is not one of the leaf sorts that ripe pu’er is graded by. The company and its mark are covered on the China National Tea Corporation page.",
           "sourceIds": []
+        },
+        {
+          "key": "one-character-story",
+          "label": "A company that changed one character",
+          "text": "The mark on the wrapper is a green tea in a ring of red. It is meant to be read as a picture: eight times the character zhong, for China, around the character cha, for tea, so the tea goes out in every direction.\n\nThe company behind it began in November 1949, when the new People's Republic was a few weeks old. Its first manager was Wu Juenong, whom many tea people still call the tea sage of modern times. It was approved as the China Tea Leaf Company. But it was going to run everything, from planting and buying to making and selling, and leaf seemed too small a word. In Chinese, leaf and trade are both pronounced ye. So one character on the sign was changed, and it opened as the China Tea Trade Company.\n\nThe mark came in 1951, the first tea trademark of the new country. In about ten years the tea sold abroad under it had earned 140 million US dollars.",
+          "sourceIds": [
+            "xinhua-zhongcha-75-2024"
+          ]
         },
         {
           "key": "era",
@@ -16716,6 +21059,37 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Look past the wrapper",
           "text": "Buyers who know the mark check more than the outer paper. The inner ticket and the insert, the recipe code where there is one, and whether the stated year fits that recipe all help to place a cake. Wrappers often leave out the year, and the leaf is hard to trace, so a seller’s record of where the cake has been matters. Zhong Cha is also among the most copied pu’er names, and an old date is easy to claim, so a very low price for a tea said to be old is a reason to ask more.",
           "sourceIds": []
+        }
+      ]
+    },
+    {
+      "id": "zhu-ye-dancong",
+      "slug": "zhu-ye-dancong",
+      "kind": "cultivar",
+      "label": "Zhu Ye Dancong",
+      "nativeName": "竹叶单丛",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [
+        "global-tea-hut-2022-06-p23",
+        "liu-2022-oolong-chloroplast"
+      ],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "A leaf like bamboo",
+          "text": "Zhu Ye, bamboo leaf, is a Dancong bush named for its long, narrow leaf. It is one of about twenty-five Phoenix strains a local scholar counts as named for how the leaf looks. By scent it is most often an orchid tea, and is then sold as Zhu Ye Zhi Lan Xiang. It has nothing to do with Zhu Ye Qing, the green tea of Sichuan, or with real bamboo leaf.",
+          "sourceIds": [
+            "global-tea-hut-2022-06-p23"
+          ]
+        },
+        {
+          "key": "dna-why",
+          "label": "What the mother line says",
+          "text": "In a 2022 study of 30 Dancong kinds, Zhu Ye paired most closely with Po Tou, the bush known for a night flower scent, and not with the orchid teas it is usually sold beside. The study read the chloroplast, whose DNA passes down from the seed parent alone. All the genomes were very alike, and the authors say that nuclear DNA is needed to settle how the bushes are related, so this is a hint about the mother's side only.",
+          "sourceIds": [
+            "liu-2022-oolong-chloroplast"
+          ]
         }
       ]
     },
@@ -16795,6 +21169,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "csan1-zijuan-scirep-2016",
         "global-tea-hut-2017-08-p15",
         "global-tea-hut-2017-08-p3",
+        "thepaper-tea-mountains-2022",
+        "thepaper-zijuan-ctss-2021",
         "zijuan-f1-2022",
         "zijuan-metabolites-2021"
       ],
@@ -16816,6 +21192,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
             "csan1-zijuan-scirep-2016",
             "global-tea-hut-2017-08-p15",
             "global-tea-hut-2017-08-p3"
+          ]
+        },
+        {
+          "key": "purple-tip-story",
+          "label": "First it was called Purple Tip",
+          "text": "The buds, leaves and stems of this plant are all purple. Even the seed pods have a purple tinge.\n\nThe first person to notice the colour was Zhou Pengju, a tea researcher. In 1954 he saw some bushes with purplish shoots among the old tea on Nannuo Mountain. In the same years he and the botanist Cai Xitao found the huge old tree on Nannuo that became famous as the king of tea trees.\n\nThe purple bushes had to wait. Later two of his colleagues, Wang Chaoji and Wang Ping, took up what he had told them. They went through a garden that had been grown from Nannuo tea, and there was one plant that was purple all the way through. They called it Zi Jian, Purple Tip. Only afterwards did it become Zi Juan, Purple Beauty.\n\nThe king of tea trees died in 1994. The purple plant has been raised from cuttings ever since, and now grows in most of China's tea regions.",
+          "sourceIds": [
+            "thepaper-tea-mountains-2022",
+            "thepaper-zijuan-ctss-2021"
           ]
         },
         {
@@ -16852,9 +21237,45 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": []
         }
       ]
+    },
+    {
+      "id": "zong-suo-xie",
+      "slug": "zong-suo-xie",
+      "kind": "cultivar",
+      "label": "Zong Suo Xie",
+      "nativeName": "棕蓑挟",
+      "growsIn": "phoenix-mountain",
+      "leaf": "oolong-dark",
+      "sourceIds": [],
+      "sections": [
+        {
+          "key": "definition",
+          "label": "Carried home under a rain cape",
+          "text": "Zong Suo Xie is an old named bush of Phoenix Mountain. A zong suo is the rain cape once worn by farmers, woven from palm fibre, and xie is to carry something under the arm. The story goes that a grower was caught in heavy rain with the leaf just picked, wrapped it in the cape, and hurried home; the tea turned out well and the tree kept the name. Most lists place it in the gardenia family, Huang Zhi Xiang, and some with orchid.",
+          "sourceIds": []
+        }
+      ]
     }
   ],
   "sources": [
+    {
+      "sourceId": "adinandra-nitida-2024",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Original research",
+      "title": "Comparative study on the antioxidant efficacy of Adinandra nitida extracts in inhibiting lipid oxidation in edible oils",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11402160/"
+    },
+    {
+      "sourceId": "aged-new-white-mice-2026",
+      "publisher": "Current Research in Food Science",
+      "publisherRoleLabel": "Original research",
+      "title": "Comparative effects of aged and newly produced white tea on glucose and lipid metabolism and the gut microbiota in mice",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13694942/"
+    },
     {
       "sourceId": "an-2022-ovate",
       "publisher": "Frontiers in Plant Science",
@@ -16901,6 +21322,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9933740/"
     },
     {
+      "sourceId": "anqing-evening-huangdacha-2023",
+      "publisher": "Anqing Evening News",
+      "publisherRoleLabel": "Memoir",
+      "title": "The big yellow tea I remember",
+      "author": "",
+      "publishedDate": "2023-08-08",
+      "url": "https://blog.sina.com.cn/s/blog_614100d10102z22m.html"
+    },
+    {
       "sourceId": "assamica-ancient-trees-plant-diversity-2024",
       "publisher": "Plant Diversity",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -16919,6 +21349,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453879/"
     },
     {
+      "sourceId": "awa-bancha-bacteria-2021",
+      "publisher": "Microbes and Environments",
+      "publisherRoleLabel": "Original research",
+      "title": "Diversity of Lactic Acid Bacteria Involved in the Fermentation of Awa-bancha",
+      "author": "Nishioka H and others",
+      "publishedDate": "2021",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8674441/"
+    },
+    {
       "sourceId": "baimudan-origin-2024",
       "publisher": "Current Research in Food Science",
       "publisherRoleLabel": "Original research",
@@ -16935,6 +21374,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Zhang and others",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13677303/"
+    },
+    {
+      "sourceId": "beijing-news-undated-cakes-2025",
+      "publisher": "The Beijing News",
+      "publisherRoleLabel": "Court report",
+      "title": "Pu’er cakes with no date: the court orders ten times the price",
+      "author": "Wu Mengzhen",
+      "publishedDate": "2025-05-12",
+      "url": "https://m.163.com/dy/article/JVCORVJV0512D3VJ.html"
     },
     {
       "sourceId": "benifuki-catechins-2019",
@@ -16991,6 +21439,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6586998/"
     },
     {
+      "sourceId": "business-weekly-red-oolong",
+      "publisher": "Business Weekly",
+      "publisherRoleLabel": "Producer feature",
+      "title": "A Luye maker and the first red oolong competition",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.businessweekly.com.tw/style/indep/1005709"
+    },
+    {
       "sourceId": "camellia-purine-alkaloids-foods-2022",
       "publisher": "Foods (MDPI)",
       "publisherRoleLabel": "Peer-reviewed study",
@@ -17016,6 +21473,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Yilin Cao, Ren Li and colleagues",
       "publishedDate": "2020",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7590688/"
+    },
+    {
+      "sourceId": "cao-tea-hairs-2020",
+      "publisher": "Biomolecules",
+      "publisherRoleLabel": "Original research",
+      "title": "Integrative Transcriptomic and Metabolic Analyses Provide Insights into the Role of Trichomes in Tea Plant",
+      "author": "Cao H and others",
+      "publishedDate": "2020",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7072466/"
     },
     {
       "sourceId": "cao-trichomes-2020",
@@ -17099,6 +21565,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9329367/"
     },
     {
+      "sourceId": "chenxiang-tieguanyin-2026",
+      "publisher": "npj Science of Food",
+      "publisherRoleLabel": "Original research",
+      "title": "Aroma differences and labeled vintage discrimination of commercial Chenxiang Tieguanyin from different production years",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://doi.org/10.1038/s41538-026-01025-w"
+    },
+    {
       "sourceId": "chestnut-tea-intercrop-2021",
       "publisher": "BMC Plant Biology",
       "publisherRoleLabel": "Original research",
@@ -17117,6 +21592,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.chinacoop.gov.cn/news.html?aid=1752516"
     },
     {
+      "sourceId": "china-news-four-churns-2025",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News feature",
+      "title": "The four butter tea churns of Mima Dunzhu’s family",
+      "author": "Gongsang Wangmu, Suolang Nima",
+      "publishedDate": "2025-03-29",
+      "url": "https://m.163.com/dy/article/JRTHVPM4055040N3.html"
+    },
+    {
+      "sourceId": "china-news-li-xingchang-2010",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "The keeper of tribute pu’er tells how it was made",
+      "author": "",
+      "publishedDate": "2010-10-23",
+      "url": "https://www.chinanews.com.cn/cul/2010/10-23/2607783.shtml"
+    },
+    {
+      "sourceId": "china-news-puer-2010",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "Pu’er three years after the crash",
+      "author": "",
+      "publishedDate": "2010-04-02",
+      "url": "https://www.chinanews.com.cn/cj/news/2010/04-02/2204657.shtml"
+    },
+    {
+      "sourceId": "china-news-tuocha-france-2021",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "Yunnan tuo cha’s 45 years in France",
+      "author": "",
+      "publishedDate": "2021-12-29",
+      "url": "https://www.chinanews.com.cn/cj/shipin/cns/2021/12-29/news911640.shtml"
+    },
+    {
+      "sourceId": "china-newsweek-bingdao-2021",
+      "publisher": "China Newsweek",
+      "publisherRoleLabel": "News report",
+      "title": "Trouble in Bingdao",
+      "author": "",
+      "publishedDate": "2021-05-13",
+      "url": "https://www.chinanews.com.cn/cj/2021/05-13/9476134.shtml"
+    },
+    {
+      "sourceId": "china-securities-puer-2007",
+      "publisher": "China Securities Journal, on China News",
+      "publisherRoleLabel": "News report",
+      "title": "The pu’er price crash",
+      "author": "",
+      "publishedDate": "2007-11-15",
+      "url": "https://www.chinanews.com.cn/cj/xfsh/news/2007/11-15/1077932.shtml"
+    },
+    {
       "sourceId": "china-tea-catalogue-y562",
       "publisher": "China Tea (COFCO)",
       "publisherRoleLabel": "Tea producer",
@@ -17124,6 +21653,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://productandservice.cofco.com/upload/1/zl/platform/1993169302277591040.pdf"
+    },
+    {
+      "sourceId": "chinanews-fu-brick-2014",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "Fu brick, the first dark tea of the Silk Road",
+      "author": "",
+      "publishedDate": "2014-11-28",
+      "url": "https://www.chinanews.com.cn/cul/2014/11-28/6824443.shtml"
+    },
+    {
+      "sourceId": "chinanews-li-mingshan-2023",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "A tea grower who came home to Yingde",
+      "author": "",
+      "publishedDate": "2023-02-28",
+      "url": "https://www.chinanews.com.cn/cj/2023/02-28/9962218.shtml"
     },
     {
       "sourceId": "cho-2007",
@@ -17252,6 +21799,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12073577/"
     },
     {
+      "sourceId": "dao-zhengyan-zhwiki",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Dao Zhengyan (Chinese Wikipedia)",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%88%80%E6%AD%A3%E5%BD%A6"
+    },
+    {
       "sourceId": "dayecha-zhwiki",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -17331,6 +21887,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Xia WW and others",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13091367/"
+    },
+    {
+      "sourceId": "economic-daily-sanjiang-2020",
+      "publisher": "Economic Daily, on The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "Tea and rice in Sanjiang",
+      "author": "Tong Zheng, Zhou Xiaojun",
+      "publishedDate": "2020-07-24",
+      "url": "https://m.thepaper.cn/newsDetail_forward_8420382"
     },
     {
       "sourceId": "enwiki-ailao-mountains-2026",
@@ -17468,6 +22033,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://europepmc.org/article/MED/30319839"
     },
     {
+      "sourceId": "fujian-daily-qilan-2025",
+      "publisher": "Fujian Daily",
+      "publisherRoleLabel": "News feature",
+      "title": "A green leaf that made a place well off",
+      "author": "Xiao Zhenping, Ye Shuxia",
+      "publishedDate": "2025-04-24",
+      "url": "https://www.fjdaily.com/app/content/2025-04/24/content_3248989.html"
+    },
+    {
+      "sourceId": "fujian-daily-tanyang-2023",
+      "publisher": "Tea Ceremony magazine, in Fujian Daily",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tanyang Gongfu, a tea that takes work",
+      "author": "",
+      "publishedDate": "2023-01-17",
+      "url": "https://www.fjdaily.com/app/content/2023-01/17/content_1742415.html"
+    },
+    {
+      "sourceId": "fujian-daily-zhangping-2021",
+      "publisher": "Fujian Daily",
+      "publisherRoleLabel": "History feature",
+      "title": "A small tea with a large future: Zhangping Shui Xian",
+      "author": "",
+      "publishedDate": "2021-03-12",
+      "url": "https://www.fjdaily.com/app/content/2021-03/12/content_963234.html"
+    },
+    {
       "sourceId": "fujian-white-cultivars-2026",
       "publisher": "Foods (PMC)",
       "publisherRoleLabel": "Original research",
@@ -17475,6 +22067,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12896726/"
+    },
+    {
+      "sourceId": "fujian-yanhuang-jinping-2018",
+      "publisher": "Fujian Yanhuang magazine",
+      "publisherRoleLabel": "Travel essay",
+      "title": "Asking about tea in Jinping",
+      "author": "He Shaochuan",
+      "publishedDate": "2018-06-07",
+      "url": "https://fjsyhzh.com/zh/zjbm/352.html"
+    },
+    {
+      "sourceId": "fujian-yanhuang-qilan-2020",
+      "publisher": "Fujian Yanhuang magazine",
+      "publisherRoleLabel": "Essay",
+      "title": "Three years in the village, half a life with Bai Ya Qi Lan",
+      "author": "Zheng Qing",
+      "publishedDate": "2020-04-17",
+      "url": "https://fjsyhzh.com/zh/szyj/4718.html"
     },
     {
       "sourceId": "gao-2008-taliensis",
@@ -17519,6 +22129,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "title": "Tea of the Month: 2011 Summer Bai Hao Oolong, Beipu Taiwan",
       "author": "",
       "publishedDate": "2012-06",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2012-11-p02",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tea of the Month: 2012 Spring Puerh, Phongsali, Laos",
+      "author": "",
+      "publishedDate": "2012-11",
       "url": "https://globalteahut.org"
     },
     {
@@ -17621,6 +22240,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2015-01-p09",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Master Lü Li Zhen",
+      "author": "Wu De",
+      "publishedDate": "2015-01",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2015-01-p19",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -17684,10 +22312,28 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2015-10-p03",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Tea of the Month: Cloud-hidden Shou Puerh, Ban Payase, Phongsali, Laos",
+      "author": "",
+      "publishedDate": "2015-10",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2015-12-p11",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
       "title": "Golden Flowers",
+      "author": "",
+      "publishedDate": "2015-12",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2015-12-p25",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "In Search of Liu Bao; Nostalgia in Malaysia",
       "author": "",
       "publishedDate": "2015-12",
       "url": "https://globalteahut.org"
@@ -17711,6 +22357,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2016-04-p03",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Moonlight White, White Tea, Daqing, Jinggu",
+      "author": "",
+      "publishedDate": "2016-04",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-05-p27",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Varietals of Korean Green Tea",
+      "author": "Brother Anthony of Taizé",
+      "publishedDate": "2016-05",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2016-05-p33",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
@@ -17726,6 +22390,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "title": "Matcha: The Gossamer Tea Powder of Japan",
       "author": "Mary Lou Heiss",
       "publishedDate": "2016-05",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-07-p23",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "A Hani Tea Ceremony",
+      "author": "",
+      "publishedDate": "2016-07",
       "url": "https://globalteahut.org"
     },
     {
@@ -17779,6 +22452,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "publisherRoleLabel": "Specialist editorial",
       "title": "Modern Liu Bao Tea",
       "author": "Wuzhou City Agricultural Bureau",
+      "publishedDate": "2016-12",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2016-12-p29",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "In Search of Liu Bao",
+      "author": "Su Yangchun",
       "publishedDate": "2016-12",
       "url": "https://globalteahut.org"
     },
@@ -17923,6 +22605,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "publisherRoleLabel": "Specialist editorial",
       "title": "Perspectives on Aging Puerh",
       "author": "Huang Haoran",
+      "publishedDate": "2017-05",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2017-05-p45",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Puerh Storage in Malaysia",
+      "author": "Qiu Jinquan",
       "publishedDate": "2017-05",
       "url": "https://globalteahut.org"
     },
@@ -18251,11 +22942,29 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://globalteahut.org"
     },
     {
+      "sourceId": "global-tea-hut-2019-03-p17",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Lao Banzhang: The Prince of Yunnan",
+      "author": "Luo Yingyin",
+      "publishedDate": "2019-03",
+      "url": "https://globalteahut.org"
+    },
+    {
       "sourceId": "global-tea-hut-2019-04-p33",
       "publisher": "Global Tea Hut",
       "publisherRoleLabel": "Specialist editorial",
       "title": "The Story of Anhua and Qian Liang Tea",
       "author": "Zeng Zhi Xian",
+      "publishedDate": "2019-04",
+      "url": "https://globalteahut.org"
+    },
+    {
+      "sourceId": "global-tea-hut-2019-04-p39",
+      "publisher": "Global Tea Hut",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Qian Liang Tea in Taiwan",
+      "author": "He Jian",
       "publishedDate": "2019-04",
       "url": "https://globalteahut.org"
     },
@@ -18674,6 +23383,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11192980/"
     },
     {
+      "sourceId": "guilin-daily-tea-2022",
+      "publisher": "Guilin Daily, on Sina",
+      "publisherRoleLabel": "News feature",
+      "title": "The teas Guilin was once famous for",
+      "author": "",
+      "publishedDate": "2022-06-17",
+      "url": "https://k.sina.cn/article_7517400647_1c0126e4705903lu6g.html"
+    },
+    {
       "sourceId": "guo-tieguanyin-benshan-2019",
       "publisher": "BMC Genomics",
       "publisherRoleLabel": "Original research",
@@ -18827,6 +23545,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/f5ee052d875048fa8ef8c7872d8647ee"
     },
     {
+      "sourceId": "hubei-daily-luyuan-2025",
+      "publisher": "Hubei Daily",
+      "publisherRoleLabel": "News report",
+      "title": "Luyuan village in Yuan’an",
+      "author": "Jia Jinghua, Wang Yan, Fu Weiwei",
+      "publishedDate": "2025-06-24",
+      "url": "https://www.163.com/dy/article/K2RKOTPQ0534B3RV.html"
+    },
+    {
       "sourceId": "hung-taiwan-native-teas-2026",
       "publisher": "PubMed Central",
       "publisherRoleLabel": "Original research",
@@ -18836,6 +23563,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12787839/"
     },
     {
+      "sourceId": "huzhou-mogan-shen-2022",
+      "publisher": "Huzhou news pictures, on The Paper",
+      "publisherRoleLabel": "News feature",
+      "title": "Shen Yunhe of Mogan and the yellow bud over the fire",
+      "author": "Wu Jianxun",
+      "publishedDate": "2022-04-26",
+      "url": "https://www.thepaper.cn/newsDetail_forward_17791118"
+    },
+    {
+      "sourceId": "ifeng-guangdong-puer-2015",
+      "publisher": "Phoenix News",
+      "publisherRoleLabel": "News report",
+      "title": "The forgotten past of Guangdong pu’er",
+      "author": "",
+      "publishedDate": "2015-07-01",
+      "url": "https://news.ifeng.com/c/7fqFf7ACqLz"
+    },
+    {
+      "sourceId": "ihchina-enshi-yulu",
+      "publisher": "China Intangible Cultural Heritage",
+      "publisherRoleLabel": "National list of living heritage",
+      "title": "The making of Enshi Yulu",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.ihchina.cn/project_details/14616.html"
+    },
+    {
+      "sourceId": "insect-tea-hawk-tea-2026",
+      "publisher": "Insects",
+      "publisherRoleLabel": "Original research",
+      "title": "Effects of differently processed hawk tea on Aglossa dimidiata larval growth and insect tea composition and antioxidant activity",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://doi.org/10.3390/insects17111156"
+    },
+    {
       "sourceId": "japan-breeding-review-2026",
       "publisher": "Breeding Science",
       "publisherRoleLabel": "Original research",
@@ -18843,6 +23606,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Yoshiki Ishiguro et al.",
       "publishedDate": "2026-03",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13437166/"
+    },
+    {
+      "sourceId": "japan-dark-tea-bacteria-2026",
+      "publisher": "Bioscience of Microbiota, Food and Health",
+      "publisherRoleLabel": "Original research",
+      "title": "Effect of tea catechins and lactic acid on Lactiplantibacillus species isolated from Japanese post-fermented teas",
+      "author": "Horie M and others",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13322773/"
     },
     {
       "sourceId": "japan-green-tea-compounds-2026",
@@ -18915,6 +23687,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Lele Jiang et al.",
       "publishedDate": "2024",
       "url": "https://www.mdpi.com/2223-7747/13/1/100"
+    },
+    {
+      "sourceId": "jianshu-88-green",
+      "publisher": "Jianshu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The 88 Green among pu’er teas",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.jianshu.com/p/039920f9df2f"
+    },
+    {
+      "sourceId": "jianshu-se-zhong-2020",
+      "publisher": "Shao Xiaoxing, on Jianshu",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "Se Zhong of southern Fujian",
+      "author": "",
+      "publishedDate": "2020-09-13",
+      "url": "https://www.jianshu.com/p/8f376ebf6bc9"
+    },
+    {
+      "sourceId": "jiemian-lincang-2017",
+      "publisher": "Jiemian News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Lincang beyond Bingdao and Xigui",
+      "author": "",
+      "publishedDate": "2017-04-21",
+      "url": "https://www.jiemian.com/article/1263239.html"
+    },
+    {
+      "sourceId": "jiemian-lincang-tea",
+      "publisher": "Jiemian",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The tea country of Lincang",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.jiemian.com/article/1880121.html"
+    },
+    {
+      "sourceId": "jiemian-liubao-labels-2017",
+      "publisher": "Jiemian News",
+      "publisherRoleLabel": "Trade feature",
+      "title": "The famous Liu Bao teas and their codes",
+      "author": "",
+      "publishedDate": "2017-09-02",
+      "url": "https://www.jiemian.com/article/1594587.html"
+    },
+    {
+      "sourceId": "jiemian-tea-heads-2017",
+      "publisher": "Jiemian News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What tea heads really are",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.jiemian.com/article/1803139.html"
     },
     {
       "sourceId": "jingdong-market-plants-2025",
@@ -18996,6 +23822,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Kuo et al.",
       "publishedDate": "2011",
       "url": "https://europepmc.org/article/MED/20945506"
+    },
+    {
+      "sourceId": "laibin-daily-bainiu-2020",
+      "publisher": "Laibin Daily, on The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "The mystery of Bainiu tea",
+      "author": "Wu Qingwen, Chen Qianli",
+      "publishedDate": "2020-06-13",
+      "url": "https://m.thepaper.cn/newsDetail_forward_7823926"
     },
     {
       "sourceId": "lapsang-enwiki",
@@ -19169,6 +24004,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.mdpi.com/2311-7524/12/8/939"
     },
     {
+      "sourceId": "lin-jintuan-gong-mei",
+      "publisher": "China Tea Industry, on Sohu",
+      "publisherRoleLabel": "Local history study",
+      "title": "On Gong Mei white tea",
+      "author": "Lin Jintuan",
+      "publishedDate": "2026-03-31",
+      "url": "https://m.sohu.com/a/1003398381_123884"
+    },
+    {
       "sourceId": "lin-meizhan-2022",
       "publisher": "Science and Technology of Food Industry",
       "publisherRoleLabel": "Original research",
@@ -19194,6 +24038,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Yahui Lei et al.",
       "publishedDate": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9520660/"
+    },
+    {
+      "sourceId": "liquor-bomb-pulse-2016",
+      "publisher": "Scientific Reports",
+      "publisherRoleLabel": "Original research",
+      "title": "Authentication of Chinese vintage liquors using bomb-pulse 14C",
+      "author": "",
+      "publishedDate": "2016",
+      "url": "https://doi.org/10.1038/srep38381"
     },
     {
       "sourceId": "liu-2012-taliensis",
@@ -19257,6 +24110,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Liu Zhi-Wei and colleagues",
       "publishedDate": "2017",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
+    },
+    {
+      "sourceId": "liubao-insect-tea-2024",
+      "publisher": "Food Chemistry",
+      "publisherRoleLabel": "Original research",
+      "title": "Liubao insect tea polyphenols ameliorate DSS-induced experimental colitis by protecting intestinal barrier and regulating intestinal microbiota",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://doi.org/10.1016/j.foodchem.2024.142156"
+    },
+    {
+      "sourceId": "liupao-aging-2026",
+      "publisher": "Foods",
+      "publisherRoleLabel": "Peer reviewed study",
+      "title": "Sensory and Metabolomic Analysis Reveal the Quality Evolution of Liupao Tea During Long-Term Aging",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://www.mdpi.com/2304-8158/15/11/1851"
     },
     {
       "sourceId": "liupao-piling-du-2022",
@@ -19358,6 +24229,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.ipucha.com/mingjia/mingjialuncha/14633.html"
     },
     {
+      "sourceId": "ma-zhefeng-tea-kings-2017",
+      "publisher": "Sina",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What the death of the tea king trees tells us",
+      "author": "Ma Zhefeng",
+      "publishedDate": "2017-08-26",
+      "url": "https://k.sina.cn/article_2123370462_7e900fde0010032eq.html"
+    },
+    {
+      "sourceId": "ma-zhefeng-yibang-2022",
+      "publisher": "Sina",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Notes from Yibang tea mountain",
+      "author": "Ma Zhefeng",
+      "publishedDate": "2022-04-02",
+      "url": "https://k.sina.cn/article_2123370462_7e900fde00101h68t.html"
+    },
+    {
       "sourceId": "marshaln-young-puer-2013",
       "publisher": "A Tea Addict's Journal",
       "publisherRoleLabel": "Community",
@@ -19457,6 +24346,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/56341c04ca48462bbfe85933376dfcaa"
     },
     {
+      "sourceId": "mindu-overseas-tea-2026",
+      "publisher": "Mindu Online",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Tea for the Chinese overseas",
+      "author": "Jin Se",
+      "publishedDate": "2026-03-19",
+      "url": "https://www.minduonline.net.cn/?p=24711"
+    },
+    {
       "sourceId": "minnan-varieties-2026",
       "publisher": "Beverage Plant Research",
       "publisherRoleLabel": "Original research",
@@ -19464,6 +24362,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Han Xie and others",
       "publishedDate": "2026",
       "url": "https://doaj.org/article/0156039430744bbc800697e40a96dc66"
+    },
+    {
+      "sourceId": "moa-red-oolong-2012",
+      "publisher": "Taiwan Ministry of Agriculture",
+      "publisherRoleLabel": "Government tea station",
+      "title": "Red oolong, a new Taiwan tea",
+      "author": "",
+      "publishedDate": "2012-01-17",
+      "url": "https://www.moa.gov.tw/ws.php?id=2444926"
+    },
+    {
+      "sourceId": "moa-suan-gan-cha-2014",
+      "publisher": "Ministry of Agriculture, Taiwan",
+      "publisherRoleLabel": "Government knowledge site",
+      "title": "Taiwan’s only pressed tea, Hakka suan gan cha",
+      "author": "Wu Deliang",
+      "publishedDate": "2014-07-15",
+      "url": "https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=variety&id=54073"
     },
     {
       "sourceId": "mofcom-menghai-dayi-history",
@@ -19491,6 +24407,249 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Joshua Morimoto and others",
       "publishedDate": "2019-10",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6832143/"
+    },
+    {
+      "sourceId": "myanmar-tea-shops-2024",
+      "publisher": "Societies",
+      "publisherRoleLabel": "Research paper",
+      "title": "Tea shops in Myanmar",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://www.mdpi.com/2075-4698/14/8/154"
+    },
+    {
+      "sourceId": "nanfang-yinghong-2013",
+      "publisher": "Southern Daily, carried by China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "The overseas Chinese of Yinghong town",
+      "author": "",
+      "publishedDate": "2013-04-17",
+      "url": "https://www.chinanews.com.cn/qxcz/2013/04-17/4738129.shtml"
+    },
+    {
+      "sourceId": "national-geographic-china-anhua-2015",
+      "publisher": "National Geographic China",
+      "publisherRoleLabel": "Reported feature",
+      "title": "Anhua, the taste of time",
+      "author": "Chen Ruoyun",
+      "publishedDate": "2015-09-25",
+      "url": "https://blog.sina.com.cn/s/blog_485b612b0102vpij.html"
+    },
+    {
+      "sourceId": "national-humanity-history-yangloudong-2023",
+      "publisher": "National Humanity History, on The Paper",
+      "publisherRoleLabel": "Magazine history",
+      "title": "St Petersburg, ten thousand li away, once drank the tea of Chibi",
+      "author": "Guo Yemin",
+      "publishedDate": "2023-10-13",
+      "url": "https://m.thepaper.cn/newsDetail_forward_24907778"
+    },
+    {
+      "sourceId": "ncmb-guifei",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "Dong Ding Guifei, a special tea of Lugu",
+      "author": "Lin Jinchi",
+      "publishedDate": "2003",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=481695"
+    },
+    {
+      "sourceId": "ncmb-muzha-1997",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Tea research station handbook",
+      "title": "Muzha Tie Guan Yin of Taipei",
+      "author": "Tea Research and Extension Station; Li Yunxin",
+      "publishedDate": "1997",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=603112"
+    },
+    {
+      "sourceId": "ncmb-muzha-zhengcong",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "True bush Tie Guan Yin of Muzha",
+      "author": "Zhang Xinrou",
+      "publishedDate": "2020",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=500749"
+    },
+    {
+      "sourceId": "ncmb-shizhuo",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "The Shizhuo tea district of Zhuqi",
+      "author": "Li Yunxin",
+      "publishedDate": "2020",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=569402"
+    },
+    {
+      "sourceId": "ncmb-zhulu-1997",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Tea research station handbook",
+      "title": "Alishan Zhulu tea of Chiayi County, named by vice president Xie Dongmin",
+      "author": "Tea Research and Extension Station; Li Yunxin",
+      "publishedDate": "1997",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Object&id=569329"
+    },
+    {
+      "sourceId": "ncmb-zhulu-name",
+      "publisher": "National Cultural Memory Bank, Taiwan",
+      "publisherRoleLabel": "Museum record",
+      "title": "Alishan Zhulu tea and where its name comes from",
+      "author": "Liu Yijie, after the Chiayi County gazetteer",
+      "publishedDate": "2015",
+      "url": "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Event&id=573583"
+    },
+    {
+      "sourceId": "netease-88-green-2024",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The legend of the 88 Green cake",
+      "author": "",
+      "publishedDate": "2024-02-06",
+      "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
+    },
+    {
+      "sourceId": "netease-anxi-four-2024",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "The four great Se Zhong of Anxi",
+      "author": "",
+      "publishedDate": "2024-08-23",
+      "url": "https://m.163.com/dy/article/JA8VETJ60518HKK2.html"
+    },
+    {
+      "sourceId": "netease-fu-brick-2025",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Fu brick, Jingyang or Anhua?",
+      "author": "",
+      "publishedDate": "2025-07-16",
+      "url": "https://www.163.com/dy/article/K4K8ROQ10514CN0M.html"
+    },
+    {
+      "sourceId": "netease-fuding-white-2022",
+      "publisher": "Guo’ang, on NetEase",
+      "publisherRoleLabel": "Tea company article",
+      "title": "Is Fuding white tea a medicine?",
+      "author": "",
+      "publishedDate": "2022-06-08",
+      "url": "https://c.m.163.com/news/a/H9AVNURU0538URPZ.html"
+    },
+    {
+      "sourceId": "netease-keemun-origins",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The past and present of Keemun",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.163.com/dy/article/FV3DP03L0532B0PR.html"
+    },
+    {
+      "sourceId": "netease-lincang-journey-2022",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "A tea journey through Lincang, 2022",
+      "author": "",
+      "publishedDate": "2022",
+      "url": "https://www.163.com/dy/article/H59HBCV005428KWP.html"
+    },
+    {
+      "sourceId": "netease-manzhuan-2021",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Manzhuan, the undervalued mountain",
+      "author": "",
+      "publishedDate": "2021-09-24",
+      "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
+    },
+    {
+      "sourceId": "netease-mogan-2024",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What kind of tea is Mogan Huangya?",
+      "author": "",
+      "publishedDate": "2024-06-19",
+      "url": "https://www.163.com/dy/article/J51KFKAP0518HKK2.html"
+    },
+    {
+      "sourceId": "netease-ninghong-2026",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "The legends of Ninghong tea",
+      "author": "",
+      "publishedDate": "2026-05-08",
+      "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
+    },
+    {
+      "sourceId": "netease-old-rock-tea-2025",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is aged rock tea, and what is good about it?",
+      "author": "",
+      "publishedDate": "2025-10-10",
+      "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
+    },
+    {
+      "sourceId": "netease-pingyang-2022",
+      "publisher": "Mingbian, on NetEase",
+      "publisherRoleLabel": "News feature",
+      "title": "Pingyang Huang Tang: an old craft made new",
+      "author": "",
+      "publishedDate": "2022-05-30",
+      "url": "https://m.163.com/dy/article/H8KPO64N05149VHU.html"
+    },
+    {
+      "sourceId": "netease-small-yellow-2023",
+      "publisher": "A tea writer on NetEase",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Small leaf yellow teas: Luyuan and Haimagong",
+      "author": "",
+      "publishedDate": "2023-07-16",
+      "url": "https://m.163.com/dy/article/I9NQCUKG0556337U.html"
+    },
+    {
+      "sourceId": "netease-storage-cities-2024",
+      "publisher": "Shenzhou Tea, on NetEase",
+      "publisherRoleLabel": "Trade feature",
+      "title": "Guangdong, Kunming, Malaysia and Hong Kong as places to store tea",
+      "author": "",
+      "publishedDate": "2024-09-10",
+      "url": "https://www.163.com/dy/article/JBNBTC0K0518HKK2.html"
+    },
+    {
+      "sourceId": "netease-tanyang-legends-2024",
+      "publisher": "Shenzhou Chayun, on NetEase",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is Tanyang Gongfu?",
+      "author": "",
+      "publishedDate": "2024-06-20",
+      "url": "https://www.163.com/dy/article/J54PM0150518HKK2.html"
+    },
+    {
+      "sourceId": "netease-xishan-letters-2025",
+      "publisher": "Xunzhoufu, on NetEase",
+      "publisherRoleLabel": "Local history feature",
+      "title": "Guiping Xishan: the tea sent to Beijing and the letters that came back",
+      "author": "",
+      "publishedDate": "2025-02-14",
+      "url": "https://www.163.com/dy/article/JOD0VDNU0543HBSA.html"
+    },
+    {
+      "sourceId": "netease-xishan-nuns-2025",
+      "publisher": "Xunzhoufu, on NetEase",
+      "publisherRoleLabel": "Local history feature",
+      "title": "Guiping Xishan: the nuns who changed how a convent lived",
+      "author": "",
+      "publishedDate": "2025-08-14",
+      "url": "https://www.163.com/dy/article/K6V1TMC80543HBSA.html"
+    },
+    {
+      "sourceId": "ningde-tanyang-2022",
+      "publisher": "Ningde Radio and Television, on Sohu",
+      "publisherRoleLabel": "Local history feature",
+      "title": "Tanyang and the weight of its history",
+      "author": "Lin Haoyun, Qiu Shutian",
+      "publishedDate": "2022-06-28",
+      "url": "https://www.sohu.com/a/561801060_121087783"
     },
     {
       "sourceId": "niu-three-black-teas-2022",
@@ -19583,6 +24742,105 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/b6ba520b6db74b5da07494371c9f0a24"
     },
     {
+      "sourceId": "paper-bai-juyi-lushan",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "History feature",
+      "title": "Three dreams of you last night: Bai Juyi and Yuan Zhen",
+      "author": "",
+      "publishedDate": "2021-01-05",
+      "url": "https://www.thepaper.cn/newsDetail_forward_10595716"
+    },
+    {
+      "sourceId": "paper-dian-hong-war-2020",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "History feature",
+      "title": "Dian Hong, then and now, and its wartime story",
+      "author": "",
+      "publishedDate": "2020-12-22",
+      "url": "https://www.thepaper.cn/newsDetail_forward_10500451"
+    },
+    {
+      "sourceId": "paper-lushan-clouds-2024",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Weather service article",
+      "title": "Lushan, China’s capital of cloud",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://m.thepaper.cn/newsDetail_forward_27211430"
+    },
+    {
+      "sourceId": "paper-tongmu-park-2019",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "Between the national park and the tea gardens of Wuyi",
+      "author": "",
+      "publishedDate": "2019-09-23",
+      "url": "https://www.thepaper.cn/newsDetail_forward_4479417"
+    },
+    {
+      "sourceId": "paper-yinghong-jinhao",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Tea institute article",
+      "title": "From golden down to golden fur: the story of Yinghong No. 9",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://www.thepaper.cn/newsDetail_forward_22773700"
+    },
+    {
+      "sourceId": "peoples-daily-an-cha-2019",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "History feature",
+      "title": "An Cha, the fragrance picked up again",
+      "author": "Si Xiong",
+      "publishedDate": "2019-06-22",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2019-06/22/content_1932071.htm"
+    },
+    {
+      "sourceId": "peoples-daily-buyang-2019",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Travel feature",
+      "title": "Buyang, a Dong village that smells of tea",
+      "author": "Wu Lianxun",
+      "publishedDate": "2019-11-15",
+      "url": "https://paper.people.com.cn/rmrbhwb/html/2019-11/15/content_1956041.htm"
+    },
+    {
+      "sourceId": "peoples-daily-enshi-2023",
+      "publisher": "People’s Daily",
+      "publisherRoleLabel": "News report",
+      "title": "One green leaf, and the livelihoods it carries",
+      "author": "",
+      "publishedDate": "2023-07-07",
+      "url": "https://paper.people.com.cn/rmrb/html/2023-07/07/nw.D110000renmrb_20230707_1-13.htm"
+    },
+    {
+      "sourceId": "peoples-daily-lushan-2023",
+      "publisher": "People’s Daily Overseas Edition",
+      "publisherRoleLabel": "Travel feature",
+      "title": "Asking after tea on Lushan",
+      "author": "",
+      "publishedDate": "2023-06-08",
+      "url": "https://paper.people.com.cn/hwbwap/html/2023-06/08/content_25994215.htm"
+    },
+    {
+      "sourceId": "peoples-daily-yibang-steles-2022",
+      "publisher": "People's Daily Overseas Edition",
+      "publisherRoleLabel": "News report",
+      "title": "To Yibang in search of the pu’er tea steles",
+      "author": "",
+      "publishedDate": "2022-02-24",
+      "url": "https://paper.people.com.cn/hwbwap/html/2022-02/24/content_25904791.htm"
+    },
+    {
+      "sourceId": "peoples-digest-fei-xiaotong-2012",
+      "publisher": "People’s Digest",
+      "publisherRoleLabel": "Extract from a family memoir",
+      "title": "Fei Xiaotong: love buried deep in the Great Yao Mountains",
+      "author": "Fei Wan",
+      "publishedDate": "2012-07-01",
+      "url": "https://paper.people.com.cn/rmwz/html/2012-07/01/content_1101517.htm"
+    },
+    {
       "sourceId": "phoenix-mountain-wiki",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -19617,6 +24875,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021-10",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8625003/"
+    },
+    {
+      "sourceId": "pts-dayuling-2015",
+      "publisher": "Public Television Service, Taiwan",
+      "publisherRoleLabel": "News report",
+      "title": "Songlu tea garden is on state land, and the forestry office cuts down the tea",
+      "author": "Huang Qianrong, Peng Huanqun",
+      "publishedDate": "2015-11-08",
+      "url": "https://news.pts.org.tw/article/310065"
+    },
+    {
+      "sourceId": "pts-red-oolong-2021",
+      "publisher": "Taiwan Public Television",
+      "publisherRoleLabel": "News report",
+      "title": "A patent claim worries the tea farmers of Luye",
+      "author": "",
+      "publishedDate": "2021-05-04",
+      "url": "https://news.pts.org.tw/article/524522"
     },
     {
       "sourceId": "pu-erh-microbiome-metabolites-2016",
@@ -19671,6 +24947,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Zhang Xinyi and others",
       "publishedDate": "2024",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11754136/"
+    },
+    {
+      "sourceId": "puer-vintage-nir-2025",
+      "publisher": "Frontiers in Chemistry",
+      "publisherRoleLabel": "Original research",
+      "title": "Discriminating the adulteration of varieties and misrepresentation of vintages of Pu’er tea based on Fourier transform near infrared diffuse reflectance spectroscopy",
+      "author": "",
+      "publishedDate": "2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11835838/"
     },
     {
       "sourceId": "puerh-aroma-regions-2025",
@@ -19781,6 +25066,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11898881/"
     },
     {
+      "sourceId": "red-star-jingmai-2021",
+      "publisher": "Red Star News",
+      "publisherRoleLabel": "News report",
+      "title": "Jingmai: people, tea and forest",
+      "author": "",
+      "publishedDate": "2021-10-15",
+      "url": "https://www.sohu.com/a/495183563_116237"
+    },
+    {
       "sourceId": "ren-altitude-2025",
       "publisher": "PubMed Central",
       "publisherRoleLabel": "Original research",
@@ -19788,6 +25082,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Ren Xirong and colleagues",
       "publishedDate": "2025",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12157788/"
+    },
+    {
+      "sourceId": "rmzxw-ipoh-liubao-2021",
+      "publisher": "People’s Political Consultative Daily",
+      "publisherRoleLabel": "First-hand account",
+      "title": "Liu Bao in Ipoh, by Liao Jinliang",
+      "author": "Liao Jinliang",
+      "publishedDate": "2021-08-20",
+      "url": "https://www.rmzxw.com.cn/c/2021-08-20/2937639.shtml"
+    },
+    {
+      "sourceId": "rmzxw-yonghu-2018",
+      "publisher": "People’s Political Consultative Conference Net",
+      "publisherRoleLabel": "News feature",
+      "title": "Wu Yinrong grows tribute tea on the shore of Yonghu",
+      "author": "",
+      "publishedDate": "2018-05-04",
+      "url": "https://www.rmzxw.com.cn/c/2018-05-04/2043589.shtml"
     },
     {
       "sourceId": "roast-volatiles-2023",
@@ -19808,6 +25120,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10020150/"
     },
     {
+      "sourceId": "rougui-storage-2026",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Original research",
+      "title": "Untargeted metabolomics and targeted quantification revealing polyphenol remodeling and gallic acid enrichment during storage of Wuyi rock tea Rougui",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13682192/"
+    },
+    {
       "sourceId": "sandasi-2016",
       "publisher": "Molecules",
       "publisherRoleLabel": "Original research",
@@ -19815,6 +25136,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Sandasi et al.",
       "publishedDate": "2016",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6273312"
+    },
+    {
+      "sourceId": "sanlian-tongmu-red-2014",
+      "publisher": "Sanlian Life Week, carried by CPPCC Daily",
+      "publisherRoleLabel": "Magazine report",
+      "title": "The mountain character of Chinese red tea",
+      "author": "",
+      "publishedDate": "2014-06-03",
+      "url": "https://www.rmzxw.com.cn/c/2014-06-03/332021_1.shtml"
     },
     {
       "sourceId": "scott-2020",
@@ -19833,6 +25163,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Kawahara, Y. et al.",
       "publishedDate": "2024",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11369818/"
+    },
+    {
+      "sourceId": "shimen-taihehe-2020",
+      "publisher": "Shimen county media, on Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Nisha, where a hundred years of Yihong began",
+      "author": "Tang Mingzhe",
+      "publishedDate": "2020-03-15",
+      "url": "https://www.sohu.com/a/380302429_663311"
     },
     {
       "sourceId": "shoot-metabolism-2026",
@@ -19862,6 +25201,240 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://europepmc.org/article/MED/42561853"
     },
     {
+      "sourceId": "sina-bingdao-origins",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Where Bingdao tea came from",
+      "author": "",
+      "publishedDate": "2013-04-05",
+      "url": "https://blog.sina.com.cn/s/blog_a2b9a1ac010177uz.html"
+    },
+    {
+      "sourceId": "sina-bud-tea-brewing",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "Brewing wild bud tea",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_51cb6fb10100akli.html"
+    },
+    {
+      "sourceId": "sina-deng-shihai-interview",
+      "publisher": "Pu’er magazine, on Sina Blog",
+      "publisherRoleLabel": "Interview",
+      "title": "Deng Shihai, between science and art",
+      "author": "",
+      "publishedDate": "2015-07-06",
+      "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
+    },
+    {
+      "sourceId": "sina-flea-market-brick",
+      "publisher": "A traveller’s blog, on Sina",
+      "publisherRoleLabel": "Personal essay",
+      "title": "Zhaoliqiao brick tea",
+      "author": "",
+      "publishedDate": "2019-04-14",
+      "url": "https://blog.sina.com.cn/s/blog_40d0bd8d0102zmvf.html"
+    },
+    {
+      "sourceId": "sina-ganpu-doubts-2022",
+      "publisher": "Sina News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Ganpu, small green mandarin and Xinhui peel",
+      "author": "",
+      "publishedDate": "2022-02-14",
+      "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html"
+    },
+    {
+      "sourceId": "sina-girls-tea-2020",
+      "publisher": "People’s Daily Online, on Sina News",
+      "publisherRoleLabel": "News report",
+      "title": "The girls’ tea of Guangnan",
+      "author": "",
+      "publishedDate": "2020-05-18",
+      "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
+    },
+    {
+      "sourceId": "sina-golden-needle-2013",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Where Golden Needle White Lotus came from",
+      "author": "",
+      "publishedDate": "2013-12-27",
+      "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
+    },
+    {
+      "sourceId": "sina-gu-hua-cha-2015",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What grain flower tea is",
+      "author": "",
+      "publishedDate": "2015-10-18",
+      "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
+    },
+    {
+      "sourceId": "sina-huang-pian-2017",
+      "publisher": "Sina News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Plain on the outside, gentle inside: yellow leaf",
+      "author": "",
+      "publishedDate": "2017-12-21",
+      "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
+    },
+    {
+      "sourceId": "sina-jiangcheng-houses-2014",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Local history",
+      "title": "Looking for the old tea houses of Jiangcheng",
+      "author": "",
+      "publishedDate": "2014-09-23",
+      "url": "https://blog.sina.com.cn/s/blog_65bee3750102v2fl.html"
+    },
+    {
+      "sourceId": "sina-jino-mountain",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Travel writer",
+      "title": "In a village on Jinuo Mountain",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
+    },
+    {
+      "sourceId": "sina-lao-cha-po-2018",
+      "publisher": "Huang Lihua, on Sina",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "The old tea wife of Liubao",
+      "author": "",
+      "publishedDate": "2018-10-09",
+      "url": "https://blog.sina.com.cn/s/blog_53963c2b0102y13d.html"
+    },
+    {
+      "sourceId": "sina-mansong-tears-2017",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Prince Mountain at Mansong, the sweetness of tears",
+      "author": "",
+      "publishedDate": "2017-06-28",
+      "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
+    },
+    {
+      "sourceId": "sina-mansong-village-2018",
+      "publisher": "Sina News",
+      "publisherRoleLabel": "Interview",
+      "title": "The head of Mansong village talks about its tea",
+      "author": "",
+      "publishedDate": "2018-03-21",
+      "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
+    },
+    {
+      "sourceId": "sina-menghai-factory-history",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The past of the Menghai Tea Factory",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
+    },
+    {
+      "sourceId": "sina-moonlight-white-2019",
+      "publisher": "Aqiu, on Sina",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is Moonlight White?",
+      "author": "",
+      "publishedDate": "2019-12-15",
+      "url": "https://k.sina.cn/article_6920531390_19c7eedbe00100lp59.html"
+    },
+    {
+      "sourceId": "sina-old-shoumei-2014",
+      "publisher": "Siyi Tea House, on Sina",
+      "publisherRoleLabel": "Collector’s account",
+      "title": "A 1990s Shou Mei from the Fujian tea company",
+      "author": "",
+      "publishedDate": "2014-12-11",
+      "url": "https://blog.sina.com.cn/s/blog_ec8ea5390102vaih.html"
+    },
+    {
+      "sourceId": "sina-palace-puer",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The palace’s pu’er, with Wang Yufeng’s account",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+    },
+    {
+      "sourceId": "sina-pasha-visit-2011",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "A visit to Middle Pasha",
+      "author": "",
+      "publishedDate": "2011-10-31",
+      "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
+    },
+    {
+      "sourceId": "sina-shiya-tea-2019",
+      "publisher": "A reader’s column, on Sina",
+      "publisherRoleLabel": "Personal essay",
+      "title": "The tea only monkeys could pick",
+      "author": "",
+      "publishedDate": "2019-12-05",
+      "url": "https://k.sina.cn/article_7068915843_1a557188300100m98c.html"
+    },
+    {
+      "sourceId": "sina-small-yellow-mark-2013",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "The Small Yellow Mark of the 1970s",
+      "author": "",
+      "publishedDate": "2013-05-29",
+      "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
+    },
+    {
+      "sourceId": "sina-tiger-alley-2009",
+      "publisher": "A tea room’s blog, on Sina",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "Hundred-year Fo Shou from Tiger Alley, Yongchun",
+      "author": "",
+      "publishedDate": "2009-12-20",
+      "url": "https://blog.sina.com.cn/s/blog_6057b1780100hp5l.html"
+    },
+    {
+      "sourceId": "sina-tuo-origins-2017",
+      "publisher": "Pu’er magazine, on Sina News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "How tuo cha began and got its name",
+      "author": "",
+      "publishedDate": "2017-05-09",
+      "url": "https://k.sina.cn/article_2123370462_7e900fde001002syz.html"
+    },
+    {
+      "sourceId": "sina-yongde-tasting",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Tasting the teas of Yongde",
+      "author": "",
+      "publishedDate": "2019-02-25",
+      "url": "https://blog.sina.com.cn/s/blog_bf5e98f10102yij9.html"
+    },
+    {
+      "sourceId": "sina-zhen-chun-ya",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "The 1996 Zhen Chun Ya cakes",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
+    },
+    {
+      "sourceId": "sina-zhen-chun-ya-lin",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
+    },
+    {
       "sourceId": "six-tea-mountains-enwiki",
       "publisher": "English Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -19878,6 +25451,537 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "sohu-an-cha-2017",
+      "publisher": "Kuanggu Culture, on Sohu",
+      "publisherRoleLabel": "History feature",
+      "title": "Looking for forgotten An Cha",
+      "author": "",
+      "publishedDate": "2017-01-04",
+      "url": "https://www.sohu.com/a/123407756_559413"
+    },
+    {
+      "sourceId": "sohu-bailin-2018",
+      "publisher": "Cross-Strait Tea Exchange Association, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Where Bailin Gongfu comes from",
+      "author": "",
+      "publishedDate": "2018-12-05",
+      "url": "https://www.sohu.com/a/279933785_99921346"
+    },
+    {
+      "sourceId": "sohu-baishaxi-qianliang-2021",
+      "publisher": "Baishaxi tea factory, on Sohu",
+      "publisherRoleLabel": "Factory history",
+      "title": "The thousand tael roll at Baishaxi",
+      "author": "",
+      "publishedDate": "2021-08-31",
+      "url": "https://www.sohu.com/a/486753228_99926623"
+    },
+    {
+      "sourceId": "sohu-bamboo-tea-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What real bamboo tube tea is",
+      "author": "",
+      "publishedDate": "2016-10-21",
+      "url": "https://www.sohu.com/a/116795142_388929"
+    },
+    {
+      "sourceId": "sohu-butter-tea-legend-2022",
+      "publisher": "Qizheng Zangyu, on Sohu",
+      "publisherRoleLabel": "Food guide",
+      "title": "What Tibetans eat and drink",
+      "author": "",
+      "publishedDate": "2022-01-03",
+      "url": "https://www.sohu.com/a/514103926_120608505"
+    },
+    {
+      "sourceId": "sohu-chuanhong-2023",
+      "publisher": "Sichuan and Chongqing local news, on Sohu",
+      "publisherRoleLabel": "News feature",
+      "title": "The past and present of Sichuan red tea",
+      "author": "",
+      "publishedDate": "2023-12-09",
+      "url": "https://www.sohu.com/a/742704376_121106884"
+    },
+    {
+      "sourceId": "sohu-chuanhong-2025",
+      "publisher": "A writer’s column, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Sichuan red tea, the latecomer from Yibin",
+      "author": "",
+      "publishedDate": "2025-10-07",
+      "url": "https://m.sohu.com/a/941655069_121124707/"
+    },
+    {
+      "sourceId": "sohu-chuncheng-factory-2024",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea producer",
+      "title": "Kunming’s Chuncheng Tea Factory, founded in 1988",
+      "author": "",
+      "publishedDate": "2024-10-23",
+      "url": "https://m.sohu.com/a/819359003_120516263"
+    },
+    {
+      "sourceId": "sohu-farmhouse-liubao-2017",
+      "publisher": "Home of Liu Bao Tea, on Sohu",
+      "publisherRoleLabel": "Interview",
+      "title": "Li Jianbin on farmhouse Liu Bao",
+      "author": "",
+      "publishedDate": "2017-05-20",
+      "url": "https://m.sohu.com/n/493812369/"
+    },
+    {
+      "sourceId": "sohu-farmhouse-market-2017",
+      "publisher": "Home of Liu Bao Tea, on Sohu",
+      "publisherRoleLabel": "Market report",
+      "title": "Half a year among the makers of farmhouse Liu Bao",
+      "author": "",
+      "publishedDate": "2017-11-20",
+      "url": "https://www.sohu.com/a/205482530_627293"
+    },
+    {
+      "sourceId": "sohu-fengqing-tree-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "News report",
+      "title": "The 3,200 year old tea king",
+      "author": "",
+      "publishedDate": "2016-09-29",
+      "url": "https://m.sohu.com/n/469374250/"
+    },
+    {
+      "sourceId": "sohu-four-factories-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Yunnan’s four state tea factories",
+      "author": "",
+      "publishedDate": "2016-11-08",
+      "url": "https://m.sohu.com/n/472610334/"
+    },
+    {
+      "sourceId": "sohu-fu-brick-2017",
+      "publisher": "Xiangmuhai, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Fu brick, the whole story",
+      "author": "",
+      "publishedDate": "2017-08-25",
+      "url": "https://www.sohu.com/a/167424010_768508"
+    },
+    {
+      "sourceId": "sohu-fuyuanchang-auction-2",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Auction report",
+      "title": "A century-old pu’er at 26.32 million Hong Kong dollars",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.sohu.com/a/1091661665_122520816"
+    },
+    {
+      "sourceId": "sohu-fuyuanchang-auction-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Auction report",
+      "title": "The dearest king of pu’er",
+      "author": "",
+      "publishedDate": "2019",
+      "url": "https://www.sohu.com/a/317354412_816901"
+    },
+    {
+      "sourceId": "sohu-ganpu-luo-tianchi-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Ganpu tea and Luo Tianchi",
+      "author": "",
+      "publishedDate": "2018-06-02",
+      "url": "https://m.sohu.com/a/233842569_223686/"
+    },
+    {
+      "sourceId": "sohu-gedeng-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Gedeng tea mountain in three minutes",
+      "author": "",
+      "publishedDate": "2018-06-27",
+      "url": "https://www.sohu.com/a/238057485_250209"
+    },
+    {
+      "sourceId": "sohu-gedeng-kongming-2026",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Travel writer",
+      "title": "Gedeng, the Kongming legend and its tea",
+      "author": "",
+      "publishedDate": "2026-10-21",
+      "url": "https://www.sohu.com/a/1090789547_121123844"
+    },
+    {
+      "sourceId": "sohu-guiping-xishan-2020",
+      "publisher": "Guiping Jiefang, on Sohu",
+      "publisherRoleLabel": "Local history feature",
+      "title": "Guiping Xishan tea and its thousand years",
+      "author": "",
+      "publishedDate": "2020-11-12",
+      "url": "https://www.sohu.com/a/431402720_120053185"
+    },
+    {
+      "sourceId": "sohu-guishan-lingyou-2018",
+      "publisher": "A Buddhist reader, on Sohu",
+      "publisherRoleLabel": "Extract from the lamp records",
+      "title": "The Chan master Lingyou of Weishan",
+      "author": "",
+      "publishedDate": "2018-12-10",
+      "url": "https://www.sohu.com/a/280967215_99944394"
+    },
+    {
+      "sourceId": "sohu-hankou-tea-port-2026",
+      "publisher": "Chu Tian Shu, on Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Hankou: a hundred years of the great tea port of the East",
+      "author": "",
+      "publishedDate": "2026-08-28",
+      "url": "https://www.sohu.com/a/1068696795_121106908"
+    },
+    {
+      "sourceId": "sohu-huang-pian-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Yellow leaf from old trees",
+      "author": "",
+      "publishedDate": "2018-12-28",
+      "url": "https://www.sohu.com/a/775856882_121894856"
+    },
+    {
+      "sourceId": "sohu-human-puer-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Book extract",
+      "title": "A tea light in taste and scented like lotus",
+      "author": "",
+      "publishedDate": "2019-01-05",
+      "url": "https://m.sohu.com/a/286925641_99926724/"
+    },
+    {
+      "sourceId": "sohu-hunan-small-yellow-2023",
+      "publisher": "A tea writer on Sohu",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Small leaf yellow teas: Beigang Maojian and Weishan Maojian",
+      "author": "",
+      "publishedDate": "2023-07-14",
+      "url": "https://www.sohu.com/a/700177924_121708533"
+    },
+    {
+      "sourceId": "sohu-jianyang-white-wu-lin-2020",
+      "publisher": "A Jianyang tea writer, on Sohu",
+      "publisherRoleLabel": "Specialist essay",
+      "title": "The history of Jianyang’s white tea",
+      "author": "Wu Lin",
+      "publishedDate": "2020-07-24",
+      "url": "https://www.sohu.com/a/409591650_120051137"
+    },
+    {
+      "sourceId": "sohu-jiuqu-2020",
+      "publisher": "Hanlin Tea House, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Jiu Qu Hong Mei, the red tea of the Republic years",
+      "author": "",
+      "publishedDate": "2020-05-21",
+      "url": "https://www.sohu.com/a/396642099_99909821"
+    },
+    {
+      "sourceId": "sohu-kunming-iron-cake-2024",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The Kunming iron cake",
+      "author": "",
+      "publishedDate": "2024-07-31",
+      "url": "https://m.sohu.com/a/797437355_563023/"
+    },
+    {
+      "sourceId": "sohu-kunming-ripe-tea-2025",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The first ripe tea, a taste from Kunming",
+      "author": "",
+      "publishedDate": "2025-03-04",
+      "url": "https://m.sohu.com/a/866519030_121124791/"
+    },
+    {
+      "sourceId": "sohu-lao-gan-hong-2026",
+      "publisher": "Studies in Lu’an Tea, on Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "How the big yellow tea of west Anhui became Laiwu’s old dry roast",
+      "author": "Gao Yong",
+      "publishedDate": "2026-12-24",
+      "url": "https://www.sohu.com/a/1119189757_121106832"
+    },
+    {
+      "sourceId": "sohu-li-guzhuang-2022",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea producer",
+      "title": "1900, the year Li Ji Gu Zhuang began",
+      "author": "",
+      "publishedDate": "2022-08-03",
+      "url": "https://www.sohu.com/a/570444880_120671058"
+    },
+    {
+      "sourceId": "sohu-lingyun-2022",
+      "publisher": "Guangxi Haoye, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Lingyun white down",
+      "author": "",
+      "publishedDate": "2022-05-13",
+      "url": "https://www.sohu.com/a/546717401_120077001"
+    },
+    {
+      "sourceId": "sohu-mangfei-name-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Mangfei, the story of an odd name",
+      "author": "",
+      "publishedDate": "2018-06-12",
+      "url": "https://www.sohu.com/a/235222372_822855"
+    },
+    {
+      "sourceId": "sohu-mangfei-village-2022",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Mangfei, one of the four small dragons of Lincang",
+      "author": "",
+      "publishedDate": "2022-06-15",
+      "url": "https://www.sohu.com/a/557353040_121394196"
+    },
+    {
+      "sourceId": "sohu-mi-brick-2021",
+      "publisher": "A tea writer on Sohu",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Mi brick",
+      "author": "",
+      "publishedDate": "2021-09-25",
+      "url": "https://www.sohu.com/a/492035054_100202955"
+    },
+    {
+      "sourceId": "sohu-moonlight-white-2016",
+      "publisher": "Qijian Tea, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Yunnan’s odd white teas: Moonlight White and dragon pearls",
+      "author": "Lao Yang",
+      "publishedDate": "2016-10-25",
+      "url": "https://www.sohu.com/a/117167897_388929"
+    },
+    {
+      "sourceId": "sohu-old-tie-guan-yin-2023",
+      "publisher": "Shenzhou Chayun, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "What is old Tie Guan Yin?",
+      "author": "",
+      "publishedDate": "2023-12-18",
+      "url": "https://www.sohu.com/a/744919220_99926623"
+    },
+    {
+      "sourceId": "sohu-pasha-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The Pasha tea mountain",
+      "author": "",
+      "publishedDate": "2019-10-19",
+      "url": "https://www.sohu.com/a/348173654_275941"
+    },
+    {
+      "sourceId": "sohu-peng-xianze",
+      "publisher": "China Dark Tea Net, on Sohu",
+      "publisherRoleLabel": "Local history essay",
+      "title": "Peng Xianze and the dark tea of Anhua",
+      "author": "Peng Yisha",
+      "publishedDate": "2019-09-12",
+      "url": "https://www.sohu.com/a/340442166_274923"
+    },
+    {
+      "sourceId": "sohu-pingyang-visit-2023",
+      "publisher": "Anran Guancha, on Sohu",
+      "publisherRoleLabel": "Travel report",
+      "title": "Three days among the makers of Pingyang Huang Tang",
+      "author": "",
+      "publishedDate": "2023-04-30",
+      "url": "https://m.sohu.com/a/671813759_381828/"
+    },
+    {
+      "sourceId": "sohu-shuangjiang-tea-2020",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Local history",
+      "title": "Shuangjiang, where the tea ancestors lived",
+      "author": "",
+      "publishedDate": "2020-03-17",
+      "url": "https://www.sohu.com/a/380738460_482413"
+    },
+    {
+      "sourceId": "sohu-standing-tea-2025",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The pu’er that stands up",
+      "author": "",
+      "publishedDate": "2025-05-01",
+      "url": "https://www.sohu.com/a/891305388_398249"
+    },
+    {
+      "sourceId": "sohu-sticky-rice-herb-2017",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The sticky rice scented herb",
+      "author": "",
+      "publishedDate": "2017-12-08",
+      "url": "https://www.sohu.com/a/209016070_100075945"
+    },
+    {
+      "sourceId": "sohu-tea-notes-bingdao-2023",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Notes on tea, Bingdao",
+      "author": "",
+      "publishedDate": "2023-06-09",
+      "url": "https://www.sohu.com/a/683692175_121123898"
+    },
+    {
+      "sourceId": "sohu-ten-yellow-teas-2020",
+      "publisher": "A Cup of Green Tea, on Sohu",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Ten well-known yellow teas, where they come from and what is told about them",
+      "author": "",
+      "publishedDate": "2020-05-25",
+      "url": "https://www.sohu.com/a/397503791_100148576"
+    },
+    {
+      "sourceId": "sohu-terrace-tea-2017",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Where terrace tea came from",
+      "author": "",
+      "publishedDate": "2017-07-19",
+      "url": "https://www.sohu.com/a/158445345_259312"
+    },
+    {
+      "sourceId": "sohu-three-bricks-2020",
+      "publisher": "A tea writer on Sohu",
+      "publisherRoleLabel": "Tea guide",
+      "title": "Fu brick, hua brick and black brick: what is the difference?",
+      "author": "",
+      "publishedDate": "2020-10-18",
+      "url": "https://www.sohu.com/a/425496692_120064958"
+    },
+    {
+      "sourceId": "sohu-tuo-caravan-2020",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Company history",
+      "title": "Tuo cha, a child of the mule trains",
+      "author": "",
+      "publishedDate": "2020-01-06",
+      "url": "https://www.sohu.com/a/364999732_482413"
+    },
+    {
+      "sourceId": "sohu-weishan-ningxiang-2016",
+      "publisher": "Cunyou Net, on Sohu",
+      "publisherRoleLabel": "Local guide",
+      "title": "Weishan of Hunan",
+      "author": "",
+      "publishedDate": "2016-01-11",
+      "url": "https://www.sohu.com/a/53898363_365298"
+    },
+    {
+      "sourceId": "sohu-wenshan-tea-customs-2020",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Tea customs of Wenshan",
+      "author": "",
+      "publishedDate": "2020-10-08",
+      "url": "https://www.sohu.com/a/423267250_680727"
+    },
+    {
+      "sourceId": "sohu-white-tea-cakes-2017",
+      "publisher": "A tea seller’s notes, on Sohu",
+      "publisherRoleLabel": "Tea seller’s memoir",
+      "title": "Old white tea cakes you may not know",
+      "author": "",
+      "publishedDate": "2017-03-13",
+      "url": "https://www.sohu.com/a/128684978_394552"
+    },
+    {
+      "sourceId": "sohu-wuliang-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Wuliang Mountain and its old tea trees",
+      "author": "",
+      "publishedDate": "2016-01-22",
+      "url": "https://m.sohu.com/n/435524222/"
+    },
+    {
+      "sourceId": "sohu-xigui-tuancha-2017",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea merchant",
+      "title": "Walking into Xigui, a tasting",
+      "author": "",
+      "publishedDate": "2017-11-12",
+      "url": "https://m.sohu.com/a/203964407_712541/"
+    },
+    {
+      "sourceId": "sohu-yellow-tea-family-2019",
+      "publisher": "Tea Travel World, on Sohu",
+      "publisherRoleLabel": "Tea guide",
+      "title": "The yellow tea family, close cousins of green tea",
+      "author": "",
+      "publishedDate": "2019-04-10",
+      "url": "https://www.sohu.com/a/307046269_369603"
+    },
+    {
+      "sourceId": "sohu-yichang-yuanan-2016",
+      "publisher": "Yichang Tourism, on Sohu",
+      "publisherRoleLabel": "Travel guide",
+      "title": "What to eat and drink in Yuan’an",
+      "author": "",
+      "publishedDate": "2016-08-15",
+      "url": "https://www.sohu.com/a/110497198_377134"
+    },
+    {
+      "sourceId": "sohu-yiwu-villages-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Seven villages and eight hamlets of Yiwu",
+      "author": "",
+      "publishedDate": "2016-09-02",
+      "url": "https://m.sohu.com/n/467373626/"
+    },
+    {
+      "sourceId": "sohu-yixing-red-2020",
+      "publisher": "Purple Sand Knowledge, on Sohu",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Red tea in a purple sand pot, what the people of Dingshan like",
+      "author": "",
+      "publishedDate": "2020-02-13",
+      "url": "https://www.sohu.com/a/372738478_120257036"
+    },
+    {
+      "sourceId": "sohu-yongchun-foshou-2017",
+      "publisher": "Fudi Yanhuang, on Sohu",
+      "publisherRoleLabel": "Travel essay",
+      "title": "Yongchun Fo Shou",
+      "author": "",
+      "publishedDate": "2017-10-21",
+      "url": "https://www.sohu.com/a/199275563_488807"
+    },
+    {
+      "sourceId": "sohu-zhangdun-revival-2023",
+      "publisher": "A local report, on Sohu",
+      "publisherRoleLabel": "Local report",
+      "title": "Looking for the way back for Zhangdun’s small white tea",
+      "author": "",
+      "publishedDate": "2023-05-22",
+      "url": "https://www.sohu.com/a/677925108_121117481"
+    },
+    {
+      "sourceId": "sohu-zhangdun-small-white-2020",
+      "publisher": "Shuo Cha, on Sohu",
+      "publisherRoleLabel": "Local essay",
+      "title": "The small white tea of Zhangdun",
+      "author": "Chen Xueli",
+      "publishedDate": "2020-07-02",
+      "url": "https://www.sohu.com/a/405277700_100071536"
     },
     {
       "sourceId": "song-zhong-legend",
@@ -19925,6 +26029,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11225684/"
     },
     {
+      "sourceId": "taiwan-tea-news-105k",
+      "publisher": "Taiwan Tea News",
+      "publisherRoleLabel": "Tea writer’s history",
+      "title": "The highest tea garden in Taiwan, at kilometre 105 of Da Yu Ling",
+      "author": "Lin Zhihuang",
+      "publishedDate": "2021-05-06",
+      "url": "https://blog.udn.com/tea520/13254594"
+    },
+    {
+      "sourceId": "taiwan-tea-news-dayuling-2014",
+      "publisher": "Taiwan Tea News",
+      "publisherRoleLabel": "Tea writer’s guide",
+      "title": "Is it really Da Yu Ling and Li Shan tea that people buy?",
+      "author": "Lin Zhihuang",
+      "publishedDate": "2014-06-15",
+      "url": "https://blog.udn.com/tea520/14197756"
+    },
+    {
+      "sourceId": "taiwan-tea-news-tieguanyin-2025",
+      "publisher": "Taiwan Tea News",
+      "publisherRoleLabel": "Tea writer’s blog",
+      "title": "Taiwan’s Tie Guan Yin",
+      "author": "",
+      "publishedDate": "2025-08-06",
+      "url": "https://blog.udn.com/tea520/183170811"
+    },
+    {
+      "sourceId": "tang-guoshi-bu",
+      "publisher": "Wikisource, after Li Zhao",
+      "publisherRoleLabel": "Tang dynasty book of notes",
+      "title": "Supplement to the History of the Tang",
+      "author": "Li Zhao",
+      "publishedDate": "800s",
+      "url": "https://zh.wikisource.org/wiki/%E5%94%90%E5%9C%8B%E5%8F%B2%E8%A3%9C"
+    },
+    {
       "sourceId": "tang-shaping-2025",
       "publisher": "Foods",
       "publisherRoleLabel": "Original research",
@@ -19941,6 +26081,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Zhou D et al.",
       "publishedDate": "2025",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12163174/"
+    },
+    {
+      "sourceId": "tao-fu-trial-1954",
+      "publisher": "Tea Industry Guide, reprinted on Sohu",
+      "publisherRoleLabel": "Factory report of 1954",
+      "title": "How the Anhua tea factory tried to make Fu brick",
+      "author": "Tao Shunong",
+      "publishedDate": "1954-10",
+      "url": "https://www.sohu.com/a/1116100077_121124791"
     },
     {
       "sourceId": "tea-chloroplast-2011",
@@ -19970,6 +26119,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5788969/"
     },
     {
+      "sourceId": "tea-museum-mogan-2020",
+      "publisher": "China National Tea Museum",
+      "publisherRoleLabel": "Museum article",
+      "title": "Learning Chinese tea with the Tea Museum: Mogan Huangya",
+      "author": "Zixi",
+      "publishedDate": "2020-06-19",
+      "url": "https://www.sohu.com/a/403068973_349225"
+    },
+    {
       "sourceId": "tea-self-incompatibility-2016",
       "publisher": "Scientific Reports (PMC)",
       "publisherRoleLabel": "Original research",
@@ -19995,6 +26153,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2021",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8164267/"
+    },
+    {
+      "sourceId": "tea-society-enshi-yulu-2020",
+      "publisher": "China Tea Science Society",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Enshi Yulu and Japanese gyokuro",
+      "author": "",
+      "publishedDate": "2020",
+      "url": "https://m.thepaper.cn/newsDetail_forward_8130184"
+    },
+    {
+      "sourceId": "tea-society-lushan-2021",
+      "publisher": "China Tea Science Society",
+      "publisherRoleLabel": "Specialist editorial",
+      "title": "Lushan Yunwu, a famous tea of history",
+      "author": "Huang Jigang",
+      "publishedDate": "2021",
+      "url": "https://m.thepaper.cn/newsDetail_forward_15143545"
+    },
+    {
+      "sourceId": "tea-society-yellow-2021",
+      "publisher": "China Tea Science Society, on The Paper",
+      "publisherRoleLabel": "Specialist overview",
+      "title": "Yellow tea, the small family: where it comes from and its kinds",
+      "author": "Du Xiao",
+      "publishedDate": "2021-08-30",
+      "url": "https://m.thepaper.cn/newsDetail_forward_14283644"
     },
     {
       "sourceId": "tea-ssr-map-2014",
@@ -20067,6 +26252,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+    },
+    {
+      "sourceId": "thepaper-red-eight-zhong-2021",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Company history",
+      "title": "The story behind the red eight zhong mark",
+      "author": "",
+      "publishedDate": "2021-06-04",
+      "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
+    },
+    {
+      "sourceId": "thepaper-tea-mountains-2022",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "News report",
+      "title": "Looking for roots in the tea mountains",
+      "author": "",
+      "publishedDate": "2022-06-13",
+      "url": "https://m.thepaper.cn/newsDetail_forward_18549566"
+    },
+    {
+      "sourceId": "thepaper-zijuan-ctss-2021",
+      "publisher": "China Tea Science Society, on The Paper",
+      "publisherRoleLabel": "Tea science society",
+      "title": "Zi Juan, a tea plant found only in Yunnan",
+      "author": "",
+      "publishedDate": "2021-07-06",
+      "url": "https://www.thepaper.cn/newsDetail_forward_13473198"
     },
     {
       "sourceId": "three-domestications-plos-2016",
@@ -20267,6 +26479,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://doaj.org/article/6f48a0be5bcd4afaa35389f10b0ec2cf"
     },
     {
+      "sourceId": "wang-xin-panchen-2016",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "From Dali to Lhasa in the name of the Panchen tuo",
+      "author": "Wang Xin",
+      "publishedDate": "2016-07-12",
+      "url": "https://blog.sina.com.cn/s/blog_731019dd0102wfmo.html"
+    },
+    {
       "sourceId": "wang-xishuangbanna-metabolomics-2026",
       "publisher": "Foods (MDPI)",
       "publisherRoleLabel": "Original research",
@@ -20274,6 +26495,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Longhao Wang and others",
       "publishedDate": "2026-07",
       "url": "https://www.mdpi.com/2304-8158/15/14/2503"
+    },
+    {
+      "sourceId": "white-tea-storage-years-2024",
+      "publisher": "Food Chemistry: X",
+      "publisherRoleLabel": "Original research",
+      "title": "Metabolomics investigation of the chemical variations in white teas with different producing areas and storage durations",
+      "author": "",
+      "publishedDate": "2024",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10825419/"
     },
     {
       "sourceId": "white2tea-ripe-puer",
@@ -20600,6 +26830,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/B%E1%BA%A3o_L%E1%BB%99c"
     },
     {
+      "sourceId": "wikipedia-bomb-pulse",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Bomb pulse",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Bomb_pulse"
+    },
+    {
       "sourceId": "wikipedia-camphor-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -20625,6 +26864,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Chicoral,_Valle_del_Cauca"
+    },
+    {
+      "sourceId": "wikipedia-cho-ui",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Cho-ui",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Cho-ui"
+    },
+    {
+      "sourceId": "wikipedia-chong-yagyong",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Chŏng Yagyong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Ch%C5%8Fng_Yagyong"
     },
     {
       "sourceId": "wikipedia-compressed-tea-2026",
@@ -20688,6 +26945,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Baimudan_tea"
+    },
+    {
+      "sourceId": "wikipedia-en-butter-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Butter tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Butter_tea"
+    },
+    {
+      "sourceId": "wikipedia-en-gan-jiang",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gan Jiang and Mo Ye",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Gan_Jiang_and_Mo_Ye"
     },
     {
       "sourceId": "wikipedia-en-history-of-tea-in-japan-2026",
@@ -20861,6 +27136,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Genmaicha"
     },
     {
+      "sourceId": "wikipedia-gunpowder-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gunpowder tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Gunpowder_tea"
+    },
+    {
       "sourceId": "wikipedia-gyokuro",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -20960,6 +27244,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/James_Taylor_(Ceylon)"
     },
     {
+      "sourceId": "wikipedia-jianwen",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Jianwen Emperor",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Jianwen_Emperor"
+    },
+    {
       "sourceId": "wikipedia-jin-xuan-en",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -20967,6 +27260,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/Jin_Xuan_tea"
+    },
+    {
+      "sourceId": "wikipedia-korean-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Korean tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Korean_tea"
+    },
+    {
+      "sourceId": "wikipedia-korean-tea-ceremony",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Korean tea ceremony",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Korean_tea_ceremony"
     },
     {
       "sourceId": "wikipedia-kukicha",
@@ -20985,6 +27296,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://en.wikipedia.org/wiki/La_Cumbre,_Valle_del_Cauca"
+    },
+    {
+      "sourceId": "wikipedia-lahpet-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Lahpet",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Lahpet"
     },
     {
       "sourceId": "wikipedia-lam-dong",
@@ -21021,6 +27341,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026-12",
       "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%AE%89%E7%93%9C%E7%89%87"
+    },
+    {
+      "sourceId": "wikipedia-mac-dang-dung-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Mạc Đăng Dung",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/M%E1%BA%A1c_%C4%90%C4%83ng_Dung"
+    },
+    {
+      "sourceId": "wikipedia-maghrebi-mint-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Maghrebi mint tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Maghrebi_mint_tea"
     },
     {
       "sourceId": "wikipedia-matcha-en",
@@ -21221,6 +27559,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://en.wikipedia.org/wiki/Wuzhou"
     },
     {
+      "sourceId": "wikipedia-xiangkhouang-2026",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Xiangkhouang province",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://en.wikipedia.org/wiki/Xiangkhouang_province"
+    },
+    {
       "sourceId": "wikipedia-zh-an-tea",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -21228,6 +27575,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Wikipedia contributors",
       "publishedDate": "2026-12",
       "url": "https://zh.wikipedia.org/wiki/%E5%AE%89%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-arai",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Arai Kokichiro",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E6%96%B0%E4%BA%95%E8%80%95%E5%90%89%E9%83%8E"
     },
     {
       "sourceId": "wikipedia-zh-assam",
@@ -21266,6 +27622,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E4%B8%AD%E8%8C%B6%E5%85%AC%E5%8F%B8"
     },
     {
+      "sourceId": "wikipedia-zh-dayuling",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Da Yu Ling",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E5%A4%A7%E7%A6%B9%E5%B6%BA"
+    },
+    {
       "sourceId": "wikipedia-zh-dongding",
       "publisher": "Chinese Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -21284,6 +27649,24 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E5%8F%B0%E7%81%A3%E5%B1%B1%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-fushoushan",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Fushoushan Farm",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E7%A6%8F%E5%A3%BD%E5%B1%B1%E8%BE%B2%E5%A0%B4"
+    },
+    {
+      "sourceId": "wikipedia-zh-gan-jiang",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Gan Jiang and Mo Ye",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E5%B9%B2%E5%B0%86%E8%8E%AB%E9%82%AA"
+    },
+    {
       "sourceId": "wikipedia-zh-gaoshan",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -21300,6 +27683,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E8%B4%A1%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-hongshui",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Red water oolong",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E7%B4%85%E6%B0%B4%E7%83%8F%E9%BE%8D%E8%8C%B6"
     },
     {
       "sourceId": "wikipedia-zh-huacha",
@@ -21354,6 +27746,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E6%98%86%E6%98%8E%E8%8C%B6%E5%8E%82"
+    },
+    {
+      "sourceId": "wikipedia-zh-lishan-tea",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Li Shan tea",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E6%A2%A8%E5%B1%B1%E8%8C%B6"
     },
     {
       "sourceId": "wikipedia-zh-maojian",
@@ -21482,6 +27883,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://zh.wikipedia.org/wiki/%E8%87%BA%E7%81%A3%E8%8C%B6"
     },
     {
+      "sourceId": "wikipedia-zh-taiwan-tieguanyin",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "Taiwan Tie Guan Yin",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E7%81%A3%E9%90%B5%E8%A7%80%E9%9F%B3"
+    },
+    {
       "sourceId": "wikipedia-zh-tbrs-2026",
       "publisher": "Wikipedia",
       "publisherRoleLabel": "Encyclopedia",
@@ -21552,6 +27962,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026",
       "url": "https://zh.wikipedia.org/wiki/%E4%B8%8B%E5%85%B3%E6%B2%B1%E8%8C%B6"
+    },
+    {
+      "sourceId": "wikipedia-zh-xintai-factory",
+      "publisher": "Wikipedia",
+      "publisherRoleLabel": "Encyclopedia",
+      "title": "The Xintai tea factory of Hankou",
+      "author": "",
+      "publishedDate": "2026",
+      "url": "https://zh.wikipedia.org/wiki/%E6%96%B0%E6%B3%B0%E8%8C%B6%E5%8E%82"
     },
     {
       "sourceId": "wikipedia-zh-xinyang",
@@ -21725,6 +28144,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9261264"
     },
     {
+      "sourceId": "xiangcun-zhu-xuelan-2026",
+      "publisher": "China Rural Revitalization, carried by NetEase",
+      "publisherRoleLabel": "Profile",
+      "title": "Zhu Xuelan, the tea basket girl of Shanping",
+      "author": "",
+      "publishedDate": "2026-08-09",
+      "url": "https://c.m.163.com/news/a/L3SLQE0L0514BL38.html"
+    },
+    {
       "sourceId": "xiao-2021",
       "publisher": "Frontiers in Nutrition",
       "publisherRoleLabel": "Original research",
@@ -21759,6 +28187,60 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Wang Xing-Cai and others",
       "publishedDate": "2026",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13651642/"
+    },
+    {
+      "sourceId": "xinhua-jingyang-fu-2023",
+      "publisher": "Xinhua",
+      "publisherRoleLabel": "News report",
+      "title": "Jingyang Fu tea, a scent along the Silk Road",
+      "author": "",
+      "publishedDate": "2023-02-28",
+      "url": "https://www.news.cn/food/20230228/9f19e066999f4ee1a3f888670cb99489/c.html"
+    },
+    {
+      "sourceId": "xinhua-jingyang-history-2011",
+      "publisher": "Xinhua, carried on a Sina blog",
+      "publisherRoleLabel": "History feature",
+      "title": "Jingyang Fu brick, witness to the merchants of Shaanxi",
+      "author": "",
+      "publishedDate": "2011-08-03",
+      "url": "https://blog.sina.com.cn/s/blog_66257c350100wlo9.html"
+    },
+    {
+      "sourceId": "xinhua-keemun-2023",
+      "publisher": "Xinhua",
+      "publisherRoleLabel": "News report",
+      "title": "Keemun, the red tea known around the world",
+      "author": "",
+      "publishedDate": "2023-04-13",
+      "url": "https://www.news.cn/politics/2023-04/13/c_1129519309.htm"
+    },
+    {
+      "sourceId": "xinhua-palace-tea-2021",
+      "publisher": "Xinhua",
+      "publisherRoleLabel": "News report",
+      "title": "The tree-shaped roll of tea the Jiaqing emperor laid by",
+      "author": "",
+      "publishedDate": "2021-11-02",
+      "url": "https://www.news.cn/politics/2021-11/02/c_1128022258.htm"
+    },
+    {
+      "sourceId": "xinhua-yingde-red-2023",
+      "publisher": "Xinhua, carried by Phoenix News",
+      "publisherRoleLabel": "News report",
+      "title": "Yingde red tea",
+      "author": "",
+      "publishedDate": "2023",
+      "url": "https://news.ifeng.com/c/8PyOnHInepD"
+    },
+    {
+      "sourceId": "xinhua-zhongcha-75-2024",
+      "publisher": "Xinhua",
+      "publisherRoleLabel": "News agency",
+      "title": "Seventy-five years of China Tea",
+      "author": "",
+      "publishedDate": "2024-11-23",
+      "url": "https://www.news.cn/food/20241122/442141267d1b47ec841360afdd9e3bf5/c.html"
     },
     {
       "sourceId": "xinyang-compare-2026",
@@ -21813,6 +28295,42 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Kai Xu, Caiyun Tian et al.",
       "publishedDate": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9222269/"
+    },
+    {
+      "sourceId": "xu-white-tea-storage-2019",
+      "publisher": "Food Science and Nutrition",
+      "publisherRoleLabel": "Original research",
+      "title": "Effect of storage time on antioxidant activity and inhibition on α-Amylase and α-Glucosidase of white tea",
+      "author": "Xu P and others",
+      "publishedDate": "2019",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6493899/"
+    },
+    {
+      "sourceId": "xu-xiake-diary-dian-12",
+      "publisher": "Wikisource",
+      "publisherRoleLabel": "Historical text",
+      "title": "Xu Xiake’s travels, Yunnan diary, part twelve",
+      "author": "Xu Xiake",
+      "publishedDate": "1639",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%8D%81%E4%BA%8C"
+    },
+    {
+      "sourceId": "xu-xiake-diary-dian-8",
+      "publisher": "Wikisource",
+      "publisherRoleLabel": "Historical text",
+      "title": "Xu Xiake’s travels, Yunnan diary, part eight",
+      "author": "Xu Xiake",
+      "publishedDate": "1639",
+      "url": "https://zh.wikisource.org/wiki/%E5%BE%90%E9%9C%9E%E5%AE%A2%E9%81%8A%E8%A8%98/%E6%BB%87%E9%81%8A%E6%97%A5%E8%A8%98%E5%85%AB"
+    },
+    {
+      "sourceId": "xunyang-evening-xiushui-2013",
+      "publisher": "Xunyang Evening News, on a Sina blog",
+      "publisherRoleLabel": "Local history feature",
+      "title": "The tea merchants of Xiushui",
+      "author": "Xie Xiaoming",
+      "publishedDate": "2013-02-20",
+      "url": "https://blog.sina.com.cn/s/blog_6095a88b0101bexi.html"
     },
     {
       "sourceId": "yabukita-snp-2019",

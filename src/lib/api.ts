@@ -2003,8 +2003,9 @@ export const api = {
     // Share pay link, from an invoice. The link already exists once the order
     // has a live pay URL; this hands it back with the customer's number and
     // the balance owed, for the share sheet.
-    mintPayLink: async (id: string): Promise<InvoicePayLinkShare> => {
-      return authedFetch(`${API_URL}/api/invoices/${encodeURIComponent(id)}/pay-link`, { method: 'POST', body: '{}' });
+    /** `receipt` also accepts a paid invoice, whose link opens as the receipt. */
+    mintPayLink: async (id: string, options: { receipt?: boolean } = {}): Promise<InvoicePayLinkShare> => {
+      return authedFetch(`${API_URL}/api/invoices/${encodeURIComponent(id)}/pay-link`, { method: 'POST', body: JSON.stringify(options.receipt ? { receipt: true } : {}) });
     },
     getItems: async (id: string) => {
       return authedFetch(`${API_URL}/api/invoices/${id}/items`)

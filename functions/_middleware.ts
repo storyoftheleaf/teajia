@@ -153,6 +153,10 @@ export const DOOR_META: Record<string, Meta> = {
     title: 'The Tea Wisdom Base · Teajia',
     description: 'What a tea is, held once, true regardless of who stocks it.',
   },
+  '/wisdom/yixing-pots': {
+    title: 'Old Yixing teapots · Teajia',
+    description: 'Where they were found, how far they traveled, who copied them, and what they sell for now.',
+  },
   '/tea-table': {
     title: 'The Tea Table · Teajia',
     description: 'What people made here, over tea.',

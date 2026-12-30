@@ -3,943 +3,963 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "wuyi-cai-cha:uses",
-    "pageId": "wuyi-cai-cha",
-    "sectionKey": "uses",
-    "label": "What it is made into",
+    "claimId": "rou-gui:lookalikes",
+    "pageId": "rou-gui",
+    "sectionKey": "lookalikes",
+    "label": "Not to be confused with",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "wuyi-cai-cha"
+      "cultivar": "rou-gui"
     },
     "terms": [
       {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "Zhèngshān Xiǎozhǒng",
-        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
+        "original": "肉桂香",
+        "pinyin": "ròu guì xiāng",
+        "gloss": "cinnamon fragrance, a Dancong"
       },
       {
         "original": "水仙",
         "pinyin": "shuǐ xiān",
         "gloss": "Shui Xian, water immortal; also the narcissus"
-      },
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
       }
     ],
     "rev": 1,
-    "scope": "Red tea and rock oolong",
-    "text": "In Tongmu, high in the Wuyi nature reserve, Cai Cha is the leaf of Lapsang Souchong. A 2026 study of aged Lapsang took all its leaf from one Tongmu garden of Wuyi Cai Cha. Lower down among the cliffs it goes into rock oolong, and in the later twentieth century it and Shui Xian were the main materials there. Most rock gardens are now planted with chosen clones such as Rou Gui and Shui Xian.",
+    "scope": "Confusable names",
+    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
     "sourceIds": [
-      "global-tea-hut-2019-09-p55",
-      "lapsang-longan-2026"
+      "liu-2022-oolong-chloroplast",
+      "zhang-wuyi-2024"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "wuyi-mountains:nature",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "nature",
-    "label": "Why tea grows well here",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "岩",
-        "pinyin": "yán",
-        "gloss": "rock; cliff"
-      }
-    ],
-    "rev": 1,
-    "scope": "The physical setting of Wuyi (rock, climate, fog) as the commonly given reason for its tea; not a claim about any single tea.",
-    "text": "Wuyi is steep, wet and misty. The mountains hold in warm air from the sea, so rain is heavy and fog is common through the year. In the eastern part, red sandstone peaks rise out of the Nine-Bend River gorge as cliffs with flat tops. The west is mostly volcanic rock and granite. Tea bushes grow in the thin, stony soil of the ravines, on ledges and between rocks, where the ground drains fast and mist settles on the slopes. This is the reason people give for the mineral, stony character they look for in Wuyi tea, and for the slow growth of the bushes.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:on-a-label",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "on-a-label",
-    "label": "Wuyi on a label",
-    "axis": "place",
+    "claimId": "rou-gui:notice",
+    "pageId": "rou-gui",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "What the word Wuyi on a tea's origin does and does not tell a buyer.",
-    "text": "Wuyi is a famous name, and it is used on a wide range of tea. As a protected name, Wuyi rock tea is oolong grown anywhere in Wuyishan City from suitable cultivars and made by the Wuyi method. The scenic area is a much smaller core inside that. Tea from other parts of Fujian can still be sold with a Wuyi style name, and the name Da Hong Pao in particular is used loosely. A label that says only Wuyi or Wuyi Mountains, without naming a zone or a pit, does not say how close to the core the tea grew. Ask for the zone and the cultivar when you want to know.",
-    "sourceIds": [
-      "rougui-origin-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:two-teas",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "two-teas",
-    "label": "Two kinds of tea, two parts of the mountain",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
-    },
-    "terms": [
-      {
-        "original": "桐木",
-        "pinyin": "Tóngmù",
-        "gloss": "Tongmu village, source of Lapsang Souchong"
-      },
-      {
-        "original": "正山小种",
-        "pinyin": "zhèngshān xiǎozhǒng",
-        "gloss": "Lapsang Souchong"
-      }
-    ],
-    "rev": 1,
-    "scope": "That Wuyi covers both rock oolong and Lapsang from the northern edge, from different ground.",
-    "text": "Wuyi is known for two very different teas, and they come from different ground. Rock oolong, such as Da Hong Pao, Rougui and Shui Xian, comes from the rocky valleys and cliffs lower down. Lapsang Souchong, the original smoked black tea, comes from the high northern edge of the range around Tongmu village, close to the Jiangxi border, in forested country that is also protected. Tongmu is widely called the birthplace of Chinese black tea. Both are sold as Wuyi tea, so a Wuyi label does not tell you which kind you have. The pages on rock tea and Lapsang cover each.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuyi-mountains:where-it-is",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "where-it-is",
-    "label": "Where the Wuyi Mountains are",
-    "axis": "place",
-    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
+      "cultivar": "rou-gui"
     },
-    "terms": [
-      {
-        "original": "武夷山",
-        "pinyin": "Wǔyíshān",
-        "gloss": "Wuyi Mountains; also the city of Wuyishan"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Location and protected status of the Wuyi Mountains as a tea place.",
-    "text": "The Wuyi Mountains run along the border of northern Fujian and Jiangxi in south-east China. The tea town is Wuyishan City, in Fujian. The range is a UNESCO World Heritage site, listed in 1999, and much of it is protected forest and nature reserve. Tea grows in several different parts of it, from the river valleys to the high northern edge, and the parts make different teas.",
-    "sourceIds": [],
+    "scope": "General impressions across teas of the cultivar",
+    "text": "People often notice a warm, sharp spice like cassia bark, with fruit and flowers around it, a full, mellow, heavy liquor and a long sweet aftertaste. The spice is clearer in some teas than in others.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "wuyi-mountains:zones",
-    "pageId": "wuyi-mountains",
-    "sectionKey": "zones",
-    "label": "The core, the edge and the river banks",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
+    "claimId": "rou-gui:parentage",
+    "pageId": "rou-gui",
+    "sectionKey": "parentage",
+    "label": "Parents unknown",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "wuyi mountains"
-      ]
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "大红袍",
+        "pinyin": "dà hóng páo",
+        "gloss": "Da Hong Pao, big red robe"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage",
+    "text": "Rou Gui's parents are not known. When five classic Wuyi bushes, Rou Gui among them, were compared by their chloroplast DNA, which follows the mother's line only, they did not group together. That suggests Wuyi's bushes parted ways early. In a second comparison Rou Gui's nearest match was Da Hong Pao, so the two may share an old mother line.",
+    "sourceIds": [
+      "fan-wuyi-cp-2022",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rou-gui:place-why",
+    "pageId": "rou-gui",
+    "sectionKey": "place-why",
+    "label": "The same bush on different ground",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rou-gui"
     },
     "terms": [
       {
         "original": "正岩",
-        "pinyin": "zhèngyán",
-        "gloss": "true rock; the core zone"
+        "pinyin": "zhèng yán",
+        "gloss": "true rock, the core area"
       },
       {
-        "original": "半岩",
-        "pinyin": "bànyán",
-        "gloss": "half rock; the ring around the core"
+        "original": "马头岩",
+        "pinyin": "Mǎtóu Yán",
+        "gloss": "Matou Rock, horse head rock"
       },
       {
-        "original": "洲茶",
-        "pinyin": "zhōuchá",
-        "gloss": "river-bank or islet tea"
-      },
-      {
-        "original": "外山茶",
-        "pinyin": "wàishānchá",
-        "gloss": "outer-mountain tea"
-      },
-      {
-        "original": "三坑两涧",
-        "pinyin": "sān kēng liǎng jiàn",
-        "gloss": "three pits and two streams; the best-known core sites"
+        "original": "慧苑坑",
+        "pinyin": "Huìyuàn Kēng",
+        "gloss": "Huiyuan ravine"
       }
     ],
     "rev": 1,
-    "scope": "The trade's zone naming for rock tea within Wuyi; describes a classification habit, not the quality of any one lot.",
-    "text": "The trade sorts Wuyi tea by how stony the ground is and how close it is to the scenic core. Zheng yan, true rock, is the core of about 70 square kilometres, with steep rocky ground. Its best-known part is the three pits and two streams, among them Niulan Keng and Huiyuan Keng. Ban yan, half rock, is the ring around the core, with less rock in the soil. Zhou cha is tea from the flat, sandy ground along the river. Wai shan, outer mountain, is tea from farther away still. Most buyers and growers say the stony character fades with distance from the core, though the zones are a trade habit and not a guarantee of any one cup. The shop's page on Wuyi rock tea covers how these teas are made and judged.",
-    "sourceIds": [],
+    "scope": "Effect of growing place on the cultivar",
+    "text": "The same bush gives a different tea on different ground. A 2022 study compared Rou Gui from Matou Rock, which is a peak, from the Huiyuan ravine, and from ordinary gardens in Xin Village. The peak tea showed the cinnamon note most clearly and for longest. The ravine tea was the most floral and fruity. The village tea had some of the spice, but less of it. In a 2024 study one maker worked leaf from four areas, and for both Rou Gui and Shui Xian the tea from Zhengyan, the rock core, came out first with the tasting panel. Both sets were small, so they show that ground can shift the tea and not what every peak or ravine will give.",
+    "sourceIds": [
+      "xu-rougui-2022",
+      "zhang-wuyi-2024"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "wuzhou-tea-factory:on-a-label",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "on-a-label",
-    "label": "Reading it on a label",
-    "axis": "maker_history",
+    "claimId": "rou-gui:plant",
+    "pageId": "rou-gui",
+    "sectionKey": "plant",
+    "label": "A late shrub",
+    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
+      "cultivar": "rou-gui"
+    },
+    "terms": [
+      {
+        "original": "水仙",
+        "pinyin": "shuǐ xiān",
+        "gloss": "Shui Xian, water immortal; also the narcissus"
+      }
+    ],
+    "rev": 1,
+    "scope": "Growth habit and season",
+    "text": "Rou Gui is a shrub with medium-sized leaves that buds late, so its spring picking comes after that of the early bushes. Shui Xian, its usual neighbour, is late too but grows as a small tree with large leaves. Rou Gui is planted widely because its character is distinct and stable.",
+    "sourceIds": [
+      "xu-rougui-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rui-xiang:aroma",
+    "pageId": "rui-xiang",
+    "sectionKey": "aroma",
+    "label": "Flowers and fruit in the cup",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rui-xiang"
     },
     "terms": [],
     "rev": 2,
-    "scope": "label reading",
-    "text": "Three Cranes or Wuzhou Tea Factory on a basket names the maker. It does not give an age, a garden or a grade. It also does not stand for every tea sold as Wuzhou Liu Bao, since several other brands come from the same city.",
+    "scope": "One comparison of finished teas",
+    "text": "One tea master made rock tea from 16 different bushes for a 2023 study. Five of them were modern ones bred from Huang Dan, Rui Xiang and Jin Mu Dan among them. Compared two by two, most of the scent compounds that differed were stronger in Rui Xiang than in its four relatives, though one of them, Huang Guan Yin, had more scent in all. Tasters scored Rui Xiang high for both flowers and fruit.",
     "sourceIds": [
-      "global-tea-hut-2016-12-p21"
+      "yue-2023-wuyi-aroma"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "wuzhou-tea-factory:piling-history",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "piling-history",
-    "label": "Building a better heap",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [
-      {
-        "original": "堆闷",
-        "pinyin": "dui men",
-        "gloss": "piling steamed leaf to ferment"
-      }
-    ],
-    "rev": 1,
-    "scope": "hot heaping in refining, 1950s",
-    "text": "In its early days the factory steamed the rough leaf and heaped it about a metre high to ferment. From 1956 it built the heap to about one and a half metres, adding steamed leaf layer by layer, walling it with boards of China fir and laying a wet straw mat over the top. After about a day the tea was ready for its second steaming.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:piling-why",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "piling-why",
-    "label": "Why half a metre mattered",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "why pile depth changes the result",
-    "text": "A heap of freshly steamed leaf ferments on the heat and water it can keep. At about a metre the Wuzhou pile was too shallow. The steam escaped, the leaf was often under fermented, and the liquor came out short of red with a bitter, drying edge that lingered. The taller pile answered each part of that. Every layer was pressed as it went on, though the middle was left loose enough not to turn solid. Water was sprinkled on the floor so the bottom layer stayed moist, and the boards and wet mat closed the sides and the top. More warmth and damp stayed where the change happens, and the fermentation came out fuller and more even.",
-    "sourceIds": [
-      "global-tea-hut-2017-12-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:state-era",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "state-era",
-    "label": "The finishing house of the planned years",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "state buying from 1954",
-    "text": "In 1953 Wuzhou still had more than ten private tea firms, most of them family workshops. The next year the state began to stop private firms from buying rough leaf. A state supply department bought it at set grades and prices and sent all of it to the Wuzhou Tea Factory for finishing. For those years the story of the factory and the story of finished Liu Bao run very close together.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou-tea-factory:who",
-    "pageId": "wuzhou-tea-factory",
-    "sectionKey": "who",
-    "label": "Who the maker is",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "sanhe",
-        "cranes"
-      ]
-    },
-    "terms": [
-      {
-        "original": "三鹤",
-        "pinyin": "san he",
-        "gloss": "Three Cranes"
-      }
-    ],
-    "rev": 2,
-    "scope": "the factory, not Liu Bao as a whole",
-    "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p21",
-      "global-tea-hut-2016-12-p43"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou:history",
-    "pageId": "wuzhou",
-    "sectionKey": "history",
-    "label": "How the trade fell and came back",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 1,
-    "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
-    "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou:liu-bao-trade",
-    "pageId": "wuzhou",
-    "sectionKey": "liu-bao-trade",
-    "label": "Wuzhou and Liu Bao",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuzhou's role in the Liu Bao trade, apart from any single factory",
-    "text": "Liu Bao is named for the town of Liubao, which lies in Cangwu County under Wuzhou, so the tea is grown and first made in the countryside around the city and not in the city itself. Wuzhou was where it was gathered, finished and sent on. Tea came down from the hills by small boat and raft to the river, then by larger boat to Guangzhou, and from there by sea to the Chinese communities of Malaya and Southeast Asia. The trade still calls this the old tea-boat road. This is why Liu Bao is commonly called a Wuzhou tea even though Liubao town is the source of its name.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou:on-a-label",
-    "pageId": "wuzhou",
-    "sectionKey": "on-a-label",
-    "label": "Wuzhou on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the word Wuzhou does and does not tell a buyer on a Liu Bao label",
-    "text": "Wuzhou on a label names a city and its tea area, not a single maker. A Liu Bao sold as Wuzhou can come from a farm in Cangwu, from a factory in the city, or from one of the other counties around it, and the word alone does not say which. Liubao or Cangwu is the narrower claim and points to the original home of the tea. The Wuzhou Tea Factory is one maker in the city and has its own page, so its history is not the history of every Wuzhou tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou:river-port",
-    "pageId": "wuzhou",
-    "sectionKey": "river-port",
-    "label": "The river port",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wuzhou as a river port and gateway to the coast",
-    "text": "Wuzhou is the gate between Guangxi and the coast. Goods from the hills of eastern Guangxi came down the rivers to its port and went on by water to Guangzhou, Hong Kong and the sea. It was opened to foreign trade as a treaty port in 1897, and it is still described as the main river port of Guangxi. For tea this meant a simple thing: leaf made in the hills had to reach Wuzhou to reach the world.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wuzhou:where-it-is",
-    "pageId": "wuzhou",
-    "sectionKey": "where-it-is",
-    "label": "Where Wuzhou is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 2,
-    "scope": "Wuzhou's position in Guangxi and on the rivers",
-    "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
-    "sourceIds": [
-      "wikipedia-wuzhou-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:house-style-why",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "house-style-why",
-    "label": "Why its shapes matter",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紧茶",
-        "pinyin": "jin cha",
-        "gloss": "tight tea, a mushroom shape"
-      },
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "bowl shaped pressed tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "traditional shape and grade practice",
-    "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:maker-history",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "maker-history",
-    "label": "A Dali maker built on the border trade",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "康藏茶厂",
-        "pinyin": "kangzang chachang",
-        "gloss": "Kham and Tibet tea factory"
-      }
-    ],
-    "rev": 2,
-    "scope": "founding and first products",
-    "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
-    "sourceIds": [
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:reading-the-name",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "reading-the-name",
-    "label": "What the Xiaguan name tells you",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "the name on a label",
-    "text": "Xiaguan on a wrapper names a town and a maker. It says where the tea was pressed and by whom, and leaves open where the leaf grew and how old the trees were. The factory has pressed tight tea, tuo, cakes and squares, under its own marks and under Zhong Cha, so each piece has to be read from its own wrapper.",
-    "sourceIds": [
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:ripe-pu-er",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "ripe-pu-er",
-    "label": "Ripe pu'er at Xiaguan",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "ripe tea at Xiaguan in the 1970s",
-    "text": "Xiaguan was one of the three Yunnan factories sent to learn wet piling in Guangdong, a trip usually dated to 1973. Ho King Shing, a Hong Kong merchant, remembers it differently: a first attempt that failed, a return in 1971, and Xiaguan succeeding before the others but staying with raw tea for the border. Its ripe tuo, number 7663, is remembered among the well made ripe teas of the early years.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p19",
-      "global-tea-hut-2017-11-p23",
-      "global-tea-hut-2017-11-p39"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:state-era",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "state-era",
-    "label": "From state factory to company",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "松鹤",
-        "pinyin": "song he",
-        "gloss": "pine and crane"
-      }
-    ],
-    "rev": 2,
-    "scope": "ownership 1949 to 2004",
-    "text": "Production stopped in 1949, and in 1950 the works became a factory of the state tea company. From 1952 it used the Zhong Cha mark, and in 1955 the old private tea firms of Xiaguan were folded into it. Its own pine and crane mark for tuo came in 1992. It became a joint stock company two years later and passed into private hands in 2004. A piece from the state years and a recent one share a place and a name under very different owners.",
-    "sourceIds": [
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-qing-gan:definition",
-    "pageId": "xiao-qing-gan",
+    "claimId": "rui-xiang:definition",
+    "pageId": "rui-xiang",
     "sectionKey": "definition",
-    "label": "What Xiao Qing Gan is",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "label": "Easy to grow, easy to like",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "xiao-qing-gan"
+      "cultivar": "rui-xiang"
     },
     "terms": [
       {
-        "original": "小青柑",
-        "pinyin": "xiao qing gan",
-        "gloss": "small green mandarin"
-      },
-      {
-        "original": "柑普",
-        "pinyin": "gan pu",
-        "gloss": "mandarin and pu'er"
-      },
-      {
-        "original": "茶枝柑",
-        "pinyin": "Chachi gan",
-        "gloss": "the Chachi mandarin of Xinhui"
-      },
-      {
-        "original": "新会陈皮",
-        "pinyin": "Xinhui chenpi",
-        "gloss": "aged mandarin peel of Xinhui"
+        "original": "瑞香",
+        "pinyin": "ruì xiāng",
+        "gloss": "fragrance of good fortune"
       }
     ],
     "rev": 1,
-    "scope": "The product, its fruit and the name.",
-    "text": "Xiao Qing Gan means small green mandarin. The fruit is picked before it colours, its flesh is taken out, ripe pu'er is packed into the whole skin, and the two are dried into one object. The mandarin is the Chachi of Xinhui in Guangdong, the same fruit whose peel is dried and aged as Xinhui chenpi. Ganpu, mandarin and pu'er, is the wider name, and it covers unripe, nearly ripe and ripe fruit alike.",
+    "scope": "What sets the plant apart",
+    "text": "What stands out about Rui Xiang is how forgiving it is. Chen Rongbing, who bred it, says it makes good green tea, red tea or oolong and does not ask for much skill. As rock tea it smells of flowers and sweet fruit, and he says that at its best some people take it for Rou Gui. It is picked a week to ten days after its mother, Huang Dan, the Anxi bush also sold as Huang Jin Gui.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "rui-xiang:story",
+    "pageId": "rui-xiang",
+    "sectionKey": "story",
+    "label": "The scent that woke a monk",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "rui-xiang"
+    },
+    "terms": [
+      {
+        "original": "瑞香",
+        "pinyin": "ruì xiāng",
+        "gloss": "fragrance of good fortune"
+      }
+    ],
+    "rev": 1,
+    "scope": "The name story, told as a story, and who bred the plant",
+    "text": "An old book tells of a monk on Mount Lu who lay down on a flat rock one day and fell asleep. In his dream he smelled a flower, so strong that it woke him. He got up and followed the scent until he found it. He called it shui xiang, sleeping fragrance. People everywhere marvelled at it and took it for a lucky sign, and by changing one word they made it rui xiang, the fragrance of good fortune.\n\nThe book is about a thousand years old, and the flower is the winter daphne. The tea is young. Chen Rongbing and his colleagues at Fujian's tea institute picked it out from seedlings of Huang Dan, a bush known for its scent, and finished the work in 2003. While it was being tested it was called 305, and some growers still call it that.\n\nIt is often sold as an older bush, Bai Rui Xiang, the white one, which has its own story. They say that in a long drought a woodcutter saw a girl in white carrying water up the mountain before dawn. He followed her and watched her pour it out for a tea bush. When he came close she was gone, and only the bush was there, green, with a pale trunk.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ruicaokui:definition",
+    "pageId": "ruicaokui",
+    "sectionKey": "definition",
+    "label": "What Ruicaokui is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "瑞草魁",
+        "pinyin": "rui cao kui",
+        "gloss": "chief of auspicious plants"
+      },
+      {
+        "original": "鸦山",
+        "pinyin": "Ya shan",
+        "gloss": "Crow Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named tea and its county",
+    "text": "Ruicaokui is a green tea from Langxi county in the south east of Anhui, on the slopes of Ya Mountain where Anhui meets Zhejiang and Jiangsu. The name is an old literary one, the chief of auspicious plants. The dry leaf is straight and slim, tender green with some down. It remains a small local tea, far less known than Huangshan Maofeng or Taiping Houkui, and its full protected name is Yashan Ruicaokui.",
     "sourceIds": [
-      "deng-2023"
+      "wiki-langxi-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "xiao-qing-gan:making",
-    "pageId": "xiao-qing-gan",
+    "claimId": "ruicaokui:making",
+    "pageId": "ruicaokui",
     "sectionKey": "making",
-    "label": "How it is made",
-    "axis": "grade",
-    "basis": "sourced",
+    "label": "The tea today",
+    "axis": "process",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "xiao-qing-gan"
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
     },
     "terms": [
       {
-        "original": "生晒",
-        "pinyin": "sheng shai",
-        "gloss": "drying in the sun"
+        "original": "地理标志",
+        "pinyin": "dili biaozhi",
+        "gloss": "geographical indication"
       }
     ],
     "rev": 1,
-    "scope": "Processing steps and the drying choices.",
-    "text": "A hole about 2 centimetres wide is cut in the top of the fresh fruit and the flesh is drawn out, leaving the skin whole. The skin is cleaned and filled with tea, then dried. Drying is where makers part ways: some leave the fruit in the sun, some use warm ovens, and some do a little of each. In one batch made for a study, the filled fruit was heated at 80 degrees Celsius for two hours and then dried at 42 degrees for a day.",
+    "scope": "Present day tea and its protected status",
+    "text": "Today it is a spring tea of tender buds and young leaf: fixed with heat, worked into straight strips and dried. Picking starts early, in March in a forward year. Langxi registered the name as an agricultural geographical indication in 2010, and it was recognised again as a national geographical indication product in 2025, which ties the name to this county and its method.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ruicaokui:name-history",
+    "pageId": "ruicaokui",
+    "sectionKey": "name-history",
+    "label": "A name borrowed from a poem",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "横纹茶",
+        "pinyin": "heng wen cha",
+        "gloss": "cross marked tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of the name; the link to the poem is unproven",
+    "text": "The words come from a poem on a tea mountain by Du Mu of the Tang dynasty, which calls tea the chief of auspicious plants. Later books attach the phrase to a tea of this district with marks running across its leaf. Whether the poet had these hills in mind is not settled: his poem speaks of the Wu country to the east, and as a phrase it could praise tea at large. The county counts its tea as tribute from the Tang onward.",
     "sourceIds": [
-      "deng-2023",
-      "xiao-2021"
+      "wiki-langxi-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "xiao-qing-gan:notice",
-    "pageId": "xiao-qing-gan",
+    "claimId": "ruicaokui:old-record",
+    "pageId": "ruicaokui",
+    "sectionKey": "old-record",
+    "label": "Ya Mountain in the old books",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雅山",
+        "pinyin": "Ya shan",
+        "gloss": "the older writing of the mountain name"
+      },
+      {
+        "original": "建平",
+        "pinyin": "Jianping",
+        "gloss": "old name of Langxi"
+      }
+    ],
+    "rev": 1,
+    "scope": "Historical mention of Yashan tea",
+    "text": "The mountain's tea is on record long before the present product. An essay on spring waters by Ye Qingchen of the Song dynasty, quoted in the 18th century continuation of Lu Yu's Classic of Tea, ranks Yashan tea first among the teas of Xuanzhou and Shezhou, and names it beside Mengding of Sichuan. The translators place that Yashan at Jianping, the old name for Langxi. The ranking shows the hills were known. It does not tell us how that tea was made or how it tasted.",
+    "sourceIds": [
+      "global-tea-hut-2019-11-p24"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ruicaokui:shape-why",
+    "pageId": "ruicaokui",
+    "sectionKey": "shape-why",
+    "label": "What straightening does",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "anhui"
+      ],
+      "name_any": [
+        "ruicaokui",
+        "ruicao",
+        "rui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "A shaping trial on Zhejiang leaf, not this tea",
+    "text": "Shape is not only looks, since each way of shaping works the leaf against heat differently. A 2025 study made one batch of spring leaf from Shengzhou in Zhejiang into flat, straight, curled and phoenix tail green teas. They shared most of their 60 volatile compounds but in different amounts. The straight version was judged to have a plain, neutral tea smell, the flat one cooked chestnut and the curled one freshness. The study tested neither Langxi leaf nor this tea, so read it as a guide to why a straight green tea can smell quieter than a pan pressed one.",
+    "sourceIds": [
+      "tang-shaping-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "saemidori:definition",
+    "pageId": "saemidori",
+    "sectionKey": "definition",
+    "label": "What Saemidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さえみどり",
+        "pinyin": "Saemidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Saemidori is an early Japanese green tea cultivar, bred in Kagoshima in the far south and registered in 1991. It buds ahead of Yabukita. It covers 4.4% of Japan’s tea ground, and among the cultivars made there by crossing two chosen parents none is more widely planted.\n\nThe name is clear green. Sae is brightness and midori is green, for the colour of the young leaf and of the finished tea.",
+    "sourceIds": [
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "saemidori:parentage-why",
+    "pageId": "saemidori",
+    "sectionKey": "parentage-why",
+    "label": "A cross that DNA confirms",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage test",
+    "text": "Saemidori is Yabukita crossed with Asatsuyu, and unlike some older pedigrees this one is sound. A 2021 study used it as a known case to test its DNA markers: at each marker the plant shared its copies with the two recorded parents. Its chloroplast DNA, which passes down through the mother alone, matched Yabukita. So its mother is Japan’s standard cultivar, and its father is Asatsuyu, the plant called the natural gyokuro for the sweet, savoury depth of its leaf. The child takes after its father in this: it is rich in the amino acids behind that sweetness, and buds early.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "saemidori:plant",
+    "pageId": "saemidori",
+    "sectionKey": "plant",
+    "label": "Why growers take it up",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "saemidori"
+    },
+    "terms": [
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Use to growers, lookalike name",
+    "text": "When most gardens are Yabukita, everything is ready to pick at once. Saemidori was bred partly to answer that: planted beside Yabukita, it opens the harvest some days sooner. Its name is easy to confuse with Samidori, a different plant from Uji grown mostly for shaded tea.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "saitama-prefecture:cold",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "cold",
+    "label": "Tea near its northern edge",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and leaf of Sayama",
+    "text": "This is cool country for tea, far north among Japan's tea areas, with frost in winter. The leaf is thicker than that of warmer regions, and growers have for many years selected bushes that stand the cold. People value Sayama tea for a sweet, full flavour that they trace to that thick leaf.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "saitama-prefecture:history",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "history",
+    "label": "Lost and revived",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狭山火入れ",
+        "pinyin": "Sayama hiire",
+        "gloss": "the Sayama finishing fire"
+      },
+      {
+        "original": "吉川温恭",
+        "pinyin": "Yoshikawa Yoshizumi",
+        "gloss": "a reviver of Sayama tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sayama tea history",
+    "text": "A 14th century text already counts Kawagoe in old Musashi province among the good tea places. War in the Sengoku years broke the tradition, and it was taken up again in the middle of the Edo period. In 1802 Yoshikawa Yoshizumi and two others worked out a way of firing the steamed leaf on paper, based on Uji methods, and by 1819 the tea was going to Edo in quantity. After 1868 it was shipped to North America, and around then the name Sayama tea settled.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "saitama-prefecture:where-it-is",
+    "pageId": "saitama-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Sayama tea grows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "saitama"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狭山茶",
+        "pinyin": "Sayama-cha",
+        "gloss": "Sayama tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sayama tea area",
+    "text": "Sayama tea comes mainly from the southwest of Saitama Prefecture, northwest of Tokyo, with a small piece of Tokyo itself. Iruma and Sayama city are the names tied to it. The gardens sit on the Musashino plateau, where a reddish loam built from volcanic ash lies over gravel and sandstone: ground that drains too freely for rice and suits tea.",
+    "sourceIds": [
+      "wikipedia-en-iruma-2026",
+      "wikipedia-en-sayama-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "samidori:definition",
+    "pageId": "samidori",
+    "sectionKey": "definition",
+    "label": "What Samidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
+    },
+    "terms": [
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "leaf grown in shade and dried unrolled, for grinding"
+      },
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Samidori is an Uji tea cultivar for shaded tea. Koyama Masajiro, a private breeder, selected it from the local seed-grown bushes, and Kyoto Prefecture recommended it to growers in 1954. It is grown for tencha, the leaf that is ground into matcha, and for gyokuro. It is a small planting nationally, with 0.7% of the tea ground in Japan.\n\nThe name is early green, the fresh green of new leaves.\n\nKoyama was the third head of the Uji tea house Yamamasa Koyamaen, and he picked the plant out together with a farmer, Hirano Jinnojo.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "samidori:notice",
+    "pageId": "samidori",
     "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "xiao-qing-gan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "In Xiao Qing Gan people often notice bright citrus oil first, then the dark, rounded body of ripe pu'er, with a cooling edge from the peel.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-qing-gan:peel-why",
-    "pageId": "xiao-qing-gan",
-    "sectionKey": "peel-why",
-    "label": "What a green peel has more of",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "xiao-qing-gan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two studies of peel maturity, drying heat and the tea inside.",
-    "text": "The skin of the Chachi mandarin changes as the fruit grows. A 2021 study picked it at different stages and found that the flavonoids, phenolic acids, limonin and synephrine it measured all fell the later the harvest, while the mix of aroma oils shifted from stage to stage. A young green skin is therefore the more concentrated one in those compounds. The same study found that drying at 60 degrees Celsius changed the flavonoids and the aroma compounds markedly, and it favoured the sun or a gentle 30 to 45 degrees. The tea inside changes too. While the filled fruit dried in the sun, the catechins of the tea dropped sharply as gallic acid and dark pigments built up.",
-    "sourceIds": [
-      "xiao-2021",
-      "zheng-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-qing-gan:popularity-history",
-    "pageId": "xiao-qing-gan",
-    "sectionKey": "popularity-history",
-    "label": "An old pairing in a new shape",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "xiao-qing-gan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Age of the pairing against the age of the product.",
-    "text": "Citrus peel and tea were already drunk together in the Tang dynasty, in the eighth century, and dried mandarin peel has a long life of its own in Chinese medicine and cooking. The stuffed fruit as a tea to buy is much newer. It took off in China from about 2015: the value of Ganpu tea made in 2016 was put at about 1.6 billion yuan, nearly three times the year before, and in 2017 more than 2,000 new Ganpu businesses were registered in Xinhui.",
-    "sourceIds": [
-      "xiao-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:definition",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "definition",
-    "label": "What small leaf means in Yunnan",
     "axis": "plant",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
+      "cultivar": "samidori"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Leaf colour and what people notice",
+    "text": "In matcha and gyokuro from Samidori people often notice a clear, bright green, a gentle sweetness, plenty of savoury depth and little bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "samidori:relatives",
+    "pageId": "samidori",
+    "sectionKey": "relatives",
+    "label": "Its children",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "samidori"
     },
     "terms": [
       {
-        "original": "小叶种",
-        "pinyin": "xiao ye zhong",
-        "gloss": "small leaf kind"
+        "original": "鳳春",
+        "pinyin": "Houshun",
+        "gloss": "cultivar name"
       },
       {
-        "original": "中小叶种",
-        "pinyin": "zhong xiao ye zhong",
-        "gloss": "medium and small leaf kind"
+        "original": "展茗",
+        "pinyin": "Tenmyo",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "ろくろう",
+        "pinyin": "Rokurou",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさひ",
+        "pinyin": "Asahi",
+        "gloss": "morning sun"
       }
     ],
     "rev": 1,
-    "scope": "Yunnan tea trees described as small or medium small leaf",
-    "text": "Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "xiao-ye-zhong:growing",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "growing",
-    "label": "Where it turns up",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Distribution in Yunnan",
-    "text": "Yibang, one of the old Six Great Tea Mountains, probably holds more small leaf trees than any of the others. In neighbouring Yiwu they are a very small share. Small leaf tea also grows in Yunnan outside the old mountains, on plantations mostly making green and red tea. Jingmai is sometimes spoken of as a smaller leaf mountain, but a 2023 field study files the tea of its old gardens as the large leaf Assam variety.",
+    "scope": "Offspring and their fathers",
+    "text": "Samidori is also a mother. The Uji cultivars Houshun and Tenmyo, both for gyokuro and tencha, were picked out of its seed after open pollination, so their fathers went unrecorded. DNA work has since named likely ones: Rokurou for Houshun, and Asahi, the other old tencha plant of Uji, for Tenmyo. From Rokurou, Houshun seems to have gained strong resistance to gray blight, a leaf disease against which Samidori is weaker.",
     "sourceIds": [
-      "global-tea-hut-2018-06-p19",
-      "jingmai-ancient-teagardens-jee-2023"
+      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "xiao-ye-zhong:notice",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
+    "claimId": "san-he-liu-bao:aging-warehouse",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "aging-warehouse",
+    "label": "A warehouse built for aging",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s aging warehouse as reported in 2019.",
+    "text": "In 2019 reporters stepped into Wuzhou Tea Factory’s brick-and-timber aging warehouse. Work on it began in 1953, the year the factory opened. Factory staff explained that the porous wooden boards help moderate moisture and temperature while the tea rests after fermentation.",
+    "sourceIds": [
+      "cns-wuzhou-aging-warehouse"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "san-he-liu-bao:basket-weavers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "basket-weavers",
+    "label": "The basket makers",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Baskets used by Wuzhou Tea Factory.",
+    "text": "Wuzhou Tea Factory uses handwoven bamboo baskets for its Three Cranes teas. The weave holds its shape and lets air pass through while the tea rests. The supply cooperative describes a network of village weavers, including older residents who earn an income making the baskets.",
+    "sourceIds": [
+      "china-coop-san-he-baskets"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "san-he-liu-bao:cold-water-piling",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "cold-water-piling",
+    "label": "Water and the Wuzhou pile",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory’s documented processing history.",
+    "text": "Wuzhou Tea Factory dates its cold-water piling method to 1958. Workers moisten the leaves and heap them for fermentation. Zhou Mingliang was among the first technicians to practise it. In 1963, Qin Jiquan joined the factory and learned it on shift. When He Meizhen joined the factory in 1988, Qin was one of the senior technicians who taught her.",
+    "sourceIds": [
+      "mofcom-three-cranes"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "san-he-liu-bao:export-buyers",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "export-buyers",
+    "label": "What buyers wanted from the leaf",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cangwu County export trade in 1959.",
+    "text": "In July 1959, Guangxi’s trade department circulated an account from tea makers in Buyi, in Cangwu County. Export buyers wanted a brighter, deeper red in the cup and a tighter twist to the leaf. The makers lowered the heat of the firing pan and rolled the leaves more firmly. The circular records how they changed their work in response to buyers overseas.",
+    "sourceIds": [
+      "guangxi-archives-liubao"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "san-he-liu-bao:three-cranes",
+    "pageId": "san-he-liu-bao",
+    "sectionKey": "three-cranes",
+    "label": "The three cranes",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "san-he-liu-bao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Wuzhou Tea Factory and the Three Cranes mark.",
+    "text": "San He means “Three Cranes.” Wuzhou Tea Factory traces the birds on its trademark to Hegang Tower beside the factory. The works opened for the export trade in 1953. The factory registered the Three Cranes mark in October 1991, nearly four decades later.",
+    "sourceIds": [
+      "mofcom-three-cranes"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sanjiang:buyang-story",
+    "pageId": "sanjiang",
+    "sectionKey": "buyang-story",
+    "label": "The village no one would marry into",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "sanjiang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "布央",
+        "pinyin": "bùyāng",
+        "gloss": "Buyang"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In the 1970s there was a song about Buyang. If you have a daughter, it went, don’t marry her into Buyang. The hills are poor, the water is thin and the slopes lie bare. No money, no grain, and in the end you go begging somewhere else.\n\nIn 1988 a person in Buyang lived on about 150 yuan a year. By then the village had begun to cut a road, clear the waste ground and plant tea. Thirty years later it was more than 15,000 yuan a head, and there were about 250 hectares of tea where the bare slopes had been.\n\nThe children of the first planters opened the gardens to visitors, and nearly a third of the village put money into guesthouses. Now people pay to come and see Buyang when the clouds lie below it in the morning.",
+    "sourceIds": [
+      "peoples-daily-buyang-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sanjiang:oil-tea-home",
+    "pageId": "sanjiang",
+    "sectionKey": "oil-tea-home",
+    "label": "What Sanjiang drinks at home",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
+      "origin_includes": [
+        "sanjiang"
+      ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Pu'er made from Yibang small leaf",
-    "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
+    "scope": "public Tea Wisdom page",
+    "text": "The spring buds go to the shops. At home people drink oil tea, a hot salty bowl made from bigger leaf fried in oil and poured over puffed rice.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "xiao-ye-zhong:origin-history",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "origin-history",
-    "label": "Did it come from Sichuan?",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
+    "claimId": "sanjiang:where-it-is",
+    "pageId": "sanjiang",
+    "sectionKey": "where-it-is",
+    "label": "Where Sanjiang is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
     "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
+      "origin_includes": [
+        "sanjiang"
+      ]
     },
     "terms": [
       {
-        "original": "四川",
-        "pinyin": "si chuan",
-        "gloss": "Sichuan"
+        "original": "三江",
+        "pinyin": "sānjiāng",
+        "gloss": "three rivers"
+      },
+      {
+        "original": "侗",
+        "pinyin": "dòng",
+        "gloss": "the Dong people"
       }
     ],
     "rev": 1,
-    "scope": "Origin of Yibang small leaf tea",
-    "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
+    "scope": "public Tea Wisdom page",
+    "text": "Sanjiang means three rivers. It is a Dong county in the far north of Guangxi, where it meets Hunan and Guizhou, a place of wooden villages, drum towers and covered bridges built without nails.\n\nWinter is short, and the tea wakes up early. In some years the first green tea is ready in February, a week or more ahead of the famous gardens further north, and that is what Sanjiang sells: the first taste of spring. It is small, green and brisk.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "se-zhong:definition",
+    "pageId": "se-zhong",
+    "sectionKey": "definition",
+    "label": "Everything that isn’t Tie Guan Yin",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi",
+        "fujian"
+      ],
+      "name_any": [
+        "se zhong",
+        "sezhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "色种",
+        "pinyin": "sè zhǒng",
+        "gloss": "assorted kinds"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Se zhong means something like assorted kinds. In the 1950s the tea trade sorted the oolong of Anxi into three heaps. One was Tie Guan Yin. One was Oolong, from the bush of that name. Everything else went into the third, and that was Se Zhong. There are more than fifty kinds of bush in Anxi, so it was a big heap.\n\nThe best known are Ben Shan, Mao Xie, Huang Jin Gui and Mei Zhan. A tea sold as Se Zhong is usually a blend. It is rolled into tight balls like Tie Guan Yin, and most of it is lighter.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p31"
+      "jianshu-se-zhong-2020",
+      "netease-anxi-four-2024"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "xiao-ye-zhong:parentage-why",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "parentage-why",
-    "label": "A switch near a leaf size gene",
-    "axis": "plant",
+    "claimId": "se-zhong:in-its-place",
+    "pageId": "se-zhong",
+    "sectionKey": "in-its-place",
+    "label": "Sold under a better name",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi",
+        "fujian"
+      ],
+      "name_any": [
+        "se zhong",
+        "sezhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
+    "sourceIds": [
+      "jianshu-se-zhong-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "se-zhong:singapore-story",
+    "pageId": "se-zhong",
+    "sectionKey": "singapore-story",
+    "label": "The tea the overseas Chinese drank",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi",
+        "fujian"
+      ],
+      "name_any": [
+        "se zhong",
+        "sezhong"
+      ]
     },
     "terms": [
       {
-        "original": "佛手",
-        "pinyin": "fo shou",
-        "gloss": "Buddha's hand, a large leaved cultivar"
+        "original": "白新春",
+        "pinyin": "bái xīnchūn",
+        "gloss": "Pek Sin Choon"
+      },
+      {
+        "original": "侨销茶",
+        "pinyin": "qiáo xiāo chá",
+        "gloss": "tea for the Chinese overseas"
       }
     ],
     "rev": 1,
-    "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
-    "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
+    "scope": "public Tea Wisdom page",
+    "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
     "sourceIds": [
-      "an-2022-ovate"
+      "mindu-overseas-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sencha:definition",
+    "pageId": "sencha",
+    "sectionKey": "definition",
+    "label": "What sencha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "simmered or infused tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, process family, share of production, difference from matcha and gyokuro",
+    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-sencha-en"
     ],
     "reviewState": "approved"
   }

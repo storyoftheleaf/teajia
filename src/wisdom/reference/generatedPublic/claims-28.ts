@@ -3,952 +3,957 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "oriental-beauty:notice",
-    "pageId": "oriental-beauty",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
+    "claimId": "liubao-town:old-population-why",
+    "pageId": "liubao-town",
+    "sectionKey": "old-population-why",
+    "label": "A borrowed set of genes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "突肋茶",
+        "pinyin": "tūlèi chá",
+        "gloss": "Camellia costata"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of the Liubao tea population",
+    "text": "A 2025 study read the DNA of 27 Liubao tea plants and found two family histories in one population. It looked first at the chloroplast, the green part of the cell, which carries a small set of genes of its own. By those genes one group sat among ordinary cultivated tea, while the other grouped with a different species, Camellia costata. By the genes in the cell nucleus, all 27 were tea and stood far from that species. The likely story is an ancient cross. A forebear of some Liubao bushes took on the chloroplast of its relative and kept it ever since. The authors date this to about 1.55 million years ago, long before anyone farmed tea. They also found the population unusually varied.",
+    "sourceIds": [
+      "yao-liupao-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:shanping-history",
+    "pageId": "liubao-town",
+    "sectionKey": "shanping-history",
+    "label": "The girl who was not meant to learn",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
       "origin_includes": [
-        "taiwan"
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山坪",
+        "pinyin": "shānpíng",
+        "gloss": "Shanping"
+      },
+      {
+        "original": "祝雪兰",
+        "pinyin": "zhù xuělán",
+        "gloss": "Zhu Xuelan"
+      },
+      {
+        "original": "瑶",
+        "pinyin": "yáo",
+        "gloss": "the Yao people"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Shanping is a Yao village high above the town. Zhu Xuelan was born there in 1971, into a family with its own way of making Liu Bao, and a rule about it. It was never taught to outsiders, and it went to sons, never to daughters.\n\nAt sixteen she learned it anyway, from her mother’s father. She picked before daylight and sat up nights beside the heaped leaf, feeling how warm it was.\n\nThen she broke the other half of the rule and taught anyone who asked, for nothing. If a family had nowhere to work, she brought the lesson to them. When people asked how she would earn a living once everyone knew how, she said that if only she got rich, that was no kind of rich. More than eighty tea makers have learned from her.",
+    "sourceIds": [
+      "xiangcun-zhu-xuelan-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:tea-street-history",
+    "pageId": "liubao-town",
+    "sectionKey": "tea-street-history",
+    "label": "Hekou Street",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nèi fēi",
+        "gloss": "inner ticket naming the maker"
+      },
+      {
+        "original": "茶庄",
+        "pinyin": "cházhuāng",
+        "gloss": "tea trading house"
+      }
+    ],
+    "rev": 1,
+    "scope": "The trading town up to the war",
+    "text": "The trade gathered on Hekou Street, beside the river. Merchants from Guangdong bought leaf there, steamed it into baskets, and sent it off by small boat on the first stage to Guangzhou. Some houses put a printed ticket inside the tea to prove whose it was. When Guangzhou fell in October 1938 the boats stopped, and two tea buyers were stranded in Liubao with their stock. They sold it in 1945, seven years old, at about four times the usual price, a story still told there as early proof of what age does for this tea.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p43",
+      "global-tea-hut-2017-12-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "liubao-town:where-it-is",
+    "pageId": "liubao-town",
+    "sectionKey": "where-it-is",
+    "label": "A town of many villages",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "liubao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六堡",
+        "pinyin": "Liùbǎo",
+        "gloss": "six forts"
+      },
+      {
+        "original": "合口",
+        "pinyin": "Hékǒu",
+        "gloss": "the river landing where streams meet"
+      }
+    ],
+    "rev": 1,
+    "scope": "The villages and their two kinds of land",
+    "text": "Liubao is a town in the hills of northern Cangwu, and the name covers far more than one street. Tangping, Siliu, Buyi, Lichong, Shanping, Gongping, Wutong and Daning are all villages of it. The west and north west are steep, with few fields, and that is where the older tea centres are. The lower valleys, around Hekou and Dazhong, grew rice, bamboo and timber, with tea in places. Two teas from Liubao can come from quite different ground.",
+    "sourceIds": [
+      "global-tea-hut-2017-12-p15",
+      "wiki-liubao-town-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:definition",
+    "pageId": "long-jing-43",
+    "sectionKey": "definition",
+    "label": "What Longjing 43 is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [
+      {
+        "original": "龙井43号",
+        "pinyin": "long jing si shi san hao",
+        "gloss": "Longjing number 43"
+      },
+      {
+        "original": "无性系",
+        "pinyin": "wu xing xi",
+        "gloss": "clonal line"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nature, origin, number and recognition.",
+    "text": "Longjing 43 is a clone: one bush, chosen from the old seed grown Longjing population of Hangzhou and multiplied by cuttings, so that every plant under the name shares the same genes. The number goes back to its selection at the national Tea Research Institute in Hangzhou, where it was the 43rd single plant of 1960. It was recognised as a national variety in 1987.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:genome-why",
+    "pageId": "long-jing-43",
+    "sectionKey": "genome-why",
+    "label": "The bush whose genome was read",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The 2020 reference genome.",
+    "text": "In 2020 a team assembled a full genome for Longjing 43, about 3.26 billion letters of DNA laid out on 15 chromosome groups. That is roughly the size of the human genome, in a shrub. The team then read 139 other teas from around the world against it, which let them draw one family tree of cultivated tea and trace how much crossing lies behind it. Two tea genomes had been read before this one, those of Yunkang 10 and Shu Cha Zao.",
+    "sourceIds": [
+      "wang-2020-longjing43-genome"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:leaf-why",
+    "pageId": "long-jing-43",
+    "sectionKey": "leaf-why",
+    "label": "The clone and the crowd, measured",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Samples in one 2025 study.",
+    "text": "A 2025 study compared Longjing 43 with Qunti, the seed grown stock it came from. The clone had more theanine, above 18 mg per gram, and more glutamine, amino acids tied to a savoury sweetness. The two were close in catechins, with EGCG above 60 mg per gram in each. The clearest gap was in peptides, small water soluble pieces of protein: 865 were identified in Qunti and 497 in Longjing 43. That fits what each plant is, a mixed crowd beside a single bush.",
+    "sourceIds": [
+      "longjing-peptides-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-43:plant",
+    "pageId": "long-jing-43",
+    "sectionKey": "plant",
+    "label": "Why gardens plant it",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-43"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Agronomic traits reported in a 2020 study.",
+    "text": "Growers value it first for waking early, a week or more ahead of the old mixed gardens, in a tea whose first picking earns the most. Its shoots also come evenly, which makes picking and shaping in the pan more regular. The team that chose it for genome work counts it among the most widely grown tea cultivars in China, and lists cold resistance, early sprouting and ready adaptation to different plantations.",
+    "sourceIds": [
+      "wang-2020-longjing43-genome"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-qunti-zhong:definition",
+    "pageId": "long-jing-qunti-zhong",
+    "sectionKey": "definition",
+    "label": "What Qunti means",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-qunti-zhong"
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term and its place at West Lake.",
+    "text": "Qunti zhong means a population variety: not one plant but many, raised from seed and kept as a mixed local stock. For West Lake Longjing this is the traditional bush, the one the single clones were later chosen from. The word says how the plants were bred and nothing about age, so a Qunti tea is not by that name an old bush tea.",
+    "sourceIds": [
+      "wiki-xihu-longjing-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-qunti-zhong:leaf",
+    "pageId": "long-jing-qunti-zhong",
+    "sectionKey": "leaf",
+    "label": "Beside Number 43",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-qunti-zhong"
+    },
+    "terms": [
+      {
+        "original": "龙井长叶",
+        "pinyin": "long jing chang ye",
+        "gloss": "Longjing long leaf, another clone"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two studies comparing the population with Longjing 43.",
+    "text": "Set beside its widely planted child, the old population shows a shared base and real differences. A 2025 study found similar amounts of catechins in both, more theanine and glutamine in Longjing 43, and far more kinds of small peptides in the Qunti leaf, 865 against 497. A 2024 study picked both at 80 and at 500 metres. Green tea from the higher leaf had more flavonoids, amino acids and sugars.",
+    "sourceIds": [
+      "longjing-altitude-2024",
+      "longjing-peptides-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-jing-qunti-zhong:seed-why",
+    "pageId": "long-jing-qunti-zhong",
+    "sectionKey": "seed-why",
+    "label": "Why no two bushes match",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "long-jing-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation in tea and its effect on a population garden.",
+    "text": "A tea flower as a rule will not set seed with its own pollen, so every seed has two different parents and comes up as a new combination. A garden grown this way is a family, not a row of copies. That is why its shoots open at different times and differ in size and colour, and why the finished leaf looks less even than that of a clone. It is also a store of variety: Longjing 43 was one plant found in it, and there is no telling what else it holds until someone goes bush by bush.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longji-tea:definition",
+    "pageId": "longji-tea",
+    "sectionKey": "definition",
+    "label": "Tea from the Dragon’s Backbone",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
       ],
       "name_any": [
-        "oriental",
-        "dongfang"
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "龙脊",
+        "pinyin": "lóng jǐ",
+        "gloss": "dragon’s backbone"
+      },
+      {
+        "original": "龙胜",
+        "pinyin": "lóngshèng",
+        "gloss": "Longsheng"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Longji means dragon’s backbone. It is the ridge in Longsheng, in the north of Guangxi, where rice terraces climb the mountain in hundreds of narrow steps. Zhuang and Yao villages sit among them, and above the rice there is tea.\n\nThe bushes are a large-leaf kind of the north of Guangxi, and they stand above 800 metres, where it is cool, wet and foggy. The tea has a light smell of fruit.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longji-tea:liudong-story",
+    "pageId": "longji-tea",
+    "sectionKey": "liudong-story",
+    "label": "The neighbours did it too",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六垌",
+        "pinyin": "liùdòng",
+        "gloss": "Liudong"
+      },
+      {
+        "original": "永禁官差勒索茶笋竹木等项碑",
+        "pinyin": "yǒng jìn guānchāi lèsuǒ chá sǔn zhú mù děng xiàng bēi",
+        "gloss": "the stone that for ever forbids officers squeezing out tea, shoots, bamboo and wood"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Longji was not the only one. In Xing’an, a little to the east, the Yao of Liudong had a tea the palace liked as well. Their headmen accused the county magistrate himself of forcing them to sell it to him for the emperor, and they too put it on a stone. Its title says what they were tired of: officers sent to squeeze tea, bamboo shoots, bamboo and wood out of them, now forbidden for ever.\n\nThe stone used to stand in front of an old temple in the village of Qianxiang.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longji-tea:stone-story",
+    "pageId": "longji-tea",
+    "sectionKey": "stone-story",
+    "label": "The villagers who took it to the prefecture",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "longji"
+      ]
+    },
+    "terms": [
+      {
+        "original": "潘天红",
+        "pinyin": "pān tiānhóng",
+        "gloss": "Pan Tianhong"
+      },
+      {
+        "original": "奉宪永禁勒碑",
+        "pinyin": "fèng xiàn yǒng jìn lè bēi",
+        "gloss": "the stone of the order that forbids it for ever"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "They say an official from the court once walked up the terraces in ordinary clothes, came across the tea and couldn’t get over it. He had some sent to the palace. That was the start of the trouble.\n\nOnce the emperor was drinking Longji tea, it was taken instead of tax, and nobody was allowed to sell any at market. So the better the tea was, the less good it did the people who grew it.\n\nIn 1792 a villager named Pan Tianhong and some others had had enough. They wrote to the prefecture at Liuzhou. That November an answer came back. They had won. Longji could sell its own tea.\n\nThey didn’t leave it at a piece of paper. They had the order cut into stone and stood it up in one of the Longji villages. Its title says the old way is forbidden for ever.",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:bushes",
+    "pageId": "longjing",
+    "sectionKey": "bushes",
+    "label": "Old seed bushes and Number 43",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qunti zhong",
+        "gloss": "the mixed seed grown population"
+      },
+      {
+        "original": "龙井43",
+        "pinyin": "Longjing sishisan",
+        "gloss": "Longjing Number 43"
+      }
+    ],
+    "rev": 1,
+    "scope": "West Lake cultivars",
+    "text": "Two kinds of bush stand behind most West Lake Longjing. Qunti is the old local population grown from seed, each plant a little different, budding late and unevenly. Longjing 43 is a single plant chosen out of that population by the national tea research institute and spread by cuttings. It buds earlier and gives an even picking, which suits a market that pays for early spring. Many drinkers find the fuller, more layered cup in the old seed bushes.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:chestnut-why",
+    "pageId": "longjing",
+    "sectionKey": "chestnut-why",
+    "label": "Where the chestnut smell comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
+    },
+    "terms": [
+      {
+        "original": "板栗香",
+        "pinyin": "banli xiang",
+        "gloss": "chestnut aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "One processing trial of flat green tea, not a West Lake cultivar",
+    "text": "Much of what drinkers call chestnut in a flat green tea is made in the pan. A 2024 study followed one leaf through spreading, two pannings, a final panning and a last warming to lift the scent, on flat tea machinery. Flowery and fresh compounds such as linalool and geraniol were highest in the fresh and spread leaf. Others rose with the chestnut note, among them two pyrazines and furfural, compounds that heat commonly builds from sugars and amino acids. The trial used a pale leaved bush called Baiye 1, not one of the usual Longjing bushes, so it shows the method more than the plant.",
+    "sourceIds": [
+      "longjing-flat-aroma-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "longjing:common-impressions",
+    "pageId": "longjing",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
-    "sourceIds": [
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
+    "scope": "West Lake and Zhejiang Longjing",
+    "text": "People often notice a smell of toasted chestnut or fresh beans, a smooth, mellow and sweet cup with a brothy edge, a clear pale yellow green liquor, and whole shoots that open into small buds and leaves.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "osmanthus-scented:definition",
-    "pageId": "osmanthus-scented",
+    "claimId": "longjing:definition",
+    "pageId": "longjing",
     "sectionKey": "definition",
-    "label": "Flowers lending their scent",
-    "axis": "grade",
+    "label": "What Longjing is",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
     },
     "terms": [
       {
-        "original": "桂花",
-        "pinyin": "gui hua",
-        "gloss": "sweet osmanthus"
+        "original": "龙井",
+        "pinyin": "long jing",
+        "gloss": "dragon well"
+      },
+      {
+        "original": "西湖龙井",
+        "pinyin": "Xihu Longjing",
+        "gloss": "West Lake Longjing"
       }
     ],
     "rev": 1,
-    "scope": "tea scented with Osmanthus fragrans",
-    "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
+    "scope": "The type and the reach of its name",
+    "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
     "sourceIds": [
-      "osmanthus-longjing-2024",
-      "wikipedia-zh-huacha"
+      "wiki-longjing-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "osmanthus-scented:history",
-    "pageId": "osmanthus-scented",
+    "claimId": "longjing:history",
+    "pageId": "longjing",
     "sectionKey": "history",
-    "label": "A Ming recipe",
-    "axis": "grade",
+    "label": "Temple tea to tribute",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "flower scenting in Ming manuals",
-    "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:living-flower-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "living-flower-why",
-    "label": "The flower is still working",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Osmanthus red tea scented at different leaf moisture levels",
-    "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-    "sourceIds": [
-      "osmanthus-moisture-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:making",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "making",
-    "label": "Scenting, yin zhi",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
     },
     "terms": [
       {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting tea with flowers"
+        "original": "十八棵御茶",
+        "pinyin": "shiba ke yu cha",
+        "gloss": "the eighteen imperial bushes"
       }
     ],
     "rev": 1,
-    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
+    "scope": "History of the name; the 18 bushes as legend",
+    "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
     "sourceIds": [
-      "osmanthus-black-2026",
-      "wikipedia-zh-huacha"
+      "global-tea-hut-2019-07-p49",
+      "wiki-longjing-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "osmanthus-scented:natural-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "natural-why",
-    "label": "Osmanthus smell without osmanthus",
-    "axis": "grade",
+    "claimId": "longjing:making",
+    "pageId": "longjing",
+    "sectionKey": "making",
+    "label": "One pan, no rolling",
+    "axis": "process",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
+      "type": "Green",
+      "origin_includes": [
+        "zhejiang"
+      ],
+      "name_any": [
+        "longjing",
+        "long",
+        "lung",
+        "dragon",
+        "dragonwell"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "青锅",
+        "pinyin": "qing guo",
+        "gloss": "the first, fixing pan"
+      },
+      {
+        "original": "辉锅",
+        "pinyin": "hui guo",
+        "gloss": "the finishing pan"
+      }
+    ],
     "rev": 1,
-    "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-    "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
+    "scope": "Traditional and machine pan shaping",
+    "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
     "sourceIds": [
-      "beta-ionone-2021"
+      "wiki-xihu-longjing-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "osmanthus-scented:notice",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "notice",
+    "claimId": "luan-guapian:bushes",
+    "pageId": "luan-guapian",
+    "sectionKey": "bushes",
+    "label": "The bushes behind it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "seed grown local population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Three kinds of bush compared in one study",
+    "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
+    "sourceIds": [
+      "guapian-varieties-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:common-impressions",
+    "pageId": "luan-guapian",
+    "sectionKey": "common-impressions",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of osmanthus scented tea",
-    "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:against-neighbours",
-    "pageId": "pasha",
-    "sectionKey": "against-neighbours",
-    "label": "The quieter neighbour",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
       "origin_includes": [
-        "pasha"
+        "anhui"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-    "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice a roasted, nutty smell, sometimes of ripe chestnut, a mellow taste with more body than a bud green, and single leaves that open whole.",
     "sourceIds": [
-      "global-tea-hut-2021-07-p41"
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024",
+      "guapian-roasting-2026",
+      "guapian-varieties-2024"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "pasha:gardens-and-people",
-    "pageId": "pasha",
-    "sectionKey": "gardens-and-people",
-    "label": "Hani gardens around the villages",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "僾尼",
-        "pinyin": "Aini",
-        "gloss": "a branch of the Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "People, gardens and tree age at Pasha.",
-    "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:height-why",
-    "pageId": "pasha",
-    "sectionKey": "height-why",
-    "label": "Why the high sample smelled more of flowers",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample per village, 2022 harvest.",
-    "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:land",
-    "pageId": "pasha",
-    "sectionKey": "land",
-    "label": "A high, misty mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude and climate of the Pasha gardens.",
-    "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:where-it-is",
-    "pageId": "pasha",
-    "sectionKey": "where-it-is",
-    "label": "Where Pasha is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "帕沙老寨",
-        "pinyin": "Pasha Laozhai",
-        "gloss": "Old Pasha village"
-      },
-      {
-        "original": "帕沙中寨",
-        "pinyin": "Pasha Zhongzhai",
-        "gloss": "Middle Pasha village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and hamlets of Pasha.",
-    "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate",
-    "label": "Mist, cool air and slow leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shān yùn",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
-    "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate-why",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate-why",
-    "label": "What mist does to the leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What mist and soft light do to tea leaf",
-    "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
-    "sourceIds": [
-      "tea-shading-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:old-trees",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "old-trees",
-    "label": "The old trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶树",
-        "pinyin": "gǔ cháshù",
-        "gloss": "old tea tree"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "Sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:people",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "people",
-    "label": "The people of the mountain",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "畲族",
-        "pinyin": "Shēzú",
-        "gloss": "She people"
-      },
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "Cháozhōu gōngfū chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
-    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:where-it-is",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Phoenix Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰山",
-        "pinyin": "Fènghuáng Shān",
-        "gloss": "Phoenix Mountain"
-      },
-      {
-        "original": "凤凰镇",
-        "pinyin": "Fènghuáng zhèn",
-        "gloss": "Fenghuang town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
-    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:wudong-and-villages",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "wudong-and-villages",
-    "label": "Wudong and the other gardens",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乌岽",
-        "pinyin": "Wūdōng",
-        "gloss": "Wudong"
-      },
-      {
-        "original": "大庵",
-        "pinyin": "Dà'ān",
-        "gloss": "Da'an"
-      },
-      {
-        "original": "石古坪",
-        "pinyin": "Shígǔpíng",
-        "gloss": "Shiguping"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
-    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinghe-county-fujian:grades-why",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "grades-why",
-    "label": "What separates the grades",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Six competition samples of different grades.",
-    "text": "A 2026 study compared six samples of Pinghe's Bai Ya Qi Lan across its grades, all made by the same general method. The top grade's fresh, flowery and woody smell was tied to indole, jasmone, farnesene and a relative of linalool, while the next grade leaned toward benzaldehyde, the smell of almond. Some bitter compounds marked the lower teas. ",
-    "sourceIds": [
-      "baiyaqilan-grades-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinghe-county-fujian:the-teas",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "the-teas",
-    "label": "An oolong county",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白芽奇兰",
-        "pinyin": "bai ya qi lan",
-        "gloss": "White Bud Qi Lan"
-      },
-      {
-        "original": "黄旦",
-        "pinyin": "huang dan",
-        "gloss": "Huang Dan"
-      },
-      {
-        "original": "奇兰",
-        "pinyin": "qi lan",
-        "gloss": "Qi Lan"
-      },
-      {
-        "original": "八仙茶",
-        "pinyin": "ba xian cha",
-        "gloss": "Eight Immortals"
-      }
-    ],
-    "rev": 1,
-    "scope": "Teas of the county.",
-    "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinghe-county-fujian:where-it-is",
-    "pageId": "pinghe-county-fujian",
-    "sectionKey": "where-it-is",
-    "label": "Hill county of south western Zhangzhou",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinghe"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Position and crops.",
-    "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
-    "sourceIds": [
-      "wikipedia-zh-pinghe"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:history",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "history",
-    "label": "From indigo to tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大菁",
-        "pinyin": "da jing",
-        "gloss": "Assam indigo, a dye plant"
-      },
-      {
-        "original": "南港",
-        "pinyin": "Nan Gang",
-        "gloss": "Taipei district where fragrant Baozhong was worked out"
-      }
-    ],
-    "rev": 1,
-    "scope": "Settlement, crops and markets",
-    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
-    "sourceIds": [
-      "gth-tw-history-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:land",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "land",
-    "label": "Mist on acid slopes",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Soil, weather and the look of the gardens",
-    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
-    "sourceIds": [
-      "gth-north-2016",
-      "li-water-2024",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water",
-    "label": "Tea above the city's water",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "翡翠水库",
-        "pinyin": "Fei Cui Shui Ku",
-        "gloss": "Feitsui, or Jade, Reservoir"
-      },
-      {
-        "original": "水源保护区",
-        "pinyin": "shui yuan bao hu qu",
-        "gloss": "water source protection area"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reservoir watershed and farming",
-    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
-    "sourceIds": [
-      "gth-north-2016",
-      "hsieh-lowp-2014",
-      "li-water-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:water-why",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "water-why",
-    "label": "Less phosphorus, same harvest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One fertiliser trial in the Feitsui watershed",
-    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
-    "sourceIds": [
-      "hsieh-lowp-2014"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pinglin-district-new-taipei:where-it-is",
-    "pageId": "pinglin-district-new-taipei",
-    "sectionKey": "where-it-is",
-    "label": "Where Pinglin is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pinglin"
-      ]
-    },
-    "terms": [
-      {
-        "original": "北势溪",
-        "pinyin": "Bei Shi Xi",
-        "gloss": "north stream"
-      },
-      {
-        "original": "文山",
-        "pinyin": "Wen Shan",
-        "gloss": "old district name covering Pinglin and neighbours"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the Wenshan name",
-    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
-    "sourceIds": [
-      "gth-north-2016",
-      "wiki-pinglin-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pre-qingming:definition",
-    "pageId": "pre-qingming",
+    "claimId": "luan-guapian:definition",
+    "pageId": "luan-guapian",
     "sectionKey": "definition",
-    "label": "What Pre-Qingming means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "label": "A green tea with no bud",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "pre-qingming"
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
     },
     "terms": [
       {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
+        "original": "瓜片",
+        "pinyin": "gua pian",
+        "gloss": "melon seed slice"
       }
     ],
     "rev": 1,
-    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
-    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
-    "sourceIds": [],
+    "scope": "The tea as a type",
+    "text": "Lu'an Guapian is a green tea from the hills of Lu'an in western Anhui, around Jinzhai, Huoshan and Yu'an. Gua pian is short for melon seed pieces, after the shape of the leaf. The finished tea is single leaves, with neither bud nor stem, each a flat, smooth piece with slightly raised edges. It is a green tea, and quite separate from Liu An, the dark basket tea of Qimen.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-germplasm-2025"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "pre-qingming:grade-and-quality",
-    "pageId": "pre-qingming",
-    "sectionKey": "grade-and-quality",
-    "label": "What it does and does not tell you",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "claimId": "luan-guapian:history",
+    "pageId": "luan-guapian",
+    "sectionKey": "history",
+    "label": "A name about a century old",
+    "axis": "type",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "pre-qingming"
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
     },
     "terms": [
       {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
+        "original": "瓜子片",
+        "pinyin": "gua zi pian",
+        "gloss": "seed pieces, the early name"
       }
     ],
     "rev": 1,
-    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
-    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
-    "sourceIds": [],
+    "scope": "History of the name and its origin stories",
+    "text": "Tea from Lu'an was already tribute in the early Ming, though a book of that time complains that local makers fired it badly, so it lacked fragrance and tasted bitter. The name Guapian is much younger, from the end of the Qing and the start of the Republic. One story credits a tea firm that called its leaf sunflower seed pieces for the shape, another a household related to Yuan Shikai, a third a young woman of a local tea family. All three may be wrong.",
+    "sourceIds": [
+      "wikipedia-luan-guapian-zh"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "pre-qingming:on-puer",
-    "pageId": "pre-qingming",
-    "sectionKey": "on-puer",
-    "label": "On pu’er and ripe pu’er",
-    "axis": "grade",
-    "basis": "trade_knowledge",
+    "claimId": "luan-guapian:making",
+    "pageId": "luan-guapian",
+    "sectionKey": "making",
+    "label": "Three fires, the last one fierce",
+    "axis": "process",
+    "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "pre-qingming"
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
     },
     "terms": [
       {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
+        "original": "拉老火",
+        "pinyin": "la lao huo",
+        "gloss": "the final strong fire"
       }
     ],
     "rev": 1,
-    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
-    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
-    "sourceIds": [],
+    "scope": "The traditional method as followed for one study batch",
+    "text": "The leaf is first fixed in a hot pan, then moved to bamboo baskets and dried three times. In one batch followed for a study, a first fire made the rough tea and a gentle charcoal fire followed a day later. After 3 to 5 days of rest came the high fire, at about 300 degrees Celsius. Two workers lifted the basket on and off the charcoal, 120 to 180 times in about an hour and a half.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
     "reviewState": "approved"
   },
   {
-    "claimId": "pre-qingming:where-used",
-    "pageId": "pre-qingming",
-    "sectionKey": "where-used",
-    "label": "Where the word belongs",
-    "axis": "grade",
+    "claimId": "luan-guapian:picking",
+    "pageId": "luan-guapian",
+    "sectionKey": "picking",
+    "label": "Waiting for Grain Rain",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "谷雨",
+        "pinyin": "gu yu",
+        "gloss": "Grain Rain, the solar term from about 20 April"
+      }
+    ],
+    "rev": 1,
+    "scope": "Harvest time and picking standard",
+    "text": "Where many greens race to be picked before Qingming in early April, Guapian waits. Its main harvest falls around Grain Rain, late in April, when the leaves have had time to open. The makers' stated preference is for strength over delicacy, and the cup is fuller than that of a bud tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-grain-rain-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "luan-guapian:roast-why",
+    "pageId": "luan-guapian",
+    "sectionKey": "roast-why",
+    "label": "What the fire changes",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "guapian",
+        "gua",
+        "melon"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白霜",
+        "pinyin": "bai shuang",
+        "gloss": "white frost on the dry leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "One study batch followed through the three fires",
+    "text": "The repeated fire does more than dry. A 2026 study sampled the tea after each round. Four of the main catechins, EGCG among them, fell steadily, bitterness and astringency eased, and the nutty note grew. Aroma compounds rose too, among them benzaldehyde, which smells of bitter almond, and phenylacetaldehyde, which smells of honey. Model experiments showed that both can form when the amino acid phenylalanine breaks down in the heat or browns together with glucose. A frost-like layer on the leaf grew with every fire.",
+    "sourceIds": [
+      "guapian-roasting-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lugu:dong-ding-and-dalunshan",
+    "pageId": "lugu",
+    "sectionKey": "dong-ding-and-dalunshan",
+    "label": "Dong Ding and the higher gardens",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "pre-qingming"
+      "origin_includes": [
+        "lugu"
+      ]
     },
     "terms": [
       {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
+        "original": "凍頂",
+        "pinyin": "Dòngdǐng",
+        "gloss": "Dong Ding; frozen peak"
+      },
+      {
+        "original": "大崙山",
+        "pinyin": "Dàlùnshān",
+        "gloss": "Dalunshan"
       }
     ],
     "rev": 1,
-    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
-    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+    "scope": "Dong Ding mountain and the higher Lugu gardens such as Dalunshan; altitude figures differ by source",
+    "text": "Dong Ding is a mountain in Lugu, and gardens on and around it are where the tea took its name. Dong Ding mountain itself is not high, with one local source putting it at about 750 metres. Altitude for Dong Ding tea is quoted very differently, from about 600 metres up past 1,000, because the name covers more than the one mountain. Some growers have moved to higher ground in the township, such as Dalunshan, where gardens are described at about 1,250 to 1,500 metres. One account gives declining soil fertility on the old slopes as the reason. A tea from those gardens is still a Lugu tea, but it grows higher and cooler than Dong Ding mountain itself.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "pre-qingming:why-valued",
-    "pageId": "pre-qingming",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
+    "claimId": "lugu:history",
+    "pageId": "lugu",
+    "sectionKey": "history",
+    "label": "How tea came to Lugu",
+    "axis": "place",
     "basis": "trade_knowledge",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "pre-qingming"
+      "origin_includes": [
+        "lugu"
+      ]
     },
     "terms": [
       {
-        "original": "明前",
-        "pinyin": "míng qián",
-        "gloss": "before Qingming"
+        "original": "林鳳池",
+        "pinyin": "Lín Fèngchí",
+        "gloss": "Lin Fengchi, the man credited with bringing the bushes"
       }
     ],
     "rev": 1,
-    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
-    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+    "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
+    "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
     "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "pu-er-city-yunnan:name-history",
-    "pageId": "pu-er-city-yunnan",
-    "sectionKey": "name-history",
-    "label": "Simao that became Pu'er",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "lugu:known-for",
+    "pageId": "lugu",
+    "sectionKey": "known-for",
+    "label": "Why people value Lugu tea",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "puer city"
+        "lugu"
       ]
     },
     "terms": [
       {
-        "original": "思茅",
-        "pinyin": "Simao",
-        "gloss": "the city's former name"
+        "original": "鹿谷",
+        "pinyin": "Lùgǔ",
+        "gloss": "Lugu"
       },
       {
-        "original": "宁洱",
-        "pinyin": "Ning'er",
-        "gloss": "present name of the old Pu'er county"
+        "original": "凍頂烏龍",
+        "pinyin": "Dòngdǐng wūlóng",
+        "gloss": "Dong Ding oolong"
       }
     ],
-    "rev": 1,
-    "scope": "Origin of the tea name and the 2007 renaming",
-    "text": "The old town of Pu'er gave the tea its name because, under the Ming and Qing, it was where tea from south west Yunnan gathered to be sent on. The Qing made it the seat of a prefecture in 1729. In modern times the region was known as Simao, and in 2007 the city took back the name Pu'er. The old Pu'er county became Ning'er, and Simao stayed on as the name of the central district. Older books and labels may say Simao.",
-    "sourceIds": [
-      "zhwiki-puer-city-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pu-er-city-yunnan:name-on-a-label",
-    "pageId": "pu-er-city-yunnan",
-    "sectionKey": "name-on-a-label",
-    "label": "The city is not the tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "puer city"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Difference between the tea type and the place",
-    "text": "Pu'er on a label usually names a kind of tea and says nothing about this city. The tea called pu'er is also made in Xishuangbanna and Lincang, and for much of the early trade most of it is said to have been grown in Xishuangbanna. A tea from Pu'er City is one from this prefecture, and a county or mountain name narrows it further.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p11"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pu-er-city-yunnan:old-trees-why",
-    "pageId": "pu-er-city-yunnan",
-    "sectionKey": "old-trees-why",
-    "label": "Why its old trees matter to geneticists",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "puer city"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genetics of sampled ancient trees from the Pu'er area",
-    "text": "Where is the variety in old Yunnan tea? A 2024 study read 16 DNA markers in ancient trees of the large-leaf variety from three areas, and those from Pu'er had the highest gene diversity, a little above Xishuangbanna and Lincang. The authors treat Pu'er as one of three gene pools in which this tea was domesticated separately, parted from the other two by the Lancang River. Trade along the old tea roads, which moved seed and plants about, may help explain the mixture.",
-    "sourceIds": [
-      "li-ancient-tea-trees-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pu-er-city-yunnan:where-it-is",
-    "pageId": "pu-er-city-yunnan",
-    "sectionKey": "where-it-is",
-    "label": "Where Pu'er City is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "puer city"
-      ]
-    },
-    "terms": [
-      {
-        "original": "澜沧江",
-        "pinyin": "lan cang jiang",
-        "gloss": "the upper Mekong"
-      },
-      {
-        "original": "景谷",
-        "pinyin": "jing gu",
-        "gloss": "Jinggu"
-      },
-      {
-        "original": "江城",
-        "pinyin": "jiang cheng",
-        "gloss": "Jiangcheng"
-      },
-      {
-        "original": "镇沅",
-        "pinyin": "zhen yuan",
-        "gloss": "Zhenyuan"
-      },
-      {
-        "original": "临沧",
-        "pinyin": "lin cang",
-        "gloss": "Lincang"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location, terrain, borders, seat and counties",
-    "text": "Pu'er City is a large prefecture of southern Yunnan, a city in name and mountain country in fact: mountains cover about 98% of it. The Lancang, the upper Mekong, runs through it from north to south. Lincang lies to the west and Xishuangbanna to the south, and it borders Myanmar, Laos and Vietnam. Its urban centre is Simao District, and its counties take in Jinggu, Jiangcheng, Zhenyuan and Lancang.",
-    "sourceIds": [
-      "wikipedia-en-puer-city-2026"
-    ],
+    "rev": 2,
+    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
+    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
+    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

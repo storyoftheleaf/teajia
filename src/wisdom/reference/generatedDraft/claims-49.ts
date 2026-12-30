@@ -5,975 +5,951 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "sheng:history-modern",
-    "pageId": "sheng",
-    "sectionKey": "history-modern",
-    "label": "Collectors and mountains",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
+    "claimId": "mengsong:three-sides",
+    "pageId": "mengsong",
+    "sectionKey": "three-sides",
+    "label": "Three sides of one mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
     "appliesWhen": {
-      "type": "Sheng"
+      "origin_includes": [
+        "mengsong"
+      ]
     },
     "terms": [
       {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old trees"
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the peak above Mengsong, named for a smooth bamboo"
+      },
+      {
+        "original": "保塘",
+        "pinyin": "Baotang",
+        "gloss": "a village on the southern slope"
       }
     ],
     "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-    "sourceIds": [],
+    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Through the 1980s and 1990s collectors, led at first by Taiwan, came looking for aged raw pu’er, and demand grew into a speculative boom in which fakes and falsely aged tea were common. Since that boom buyers have turned from factory brands to named mountains, villages and old trees, and prices for famous origins have risen.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
+        "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+        "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three groups read in the source; the namesake is in the 2026 study's sample list",
+        "evidenceIds": [
+          "EVIDENCE-F5E2C1B6E8FA6F6D9E0115C8"
+        ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sheng:identity",
-    "pageId": "sheng",
-    "sectionKey": "identity",
-    "label": "What sheng means",
+    "claimId": "mengsong:tree-picker-story",
+    "pageId": "mengsong",
+    "sectionKey": "tree-picker-story",
+    "label": "The old man in the tea tree",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Old Baotang as visitors saw it in 2009.",
+    "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p25"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old Baotang as visitors saw it in 2009.",
+        "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-52692EF5E65E3707686E9308",
+          "EVIDENCE-013E0057DCD271E13D247A5D",
+          "EVIDENCE-41CC2BB3B025295A6B1CAC30",
+          "EVIDENCE-1009864EE9E881629FFEE55D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-brick:definition",
+    "pageId": "mi-brick",
+    "sectionKey": "definition",
+    "label": "A brick with a picture on it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "米磚",
+        "pinyin": "mǐ zhuān",
+        "gloss": "rice brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+    "sourceIds": [
+      "sohu-mi-brick-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-96D45E4647DBCD5617E3CB8F",
+          "EVIDENCE-267995EEE7DCDAFC83ECA640"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-brick:flea-market-story",
+    "pageId": "mi-brick",
+    "sectionKey": "flea-market-story",
+    "label": "Twenty pounds",
     "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Sheng"
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "趙李橋",
+        "pinyin": "zhàolǐqiáo",
+        "gloss": "Zhaoliqiao, the town of the brick factory"
+      },
+      {
+        "original": "牌坊",
+        "pinyin": "páifāng",
+        "gloss": "a memorial archway"
+      }
+    ],
     "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
+    "scope": "public Tea Wisdom page",
+    "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
     "sourceIds": [
-      "teaguardian-raw-cooked-puer"
+      "sina-flea-market-brick"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Sheng is the undarkened branch of Pu’er, often called raw Pu’er in English. The label distinguishes it from shou, whose accelerated post-fermentation creates a markedly different tea from the outset.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
+        "scope": "public Tea Wisdom page",
+        "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-3BB473838666F92132E285E0"
+          "EVIDENCE-4E244C77ACE79C649BDB06C9",
+          "EVIDENCE-24D9A92972B62A7543E4623B"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "sheng:making",
-    "pageId": "sheng",
-    "sectionKey": "making",
-    "label": "How raw pu’er is made",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "杀青",
-        "pinyin": "shā qīng",
-        "gloss": "kill-green"
-      },
-      {
-        "original": "晒青",
-        "pinyin": "shài qīng",
-        "gloss": "sun-drying"
-      },
-      {
-        "original": "毛茶",
-        "pinyin": "máo chá",
-        "gloss": "rough tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is what lets the tea keep changing for years. It is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er begins as leaf from Yunnan’s large-leaf tea trees. It is picked and withered, then fried in a wok to kill the green. That heat stops most of the leaf’s own enzymes but not all, and because the leaf is never hot-air dried afterwards, the activity that survives is part of what lets the tea keep changing for years. Microbes and slow oxidation in the air do the rest. The leaf is rolled, then dried in the sun, turned over a couple of days. The result is maocha, the rough tea that is sold loose or pressed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:notice-aged",
-    "pageId": "sheng",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged raw pu’er",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "樟香",
-        "pinyin": "zhāng xiāng",
-        "gloss": "camphor aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Aged raw pu'er",
-    "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Aged raw pu'er",
-        "text": "A smoother, thicker, sweeter cup with woody, herbal and camphor notes and something of dried dates or dark fruit.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:pressing",
-    "pageId": "sheng",
-    "sectionKey": "pressing",
-    "label": "Pressing",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "沱茶",
-        "pinyin": "tuó chá",
-        "gloss": "tuo"
-      }
-    ],
-    "rev": 1,
-    "scope": "Raw pu'er in general",
-    "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:processing",
-    "pageId": "sheng",
-    "sectionKey": "processing",
-    "label": "From maocha to finished tea",
-    "axis": "process",
+    "claimId": "mi-brick:hankou-story",
+    "pageId": "mi-brick",
+    "sectionKey": "hankou-story",
+    "label": "The Russians on the river",
+    "axis": "type",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sheng Pu’er",
-        "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-6761D903E45891EFCB26F71D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sheng:storage",
-    "pageId": "sheng",
-    "sectionKey": "storage",
-    "label": "Storage",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
     },
     "terms": [
       {
-        "original": "干仓",
-        "pinyin": "gān cāng",
-        "gloss": "dry storage"
+        "original": "羊樓洞",
+        "pinyin": "yánglóudòng",
+        "gloss": "Yangloudong"
       },
       {
-        "original": "湿仓",
-        "pinyin": "shī cāng",
-        "gloss": "humid storage"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own. At home, keep a cake wrapped in paper, away from smells and direct sun, at roughly 60 to 75 percent humidity.",
-        "approvedAt": "2026-11-24",
-        "reason": "Adrian approved all eleven raw pu'er kit sections in chat, 2026-11-24",
-        "evidenceIds": []
+        "original": "新泰磚茶廠",
+        "pinyin": "xīntài zhuānchá chǎng",
+        "gloss": "the Xintai brick tea factory"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Raw pu'er in general",
-        "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
+        "original": "梁理臣",
+        "pinyin": "liáng lǐchén",
+        "gloss": "Liang Lichen"
       }
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shi-da-cha:aroma-why",
-    "pageId": "shi-da-cha",
-    "sectionKey": "aroma-why",
-    "label": "Where its flower comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "Teas made in one study; aroma compounds and gene activity.",
-    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
+    "scope": "public Tea Wisdom page",
+    "text": "These bricks were first made in the hill town of Yangloudong, pressed by hand with a wooden lever. The best customers were a long way off, in Mongolia and Siberia. In the 1860s Russian merchants came to the town and set up brick works of their own.\n\nAbout 1874 three of the works moved down to the port of Hankou on the Yangtze and put in steam engines and presses. At one of these, Xintai, the people who pressed the bricks worked in three shifts, day and night. On paper it was Russian. The one who actually ran it was a Chinese manager, Liang Lichen, and if anything went wrong the manager paid.\n\nIn April 1891 Xintai gave a party for its twenty-fifth year. The guest was the crown prince of Russia, twenty-two years old, who was on a long trip round the East. He was the one who became Nicholas II, the last tsar.\n\nIn 1917 there was a revolution in Russia, and the brick factories closed one after another. An English firm took over Xintai. Only its water tower is left, in the middle of a housing estate.",
     "sourceIds": [
-      "zhou-2023-shidacha"
+      "sohu-hankou-tea-port-2026",
+      "wikipedia-zh-xintai-factory"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Teas made in one study; aroma compounds and gene activity.",
-        "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened; catechin and amino acid finding added",
+        "scope": "public Tea Wisdom page",
+        "text": "These bricks were first made in the hill town of Yangloudong, pressed by hand with a wooden lever. The best customers were a long way off, in Mongolia and Siberia. In the 1860s Russian merchants came to the town and set up brick works of their own.\n\nAbout 1874 three of the works moved down to the port of Hankou on the Yangtze and put in steam engines and presses. At one of these, Xintai, the people who pressed the bricks worked in three shifts, day and night. On paper it was Russian. The one who actually ran it was a Chinese manager, Liang Lichen, and if anything went wrong the manager paid.\n\nIn April 1891 Xintai gave a party for its twenty-fifth year. The guest was the crown prince of Russia, twenty-two years old, who was on a long trip round the East. He was the one who became Nicholas II, the last tsar.\n\nIn 1917 there was a revolution in Russia, and the brick factories closed one after another. An English firm took over Xintai. Only its water tower is left, in the middle of a housing estate.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-6E8B7817A5B3E5EA613085F5",
-          "EVIDENCE-92159AA99DB4323E5C6BDA7D",
-          "EVIDENCE-CD263721A4EE4B74F4A00498"
+          "EVIDENCE-3AF49024B15D02998B06BA38",
+          "EVIDENCE-90F583B5CCBDDDF738497D97",
+          "EVIDENCE-68EA4F3A2EEF7CE384C3B7A0",
+          "EVIDENCE-B9DAE635CFF470E58161F181"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shi-da-cha:definition",
-    "pageId": "shi-da-cha",
+    "claimId": "mi-brick:money-story",
+    "pageId": "mi-brick",
+    "sectionKey": "money-story",
+    "label": "Better than money",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Beyond Lake Baikal, one old account says, people would rather be paid in brick tea than in cash, because they knew that anyone, anywhere, would take it from them. They drank it with bread in the morning and didn’t go to work without it. Some had it five times a day, and some people got through ten or fifteen cups.\n\nFurther south it was the same. In Mongolia a brick could buy a sheep.",
+    "sourceIds": [
+      "national-humanity-history-yangloudong-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Beyond Lake Baikal, one old account says, people would rather be paid in brick tea than in cash, because they knew that anyone, anywhere, would take it from them. They drank it with bread in the morning and didn’t go to work without it. Some had it five times a day, and some people got through ten or fifteen cups.\n\nFurther south it was the same. In Mongolia a brick could buy a sheep.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4885C246C5EADF044CE4677E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:definition",
+    "pageId": "mi-lan-xiang",
     "sectionKey": "definition",
-    "label": "What Shi Da Cha is",
+    "label": "Honey orchid, and which plant",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shi-da-cha"
+      "cultivar": "mi-lan-xiang"
     },
     "terms": [
       {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea"
+        "original": "蜜兰香",
+        "pinyin": "mi lan xiang",
+        "gloss": "honey orchid aroma"
       },
       {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "the green tea made from it"
+        "original": "岭头单丛",
+        "pinyin": "Lingtou dancong",
+        "gloss": "the Lingtou single bush"
+      },
+      {
+        "original": "白叶单丛",
+        "pinyin": "Baiye dancong",
+        "gloss": "white leaf single bush"
       }
     ],
     "rev": 1,
-    "scope": "Nature of the plant and its main use.",
-    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
+    "scope": "How the scent name relates to the Lingtou plant",
+    "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
     "sourceIds": [
-      "zhou-2023-shidacha"
+      "wang-lingtou-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Nature of the plant and its main use.",
-        "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened; large leaf on two live pages",
+        "scope": "How the scent name relates to the Lingtou plant",
+        "text": "Mi Lan Xiang, honey orchid aroma, names a scent among Dancong oolongs more than a single tree. A good deal of it is made from one plant, Lingtou Dancong, also called Baiye, white leaf. Lingtou shares its name with a village in Chaozhou, is a national variety in China, and is known for a honey scent of its own. Other bushes are made and sold as Mi Lan too, so the two names overlap without meaning the same thing.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study names Lingtou, Baiye, national variety and honey flavour; three trade places tie it to Mi Lan",
         "evidenceIds": [
-          "EVIDENCE-2414AE447BD4C42CB2F1D72A"
+          "EVIDENCE-A6D620E2DBEDFC4D89F00149",
+          "EVIDENCE-BA06EFCC23216EEC27952DD0"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shi-da-cha:strains",
-    "pageId": "shi-da-cha",
-    "sectionKey": "strains",
-    "label": "Named strains inside it",
+    "claimId": "mi-lan-xiang:honey-why",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "honey-why",
+    "label": "Where the honey comes from",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shi-da-cha"
+      "cultivar": "mi-lan-xiang"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Five selections compared in one study.",
-    "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
+    "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
+    "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
     "sourceIds": [
-      "zhou-2023-shidacha"
+      "he-shaking-2026",
+      "wang-lingtou-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Five selections compared in one study.",
-        "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Zhou 2023 abstract opened, strain names checked",
+        "scope": "Aroma compounds measured in Lingtou and Mi Lan oolong",
+        "text": "A 2022 study put a human nose at the end of the instrument and matched each smell in Lingtou oolong to a compound. Of 59 odour compounds, eight carried most of the character. The strongest were hotrienol, cis-citral and beta-damascenone, which the panel smelled as honey, and beta-ionone, which it smelled as flowers. A 2026 comparison of three Dancong plants points to a related set in Mi Lan: geranylacetone, beta-ionone and dihydroactinidiolide. These last are fragments of carotenoids, the family of leaf pigments that colours carrots, broken into small scented pieces as the leaf is worked. So the honey is a blend rather than one molecule, and nothing is added to make it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2022 paper opened; 2026 abstract opened on DOAJ and quote matched; strongest compounds corrected",
         "evidenceIds": [
-          "EVIDENCE-CC1C10EAB8856FB760F57DA5",
-          "EVIDENCE-161136DFFF028C207F66982B"
+          "EVIDENCE-5C2763952048E7B436C035D2",
+          "EVIDENCE-8801ED81745A27F82A884F6B",
+          "EVIDENCE-2315DFCE7E1EFD6BBF14AA0D"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shifeng-mountain-hangzhou:dragon-king-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "dragon-king-history",
-    "label": "A drought and a dragon",
-    "axis": "place",
+    "claimId": "mi-lan-xiang:name",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "name",
+    "label": "Honey orchid or rice orchid",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
+      "cultivar": "mi-lan-xiang"
+    },
+    "terms": [
+      {
+        "original": "蜜兰",
+        "pinyin": "mi lan",
+        "gloss": "honey orchid"
+      },
+      {
+        "original": "米兰",
+        "pinyin": "mi lan",
+        "gloss": "Aglaia odorata, a sweet-scented shrub"
+      },
+      {
+        "original": "黄柏梓",
+        "pinyin": "Huang Bai Zi",
+        "gloss": "scholar of Phoenix Mountain tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two written forms of the name",
+    "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
+    "sourceIds": [
+      "global-tea-hut-2018-07-p4",
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two written forms of the name",
+        "text": "The first word of the name is usually written with the character for honey. A Phoenix Mountain scholar, Huang Bai Zi, writes it with the character for rice instead. That makes mi lan the Chinese name of Aglaia odorata, a shrub with tiny yellow flowers and a strong sweet scent, and puts the tea among the many Dancong named for a flower. The two sound almost alike. Honey is the spelling in general use.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both spellings read in full in the two cited articles",
+        "evidenceIds": [
+          "EVIDENCE-0A4C1B1C392B86586A403603",
+          "EVIDENCE-61E40C37238C661C375AEB5A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-lan-xiang:notice",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mi-lan-xiang"
     },
     "terms": [],
     "rev": 1,
-    "scope": "The naming legend.",
-    "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9"
-    ],
+    "scope": "Common impressions of the scent type, not of one lot",
+    "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The naming legend.",
-        "text": "The story told under Lion Peak begins with drought. Villagers climbed to a well below the peak, believed to reach the underground sea where the dragons lived, and promised the dragon king that they would return each season if he sent rain. He sent a blue dragon to shake the sky with thunder, the rain came, and the tea took the name Dragon Well. It is a legend, and it is how the place likes to explain itself.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page opened; called a legend",
-        "evidenceIds": [
-          "EVIDENCE-4267A558794663B120A1153C"
-        ]
+        "scope": "Common impressions of the scent type, not of one lot",
+        "text": "Honey with orchid behind it, a note of baked sweet potato, a golden liquor, and a sweetness that comes back quickly and lingers.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of five places agree and the live Dancong page says the same",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shifeng-mountain-hangzhou:flat-leaf-history",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "flat-leaf-history",
-    "label": "Leaves in the emperor's clothing",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "胡公庙",
-        "pinyin": "Hu Gong Miao",
-        "gloss": "temple of Lord Hu"
-      }
-    ],
-    "rev": 1,
-    "scope": "The legend of the flat shape and the eighteen bushes.",
-    "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The legend of the flat shape and the eighteen bushes.",
-        "text": "The Qing emperor Qianlong is the other name tied to the hill, through the eighteen bushes at the Hugong temple below the peak. One legend says he was picking there when word came that his mother was ill. He pushed the leaves into his clothing and hurried to Beijing, where they arrived pressed flat, and the flat shape of pan fired Longjing is said to honour that handful. The bushes are still shown, though many local people doubt that they are the originals.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both opened; legend told once and local doubt kept",
-        "evidenceIds": [
-          "EVIDENCE-83C6695026C53C4FB9C3D755",
-          "EVIDENCE-7F8E096BEA925D5BF48B2ACA",
-          "EVIDENCE-2C5F3182BD5A3AF4DB51AD12"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shifeng-mountain-hangzhou:where-it-is",
-    "pageId": "shifeng-mountain-hangzhou",
-    "sectionKey": "where-it-is",
-    "label": "The peak above the Dragon Well",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shifeng"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰山",
-        "pinyin": "Shi Feng Shan",
-        "gloss": "Lion Peak mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Position and its place in the old five names.",
-    "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
-    "sourceIds": [
-      "global-tea-hut-2015-04-p9",
-      "wikipedia-longjing-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Position and its place in the old five names.",
-        "text": "Shifeng, Lion Peak, is a hill in the West Lake tea ground at Hangzhou, above the old well that gave Longjing, Dragon Well, its name. It is one of the old peak names used to sort West Lake tea, with Dragon, Cloud and Tiger, to which Plum Flower is often added as a fifth. Lion is customarily put first. On a packet, Shifeng is a claim to a much smaller piece of ground than West Lake.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Peak names and well opened; wording matched to the live West Lake page",
-        "evidenceIds": [
-          "EVIDENCE-214DBAF43036A4251A24339D",
-          "EVIDENCE-CC09D2EFE2BD1D5989EA3C97"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shizu-7132:aroma-why",
-    "pageId": "shizu-7132",
-    "sectionKey": "aroma-why",
-    "label": "The cherry leaf molecule",
+    "claimId": "mi-lan-xiang:plant",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "plant",
+    "label": "A vigorous bush with a weak spot",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shizu-7132"
+      "cultivar": "mi-lan-xiang"
     },
     "terms": [
       {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
+        "original": "水仙",
+        "pinyin": "Shuixian",
+        "gloss": "narcissus, the parent population of Dancong"
       }
     ],
     "rev": 1,
-    "scope": "Coumarin in the leaf and in making",
-    "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
+    "scope": "Lingtou as a garden plant",
+    "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
     "sourceIds": [
-      "coumarin-japan-green-tea-2009"
+      "li-anthracnose-2026",
+      "ma-rootstock-2026",
+      "wang-lingtou-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Coumarin in the leaf and in making",
-        "text": "The scent goes back to coumarin, the compound behind the smell of salted cherry leaves and new-mown hay. A 2009 study measured it in Japanese green teas with this sweet, herbal smell, made from Shizu-7132, Koshun and Tsuyuhikari. They contained 0.26 to 0.88 micrograms per gram, while common green teas generally stayed below 0.2. The leaf carried far more than the stem. In fresh leaf most of the coumarin was already free, with a little still bound to sugars. The maker has a hand in it too: both the length of steaming and the heat of drying changed how much was left in the finished Shizu-7132.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Every number and the steaming effect read in the abstract",
+        "scope": "Lingtou as a garden plant",
+        "text": "Lingtou is a working plant. It has strong roots and copes with a wide range of ground, which is why growers also use it underneath other Dancong as a rootstock. It is not tied to the high gardens either: one study gathered its leaf from villages at about 250, 560 and 810 metres. Its weak point is anthracnose, a fungal leaf disease. When researchers wanted a plant that takes the disease easily, to set beside a resistant Shuixian, Lingtou was the one they used.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Each fact read in its own study; anthracnose abstract opened on DOAJ",
         "evidenceIds": [
-          "EVIDENCE-E5F707760D89A6AE8B125169",
-          "EVIDENCE-B6AD803419D1B4FD4C497ECD"
+          "EVIDENCE-38899AD3C8FA19FFC79D812E",
+          "EVIDENCE-92C0030DD8FDE60632D8F4F9",
+          "EVIDENCE-F1B9E57471CFBF702422B487"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizu-7132:definition",
-    "pageId": "shizu-7132",
-    "sectionKey": "definition",
-    "label": "A cultivar with a number for a name",
+    "claimId": "mi-lan-xiang:pruning-why",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "pruning-why",
+    "label": "What leaving it unpruned does",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shizu-7132"
+      "cultivar": "mi-lan-xiang"
     },
-    "terms": [
-      {
-        "original": "静7132",
-        "pinyin": "Shizu-7132",
-        "gloss": "trial number; the first character stands for Shizuoka"
-      }
-    ],
+    "terms": [],
     "rev": 1,
-    "scope": "Name and scent",
-    "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
+    "scope": "One controlled comparison on Lingtou",
+    "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
     "sourceIds": [
-      "coumarin-japan-green-tea-2009"
+      "pruning-dancong-2021"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name and scent",
-        "text": "Shizu-7132 is a Shizuoka tea plant that still goes by its trial number, never having been registered under a name. It is grown for one thing above all: a sweet, herbal scent in its green tea that recalls cherry blossom, or the salted cherry leaves wrapped around spring sweets.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Scent quoted from the 2009 abstract; unregistered in prefecture and specialist places",
+        "scope": "One controlled comparison on Lingtou",
+        "text": "Dancong growers traditionally let the bushes grow without clipping. In recent years some gardens have begun to prune every year to make production more efficient. A 2021 study set the two side by side in one garden in Lingtou village, on bushes all 32 years old. The clipped ones were kept at 80 to 90 centimetres. The ones never pruned stood over 260. Leaf from the tall bushes had more free amino acids, the savoury and sweet side of tea, more of the flower and honey aroma compounds, and fewer of the catechins that bring bitterness. Twenty trained tasters, who did not know which was which, scored the oolong from the unpruned bushes higher for both aroma and taste.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Paper opened; claim that most gardens are clipped was wrong and is corrected",
         "evidenceIds": [
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
+          "EVIDENCE-59FBE55606377D3064F73B45",
+          "EVIDENCE-B6477DB5B82352EAA3A06664",
+          "EVIDENCE-F0D6724F811353A076BCE7A6",
+          "EVIDENCE-5C383F0E5E1D48921BB9F6E6"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizu-7132:relatives",
-    "pageId": "shizu-7132",
-    "sectionKey": "relatives",
-    "label": "Its named daughter",
+    "claimId": "mi-lan-xiang:sweet-potato-tree",
+    "pageId": "mi-lan-xiang",
+    "sectionKey": "sweet-potato-tree",
+    "label": "The sweet potato tree",
     "axis": "plant",
-    "basis": "sourced",
+    "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "shizu-7132"
+      "cultivar": "mi-lan-xiang"
     },
     "terms": [
       {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
+        "original": "香番薯",
+        "pinyin": "xiang fan shu",
+        "gloss": "fragrant sweet potato"
       }
     ],
     "rev": 1,
-    "scope": "Offspring",
-    "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009",
-      "japan-ssr-parentage-2021"
-    ],
+    "scope": "The name story of one old tree, told as a story",
+    "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Offspring",
-        "text": "Shizu-7132 has a child with a proper name. Tsuyuhikari, a Shizuoka cultivar, was crossed in 1970 with Shizu-7132 as the mother and Asatsuyu as the father, and registered in 2003. The sweet, herbal scent has been found in it as well.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the 2021 table and Shizuoka prefecture breeding papers; scent quoted",
-        "evidenceIds": [
-          "EVIDENCE-F3F64F09456821987A88B6C2",
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
-        ]
+        "scope": "The name story of one old tree, told as a story",
+        "text": "One of the old trees behind this scent had a humbler name. It is said to have grown at Shi Tou Jiao, high on Wudong, and its tea smelled of baked sweet potato, so growers called it Xiang Fan Shu, fragrant sweet potato. The story goes that tea experts who tasted it later found honey and orchid there, noted the age of the tree, and renamed it Song Zhong Mi Lan Xiang, the honey orchid of the old Song line.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: the old name and its smell found again by the reader; renaming told as a story",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizuoka:deep-steaming-why",
-    "pageId": "shizuoka",
-    "sectionKey": "deep-steaming-why",
-    "label": "Why Shizuoka steams longer",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shizuoka"
-      ]
-    },
-    "terms": [
-      {
-        "original": "深蒸し",
-        "pinyin": "fukamushi",
-        "gloss": "deep steaming"
-      }
-    ],
-    "rev": 1,
-    "scope": "Deep steaming as practised around Shizuoka",
-    "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p29"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Deep steaming as practised around Shizuoka",
-        "text": "Much Shizuoka sencha is deep-steamed, called fukamushi. The reason given is sun: leaf that takes plenty of light through the day turns coarse and bitter more easily, and an ordinary steaming of about 20 to 40 seconds is not enough to make it pleasant. Deep steaming runs from about 40 seconds to two minutes. The longer heat makes the leaf soft and fragile, so rolling breaks its cells more thoroughly and leaves it in small pieces. Those fragments give up their flavour quickly. The liquor comes out cloudier, deeper in colour and fuller in body, and some of the high aroma of a short steam is given up for it.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both Global Tea Hut articles read in full; seconds and sunlight reason match",
-        "evidenceIds": [
-          "EVIDENCE-3C58E15D7ABA15724CD0D437",
-          "EVIDENCE-13BB81733103BA7A2C39480C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shizuoka:history",
-    "pageId": "shizuoka",
+    "claimId": "miaoli-county:history",
+    "pageId": "miaoli-county",
     "sectionKey": "history",
-    "label": "Seeds, hand rolling and machines",
+    "label": "One tea district with Taipei",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shizuoka"
+        "miaoli"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "膨風茶",
+        "pinyin": "peng feng cha",
+        "gloss": "bragger's tea, a name for Oriental Beauty"
+      }
+    ],
     "rev": 1,
-    "scope": "Shizuoka tea history",
-    "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
+    "scope": "Northern tea district history including Miaoli",
+    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
     "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "yabukita-snp-2019"
+      "global-tea-hut-2016-09-p49"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Shizuoka tea history",
-        "text": "By tradition, Buddhist priests brought tea seed from China to Shizuoka in the 13th century. Its firmer mark on history is in the making. In 1905 the many schools of hand rolling were drawn together here into one standard method, with a national certificate for those who mastered it, and that method later shaped the design of the rolling machines. The first tea-rolling machine, developed by Takabayashi Kenzo in 1896, was mass-produced and marketed from Shizuoka.",
+        "scope": "Northern tea district history including Miaoli",
+        "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page 51 read in full; all points in it",
         "evidenceIds": [
-          "EVIDENCE-CFD13B9242429B60DFEA3804",
-          "EVIDENCE-A7A9D3117CABEC3419C580CD",
-          "EVIDENCE-AD05DC36C8E718E535D6F62A"
+          "EVIDENCE-9CE0141EDD41F69B0F7045F7"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "shizuoka:plants",
-    "pageId": "shizuoka",
-    "sectionKey": "plants",
-    "label": "The home of Yabukita",
+    "claimId": "miaoli-county:tea-townships",
+    "pageId": "miaoli-county",
+    "sectionKey": "tea-townships",
+    "label": "The white tip townships",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "shizuoka"
+        "miaoli"
       ]
     },
     "terms": [
       {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tea plants of Shizuoka",
-    "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p13",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tea plants of Shizuoka",
-        "text": "Shizuoka gave Japan its ruling tea bush. Sugiyama Hikosaburo found Yabukita there, and between 1975 and 1980 the prefecture's gardens largely changed over to it from seed-grown bushes. The old Shizuoka seed teas form genetic groups of their own, apart from those of Uji. Yabukita and its descendants sit apart from both, so the Shizuoka bush everyone knows is not typical of the old Shizuoka gardens.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut article and 2019 SNP study opened; agrees with live Yabukita page",
-        "evidenceIds": [
-          "EVIDENCE-AFF5E63C8DBA694D553D8DEC",
-          "EVIDENCE-6CAFAEE7DF5DFEE61A577B17"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shizuoka:where-it-is",
-    "pageId": "shizuoka",
-    "sectionKey": "where-it-is",
-    "label": "Where Shizuoka is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "shizuoka"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Shizuoka Prefecture",
-    "text": "Shizuoka is a prefecture on the Pacific side of Japan's main island, between Tokyo and Nagoya. It has more of the country's tea ground than any other prefecture, about 40 percent, and most of it makes sencha. It lies far north for tea, and frost is a regular visitor. In the fields, small fans on poles stir the air so that cold does not settle on the new buds. Since 2024 Kagoshima has made more tea by weight, from less ground.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shizuoka Prefecture",
-        "text": "Shizuoka is a prefecture on the Pacific side of Japan's main island, between Tokyo and Nagoya. It has more of the country's tea ground than any other prefecture, about 40 percent, and most of it makes sencha. It lies far north for tea, and frost is a regular visitor. In the fields, small fans on poles stir the air so that cold does not settle on the new buds. Since 2024 Kagoshima has made more tea by weight, from less ground.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-66EBE653D90ECFB0CDED650B",
-          "EVIDENCE-A734975DC6EA85C989B91A35",
-          "EVIDENCE-3103E46DF544A6C98C6F6773"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou-mei:ageing-why",
-    "pageId": "shou-mei",
-    "sectionKey": "ageing-why",
-    "label": "What the years change",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two storage studies of Shou Mei; links to microbes are associations and the last sentence is interpretation",
-    "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood.",
-    "sourceIds": [
-      "shoumei-microbes-2026",
-      "shoumei-storage-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two storage studies of Shou Mei; links to microbes are associations and the last sentence is interpretation",
-        "text": "Two studies from 2026 followed Shou Mei as it aged. The first took teas from five harvests between 2001 and 2017 and sampled them every year from 2018 to 2022. Grassy and floral notes fell, woody and stale ones rose, and the authors traced the aged smell to three compounds: two woody ones, dihydroactinidiolide and cedrol, and a musty one, trimethoxybenzene. They point to the breakdown of carotenoids and to microbes as likely causes. The second found that sweet aromas dipped and then came back over long ageing, while woody and herbal notes climbed steadily, as one group of fungi gave way to another. So the middle years may be the least sweet smelling, and a trace of mustiness belongs to the same chemistry as the wood.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened and read in full; years, compounds and the dip and return checked",
-        "evidenceIds": [
-          "EVIDENCE-2BF732A0E2160F1EED70F7E0",
-          "EVIDENCE-2FA556ECC68F3AE419B6F37C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou-mei:definition",
-    "pageId": "shou-mei",
-    "sectionKey": "definition",
-    "label": "The leafy white",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "寿眉",
-        "pinyin": "shou mei",
-        "gloss": "long life eyebrow"
-      }
-    ],
-    "rev": 1,
-    "scope": "Leaf standard, look and use in cakes",
-    "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes.",
-    "sourceIds": [
-      "wikipedia-en-shoumei-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf standard, look and use in cakes",
-        "text": "Shou Mei, long life eyebrow, is the white tea of larger, more mature leaf, with open leaves and stems and few buds or none. It is plucked later than White Peony and tends to be darker, a loose mix of green, olive and brown with some red and black in the coarser grades. The making is the same slow wither and gentle drying as other white teas, so the difference lies in what was picked. Shou Mei is also the leaf behind most pressed white tea cakes.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Opened entry for later picking and color; leaf standard and cakes agree with both live white pages",
-        "evidenceIds": [
-          "EVIDENCE-D6628D96B956FA420DEF76F4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "shou-mei:gong-mei",
-    "pageId": "shou-mei",
-    "sectionKey": "gong-mei",
-    "label": "Gong Mei, the sibling",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "shoumei",
-        "gongmei",
-        "mei",
-        "eyebrow"
-      ],
-      "origin_includes": [
-        "fujian",
-        "yunnan",
-        "china"
-      ]
-    },
-    "terms": [
-      {
-        "original": "贡眉",
-        "pinyin": "gong mei",
-        "gloss": "tribute eyebrow"
+        "original": "白毫烏龍",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong"
       },
       {
-        "original": "菜茶",
-        "pinyin": "cai cha",
-        "gloss": "seed grown local bushes"
+        "original": "頭份",
+        "pinyin": "tou fen",
+        "gloss": "Toufen"
+      },
+      {
+        "original": "頭屋",
+        "pinyin": "tou wu",
+        "gloss": "Touwu"
+      },
+      {
+        "original": "老田寮",
+        "pinyin": "lao tian liao",
+        "gloss": "Laotianliao"
+      },
+      {
+        "original": "三灣",
+        "pinyin": "san wan",
+        "gloss": "Sanwan"
+      },
+      {
+        "original": "南庄",
+        "pinyin": "nan zhuang",
+        "gloss": "Nanzhuang"
+      },
+      {
+        "original": "獅潭",
+        "pinyin": "shi tan",
+        "gloss": "Shitan"
       }
     ],
     "rev": 1,
-    "scope": "Difference between the two names in the trade and in the national standard",
-    "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
+    "scope": "Oriental Beauty townships in Miaoli",
+    "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
     "sourceIds": [
-      "hangzhou-gongmei-2025"
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-taiwan-tea"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Difference between the two names in the trade and in the national standard",
-        "text": "Gong Mei, tribute eyebrow, is used in two ways. In everyday trade it is a picking grade, a little finer than Shou Mei. China's national white tea standard divides them by the bush instead: Gong Mei is made from the young shoots of the local mixed bushes grown from seed, which growers call cai cha, while Shou Mei may come from the large white bushes, Shui Xian or the seed bushes, and may use leaf as well as shoots. The looser use is common even in the laboratory. A 2025 study of Gong Mei from Hangzhou made it from seven named varieties, Fuding Da Bai and Longjing 43 among them.",
+        "scope": "Oriental Beauty townships in Miaoli",
+        "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition seen in search results of published group standards quoting GB/T 22291-2017 clauses 3.3 and 3.4, standard itself not opened; Hangzhou study opened",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and Taiwan tea article opened; township list matches",
         "evidenceIds": [
-          "EVIDENCE-103745C2C20DDBD0A963ED44"
+          "EVIDENCE-2479484F9C0A89C94D46DF08",
+          "EVIDENCE-D81EB26EB629719CBAC10D30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miaoli-county:where-it-is",
+    "pageId": "miaoli-county",
+    "sectionKey": "where-it-is",
+    "label": "Hills between range and strait",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miaoli County geography",
+    "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+    "sourceIds": [
+      "wikipedia-zh-miaoli"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miaoli County geography",
+        "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain quote opened on the county page",
+        "evidenceIds": [
+          "EVIDENCE-42D376AE6169C4E2C04F3298"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:kabusecha",
+    "pageId": "mie-prefecture",
+    "sectionKey": "kabusecha",
+    "label": "Covered tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "かぶせ茶",
+        "pinyin": "kabusecha",
+        "gloss": "covered tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kabusecha as made in Mie",
+    "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kabusecha as made in Mie",
+        "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; decorative second cite removed",
+        "evidenceIds": [
+          "EVIDENCE-B96FD59251B21A1BBD79883A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:old-name-and-uji",
+    "pageId": "mie-prefecture",
+    "sectionKey": "old-name-and-uji",
+    "label": "An old name, and a place inside Uji tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "History and the Uji link",
+    "text": "Tea from this coast was named early: a text from the 14th century lists Kawai in Ise among the good tea places of Japan. Much later Mie has a second, quieter role. It is one of the four prefectures whose leaf may be finished in Kyoto and sold as Uji tea, so some Mie leaf travels under another name.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-zh-uji-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History and the Uji link",
+        "text": "Tea from this coast was named early: a text from the 14th century lists Kawai in Ise among the good tea places of Japan. Much later Mie has a second, quieter role. It is one of the four prefectures whose leaf may be finished in Kyoto and sold as Uji tea, so some Mie leaf travels under another name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-1CBFE315417148A09D47BA24",
+          "EVIDENCE-7C7B0EE3359A7A1340440559"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:where-it-is",
+    "pageId": "mie-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Mie is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "伊勢茶",
+        "pinyin": "Ise-cha",
+        "gloss": "Ise tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mie Prefecture",
+    "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mie Prefecture",
+        "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-423D720A75FCF66570C1EAFA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mingjian-township-nantou:songbai-history",
+    "pageId": "mingjian-township-nantou",
+    "sectionKey": "songbai-history",
+    "label": "Older than the high mountains",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mingjian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "松柏坑",
+        "pinyin": "Songbai Keng",
+        "gloss": "pine and cypress hollow"
+      },
+      {
+        "original": "埔中茶",
+        "pinyin": "Puzhong cha",
+        "gloss": "Puzhong tea"
+      },
+      {
+        "original": "松柏長青茶",
+        "pinyin": "Songbai Changqing cha",
+        "gloss": "evergreen pine and cypress tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mingjian oolong history",
+    "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mingjian oolong history",
+        "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; dates match live Dong Ding page; 1975 naming in 3 places",
+        "evidenceIds": [
+          "EVIDENCE-1F57A2367D5D295438A795B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mingjian-township-nantou:summer-leaf-why",
+    "pageId": "mingjian-township-nantou",
+    "sectionKey": "summer-leaf-why",
+    "label": "Why low summer leaf turns red and honeyed",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mingjian"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Si Ji Chun and bitten summer leaf in Mingjian",
+    "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
+    "sourceIds": [
+      "global-tea-hut-2016-11-p03"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Si Ji Chun and bitten summer leaf in Mingjian",
+        "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; anthocyanin, leafhopper peak and spread from Beipu all in it",
+        "evidenceIds": [
+          "EVIDENCE-541073D6A2265D87745B46EF",
+          "EVIDENCE-19A8A12CCD687D980535F1A8"
         ]
       }
     ],

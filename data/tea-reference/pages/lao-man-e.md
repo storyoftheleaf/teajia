@@ -23,6 +23,16 @@ Lao Man'e is a Bulang village on Bulang Mountain, a couple of kilometres from La
 
 Lao Man'e is counted the oldest village on the mountain, and its Bulang people are believed to have first planted the old gardens at both Banzhang villages. The tie lasted into living memory: until 1990 the Hani of the two Banzhang villages paid Lao Man'e a yearly land tax in grain and tea. [cite:global-tea-hut-2021-07-p27]
 
+## Fifty kilos of tea for one of salt {#salt-story}
+
+Lao Man'e's bitter tea is so strong that the village calls its other tea sweet, and visitors find that one bitter too. Keep the bitter kind for three to five years and it turns thick and rich, with a long finish.
+
+In the first half of the last century the Bulang here didn't weave their own cloth. They got it from the Dai in the valley, along with salt and iron tools, and they paid in tea. A whole load of tea, about fifty kilos, bought one kilo of salt.
+
+Then it turned around. Dai people now climb the mountain to work as tea pickers.
+
+When the price of Lao Banzhang's tea shot up, the tea brands came to Lao Man'e too. Their signs filled the village and the forest around it, each one bigger than the last. Then one spring the signs were gone. The villagers had decided together to stop being somebody else's supplier and sell under a name of their own. [cite:global-tea-hut-2021-07-p27]
+
 ## Temple and tea trees {#temple-and-trees}
 
 The village follows Theravada Buddhism, and boys traditionally enter the temple at seven or eight and stay at least a year. The abbot chose two very old trees from his own garden, a king and a queen of tea, and gave them to the village, whose upkeep is helped by auctioning their leaf. [cite:global-tea-hut-2021-07-p27] Tea trees are also consecrated in ceremony, joining Buddhist rite with older Bulang custom. [cite:yan-laomane-consecration-2023]

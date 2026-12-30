@@ -94,7 +94,7 @@
     "zustand": "^5.0.11"
   },
   "devDependencies": {
-    "@mnstry/atelier": "0.4.0",
+    "@mnstry/atelier": "0.5.2",
     "@playwright/test": "^1.55.0",
     "@types/node": "^22.14.0",
     "@types/papaparse": "^5.3.14",

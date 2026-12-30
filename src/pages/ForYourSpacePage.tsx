@@ -1,15 +1,18 @@
 import { OFFERINGS_PATH } from '../lib/routes';
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useNavigate } from 'react-router-dom';
 import { Icons } from '../components/Icons';
-import { buildWhatsAppUrl } from '../lib/whatsapp';
+import { useTeajiaWhatsApp } from '../hooks/useTeajiaWhatsApp';
+import { isEmailAddress } from '../lib/checkoutDetails';
+import { sendConsultInquiry } from '../lib/consultInquiry';
+import { resolveContactChannels } from '../lib/contact';
+import { inquiryPhone } from '../lib/whatsappContact';
 import {
   ActionBand, BandDrawing, BandLine, BandList, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../components/teaSpace/TeaSpaceBands';
+import { TeajiaWorkBands } from '../components/teaSpace/TeaSpaceRooms';
 import { KettleDrawing, TeaTableDrawing } from '../components/teaSpace/drawings';
-
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
 
 /* ── What we bring (Tea for your business, Adrian 2026-12-02): any one on its own ── */
 const USE_CASES = [
@@ -138,6 +141,20 @@ const FloatingField: React.FC<FloatingFieldProps> = ({
   );
 };
 
+/** The note as it opens in WhatsApp or an email. */
+function businessNote(form: FormState): string {
+  const lines = [
+    `*Tea for your business · Teajia*`,
+    ``,
+    `*Name:* ${form.name}`,
+    `*Place:* ${form.organization}`,
+    `*Kind of place:* ${form.inquiryType}`,
+  ];
+  if (form.description.trim()) lines.push(`*Note:* ${form.description.trim()}`);
+  lines.push(form.contactMethod === 'email' ? `*Contact email:* ${form.contactValue}` : `*WhatsApp:* ${form.contactValue}`);
+  return lines.join('\n');
+}
+
 /* ── Main page component ─────────────────────────────── */
 export const ForYourSpacePage: React.FC = () => {
   const navigate = useNavigate();
@@ -152,6 +169,11 @@ export const ForYourSpacePage: React.FC = () => {
   });
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitted, setSubmitted] = useState(false);
+  // The note is kept in Manage as well as opened in WhatsApp, so a message
+  // that is never sent there still reaches Teajia.
+  const [saving, setSaving] = useState<'sending' | 'saved' | 'failed'>('sending');
+  const savedNote = useRef('');
+  const whatsappNumber = useTeajiaWhatsApp();
 
   const set = (field: keyof FormState) => (v: string) =>
     setForm(prev => ({ ...prev, [field]: v }));
@@ -161,8 +183,42 @@ export const ForYourSpacePage: React.FC = () => {
     if (!form.name.trim()) e.name = 'Name is required';
     if (!form.organization.trim()) e.organization = 'The name of the place is required';
     if (!form.inquiryType) e.inquiryType = 'Choose the kind of place';
-    if (!form.contactValue.trim()) e.contactValue = form.contactMethod === 'email' ? 'Email is required' : 'WhatsApp number is required';
+    const contact = form.contactValue.trim();
+    if (!contact) e.contactValue = form.contactMethod === 'email' ? 'Email is required' : 'WhatsApp number is required';
+    else if (form.contactMethod === 'email' && !isEmailAddress(contact)) e.contactValue = 'Check your email address';
+    else if (form.contactMethod === 'whatsapp' && !inquiryPhone(contact)) e.contactValue = 'Check your WhatsApp number';
     return e;
+  };
+
+  const channels = resolveContactChannels({
+    whatsappNumber,
+    email: 'hello@teajia.com',
+    subject: 'Tea for your business',
+    message: businessNote(form),
+  });
+
+  const save = async () => {
+    const note = businessNote(form);
+    if (savedNote.current === note) {
+      setSaving('saved');
+      return;
+    }
+    setSaving('sending');
+    try {
+      const contact = form.contactValue.trim();
+      await sendConsultInquiry({
+        name: form.name.trim(),
+        email: contact,
+        whatsapp: form.contactMethod === 'whatsapp' ? contact : undefined,
+        vision: [`${form.organization.trim()} (${form.inquiryType})`, form.description.trim()].filter(Boolean).join('\n\n'),
+        interests: ['Tea for a business'],
+      });
+      savedNote.current = note;
+      setSaving('saved');
+    } catch (error) {
+      console.warn('[ForYourSpacePage] The note was not saved:', error);
+      setSaving('failed');
+    }
   };
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -173,24 +229,8 @@ export const ForYourSpacePage: React.FC = () => {
       return;
     }
     setErrors({});
-
-    // Build a pre-filled WhatsApp message
-    const lines = [
-      `*Tea for your business · Teajia*`,
-      ``,
-      `*Name:* ${form.name}`,
-      `*Place:* ${form.organization}`,
-      `*Kind of place:* ${form.inquiryType}`,
-    ];
-    if (form.description.trim()) lines.push(`*Note:* ${form.description.trim()}`);
-    if (form.contactMethod === 'email') {
-      lines.push(`*Contact email:* ${form.contactValue}`);
-    } else {
-      lines.push(`*WhatsApp:* ${form.contactValue}`);
-    }
-    const message = lines.join('\n');
-    const url = buildWhatsAppUrl(WHATSAPP_NUMBER, message);
-    window.open(url, '_blank');
+    if (channels.whatsapp) window.open(channels.whatsapp.href, '_blank');
+    void save();
     setSubmitted(true);
   };
 
@@ -228,6 +268,7 @@ export const ForYourSpacePage: React.FC = () => {
             <BandLine>{uc.desc}</BandLine>
           </SplitBand>
         ))}
+        <TeajiaWorkBands bare />
         <SplitBand title="How it starts" level={2} media={<BandDrawing small><KettleDrawing /></BandDrawing>}>
           <BandList items={PROCESS_STEPS} numbered />
         </SplitBand>
@@ -247,15 +288,17 @@ export const ForYourSpacePage: React.FC = () => {
               className="font-serif text-xl text-tea-text mb-3"
               style={{ fontFamily: 'var(--font-display)' }}
             >
-              Opening WhatsApp…
+              {channels.whatsapp ? 'Opening WhatsApp…' : saving === 'saved' ? 'Teajia has your note' : saving === 'sending' ? 'Sending…' : 'Your note did not arrive'}
             </p>
             <p
               className="text-ui-13 text-tea-text-sec leading-[1.8] mb-8"
               style={{ fontFamily: 'var(--font-body)' }}
             >
-              Your message has been composed. Send it to start the conversation. If WhatsApp didn't open, you can reach us at{' '}
+              {channels.whatsapp && 'Your message has been composed. Send it to start the conversation. '}
+              {saving === 'saved' && `Teajia has a copy, with ${form.contactValue.trim()} to answer you. `}
+              {channels.whatsapp ? "If WhatsApp didn't open, you can reach us at" : 'You can also reach us at'}{' '}
               <a
-                href="mailto:hello@teajia.com"
+                href={channels.email?.href}
                 className="text-tea-gold hover:text-tea-gold/70 transition-colors"
               >
                 hello@teajia.com
@@ -370,7 +413,7 @@ export const ForYourSpacePage: React.FC = () => {
                   className="btn-primary btn-primary-lg w-full active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tea-gold/50"
                   style={{ fontFamily: 'var(--font-sans)' }}
                 >
-                  Send via WhatsApp <span className="ml-1">&rarr;</span>
+                  {channels.whatsapp ? 'Send via WhatsApp' : 'Send'} <span className="ml-1">&rarr;</span>
                 </button>
               </div>
 

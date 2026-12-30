@@ -272,6 +272,8 @@ export interface PayLinkTeaLine extends LinkTeaDetailFields {
 /** The admin's share sheet, from an invoice. */
 export interface InvoicePayLinkShare {
   url: string;
+  /** True when the invoice is paid, so the link opens as a receipt. */
+  receipt?: boolean;
   invoice_number: string | null;
   customer_name: string | null;
   customer_whatsapp: string | null;

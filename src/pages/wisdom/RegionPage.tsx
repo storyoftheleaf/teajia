@@ -8,6 +8,7 @@
  */
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import {
   REGIONS,
@@ -16,15 +17,13 @@ import {
   regionsWithin,
 } from '../../wisdom';
 import {
-  AXIS_INDENT,
   EntryAuthorship,
-  Fact,
-  FACT_CLASS,
+  InBrief,
+  CELL_CLASS,
   GROUND,
   HoldingRow,
   IndexList,
   Invitation,
-  MEASURE,
   PAGE,
   PREVIEW_PAGE,
   PageHead,
@@ -39,7 +38,7 @@ import {
 import { EntryResearchSection } from './EntryResearchSection';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
 import { mapSearchLink } from './mapLinks';
-import { ReferenceFacts } from './ReferenceFactSections';
+import { ReferenceFacts, useOpening } from './ReferenceFactSections';
 import { usePageStatements } from './pageStatements';
 import { publicWisdomData } from './wisdomPilotData';
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
@@ -78,6 +77,7 @@ const RegionPage: React.FC = () => {
   const data = publicWisdomData();
   const sourced = data.pages.find(page => page.id === region?.id && GENERATED_ORIGIN_IDS.has(page.id));
   const { statements, factDetail } = usePageStatements(sourced, data);
+  const { line, story, rest } = useOpening(sourced?.id, statements, factDetail);
 
   const structuredData = useMemo(() => {
     if (!region) return null;
@@ -141,6 +141,7 @@ const RegionPage: React.FC = () => {
     : plantsWithin;
 
   const legacyPage = (
+    <>
     <article className={REGION_PAGE} data-wisdom-region-page="true">
       <Helmet>
         <title>{`${region.name} · Growing Regions · Teajia`}</title>
@@ -165,49 +166,32 @@ const RegionPage: React.FC = () => {
           title={region.name}
           rungFor={region.id}
           at={region.id}
+          line={line}
+          story={story}
         />
       </div>
 
-      <div className="mt-8">
-        <Fact label="Country">{region.country}</Fact>
-        <Fact label="Province">{region.province}</Fact>
-        {elevation && (
-          <Fact label={elevation.label}>
-            <span>{elevation.value.charAt(0).toUpperCase() + elevation.value.slice(1)}</span>
-          </Fact>
-        )}
-        {elevation?.note && (
-          <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT} mt-1.5`}>
-            {elevation.note}
-          </p>
-        )}
-        {elevation?.source && (
-          <p className={`${FACT_CLASS} text-tea-text-dim ${MEASURE} ${AXIS_INDENT} mt-1.5`}>
-            Source:{' '}
-            <a
-              href={elevation.source.url}
-              target="_blank"
-              rel="noreferrer"
-              className={`${QUIET_LINK} tap-target`}
-            >
-              {elevation.source.label}
-            </a>
-          </p>
-        )}
-        <p className={`${FACT_CLASS} ${AXIS_INDENT} mt-1.5`}>
-          <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>
-            {map.label}
-          </a>
-        </p>
+      <InBrief rows={[
+        ['Country', region.country],
+        ['Province', region.province],
+        [elevation?.label ?? '', elevation && (
+          <>
+            {elevation.value.charAt(0).toUpperCase() + elevation.value.slice(1)}
+            {elevation.note && <span className={`${CELL_CLASS} text-tea-text-dim block mt-1`}>{elevation.note}</span>}
+            {elevation.source && (
+              <span className={`${CELL_CLASS} text-tea-text-dim block mt-1`}>
+                Source:{' '}
+                <a href={elevation.source.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{elevation.source.label}</a>
+              </span>
+            )}
+          </>
+        )],
+        ['On the map', <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{map.label}</a>],
+      ]} />
 
-        {/* Climate is the one field here that is research prose, not a fact:
-            the longest runs to 239 characters, four lines of body type. Set on
-            a value line it broke the baseline the three facts above it agree
-            on. It keeps the same hung label and drops clear of it. */}
-        {!sourced && <Passage label="Climate" text={region.climate} className="mt-5" />}
-      </div>
-
-      {sourced && <ReferenceFacts facts={statements} factDetail={factDetail} />}
+      {sourced
+        ? <ReferenceFacts facts={rest} factDetail={factDetail} />
+        : <Passage label="Climate" text={region.climate} className="mt-5" />}
 
       {placesWithin.length > 0 && (
         <section className={SPACE.section}>
@@ -255,6 +239,8 @@ const RegionPage: React.FC = () => {
 
       <Invitation subject={`Growing place: ${region.name}`} />
     </article>
+    <WisdomNext id={region.id} />
+    </>
   );
 
   // A matching shop tea can switch a region to the generated layout. Both

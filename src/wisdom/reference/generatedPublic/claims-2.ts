@@ -3,6 +3,681 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "alishan-zhulu:definition",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "definition",
+    "label": "What Zhulu is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "珠露",
+        "pinyin": "zhū lù",
+        "gloss": "pearl dew"
+      },
+      {
+        "original": "石棹",
+        "pinyin": "shízhuō",
+        "gloss": "Shizhuo"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tight green balls that open into whole leaves with their stems on, and a clean, sweet cup that smells of flowers. Zhulu is the Alishan tea of one village, Shizhuo, on the mountain road, from about 1,200 metres up. In 1997 eight tenths of it was Qingxin oolong and the rest Jin Xuan.",
+    "sourceIds": [
+      "ncmb-zhulu-1997"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan-zhulu:stone-table-story",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "stone-table-story",
+    "label": "The immortal’s footprint",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "仙人",
+        "pinyin": "xiānrén",
+        "gloss": "an immortal"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Shizhuo means stone table. There was a great flat rock there, square and thick like a table, and in the top of it was a footprint, far too big for a person. The villagers knew whose it was. An immortal had left it there long ago.\n\nUntil 1961 whatever they grew went down the mountain on somebody’s back. That year the villagers cut a farm road themselves, and in 1982 the Alishan highway came through.",
+    "sourceIds": [
+      "ncmb-shizhuo"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan-zhulu:vice-president-story",
+    "pageId": "alishan-zhulu",
+    "sectionKey": "vice-president-story",
+    "label": "Someone famous has to name it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "alishan",
+        "chiayi"
+      ],
+      "name_any": [
+        "zhulu",
+        "zhu lu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "謝東閔",
+        "pinyin": "xiè dōngmǐn",
+        "gloss": "Xie Dongmin"
+      },
+      {
+        "original": "綠金",
+        "pinyin": "lǜ jīn",
+        "gloss": "green gold"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tea was new here. The village planted its first Qingxin at the beginning of the 1980s, and it did well. Then the middlemen came and the prices they offered were bad. So in 1986 the growers got together to sell as one.\n\nThe next year they took a stall at a big tea show in Taipei. The guest of honor was Xie Dongmin, a former vice president. He cut the ribbon, walked round and stopped at their stall to taste. He liked it very much. The growers saw their chance and asked him to give it a name.\n\nHe called it Zhulu, pearl dew, for the drops that hang on the leaves in the early morning. In the township they have another name for it. They call it green gold.",
+    "sourceIds": [
+      "ncmb-zhulu-name"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan:cultivars",
+    "pageId": "alishan",
+    "sectionKey": "cultivars",
+    "label": "The cultivars grown",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心烏龍",
+        "pinyin": "qīngxīn wūlóng",
+        "gloss": "Qingxin oolong, a cultivar"
+      },
+      {
+        "original": "金萱",
+        "pinyin": "jīnxuān",
+        "gloss": "Jin Xuan, a cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two cultivars most often grown in Alishan; says nothing about any single garden",
+    "text": "Qingxin oolong is the main cultivar, and it is the one people most often mean by classic Alishan, with orchid-like or osmanthus-like fragrance and lasting sweetness. Jin Xuan, the milky cultivar also sold as TTES No. 12, is grown too, mostly on the lower and middle ground. Which cultivar a tea is, and how high it grew, changes the cup more than the name Alishan does.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan:on-a-label",
+    "pageId": "alishan",
+    "sectionKey": "on-a-label",
+    "label": "Alishan on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "Ālǐshān",
+        "gloss": "Ali Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the name Alishan is used on labels and what a fuller claim looks like",
+    "text": "Alishan on a label is a market name that covers a lot of ground, and it does not say which township, garden or height the tea came from. Tea from outside Taiwan, including high-altitude oolong from other countries, is sometimes sold as Alishan, so a bare name with no garden, height or cultivar is the weaker claim. Fenqihu is a related case: it is a tourist town with only a few tea gardens, and much tea sold under its name comes from nearby areas such as Shizhuo. A named village, a stated height and a cultivar make the fuller claim.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan:sub-areas",
+    "pageId": "alishan",
+    "sectionKey": "sub-areas",
+    "label": "Townships and sub-areas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梅山",
+        "pinyin": "Méishān",
+        "gloss": "Meishan Township"
+      },
+      {
+        "original": "竹崎",
+        "pinyin": "Zhúqí",
+        "gloss": "Zhuqi Township"
+      },
+      {
+        "original": "阿里山鄉",
+        "pinyin": "Ālǐshān xiāng",
+        "gloss": "Alishan Township"
+      },
+      {
+        "original": "石棹",
+        "pinyin": "Shízhuō",
+        "gloss": "Shizhuo, a sub-area"
+      }
+    ],
+    "rev": 2,
+    "scope": "The townships and sub-areas that make up the Alishan tea area; heights vary by garden",
+    "text": "The tea area is wider than Alishan Township. Tea grows in four townships. Meishan, on the northern edge, has lower and middle gardens in villages such as Taiping, Ruili and Taixing. Zhuqi is the centre, with Shizhuo and Fenqihu. Fanlu lies along the road up from the plain. Alishan Township itself holds the higher gardens along the mountain road. Named sub-areas also carry weight with sellers: Shizhuo, Zhangshuhu and Ruifeng are among those most often named, and garden height varies a lot even within one village.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan:where-it-is",
+    "pageId": "alishan",
+    "sectionKey": "where-it-is",
+    "label": "Where Alishan is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "Ālǐshān",
+        "gloss": "Ali Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Alishan tea area is and the range of heights quoted for its gardens; not a statement about any one garden",
+    "text": "Alishan is a mountain range and tea area in Chiayi County, in the southwest of central Taiwan. It is one of the three best known high mountain tea areas on the island, with Lishan and Shanlinxi. Its gardens sit on the western and southern slopes, mostly at about 1,000 to 1,600 metres, though places quote the range differently, from about 700 up to 1,800 metres. On a tea record, Alishan names the mountain area. The county is Chiayi, and some records file Alishan under Nantou, which is not where it is.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "alishan:why-people-value-it",
+    "pageId": "alishan",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Alishan tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "alishan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "阿里山",
+        "pinyin": "Ālǐshān",
+        "gloss": "Ali Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the trade says about Alishan high mountain oolong as a style of place: climate, slow growth, light oxidation; general, not any one lot",
+    "text": "Alishan matters to a buyer for its air and its approachability. Cloud and fog cover the gardens for much of the day, the sun is filtered, and nights are cool, so the leaf grows slowly and comes out thick and soft with little bitterness. The trade explains the cup this way: sweet, smooth and light in astringency, with a floral aroma that lasts through many infusions. Most Alishan tea is lightly oxidised, ball-rolled oolong with little or no roast. It is often the first high mountain oolong people try, and the style most buyers picture when they say high mountain tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:ageing",
+    "pageId": "anhua-dark",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Anhua tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua tea is kept for years and said to improve: the liquor turns redder and the taste sweeter and mellower, with a fuller scent. No agreed count of years marks it as aged. Keep it clean, dry and aired, away from mould and other smells.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:brewing",
+    "pageId": "anhua-dark",
+    "sectionKey": "brewing",
+    "label": "Brewing Anhua tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua tea takes water at a full boil, ideally in a thick clay pot that keeps the heat in. Use about 5 to 6 grams to 100 ml, eased off the brick just before you brew. Rinse once or twice, quickly. Start with 10 to 30 seconds; a tight or old brick can take the longer end at first, and once the leaf loosens after the second steep, pour faster. Then add about 10 seconds each round. A good Fu brick or Qian Liang gives ten infusions or more.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:common-impressions",
+    "pageId": "anhua-dark",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Pine smoke or pine resin above all, a sweet taste and aftertaste, and a mellow, thick, smooth cup; a liquor from yellow and orange to orange-red. Young tea is often smokier in the first infusions and a little bitter, sweetening as the infusions go on.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:definition",
+    "pageId": "anhua-dark",
+    "sectionKey": "definition",
+    "label": "What Anhua dark tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "安化黑茶",
+        "pinyin": "ānhuà hēichá",
+        "gloss": "Anhua dark tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua dark tea comes from Anhua County, a mountain county on the Zi river in north-central Hunan, under the city of Yiyang. Its name is a protected origin product in China, so it is tied to a defined place of making. Anhua is widely named as the main home of dark tea in China, and as a starting point of the old tea routes to the north-west.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:family",
+    "pageId": "anhua-dark",
+    "sectionKey": "family",
+    "label": "The family of Anhua teas",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "天尖",
+        "pinyin": "tiānjiān",
+        "gloss": "heavenly tip"
+      },
+      {
+        "original": "贡尖",
+        "pinyin": "gòngjiān",
+        "gloss": "tribute tip"
+      },
+      {
+        "original": "生尖",
+        "pinyin": "shēngjiān",
+        "gloss": "raw tip"
+      },
+      {
+        "original": "茯砖",
+        "pinyin": "fúzhuān",
+        "gloss": "Fu brick"
+      },
+      {
+        "original": "千两茶",
+        "pinyin": "qiānliǎng chá",
+        "gloss": "thousand-liang tea"
+      },
+      {
+        "original": "百两茶",
+        "pinyin": "bǎiliǎng chá",
+        "gloss": "hundred-liang tea"
+      },
+      {
+        "original": "花卷茶",
+        "pinyin": "huājuǎn chá",
+        "gloss": "flower roll tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua teas come in three shapes. The three tips are loose teas, lightly pressed into bamboo baskets: Tianjian from the most tender leaf, Gongjian in the middle, and Shengjian, the coarsest, with the most stalk. The pressed bricks are Fu, Hei and Hua brick; Fu brick is the one grown on purpose with golden flower, in a warm, humid room for some weeks before it is dried hard. The flower rolls are tall columns pressed by hand inside a woven bamboo basket lined with leaf, named by their old weight in liang: Qianliang, a thousand, Bailiang, a hundred, and Shiliang, ten. Huajuan, flower roll, names the whole family and is also a nickname of Qianliang.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:grades",
+    "pageId": "anhua-dark",
+    "sectionKey": "grades",
+    "label": "Grades",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "一级",
+        "pinyin": "yījí",
+        "gloss": "first grade"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "The raw leaf is sorted into numbered grades, and each finished tea is made from the grade that suits it, the most tender leaf going into the finest loose tips.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:history",
+    "pageId": "anhua-dark",
+    "sectionKey": "history",
+    "label": "How the Anhua trade grew",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Anhua became a county in 1072, in the Northern Song, and tea from the area is mentioned from the Tang on, though as tea from the place, not yet as dark tea. In 1595, in the Ming, Anhua tea became an official tea, sold to the north-west. In the Qing, Shanxi merchants and others took over the border trade, and the loose tips and the large rolls grew out of that trade; the rolls are a Qing product, not a Ming one. Fu brick was first made in Anhua itself in 1953, at the Baishaxi factory, after Fu bricks had long been pressed in Shaanxi from Anhua raw tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:making",
+    "pageId": "anhua-dark",
+    "sectionKey": "making",
+    "label": "How Anhua tea is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "黑毛茶",
+        "pinyin": "hēi máochá",
+        "gloss": "dark raw tea"
+      },
+      {
+        "original": "松烟香",
+        "pinyin": "sōngyān xiāng",
+        "gloss": "pine-smoke aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "Every Anhua tea starts as one raw tea, heimaocha, made from large Anhua leaf. The leaf is fixed, rolled, piled, rolled again and dried over a wood fire, and in Anhua that fire burns pine. The pine fire gives the tea its smell of pine smoke or pine resin, which sets it apart from dark teas dried another way; some newer lines dry by machine instead. The raw tea is then steamed soft and pressed: lightly for the loose tips, in moulds for the bricks, and by hand for the rolls.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:notice-aged",
+    "pageId": "anhua-dark",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in Anhua tea kept for years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "A redder liquor, a sweeter, mellower cup, and sometimes a medicinal or herbal note.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua-dark:rolls",
+    "pageId": "anhua-dark",
+    "sectionKey": "rolls",
+    "label": "The rolls",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Anhua dark tea style kit",
+    "text": "A roll is packed into its basket and pressed tight by treading and twisting with long bars, then left to dry slowly in sun and night air for weeks rather than in a dryer. Rolls are usually kept whole to age, and reach drinkers later as slices, discs or small cut pieces, since a whole roll is far too big to buy or brew.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua:history",
+    "pageId": "anhua",
+    "sectionKey": "history",
+    "label": "How Anhua became a tea county",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "唐家观",
+        "pinyin": "Tángjiāguān",
+        "gloss": "Tangjiaguan, old tea trading town"
+      }
+    ],
+    "rev": 2,
+    "scope": "How Anhua became a county and a tea county, in outline; the tea's own history is on the Anhua dark tea page",
+    "text": "Anhua was set up as a county in the Northern Song, after the Meishan hill country was opened to the outside world, and tea has been recorded in the area since the Tang. The trade grew under the Ming and Qing, when Anhua tea went by river and road to the north-west and on to Russia. Old stone paths and merchant towns such as Tangjiaguan, a stop on the long tea road, still show where that trade passed. For the tea itself, how it was made and what it became, see the Anhua dark tea page.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua:tea-today",
+    "pageId": "anhua",
+    "sectionKey": "tea-today",
+    "label": "Tea in the county today",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tea as the main industry of Anhua County today, in general terms",
+    "text": "Tea is the main industry of Anhua. Tea gardens cover a large part of the hills, more than two hundred firms process the leaf, and hundreds of thousands of people in and around the county make a living from tea in some way. Visitors come to the tea museum, the old tea roads and the tea farms on Yuntai Mountain, so the place is also a destination in its own right.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua:where-it-is",
+    "pageId": "anhua",
+    "sectionKey": "where-it-is",
+    "label": "Where Anhua is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "安化",
+        "pinyin": "Ānhuà",
+        "gloss": "Anhua"
+      },
+      {
+        "original": "益阳",
+        "pinyin": "Yìyáng",
+        "gloss": "Yiyang"
+      },
+      {
+        "original": "资江",
+        "pinyin": "Zījiāng",
+        "gloss": "Zi river"
+      },
+      {
+        "original": "雪峰山",
+        "pinyin": "Xuěfēng Shān",
+        "gloss": "Xuefeng mountains"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua County as a place: province, city, river, mountains, terrain",
+    "text": "Anhua is a mountain county in north-central Hunan, in the city of Yiyang. It lies on the middle stretch of the Zi river, at the northern foot of the Xuefeng mountains, and is the southernmost and westernmost county of Yiyang. Most of the land is hills and steep valleys, with streams running down to the river. It is a place where rice is hard to grow and tea does well.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhua:why-people-value-it",
+    "pageId": "anhua",
+    "sectionKey": "why-people-value-it",
+    "label": "Why people value Anhua",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "云台山",
+        "pinyin": "Yúntái Shān",
+        "gloss": "Yuntai Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Anhua County's climate, soil, forest and local large-leaf tea, and why the trade ties dark tea character to the place",
+    "text": "People value Anhua first as the home of Chinese dark tea, and then for the ground the tea grows in. The county is warm and very wet, with four clear seasons, a short cold spell, and cloud and mist on the high mountains such as Yuntai. The slopes on both sides of the river are deep, loose, slightly acidic soil weathered from shale, which drains well. A large share of the county is forest, and the tea sits among it, not on cleared plains. The local large-leaf tea, best known from Yuntai Mountain, has thick, soft leaf that suits dark tea making. In Anhua the same wet, warm air that helps the tea grow is also the air the tea is piled, pressed and aged in, which is why the trade ties the character of the finished tea to the place and not only to the method.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "anhui:keemun",
+    "pageId": "anhui",
+    "sectionKey": "keemun",
+    "label": "Keemun and the red tea of Qimen",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "祁门红茶",
+        "pinyin": "Qímén Hóngchá",
+        "gloss": "Qimen red tea, Keemun"
+      }
+    ],
+    "rev": 1,
+    "scope": "Keemun as the tea of Qimen County; its origin in the late nineteenth century",
+    "text": "Keemun began in Qimen County in the late nineteenth century, when red tea making was brought into Anhui, which until then was known for green tea. It was sold abroad early and became a base for English blends. The trade describes it as a light, smooth red tea with a floral scent and little bitterness. Keemun in this sense is the tea of Qimen County and the hills around it, and the name does not cover other teas that are called Keemun style.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "anhui:known-for",
     "pageId": "anhui",
     "sectionKey": "known-for",
@@ -287,665 +962,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A tea garden is one patch in a larger landscape, and birds show it. A 2023 study counted them at 30 tea plantations across Anji and recorded 37 species. What surrounded each garden mainly set how rich the bird life was, with the connectedness and quality of nearby habitat leading the measures. The plants inside the garden mattered as well, for how many birds were there. ",
     "sourceIds": [
       "anji-birds-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-county-zhejiang:mother-bush",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "mother-bush",
-    "label": "The old bush above Daxi",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白茶祖",
-        "pinyin": "bai cha zu",
-        "gloss": "the white tea ancestor"
-      }
-    ],
-    "rev": 1,
-    "scope": "The mother plant of the county white leaf tea; age disputed.",
-    "text": "Anji Baicha, the pale leaved green tea that carries the county name, is traced to a single mother bush in the Daxi hills, about 800 metres up. Tea travellers make the climb to drink beneath it. Local people give it more than a thousand years, while a Chinese account gives it about 150, so its age is better left open. The Anji Baicha grown today descends from that one plant.",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p31",
-      "wiki-anji-county-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anji-county-zhejiang:where-it-is",
-    "pageId": "anji-county-zhejiang",
-    "sectionKey": "where-it-is",
-    "label": "A bamboo county in northern Zhejiang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西苕溪",
-        "pinyin": "Xi Tiao Xi",
-        "gloss": "West Tiao stream"
-      }
-    ],
-    "rev": 1,
-    "scope": "The county, its position and its bamboo.",
-    "text": "Anji is a county of Huzhou in north western Zhejiang, on the West Tiao stream, which runs from the hills in the south west to Lake Tai. The Tianmu Mountains cross that south western corner. It is a bamboo county, known in China as the home of bamboo, so its tea country sits in a landscape where groves and forest are never far off.",
-    "sourceIds": [
-      "wiki-anji-county-en",
-      "wiki-anji-county-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:history",
-    "pageId": "anxi",
-    "sectionKey": "history",
-    "label": "A tea county with a long trading past",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County: tea history in outline; Tieguanyin origin stories are folk accounts",
-    "text": "Anxi has grown tea for many centuries, and local sources trace it back to the late Tang. Tieguanyin itself is told as a story of the 1700s in Xiping, and the stories are folk accounts and not records. Oolong from southern Fujian was shipped out through Quanzhou and later Xiamen, and families from Anxi, many of them from Xiping, carried the tea and the trade to Southeast Asia, where they opened tea houses. Tea is still the main income of the county. Until the 1990s Anxi was one of the poorer counties in Fujian, and the Tieguanyin boom that followed changed that.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:inner-outer",
-    "pageId": "anxi",
-    "sectionKey": "inner-outer",
-    "label": "Inner and outer Anxi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "内安溪",
-        "pinyin": "nèi Ānxī",
-        "gloss": "inner Anxi, the high mountain areas"
-      },
-      {
-        "original": "外安溪",
-        "pinyin": "wài Ānxī",
-        "gloss": "outer Anxi, the lower land"
-      }
-    ],
-    "rev": 1,
-    "scope": "The trade habit of splitting Anxi into inner and outer; the boundary is not fixed",
-    "text": "Sellers often speak of inner Anxi, the high mountain areas, and outer Anxi, the lower, warmer land nearer the county town. Inner Anxi is said to give the deeper, longer-lasting tea, and outer Anxi a quicker, brighter fragrance but a thinner cup. Places draw the line between the two in different ways, so treat it as a rough guide to height and not as a fixed border.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:known-for",
-    "pageId": "anxi",
-    "sectionKey": "known-for",
-    "label": "What Anxi is known for",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄金桂",
-        "pinyin": "Huángjīnguì",
-        "gloss": "Golden Osmanthus, an Anxi cultivar"
-      },
-      {
-        "original": "本山",
-        "pinyin": "Běnshān",
-        "gloss": "Benshan, an Anxi cultivar"
-      },
-      {
-        "original": "毛蟹",
-        "pinyin": "Máoxiè",
-        "gloss": "Hairy Crab, an Anxi cultivar"
-      },
-      {
-        "original": "梅占",
-        "pinyin": "Méizhàn",
-        "gloss": "Meizhan, an Anxi cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Anxi County: what it is known for as a whole; not a description of any single tea",
-    "text": "Anxi is known for oolong, and above all for Tieguanyin, which fills most of the county's tea land. Anxi is also where the trade places the craft of oolong making in southern Fujian, and where farmers learned to grow new plants from cuttings and layers instead of seed. Alongside Tieguanyin, four other local cultivars are well known: Huangjingui (also called Huangdan), Benshan, Maoxie and Meizhan. Each is sold as its own tea, and none of them is Tieguanyin. For the tea itself, how it is made and how it is sorted, see the Tieguanyin page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:on-a-label",
-    "pageId": "anxi",
-    "sectionKey": "on-a-label",
-    "label": "Anxi on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What Anxi means on a label; place only, not style or grade",
-    "text": "Anxi Tieguanyin is a protected name, and Anxi on a label is a statement about where the leaf grew. It says nothing about the style, which can be light and green or roasted, and nothing about the grade. Not every tea sold as Tieguanyin comes from Anxi: some is grown elsewhere, and some is made from other cultivars under the name. A township on a label, such as Xiping or Xianghua, is a narrower claim than Anxi, and a label rarely proves it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:townships",
-    "pageId": "anxi",
-    "sectionKey": "townships",
-    "label": "Xiping, Xianghua, Gande and the others",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "西坪",
-        "pinyin": "Xīpíng",
-        "gloss": "Xiping, the township where Tieguanyin is said to have begun"
-      },
-      {
-        "original": "祥华",
-        "pinyin": "Xiánghuá",
-        "gloss": "Xianghua township"
-      },
-      {
-        "original": "感德",
-        "pinyin": "Gǎndé",
-        "gloss": "Gande township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Named Anxi townships and the styles trade writing links them with; a pointer, not a grade or a guarantee",
-    "text": "Trade writing treats a few Anxi townships as names in their own right. Xiping, in the west, is where Tieguanyin is said to have begun, and its teas are usually described as the traditional kind, more oxidised and often roasted. Xianghua is high and often in cloud, and its tea is known for a strong, lasting taste. Gande is the newest of the three, lower, with younger bushes, and is tied to the lighter, greener style. Changkeng is often named as a fourth. Away from Tieguanyin, Daping is linked to Maoxie, Huqiu to Huangjingui and Lutian to Meizhan. A township is a pointer to the style of tea you may meet and is not a grade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:where-it-is",
-    "pageId": "anxi",
-    "sectionKey": "where-it-is",
-    "label": "Where Anxi is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County as a place: location and landscape",
-    "text": "Anxi is a county in southern Fujian, in the prefecture of Quanzhou, inland from the coast and north of Xiamen. It sits on the southern side of the Daiyun mountains. The county town lies in a low basin, and the land rises into hills and ridges all round it. Anxi is the home of Tieguanyin and one of the main oolong counties of China.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "anxi:why-tea",
-    "pageId": "anxi",
-    "sectionKey": "why-tea",
-    "label": "Why tea does well here",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "anxi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Anxi County: climate, soil and gardens, as the trade describes them in general; not any one garden",
-    "text": "Anxi is warm, wet and misty, with mild winters and rain through most of the year. The mountains are weathered granite, which breaks down into acidic, free-draining red and yellow soil, the kind tea likes. Farmers build terraced gardens on the slopes, keep forest on the ridges above, and farm the foothills and river valleys below. The higher gardens have cooler nights, more fog and slower growth, and sellers connect that with a more concentrated, more fragrant leaf. The soil is not strongly mineral the way Wuyi rock is, so Anxi tea is usually described through its cultivar and its making more than through its ground.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "asahi:definition",
-    "pageId": "asahi",
-    "sectionKey": "definition",
-    "label": "What Asahi is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asahi"
-    },
-    "terms": [
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin and use of the cultivar",
-    "text": "Asahi is a Japanese tea plant from Uji, in Kyoto Prefecture, and its name means morning sun. It was not bred by crossing. A private grower picked it out of the local seed-grown tea, where every bush differs a little from the next, and it has been multiplied from that choice. It is a plant for shaded tea: its leaf goes above all to tencha, the flat dried leaf that is ground into matcha, and also to gyokuro.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "wikipedia-gyokuro"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "asahi:parentage-why",
-    "pageId": "asahi",
-    "sectionKey": "parentage-why",
-    "label": "What DNA showed about its child",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asahi"
-    },
-    "terms": [
-      {
-        "original": "展茗",
-        "pinyin": "Tenmyo",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Asahi as the likely father of Tenmyo",
-    "text": "Asahi is itself a parent. Tenmyo, a Kyoto plant for gyokuro and tencha, was raised from seed taken off a Samidori bush, so its mother was known and its father was not. A 2021 study compared short repeated stretches of DNA, the markers used to trace family lines, across 79 cultivars grown in Japan. Asahi fitted as the missing father, and when the test was widened to 41 markers nothing contradicted it. The two bushes had been planted side by side during the breeding work, in the hope that their tencha qualities would meet in the offspring.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "asahi:relatives",
-    "pageId": "asahi",
-    "sectionKey": "relatives",
-    "label": "Its Uji generation",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asahi"
-    },
-    "terms": [
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kyoto landrace selections and the lookalike name",
-    "text": "Asahi belongs to a small group of Uji plants chosen from the same kind of local seed-grown tea, among them Goko, Samidori and Ujihikari. They share a home and a purpose more than a known family tree, since the seed bushes they came from left no record of parents. Asahi is easy to confuse by name with Asatsuyu, morning dew, a separate selection from Uji seed that is grown mainly for sencha.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "asatsuyu:definition",
-    "pageId": "asatsuyu",
-    "sectionKey": "definition",
-    "label": "What Asatsuyu is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asatsuyu"
-    },
-    "terms": [
-      {
-        "original": "あさつゆ",
-        "pinyin": "Asatsuyu",
-        "gloss": "morning dew"
-      },
-      {
-        "original": "天然玉露",
-        "pinyin": "tennen gyokuro",
-        "gloss": "natural gyokuro"
-      },
-      {
-        "original": "深蒸し",
-        "pinyin": "fukamushi",
-        "gloss": "deep steamed"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin, name, use and weakness",
-    "text": "Asatsuyu, morning dew, is a Japanese green tea cultivar selected from Uji seed tea and registered in 1953, the year Japan began to register its tea plants. People call it the natural gyokuro, because its tea has the sweet, savoury depth that growers otherwise coax out of the leaf by shading it. It is often made into fukamushi, deep steamed sencha. It is not planted more widely chiefly because frost damages it easily.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "asatsuyu:offspring-why",
-    "pageId": "asatsuyu",
-    "sectionKey": "offspring-why",
-    "label": "A parent of the southern cultivars",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "asatsuyu"
-    },
-    "terms": [
-      {
-        "original": "さえみどり",
-        "pinyin": "Saemidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "Cultivars descended from Asatsuyu",
-    "text": "Much of Asatsuyu reaches the cup through its children. Yutakamidori was selected from an Asatsuyu seedling; it buds ahead of Yabukita and is grown in the south, above all in Kagoshima. Saemidori is a cross of Yabukita and Asatsuyu, registered in 1991, also early, and rich in amino acids, the compounds behind savoury sweetness. A 2026 review puts these two second and third by planted area in Japan, behind only Yabukita, so a plant that frost keeps out of many gardens stands behind roughly a tenth of the country’s tea ground. Asatsuyu is also the father of Tsuyuhikari, a Shizuoka cultivar.",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:africa",
-    "pageId": "assam",
-    "sectionKey": "africa",
-    "label": "The seed that went to Africa",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "African cultivars",
-    "text": "Most of the tea grown in Africa is Indian Assam, brought from India or by way of Sri Lanka. In a 2017 study of tea from eleven countries, that type made up 79 percent of the African samples, with China tea at 17 percent and Chinese Assam at 4. Breeding there has leaned heavily on a small pool of parents, and the researchers warn that plantations so alike are exposed to pests, disease and a changing climate.",
-    "sourceIds": [
-      "wambulwa-africa-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:cambod-why",
-    "pageId": "assam",
-    "sectionKey": "cambod-why",
-    "label": "Why Cambod is a mixture",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genetic make-up of Cambod type tea",
-    "text": "Planters long spoke of three teas: China, Assam and Cambod, the last with middle-sized leaves. A 2016 study read 23 DNA markers in 392 plants and found that Cambod does not form a group of its own. Its six Cambod samples, a small number, were mixtures of Chinese Assam and Indian Assam ancestry, mostly the Indian side, so the authors concluded that Cambod is a hybrid and not a natural kind. Work from 2017 agrees that the mothers were not all alike: chloroplast DNA, passed down through the seed parent, shows at least two separate maternal lines behind it. That paper describes it as a cross of China and Assam tea, so the parents are not fully agreed.",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wambulwa-africa-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:definition",
-    "pageId": "assam",
-    "sectionKey": "definition",
-    "label": "The big-leaf tea of Assam",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [
-      {
-        "original": "阿萨姆",
-        "pinyin": "Asamu",
-        "gloss": "Assam"
-      },
-      {
-        "original": "大叶种",
-        "pinyin": "dayezhong",
-        "gloss": "large-leaf variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity, leaf and use",
-    "text": "Assam tea is the large-leaf, tree-like side of the tea plant, known to botanists as Camellia sinensis var. assamica and named for the valley in northeast India. Its leaves are dark, glossy and fairly wide beside those of Chinese bushes. It likes warm country and carries more of the flavanols that suit red tea. One 2025 genetic study proposes raising it to a species of its own.",
-    "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "hu-tea-germplasm-2014",
-      "wikipedia-assam"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:history",
-    "pageId": "assam",
-    "sectionKey": "history",
-    "label": "How the British met it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [
-      {
-        "original": "景颇族",
-        "pinyin": "Jingpo zu",
-        "gloss": "the Singpho or Jingpo people"
-      }
-    ],
-    "rev": 1,
-    "scope": "recognition and early British cultivation",
-    "text": "In 1823 the Scottish trader Robert Bruce was shown the plant by the Singpho people, who already made a drink from it. Samples sent on by his brother reached the botanist Nathaniel Wallich, who took them for a different camellia, and more than a decade passed before the bush was accepted as true tea. Assam leaf from the company's experimental garden was auctioned in London in January 1839. Chinese plants brought in alongside suited the hot climate less well, and the local kind won out.",
-    "sourceIds": [
-      "wikipedia-assam",
-      "wikipedia-zh-assam"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:mixing",
-    "pageId": "assam",
-    "sectionKey": "mixing",
-    "label": "China seed in Indian gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "hybridisation in India",
-    "text": "The British planted Chinese tea in India as well, and the two met. DNA work suggests the China type there came straight from China. In a later study, most of the hybrid plants sampled were second-generation or back-crosses, with few first crosses, and the authors read the variety of Indian Assam as partly the trace of early crossing between the newcomers, local tea and perhaps wild camellias.",
-    "sourceIds": [
-      "tea-domestication-frontiers-2018",
-      "three-domestications-plos-2016"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:notice",
-    "pageId": "assam",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for leaves that are broad, dark and glossy on the bush, and for the word Assam or assamica on a label. Indian and Chinese Assam are separate lines, so the place of growing matters beside the name.",
-    "sourceIds": [
-      "three-domestications-plos-2016",
-      "wikipedia-assam"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "assam:yuchi",
-    "pageId": "assam",
-    "sectionKey": "yuchi",
-    "label": "Assam at Sun Moon Lake",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "assam"
-    },
-    "terms": [
-      {
-        "original": "台茶8号",
-        "pinyin": "Taicha ba hao",
-        "gloss": "TTES 8"
-      },
-      {
-        "original": "鱼池",
-        "pinyin": "Yuchi",
-        "gloss": "the township beside Sun Moon Lake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Indian lines in Taiwanese breeding",
-    "text": "Taiwan's Assam story runs through named Indian seed lines. The tea station's germplasm lists Jaipuri, Manipuri and Kyang as introductions from India, and several early numbered cultivars are crosses of Taiwanese bushes with one of them. TTES 8 is a selection of the Jaipuri line itself, and its DNA distance from Jaipuri, 0.08, was as small as any between two Assam types in the collection. The wider arrival of Assam tea in Taiwan dates to Japanese rule.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-assam"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ba-xian:definition",
-    "pageId": "ba-xian",
-    "sectionKey": "definition",
-    "label": "An orchid strain",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙",
-        "pinyin": "ba xian",
-        "gloss": "Eight Immortals"
-      },
-      {
-        "original": "芝兰香",
-        "pinyin": "zhi lan xiang",
-        "gloss": "orchid fragrance"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Ba Xian strain",
-    "text": "Ba Xian, eight immortals, is one of the named Dancong strains of Phoenix Mountain, an oolong bush whose tea belongs to the orchid scent group, Zhi Lan Xiang. It is one of many plants picked out of the local Phoenix Shuixian population. On a label the strain and the scent answer two different questions: which plant was picked, and what it smells like.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ba-xian:name",
-    "pageId": "ba-xian",
-    "sectionKey": "name",
-    "label": "Eight crossing the sea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ba-xian"
-    },
-    "terms": [
-      {
-        "original": "八仙过海",
-        "pinyin": "ba xian guo hai",
-        "gloss": "Eight Immortals Crossing the Sea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the name",
-    "text": "The full old name is Eight Immortals Crossing the Sea, ba xian guo hai. In the well known story, eight Daoist immortals cross an ocean, each using a power of their own, and the phrase now praises a group in which everyone shines in a different way.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
     ],
     "reviewState": "approved"
   }

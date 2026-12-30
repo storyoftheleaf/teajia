@@ -309,6 +309,7 @@ import {
   type TopTeaPick, type TopTeaShopOption,
 } from '../../src/lib/topTeas';
 import {
+  isNoteNotOrder,
   inquiryEmail, inquiryPhone, inquiryPacking, inquiryPackingLabel, quoteInquiryLine,
   catalogProductIds, INQUIRY_MAX_CONTACT, INQUIRY_MAX_INTEREST_LABEL, INQUIRY_MAX_INTERESTS,
   INQUIRY_MAX_LOCATION, INQUIRY_MAX_NAME, INQUIRY_MAX_NOTE, INQUIRY_MAX_PHONE, INQUIRY_MAX_REF_NUMBER,
@@ -6354,6 +6355,8 @@ export interface AttentionItem {
   bali?: BaliOrder;
   kind: AttentionKind;
   id: string;
+  /** Request only: a note about a tea space or a business, with nothing to price. */
+  note?: boolean;
   /** Plain and human, and it names the person or the order. */
   label: string;
   /** How long it has waited. Lowercase, written to follow a comma. */
@@ -6506,7 +6509,7 @@ const handleGetAttention: Handler = async (request, env) => {
     // A request nobody has answered. `replied` and `closed` have been answered;
     // a converted one has become an order and belongs to the unpriced kind.
     env.DB.prepare(
-      `SELECT id, name, email, phone, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
+      `SELECT id, name, email, phone, source, items, total_usd, message, ref_number, created_at, COUNT(*) OVER () AS total_count
          FROM inquiries
         WHERE account_id = ?
           AND converted_invoice_id IS NULL
@@ -6602,10 +6605,13 @@ const handleGetAttention: Handler = async (request, env) => {
   counts.requests = trueCount(requests);
   for (const row of requests) {
     const since = toIsoTime(row.created_at) ?? new Date().toISOString();
+    const teas = inquiryTeaNames(row.items);
+    const note = isNoteNotOrder(row.source, teas.length);
     items.push({
       kind: 'request',
       id: String(row.id),
-      label: `Order request from ${attentionPerson(row.name)}`,
+      ...(note ? { note } : {}),
+      label: `${note ? 'A note' : 'Order request'} from ${attentionPerson(row.name)}`,
       meta: waitingPhrase(since),
       waiting_since: since,
       href: '/admin/activity?tab=inquiries',
@@ -6613,8 +6619,8 @@ const handleGetAttention: Handler = async (request, env) => {
       person: attentionPerson(row.name),
       whatsapp: (row.phone as string | null) || null,
       email: inquiryEmail(String(row.email ?? '')) ? String(row.email) : null,
-      amount_usd: row.total_usd == null ? null : Number(row.total_usd),
-      teas: inquiryTeaNames(row.items),
+      amount_usd: note || row.total_usd == null ? null : Number(row.total_usd),
+      teas,
       message: String(row.message ?? '').trim() || null,
     });
   }
@@ -8677,7 +8683,7 @@ const handleUpdateInvoiceDetails: Handler = async (request, env, params) => {
   if (!plan.ok) return restError(400, plan.message, plan.error);
   if (plan.sets.length === 0) return json({ success: true, changed: [] });
   // A name fixed on the invoice is fixed on the customer too (Adrian,
-  // 2026-11-28, "Her name is Tiya"), when the customer was called what the
+  // 2026-11-28), when the customer was called what the
   // invoice was: a customer named differently on purpose is left alone.
   const newName = typeof body.customer_name === 'string' ? body.customer_name.trim() : '';
   const customer = newName && invoice.customer_id ? await env.DB.prepare(
@@ -10251,7 +10257,7 @@ interface PersonCollectionRow {
  * The person's collection: the destination the profile's tea section points
  * at. A collection this user curated (created or named as curator), still
  * active, published to this person's own page (target_id is their
- * contributor row). A link the person sent to someone else (Daniel's
+ * contributor row). A link the person sent to someone else (a customer's
  * samples, a "send my saved teas" link) is also a 'person' publication but
  * names no page of theirs, so it is never their page's collection, and its
  * teas are never rewritten from their favorites. Newest publication wins. `live` keeps only
@@ -25554,8 +25560,7 @@ async function sendOrderRequestEmails(env: Env, input: {
   }
 
   const lines = orderRequestLines(input.itemsJson);
-  // A consult with nothing in it is a conversation, not an order.
-  if (input.source === 'consult' && lines.length === 0) return false;
+  if (isNoteNotOrder(input.source, lines.length)) return false;
 
   const currencyKey = canonicalCurrency(input.currency);
   const currency = currencyKey ? isoCurrencyCode(currencyKey) : 'USD';
@@ -31175,6 +31180,30 @@ const handleMintInvoicePayLink: Handler = async (request, env, params) => {
     if (payment.hold_expired) return json({ error: HOLD_EXPIRED_MESSAGE, code: 'invoice_hold_expired', payment }, 409);
     if (row.status === 'Draft' && payment.outstanding_usd > 0 && row.source_inquiry_id) {
       return json({ ...checkoutPaymentRefusal({ status: 'Draft', payment_deadline: null }), payment }, 409);
+    }
+    // A paid invoice's link opens as the receipt. The shop's own Copy link asks
+    // for it by name; every other caller still hears that nothing is owed. Only
+    // the link the invoice already has is given: none is made here.
+    const asked = await request.clone().json().catch(() => null) as { receipt?: unknown } | null;
+    if (asked?.receipt === true && payment.has_methods && payment.outstanding_usd <= 0 && row.status !== 'Void') {
+      const link = await env.DB.prepare('SELECT token FROM payment_share_links WHERE invoice_id = ? AND account_id = ?')
+        .bind(row.id, ctx.accountId).first<{ token: string }>();
+      const shortPath = invoiceShortPath(row.invoice_number as string | null, link?.token);
+      if (shortPath) {
+        await logPlatformAction(env, 'pay_access.invoice_link_shared', ctx.userId, ctx.email, 'invoice', row.id as string,
+          { recipient_slug: payment.recipient_slug, receipt: true }, ctx.accountId, ctx.accountId);
+        return json({
+          url: `${shortLinkOrigin(appOrigin(env))}${shortPath}`,
+          pay_url: null,
+          receipt: true,
+          invoice_number: (row.invoice_number as string | null) ?? null,
+          customer_name: (row.customer_name as string | null) ?? null,
+          customer_whatsapp: (row.customer_whatsapp as string | null) ?? null,
+          recipient_name: payment.recipient_name,
+          outstanding_usd: payment.outstanding_usd,
+          display_currency: (row.display_currency as string | null) ?? null,
+        });
+      }
     }
     const reason = payment.has_methods ? 'Nothing is outstanding on this order' : 'The recipient has not published transfer details';
     return json({ error: reason, code: payment.has_methods ? 'invoice_settled' : 'no_methods', payment }, 409);

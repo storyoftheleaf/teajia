@@ -14,11 +14,22 @@ source_ids:
   - global-tea-hut-2018-06-p19
   - global-tea-hut-2021-06-p31
   - jingmai-ancient-teagardens-jee-2023
+  - sohu-standing-tea-2025
 ---
 
 ## What small leaf means in Yunnan {#definition}
 
 Xiao ye zhong means small leaf kind. In Yunnan it sets certain tea trees apart from the large leaf tea that fills most of the province. It is a description of leaf size, not one cultivar and not a species, and you will also meet it joined with medium leaf as zhong xiao ye. A tree can be old and tall and still be small in the leaf. The name tells you about the plant, and nothing about the garden's age or how the tea was made.
+
+## The bud that stood up in the jug {#standing-bud-story}
+
+Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.
+
+One day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.
+
+Everyone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.
+
+It isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look. [cite:sohu-standing-tea-2025]
 
 ## Cat's ear and its neighbours {#plant}
 

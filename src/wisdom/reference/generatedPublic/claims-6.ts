@@ -3,966 +3,966 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
-    "claimId": "camphor-aroma:trees-and-leaf",
-    "pageId": "camphor-aroma",
-    "sectionKey": "trees-and-leaf",
-    "label": "Trees, leaf or time",
-    "axis": "grade",
-    "basis": "sourced",
+    "claimId": "beipu:leafhopper",
+    "pageId": "beipu",
+    "sectionKey": "leafhopper",
+    "label": "Why a leafhopper makes the tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "camphor-aroma"
+      "origin_includes": [
+        "beipu"
+      ]
     },
-    "terms": [],
-    "rev": 1,
-    "scope": "Competing explanations and what supports each.",
-    "text": "Three explanations are told. The favourite says that tea growing among the camphor laurels of Yunnan takes on their scent, and some drinkers read the note as proof of a wild old tree; that is a belief, not something shown. A second looks to the leaf: the makers of one ripe Lincang blend put its camphor down to the larger leaves from older trees. The third is time, and it has measurements behind it. In raw pu'er from one region, stored under the same conditions, the camphor-like aroma began to rise in the samples aged 8 to 14 years.",
-    "sourceIds": [
-      "global-tea-hut-2014-12-p3",
-      "wikipedia-puer",
-      "zhou-2026"
+    "terms": [
+      {
+        "original": "小綠葉蟬",
+        "pinyin": "xiǎo lǜ yèchán",
+        "gloss": "small green leafhopper"
+      },
+      {
+        "original": "青心大冇",
+        "pinyin": "Qīngxīn Dàmǎo",
+        "gloss": "Qingxin Dapang, a tea cultivar"
+      }
     ],
+    "rev": 1,
+    "scope": "Why Oriental Beauty from Beipu and nearby areas depends on leafhopper-bitten shoots, early summer picking and low spraying. Style-wide, not specific to one farm.",
+    "text": "Oriental Beauty is made from young shoots that a small green leafhopper has bitten. The plant answers the bite by producing aroma compounds, and the leaf curls and takes on white, green, red and brown tones as it is made. This is why Beipu growers keep sprays off the gardens, and why the tea is picked only in the heat of early summer, when the insects are active. Because the leaf cannot be made to order, the harvest is small and the tea costs more than most oolong. Qingxin Dapang is the cultivar most often named as the best suited, with other cultivars also used.",
+    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "cangwu:decline-and-return",
-    "pageId": "cangwu",
-    "sectionKey": "decline-and-return",
-    "label": "Decline and return",
+    "claimId": "beipu:where-it-is",
+    "pageId": "beipu",
+    "sectionKey": "where-it-is",
+    "label": "Where Beipu is",
     "axis": "place",
     "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "beipu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北埔",
+        "pinyin": "Běibù",
+        "gloss": "Beipu, a Hakka township in Hsinchu County"
+      }
+    ],
+    "rev": 1,
+    "scope": "Beipu township as a place: location in Hsinchu County, low hill setting, Hakka character. Not a statement about any one tea.",
+    "text": "Beipu is a township in the south-west of Hsinchu County, in north-western Taiwan. It sits in low hill country between the central mountains and the coastal plain, well below the altitudes of the high-mountain oolong areas. It is one of the most Hakka townships on the island, and the tea grown here is Hakka farmers' tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:definition",
+    "pageId": "ben-shan",
+    "sectionKey": "definition",
+    "label": "Ben Shan, the close relative",
+    "axis": "plant",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
+      "cultivar": "ben-shan"
     },
     "terms": [
       {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      }
-    ],
-    "rev": 2,
-    "scope": "The broad shape of Cangwu's tea industry from the war years to its revival after 2000",
-    "text": "The river trade broke down in the war years, and demand from Southeast Asia fell again later. By the early 1990s very few tea gardens were still worked in the county, and some were cut down for other crops. Interest returned in the 2000s, helped by the wider rise of aged dark tea, and Liu Bao was registered as a protected origin in 2011. Today Cangwu is one part of a larger industry centred on Wuzhou, not the whole of it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:known-for",
-    "pageId": "cangwu",
-    "sectionKey": "known-for",
-    "label": "The home of Liu Bao",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "黑石",
-        "pinyin": "Hēishí",
-        "gloss": "Heishi village"
+        "original": "本山",
+        "pinyin": "ben shan",
+        "gloss": "this mountain, or original mountain"
       }
     ],
     "rev": 1,
-    "scope": "What Cangwu is known for: Liu Bao, its birthplace and its best-named villages",
-    "text": "Cangwu is known for one tea, Liu Bao, and for being where it began. The town's own villages are the ones the trade names for prized leaf, and Heishi is the village most often mentioned beside Liubao itself. The county gazetteer of 1697 is the earliest record usually cited for the tea, and many accounts give the style a very long history, although that older date is not settled. What the style is, how it is made and how it ages are on the Liu Bao page, so this page does not repeat them.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:land-and-climate",
-    "pageId": "cangwu",
-    "sectionKey": "land-and-climate",
-    "label": "Why the mountains matter to the tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "六堡",
-        "pinyin": "Liùbǎo",
-        "gloss": "Liubao"
-      }
+    "scope": "Name, home, habit and standing",
+    "text": "Ben Shan, read as original mountain, is an oolong cultivar from Xiping in Anxi County, the township that also gave Tie Guan Yin. It is one of the Anxi bushes that are picked, made and sold under their own names, and it is often called the brother of Tie Guan Yin because the two are so close. In 1985 it was among six Anxi bushes on China's first list of national tea varieties.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "guo-tieguanyin-benshan-2019",
+      "hu-oolong-spectra-2022"
     ],
-    "rev": 1,
-    "scope": "The mountain setting and climate of Liubao town in northern Cangwu",
-    "text": "Liubao town sits among forested mountains, north of the Tropic of Cancer, in a warm, wet, subtropical monsoon climate. Mist and cloud are frequent, so the tea bushes grow in a good deal of shade, and the soils are acidic red earth. People in the trade point to this soft, damp, shaded setting as the reason the local leaf suits Liu Bao. It is the reason buyers who care about origin look to Cangwu first and to the rest of Wuzhou second.",
-    "sourceIds": [],
     "reviewState": "approved"
   },
   {
-    "claimId": "cangwu:on-a-label",
-    "pageId": "cangwu",
-    "sectionKey": "on-a-label",
-    "label": "Cangwu on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the word Cangwu does and does not show about a tea's leaf on a label",
-    "text": "Cangwu on a label names a county, and Liubao names a town inside it. They tell a buyer more than Wuzhou or Guangxi do, because the protected Liu Bao name covers the wider Wuzhou area and the leaf there does not all come from Cangwu. A label that says Cangwu is still not proof of leaf from the Liubao mountains, so a named village or a named maker backs it up better than the county word alone.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:tea-boat-road",
-    "pageId": "cangwu",
-    "sectionKey": "tea-boat-road",
-    "label": "The tea boat road",
-    "axis": "place",
-    "basis": "trade_knowledge",
+    "claimId": "ben-shan:making",
+    "pageId": "ben-shan",
+    "sectionKey": "making",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
+      "cultivar": "ben-shan"
     },
     "terms": [
       {
-        "original": "茶船古道",
-        "pinyin": "chá chuán gǔdào",
-        "gloss": "tea boat ancient road"
-      },
-      {
-        "original": "合口",
-        "pinyin": "Hékǒu",
-        "gloss": "Hekou, river landing"
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
       }
     ],
     "rev": 1,
-    "scope": "The river route by which Liu Bao left Cangwu for Guangzhou, Hong Kong and Southeast Asia",
-    "text": "Tea left the mountains by water. Merchants gathered it at the river landing of Hekou, below Liubao, and boats carried it down the Xijiang river through Wuzhou to Guangzhou, then on to Hong Kong, Macau and Southeast Asia. The trade calls this the tea boat road. It explains why Liu Bao was long drunk more in Malaysia and Singapore than in China, and why its history belongs to the overseas Chinese communities as much as to Guangxi.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cangwu:where-it-is",
-    "pageId": "cangwu",
-    "sectionKey": "where-it-is",
-    "label": "Where Cangwu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "cangwu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu"
-      },
-      {
-        "original": "六堡镇",
-        "pinyin": "Liùbǎo zhèn",
-        "gloss": "Liubao town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where Cangwu County lies and its link to the town of Liubao",
-    "text": "Cangwu is a county of Wuzhou city, in eastern Guangxi, close to the border with Guangdong. Its northern part is hill and mountain country, and that is where the tea is. The town of Liubao lies there, in the north of the county, and Liu Bao tea takes its name from the town. Cangwu is the original home of Liu Bao, the place the style comes from.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ceylon:highland-and-low",
-    "pageId": "ceylon",
-    "sectionKey": "highland-and-low",
-    "label": "High country and low country",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ceylon"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Highland against lowland growing",
-    "text": "Height is how the island's tea is usually read. In the central highlands, cool air, humidity and rain suit the more sought-after teas, and Nuwara Eliya, a town at about 1,870 metres, gives its name to a well known one of them. Low districts such as Galle, Matara and Ratnapura are warm and very wet, the bushes there put on more growth, and their tea is notably astringent and widely drunk in the Middle East.",
+    "scope": "Use and what is valued",
+    "text": "Ben Shan is chiefly an Anxi oolong, rolled into balls like its relative. It is described as strongly fragrant, with a mellow, thick and brisk taste, but without the character that Anxi calls Guanyin rhyme. A 2023 study that followed the leaf through each step of making found geraniol, a rose scented compound, to be the largest contributor to its floral side.",
     "sourceIds": [
-      "wikipedia-nuwara-eliya",
-      "wikipedia-tea-sri-lanka"
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "ceylon:history",
-    "pageId": "ceylon",
-    "sectionKey": "history",
-    "label": "The coffee that failed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ceylon"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Shift from coffee to tea",
-    "text": "Ceylon was coffee country first. James Taylor, a Scot who had arrived in 1852, planted about 8 hectares of tea at Loolecondera near Kandy in 1867 and set up a factory there in 1872. From 1869 a fungus, coffee leaf rust, devastated the island's coffee, and planters turned to tea in large numbers. The estates drew their labour largely from Tamil workers, and since the 1970s smallholders have become an important part of the crop.",
-    "sourceIds": [
-      "wikipedia-james-taylor-ceylon",
-      "wikipedia-tea-sri-lanka"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ceylon:where-it-is",
-    "pageId": "ceylon",
-    "sectionKey": "where-it-is",
-    "label": "Ceylon is Sri Lanka",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ceylon"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Name, plant material and main teas",
-    "text": "Ceylon is the old name of Sri Lanka, the island off the southern tip of India, and tea kept the name after the country changed its own in 1972. Most of the crop is the large-leaf Assam kind, with some Chinese-type bushes, and most is made as orthodox red tea, called black tea on the packet. CTC, green and white teas are made too.",
-    "sourceIds": [
-      "wikipedia-tea-sri-lanka"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cha-wang-shu:definition",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "definition",
-    "label": "What tea king tree means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village title for one notable tree; not a grade, variety or style; used across kinds of tea",
-    "text": "Many tea villages single out one old, large tree and call it their tea king tree, cha wang shu or cha shu wang. It stands for the village’s old gardens: people know it by name, visit it, and set its leaf apart from the rest. The title is given locally. It is not a grade, a variety or a way of making tea, and the name is used in pu’er villages and green tea country alike. On its own it says which tree, or which ground, is meant, and nothing about how the leaf was made.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cha-wang-shu:definition-line",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "definition-line",
-    "label": "What it is, in one line",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Line: what the words name",
-    "text": "A tea king tree, cha wang shu, is the one old tree a village or tea mountain names above its others.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cha-wang-shu:definition-why",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "definition-why",
-    "label": "How a tree gets the title, and loses it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the title is given and can pass on (Nannuo), and why famous trees are protected",
-    "text": "No shared standard decides which tree is king, and the king need not be the oldest tree. Ages are usually told by villagers or estimated from the tree, so figures for one tree can differ by centuries. The title can also move. On Nannuo mountain, one of the old pu’er mountains of Xishuangbanna, the first tea king tree, said to be about eight hundred years old, died in the 1990s, and another old tree near Banpo village now carries the name. Famous trees draw visitors and buyers, so many are fenced, picked sparingly and cared for.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cha-wang-shu:harvest",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "harvest",
-    "label": "One tree, very little tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "How little one king tree yields and how its picking right is sold",
-    "text": "A single tree gives little: even a large one makes a small lot beside a garden. So the leaf of a famous tree is often made on its own, and the right to pick it is auctioned or contracted for far more than other leaf. That is why tea from the tree itself is rare and costly by nature.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cha-wang-shu:harvest-why",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "harvest-why",
-    "label": "Why the finished weight is so small",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fresh to dry weight and reported single-tree harvests",
-    "text": "Fresh tea leaf is mostly water. It takes roughly four to five kilos of fresh leaf to make one kilo of finished tea, so a harvest that sounds large at the foot of the tree shrinks fast. Reported harvests differ widely from tree to tree, so there is no single figure for what a king tree gives. Knowing the tree’s harvest, and how much tea is offered under its name, tells you more than the title does.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "cha-wang-shu:on-a-label",
-    "pageId": "cha-wang-shu",
-    "sectionKey": "on-a-label",
-    "label": "Tree or garden",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "cha-wang-shu"
-    },
-    "terms": [
-      {
-        "original": "茶王树",
-        "pinyin": "chá wáng shù",
-        "gloss": "tea king tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "A label may mean the single tree or the garden named for it",
-    "text": "On a label the words may mean the tree itself or the ground around it. At Guafengzhai in Yiwu, Tea King Tree is the name of a whole old forest garden, and tea sold under it comes from the garden’s trees. Since one tree gives so little, ask which is meant: leaf from the named tree alone, or old-tree leaf from its neighbours. The words on their own do not settle it.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:charcoal",
-    "pageId": "charcoal-roast",
-    "sectionKey": "charcoal",
-    "label": "Embers under ash",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "traditional charcoal roasting in Taiwan",
-    "text": "In a traditional charcoal roast the tea sits in a bamboo tray or basket over a pit where embers glow beneath a thin layer of ash. The roaster keeps adjusting the fire, and may watch a batch for eight or ten hours. Taiwan is known for a smokeless charcoal made from longan wood, which has grown costly. The ash is there for a reason: it covers the open fire and leaves a slow, gentle heat.",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p01",
-      "global-tea-hut-2013-11-p03"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:definition",
-    "pageId": "charcoal-roast",
-    "sectionKey": "definition",
-    "label": "A second craft after making",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "bei huo",
-        "gloss": "roasting tea"
-      },
-      {
-        "original": "炭焙",
-        "pinyin": "tan bei",
-        "gloss": "charcoal roasting"
-      }
-    ],
-    "rev": 1,
-    "scope": "roasting of finished oolong",
-    "text": "Roasting here means the slow heat given to a finished oolong, bei huo, after the leaf has been made and dried into rough tea. It is a craft of its own, and in Taiwan it often sat with the tea merchant more than the farmer. It can change a tea so much that the lot judged highest before roasting may lose that place afterwards. The heat may come from charcoal, tan bei, or from electricity.",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:electric",
-    "pageId": "charcoal-roast",
-    "sectionKey": "electric",
-    "label": "Charcoal and electric",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "the two heat sources",
-    "text": "Electric roasters are built to stand in for the charcoal pit, and skilled makers use them. One Taiwanese master does all his roasting that way. A Beipu maker keeps charcoal for his highest grade and uses electricity for the four below it. Charcoal costs more, and its heat is harder to keep even. The word charcoal names the fuel. It does not tell you how strong the roast is or how well it was done.",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p01",
-      "global-tea-hut-2015-01-p19",
-      "graphene-reheat-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:heat-why",
-    "pageId": "charcoal-roast",
-    "sectionKey": "heat-why",
-    "label": "What a hotter fire trades away",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "Tieguanyin",
-        "gloss": "oolong cultivar and tea"
-      },
-      {
-        "original": "奇丹",
-        "pinyin": "Qidan",
-        "gloss": "Wuyi tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "volatile changes with roasting temperature and time in two studies",
-    "text": "A 2021 study roasted Tieguanyin at 105 °C for up to five hours, then gave one batch an extra hour at 130 °C. The long, low roast left the main flower compounds unchanged. The short, hot one cut beta ionone, nerolidol and others sharply, and brought up pyrazines, pyrroles and furans, the family that smells roasted. So a hotter fire is not just a faster one. A 2025 study of the Wuyi tea Qidan found that its pyrazines built up at a steady pace set by both the heat and the time. A roaster choosing a gentle fire over many hours or a fierce one over few is choosing between two different sets of aromas.",
-    "sourceIds": [
-      "qidan-kinetics-2025",
-      "tieguanyin-roast-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:history",
-    "pageId": "charcoal-roast",
-    "sectionKey": "history",
-    "label": "From the shop to the farm",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [
-      {
-        "original": "冻顶",
-        "pinyin": "Dong Ding",
-        "gloss": "Frozen Summit"
-      }
-    ],
-    "rev": 1,
-    "scope": "roasting practice in Taiwan",
-    "text": "Older Taiwanese practice split the work. Farmers sent down rough tea and shops roasted it to their own and their customers' taste. As buyers began going straight to farms, more farmers took up roasting themselves. In Lugu, home of Dong Ding, light, unroasted oolong came into fashion in the 1980s and the region lost its way with the older style for a time.",
-    "sourceIds": [
-      "global-tea-hut-2013-11-p03",
-      "global-tea-hut-2015-01-p19"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:notice",
-    "pageId": "charcoal-roast",
+    "claimId": "ben-shan:notice",
+    "pageId": "ben-shan",
     "sectionKey": "notice",
     "label": "What people often notice",
-    "axis": "sensory_observation",
+    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of roasted oolong",
-    "text": "People often notice woody, toasted notes coming forward while high flower and fruit notes step back. A skilled roast lifts the tea and leaves no smell of fire itself; a burnt smell that pinches the nose points to heat pushed too far.",
-    "sourceIds": [
-      "global-tea-hut-2015-01-p19",
-      "qidan-kinetics-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "charcoal-roast:theanine-why",
-    "pageId": "charcoal-roast",
-    "sectionKey": "theanine-why",
-    "label": "Where the theanine goes",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "charcoal-roast"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "theanine loss on roasting",
-    "text": "Theanine is the most plentiful amino acid in tea, and heat uses it up. In a 2021 study of Wuyi rock teas roasted over charcoal, medium and full roasts had lost 52 to 80 percent of it. Some of it feeds the browning reactions that make roasted aromas, where theanine and sugar give pyrazines when heated together. Some joins onto catechins, the leaf's astringent compounds, making new molecules that rose steeply in Tieguanyin at 130 °C compared with 105 °C. So a heavy roast does not only add a layer on top of the tea. It spends part of what was in the leaf to make something else.",
-    "sourceIds": [
-      "qidan-kinetics-2025",
-      "tieguanyin-roast-2021",
-      "wuyi-roast-levels-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiang-rai-province:assam-and-miang",
-    "pageId": "chiang-rai-province",
-    "sectionKey": "assam-and-miang",
-    "label": "An older tea that is eaten",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiang rai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Miang across northern Thailand, not only this province",
-    "text": "Tea in northern Thailand is older than the oolong gardens. The large-leaf Assam variety grows here, and its leaves have long been steamed and fermented into miang, a tea that is eaten. Ways of making it differ across the old Lanna country. In the west, where Chiang Rai lies, young leaves are fermented without filamentous fungi, while in the east, at Phrae and Nan, mature leaves are fermented with them. It remains part of local culture and income.",
-    "sourceIds": [
-      "unban-miang-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiang-rai-province:opium-to-tea",
-    "pageId": "chiang-rai-province",
-    "sectionKey": "opium-to-tea",
-    "label": "From poppies to tea and coffee",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiang rai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Crop substitution in the hills",
-    "text": "This corner is part of what was called the Golden Triangle, where opium poppies were a main crop of the hills. From the 1970s the Thai government pushed hill communities toward other livelihoods, such as fruit, vegetables and crafts, alongside drug enforcement, and work led by the late princess mother reforested slopes and turned hill people from opium to crops such as coffee. Around Mae Salong tea was one of the main replacements.",
-    "sourceIds": [
-      "wikipedia-chiang-rai-province",
-      "wikipedia-santikhiri",
-      "zhwiki-chiang-rai-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiang-rai-province:where-it-is",
-    "pageId": "chiang-rai-province",
-    "sectionKey": "where-it-is",
-    "label": "Thailand's northern corner",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiang rai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location and terrain",
-    "text": "Chiang Rai is Thailand's northernmost province, with Myanmar's Shan State to the north and Laos to the east, across the Mekong in part. The east is mostly flat river plain, while the north and west are hill country, where the Daen Lao range runs along the Myanmar side. Its tea grows in those hills, at places such as Doi Mae Salong.",
-    "sourceIds": [
-      "wikipedia-chiang-rai-province",
-      "wikipedia-santikhiri"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiayi-county:high-ground",
-    "pageId": "chiayi-county",
-    "sectionKey": "high-ground",
-    "label": "One of the two high tea counties",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "High mountain tea acreage in Chiayi and Nantou",
-    "text": "Together with Nantou, Chiayi has most of the newer gardens between about 1,000 and 1,400 metres that made high mountain tea a Taiwan style of its own. The county name says where a tea grew and leaves the height open: a Chiayi tea may come from any of its hill townships, low slope or high.",
-    "sourceIds": [
-      "wikipedia-zh-taiwan-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "chiayi-county:meishan-history",
-    "pageId": "chiayi-county",
-    "sectionKey": "meishan-history",
-    "label": "Bamboo hills turned to tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
+      "cultivar": "ben-shan"
     },
     "terms": [
       {
-        "original": "梅山",
-        "pinyin": "mei shan",
-        "gloss": "Meishan, plum mountain"
+        "original": "观音韵",
+        "pinyin": "Guanyin yun",
+        "gloss": "Guanyin rhyme"
       }
     ],
     "rev": 1,
-    "scope": "Origin of high mountain tea planting in Meishan",
-    "text": "In the 1960s and 1970s the hill farmers of Meishan, who had lived by longan and bamboo, fell on hard times as demand for bamboo dropped. Seeing what tea had done for Lugu, local government helped them plant it. Their gardens stood around 1,100 metres against Lugu's 700, and the oolong was an immediate success. Orchard and bamboo slopes turned to high mountain tea.",
+    "scope": "Commonly noticed traits",
+    "text": "Ben Shan oolong is noted for flowers and fruit in the aroma, a close likeness to Tie Guan Yin, and a finish without Guanyin rhyme.",
     "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "wikipedia-zh-meishan"
+      "guo-tieguanyin-benshan-2019",
+      "hong-benshan-2023"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "chiayi-county:where-it-is",
-    "pageId": "chiayi-county",
-    "sectionKey": "where-it-is",
-    "label": "From the coast to Yushan",
-    "axis": "place",
+    "claimId": "ben-shan:parentage",
+    "pageId": "ben-shan",
+    "sectionKey": "parentage",
+    "label": "A child of Tie Guan Yin",
+    "axis": "plant",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "chiayi"
-      ]
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "DNA parentage and the dissent",
+    "text": "A 2022 DNA study of 117 Chinese cultivars found that Ben Shan matched Tie Guan Yin as parent and child at every one of its 45 markers, a link the breeding records do not give. The authors think Ben Shan most likely arose from a natural cross. The other parent is unknown. An older opinion runs the other way: that Ben Shan came from elsewhere in Fujian and may even be the older of the two.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:parentage-why",
+    "pageId": "ben-shan",
+    "sectionKey": "parentage-why",
+    "label": "What 45 letters can and cannot say",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "How the DNA test works and its limit",
+    "text": "The markers are single letter differences in the DNA, chosen three to each of tea's 15 chromosomes. A child takes one copy of every chromosome from each parent, so at every marker it must share at least one letter with each of them. A clash is evidence against the pair, and Ben Shan and Tie Guan Yin showed none. What the test cannot say is which of the two came first. The study took that direction from what is already known about the cultivars, such as the year each was registered. The safe reading is very close kin, with Tie Guan Yin the likely parent.",
+    "sourceIds": [
+      "wang-snp-pedigree-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ben-shan:plant",
+    "pageId": "ben-shan",
+    "sectionKey": "plant",
+    "label": "How to tell the two bushes apart",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "ben-shan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Field traits against Tie Guan Yin",
+    "text": "Side by side, Ben Shan wakes earlier in spring than Tie Guan Yin and is picked earlier. Its buds are light green where Tie Guan Yin's are purple, with less of the pigment anthocyanin, and its leaves are shorter and wider. The leaves are thick like Tie Guan Yin's, but the bush is described as less hardy and more particular about where it will thrive.",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p4",
+      "guo-tieguanyin-benshan-2019"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benifuki:catechins-why",
+    "pageId": "benifuki",
+    "sectionKey": "catechins-why",
+    "label": "The methylated catechins",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
     },
     "terms": [
       {
-        "original": "阿里山",
-        "pinyin": "a li shan",
-        "gloss": "Alishan"
-      },
-      {
-        "original": "竹崎",
-        "pinyin": "zhu qi",
-        "gloss": "Zhuqi township"
-      },
-      {
-        "original": "番路",
-        "pinyin": "fan lu",
-        "gloss": "Fanlu township"
-      },
-      {
-        "original": "梅山",
-        "pinyin": "mei shan",
-        "gloss": "Meishan township"
+        "original": "べにふうき",
+        "pinyin": "Benifuki",
+        "gloss": "cultivar name; beni means red"
       }
     ],
     "rev": 1,
-    "scope": "Chiayi County geography and tea townships",
-    "text": "Chiayi is in southwestern Taiwan and stretches from a flat western coast to high mountains in the east, where the land belongs to the Yushan group of the central ranges. The tea is in the eastern hills, in Meishan, Zhuqi, Fanlu and Alishan townships, and much of it travels under the mountain name Alishan rather than the county's.",
+    "scope": "Compounds measured in the infusion; loss on oxidation agreed from institute pages",
+    "text": "Catechins are the main polyphenols of the tea leaf. Benifuki carries a form of the commonest one, EGCG, with an extra methyl group, a small carbon tag that Yabukita does not have. Its short name is EGCG3 Me. A 2019 study measured it beside the ordinary catechins and found that its level in the infusion rose as the harvests went on through the year. It survives in leaf that is steamed as green tea, and is lost when the leaf is oxidised into black tea, which is why the same bush leads two different lives.",
     "sourceIds": [
-      "wikipedia-zh-chiayi"
+      "benifuki-catechins-2019"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "chin-hsin:definition",
-    "pageId": "chin-hsin",
+    "claimId": "benifuki:definition",
+    "pageId": "benifuki",
     "sectionKey": "definition",
-    "label": "Number 22",
+    "label": "What Benifuki is",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "chin-hsin"
+      "cultivar": "benifuki"
     },
     "terms": [
       {
-        "original": "沁玉",
-        "pinyin": "qin yu",
-        "gloss": "seeping jade"
+        "original": "べにふうき",
+        "pinyin": "Benifuki",
+        "gloss": "cultivar name; beni means red"
+      },
+      {
+        "original": "べにほまれ",
+        "pinyin": "Benihomare",
+        "gloss": "cultivar name"
       }
     ],
     "rev": 1,
-    "scope": "TTES 22",
-    "text": "Qin Yu is number 22 among the tea plants bred by Taiwan's tea research station. It is a hybrid of the Chinese small leaf type, not one of the station's Assam crosses. The second word of the name is jade. The first is the word for something seeping gently through, as cool water does.",
+    "scope": "Breeding, parents and uses",
+    "text": "Benifuki is a Japanese tea cultivar bred at Makurazaki in Kagoshima for black and partly oxidised tea, and released in 1993. Its mother, Benihomare, is of the large leaf Assam type; its father, a line called Makura Cd86, came from Darjeeling. So it sits apart from the small leaf plants behind most Japanese green tea. It is also picked and steamed as green tea, for the sake of one group of compounds.",
     "sourceIds": [
-      "hu-taiwan-ssr-2023"
+      "benifuki-catechins-2019"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "chin-hsin:not-qing-xin",
-    "pageId": "chin-hsin",
-    "sectionKey": "not-qing-xin",
-    "label": "Not Chin Hsin",
+    "claimId": "benifuki:family",
+    "pageId": "benifuki",
+    "sectionKey": "family",
+    "label": "Where it sits among Japanese plants",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "chin-hsin"
+      "cultivar": "benifuki"
     },
     "terms": [
       {
-        "original": "青心",
-        "pinyin": "qing xin",
-        "gloss": "green heart"
+        "original": "べにかおり",
+        "pinyin": "Benikaori",
+        "gloss": "red fragrance"
       }
     ],
     "rev": 1,
-    "scope": "The spelling confusion between Chin Hsin and Qin Yu",
-    "text": "Chin Hsin, also written Chin Shin or Ching Shin, is an older spelling of Qing Xin, the green heart oolong bush that came from the mainland and fills much of Taiwan's high mountain gardens. Qin Yu only looks like it on the page. It is a modern hybrid with a number of its own, and a tea labelled Chin Hsin is the old bush.",
+    "scope": "Genetic grouping",
+    "text": "A 2024 genome study compared 26 tea varieties across their whole DNA. The Japanese green tea cultivars gathered into one tight group. Benifuki fell outside it, with Benikaori and Indo, plants that mix the small leaf and Assam kinds and suit black tea.",
     "sourceIds": [
-      "global-tea-hut-2014-08-p7"
+      "seimei-genome-2024"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "chin-hsin:protected",
-    "pageId": "chin-hsin",
-    "sectionKey": "protected",
-    "label": "A protected variety",
+    "claimId": "benifuki:red-tea-history",
+    "pageId": "benifuki",
+    "sectionKey": "red-tea-history",
+    "label": "A red tea that began with a trip to India",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benifuki"
+    },
+    "terms": [
+      {
+        "original": "紅富貴",
+        "pinyin": "Benifuki",
+        "gloss": "red, wealth and honour"
+      },
+      {
+        "original": "多田元吉",
+        "pinyin": "Tada Motokichi",
+        "gloss": "the grower sent to India"
+      },
+      {
+        "original": "丸子",
+        "pinyin": "Mariko",
+        "gloss": "district of Shizuoka"
+      },
+      {
+        "original": "べにほまれ",
+        "pinyin": "Benihomare",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Beni is red. One way of writing the rest of the name uses the characters for wealth and honour.\n\nIn 1875 the new Meiji government sent Tada Motokichi, a former retainer of the shogun who had turned to growing tea, to find out how red tea, black tea to most of the West, was made. He went to China, then through Assam and Darjeeling, and came home with seeds. He planted them at Mariko, just outside the city of Shizuoka. Benifuki’s mother, Benihomare, was picked from the seedlings of Indian tea that Tada brought in, and in 1953 it became the first tea cultivar Japan registered.\n\nBenifuki was crossed in 1965. By the time it was released, in 1993, Japan had almost stopped making red tea. At Mariko, where Tada had planted his seeds, a grower named Muramatsu Niroku was among the first to plant it. He built his own machines to wither and oxidise the leaf.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benihikari:definition",
+    "pageId": "benihikari",
+    "sectionKey": "definition",
+    "label": "What Benihikari is",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "chin-hsin"
+      "cultivar": "benihikari"
+    },
+    "terms": [
+      {
+        "original": "べにひかり",
+        "pinyin": "Benihikari",
+        "gloss": "red light"
+      },
+      {
+        "original": "紅茶",
+        "pinyin": "kocha",
+        "gloss": "red tea, the tea called black in English"
+      },
+      {
+        "original": "べにかおり",
+        "pinyin": "Benikaori",
+        "gloss": "red fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and growth",
+    "text": "Benihikari, red light, is a Japanese black tea cultivar bred at Makurazaki in Kagoshima and registered in 1969. The word beni, red, at the front of a Japanese cultivar name marks a plant bred for kocha, red tea. It was crossed from Benikaori, a plant with Assam blood, and Cn1, a plant of the Chinese kind. It buds late, stands cold well and was bred for its aroma.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "benihikari:history",
+    "pageId": "benihikari",
+    "sectionKey": "history",
+    "label": "A plant for Japanese black tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "benihikari"
+    },
+    "terms": [
+      {
+        "original": "紅茶",
+        "pinyin": "kocha",
+        "gloss": "red tea, the tea called black in English"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and revival of Japanese black tea",
+    "text": "Japan made a good deal of black tea until cheaper African and Indian tea took over the market in the 1960s. Benihikari was therefore registered just as the reason for breeding it was fading, and much of the black tea planting was given up. In recent years small growers have taken Japanese black tea up again, and Benihikari with it.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun-qunti:breeding",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "breeding",
+    "label": "A store for breeders",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Legal and DNA identification of TTES 22",
-    "text": "Number 22 is one of the few Taiwan tea plants protected by the Plant Variety and Plant Seed Act, passed in 2004, along with numbers 19, 20 and 25. A 2023 study recorded a DNA profile for each of 144 teas, this one among them, using 12 short repeating stretches of the genetic code. More than nine pairs in ten differed on at least 10 of the 12, and the test works on finished tea as well as on fresh leaf.",
+    "scope": "Value of the population as germplasm.",
+    "text": "That spread is why breeders care about old seed gardens. A single bush with an early bud, a good shape or an unusual chemistry can be picked out and multiplied by cuttings, which is how Longjing 43 came out of the gardens of Hangzhou. The authors of the 2023 study call for these seed grown bushes to be collected, protected and studied. Once a mixed garden is replaced by one clone, the combinations in it are gone.",
     "sourceIds": [
-      "hu-taiwan-ssr-2023"
+      "lei-biluochun-gwas-2023"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "china-national-tea-corporation:many-factories",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "many-factories",
-    "label": "Many factories, one mark",
-    "axis": "maker_history",
+    "claimId": "bi-luo-chun-qunti:definition",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "definition",
+    "label": "What the Qunti is",
+    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
+      "cultivar": "bi-luo-chun-qunti"
     },
     "terms": [
       {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "ticket pressed into the cake"
-      }
-    ],
-    "rev": 2,
-    "scope": "pu'er wrappers of the state era",
-    "text": "The company sold the tea and its factories made it, chiefly Menghai, Xiaguan and Kunming. In the early 1970s the ring of small print on the wrapper changed to China National Native Produce and Animal By-Products Import and Export Corporation, the CNNP of collectors. That change records a reshuffle in the state trading company. The wrapper carried the seller's name, while the maker's, when it was given, went on the small ticket pressed into the cake.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "china-national-tea-corporation:seal-names-why",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "seal-names-why",
-    "label": "Why the old cakes have colour names",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "zhongcha",
-        "cnnp"
-      ]
-    },
-    "terms": [
-      {
-        "original": "红印",
-        "pinyin": "hong yin",
-        "gloss": "red seal"
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
       },
       {
-        "original": "蓝印",
-        "pinyin": "lan yin",
-        "gloss": "blue seal"
+        "original": "洞庭山",
+        "pinyin": "dong ting shan",
+        "gloss": "Dongting mountains"
       }
     ],
     "rev": 1,
-    "scope": "names such as Red Seal and Blue Seal",
-    "text": "Red Seal and Blue Seal sound like official grades, and they are collectors' shorthand. Most of the names now used for the old families of pu'er came out of scholarship in the 1990s. In their own day these cakes were everyday goods, and nobody was sorting them for posterity. Red Seal began in the market as a quick way to say the cake in the red wrapper, and it had nothing to do with the name of the unit that made it. Even the lines between eras were drawn afterwards, so a cake made near a boundary can fall on either side depending on whom you read. A colour name points to a family of wrappers, and each cake still has to be identified on its own evidence.",
+    "scope": "What the population is and where.",
+    "text": "The Qunti of Dongting is the local stock of small leaved tea bushes on the East and West hills beside Lake Tai, raised from seed and never narrowed to a single clone. It is the old raw material of Dongting Bi Luo Chun. The bushes stand among fruit trees, and no two need be alike in leaf, timing or chemistry.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2018-12-p43"
+      "lei-biluochun-gwas-2023",
+      "wiki-biluochun-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "china-national-tea-corporation:today",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "today",
-    "label": "Where the company stands now",
-    "axis": "maker_history",
+    "claimId": "bi-luo-chun-qunti:spread-why",
+    "pageId": "bi-luo-chun-qunti",
+    "sectionKey": "spread-why",
+    "label": "How far apart the bushes are",
+    "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
+      "cultivar": "bi-luo-chun-qunti"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "95 sampled plants in one study.",
+    "text": "In 2023 researchers measured 95 plants from the Dongting hills and read their genomes. Caffeine ran from 1.65% to 7.09% from one plant to another, a fourfold spread inside one local stock. The longest leaves were more than twice the length of the shortest. The plain catechin called C barely moved, but nearly every other compound varied widely. The reason is in the flower: tea does not fertilise itself, so each seed mixes two parents. A garden of one clone would show a single number where this one shows a range, and a tea made from it is always a blend of many bushes.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:bushes-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "bushes-why",
+    "label": "The bushes are a crowd",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "jiangsu"
       ],
       "name_any": [
-        "zhongcha",
-        "cnnp"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
     "terms": [
       {
-        "original": "海堤",
-        "pinyin": "hai di",
-        "gloss": "Sea Dyke"
+        "original": "群体小叶种",
+        "pinyin": "qunti xiaoye zhong",
+        "gloss": "mixed small leaf population"
+      }
+    ],
+    "rev": 1,
+    "scope": "Resequencing of 95 Dongting plants",
+    "text": "The classic leaf comes from local small leaved bushes grown from seed, though newer cuttings are planted as well. A 2023 study read the genomes of 95 plants from Dongting. It found two genetic groups, and signs that plants had often crossed from one part of the hills to another. That is a population and not a single clone, so two gardens on the same hill need not give the same leaf.",
+    "sourceIds": [
+      "lei-biluochun-gwas-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:common-impressions",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Dongting style",
+    "text": "People often notice fine curled shoots covered in white down that cloud the water a little, a floral and fruity smell, a sweet, fresh and lively cup, and a pale green liquor.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:definition",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "definition",
+    "label": "What Bi Luo Chun is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碧螺春",
+        "pinyin": "bi luo chun",
+        "gloss": "green snail spring"
       },
       {
-        "original": "猴王",
-        "pinyin": "hou wang",
-        "gloss": "Monkey King"
+        "original": "洞庭山",
+        "pinyin": "Dongting shan",
+        "gloss": "the Dongting hills of Lake Tai"
       }
     ],
-    "rev": 2,
-    "scope": "ownership at the time of reading",
-    "text": "The company belongs to COFCO, the state grain and food group. Zhong Cha is one of several tea brands it owns, beside Butterfly, Sea Dyke and Monkey King. The mark on a cake today is a company brand, and it no longer means one of the old Yunnan state factories.",
+    "rev": 1,
+    "scope": "The type and its home",
+    "text": "Bi Luo Chun is a green tea of fine young shoots rolled into tight little spirals thick with white down. Its home is the Dongting hills, an eastern peninsula and a western island in Lake Tai at Suzhou, Jiangsu, not to be confused with the Dongting Lake of Hunan where Junshan yellow tea grows. The name reads as green snail spring: the colour, the curl and the season. It also serves as the name of a shape and method, so tea called Bi Luo Chun is made far from Suzhou.",
     "sourceIds": [
-      "wikipedia-zh-chinatea-2026"
+      "wiki-biluochun-zh"
     ],
     "reviewState": "approved"
   },
   {
-    "claimId": "china-national-tea-corporation:what-it-is",
-    "pageId": "china-national-tea-corporation",
-    "sectionKey": "what-it-is",
-    "label": "What the company is",
-    "axis": "maker_history",
+    "claimId": "bi-luo-chun:down-why",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "down-why",
+    "label": "What is in the white down",
+    "axis": "type",
     "basis": "sourced",
-    "listingEligible": false,
+    "listingEligible": true,
     "appliesWhen": {
+      "type": "Green",
       "origin_includes": [
-        "yunnan"
+        "jiangsu"
       ],
       "name_any": [
-        "zhongcha",
-        "cnnp"
+        "biluochun",
+        "luo",
+        "snail"
       ]
     },
     "terms": [
       {
-        "original": "中国茶业公司",
-        "pinyin": "zhongguo chaye gongsi",
-        "gloss": "China Tea Company, the first name"
+        "original": "毫香",
+        "pinyin": "hao xiang",
+        "gloss": "down aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "Trichomes of one study sample, not Dongting tea",
+    "text": "The down is what the eye goes to first, and it is often credited with the scent of downy teas. A 2020 study froze fresh shoots, shook the hairs off and analysed them apart from the leaf. Most catechins, caffeine, amino acids and aroma compounds were far lower in the hairs: 26 of 34 aroma compounds, linalool among them, were more plentiful in the leaf, and theanine stood at about a sixth of the leaf's level. The down marks a young shoot, but the flavour lives mostly underneath it. The study did not test Dongting leaf.",
+    "sourceIds": [
+      "cao-trichomes-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:elsewhere",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "elsewhere",
+    "label": "The name in Yunnan, Taiwan and beyond",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青心柑仔",
+        "pinyin": "qingxin ganzai",
+        "gloss": "a Taiwanese green tea bush of Sanxia"
+      },
+      {
+        "original": "大叶种",
+        "pinyin": "da ye zhong",
+        "gloss": "large leaf variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Uses of the name outside Dongting",
+    "text": "Outside Suzhou the name usually means the curled shape. Zhejiang and Sichuan make it from larger, less even leaves. Yunnan makes it from large leaved bushes, giving bigger, sturdier spirals and a stronger cup. In Taiwan it is the green tea of Sanxia in New Taipei, made chiefly from a local bush called Qingxin Ganzai, looser in curl and fresh in taste.",
+    "sourceIds": [
+      "wiki-biluochun-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:gardens",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "gardens",
+    "label": "Tea under fruit trees",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "果茶间作",
+        "pinyin": "guo cha jianzuo",
+        "gloss": "tea grown among fruit trees"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting garden practice; scent transfer unproven",
+    "text": "On the Dongting hills tea bushes have long stood mixed among fruit trees, loquat, waxberry, citrus and plum among them, in the shade and damp air of the great lake. The trade says the leaf takes up the scent of blossom and fruit, which is how the floral and fruity character is usually explained. That blossom perfume passes into the leaf is tradition and has not been shown.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:making",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "making",
+    "label": "Buds rubbed into snails",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "搓团",
+        "pinyin": "cuo tuan",
+        "gloss": "rubbing into balls"
+      },
+      {
+        "original": "提毫",
+        "pinyin": "ti hao",
+        "gloss": "raising the down"
+      }
+    ],
+    "rev": 1,
+    "scope": "Dongting hand craft",
+    "text": "Picking starts around the spring equinox and ends by Grain Rain in the second half of April, mostly a bud with one leaf just unfurling, sorted again by hand to take out coarse bits. In the traditional craft three jobs run on in a single pan without a break: fixing the leaf, rolling while still firing, and then gathering it into balls between the palms as it dries. That last rubbing curls the shoots tight and raises the down.",
+    "sourceIds": [
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bi-luo-chun:name-history",
+    "pageId": "bi-luo-chun",
+    "sectionKey": "name-history",
+    "label": "Scary fragrance and an emperor",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "jiangsu"
+      ],
+      "name_any": [
+        "biluochun",
+        "luo",
+        "snail"
+      ]
+    },
+    "terms": [
+      {
+        "original": "吓煞人香",
+        "pinyin": "xia sha ren xiang",
+        "gloss": "scary fragrance"
+      },
+      {
+        "original": "碧螺峰",
+        "pinyin": "Biluo feng",
+        "gloss": "Green Snail Peak"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naming legend and its challenge",
+    "text": "The older name people give it is xia sha ren xiang, roughly fragrance that scares you to death, in the local speech. The legend runs that pickers with full baskets tucked leaf into their clothes, where body warmth released its scent. Then in 1699 the Kangxi emperor, touring the south, is said to have found the name coarse and given it the present one. Not everyone accepts this: some Chinese writers say the name came from Biluo Peak, where the tea grew.",
+    "sourceIds": [
+      "wiki-biluochun-en",
+      "wiki-biluochun-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:five-villages",
+    "pageId": "bingdao",
+    "sectionKey": "five-villages",
+    "label": "The five villages",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The administrative village of five hamlets and the old village",
+    "text": "Bingdao can mean one old village or five. The old village, Bingdao Laozhai, is the one the name began with. The administrative village around it takes in Laozhai, Dijie, Nanpo, Bawai and Nuowu. A river splits them: Laozhai, Dijie and Nanpo are on the western side of the valley, Bawai and Nuowu on the eastern. All five sell tea as Bingdao, and Laozhai tea is priced far above the other four.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:five-villages-line",
+    "pageId": "bingdao",
+    "sectionKey": "five-villages-line",
+    "label": "Five villages in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "The administrative village of five hamlets and the old village",
+    "text": "The name Bingdao covers Laozhai, the old village, and also Dijie, Nanpo, Bawai and Nuowu around it.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:known-for",
+    "pageId": "bingdao",
+    "sectionKey": "known-for",
+    "label": "The tea Bingdao is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao is known for raw pu’er from large leaf trees, the Mengku variety. Its reputation is for sweetness. Drinkers often call it rock sugar sweetness, a clean sweetness that stays in the throat, with a quick sweet return and a mouth that keeps watering. Bitterness and roughness are usually described as light.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:known-for-line",
+    "pageId": "bingdao",
+    "sectionKey": "known-for-line",
+    "label": "Bingdao in the cup",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw pu’er sold as Bingdao, mainly Laozhai; reputation, not a lot",
+    "text": "Bingdao raw pu’er is known for a clean rock sugar sweetness and light bitterness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:old-trees",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees",
+    "label": "The chief’s private garden",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
       }
     ],
     "rev": 2,
-    "scope": "the national company and its Yunnan branch, 1949 to 1985",
-    "text": "China National Tea Corporation is the state tea company founded in 1949, soon after the People's Republic. Its Yunnan branch was set up to steady and control the province's tea, and the state factories pressed cakes under its mark. Until 1985 growing, making and selling all ran on a yearly schedule set by the corporation, which divided Yunnan's pressed tea three ways: for the border regions, for the rest of China and for export.",
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "The old trees here are Mengku large leaf, tall, with a very large, long, oval leaf. The usual account is that in 1485 the Dai chief of Mengmeng sent people to find good tea seed. They came back, by one telling from the Yiwu mountains, with more than two hundred seeds, and more than a hundred and fifty grew here. For the next few hundred years the garden was kept for the chief.\n\nSeed from it was carried across Mengku and to other parts of Lincang, and much of the tea there is said to descend from it. When people counted in 1980, more than thirty of the first trees were still alive. Where the seed came from is argued over, and so is whether tea already grew there. Old and young trees grow in the village, so the name Bingdao says nothing about a tree’s age.",
     "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "global-tea-hut-2017-11-p19",
-      "wikipedia-zh-chinatea-2026"
+      "china-newsweek-bingdao-2021",
+      "jiemian-lincang-tea"
     ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:old-trees-line",
+    "pageId": "bingdao",
+    "sectionKey": "old-trees-line",
+    "label": "Old trees in one line",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Bingdao old tea gardens; the planting account is as usually told",
+    "text": "Bingdao’s old gardens are often named as a seed source for the Mengku large leaf tea.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "bingdao:on-a-label",
+    "pageId": "bingdao",
+    "sectionKey": "on-a-label",
+    "label": "Bingdao on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "bingdao"
+      ]
+    },
+    "terms": [
+      {
+        "original": "冰岛",
+        "pinyin": "bīng dǎo",
+        "gloss": "Bingdao, village name"
+      },
+      {
+        "original": "老寨",
+        "pinyin": "lǎo zhài",
+        "gloss": "old village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas labelled Bingdao",
+    "text": "Much more tea is sold as Bingdao than the village can grow, and fakes are widely reported, including leaf carried in from elsewhere to be processed there. A label that says Bingdao may mean Laozhai itself or any of the five villages. Ask which village, what age of tree and which year: each is its own question.",
+    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

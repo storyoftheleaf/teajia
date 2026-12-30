@@ -25,6 +25,8 @@ vi.mock('vite', async original => {
         mode: 'test',
         // One per test process: two servers preparing one cache trip over each other.
         cacheDir: path.join(process.cwd(), 'node_modules/.cache/admin-behavior', process.env.VITEST_POOL_ID ?? '0'),
+        // Look for packages in the test pages only, not the whole site.
+        optimizeDeps: { ...options.optimizeDeps, entries: ['src/**/*.harness.tsx'] },
         server: { ...options.server, host: '127.0.0.1', port: 0, hmr: false },
       });
       // Vite treats port 0 as its default port. Bind the public HTTP server
@@ -39,6 +41,9 @@ vi.mock('vite', async original => {
             resolve();
           });
         });
+        // The stylesheet takes six seconds to build on a free machine and far longer on a
+        // busy one. Built here, it no longer comes out of the first test's twenty (2026-12-29).
+        await server.transformRequest('/src/styles/tailwind.css');
         return server;
       };
       return server;

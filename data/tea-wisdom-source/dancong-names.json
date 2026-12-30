@@ -1,0 +1,1183 @@
+[
+ {
+  "id": "huang-zhi",
+  "label": "Huang Zhi Xiang",
+  "native": "黄枝香",
+  "meaning": "gardenia",
+  "names": [
+   {
+    "name": "Wu Dong Song Cha",
+    "native": "乌岽宋茶",
+    "meaning": "Song tea of Wudong",
+    "plant": "song-zhong"
+   },
+   {
+    "name": "Da An Song Zhong",
+    "native": "大庵宋种",
+    "meaning": "Song variety of Da An",
+    "plant": "song-zhong"
+   },
+   {
+    "name": "Jia Chang Huang Zhi Xiang",
+    "native": "佳常黄枝香"
+   },
+   {
+    "name": "Min Ping Da Bai Ye",
+    "native": "民平大白叶",
+    "meaning": "big pale leaf"
+   },
+   {
+    "name": "Wu Ye Zai Huang Zhi Xiang",
+    "native": "乌叶仔黄枝香"
+   },
+   {
+    "name": "Xiong Di Zai",
+    "native": "兄弟仔",
+    "meaning": "the brothers",
+    "plant": "xiong-di-zai"
+   },
+   {
+    "name": "Zi Mao Huang Zhi Xiang",
+    "native": "字茅黄枝香"
+   },
+   {
+    "name": "Da Wu Ye Huang Zhi Xiang",
+    "native": "大乌叶黄枝香",
+    "meaning": "big dark leaf",
+    "plant": "da-wu-ye"
+   },
+   {
+    "name": "Xian Dou Ye",
+    "native": "仙豆叶",
+    "meaning": "peanut leaf"
+   },
+   {
+    "name": "Yu San Cha",
+    "native": "雨伞茶",
+    "meaning": "umbrella"
+   },
+   {
+    "name": "Chi Ye Huang Zhi Xiang",
+    "native": "赤叶黄枝香",
+    "meaning": "red leaf"
+   },
+   {
+    "name": "Keng Nei Huang Zhi Xiang",
+    "native": "坑内黄枝香"
+   },
+   {
+    "name": "Su Zhi",
+    "native": "酥枝",
+    "meaning": "brittle branch"
+   },
+   {
+    "name": "Yu Jin Huang Zhi Xiang",
+    "native": "育金黄枝香"
+   },
+   {
+    "name": "Shan Wu Huang Zhi Xiang",
+    "native": "闪午黄枝香"
+   },
+   {
+    "name": "Jin Qiang Huang Zhi Xiang",
+    "native": "进强黄枝香"
+   },
+   {
+    "name": "Xu Hui Huang Zhi Xiang",
+    "native": "序辉黄枝香"
+   },
+   {
+    "name": "Yan Kui Huang Zhi Xiang",
+    "native": "衍葵黄枝香"
+   },
+   {
+    "name": "Shi Gu Qian Huang Zhi Xiang",
+    "native": "石古乾黄枝香"
+   },
+   {
+    "name": "Tu Tong Huang Zhi Xiang",
+    "native": "涂童黄枝香"
+   },
+   {
+    "name": "Zong Suo Xie Zai",
+    "native": "棕蓑挟仔",
+    "meaning": "carried under the palm cape",
+    "plant": "zong-suo-xie"
+   },
+   {
+    "name": "Yan Feng Huang Zhi Xiang",
+    "native": "衍枫黄枝香"
+   },
+   {
+    "name": "Dong Xing Huang Zhi Xiang",
+    "native": "东兴黄枝香"
+   },
+   {
+    "name": "Ya Hou Wu Ye Huang Zhi Xiang",
+    "native": "垭后乌叶黄枝香"
+   },
+   {
+    "name": "Zhong Han Huang Zhi Xiang",
+    "native": "忠汉黄枝香"
+   },
+   {
+    "name": "Liao Zai Qian Huang Zhi Xiang",
+    "native": "寮仔前黄枝香"
+   },
+   {
+    "name": "Jing Ming Huang Zhi Xiang",
+    "native": "景明黄枝香"
+   },
+   {
+    "name": "Guo Ping Huang Zhi Xiang",
+    "native": "国平黄枝香"
+   },
+   {
+    "name": "Guo Tai Huang Zhi Xiang",
+    "native": "国太黄枝香"
+   },
+   {
+    "name": "Tong De Wu Ye",
+    "native": "统得乌叶"
+   },
+   {
+    "name": "Zhen Sheng Huang Zhi Xiang",
+    "native": "振盛黄枝香"
+   },
+   {
+    "name": "Huan Chang Huang Zhi Xiang",
+    "native": "焕昌黄枝香"
+   },
+   {
+    "name": "Han Sheng Huang Zhi Xiang",
+    "native": "汉生黄枝香"
+   },
+   {
+    "name": "Mu Zai Ye",
+    "native": "木仔叶",
+    "meaning": "guava leaf"
+   },
+   {
+    "name": "Gong Xiang",
+    "native": "贡香",
+    "meaning": "tribute scent"
+   },
+   {
+    "name": "Huang Zhi Xiang",
+    "native": "黄枝香",
+    "plant": "huang-zhi-xiang"
+   },
+   {
+    "name": "Man Zhong Huang Zhi Xiang",
+    "native": "慢种黄枝香",
+    "meaning": "late kind"
+   },
+   {
+    "name": "Jin Song Huang Zhi Xiang",
+    "native": "进颂黄枝香"
+   },
+   {
+    "name": "Ya Hou Bai Ye Huang Zhi Xiang",
+    "native": "垭后白叶黄枝香"
+   },
+   {
+    "name": "Keng Qian Huang Zhi Xiang",
+    "native": "坑乾黄枝香"
+   },
+   {
+    "name": "Shang Jiao Wu Ye",
+    "native": "上角乌叶"
+   },
+   {
+    "name": "You Xiang Huang Zhi Xiang",
+    "native": "幼香黄枝香",
+    "meaning": "fine scent"
+   },
+   {
+    "name": "Ji Cun Bai Ye Huang Zhi Xiang",
+    "native": "及存白叶黄枝香"
+   },
+   {
+    "name": "Cu Xiang Huang Zhi Xiang",
+    "native": "粗香黄枝香",
+    "meaning": "coarse scent"
+   },
+   {
+    "name": "Xia Liao Da Bai Ye",
+    "native": "下寮大白叶"
+   },
+   {
+    "name": "He Xing Huang Zhi Xiang",
+    "native": "和兴黄枝香"
+   },
+   {
+    "name": "Da Cong Cha",
+    "native": "大丛茶",
+    "meaning": "the big bush"
+   },
+   {
+    "name": "Chu Chi Cuo Huang Zhi Xiang",
+    "native": "楚池厝黄枝香"
+   },
+   {
+    "name": "Lao Shi Huang Zhi Xiang",
+    "native": "老实黄枝香"
+   },
+   {
+    "name": "Wu Ye Shan Wu",
+    "native": "乌叶闪午"
+   },
+   {
+    "name": "Yang Mei Ye Huang Zhi Xiang",
+    "native": "杨梅叶黄枝香",
+    "meaning": "bayberry leaf"
+   },
+   {
+    "name": "Lao Xian Weng",
+    "native": "老仙翁",
+    "meaning": "old immortal",
+    "plant": "lao-xian-weng"
+   },
+   {
+    "name": "Bai Xu Weng",
+    "native": "白须翁",
+    "meaning": "white bearded elder"
+   },
+   {
+    "name": "Xiang Dong Zhong Huang Zhi Xiang",
+    "native": "向东种黄枝香"
+   },
+   {
+    "name": "Hu Qi Ye Huang Zhi Xiang",
+    "native": "蝴蜞叶黄枝香",
+    "meaning": "leech leaf"
+   },
+   {
+    "name": "Jian Ye Zai",
+    "native": "尖叶仔",
+    "meaning": "little pointed leaf"
+   },
+   {
+    "name": "Guo Wu Huang Zhi Xiang",
+    "native": "国武黄枝香"
+   },
+   {
+    "name": "Chuan Guang Wu Ye Huang Zhi Xiang",
+    "native": "传光乌叶黄枝香"
+   },
+   {
+    "name": "Li Zai Ping Da Bai Ye",
+    "native": "李仔坪大白叶"
+   },
+   {
+    "name": "Zhen Si Da Wu Ye",
+    "native": "振思大乌叶"
+   },
+   {
+    "name": "Xia Cuo Huang Zhi Xiang",
+    "native": "下厝黄枝香"
+   },
+   {
+    "name": "Hu Cuo Huang Zhi Xiang",
+    "native": "湖厝黄枝香"
+   },
+   {
+    "name": "Tuo Fu Hou",
+    "native": "托富后",
+    "meaning": "behind the hollow",
+    "plant": "tuo-fu-hou"
+   },
+   {
+    "name": "Shi Gu Nei Huang Zhi Xiang",
+    "native": "石古内黄枝香"
+   },
+   {
+    "name": "Shao Zhi Huang Zhi Xiang",
+    "native": "少志黄枝香"
+   },
+   {
+    "name": "Bao Mei Da Wu Ye",
+    "native": "保美大乌叶"
+   },
+   {
+    "name": "Ji Cun Wu Ye Huang Zhi Xiang",
+    "native": "及存乌叶黄枝香"
+   },
+   {
+    "name": "Jian Ye Huang Zhi Xiang",
+    "native": "尖叶黄枝香",
+    "meaning": "pointed leaf"
+   },
+   {
+    "name": "An Jiao Huang Zhi Xiang",
+    "native": "庵角黄枝香"
+   },
+   {
+    "name": "Hai Di Lao Zhen",
+    "native": "海底捞针",
+    "meaning": "needle from the sea",
+    "plant": "hai-di-lao-zhen"
+   },
+   {
+    "name": "Yin Feng Huang Zhi Xiang",
+    "native": "银丰黄枝香"
+   },
+   {
+    "name": "Ya Shi Xiang",
+    "native": "鸭屎香",
+    "meaning": "duck shit",
+    "plant": "ya-shi-xiang"
+   },
+   {
+    "name": "Dong Fang Hong",
+    "native": "东方红",
+    "meaning": "the East is red",
+    "plant": "dong-fang-hong"
+   }
+  ]
+ },
+ {
+  "id": "zhi-lan",
+  "label": "Zhi Lan Xiang",
+  "native": "芝兰香",
+  "meaning": "orchid",
+  "names": [
+   {
+    "name": "Ba Xian",
+    "native": "八仙",
+    "meaning": "eight immortals",
+    "plant": "ba-xian"
+   },
+   {
+    "name": "Song Zhong Zhi Lan Xiang",
+    "native": "宋种芝兰香",
+    "meaning": "Song variety",
+    "plant": "song-zhong"
+   },
+   {
+    "name": "Shi Tou Zhi Lan Xiang",
+    "native": "狮头芝兰香"
+   },
+   {
+    "name": "Wu Ye Zhi Lan Xiang",
+    "native": "乌叶芝兰香"
+   },
+   {
+    "name": "Nai Qing",
+    "native": "乃庆"
+   },
+   {
+    "name": "Jilong Kan",
+    "native": "鸡笼刊",
+    "meaning": "chicken coop",
+    "plant": "jilong-kan"
+   },
+   {
+    "name": "Dong Jiao Zhi Lan Xiang",
+    "native": "东郊芝兰香"
+   },
+   {
+    "name": "Guo Hua Zhi Lan Xiang",
+    "native": "国华芝兰香"
+   },
+   {
+    "name": "Yan He Zhi Lan Xiang",
+    "native": "衍合芝兰香"
+   },
+   {
+    "name": "Guo An Zhi Lan Xiang",
+    "native": "国安芝兰香"
+   },
+   {
+    "name": "Ji Tong Zhi Lan Xiang",
+    "native": "及通芝兰香"
+   },
+   {
+    "name": "Lei Kou Chai",
+    "native": "雷扣柴",
+    "meaning": "wood struck by lightning",
+    "plant": "lei-kou-chai"
+   },
+   {
+    "name": "Qing Quan Xiang",
+    "native": "清泉香",
+    "meaning": "clear spring"
+   },
+   {
+    "name": "Jia He Zhi Lan Xiang",
+    "native": "加河芝兰香"
+   },
+   {
+    "name": "Xi Zhun Zhi Lan Xiang",
+    "native": "锡准芝兰香"
+   },
+   {
+    "name": "Tou Ya Zhi Lan Xiang",
+    "native": "头垭芝兰香"
+   },
+   {
+    "name": "Lei Gong Cha",
+    "native": "雷公茶",
+    "meaning": "thunder god"
+   },
+   {
+    "name": "Chun Jiu Ku Zhi Lan Xiang",
+    "native": "春臼堀芝兰香"
+   },
+   {
+    "name": "Ji Yu Ye",
+    "native": "鲫鱼叶",
+    "meaning": "carp leaf"
+   },
+   {
+    "name": "Si Ba Xian",
+    "native": "似八仙",
+    "meaning": "like Ba Xian"
+   },
+   {
+    "name": "Bai Ba Xian",
+    "native": "白八仙",
+    "meaning": "pale Ba Xian"
+   },
+   {
+    "name": "Guan Mu Shi Zhi Lan Xiang",
+    "native": "官目石芝兰香"
+   },
+   {
+    "name": "Jin Qiang Zhi Lan Xiang",
+    "native": "进强芝兰香"
+   },
+   {
+    "name": "Li Xia Zhi Lan Xiang",
+    "native": "立夏芝兰香",
+    "meaning": "picked at the start of summer"
+   },
+   {
+    "name": "Wei Guang Zhi Lan Xiang",
+    "native": "维光芝兰香"
+   },
+   {
+    "name": "Zhu Ye Zhi Lan Xiang",
+    "native": "竹叶芝兰香",
+    "meaning": "bamboo leaf",
+    "plant": "zhu-ye-dancong"
+   },
+   {
+    "name": "Xiong Di Cha",
+    "native": "兄弟茶",
+    "meaning": "brothers",
+    "plant": "xiong-di-zai"
+   },
+   {
+    "name": "Kan Jiao Zhi Lan",
+    "native": "坎脚芝兰"
+   },
+   {
+    "name": "Keng Nei Zhi Lan Xiang",
+    "native": "坑内芝兰香"
+   },
+   {
+    "name": "Chu Wang Zhi Lan Xiang",
+    "native": "初旺芝兰香"
+   },
+   {
+    "name": "Gan Ye",
+    "native": "柑叶",
+    "meaning": "mandarin leaf"
+   },
+   {
+    "name": "Shi Yun Zhi Lan Xiang",
+    "native": "仕云芝兰香"
+   },
+   {
+    "name": "Chuan Zhou Zhi Lan Xiang",
+    "native": "传周芝兰香"
+   },
+   {
+    "name": "Peng Zhen Zhi Lan Xiang",
+    "native": "鹏臻芝兰香"
+   },
+   {
+    "name": "Zhong Ping Zhi Lan Xiang",
+    "native": "中坪芝兰香"
+   },
+   {
+    "name": "Hei Ma Yi",
+    "native": "黑蚂蚁",
+    "meaning": "black ant"
+   },
+   {
+    "name": "Guo Wu Zhi Lan Xiang",
+    "native": "国武芝兰香"
+   },
+   {
+    "name": "Shou Shan Zhi Lan Xiang",
+    "native": "收山芝兰香"
+   }
+  ]
+ },
+ {
+  "id": "mi-lan",
+  "label": "Mi Lan Xiang",
+  "native": "蜜兰香",
+  "meaning": "honey orchid",
+  "names": [
+   {
+    "name": "Xiang Fan Shu",
+    "native": "香番薯",
+    "meaning": "sweet potato scent"
+   },
+   {
+    "name": "Mi Lan Xiang",
+    "native": "蜜兰香",
+    "meaning": "honey orchid",
+    "plant": "mi-lan-xiang"
+   },
+   {
+    "name": "Da An Mi Lan",
+    "native": "大庵蜜兰"
+   },
+   {
+    "name": "Shi Tou Mi Lan",
+    "native": "狮头蜜兰"
+   },
+   {
+    "name": "Bai Ye Mi Lan",
+    "native": "白叶蜜兰",
+    "meaning": "pale leaf",
+    "plant": "ling-tou-dancong"
+   },
+   {
+    "name": "Ling Tou Dan Cong",
+    "native": "岭头单丛",
+    "meaning": "pale leaf bush of Ling Tou",
+    "plant": "ling-tou-dancong"
+   }
+  ]
+ },
+ {
+  "id": "gui-hua",
+  "label": "Gui Hua Xiang",
+  "native": "桂花香",
+  "meaning": "osmanthus",
+  "names": [
+   {
+    "name": "Qun Ti Dan Cong",
+    "native": "群体单丛",
+    "meaning": "the group"
+   },
+   {
+    "name": "Wu Dong Gui Hua",
+    "native": "乌岽桂花"
+   },
+   {
+    "name": "Jin Gui Hua",
+    "native": "金桂花",
+    "meaning": "gold osmanthus"
+   },
+   {
+    "name": "Huang Gui Hua",
+    "native": "黄桂花",
+    "meaning": "yellow osmanthus"
+   },
+   {
+    "name": "Guan Tou Che Gui Hua Xiang",
+    "native": "官头车桂花香"
+   },
+   {
+    "name": "Qi Pan Gui Hua Xiang",
+    "native": "棋盘桂花香",
+    "meaning": "chessboard"
+   },
+   {
+    "name": "Bai Gui Hua",
+    "native": "白桂花",
+    "meaning": "white osmanthus"
+   },
+   {
+    "name": "Zai Cheng Gui Hua Xiang",
+    "native": "再城桂花香"
+   },
+   {
+    "name": "Tuan Shu Ye Gui Hua Xiang",
+    "native": "团树叶桂花香",
+    "meaning": "round tree leaf"
+   }
+  ]
+ },
+ {
+  "id": "xing-ren",
+  "label": "Xing Ren Xiang",
+  "native": "杏仁香",
+  "meaning": "almond",
+  "names": [
+   {
+    "name": "Ju Duo Zai",
+    "native": "锯朵仔",
+    "meaning": "little saw",
+    "plant": "ju-duo-zai"
+   },
+   {
+    "name": "Xing Ren Xiang",
+    "native": "杏仁香",
+    "meaning": "almond",
+    "plant": "xing-ren-xiang"
+   },
+   {
+    "name": "Tao Ren Xiang",
+    "native": "桃仁香",
+    "meaning": "peach kernel"
+   },
+   {
+    "name": "Jin Peng Xing Ren Xiang",
+    "native": "金鹏杏仁香"
+   },
+   {
+    "name": "Da Wu Ye",
+    "native": "大乌叶",
+    "meaning": "big dark leaf",
+    "plant": "da-wu-ye"
+   },
+   {
+    "name": "Da An Xing Ren Xiang",
+    "native": "大庵杏仁香"
+   }
+  ]
+ },
+ {
+  "id": "jiang-hua",
+  "label": "Jiang Hua Xiang",
+  "native": "姜花香",
+  "meaning": "ginger flower",
+  "names": [
+   {
+    "name": "Jiang Mu Xiang",
+    "native": "姜母香",
+    "meaning": "ginger root",
+    "plant": "jiang-hua-xiang"
+   },
+   {
+    "name": "Tong Tian Xiang",
+    "native": "通天香",
+    "meaning": "reaching the sky",
+    "plant": "tong-tian-xiang"
+   },
+   {
+    "name": "Li Zai Ping Jiang Hua Xiang",
+    "native": "李仔坪姜花香"
+   },
+   {
+    "name": "Keng Qian Jiang Hua Xiang",
+    "native": "坑乾姜花香"
+   },
+   {
+    "name": "Nan Jiang Xiang"
+   }
+  ]
+ },
+ {
+  "id": "yu-lan",
+  "label": "Yu Lan Xiang",
+  "native": "玉兰香",
+  "meaning": "magnolia",
+  "names": [
+   {
+    "name": "Guan Mu Shi Yu Lan Xiang",
+    "native": "官目石玉兰香",
+    "plant": "yu-lan-xiang"
+   },
+   {
+    "name": "Jin Yu Lan",
+    "native": "金玉兰",
+    "meaning": "gold magnolia"
+   },
+   {
+    "name": "Zi Mao Yu Lan",
+    "native": "字茅玉兰"
+   },
+   {
+    "name": "Niang Zai San",
+    "native": "娘仔伞",
+    "meaning": "bride's umbrella"
+   }
+  ]
+ },
+ {
+  "id": "rou-gui",
+  "label": "Rou Gui Xiang",
+  "native": "肉桂香",
+  "meaning": "cinnamon",
+  "names": [
+   {
+    "name": "Rou Gui Xiang",
+    "native": "肉桂香",
+    "plant": "rou-gui-xiang"
+   },
+   {
+    "name": "Shan Qie Ye Rou Gui Xiang",
+    "native": "山茄叶肉桂香",
+    "meaning": "mountain eggplant leaf",
+    "plant": "shan-qie-ye"
+   },
+   {
+    "name": "Qi Xing Rou Gui Xiang",
+    "native": "七星肉桂香",
+    "meaning": "seven stars"
+   },
+   {
+    "name": "Er Ya Rou Gui Xiang",
+    "native": "二垭肉桂香"
+   }
+  ]
+ },
+ {
+  "id": "ye-lai",
+  "label": "Ye Lai Xiang",
+  "native": "夜来香",
+  "meaning": "night flower",
+  "names": [
+   {
+    "name": "Ye Lai Xiang",
+    "native": "夜来香",
+    "plant": "ye-lai-xiang"
+   },
+   {
+    "name": "Po Tou Ye Lai Xiang",
+    "native": "陂头夜来香",
+    "plant": "po-tou"
+   },
+   {
+    "name": "Li Zai Ping Ye Lai Xiang",
+    "native": "李仔坪夜来香"
+   },
+   {
+    "name": "Ye He",
+    "native": "夜合",
+    "meaning": "coconut magnolia, a flower that closes at night"
+   }
+  ]
+ },
+ {
+  "id": "mo-li",
+  "label": "Mo Li Xiang",
+  "native": "茉莉香",
+  "meaning": "jasmine",
+  "names": [
+   {
+    "name": "Mo Li Xiang",
+    "native": "茉莉香",
+    "plant": "mo-li-xiang-dancong"
+   },
+   {
+    "name": "Zhu Liu Mo Li",
+    "native": "竹溜茉莉"
+   }
+  ]
+ },
+ {
+  "id": "you-hua",
+  "label": "You Hua Xiang",
+  "native": "柚花香",
+  "meaning": "pomelo flower",
+  "names": [
+   {
+    "name": "Keng Qian You Hua Xiang",
+    "native": "坑乾柚花香"
+   },
+   {
+    "name": "Guan Tou Che You Hua Xiang",
+    "native": "官头车柚花香"
+   },
+   {
+    "name": "You Cha Ye",
+    "native": "油茶叶",
+    "meaning": "oil tea leaf"
+   },
+   {
+    "name": "You Ye",
+    "native": "柚叶",
+    "meaning": "pomelo leaf"
+   }
+  ]
+ },
+ {
+  "id": "cheng-hua",
+  "label": "Cheng Hua Xiang",
+  "native": "橙花香",
+  "meaning": "orange blossom",
+  "names": [
+   {
+    "name": "Cheng Hua Xiang",
+    "native": "橙花香"
+   }
+  ]
+ },
+ {
+  "id": "yang-mei",
+  "label": "Yang Mei Xiang",
+  "native": "杨梅香",
+  "meaning": "bayberry",
+  "names": [
+   {
+    "name": "Yang Mei Xiang",
+    "native": "杨梅香"
+   },
+   {
+    "name": "Zi Mao Yang Mei Xiang",
+    "native": "字茅杨梅香"
+   }
+  ]
+ },
+ {
+  "id": "fu-zi",
+  "label": "Fu Zi Xiang",
+  "native": "附子香",
+  "meaning": "aconite, a medicine root",
+  "names": [
+   {
+    "name": "Da An Jian Ye",
+    "native": "大庵尖叶"
+   },
+   {
+    "name": "Wei Guang Fu Zi Xiang",
+    "native": "维光附子香"
+   },
+   {
+    "name": "Guo Ping Fu Zi Xiang",
+    "native": "国平附子香"
+   },
+   {
+    "name": "Jin Shan Fu Zi Xiang",
+    "native": "金山附子香"
+   }
+  ]
+ },
+ {
+  "id": "huang-cha",
+  "label": "Huang Cha Xiang",
+  "native": "黄茶香",
+  "meaning": "yellow tea",
+  "names": [
+   {
+    "name": "Lao Cong Huang Cha Xiang",
+    "native": "老丛黄茶香",
+    "meaning": "old bush"
+   },
+   {
+    "name": "Da Ping Huang Cha Xiang",
+    "native": "大坪黄茶香"
+   },
+   {
+    "name": "Guo Xiong Huang Cha Xiang",
+    "native": "国雄黄茶香"
+   },
+   {
+    "name": "Hu Cuo Huang Cha Xiang",
+    "native": "湖厝黄茶香"
+   }
+  ]
+ },
+ {
+  "id": "ku-wei",
+  "label": "Ku Wei",
+  "native": "苦味",
+  "meaning": "bitter",
+  "names": [
+   {
+    "name": "Ku Zhong Dan Cong",
+    "native": "苦种单丛"
+   },
+   {
+    "name": "Wu Ye Ku Zhong",
+    "native": "乌叶苦种",
+    "meaning": "dark leaf, bitter"
+   },
+   {
+    "name": "Ku Zhong",
+    "native": "苦种",
+    "meaning": "bitter kind"
+   },
+   {
+    "name": "Ku Zhong Cha",
+    "native": "苦种茶"
+   }
+  ]
+ },
+ {
+  "id": "other",
+  "label": "Other clear scents",
+  "native": "清香",
+  "names": [
+   {
+    "name": "Ha Gu Lao",
+    "native": "蛤古捞",
+    "meaning": "toad",
+    "plant": "ha-gu-lao"
+   },
+   {
+    "name": "Ha Gu",
+    "native": "蛤古",
+    "meaning": "toad"
+   },
+   {
+    "name": "She Men",
+    "native": "輋门"
+   },
+   {
+    "name": "Hong Di Zai",
+    "native": "红蒂仔",
+    "meaning": "red leaf stalk"
+   },
+   {
+    "name": "Da Hu Qi",
+    "native": "大蝴蜞",
+    "meaning": "big leech"
+   },
+   {
+    "name": "Gao Zhi Xiang",
+    "native": "高枝香",
+    "meaning": "high branch"
+   },
+   {
+    "name": "Tian Zhu Keng Hua Xiang",
+    "native": "甜竹坑花香"
+   },
+   {
+    "name": "Chong Cai Hua Xiang",
+    "native": "充才花香"
+   },
+   {
+    "name": "Ding Cuo Hua Xiang",
+    "native": "顶厝花香"
+   },
+   {
+    "name": "Xi Chuan Wu Ye Zai",
+    "native": "锡川乌叶仔"
+   },
+   {
+    "name": "Min Ping Da Wu Ye",
+    "native": "民平大乌叶"
+   },
+   {
+    "name": "Xing Shun Wu Ye",
+    "native": "兴顺乌叶"
+   },
+   {
+    "name": "Wu Ji Yu",
+    "native": "乌鲫鱼",
+    "meaning": "dark carp"
+   },
+   {
+    "name": "Xi Xi Wu Ye",
+    "native": "锡喜乌叶"
+   },
+   {
+    "name": "Ping Zhen Da Wu Ye",
+    "native": "平镇大乌叶"
+   },
+   {
+    "name": "Xia Liao Tuan Shu Ye",
+    "native": "下寮团树叶",
+    "meaning": "round tree leaf"
+   },
+   {
+    "name": "Tong De Tuan Shu Ye",
+    "native": "统得团树叶",
+    "meaning": "round tree leaf"
+   },
+   {
+    "name": "Ya Hou Tuan Shu Ye",
+    "native": "垭后团树叶",
+    "meaning": "round tree leaf"
+   },
+   {
+    "name": "Chuan Guang Xiang Cha 1",
+    "native": "传光香茶1"
+   },
+   {
+    "name": "Chuan Guang Xiang Cha 2",
+    "native": "传光香茶2"
+   },
+   {
+    "name": "Ke Sheng Xiang Cha",
+    "native": "柯生香茶"
+   },
+   {
+    "name": "He Lai Xiang Cha",
+    "native": "和来香茶"
+   },
+   {
+    "name": "Zhen Yuan Xiang Cha",
+    "native": "振元香茶"
+   },
+   {
+    "name": "Zhen Lu Xiang Cha",
+    "native": "振禄香茶"
+   },
+   {
+    "name": "Shi Yun Lao Cong",
+    "native": "仕云老丛"
+   },
+   {
+    "name": "Guo Wu Lao Cong",
+    "native": "国武老丛"
+   },
+   {
+    "name": "Li Yue Lao Cong",
+    "native": "利岳老丛"
+   },
+   {
+    "name": "Liao Zai Qian Lao Cong",
+    "native": "寮仔前老丛"
+   },
+   {
+    "name": "Zi Mao Shi Ye",
+    "native": "字茅柿叶",
+    "meaning": "persimmon leaf"
+   },
+   {
+    "name": "Shao Zheng Da Wu Ye",
+    "native": "少正大乌叶"
+   },
+   {
+    "name": "Zhang Lang Chi",
+    "native": "蟑螂翅",
+    "meaning": "cockroach wing"
+   },
+   {
+    "name": "Xue Bin Xiang Cha",
+    "native": "学宾香茶"
+   },
+   {
+    "name": "Guo An Shan Qie Ye",
+    "native": "国安山茄叶"
+   },
+   {
+    "name": "Hu Cuo Hua Xiang",
+    "native": "湖厝花香"
+   },
+   {
+    "name": "Zhen Yuan Lao Cong",
+    "native": "振元老丛"
+   },
+   {
+    "name": "Ke Sheng Tuan Shu Ye",
+    "native": "柯生团树叶",
+    "meaning": "round tree leaf"
+   },
+   {
+    "name": "Shan Qie Ye Niu Nai Xiang",
+    "native": "山茄叶牛奶香",
+    "meaning": "milk scent"
+   },
+   {
+    "name": "Li Zai Ping Hong Di",
+    "native": "李仔坪红蒂"
+   },
+   {
+    "name": "Da Ju Xiang",
+    "native": "大桔香",
+    "meaning": "big tangerine"
+   },
+   {
+    "name": "Xiao Wu Ye",
+    "native": "小乌叶",
+    "meaning": "small dark leaf"
+   },
+   {
+    "name": "Man Tang Xiang",
+    "native": "满堂香",
+    "meaning": "scent fills the hall"
+   },
+   {
+    "name": "Feng La Xiang Dan Cong",
+    "native": "蜂蜡香单丛",
+    "meaning": "beeswax"
+   },
+   {
+    "name": "Shan Qie Ye",
+    "native": "山茄叶",
+    "meaning": "mountain eggplant leaf",
+    "plant": "shan-qie-ye"
+   },
+   {
+    "name": "Wu Ye Zai",
+    "native": "乌叶仔",
+    "meaning": "little dark leaf"
+   },
+   {
+    "name": "Xing Chang Hua Xiang",
+    "native": "兴常花香"
+   },
+   {
+    "name": "Qi Lan Xiang",
+    "native": "奇兰香",
+    "meaning": "rare orchid"
+   },
+   {
+    "name": "Jin Dun Lao Cong",
+    "native": "锦墩老丛"
+   },
+   {
+    "name": "Shi Ku Zhong",
+    "native": "石堀种",
+    "meaning": "rocky cave"
+   },
+   {
+    "name": "Jin Shi Zi",
+    "native": "金狮子",
+    "meaning": "golden lion"
+   },
+   {
+    "name": "Shi Si Xian Cha",
+    "native": "石丝线茶",
+    "meaning": "rocky thread"
+   },
+   {
+    "name": "Da Gu Gong",
+    "native": "大骨贡",
+    "meaning": "large bone offering"
+   },
+   {
+    "name": "You Gu Zai",
+    "native": "幼骨仔",
+    "meaning": "fine bones"
+   },
+   {
+    "name": "Jin Bian Zai",
+    "native": "金边仔",
+    "meaning": "golden edge"
+   },
+   {
+    "name": "Ju Zai Ye",
+    "native": "桔仔叶",
+    "meaning": "tangerine leaf"
+   },
+   {
+    "name": "Huang Jin Ye",
+    "native": "黄金叶",
+    "meaning": "golden leaf"
+   },
+   {
+    "name": "Lan Ren Xiang"
+   },
+   {
+    "name": "Ye Hua Dan Cong"
+   },
+   {
+    "name": "Hong Yin",
+    "native": "红茵",
+    "meaning": "old local tea bush"
+   },
+   {
+    "name": "Bai Yin"
+   },
+   {
+    "name": "Feng Huang Shui Xian",
+    "native": "凤凰水仙",
+    "meaning": "the stock all Dancong came from",
+    "plant": "phoenix-shui-xian"
+   }
+  ]
+ }
+]

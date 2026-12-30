@@ -4,7 +4,7 @@ kg:
   id: teajia:guided-page-pattern
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Playbook Surface Pattern

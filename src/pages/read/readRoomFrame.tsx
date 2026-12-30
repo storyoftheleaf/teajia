@@ -132,9 +132,8 @@ export const ReadRoomBar: React.FC<{ here: ReadShelfId; progress: number }> = ({
  * The masthead of a Read room's front page: the faint 茶, the spaced gold
  * eyebrow, the title with its italic gold end, and the italic line under it.
  */
-export const ReadRoomMasthead: React.FC<{ eyebrow: React.ReactNode; title: string; italic: string; lede: React.ReactNode; flush?: boolean }> = ({ eyebrow, title, italic, lede, flush = false }) => (
-  // `flush` drops the side padding, and the 16px above, for a page whose column already carries them (Wisdom).
-  <header style={{ position: 'relative', maxWidth: ROOM_WIDTH, margin: flush ? '-16px auto 0' : '0 auto', padding: `clamp(40px,6vw,80px) ${flush ? '0' : ROOM_GUTTER} clamp(32px,4vw,48px)`, overflow: 'hidden' }}>
+export const ReadRoomMasthead: React.FC<{ eyebrow: React.ReactNode; title: string; italic: string; lede: React.ReactNode }> = ({ eyebrow, title, italic, lede }) => (
+  <header style={{ position: 'relative', maxWidth: ROOM_WIDTH, margin: '0 auto', padding: `clamp(40px,6vw,80px) ${ROOM_GUTTER} clamp(32px,4vw,48px)`, overflow: 'hidden' }}>
     <div aria-hidden="true" style={{ position: 'absolute', top: '-12%', right: '-2%', fontFamily: F.cn, fontWeight: 200, fontSize: 'min(46vw,440px)', lineHeight: 1, color: 'rgb(var(--tj-read-gold-rgb) / 0.05)', pointerEvents: 'none', userSelect: 'none' }}>茶</div>
     <div style={{ position: 'relative', maxWidth: 760 }}>
       <div style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.gold, marginBottom: 20 }}>

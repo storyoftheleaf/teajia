@@ -1,0 +1,30 @@
+{
+  "id": "po-tou",
+  "name": "Po Tou",
+  "chineseName": "陂头",
+  "altNames": [
+    "Po Tou Ye Lai Xiang",
+    "坡头",
+    "陂头夜来香"
+  ],
+  "originCountry": "China",
+  "originRegion": "Phoenix Mountain, Chaozhou, Guangdong",
+  "developedYear": null,
+  "parentage": null,
+  "description": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+  "plantType": null,
+  "environment": null,
+  "processing": null,
+  "oxidation": null,
+  "roasting": null,
+  "versatility": null,
+  "distribution": null,
+  "expressions": {
+    "Dan Cong Oolong": {}
+  },
+  "sensory": null,
+  "authorshipRung": "drafted",
+  "holding": "cultivars",
+  "license": "CC BY 4.0, see LICENSE.txt",
+  "source": "https://teajia.com/wisdom/"
+}

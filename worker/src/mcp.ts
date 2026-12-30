@@ -140,7 +140,7 @@ import {
   assertInvoiceCustomerBelongsToAccount,
   releaseInvoiceLinkLease,
 } from './invoiceDomain';
-import { inquiryEmail, inquiryPhone, sha256Hex } from './inquiryDomain';
+import { inquiryEmail, inquiryPhone, isNoteNotOrder, sha256Hex } from './inquiryDomain';
 import type {
   InvoiceLedgerTotals,
   InvoiceMoney,
@@ -4901,7 +4901,7 @@ async function gatherAttention(env: Env, accountId: string): Promise<AttentionRe
   //    have been answered; a converted request has become an order and is now
   //    the unpriced kind's problem, not this one's.
   const requestRows = await env.DB.prepare(
-    `SELECT id, name, ref_number, items, created_at
+    `SELECT id, name, ref_number, source, items, created_at
        FROM inquiries
       WHERE account_id = ?
         AND converted_invoice_id IS NULL
@@ -4977,11 +4977,12 @@ async function gatherAttention(env: Env, accountId: string): Promise<AttentionRe
     const who = String(row.name || 'someone');
     const ref = (row.ref_number as string | null) || null;
     const lines = countInquiryItems(row.items);
+    const note = isNoteNotOrder(row.source, lines);
     items.push({
       kind: 'request',
       id: row.id as string,
-      label: `Order request from ${who}${ref ? `, reference ${ref}` : ''}`,
-      meta: startSentence(`${lines === 1 ? 'one item' : `${countWord(lines)} items`}, waiting ${waitedFor(row.created_at as string)}`),
+      label: `${note ? 'A note' : 'Order request'} from ${who}${ref ? `, reference ${ref}` : ''}`,
+      meta: startSentence(`${note ? 'asking about Teajia’s help' : lines === 1 ? 'one item' : `${countWord(lines)} items`}, waiting ${waitedFor(row.created_at as string)}`),
       waiting_since: toIsoTime(row.created_at as string) ?? new Date().toISOString(),
       href: attentionHref('request', null),
       reference: ref,

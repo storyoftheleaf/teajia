@@ -8,6 +8,7 @@
  */
 import React, { useMemo } from 'react';
 import { useParams } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import { findNamedTeaById } from '../../wisdom';
 import { usePublicProducts } from '../../hooks/usePublicProducts';
@@ -15,12 +16,13 @@ import { buildGeneratedTeaReferenceFacts } from '../../wisdom/reference/catalogu
 import { GENERATED_TEA_REFERENCE_REGISTRY } from '../../wisdom/reference/generatedPages';
 import { namedTeaIdForLot } from '../../wisdom/reference/namedTeaLots';
 import type { PublicTeaReferencePage } from '../../wisdom/reference/types';
-import { ReferenceFactSections } from './ReferenceFactSections';
+import type { PublicReferenceStatement } from '../../wisdom/receiving/previewImporter';
+import { ReferenceFactSections, useOpening } from './ReferenceFactSections';
 import {
   AXIS_INDENT,
   EntryAuthorship,
   FACT,
-  Fact,
+  InBrief,
   FACT_CLASS,
   GROUND,
   HoldingNotFound,
@@ -50,11 +52,11 @@ function provenanceStatement(provenance: 'undisclosed' | 'partial' | 'stated'): 
   }
 }
 
-const NamedTeaHistory: React.FC<{ page: PublicTeaReferencePage }> = ({ page }) => {
+const NamedTeaHistory: React.FC<{ page: PublicTeaReferencePage; facts: readonly PublicReferenceStatement[] }> = ({ page, facts }) => {
   const { data: products = [] } = usePublicProducts();
   return (
     <ReferenceFactSections
-      facts={buildGeneratedTeaReferenceFacts(page)}
+      facts={facts}
       sources={GENERATED_TEA_REFERENCE_REGISTRY.sources}
       products={products.filter(product => namedTeaIdForLot(product.id) === page.id)}
       referencePage={page}
@@ -67,6 +69,8 @@ const NamedTeaPage: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const tea = findNamedTeaById(id);
   const history = GENERATED_TEA_REFERENCE_REGISTRY.pages.find(page => page.kind === 'named_tea' && page.id === id);
+  const facts = useMemo(() => (history ? buildGeneratedTeaReferenceFacts(history) : []), [history]);
+  const { line, story, rest } = useOpening(history?.id, facts);
 
   const structuredData = useMemo(() => {
     if (!tea) return null;
@@ -129,18 +133,14 @@ const NamedTeaPage: React.FC = () => {
           aka={tea.altNames.length > 0 ? `Also written ${tea.altNames.join(', ')}` : undefined}
           rungFor={tea.id}
           at={tea.id}
+          line={line}
+          story={story}
         />
       </div>
 
-      <div className="mt-8">
-        <Fact label="Type">{tea.type}</Fact>
-        <Fact label="Form">{tea.form}</Fact>
-        <Fact label="Country">{tea.country}</Fact>
-        <Fact label="Province">{tea.region}</Fact>
-        <Fact label="Collection">{tea.collection}</Fact>
-      </div>
+      <InBrief rows={[['Type', tea.type], ['Form', tea.form], ['Country', tea.country], ['Province', tea.region], ['Collection', tea.collection]]} />
 
-      {history ? <NamedTeaHistory page={history} /> : (
+      {history ? <NamedTeaHistory page={history} facts={rest} /> : (
         <section className={`${SPACE.section} ${GROUND} py-6`}>
           <SectionHead label="How it was named" />
           <Passage label="Naming tradition" text={tea.tradition} />
@@ -164,6 +164,7 @@ const NamedTeaPage: React.FC = () => {
 
       {!history && <Invitation subject={`Named tea: ${tea.name}`} />}
     </article>
+    <WisdomNext id={tea.id} />
     </WisdomPublicStateGate>
   );
 };

@@ -4,7 +4,7 @@ kg:
   id: teajia:curate-intake
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Curate import, analysis and arrivals

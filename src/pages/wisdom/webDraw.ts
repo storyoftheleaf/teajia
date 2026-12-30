@@ -75,7 +75,7 @@ export function drawSample(svg: SVGSVGElement, kind: TieKind) {
 
 // ─── The ties of one thing, by their names ─────────────────────────────────
 
-interface Group { cap: string; kind: TieKind; ids: string[]; more?: number }
+export interface Group { cap: string; kind: TieKind; ids: string[]; more?: number }
 
 const byLabel = (web: Web) => (a: string, b: string) => web.N.get(a)!.label.localeCompare(web.N.get(b)!.label);
 

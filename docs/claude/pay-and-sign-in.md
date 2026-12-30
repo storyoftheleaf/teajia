@@ -4,7 +4,7 @@ kg:
   id: teajia:pay-and-sign-in
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Pay privacy and customer sign-in

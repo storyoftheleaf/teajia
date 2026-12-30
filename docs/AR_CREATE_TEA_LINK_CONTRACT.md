@@ -4,7 +4,7 @@ kg:
   id: teajia:ar-create-link
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["ar-create:teajia-link"]
 ---

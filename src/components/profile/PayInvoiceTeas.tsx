@@ -27,7 +27,7 @@ const ListTasting = lazyPreload(() => import('../shop/ListTasting').then(m => ({
 
 /**
  * The teas on an invoice, at the top of its pay page, drawn as the shop draws
- * them (Adrian, 2026-11-27: "make her tea invoice look like Daniel's"): the
+ * them (Adrian, 2026-11-27): the
  * shop's own rows under type headings, with what was bought and its price where
  * the shop puts its weigh box. A tea opens in the shop's own tea page with the
  * shop's own order footer, to get more of it; a private tea the shop does not

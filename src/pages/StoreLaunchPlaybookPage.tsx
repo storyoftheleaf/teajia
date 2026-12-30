@@ -4,14 +4,13 @@ import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router-dom';
 import { StoreLaunchPlaybook } from '../components/storeLaunch/StoreLaunchPlaybook';
 import { useStepParam } from '../hooks/useStepParam';
-import { buildWhatsAppUrl } from '../lib/whatsapp';
+import { useTeajiaWhatsApp } from '../hooks/useTeajiaWhatsApp';
+import { contactPath, resolveContactChannels } from '../lib/contact';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import {
   ActionBand, BandDrawing, BandList, BandPhoto, BandRun, CoverBand, SplitBand, TeaSpaceRoot,
 } from '../components/teaSpace/TeaSpaceBands';
 import { ShelfDrawing } from '../components/teaSpace/drawings';
-
-const WHATSAPP_NUMBER = import.meta.env.VITE_WHATSAPP_NUMBER || '';
 
 /* Open a tea shop, one of the four ways inside "Your tea space" (Adrian,
    2026-12-02): a short explanation first, and the six-step setup form only
@@ -35,7 +34,9 @@ export const SHOP_STEPS = [
 
 const ASK_MESSAGE = "Hello, I'd like to open a tea shop on Teajia. I'm in: \nI'd like to sell: ";
 
-const OpenATeaShop: React.FC = () => (
+const OpenATeaShop: React.FC = () => {
+  const { whatsapp } = resolveContactChannels({ whatsappNumber: useTeajiaWhatsApp(), message: ASK_MESSAGE });
+  return (
   <TeaSpaceRoot>
     <CoverBand
       src="/start/practice-row-1.webp"
@@ -66,21 +67,23 @@ const OpenATeaShop: React.FC = () => (
       headingId="ask-about-a-shop"
     >
       <div className="flex flex-wrap items-center gap-4">
-        <a
-          href={buildWhatsAppUrl(WHATSAPP_NUMBER, ASK_MESSAGE)}
-          target="_blank"
-          rel="noreferrer"
-          className="btn-primary btn-primary-lg"
-        >
-          Ask about opening a shop
-        </a>
+        {whatsapp ? (
+          <a href={whatsapp.href} target="_blank" rel="noreferrer" className="btn-primary btn-primary-lg">
+            Ask about opening a shop
+          </a>
+        ) : (
+          <Link to={contactPath('opening a tea shop')} className="btn-primary btn-primary-lg">
+            Ask about opening a shop
+          </Link>
+        )}
         <Link to="?v=steps" className="tap-target inline-flex items-center text-ui-13 text-tea-text-sec hover:text-tea-text">
           Already agreed? Open the setup steps
         </Link>
       </div>
     </ActionBand>
   </TeaSpaceRoot>
-);
+  );
+};
 
 const StoreLaunchPlaybookPage: React.FC = () => {
   const [view] = useStepParam('v');

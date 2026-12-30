@@ -4,7 +4,7 @@ kg:
   id: teajia:homepage-search-text
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Teajia Homepage: Search Text, Link Preview and Homepage Shifts

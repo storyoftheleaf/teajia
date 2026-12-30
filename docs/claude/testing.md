@@ -4,7 +4,7 @@ kg:
   id: teajia:testing-rules
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Testing, CI and the local sandbox

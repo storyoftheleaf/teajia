@@ -4,7 +4,7 @@ kg:
   id: teajia:operational-notes
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Operational Notes & Tradeoffs

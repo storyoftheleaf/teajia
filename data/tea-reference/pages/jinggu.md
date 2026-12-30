@@ -10,7 +10,9 @@ visibility: public
 source_ids:
   - jinggu-white-aroma-2024
   - puerh-origin-isotopes-foods-2024
+  - sohu-li-guzhuang-2022
   - wikipedia-zh-jinggu-2026
+  - wikipedia-zh-xiaguan-tuocha-2026
 ---
 
 ## Where Jinggu is {#where-it-is}
@@ -28,6 +30,16 @@ A 2024 study set Jinggu white tea beside white teas from elsewhere in Yunnan and
 ## Kuzhushan and Xiaojinggu {#kuzhushan}
 
 Inside the county, the name heard most for old gardens is Kuzhushan, Bitter Bamboo Mountain, in the Xiaojinggu area. Its old tea trees were planted by people and stand among mixed woodland. Accounts of their height and age do not agree. A tea that names Kuzhushan claims a single mountain, which is a narrower claim than Jinggu alone.
+
+## The tea that stopped rolling away {#mooncake-story}
+
+Jinggu's leaf used to be pressed into balls. When a horse stumbled on a mountain path, the balls fell out and rolled down the cliff. That is how the Li family of Jinggu tell it.
+
+Li Wenxiang had followed the caravans since he was a boy, selling salt on the border and tea in Burma and Tibet. In 1900 he opened a workshop in Jinggu and steamed the leaf into a flat round, like a mooncake. Each one was wrapped in oiled paper, and a row of them was packed in straw. They were smaller than a brick or a big cake, so they were easier to buy.
+
+They sold well as far as Xiaguan. Two trading houses there copied them and pressed them into a bowl shape. That bowl became the tuo cha.
+
+In Xiaguan they tell it differently. There, the tuo cha was born in 1902, in a trading house called Yongchangxiang. [cite:sohu-li-guzhuang-2022] [cite:wikipedia-zh-xiaguan-tuocha-2026]
 
 ## A mark in the leaf {#soil-mark}
 

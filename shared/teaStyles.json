@@ -9,6 +9,15 @@
     "nativeName": "老乌龙"
   },
   {
+    "id": "alishan-zhulu",
+    "parent": "oolong",
+    "word": "Alishan Zhulu",
+    "names": [
+      "Alishan Zhulu"
+    ],
+    "nativeName": "阿里山珠露"
+  },
+  {
     "id": "anhua-dark",
     "parent": "dark",
     "word": "Anhua dark tea",
@@ -16,6 +25,15 @@
       "Anhua dark tea"
     ],
     "nativeName": "安化黑茶"
+  },
+  {
+    "id": "awa-bancha",
+    "parent": "dark",
+    "word": "Awa bancha",
+    "names": [
+      "Awa bancha"
+    ],
+    "nativeName": "阿波晩茶"
   },
   {
     "id": "bai-hao-yin-zhen",
@@ -36,6 +54,42 @@
     "nativeName": "白牡丹"
   },
   {
+    "id": "bai-ya-qi-lan",
+    "parent": "oolong",
+    "word": "Bai Ya Qi Lan",
+    "names": [
+      "Bai Ya Qi Lan"
+    ],
+    "nativeName": "白芽奇兰"
+  },
+  {
+    "id": "bailin-gongfu",
+    "parent": "red",
+    "word": "Bailin Gongfu",
+    "names": [
+      "Bailin Gongfu"
+    ],
+    "nativeName": "白琳工夫"
+  },
+  {
+    "id": "batabata-cha",
+    "parent": "dark",
+    "word": "Batabata cha",
+    "names": [
+      "Batabata cha"
+    ],
+    "nativeName": "バタバタ茶"
+  },
+  {
+    "id": "beigang-maojian",
+    "parent": "yellow",
+    "word": "Beigang Maojian",
+    "names": [
+      "Beigang Maojian"
+    ],
+    "nativeName": "北港毛尖"
+  },
+  {
     "id": "bi-luo-chun",
     "parent": "green",
     "word": "Bi Luo Chun",
@@ -43,6 +97,26 @@
       "Bi Luo Chun"
     ],
     "nativeName": "碧螺春"
+  },
+  {
+    "id": "chuanhong",
+    "parent": "red",
+    "word": "Chuanhong",
+    "names": [
+      "Sichuan red",
+      "Chuan Hong",
+      "chuanhong"
+    ],
+    "nativeName": "川红"
+  },
+  {
+    "id": "da-ye-qing",
+    "parent": "yellow",
+    "word": "Da Ye Qing",
+    "names": [
+      "Da Ye Qing"
+    ],
+    "nativeName": "廣東大葉青"
   },
   {
     "id": "dancong",
@@ -75,6 +149,15 @@
       "Dong Ding"
     ],
     "nativeName": "冻顶"
+  },
+  {
+    "id": "enshi-yulu",
+    "parent": "green",
+    "word": "Enshi Yulu",
+    "names": [
+      "Enshi Yulu"
+    ],
+    "nativeName": "恩施玉露"
   },
   {
     "id": "fujian-white",
@@ -115,6 +198,52 @@
     "nativeName": "人参乌龙"
   },
   {
+    "id": "goishi-cha",
+    "parent": "dark",
+    "word": "Goishi cha",
+    "names": [
+      "Goishi cha"
+    ],
+    "nativeName": "碁石茶"
+  },
+  {
+    "id": "gong-mei",
+    "parent": "white",
+    "word": "Gong Mei",
+    "names": [
+      "Gong Mei"
+    ],
+    "nativeName": "貢眉"
+  },
+  {
+    "id": "gui-fei",
+    "parent": "oolong",
+    "word": "Gui Fei",
+    "names": [
+      "Gui Fei"
+    ],
+    "nativeName": "貴妃茶"
+  },
+  {
+    "id": "guiping-xishan",
+    "parent": "green",
+    "word": "Guiping Xishan",
+    "names": [
+      "Guiping Xishan"
+    ],
+    "nativeName": "桂平西山茶"
+  },
+  {
+    "id": "gunpowder",
+    "parent": "green",
+    "word": "Gunpowder",
+    "names": [
+      "Gunpowder",
+      "gunpowder"
+    ],
+    "nativeName": "珠茶"
+  },
+  {
     "id": "gyokuro",
     "parent": "green",
     "word": "Gyokuro",
@@ -123,6 +252,15 @@
       "gyokuro"
     ],
     "nativeName": "玉露"
+  },
+  {
+    "id": "hei-brick",
+    "parent": "dark",
+    "word": "Hei brick",
+    "names": [
+      "Hei brick"
+    ],
+    "nativeName": "黑磚"
   },
   {
     "id": "hojicha",
@@ -135,6 +273,15 @@
     "nativeName": "ほうじ茶"
   },
   {
+    "id": "hong-shui",
+    "parent": "oolong",
+    "word": "Hong Shui",
+    "names": [
+      "Hong Shui"
+    ],
+    "nativeName": "紅水烏龍"
+  },
+  {
     "id": "huangshan-maofeng",
     "parent": "green",
     "word": "Huangshan Maofeng",
@@ -142,6 +289,15 @@
       "Huangshan Maofeng"
     ],
     "nativeName": "黄山毛峰"
+  },
+  {
+    "id": "huoshan-huangdacha",
+    "parent": "yellow",
+    "word": "Huoshan Huangdacha",
+    "names": [
+      "Huoshan Huangdacha"
+    ],
+    "nativeName": "霍山黃大茶"
   },
   {
     "id": "huoshan-huangya",
@@ -153,6 +309,15 @@
     "nativeName": "霍山黄芽"
   },
   {
+    "id": "ishizuchi-kurocha",
+    "parent": "dark",
+    "word": "Ishizuchi kurocha",
+    "names": [
+      "Ishizuchi kurocha"
+    ],
+    "nativeName": "石鎚黒茶"
+  },
+  {
     "id": "jin-jun-mei",
     "parent": "red",
     "word": "Jin Jun Mei",
@@ -160,6 +325,24 @@
       "Jin Jun Mei"
     ],
     "nativeName": "金骏眉"
+  },
+  {
+    "id": "jingyang-fu",
+    "parent": "dark",
+    "word": "Jingyang Fu tea",
+    "names": [
+      "Jingyang Fu tea"
+    ],
+    "nativeName": "泾阳茯茶"
+  },
+  {
+    "id": "jiu-qu-hong-mei",
+    "parent": "red",
+    "word": "Jiu Qu Hong Mei",
+    "names": [
+      "Jiu Qu Hong Mei"
+    ],
+    "nativeName": "九曲红梅"
   },
   {
     "id": "junshan-yinzhen",
@@ -182,6 +365,15 @@
     "nativeName": "祁门红茶"
   },
   {
+    "id": "korean-green-tea",
+    "parent": "green",
+    "word": "Korean green tea",
+    "names": [
+      "Korean green tea"
+    ],
+    "nativeName": "녹차"
+  },
+  {
     "id": "lapsang",
     "parent": "red",
     "word": "Lapsang",
@@ -191,6 +383,15 @@
       "lapsang"
     ],
     "nativeName": "正山小种"
+  },
+  {
+    "id": "lingyun-bai-hao",
+    "parent": "green",
+    "word": "Lingyun Bai Hao",
+    "names": [
+      "Lingyun Bai Hao"
+    ],
+    "nativeName": "凌云白毫"
   },
   {
     "id": "liu-an",
@@ -209,6 +410,15 @@
       "Liu Bao"
     ],
     "nativeName": "六堡茶"
+  },
+  {
+    "id": "longji-tea",
+    "parent": "green",
+    "word": "Longji tea",
+    "names": [
+      "Longji tea"
+    ],
+    "nativeName": "龙脊茶"
   },
   {
     "id": "longjing",
@@ -230,6 +440,15 @@
       "Melon Seed"
     ],
     "nativeName": "六安瓜片"
+  },
+  {
+    "id": "lushan-yunwu",
+    "parent": "green",
+    "word": "Lushan cloud tea",
+    "names": [
+      "Lushan cloud tea"
+    ],
+    "nativeName": "庐山云雾"
   },
   {
     "id": "matcha",
@@ -260,6 +479,61 @@
     "nativeName": "蒙顶黄芽"
   },
   {
+    "id": "mi-brick",
+    "parent": "red",
+    "word": "Mi brick",
+    "names": [
+      "Mi brick"
+    ],
+    "nativeName": "米磚"
+  },
+  {
+    "id": "mogan-huangya",
+    "parent": "yellow",
+    "word": "Mogan Huangya",
+    "names": [
+      "Mogan Huangya"
+    ],
+    "nativeName": "莫干黃芽"
+  },
+  {
+    "id": "moonlight-white",
+    "parent": "white",
+    "word": "Moonlight White",
+    "names": [
+      "Moonlight White"
+    ],
+    "nativeName": "月光白"
+  },
+  {
+    "id": "muzha-tie-guan-yin",
+    "parent": "oolong",
+    "word": "Muzha Tie Guan Yin",
+    "names": [
+      "Muzha Tie Guan Yin"
+    ],
+    "nativeName": "木柵鐵觀音"
+  },
+  {
+    "id": "nanshan-bai-mao",
+    "parent": "green",
+    "word": "Nanshan Bai Mao",
+    "names": [
+      "Nanshan Bai Mao"
+    ],
+    "nativeName": "南山白毛茶"
+  },
+  {
+    "id": "ninghong",
+    "parent": "red",
+    "word": "Ninghong",
+    "names": [
+      "Ninghong",
+      "ninghong"
+    ],
+    "nativeName": "宁红"
+  },
+  {
     "id": "oriental-beauty",
     "parent": "oolong",
     "word": "Oriental Beauty",
@@ -267,6 +541,15 @@
       "Oriental Beauty"
     ],
     "nativeName": "东方美人"
+  },
+  {
+    "id": "pingyang-huang-tang",
+    "parent": "yellow",
+    "word": "Pingyang Huang Tang",
+    "names": [
+      "Pingyang Huang Tang"
+    ],
+    "nativeName": "平陽黃湯"
   },
   {
     "id": "qing-zhuan",
@@ -278,6 +561,15 @@
     "nativeName": "青砖茶"
   },
   {
+    "id": "red-oolong",
+    "parent": "oolong",
+    "word": "Red oolong",
+    "names": [
+      "Red oolong"
+    ],
+    "nativeName": "紅烏龍"
+  },
+  {
     "id": "ruicaokui",
     "parent": "green",
     "word": "Ruicaokui",
@@ -286,6 +578,15 @@
       "ruicaokui"
     ],
     "nativeName": "瑞草魁"
+  },
+  {
+    "id": "se-zhong",
+    "parent": "oolong",
+    "word": "Se Zhong",
+    "names": [
+      "Se Zhong"
+    ],
+    "nativeName": "色种"
   },
   {
     "id": "sencha",
@@ -347,6 +648,15 @@
     "nativeName": "南路边茶"
   },
   {
+    "id": "sun-moon-lake-red",
+    "parent": "red",
+    "word": "Sun Moon Lake red",
+    "names": [
+      "Sun Moon Lake red"
+    ],
+    "nativeName": "日月潭紅茶"
+  },
+  {
     "id": "taiping-houkui",
     "parent": "green",
     "word": "Taiping Houkui",
@@ -368,6 +678,15 @@
     "nativeName": "台灣烏龍茶"
   },
   {
+    "id": "tanyang-gongfu",
+    "parent": "red",
+    "word": "Tanyang Gongfu",
+    "names": [
+      "Tanyang Gongfu"
+    ],
+    "nativeName": "坦洋工夫"
+  },
+  {
     "id": "tea-heads",
     "parent": "puer",
     "word": "Tea heads",
@@ -385,6 +704,15 @@
       "tieguanyin"
     ],
     "nativeName": "铁观音"
+  },
+  {
+    "id": "weishan-maojian",
+    "parent": "yellow",
+    "word": "Weishan Maojian",
+    "names": [
+      "Weishan Maojian"
+    ],
+    "nativeName": "溈山毛尖"
   },
   {
     "id": "wenshan-baozhong",
@@ -419,13 +747,76 @@
     "nativeName": "武夷岩茶"
   },
   {
+    "id": "yihong",
+    "parent": "red",
+    "word": "Yihong",
+    "names": [
+      "Yihong",
+      "yihong"
+    ],
+    "nativeName": "宜红"
+  },
+  {
+    "id": "yingde-red",
+    "parent": "red",
+    "word": "Yingde red",
+    "names": [
+      "Yingde red"
+    ],
+    "nativeName": "英德红茶"
+  },
+  {
+    "id": "yixing-red",
+    "parent": "red",
+    "word": "Yixing red",
+    "names": [
+      "Yixing red"
+    ],
+    "nativeName": "宜兴红茶"
+  },
+  {
+    "id": "yongchun-fo-shou",
+    "parent": "oolong",
+    "word": "Yongchun Fo Shou",
+    "names": [
+      "Yongchun Fo Shou"
+    ],
+    "nativeName": "永春佛手"
+  },
+  {
+    "id": "yuan-an-luyuan",
+    "parent": "yellow",
+    "word": "Luyuan Maojian",
+    "names": [
+      "Luyuan Maojian"
+    ],
+    "nativeName": "遠安鹿苑"
+  },
+  {
     "id": "yunnan-white",
     "parent": "white",
     "word": "Yunnan white",
     "names": [
-      "Yunnan white",
-      "Moonlight White"
+      "Yunnan white"
     ],
     "nativeName": "云南白茶"
+  },
+  {
+    "id": "zhangping-shui-xian",
+    "parent": "oolong",
+    "word": "Zhangping Shui Xian",
+    "names": [
+      "Zhangping Shui Xian"
+    ],
+    "nativeName": "漳平水仙"
+  },
+  {
+    "id": "zhenghe-gongfu",
+    "parent": "red",
+    "word": "Zhenghe Gongfu",
+    "names": [
+      "Zhenghe Gongfu"
+    ],
+    "nativeName": "政和工夫"
   }
 ]

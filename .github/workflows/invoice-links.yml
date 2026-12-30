@@ -6,10 +6,6 @@ on:
   schedule:
     - cron: '17 23 * * *'
   workflow_dispatch:
-    inputs:
-      links:
-        description: 'More codes after /i/, comma separated'
-        required: false
 
 permissions:
   contents: read
@@ -25,4 +21,4 @@ jobs:
           node-version: 22
       - run: node scripts/smoke-invoice-links.mjs
         env:
-          SMOKE_INVOICE_LINKS: ${{ inputs.links }}
+          SMOKE_INVOICE_LINKS: ${{ secrets.SMOKE_INVOICE_LINKS }}

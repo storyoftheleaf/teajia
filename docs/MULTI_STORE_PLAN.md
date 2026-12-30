@@ -4,7 +4,7 @@ kg:
   id: teajia:multi-store
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:pillar", "teajia:architecture"]
 ---

@@ -4,7 +4,7 @@ kg:
   id: teajia:wisdom-style
   type: document
   status: active
-  audience: private
+  audience: public
   relations:
     depends_on: ["teajia:tea-ladders"]
 ---
@@ -37,6 +37,10 @@ Write it the way a knowledgeable tea person talks to someone who cares about tea
 
 *Adrian's notes:* "This is a simple." Then: "Just because you're making it easier to understand, you don't have to dumb it down."
 
+Say a name as it is, too (Adrian, 2026-12-29). 鸭屎香 is duck shit aroma, the name tea people use, never "duck dung". A blunt or rude name is translated bluntly, and nothing about a tea is toned down.
+
+*Adrian's note:* "It's called duck shit, not duck dung. Anyone would know that, please make sure you're not toning things down. We need the normal information."
+
 ### 4. Brewing is gongfu, and it is good advice (Adrian, 2026-11-29)
 
 A style's brewing section teaches a small gaiwan or clay pot and many short infusions, and nothing else: no larger pot, mug, Western, cold-brew or simmering method. It gives what a person needs for a good session: leaf per 100 ml, water temperature, the rinse, the first steep and how it lengthens, about how many infusions, one fix when a cup goes wrong, and, where the style ages, how aged leaf is brewed differently and why. Every number is one at least three independent sources agree on, read in full; the sources for the current sections are listed in the project's `gongfu-brewing/research/_sources-read.md`.
@@ -48,6 +52,18 @@ A style's brewing section teaches a small gaiwan or clay pot and many short infu
 The hierarchy is family (white, red, pu’er…), then type or style within it (Yunnan white, Sheng), then the tea itself (Ya Bao, Gong Ting, Y562). A tea takes a family's words, its story, what people notice in it, only when it truly belongs to that family. The record's type is a shop shelf someone chose, and a place never names a style. So every page for a word in a tea's name (a grade, a picking word, a named tea) says in its front matter where a tea it names sits, from the research: `class: <family or type id>` when it belongs there, `class: any` for a word used across types (Gushu, Pre-Qingming), `class: own` for a tea of its own under no family (Ya Bao). The build refuses such a page without it. A tea of its own gets its own "What people often notice" section, researched like any other, and no family's. When the name puts a tea in one family and the record in another, nothing is written until the research says which is right. The code is `src/wisdom/reference/teaPlacement.ts`.
 
 *Adrian's note:* "Yabao is not silver needle... That is absolutely not a white tea, in fact, sometimes it may not even be caffeinated or from camellia sinensis. So every tea you have to understand and study and research before we write this."
+
+### 6. Tell the story behind the name, not the label (Adrian, 2026-12-29)
+
+When a tea or its plant is named for someone or something, the story is who or what that is, told in full. "Named for the old immortal, for the great age of the tree" is a label. The story is who the old immortal is, what he looks like, what he once did for a boy who was going to die at nineteen. Every plant gets this, not only the ones named for a person:
+
+- **A person, a god, a legend or an event:** tell their story. What happened, to whom, and how it ended.
+- **A flower, a scent, a leaf or a thing:** find what people in China have told, done or believed about it. A gardenia, an orchid, a saw and a toad each have a story older than the tea.
+- **A place, or a tree found by chance:** tell what happened there and who was in it.
+
+Four things keep it honest. A legend is told as a legend. When nobody recorded which immortal, flower or event the growers had in mind, one sentence says so. A story that belongs to the name is never told as if it happened to the tree. And the tea comes back in at the end, in a sentence, so the story is about something in the cup. If nothing interesting is found, the entry stays short; it is never padded.
+
+*Adrian's notes, on Lao Xian Weng:* "What's interesting is who this old immortal is. The interesting thing is not the tree, but the story behind it." Then: "all of the trees should focus on what is actually interesting around it", and to keep it for the other varietals as we go through them.
 
 ## Before and after
 

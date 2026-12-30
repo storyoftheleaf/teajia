@@ -4,7 +4,7 @@ kg:
   id: teajia:agent-tools
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Voice and agent control (MCP)
@@ -62,7 +62,7 @@ A held write scope implicitly grants its read scope, so pre-`sales:read` tokens 
 
 ### One request, one invoice: `make_invoice`
 
-Adrian, 2026-11-29: the invoice he made for Max by hand (TJB-00008) should be one sentence to any agent connected to the shop (Grok, Duet, Hermes, Claude). `make_invoice` takes the customer and the lines as the seller said them (`tea` as a name or code, `grams` or `pieces`, an optional `unit_price_usd`, `from_stock: false` for something that left from outside counted stock, `name` for a piece in no record at all) and:
+Adrian, 2026-11-29: an invoice he had made by hand should be one sentence to any agent connected to the shop (Grok, Duet, Hermes, Claude). `make_invoice` takes the customer and the lines as the seller said them (`tea` as a name or code, `grams` or `pieces`, an optional `unit_price_usd`, `from_stock: false` for something that left from outside counted stock, `name` for a piece in no record at all) and:
 
 1. finds each tea in the shop (`search_tea`), else in Curate (`curate_find`), else asks;
 2. prices it by the shop rule unless a price is given: the shelf price (`shelfPricesFor`), else the Curate quote fed through the same `addPricingFields` (leaf x3, freight at cost, today's rate, rounded up to the cent);

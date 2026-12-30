@@ -12,12 +12,28 @@ source_ids:
   - global-tea-hut-2017-11-p19
   - global-tea-hut-2017-11-p23
   - global-tea-hut-2018-12-p43
+  - jianshu-88-green
   - menghai-factory-zhwiki
+  - netease-88-green-2024
 ---
 
 ## From Fohai to Menghai {#maker-history}
 
 The factory was founded in 1940 as the Fohai experimental tea factory, with Fan Hejun as its director. [cite:menghai-factory-zhwiki] War stopped production in 1942. [cite:global-tea-hut-2018-12-p43] It came back to work in the early 1950s under the state tea company, and when Fohai County was renamed Menghai the factory took the new name too. [cite:menghai-factory-zhwiki] Through the 1970s and 1980s it was one of the three main state makers of pu'er, with Xiaguan and Kunming. [cite:global-tea-hut-2014-09-p29]
+
+## The 88 Green, the cake that proved dry storage {#green-88-story}
+
+The 88 Green is a raw cake of recipe 7542 from the Menghai factory, with stout leaf in the middle and young buds on the face. After thirty years it pours a clear, deep red, thick and sweet, with a scent of plum.
+
+The 88 is not the year it was made. The cakes were pressed between about 1989 and 1991. Hong Kong wanted ripe tea, so these sat in the factory's store.
+
+In the early 1990s a salesman named Chen Qiang took samples to Chen Guoyi, who had opened a small tea shop in Hong Kong in 1988. Chen Guoyi liked how the sweetness came back after each sip, and bought the lot: 350 cases for 315,000 Hong Kong dollars. Shared across every cake on the contract, that is about eleven dollars each.
+
+He named it 88 because in Cantonese eight sounds like getting rich, and 1988 was the year his shop opened.
+
+It never went into one of Hong Kong's damp stores. One account says it stayed in Yunnan because space in Hong Kong cost too much, another that he had to rent storage for it. Either way it aged dry, slowly and clean, and it became the cake people point to when they argue for dry storage.
+
+In early 2003 a cake cost 250 yuan. By 2007 it was 12,000. [cite:netease-88-green-2024] [cite:jianshu-88-green]
 
 ## Ripe pu'er at Menghai {#ripe-pu-er}
 

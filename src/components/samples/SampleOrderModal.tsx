@@ -6,6 +6,7 @@ import { X, ShoppingCart, MessageCircle } from 'lucide-react';
 import { buildOrderMessage, buildWhatsAppUrl } from '../../lib/whatsapp';
 import { api } from '../../lib/api';
 import { PhoneNumberInput } from '../shared/PhoneNumberInput';
+import { useTeajiaWhatsApp } from '../../hooks/useTeajiaWhatsApp';
 import {
   DEFAULT_STORE_SLUG,
   createHumanOrderRef,
@@ -43,6 +44,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
   teaType,
   productId,
 }) => {
+  const teajiaWhatsApp = useTeajiaWhatsApp();
   const [quantity, setQuantity] = useState('50g');
   const [customQty, setCustomQty] = useState('');
   const [isCustom, setIsCustom] = useState(false);
@@ -181,8 +183,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
     setTrackingToken(token);
 
     setRefNumber(ref);
-    const phone = import.meta.env.VITE_WHATSAPP_NUMBER || '';
-    if (!navigateDeliveryPlaceholder(popup, buildWhatsAppUrl(phone, buildMessage(ref)))) {
+    if (!navigateDeliveryPlaceholder(popup, buildWhatsAppUrl(teajiaWhatsApp, buildMessage(ref)))) {
       setError('Your request was saved, but WhatsApp could not be opened. Use Resend message below.');
     }
     setSubmitting(false);
@@ -190,8 +191,7 @@ export const SampleOrderModal: React.FC<SampleOrderModalProps> = ({
   };
 
   const handleWhatsAppResend = () => {
-    const phone = import.meta.env.VITE_WHATSAPP_NUMBER || '';
-    window.open(buildWhatsAppUrl(phone, buildMessage(refNumber)), '_blank');
+    window.open(buildWhatsAppUrl(teajiaWhatsApp, buildMessage(refNumber)), '_blank');
   };
 
   const canSubmit = name.trim() && whatsapp.trim() && resolvedQty;

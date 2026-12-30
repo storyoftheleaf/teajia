@@ -1,7 +1,7 @@
 /**
  * make_invoice: one plain request in, a working pay link out.
  *
- * Making Max's invoice by hand (TJB-00008, 2026-11-29) took eleven tool calls
+ * Making one invoice by hand (2026-11-29) took eleven tool calls
  * across five areas: find the tea in Curate because it was still on a
  * shipment, read its quote and work the price out (leaf x3, freight at cost,
  * at today's rate), accept the arrival, set the new product live but private,
@@ -508,7 +508,7 @@ export const invoiceRequestTools: ToolModule = {
   area: 'invoice-request',
   defs: [{
     name: 'make_invoice', scope: 'sales:write',
-    description: 'Make a whole invoice from one plain request and return its pay link: "Max took 100 g of the Shuixian that is coming in, the 1993 box (not from stock), 6 cups at $12 and a $200 teapot". Give the customer and the lines as the seller said them. The tool finds each tea in the shop or in Curate (also teas still on a shipment), prices it by the shop rule (shelf price, else the Curate quote: leaf x3, freight added at cost, today\'s rate) unless a price is given, adds the customer if new, accepts an incoming arrival when stock is needed, and takes sold stock out unless from_stock is false. First call returns either questions (nothing written; answer them and call again) or a preview of the whole plan and a confirmation token. Read the preview to the seller and confirm only after they agree. Works for the signed-in seller\'s own shop and pay details. To correct an invoice already made, change it in place (change_invoice_line); never make a second one.',
+    description: 'Make a whole invoice from one plain request and return its pay link: "Mei took 50 g of the Rou Gui that is coming in, one old box (not from stock), 2 cups at $10 and a $90 teapot". Give the customer and the lines as the seller said them. The tool finds each tea in the shop or in Curate (also teas still on a shipment), prices it by the shop rule (shelf price, else the Curate quote: leaf x3, freight added at cost, today\'s rate) unless a price is given, adds the customer if new, accepts an incoming arrival when stock is needed, and takes sold stock out unless from_stock is false. First call returns either questions (nothing written; answer them and call again) or a preview of the whole plan and a confirmation token. Read the preview to the seller and confirm only after they agree. Works for the signed-in seller\'s own shop and pay details. To correct an invoice already made, change it in place (change_invoice_line); never make a second one.',
     inputSchema: {
       type: 'object',
       properties: {

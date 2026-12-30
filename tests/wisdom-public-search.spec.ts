@@ -112,6 +112,9 @@ for (const path of ['/wisdom', '/wisdom/cultivars']) {
     await page.goto(path);
     const search = page.locator('main input[type="search"]').first();
     await expect(search).toBeVisible();
+    // Opening the front page's search is a step, so Back closes it. Typing is not.
+    if (path === '/wisdom') await search.click();
+    if (path === '/wisdom') await expect(page).toHaveURL(/[?&]q=/);
     const history = await page.evaluate(() => window.history.length);
     const alphabetical = page.getByRole('button', { name: 'A to Z' });
     if (path.endsWith('cultivars')) await alphabetical.click();
@@ -141,7 +144,8 @@ for (const path of ['/wisdom', '/wisdom/cultivars']) {
 test('search withholds unverified matches and honors hidden entries when access recovers', async ({ page }) => {
   let ready = false;
   await page.route('**/api/public/wisdom/states', route => ready
-    ? route.fulfill({ json: { states: [{ node_type: 'cultivar', node_id: 'rou-gui', public_state: 'hidden', is_public: false }] } })
+    // Rou Gui Xiang, the Dancong, answers to the same words, so both are hidden.
+    ? route.fulfill({ json: { states: ['rou-gui', 'rou-gui-xiang'].map(node_id => ({ node_type: 'cultivar', node_id, public_state: 'hidden', is_public: false })) } })
     : route.fulfill({ status: 503, json: { error: 'Unavailable' } }));
   await page.goto('/wisdom?q=Rou%20Gui');
   const retry = page.getByRole('button', { name: 'Try again' });
@@ -149,8 +153,10 @@ test('search withholds unverified matches and honors hidden entries when access 
   await expect(page.locator(`a[href="${plant}"]`)).toHaveCount(0);
   ready = true;
   await retry.click();
-  await expect(page.getByText(/No entry matches/)).toBeVisible();
-  await expect(page.locator(`a[href="${plant}"]`)).toHaveCount(0);
+  // Other pages may still speak of the tea; its own page and its story are gone.
+  await expect(retry).toHaveCount(0);
+  await expect(page.locator('main a[href^="/wisdom/"]').first()).toBeVisible();
+  await expect(page.locator(`a[href="${plant}"], a[href$="name=rou-gui"]`)).toHaveCount(0);
 });
 
 test('an active tea cannot uncover a hidden region, and inherited entries honor the public flag', async ({ page }) => {
@@ -168,4 +174,21 @@ test('an active tea cannot uncover a hidden region, and inherited entries honor 
     await expect(page.getByRole('main')).toHaveCount(1);
     await expect(page.getByRole('heading', { name: /Yunnan|Rou Gui/i })).toHaveCount(0);
   }
+});
+
+test('the front page answers the way people talk, and Back closes the search', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/wisdom');
+  await expect(page.getByRole('link', { name: 'Read the legend of Da Hong Pao' })).toHaveAttribute('href', '/wisdom/type/yancha?name=da-hong-pao');
+  const search = page.getByRole('searchbox');
+  await search.click();
+  await page.getByRole('link', { name: /^smoky/ }).click();
+  await expect(search).toHaveValue('smoky');
+  const first = page.locator('.wisdom-found').first();
+  await expect(first).toContainText('Lapsang Souchong');
+  await expect(first.locator('mark')).toHaveText('smoked');
+  await page.goBack();
+  await page.goBack();
+  await expect(page).toHaveURL(/\/wisdom$/);
+  await expect(page.getByRole('link', { name: 'Read the legend of Da Hong Pao' })).toBeVisible();
 });

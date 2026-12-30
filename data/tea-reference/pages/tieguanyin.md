@@ -10,6 +10,8 @@ made_in:
 leaf: oolong-rolled
 visibility: public
 source_ids:
+  - chenxiang-tieguanyin-2026
+  - sohu-old-tie-guan-yin-2023
 ---
 
 ## What Tieguanyin is {#definition}
@@ -39,6 +41,16 @@ Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with 
 ## How Tieguanyin began {#history}
 
 Two stories are told of how Tieguanyin began, both set in Xiping and both folk accounts, not records. In one, a farmer named Wei dreams of Guanyin, is led to a tea plant and grows it, in the Yongzheng reign of the 1720s and 1730s. In the other, a scholar named Wang finds a tea plant and presents its tea to the Qianlong emperor, who names it. Anxi sources date the making of oolong in Anxi to about 1725 to 1735.
+
+## The jar in the corner {#old-jar}
+
+Before Tie Guan Yin was green and flowery, it was roasted dark, and Anxi families kept some of it. They dried it slowly over a low fire and put it away in a clay jar. It was medicine for a cold or a bad stomach.
+
+They tell a story about it. An old gentleman named Lin Fulong had a belly so swollen that he couldn’t eat, and no doctor could help. One night an immortal spoke to him in a dream. In the morning the family turned the old house upside down, and in a corner of a room they found some tea gone black with age. They boiled it, he drank it, and he was well. [cite:sohu-old-tie-guan-yin-2023]
+
+People now call it lao tie, old iron. A study in 2026 compared teas labelled from 5 years old to 40. The flowers and fruit go first, and wood and medicine come up in their place. By thirty or forty there is much less scent in the leaf altogether, and what is left is mostly the old part. [cite:chenxiang-tieguanyin-2026]
+
+Leaf roasted hard and fast to pass for old tastes burnt, and when it is wet it stays black and stiff. [cite:sohu-old-tie-guan-yin-2023]
 
 ## Keeping and ageing Tieguanyin {#ageing}
 

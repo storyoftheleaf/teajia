@@ -1,13 +1,14 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation } from 'react-router-dom';
+import { WisdomNext } from './WisdomNext';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import {
   AXIS_INDENT,
   FACT,
-  Fact,
   HoldingNotFound,
   HoldingRow,
+  InBrief,
   IndexList,
   MEASURE,
   PREVIEW_PAGE,
@@ -18,15 +19,18 @@ import {
   SectionHead,
   WisdomSubNav,
 } from './wisdomShared';
-import ReferenceFactSections from './ReferenceFactSections';
+import ReferenceFactSections, { useOpening } from './ReferenceFactSections';
 import WisdomCitedIn from './WisdomCitedIn';
 import { previewPlaceLevel } from './previewOriginMetadata';
 import { mapSearchLink } from './mapLinks';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 
+const NO_FACTS: never[] = [];
+
 const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = ({ id, fallback }) => {
   const { catalogue, products, isLoading, isError } = useTeaReferenceCatalogue();
   const origin = catalogue?.origins.find(entry => entry.id === id);
+  const { line, story, rest } = useOpening(origin?.id, origin?.facts ?? NO_FACTS);
   const { state } = useLocation();
   const source = state?.fromProduct;
   const returnToProduct = origin && source?.originId === origin.id && origin.productIds.includes(source.id)
@@ -70,6 +74,7 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
   }
 
   return (
+    <>
     <article className={PREVIEW_PAGE}>
       <Helmet><title>{origin ? `${origin.name} · Origins · Teajia` : 'Growing place · Teajia'}</title></Helmet>
       <WisdomSubNav active="regions" />
@@ -79,7 +84,7 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
         </Link>
       )}
       <div className="mt-7">
-        <PageHead kind="Growing place" title={origin?.name ?? 'Growing place'} at={origin?.id} />
+        <PageHead kind="Growing place" title={origin?.name ?? 'Growing place'} at={origin?.id} line={line} story={story} />
       </div>
 
       {isLoading && !catalogue && (
@@ -94,77 +99,70 @@ const PreviewOriginPage: React.FC<{ id: string; fallback?: React.ReactNode }> = 
 
       {origin && (
         <>
-          <div className="mt-8">
-            <Fact label="Level">{previewPlaceLevel(origin.level).singular}</Fact>
-            {origin.parentId && ancestors.length > 0 && (
-              <Fact label="Origin path">
-                {ancestors.map((ancestor, index) => (
-                  <React.Fragment key={ancestor.id}>
-                    {index > 0 && <span aria-hidden="true"> › </span>}
-                    <Link to={`/wisdom/region/${ancestor.id}`} className={`${QUIET_LINK} tap-target`}>
-                      {ancestor.name}
-                    </Link>
-                  </React.Fragment>
-                ))}
-              </Fact>
-            )}
-            {map && (
-              <p className={`${FACT} ${AXIS_INDENT} mt-1.5`}>
-                <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>
-                  {map.label}
-                </a>
-              </p>
-            )}
-          </div>
+          <InBrief rows={[
+            ['Level', previewPlaceLevel(origin.level).singular],
+            ['Origin path', origin.parentId && ancestors.length > 0 && ancestors.map((ancestor, index) => (
+              <React.Fragment key={ancestor.id}>
+                {index > 0 && <span aria-hidden="true"> › </span>}
+                <Link to={`/wisdom/region/${ancestor.id}`} className={`${QUIET_LINK} tap-target`}>
+                  {ancestor.name}
+                </Link>
+              </React.Fragment>
+            ))],
+            ['On the map', map && <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{map.label}</a>],
+          ]} />
 
-          {children.length > 0 && (
-            <div className={SPACE.section}>
-              <SectionHead label="Places within this origin" count={children.length} />
-              <IndexList>
-                {children.map(child => (
-                  <HoldingRow
-                    key={child.id}
-                    to={`/wisdom/region/${child.id}`}
-                    name={child.name}
-                    cells={[previewPlaceLevel(child.level).singular]}
-                  />
-                ))}
-              </IndexList>
-            </div>
-          )}
-
-          {representedTypes.length > 0 && (
-            <section className={SPACE.section} aria-labelledby="origin-types-heading">
-              <SectionHead
-                id="origin-types-heading"
-                label="Tea types represented by available teas"
-                count={representedTypes.length}
-              />
-              <IndexList>
-                {representedTypes.map(type => (
-                  <HoldingRow
-                    key={type.id}
-                    to={`/wisdom/type/${type.id}`}
-                    name={type.name}
-                  />
-                ))}
-              </IndexList>
-            </section>
-          )}
-
-          <WisdomCitedIn pageId={origin.id} />
           <ReferenceFactSections
-            facts={origin.facts}
+            facts={rest}
             sources={catalogue?.sources ?? []}
             products={products.filter(product => origin.productIds.includes(product.id))}
             reportIdentity={`Origin: ${origin.name}`}
             referencePage={catalogue?.pages.find(page => (
               (page.kind === 'major_region' || page.kind === 'tea_area') && page.id === origin.id
             ))}
-          />
+          >
+            {children.length > 0 && (
+              <div className={SPACE.section}>
+                <SectionHead label="Places within this origin" count={children.length} />
+                <IndexList>
+                  {children.map(child => (
+                    <HoldingRow
+                      key={child.id}
+                      to={`/wisdom/region/${child.id}`}
+                      name={child.name}
+                      cells={[previewPlaceLevel(child.level).singular]}
+                    />
+                  ))}
+                </IndexList>
+              </div>
+            )}
+
+            {representedTypes.length > 0 && (
+              <section className={SPACE.section} aria-labelledby="origin-types-heading">
+                <SectionHead
+                  id="origin-types-heading"
+                  label="Tea types represented by available teas"
+                  count={representedTypes.length}
+                />
+                <IndexList>
+                  {representedTypes.map(type => (
+                    <HoldingRow
+                      key={type.id}
+                      to={`/wisdom/type/${type.id}`}
+                      name={type.name}
+                    />
+                  ))}
+                </IndexList>
+              </section>
+            )}
+
+            <WisdomCitedIn pageId={origin.id} />
+          </ReferenceFactSections>
         </>
       )}
     </article>
+    {origin && <WisdomNext id={origin.id} />}
+    </>
   );
 };
 

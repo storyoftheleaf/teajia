@@ -4,7 +4,7 @@ kg:
   id: teajia:tea-discovery
   type: document
   status: active
-  audience: private
+  audience: public
 ---
 
 # Tea Discovery — onboarding profile & integration schema

@@ -18,6 +18,8 @@ source_ids:
 
 Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.
 
+The name is green wind, or fresh breeze.
+
 ## An Assam grandparent {#parentage-why}
 
 Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another. [cite:japan-volatiles-2026] [cite:japan-ssr-parentage-2021] [cite:seimei-genome-2024]
