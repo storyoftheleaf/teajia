@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "aged-new-white-mice-2026",
+    "publisher": "Current Research in Food Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Comparative effects of aged and newly produced white tea on glucose and lipid metabolism and the gut microbiota in mice",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13694942/"
+  },
+  {
     "sourceId": "an-2022-ovate",
     "publisher": "Frontiers in Plant Science",
     "publisherRoleLabel": "Original research",
@@ -66,6 +75,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13453879/"
+  },
+  {
+    "sourceId": "awa-bancha-bacteria-2021",
+    "publisher": "Microbes and Environments",
+    "publisherRoleLabel": "Original research",
+    "title": "Diversity of Lactic Acid Bacteria Involved in the Fermentation of Awa-bancha",
+    "author": "Nishioka H and others",
+    "publishedDate": "2021",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8674441/"
   },
   {
     "sourceId": "baimudan-origin-2024",
@@ -743,6 +761,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/30319839"
   },
   {
+    "sourceId": "fujian-daily-zhangping-2021",
+    "publisher": "Fujian Daily",
+    "publisherRoleLabel": "History feature",
+    "title": "A small tea with a large future: Zhangping Shui Xian",
+    "author": "",
+    "publishedDate": "2021-03-12",
+    "url": "https://www.fjdaily.com/app/content/2021-03/12/content_963234.html"
+  },
+  {
     "sourceId": "fujian-white-cultivars-2026",
     "publisher": "Foods (PMC)",
     "publisherRoleLabel": "Original research",
@@ -875,33 +902,6 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "title": "Tea of the Month: Spring 2014 Tsui Yu Oolong, Ming Jian, Taiwan",
     "author": "",
     "publishedDate": "2014-08",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-08-p7",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Taiwan Tea Varietals",
-    "author": "Wu De",
-    "publishedDate": "2014-08",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-09-p11",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "Tea-growing Regions of Yunnan",
-    "author": "Wu De",
-    "publishedDate": "2014-09",
-    "url": "https://globalteahut.org"
-  },
-  {
-    "sourceId": "global-tea-hut-2014-09-p15",
-    "publisher": "Global Tea Hut",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The Production and Processing of Puerh Tea",
-    "author": "Wu De",
-    "publishedDate": "2014-09",
     "url": "https://globalteahut.org"
   }
 ];

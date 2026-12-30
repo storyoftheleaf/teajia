@@ -14,7 +14,7 @@ const KINDS_OF_TEA: ReadonlySet<string> = new Set([
   // seven-son cake) does not say what the tea is, so it is a mark.
   'bamboo-tube', 'basket-tea', 'fu-brick', 'hua-juan', 'kang-brick',
   // Named for its years
-  'aged-liu-bao',
+  'aged-liu-bao', 'aged-white-tea',
   // Named for the part of the plant it is made of
   'huang-pian', 'old-tea-stems', 'ya-bao',
 ]);

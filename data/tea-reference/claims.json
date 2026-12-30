@@ -62642,6 +62642,1422 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:definition",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "老白茶",
+          "pinyin": "lǎo báichá",
+          "gloss": "old white tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Aged white tea, lao bai cha, is white tea that has been kept for years. Many drinkers start using the name at five or six. The silver down on the buds dulls to grey, and the leaves turn different colours at different speeds, so green, yellow, brown and black can all lie in one handful.\n\nThe cup goes from pale to amber and then red, and the taste from fresh and flowery to dates, honey and herbs. A lot of it is Shou Mei, the big, late, leafy pick.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-BA1BFD400FE11E8E8618D7F1",
+            "EVIDENCE-2A804E8DD7C9F8AA252A81EF"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:tea-house-story",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "寿眉",
+          "pinyin": "shòuméi",
+          "gloss": "Shou Mei, long life eyebrow"
+        },
+        {
+          "original": "饮茶",
+          "pinyin": "yǐnchá",
+          "gloss": "yum cha, tea with small dishes"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "There used to be a joke about how to make Shou Mei. Sweep up the leaves in the front yard, let them dry in the sun, and it’s done.\n\nIt was the cheapest white tea there was. The tea houses of Hong Kong and Macau bought it in bulk and poured it with the dumplings. It could be brewed again and again, and people said it cooled you down in the heat. When Macau put its tea house morning on a postage stamp in 2000, the tea on the stamp was Shou Mei.\n\nWith that much coming in, some of it got left at the back for years, and nobody meant anything by it.\n\nThen people learned to pay for old pu’er, and buyers began to wonder what else might have got better while no one was looking. Most white tea had been sent abroad, so there was hardly any old stock in China. The price went up several times over.\n\nA collector who tells this story used to buy Shou Mei as an everyday summer tea. When the fakes came in, the collector stopped. There are still some yellow boxes from the 1990s, and they get opened slowly.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-8968394C7A7A180B8097F712",
+            "EVIDENCE-24E596356C3036D9C7C78443",
+            "EVIDENCE-3FE6C138255180D0E449C1C4",
+            "EVIDENCE-16C9FBD47EEFBB5DF60AD67A",
+            "EVIDENCE-AAF4EC7EB4E49785DAA1D255"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "There used to be a joke about how to make Shou Mei. Sweep up the leaves in the front yard, let them dry in the sun, and it’s done.\n\nIt was the cheapest white tea there was. The tea houses of Hong Kong and Macau bought it in bulk and poured it with the dim sum. It could be brewed again and again, and people said it cooled you down in the heat. When Macau put its tea drinking on four postage stamps in 2000, the one for the tea house had Shou Mei on it.\n\nWith that much coming in, some of it got left at the back for years, and nobody meant anything by it.\n\nThen people learned to pay for old pu’er, and buyers began to wonder what else might have got better while no one was looking. Most white tea had been sent abroad, so there was hardly any old stock in China. The price went up several times over.\n\nA collector who tells this story used to buy Shou Mei as an everyday summer tea. When the fakes came in, the collector stopped. What is left, some of it in yellow boxes from about the 1990s, gets drunk slowly.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-8968394C7A7A180B8097F712",
+            "EVIDENCE-24E596356C3036D9C7C78443",
+            "EVIDENCE-3FE6C138255180D0E449C1C4",
+            "EVIDENCE-16C9FBD47EEFBB5DF60AD67A",
+            "EVIDENCE-AAF4EC7EB4E49785DAA1D255"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:road-pavilions",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "白茶婆",
+          "pinyin": "báichá pó",
+          "gloss": "white tea granny"
+        },
+        {
+          "original": "奉茶亭",
+          "pinyin": "fèng chá tíng",
+          "gloss": "pavilion where tea is offered"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in a handful of granny and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-032318D1E76636AFDA8E1B62"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in some of the granny tea and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-032318D1E76636AFDA8E1B62"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:saying",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "一年茶，三年药，七年宝",
+          "pinyin": "yī nián chá, sān nián yào, qī nián bǎo",
+          "gloss": "one year tea, three years medicine, seven years treasure"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 3,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One year a tea, three years a medicine, seven years a treasure. Everyone who sells white tea knows the line, and nobody seems to know who said it first.\n\nFujian did use white tea as medicine long before the line was on every box. A twentieth century record of Taimu Mountain calls the local tea cooling, compares it to rhinoceros horn, and names it the great cure for measles. That was belief, and nobody had tested it.\n\nWhen people did test old against young, neither won outright. In 2019 a laboratory compared white tea kept for one, three and five years, and the older the tea, the weaker it was as an antioxidant. In 2026 mice on a fatty diet were given either new white tea or ten year old white tea for four weeks. The new tea did more to keep their weight down. The old tea did more for the liver and the cholesterol. We found no trial that asked the question with people.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-38F6551924A54B142DC69DCE",
+            "EVIDENCE-0F1EA403AEEA47A4D4F9F0F9",
+            "EVIDENCE-7595D33BC14CB8E372F8DC79"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One year a tea, three years a medicine, seven years a treasure. Everyone who sells white tea knows the line, and nobody seems to know who said it first.\n\nFujian did use white tea as medicine long before the line was on every box. A twentieth century record of Taimu Mountain calls the mountain’s downy bud tea cooling, compares it to rhinoceros horn, and names it the great cure for measles. That was belief, and it was said of the tea at any age.\n\nWhen laboratories did test old against young, the answers were mixed. In 2019 a laboratory compared white tea kept for one, three and five years, and the older the tea, the weaker it was as an antioxidant. In 2026 mice on a fatty diet were given either new white tea or ten year old white tea for four weeks. The new tea did more to keep their weight down. The old tea did more for the liver and the cholesterol. We found no trial that asked the question with people.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-38F6551924A54B142DC69DCE",
+            "EVIDENCE-0F1EA403AEEA47A4D4F9F0F9",
+            "EVIDENCE-7595D33BC14CB8E372F8DC79"
+          ]
+        },
+        {
+          "rev": 3,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One year a tea, three years a medicine, seven years a treasure. Everyone who sells white tea knows the line, and nobody seems to know who said it first.\n\nFujian did use white tea as medicine long before the line was on every box. A twentieth century record of Taimu Mountain calls the mountain’s downy bud tea cooling, compares it to rhinoceros horn, and names it the great cure for measles. That was belief, and it says nothing about how old the tea should be.\n\nWhen laboratories did test old against young, the answers were mixed. In 2019 a laboratory compared white tea kept for one, three and five years, and the older the tea, the weaker it was as an antioxidant. In 2026 mice on a fatty diet were given either new white tea or ten year old white tea for four weeks. The new tea did more to keep their weight down. The old tea did more for the liver and the cholesterol. We found no trial that asked the question with people.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-38F6551924A54B142DC69DCE",
+            "EVIDENCE-0F1EA403AEEA47A4D4F9F0F9",
+            "EVIDENCE-7595D33BC14CB8E372F8DC79"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:clock-why",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, new ones and ones up to fifteen years old.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-5261016E95000BF8C6E97257",
+            "EVIDENCE-1FF4E3C7A27CA267B3E720FE"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, and the fifteen year old teas had several times as much of it as the new ones.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-5261016E95000BF8C6E97257",
+            "EVIDENCE-1FF4E3C7A27CA267B3E720FE"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:fakes",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "做旧",
+          "pinyin": "zuò jiù",
+          "gloss": "made to look old"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens in days. Shao Keping, a master tea maker in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf is the second test. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-2A804E8DD7C9F8AA252A81EF",
+            "EVIDENCE-0AEDBFEE6F74710612B6D7D0"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens fast. Shao Keping, a senior technician at a white tea research centre in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf matters most. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-2A804E8DD7C9F8AA252A81EF",
+            "EVIDENCE-0AEDBFEE6F74710612B6D7D0"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "aged-white-tea:notice",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "aged-white-tea"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In aged white tea people often notice dried dates, honey, old wood and Chinese herbs, an amber to red cup, and a thick, soft, sweet taste. The flowers of the young tea are mostly gone.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dry-stored:definition",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": true,
+      "applies_when": {
+        "grade": "dry-stored"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "干仓",
+          "pinyin": "gān cāng",
+          "gloss": "dry store"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Two cakes can come out of the same press on the same day and taste nothing alike thirty years later, because one lay in Hong Kong and the other in Kunming. Leaf kept in a drier place changes slowly. It stays firm, and its scent stays lifted for longer. Leaf kept somewhere damp and hot goes dark, soft and mellow much sooner.\n\nDry storage, gan cang, means ordinary air, with no cellar and no added damp. Dry is a loose word. A dry store in Hong Kong is still a good deal damper than a house in Kunming.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Two cakes of pu’er can come out of the same press on the same day and taste nothing alike thirty years later, because one lay in Hong Kong and the other in Kunming. Leaf kept in a drier place changes slowly. It stays firm, and its scent stays lifted for longer. Leaf kept somewhere damp and hot goes dark, soft and mellow much sooner.\n\nDry storage, gan cang, means ordinary air, with no cellar and no added damp. Dry is a loose word. A dry store in Hong Kong is still a good deal damper than a house in Kunming.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dry-stored:storeroom-story",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "dry-stored"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "宋聘",
+          "pinyin": "sòngpìn",
+          "gloss": "Songpin"
+        },
+        {
+          "original": "同昌",
+          "pinyin": "tóngchāng",
+          "gloss": "Tongchang"
+        },
+        {
+          "original": "敬昌",
+          "pinyin": "jìngchāng",
+          "gloss": "Jingchang"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they unlocked the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that how dry those rooms really were is another question.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-AFCAA0FE11E9135629B59E4B",
+            "EVIDENCE-FC73E3E21B550F2C876A43D5"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Until 1992, the great pu’er cakes of the old private tea firms, Songpin and Tongchang and Jingchang, were lying in the storerooms of Hong Kong tea houses and restaurants. Some had been there half a century.\n\nThat summer people started asking for them. The owners couldn’t believe it, but they opened the storerooms, and the visitors ran up and down in the dust picking out cakes.\n\nThen came the awkward part. Nobody had wanted this tea for so long that it had no price. Somehow they agreed on one, and the visitors carried it all away.\n\nThey hadn’t been tea merchants when they walked in. They were soon selling, and each cake, they said, came from this or that dry store. That is how the words got into the tea trade, and why they still sound like a promise. He Jingcheng, who tells the story, adds that nobody should take it as proof the rooms were dry.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-AFCAA0FE11E9135629B59E4B",
+            "EVIDENCE-FC73E3E21B550F2C876A43D5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dry-stored:cities",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "dry-stored"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Hong Kong is the dampest. In April and May water comes up through the floors.\n\nGuangdong is hot and wet as well, and quick. Traders say one year there does the work of three in Kunming.\n\nMalaysia stays warm and humid with no real winter, so the tea never gets a rest, and most people simply keep it at home.\n\nKunming is high, cool and dry. Tea kept there for twenty years can still taste young next to the same age from Guangdong.\n\nIn 2026 a laboratory compared raw pu’er kept for thirteen years in different climates. Tea from the hot, damp places was mellower, with more of the compounds that smell aged. Tea from the cool, dry ones had stayed more savoury, and still gripped the tongue.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-BC026AAA7B650EAE06FEC605",
+            "EVIDENCE-C8EBA81A045EB693C9AB13D6",
+            "EVIDENCE-B0D3F667D5FD79A262FD021A",
+            "EVIDENCE-CD0B5DDFD62A2DFCC52A46EA"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Hong Kong is the dampest. In April and May water comes up through the floors.\n\nGuangdong is hot and wet as well, and quick. Going by the colour of the cup, one year there is said to equal three in Kunming.\n\nMalaysia stays warm and humid all year, and many tea lovers there think that is ideal. Houses have more room than in Hong Kong, so most people simply keep their tea at home.\n\nKunming is high, cool and dry. Tea ages very slowly there, and after twenty years it is easy to tell from tea of the same age kept in Guangdong.\n\nIn 2026 a laboratory compared raw pu’er kept for thirteen years in different climates. Tea from the hot, damp places was mellower, with more of the compounds that smell aged. Tea from the cool, dry ones had stayed more savoury, and still gripped the tongue.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-BC026AAA7B650EAE06FEC605",
+            "EVIDENCE-C8EBA81A045EB693C9AB13D6",
+            "EVIDENCE-B0D3F667D5FD79A262FD021A",
+            "EVIDENCE-CD0B5DDFD62A2DFCC52A46EA"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dry-stored:director-story",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "dry-stored"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "董国艳",
+          "pinyin": "dǒng guóyàn",
+          "gloss": "Dong Guoyan"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Dong Guoyan had run tea factories in Yunnan for years when some visitors from Malaysia put a few cakes on her table. She had pressed those cakes herself. They had been growing old in Malaysia ever since.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-3B72C4E99004E015C7876A8C"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Dong Guoyan had spent years in charge at tea factories in Yunnan when some tea friends brought her a few cakes to drink. She had pressed those cakes herself. They had been growing old in Malaysia.\n\nShe had drunk cakes from the same batch that were kept elsewhere. These were better, she said, finer and richer in scent, and it surprised her.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-3B72C4E99004E015C7876A8C"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dry-stored:too-dry",
+      "basis": "sourced",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "dry-stored"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 2,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "A tea lover from London once drank his way through some young cakes in Taiwan and then tasted the same teas from his own shelf at home. He decided his were dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-0359DB5C198C732EDC185A32",
+            "EVIDENCE-6D8C04FC430124BA917642B5"
+          ]
+        },
+        {
+          "rev": 2,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "A tea lover from London, visiting Taiwan, drank some cakes only a few years old and was shocked. By the end of the trip he had decided that his own tea, on the shelf in England, was dying.\n\nHuang Haoran, who has worked with pu’er in Taiwan for many years, describes how it goes. In a cool, dry room the leaf turns red-brown and looks lovely, and the scent sweetens. Then, after ten years or more, the taste gets thinner and thinner.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+          "evidence_ids": [
+            "EVIDENCE-0359DB5C198C732EDC185A32",
+            "EVIDENCE-6D8C04FC430124BA917642B5"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "dry-stored:notice",
+      "basis": "trade_knowledge",
+      "axis": "grade",
+      "listing_eligible": false,
+      "applies_when": {
+        "grade": "dry-stored"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In dry stored tea people often notice a clean smell with no cellar in it, tight leaf with some shine, a clear cup that is lighter in colour than its age suggests, and more bite and more scent than a damp stored tea of the same year.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "moonlight-white:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "White",
+        "name_any": [
+          "moonlight"
+        ],
+        "origin_includes": [
+          "yunnan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "月光白",
+          "pinyin": "yuèguāng bái",
+          "gloss": "moonlight white"
+        },
+        {
+          "original": "景谷大白茶",
+          "pinyin": "jǐnggǔ dà báichá",
+          "gloss": "Jinggu big white tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Turn over a leaf of Moonlight White and it changes colour. The face is nearly black and the back is covered in silver down.\n\nIt comes from Yunnan, first of all from Jinggu and its big white tea trees. The leaf is laid out indoors, in the shade, and left until it is dry. It is never fired and never rolled. The cup is golden and sweet, with honey, flowers and ripe fruit.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-977C5D9053A2A67F626B1767",
+            "EVIDENCE-B8488221FC3B14590F550994"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "moonlight-white:name-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "name_any": [
+          "moonlight"
+        ],
+        "origin_includes": [
+          "yunnan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "月光美人",
+          "pinyin": "yuèguāng měirén",
+          "gloss": "Moonlight Beauty"
+        },
+        {
+          "original": "白龙茶厂",
+          "pinyin": "báilóng cháchǎng",
+          "gloss": "White Dragon tea factory"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The story sellers like best has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty.\n\nAnother story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.\n\nNeither story can be checked. The second at least explains how the tea is made, which is by leaving it alone.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-08A5E6F97F83AE89E9490AFD"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "moonlight-white:pu-er-years",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "name_any": [
+          "moonlight"
+        ],
+        "origin_includes": [
+          "yunnan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "From about 2000 to 2008 anything from Yunnan sold if it was called pu’er, and hardly anyone was asking for white tea. So Moonlight White went out as raw pu’er. That is why people still argue about which one it is. It has the leaf of a pu’er and the making of a white tea.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-A4DFFB9A59A124D089818177"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "moonlight-white:darker-cup",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "name_any": [
+          "moonlight"
+        ],
+        "origin_includes": [
+          "yunnan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "How long the leaf is left to wither decides the colour of the cup. A batch left longer comes out darker and redder, somewhere between a white tea and a red one.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-000947B5328221D0015C071A"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "moonlight-white:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "White",
+        "name_any": [
+          "moonlight"
+        ],
+        "origin_includes": [
+          "yunnan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice honey, apricot or other ripe fruit, flowers and a little hay, in a soft, full cup with very little bitterness.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhangping-shui-xian:definition",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Oolong",
+        "name_any": [
+          "zhangping"
+        ],
+        "origin_includes": [
+          "fujian"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "漳平水仙",
+          "pinyin": "zhāngpíng shuǐxiān",
+          "gloss": "Zhangping Shui Xian"
+        },
+        {
+          "original": "纸包茶",
+          "pinyin": "zhǐ bāo chá",
+          "gloss": "paper-wrapped tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-EE61C192C954D013C942D74A",
+            "EVIDENCE-CAD0EE2D9E5DA82489A362E6"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhangping-shui-xian:two-villages-story",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "name_any": [
+          "zhangping"
+        ],
+        "origin_includes": [
+          "fujian"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "刘永发",
+          "pinyin": "liú yǒngfā",
+          "gloss": "Liu Yongfa"
+        },
+        {
+          "original": "邓观金",
+          "pinyin": "dèng guānjīn",
+          "gloss": "Deng Guanjin"
+        },
+        {
+          "original": "中村",
+          "pinyin": "zhōngcūn",
+          "gloss": "Zhongcun"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In the last years of the Qing, Liu Yongfa brought Shui Xian plants home from northern Fujian to his village, Dahui. A man from the next village, Deng Guanjin, heard about them. He came over, bought some plants and learned how to make the tea. In time his was nearly as good as his teacher’s.\n\nThe tea was long, loose and bulky, and it took up damp on the road. So somebody began squeezing it into balls, and then pressing it in a mould.\n\nDahui says it was Liu. Zhongcun says it was Deng, and so does the museum in the city, which gives the year as 1934. Other accounts give other years, from 1914 to 1920.\n\nNobody disputes what Deng did next. He settled the size, six centimetres by six, and sold the packets to Zhangzhou, Chaozhou and Shantou, and some went on to Taiwan and South East Asia.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-4FDC6569369D49F1287B9902",
+            "EVIDENCE-4590ECEDFA37DD672F0D5DD2"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhangping-shui-xian:half-day-sun",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "name_any": [
+          "zhangping"
+        ],
+        "origin_includes": [
+          "fujian"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Deng left a description of where the bush likes to live. He wanted a slope with sun for half the day and shade for the other half, trees around it to break the wind, cloud to keep the soil from drying, and loose earth that holds water without drowning the roots.\n\nOn a mountain above Zhongcun there are a few dozen old Shui Xian trees. The tallest is over seven metres.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-22741B52B219E09FA066378F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "zhangping-shui-xian:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Oolong",
+        "name_any": [
+          "zhangping"
+        ],
+        "origin_includes": [
+          "fujian"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "goishi-cha:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "goishi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "碁石茶",
+          "pinyin": "goishicha",
+          "gloss": "go stone tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Goishi are the black stones used in the board game go. Laid out in rows on straw mats to dry in the sun, that is just what this tea looks like: small, thick, black squares.\n\nIt is made in Otoyo, deep in the mountains of Kochi, on the Japanese island of Shikoku. Whole branches are cut in summer and steamed. The leaves then lie under mats for about a week, until mould grows on them. After that they are packed into a wooden tub under heavy stones, where they turn sour like pickles. The pressed block is cut into squares with a knife. The cup is yellow brown and tart, a little like dried plum.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "goishi-cha:salt-story",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "goishi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "小笠原",
+          "pinyin": "ogasawara",
+          "gloss": "the Ogasawara family"
+        },
+        {
+          "original": "茶粥",
+          "pinyin": "chagayu",
+          "gloss": "tea porridge"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "The people of Otoyo hardly drank it. They made it to trade.\n\nIn the mountains there was no salt. On the small islands of the Inland Sea there was plenty, and even the well water tasted of it. The islanders cooked their rice porridge in tea, and with that water this sour tea made the better porridge. So the black squares went over the mountains and across the sea, and salt came back.\n\nSailors cooked the same porridge on board, with water carried from land and nothing in it but rice. The strong brown tea was also used to keep fishing nets and ropes from rotting.\n\nHundreds of farms once made it. By the 1970s there was one left, the Ogasawara family. They kept on, others learned it again, and a few households make it today.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "goishi-cha:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "goishi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice a clear sourness, dried plum, a whiff of pickle or straw, and very little bitterness.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "awa-bancha:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "awa",
+          "awabancha"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "阿波晩茶",
+          "pinyin": "awa bancha",
+          "gloss": "late tea of Awa"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Most tea is picked young. This one waits until the middle of July, when the leaves are big and thick. That is the ban in its name: late.\n\nIt comes from the hill towns of Tokushima, on Shikoku, above all Kamikatsu and Naka. Every leaf is stripped off the bush, some pickers winding wire round their gloves to do it. The leaves are boiled, rubbed to scratch their skins and packed into a tub under a heavy stone for two weeks or more. Then they dry in the sun. The cup is pale gold, light and gently sour, and low in caffeine.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "awa-bancha:history",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "awa",
+          "awabancha"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "弘法大師",
+          "pinyin": "kōbō daishi",
+          "gloss": "Kobo Daishi"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "One story says the great monk Kobo Daishi taught it to the villagers some twelve hundred years ago. Nobody can show that he did.\n\nDown along the Naka river it was made to sell, and went to other parts of Japan. Up in Kamikatsu it was mostly made for the house. Each family boils and rubs and weighs down its tea in the way its grandparents did, and no two houses taste quite the same.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "awa-bancha:house-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "awa",
+          "awabancha"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In a study printed in 2021, researchers collected tea from makers in three places and looked at the bacteria that had soured it. The commonest kind fell roughly into groups by place and by maker. The tea differed too: each maker’s had its own mix of acids, amino acids and catechins, the things that give it its taste.\n\nNo one adds the bacteria. They are on the leaf, and people think they live in the old tubs and the sheds as well.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-ACB0CD74395203BEEE559D32"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "awa-bancha:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "awa",
+          "awabancha"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice a soft lemony sourness, dry grass and a clean, sweet finish.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ishizuchi-kurocha:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "ishizuchi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "石鎚黒茶",
+          "pinyin": "ishizuchi kurocha",
+          "gloss": "Ishizuchi black tea"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "This black tea is fermented twice. The leaf is steamed and left in a box for a few days to a week, where mould grows on it. Then it is rubbed and packed tightly in a tub for a couple of weeks more, shut away from the air, where it turns sour, and is dried in the sun. It ends up as dark, crinkled leaves with a sharp smell, and a yellow, sour, fruity cup.\n\nIt is made at the foot of Mount Ishizuchi in Saijo, on Shikoku.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ishizuchi-kurocha:last-maker-story",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "ishizuchi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "曽我部正喜",
+          "pinyin": "sogabe masaki",
+          "gloss": "Sogabe Masaki"
+        },
+        {
+          "original": "さつき会",
+          "pinyin": "satsuki-kai",
+          "gloss": "Satsuki-kai"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Ishizuchi village lay high on the mountain, and making this tea was part of summer there. Then people took to green tea, and the young left. By 2004 there were four houses and six people.\n\nBy 1996 only one of them still made the tea, Sogabe Masaki, and he made it for himself.\n\nDown in the town there was a women’s group called Satsuki-kai, formed in 1975 to work on local food and ways of living. They thought the tea shouldn’t end with him, so in 1997 they asked him to teach them, and he did.\n\nIn 2023 Japan put the making of the tea on its national list of living heritage. Another group that learned from him goes up to the empty village to look after the path to his old house.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ishizuchi-kurocha:sour-why",
+      "basis": "sourced",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "ishizuchi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Tea protects itself. Its catechins stop many bacteria from growing. In a 2026 laboratory test they stopped a common one that makes people ill, and hardly bothered the two kinds that sour this tea. Those two even seemed to change the catechins.\n\nAs they work they make the tub more and more acid, until they can hardly grow in it either.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": [
+            "EVIDENCE-E0EBA4EEBB5C0FDBF4C4F160"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "ishizuchi-kurocha:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "ishizuchi"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice a bright sourness like citrus or green apple, a smell of pickles that fades in the cup, and a light body.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "batabata-cha:definition",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": true,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "batabata"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "バタバタ茶",
+          "pinyin": "batabata cha",
+          "gloss": "batabata tea"
+        },
+        {
+          "original": "五郎八茶碗",
+          "pinyin": "gorohachi chawan",
+          "gloss": "the small bowl it is whisked in"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "Batabata is what Japanese says of someone rushing about. Here it is most likely the busy to and fro of two bamboo whisks, tied side by side, in a small bowl.\n\nThe tea is a dark one from Asahi, in Toyama, on the Sea of Japan. The leaf is picked in high summer, steamed and heaped up warm for about a month, then dried in the sun. It is boiled in a big pot, ladled into the bowl and whisked until it foams. Some people add a pinch of salt. The cup is brown, soft and earthy.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "batabata-cha:birudani-story",
+      "basis": "trade_knowledge",
+      "axis": "type",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "batabata"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "蛭谷",
+          "pinyin": "birudani",
+          "gloss": "Birudani"
+        },
+        {
+          "original": "蓮如",
+          "pinyin": "rennyo",
+          "gloss": "Rennyo"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "In Birudani, a hamlet of Asahi, you don’t whisk this tea alone. When there was a wedding, a birth or a day to remember someone who had died, the family put the pot on and called the neighbours in. Everyone brought their own bowl and whisk, and there were pickles and simmered vegetables to go with it.\n\nPeople say the monk Rennyo, who travelled here to preach in the 1400s, gathered villagers over the tea they were already drinking.\n\nFor a time nobody in the area made the leaf, and it had to come from outside. In 1989 people from the town learned to make it again. Many who live in Birudani now are old and on their own, and the tea still gets them round one table.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "batabata-cha:common-impressions",
+      "basis": "trade_knowledge",
+      "axis": "sensory_observation",
+      "listing_eligible": false,
+      "applies_when": {
+        "type": "Dark",
+        "name_any": [
+          "batabata"
+        ],
+        "origin_includes": [
+          "japan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "public Tea Wisdom page",
+          "text": "People often notice a soft foam, earth and wood, a little sweetness and almost no bitterness.",
+          "approved_at": "2026-12-30",
+          "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+          "evidence_ids": []
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

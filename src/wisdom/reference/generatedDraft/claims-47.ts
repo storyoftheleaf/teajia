@@ -5,941 +5,975 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "oolong:making-why",
-    "pageId": "oolong",
-    "sectionKey": "making-why",
-    "label": "What shaking does",
-    "axis": "type",
+    "claimId": "nishio-city-aichi:matcha",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "matcha",
+    "label": "A matcha town",
+    "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "nishio"
+      ]
     },
-    "terms": [],
-    "rev": 2,
-    "scope": "What shaking does",
-    "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+    "terms": [
+      {
+        "original": "西尾の抹茶",
+        "pinyin": "Nishio no matcha",
+        "gloss": "Nishio matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nishio matcha",
+    "text": "Nishio is one of the old names in Japanese matcha, beside Uji. The work here is specialised: bushes are shaded, the leaf is steamed and dried flat into tencha, stems and veins are taken out, and the flakes are ground slowly between granite stones. Uji has the longer history. Nishio built its name on doing this one thing, and it did so before the recent rush for matcha turned Kagoshima into the largest grower of the leaf.",
     "sourceIds": [
-      "oolong-shaking-2016"
+      "global-tea-hut-2016-05-p41",
+      "wikipedia-en-nishio-2026",
+      "wikipedia-tencha-en"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "What shaking does",
-        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then climbed back to their starting level before the next one. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Journal of Food and Drug Analysis 2016-04-12).",
-        "evidenceIds": [
-          "EVIDENCE-741C62F27E911582672232EE"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What shaking does",
-        "text": "A 2016 study in the Journal of Food and Drug Analysis followed an oolong through its rounds of shaking. After each shake the main catechins fell, then recovered much of the way during the rest. Aroma compounds such as trans-beta-ocimene and indole rose after the second or third shaking. The slow rhythm of shaking and rest leaves a measurable pattern in the leaf, not only a habit of the craft.",
+        "scope": "Nishio matcha",
+        "text": "Nishio is one of the old names in Japanese matcha, beside Uji. The work here is specialised: bushes are shaded, the leaf is steamed and dried flat into tencha, stems and veins are taken out, and the flakes are ground slowly between granite stones. Uji has the longer history. Nishio built its name on doing this one thing, and it did so before the recent rush for matcha turned Kagoshima into the largest grower of the leaf.",
         "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Out of date claim that Kyoto and Aichi lead replaced with 2025 figures",
         "evidenceIds": [
-          "EVIDENCE-741C62F27E911582672232EE"
+          "EVIDENCE-EC71E9D948A627758AE44E30",
+          "EVIDENCE-938A4B5FBF61B22B9E0AD616",
+          "EVIDENCE-954E4A2E2DF0B7EAE7527708"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:notice-aged",
-    "pageId": "oolong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged oolong",
-    "axis": "type",
+    "claimId": "nishio-city-aichi:tencha-why",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "tencha-why",
+    "label": "Why the leaf is left flat",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nishio"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "flat shaded leaf for grinding"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tencha processing generally",
+    "text": "Sencha is rolled hard to break the cells, so that the juices come to the surface and the leaf gives up its flavour quickly to water. Tencha skips all of that. It is going to be milled and the whole leaf drunk, so nothing needs to be pressed out in advance. After steaming, the leaves are blown upward in the air, which cools them and parts any that have folded or stuck together, and then they dry open and flat. The stems and tougher veins can then be separated from the thin blade, and only the blade goes to the stone.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p41",
+      "global-tea-hut-2020-07-p29",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tencha processing generally",
+        "text": "Sencha is rolled hard to break the cells, so that the juices come to the surface and the leaf gives up its flavour quickly to water. Tencha skips all of that. It is going to be milled and the whole leaf drunk, so nothing needs to be pressed out in advance. After steaming, the leaves are blown upward in the air, which cools them and parts any that have folded or stuck together, and then they dry open and flat. The stems and tougher veins can then be separated from the thin blade, and only the blade goes to the stone.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three opened sources; unsupported line on grit removed",
+        "evidenceIds": [
+          "EVIDENCE-3AFBA960439C4E3B370807A5",
+          "EVIDENCE-A79E2790686FA7897B1B0332",
+          "EVIDENCE-6407357B7E21519BBE1A013F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "nishio-city-aichi:where-it-is",
+    "pageId": "nishio-city-aichi",
+    "sectionKey": "where-it-is",
+    "label": "Where Nishio is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "nishio"
+      ]
+    },
+    "terms": [
+      {
+        "original": "矢作川",
+        "pinyin": "Yahagi-gawa",
+        "gloss": "the Yahagi river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Nishio city",
+    "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
+    "sourceIds": [
+      "wikipedia-en-nishio-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Nishio city",
+        "text": "Nishio is a city on the coast of Mikawa Bay in Aichi Prefecture, not far from Nagoya. It lies on the fertile plain of the Yahagi river, sheltered by two peninsulas, in a mild climate where rice, tea and cotton have long been farmed. It earns most of its living from manufacturing and trade, and powdered green tea is what carries its name abroad.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-8B9E1A5CAF48D62A53F88DC1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:beside-yunnan",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "beside-yunnan",
+    "label": "Why it is set beside Yunnan",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
+    "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p49"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
+        "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea crossed the border, and how much of it is traded across it today, is not established here. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Why the trade compares the highlands with Yunnan; the history and size of cross-border trade is not covered",
+        "text": "The highlands share the large-leaf tea trees, the mountain climate and the forest setting of the Yunnan hills just over the border. For that reason the trade often compares Shan Tuyet leaf with the leaf used for pu'er, and some sellers press it into cakes in the pu'er manner. How far back tea first crossed the border is not settled, but the leaf still travels. Some of Hong Kong's cheaper loose ripe pu'er is made from Vietnamese leaf, which gives fewer brews and a slight sourness. The Vietnamese tea is its own product from its own country, and a comparison with Yunnan does not make it a Yunnan tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Carries the Hong Kong line of the story Adrian approved on 2026-12-30, which the old sentence contradicted.",
+        "evidenceIds": [
+          "EVIDENCE-84A15431A314F7F2A0A8DB8E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:old-trees",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "old-trees",
+    "label": "Shan Tuyet old trees",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "山雪茶",
+        "pinyin": "shānxuě chá",
+        "gloss": "Shan Tuyet (snow mountain) tea"
+      }
+    ],
     "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
+    "scope": "What Shan Tuyet means and how the trade describes its old trees and who tends them; ages are local estimates",
+    "text": "Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "A smooth, mellow and sweet cup, often with dried fruit or plum and wood, sometimes something herbal, little astringency, and an amber to red-brown liquor.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "What Shan Tuyet means and how the trade describes its old trees and who tends them; ages are local estimates",
+        "text": "Shan Tuyet means snow mountain, a name that comes from the fine white down on the buds. It names a family of large-leaf Shan tea trees and not one single cultivar. Many of the trees are old, with some said to be several hundred years, though ages are mostly local estimates and not measured. Mông and Dao communities look after many of the groves, and a number of old stands have been listed as Vietnam heritage trees. People value the tea for these old, lightly managed trees on forested slopes, in the same way they value old-tree leaf in Yunnan.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oolong:oxidation-and-roast",
-    "pageId": "oolong",
-    "sectionKey": "oxidation-and-roast",
-    "label": "Oxidation and roast",
-    "axis": "type",
+    "claimId": "northern-vietnam-highlands:on-a-label",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "on-a-label",
+    "label": "The pu'er name on a label",
+    "axis": "place",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "type": "Oolong"
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
     },
-    "terms": [
-      {
-        "original": "焙火",
-        "pinyin": "bèi huǒ",
-        "gloss": "roasting"
-      }
-    ],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+    "terms": [],
+    "rev": 1,
+    "scope": "How to read a pu'er or Shan Tuyet name on a Vietnamese ripe cake; makes no legal claim about the name",
+    "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or lightly oxidised and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
-        "approvedAt": "2026-11-24",
-        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "scope": "How to read a pu'er or Shan Tuyet name on a Vietnamese ripe cake; makes no legal claim about the name",
+        "text": "Whether a ripe cake from Vietnam may be called pu'er is not agreed. Many people hold that the name belongs to tea grown in Yunnan, and some sellers of these teas say so themselves, calling the tea a Vietnamese dark tea made in the pu'er style. Others use the pu'er name freely. A label that says Ha Giang or Shan Tuyet gives a place and a tree type, and not a legal grade, a recipe or an age.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:ripe-tea",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "ripe-tea",
+    "label": "Ripe tea from the highlands",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [
+      {
+        "original": "熟茶",
+        "pinyin": "shúchá",
+        "gloss": "ripe tea (shou)"
+      }
+    ],
+    "rev": 1,
+    "scope": "How sellers describe ripe pu'er style tea made in the highlands, mainly Ha Giang; seller accounts, not a standard",
+    "text": "Ripe, pu'er style tea is made here from old-tree leaf, mostly in Ha Giang, and some Lao Cai makers also list a pu'er style tea. Sellers describe a medium fermentation, which they say gives a softer cup than ripe tea from Yunnan, with woody, earthy and nutty notes and a sweet finish. Some keep it for several years in the humid mountain climate. The stated age and the trees behind a given cake are usually the seller's own account, so they are read as that and not as a standard.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How sellers describe ripe pu'er style tea made in the highlands, mainly Ha Giang; seller accounts, not a standard",
+        "text": "Ripe, pu'er style tea is made here from old-tree leaf, mostly in Ha Giang, and some Lao Cai makers also list a pu'er style tea. Sellers describe a medium fermentation, which they say gives a softer cup than ripe tea from Yunnan, with woody, earthy and nutty notes and a sweet finish. Some keep it for several years in the humid mountain climate. The stated age and the trees behind a given cake are usually the seller's own account, so they are read as that and not as a standard.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:suoi-giang-story",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "suoi-giang-story",
+    "label": "The trees at Suoi Giang",
+    "axis": "maker_history",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Suoi Giang, seen only through search summaries of Vietnamese news.",
+    "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Suoi Giang, seen only through search summaries of Vietnamese news.",
+        "text": "The best known old trees are at Suoi Giang, looked after by Hmong families who hold a ceremony for them every year. A Soviet tea scientist, Djemukhadze, came in 1960. The village's visitors' book is said to record that he had been to 120 tea-growing countries and had seen no trees like these.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "northern-vietnam-highlands:where-it-is",
+    "pageId": "northern-vietnam-highlands",
+    "sectionKey": "where-it-is",
+    "label": "Where the northern highlands are",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "northern vietnam highlands"
+      ]
+    },
+    "terms": [
+      {
+        "original": "山雪茶",
+        "pinyin": "shānxuě chá",
+        "gloss": "Shan Tuyet (snow mountain) tea"
+      }
+    ],
+    "rev": 2,
+    "scope": "Which northern Vietnam provinces and districts the old-tree tea comes from and the rough height of the gardens; not a statement about any one garden",
+    "text": "The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Since the mergers of 2025, Ha Giang is part of Tuyen Quang province and Yen Bai part of Lao Cai. Within old Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.",
+    "sourceIds": [
+      "wikipedia-ha-giang-2026",
+      "wikipedia-lao-cai-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which northern Vietnam provinces and districts the old-tree tea comes from and the rough height of the gardens; not a statement about any one garden",
+        "text": "The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Within Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
       },
       {
         "rev": 2,
         "origin": "approved",
-        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-        "text": "How far the leaf is oxidised and how hard it is roasted are two separate choices. Roasting, over charcoal in the traditional heavy styles and often in several rounds over days or weeks, lowers the moisture so the tea keeps, and it mellows the tea and adds depth. A tea can be lightly oxidised and barely roasted, as most modern Anxi Tieguanyin and Taiwan high mountain tea are, or oxidised further and roasted hard, as traditional Tieguanyin was. Wuyi teas are labelled light, medium or full roast for this reason.",
+        "scope": "Which northern Vietnam provinces and districts the old-tree tea comes from and the rough height of the gardens; not a statement about any one garden",
+        "text": "The northern Vietnam highlands are the mountain provinces along and near the border with China, where old Shan Tuyet tea trees grow. Ha Giang and Lao Cai are the two most often named for this tea, and Yen Bai and Son La are usually listed with them. Since the mergers of 2025, Ha Giang is part of Tuyen Quang province and Yen Bai part of Lao Cai. Within old Ha Giang the trade names Hoang Su Phi and Vi Xuyen, within Lao Cai the Bac Ha area, and Suoi Giang is the best known grove on the Yen Bai side. Gardens sit high, mostly above about 1,000 metres, and the range is cool and misty.",
         "approvedAt": "2026-12-25",
         "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-E915D8EA65ABFD1EF3F157AB",
+          "EVIDENCE-33349696124E9BB6FAB21916"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oku-yutaka:definition",
+    "pageId": "oku-yutaka",
+    "sectionKey": "definition",
+    "label": "What Oku Yutaka is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [
+      {
+        "original": "おくゆたか",
+        "pinyin": "Oku Yutaka",
+        "gloss": "cultivar name; oku marks a late plant"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, station, year, share",
+    "text": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, season, station, year, share",
+        "text": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three cultivar references agree on station, 1983 and lateness; 1983 institute bulletin title",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "organic:conversion",
-    "pageId": "organic",
-    "sectionKey": "conversion",
-    "label": "The waiting years",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
+    "claimId": "oku-yutaka:parentage",
+    "pageId": "oku-yutaka",
+    "sectionKey": "parentage",
+    "label": "An early mother, a late child",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
     "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "conversion; exact legal length differs by scheme",
-    "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p17",
-      "global-tea-hut-2018-09-p61"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "conversion; exact legal length differs by scheme",
-        "text": "A garden does not turn organic on the day the spraying stops. It passes through a conversion period first, counted in years and not in seasons. A Taiwanese grower who made the change describes around three years in which the tea could hardly be sold, waiting for its certificate, while the yield fell and the insects, then the spiders that eat them, slowly came back. The law sets different waits in different countries.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; three years, yield, spiders and differing waits match",
-        "evidenceIds": [
-          "EVIDENCE-EB8E4A6D77C9F4EDB01E0228",
-          "EVIDENCE-CFAA60D5FA2A9C909DBFD003"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "organic:definition",
-    "pageId": "organic",
-    "sectionKey": "definition",
-    "label": "What the word promises",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
+      "cultivar": "oku-yutaka"
     },
     "terms": [
       {
-        "original": "有机",
-        "pinyin": "you ji",
-        "gloss": "organic"
-      }
-    ],
-    "rev": 1,
-    "scope": "certified organic tea",
-    "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
-    "sourceIds": [
-      "dajianshan-organic-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "certified organic tea",
-        "text": "On a tea, organic is a statement about how it was grown and handled: no synthetic pesticides, fertilisers or growth regulators in the garden, no synthetic additives in the making, and a certifying body that has approved it. China and the European Union each certify on their own terms, and one tea can carry both. The word is not a grade, and it says nothing about the kind of tea or the age of the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Definition and double certification both in the opened paper",
-        "evidenceIds": [
-          "EVIDENCE-CD02D31C7F1C0F1C7749B10A",
-          "EVIDENCE-0988A71C286DC326AF76F59A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "organic:neighbour-words",
-    "pageId": "organic",
-    "sectionKey": "neighbour-words",
-    "label": "Ecological and old tree are other words",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [
-      {
-        "original": "生态",
-        "pinyin": "sheng tai",
-        "gloss": "ecological"
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
       },
       {
-        "original": "古树",
-        "pinyin": "gu shu",
-        "gloss": "old tree"
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
       }
     ],
     "rev": 1,
-    "scope": "difference in meaning",
-    "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
+    "scope": "The recorded cross",
+    "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The recorded cross",
+        "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three cultivar references agree on the cross",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oku-yutaka:uses",
+    "pageId": "oku-yutaka",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from it",
+    "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
     "sourceIds": [
-      "global-tea-hut-2018-09-p61"
+      "global-tea-hut-2016-05-p33"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "difference in meaning",
-        "text": "Two other words often stand near this one. Sheng tai, ecological, describes a garden where other plants and creatures are left to live among the tea, somewhere between wild growth and a plantation. Gushu, old tree, describes the age of the plants. Neither is a certificate. A tea can carry either word without being certified organic, and certified organic tea can come from a high yield plantation planted in rows.",
+        "scope": "Teas made from it",
+        "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; organic high yield plantation and ecological garden both described there",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut May 2016 read in full and quoted",
         "evidenceIds": [
-          "EVIDENCE-5C7FCB7547D5D2012FD6AB91"
+          "EVIDENCE-520CA8E6098B706D65C7D7C1"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "organic:testing-why",
-    "pageId": "organic",
-    "sectionKey": "testing-why",
-    "label": "What a test can and cannot show",
+    "claimId": "okuhikari:definition",
+    "pageId": "okuhikari",
+    "sectionKey": "definition",
+    "label": "What Okuhikari is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [
+      {
+        "original": "おくひかり",
+        "pinyin": "Okuhikari",
+        "gloss": "cultivar name; oku marks a late plant"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 3,
+    "scope": "public Tea Wisdom page",
+    "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, station, year, season",
+        "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cultivar references and the prefecture agree on station, 1987 and lateness",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nWith hikari, light, the whole name is late light.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
+        "evidenceIds": []
+      },
+      {
+        "rev": 3,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Okuhikari is a late Japanese green tea cultivar from the Shizuoka prefectural tea research station, registered in 1987. Oku, at the front of a cultivar name, marks a late plant: its buds open several days after those of Yabukita, and it is picked at the back of the spring season. It is made mostly into sencha.\n\nHikari is light, so the name reads as late light.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Yes. Keep on going.' Wording cleared up after review.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okuhikari:parentage",
+    "pageId": "okuhikari",
+    "sectionKey": "parentage",
+    "label": "A Japanese mother, a Chinese father",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [
+      {
+        "original": "ゆめするが",
+        "pinyin": "Yumesuruga",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "The recorded cross and a descendant",
+    "text": "Okuhikari is Yabukita crossed with a plant called Shizu Cy225, which was raised in Shizuoka from Chinese tea stock. That makes it half Japan’s standard cultivar and half a line from outside the usual Japanese breeding pool. It has gone on to be a parent itself: Shizuoka crossed it with Yabukita again to make the later cultivar Yumesuruga.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The recorded cross and a descendant",
+        "text": "Okuhikari is Yabukita crossed with a plant called Shizu Cy225, which was raised in Shizuoka from Chinese tea stock. That makes it half Japan’s standard cultivar and half a line from outside the usual Japanese breeding pool. It has gone on to be a parent itself: Shizuoka crossed it with Yabukita again to make the later cultivar Yumesuruga.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cultivar references agree on the cross; Yumesuruga in its breeding paper abstract",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okuhikari:plant",
+    "pageId": "okuhikari",
+    "sectionKey": "plant",
+    "label": "In the garden",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cold and disease",
+    "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cold and disease",
+        "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Two cultivar references agree on cold, anthracnose and shoot blight; disputed second blight dropped",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okumidori:definition",
+    "pageId": "okumidori",
+    "sectionKey": "definition",
+    "label": "What Okumidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "おくみどり",
+        "pinyin": "Okumidori",
+        "gloss": "late green"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, purpose, share",
+    "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, season, purpose, share",
+        "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Share and purpose quoted from the review; early 1970s from Global Tea Hut",
+        "evidenceIds": [
+          "EVIDENCE-FCD11C6B092F1D8D33EB9B71",
+          "EVIDENCE-3DA672E0D1B27DB7CEF030D9",
+          "EVIDENCE-5E36546363A7F9C2D8D9516A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okumidori:parentage-why",
+    "pageId": "okumidori",
+    "sectionKey": "parentage-why",
+    "label": "A father on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Recorded and tested parentage",
+    "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Recorded and tested parentage",
+        "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Recorded cross and the DNA doubt both quoted from opened papers",
+        "evidenceIds": [
+          "EVIDENCE-B7E024CF3EB5A22458FEA890",
+          "EVIDENCE-09C790DC33E4DC03982D19EB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "okumidori:uses",
+    "pageId": "okumidori",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from it and what people notice",
+    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas made from it and what people notice",
+        "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources read and quoted",
+        "evidenceIds": [
+          "EVIDENCE-DD1FFB7D454E07FF0BA253B5",
+          "EVIDENCE-94C36CED1B880F5C0F4809D4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "old-tea-stems:definition",
+    "pageId": "old-tea-stems",
+    "sectionKey": "definition",
+    "label": "Stems as a tea of their own",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "organic"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "limits of testing",
-    "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-    "sourceIds": [
-      "global-tea-hut-2018-09-p17",
-      "li-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "limits of testing",
-        "text": "A residue test looks for named chemicals, so a clean result means those were not found, not that nothing was ever used. Countries test for different pesticides, no one can test for them all, and spray can drift in from a neighbour's field. Fertiliser is harder still. Researchers read the nitrogen isotopes in the leaf, because chemical and organic fertilisers leave different traces, and in pot trials the chemically fed plants drifted lower sooner. Yet a 2026 survey of organic tea across China found so wide a spread of values that nitrogen alone could not prove every tea. The authors see it as one useful sign to be read beside others.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article and abstract opened; uncited farm inspection claim cut",
-        "evidenceIds": [
-          "EVIDENCE-1B64588C0F7EF831ACAFAAAE",
-          "EVIDENCE-17FECC2E0578A24CF493B079"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:beauty-history",
-    "pageId": "oriental-beauty",
-    "sectionKey": "beauty-history",
-    "label": "The queen in the name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
+      "grade": "old-tea-stems"
     },
     "terms": [
       {
-        "original": "膨风茶",
-        "pinyin": "pengfeng cha",
-        "gloss": "braggart's tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The naming legends, told as legend.",
-    "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-    "sourceIds": [
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The naming legends, told as legend.",
-        "text": "The older name, pengfeng cha, means braggart's tea. The story goes that a farmer sold his insect bitten crop in town for a good price, and nobody at home believed him. The name Oriental Beauty has a legend of its own, in which a British queen tastes the tea and names it. The tellings do not agree on the queen. One says Victoria, and another says Elizabeth II, around 1960, after the tea won a silver medal at a food fair in Britain.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both naming stories read in the refetched entry and marked as legend; agrees with the live Hsinchu page",
-        "evidenceIds": [
-          "EVIDENCE-5E6D6822C681B965BC51D407"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:definition",
-    "pageId": "oriental-beauty",
-    "sectionKey": "definition",
-    "label": "What Oriental Beauty is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "东方美人",
-        "pinyin": "Dongfang Meiren",
-        "gloss": "Oriental Beauty"
+        "original": "茶梗",
+        "pinyin": "cha geng",
+        "gloss": "tea stem"
       },
       {
-        "original": "白毫乌龙",
-        "pinyin": "bai hao wulong",
-        "gloss": "white-down oolong"
+        "original": "老茶梗",
+        "pinyin": "lao cha geng",
+        "gloss": "old tea stems"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kuki cha",
+        "gloss": "stem tea, Japanese"
       }
     ],
     "rev": 1,
-    "scope": "Identity of the style and where it is made.",
-    "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+    "scope": "Meaning of the term",
+    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
     "sourceIds": [
-      "cho-2007",
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
+      "wikipedia-kukicha"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Identity of the style and where it is made.",
-        "text": "Oriental Beauty is a highly oxidised oolong from northwestern Taiwan, made in summer from young shoots that a small leafhopper has fed on. The shoots are picked fine, as a bud with two leaves, so white down shows in the dry leaf. The aroma is like ripe fruit and honey. Hsinchu and Miaoli are its home ground, and it is also made in Taoyuan, around Pinglin and Shiding, and in Lugu.",
+        "scope": "Meaning of the term",
+        "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Style, aroma and districts each quoted; entry refetched and read",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Term agreed in four places; kukicha opened",
         "evidenceIds": [
-          "EVIDENCE-E081A04317AE0384199AE881",
-          "EVIDENCE-A70DE53030151BB4DD9E36BD",
-          "EVIDENCE-598BAEE506CE4DF2AC3B0EBB",
-          "EVIDENCE-872AD2C2174B02AE243DA41A"
+          "EVIDENCE-3A1A67B5A5DC789A0E3EC01C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "oriental-beauty:leafhopper-name",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-name",
-    "label": "One insect under three names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scientific naming of the tea green leafhopper.",
-    "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-    "sourceIds": [
-      "cho-2007",
-      "qin-2015"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Scientific naming of the tea green leafhopper.",
-        "text": "The insect has been written up under three scientific names: Empoasca vitis in mainland China, Jacobiasca formosana in Taiwan and Empoasca onukii in Japan. DNA work showed that these were one species. A 2015 comparison of specimens from China and Japan agreed, and gave Empoasca onukii as the correct name. Writing on Oriental Beauty often still uses the Taiwanese name.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three names and the conclusion quoted from the 2015 study",
-        "evidenceIds": [
-          "EVIDENCE-8A76E9BEC699A31CD7502961",
-          "EVIDENCE-BA9ED238938B4EA2788B5E12"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:leafhopper-why",
-    "pageId": "oriental-beauty",
-    "sectionKey": "leafhopper-why",
-    "label": "Why a bite makes it smell of honey",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小绿叶蝉",
-        "pinyin": "xiao lu yechan",
-        "gloss": "small green leafhopper"
-      }
-    ],
-    "rev": 1,
-    "scope": "What three studies measured after leafhopper feeding and during making.",
-    "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-    "sourceIds": [
-      "cho-2007",
-      "mei-2017",
-      "scott-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What three studies measured after leafhopper feeding and during making.",
-        "text": "The plant answers the feeding. A 2017 study found that leafhopper attack switched on the genes that make linalool, a floral compound, and raised the amount the leaves gave off. Repeated mechanical wounding did much the same, so steady wounding was judged the key. Making the tea builds on this: benzyl alcohol, 2-phenylethanol and oxides of linalool increase from step to step. The number of insects matters. In potted plants, many of the scent changes set in at about one leafhopper for every two leaves. Heavier damage to the leaf lowered its total polyphenols and the catechin EGCG.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All three studies opened; threshold of 0.5 to 0.7 per leaf checked",
-        "evidenceIds": [
-          "EVIDENCE-6CB0E9C874C53481C92E00BD",
-          "EVIDENCE-0AD617202DD35D0FD79008A9",
-          "EVIDENCE-18589B94C6A7C230B3C605BF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:making",
-    "pageId": "oriental-beauty",
-    "sectionKey": "making",
-    "label": "How it is made",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "静置回润",
-        "pinyin": "jingzhi huirun",
-        "gloss": "resting the fired leaf to soften it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Processing steps and the range of oxidation.",
-    "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
-    "sourceIds": [
-      "global-tea-hut-2012-06-p1",
-      "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Processing steps and the range of oxidation.",
-        "text": "The shoots are withered, shaken, left to oxidise, then fired to stop oxidation and rolled. One step is unusual: after firing, the hot leaf is wrapped in cloth and rested, so that it softens before rolling. Oxidation runs high for an oolong. Taiwan's tea research station gives 60%, while growers in Hsinchu and Miaoli are reported to take it to between 75% and 85%. Some makers finish it with little or no roast, and others roast it in stages.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Oxidation figures and the resting step read in opened sources",
-        "evidenceIds": [
-          "EVIDENCE-5706301F3C64787788875672",
-          "EVIDENCE-F278B6DAB9DC3B96CA6023C8",
-          "EVIDENCE-9B882AE7E3EEFBE028748CBA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "oriental-beauty:notice",
-    "pageId": "oriental-beauty",
+    "claimId": "old-tea-stems:notice",
+    "pageId": "old-tea-stems",
     "sectionKey": "notice",
     "label": "What people often notice",
     "axis": "sensory_observation",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "oriental",
-        "dongfang"
-      ]
+      "grade": "old-tea-stems"
     },
     "terms": [],
     "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
+    "scope": "Stem against leaf in two studies",
+    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
     "sourceIds": [
-      "wikipedia-dongfang-meiren-2026",
-      "wikipedia-zh-oriental-beauty-2026"
+      "huang-stems-2024",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Common impressions, not a promise for any lot.",
-        "text": "Oriental Beauty is noted for honey and ripe fruit in the aroma, a reddish orange liquor and very little bitterness. The dry leaf mixes white down with green, yellow, red and brown.",
+        "scope": "Stem against leaf in two studies",
+        "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Aroma, colour and five coloured leaf quoted from two entries",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both tasting results opened",
         "evidenceIds": [
-          "EVIDENCE-722C06045B5F5BF1949BD161",
-          "EVIDENCE-E291D92FB3BAD2532397EBEC"
+          "EVIDENCE-26F319955431F94FF55F5EE1",
+          "EVIDENCE-E1880D2112CDA5B0002B6D7D"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "osmanthus-scented:definition",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "definition",
-    "label": "Flowers lending their scent",
+    "claimId": "old-tea-stems:sorting",
+    "pageId": "old-tea-stems",
+    "sectionKey": "sorting",
+    "label": "Where they come from",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
+      "grade": "old-tea-stems"
     },
     "terms": [
       {
-        "original": "桂花",
-        "pinyin": "gui hua",
-        "gloss": "sweet osmanthus"
+        "original": "拣梗",
+        "pinyin": "jian geng",
+        "gloss": "sorting out stems"
+      },
+      {
+        "original": "大叶黄茶",
+        "pinyin": "da ye huang cha",
+        "gloss": "large leaf yellow tea"
       }
     ],
     "rev": 1,
-    "scope": "tea scented with Osmanthus fragrans",
-    "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
+    "scope": "How stem material arises",
+    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
     "sourceIds": [
-      "osmanthus-longjing-2024",
-      "wikipedia-zh-huacha"
+      "huang-stems-2024",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "tea scented with Osmanthus fragrans",
-        "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "scope": "How stem material arises",
+        "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 35 percent and yellow tea picking opened",
         "evidenceIds": [
-          "EVIDENCE-A78487EE12DA585C632987D8",
-          "EVIDENCE-3B88389BBB196BCB53DF6488"
+          "EVIDENCE-1E59E9C373EC9728701E866D",
+          "EVIDENCE-8D2D65220DC1B9C3186D8184"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "osmanthus-scented:history",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "history",
-    "label": "A Ming recipe",
+    "claimId": "old-tea-stems:stems-why",
+    "pageId": "old-tea-stems",
+    "sectionKey": "stems-why",
+    "label": "The sweet part of the shoot",
     "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "flower scenting in Ming manuals",
-    "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "flower scenting in Ming manuals",
-        "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-04CCBB4DECA7A18F2988A5BE",
-          "EVIDENCE-00DD99A4BF622F6B16210184"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:living-flower-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "living-flower-why",
-    "label": "The flower is still working",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Osmanthus red tea scented at different leaf moisture levels",
-    "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-    "sourceIds": [
-      "osmanthus-moisture-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Osmanthus red tea scented at different leaf moisture levels",
-        "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C6A9EA1F478A062215976EBE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:making",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "making",
-    "label": "Scenting, yin zhi",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
+      "grade": "old-tea-stems"
     },
     "terms": [
       {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting tea with flowers"
+        "original": "茶氨酸",
+        "pinyin": "cha an suan",
+        "gloss": "theanine"
       }
     ],
     "rev": 1,
-    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
+    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
     "sourceIds": [
-      "osmanthus-black-2026",
-      "wikipedia-zh-huacha"
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "zhang-stems-2022"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-        "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D337B8EF549A20842ABFC4E9",
-          "EVIDENCE-87720DC59874A2BC91412C67"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:natural-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "natural-why",
-    "label": "Osmanthus smell without osmanthus",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-    "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-    "sourceIds": [
-      "beta-ionone-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-        "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C82354D9169CD1108F2989AD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:notice",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of osmanthus scented tea",
-    "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions of osmanthus scented tea",
-        "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-8C68C82575F0590448844B6E",
-          "EVIDENCE-3EDB8DBBC073AA9758C4A878"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pasha:against-neighbours",
-    "pageId": "pasha",
-    "sectionKey": "against-neighbours",
-    "label": "The quieter neighbour",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-    "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-        "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
+        "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+        "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
         "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Hekai comparison checked; reputation agrees across the note.",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four studies opened; storage finding folded in from the cut section",
         "evidenceIds": [
-          "EVIDENCE-531670ED898BA0707ACD8B61"
+          "EVIDENCE-474EFA9F5C56667275BE346E",
+          "EVIDENCE-FFC6E1AD29109566FB96C9D9",
+          "EVIDENCE-51230231E2C28BFA7D1C829D",
+          "EVIDENCE-BC678B95E5C66CE4808B7D2C",
+          "EVIDENCE-FB4F8F80AC0F3E89E661ADE1"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "pasha:gardens-and-people",
-    "pageId": "pasha",
-    "sectionKey": "gardens-and-people",
-    "label": "Hani gardens around the villages",
-    "axis": "place",
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing oolong",
+    "axis": "type",
     "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
+      "type": "Oolong"
     },
-    "terms": [
-      {
-        "original": "僾尼",
-        "pinyin": "Aini",
-        "gloss": "a branch of the Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "People, gardens and tree age at Pasha.",
-    "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "People, gardens and tree age at Pasha.",
-        "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across the note; tree age kept as an estimate.",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pasha:height-why",
-    "pageId": "pasha",
-    "sectionKey": "height-why",
-    "label": "Why the high sample smelled more of flowers",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample per village, 2022 harvest.",
-    "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
+      },
       {
-        "rev": 1,
+        "rev": 2,
         "origin": "approved",
-        "scope": "One sample per village, 2022 harvest.",
-        "text": "In a 2026 study, 13 sun-dried green teas from across Xishuangbanna were made the same way in 2022. Among the ten from Menghai and nearby, two stood apart for a floral and fruity aroma, and they were the two highest, one of them Pasha at 1800 metres. They carried more linalool and limonene, scent molecules also found in flowers and citrus peel, and more theanine, the amino acid behind a brothy sweetness. The authors point to the softer, scattered light of high ground. Height is not everything, though: three teas from the Mengla side, picked at only 1300 to 1400 metres, smelled more floral still.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in the open paper; added its own finding that height is not the main driver.",
-        "evidenceIds": [
-          "EVIDENCE-29CF90135B7436F395C51AD2",
-          "EVIDENCE-9B3576F276D4BCD17AE658E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pasha:land",
-    "pageId": "pasha",
-    "sectionKey": "land",
-    "label": "A high, misty mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude and climate of the Pasha gardens.",
-    "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Altitude and climate of the Pasha gardens.",
-        "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Altitudes checked in Table 1 of the study.",
-        "evidenceIds": [
-          "EVIDENCE-319E4C2A19E80B5B6E51599C"
-        ]
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

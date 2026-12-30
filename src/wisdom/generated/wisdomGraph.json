@@ -68,6 +68,14 @@
       "parent": "oolong"
     },
     {
+      "id": "aged-white-tea",
+      "label": "Aged white tea",
+      "kind": "leaf_grade",
+      "cn": "老白茶",
+      "leaf": "white",
+      "kindOf": "white"
+    },
+    {
       "id": "ailao-mountain",
       "label": "Ailao Mountain",
       "kind": "tea_area",
@@ -156,6 +164,14 @@
       "leaf": "red-dark"
     },
     {
+      "id": "awa-bancha",
+      "label": "Awa bancha",
+      "kind": "tea_type",
+      "cn": "阿波晩茶",
+      "leaf": "dark",
+      "parent": "dark"
+    },
+    {
       "id": "ba-xian",
       "label": "Ba Xian (Eight Immortals Dancong)",
       "kind": "cultivar",
@@ -241,6 +257,14 @@
       "cn": "篓装茶",
       "leaf": "dark",
       "kindOf": "dark"
+    },
+    {
+      "id": "batabata-cha",
+      "label": "Batabata cha",
+      "kind": "tea_type",
+      "cn": "バタバタ茶",
+      "leaf": "dark",
+      "parent": "dark"
     },
     {
       "id": "bei-dou",
@@ -534,6 +558,14 @@
       "country": "china"
     },
     {
+      "id": "dry-stored",
+      "label": "Dry storage",
+      "kind": "leaf_grade",
+      "cn": "干仓",
+      "leaf": "dark",
+      "open": "any"
+    },
+    {
       "id": "enshi-yulu",
       "label": "Enshi Yulu",
       "kind": "tea_type",
@@ -666,6 +698,14 @@
       "cn": "人参乌龙",
       "leaf": "oolong-rolled",
       "parent": "oolong"
+    },
+    {
+      "id": "goishi-cha",
+      "label": "Goishi cha",
+      "kind": "tea_type",
+      "cn": "碁石茶",
+      "leaf": "dark",
+      "parent": "dark"
     },
     {
       "id": "goko",
@@ -983,6 +1023,14 @@
       "cn": "印雑131",
       "leaf": "green-needle",
       "growsIn": "shizuoka"
+    },
+    {
+      "id": "ishizuchi-kurocha",
+      "label": "Ishizuchi kurocha",
+      "kind": "tea_type",
+      "cn": "石鎚黒茶",
+      "leaf": "dark",
+      "parent": "dark"
     },
     {
       "id": "japan",
@@ -1596,6 +1644,17 @@
       "cn": "木州",
       "leaf": "green",
       "parent": "northern-vietnam-highlands"
+    },
+    {
+      "id": "moonlight-white",
+      "label": "Moonlight White",
+      "kind": "tea_type",
+      "cn": "月光白",
+      "leaf": "white",
+      "parent": "white",
+      "madeIn": [
+        "jinggu"
+      ]
     },
     {
       "id": "mother-tree",
@@ -2803,6 +2862,14 @@
       "cn": "在来",
       "leaf": "green-needle",
       "growsIn": "japan"
+    },
+    {
+      "id": "zhangping-shui-xian",
+      "label": "Zhangping Shui Xian",
+      "kind": "tea_type",
+      "cn": "漳平水仙",
+      "leaf": "oolong",
+      "parent": "oolong"
     },
     {
       "id": "zhao-an-county-fujian",

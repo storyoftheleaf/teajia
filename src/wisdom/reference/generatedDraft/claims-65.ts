@@ -5,121 +5,206 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
-    "claimId": "tuo-cha:xiaguan-history",
-    "pageId": "tuo-cha",
-    "sectionKey": "xiaguan-history",
-    "label": "A Xiaguan shape",
-    "axis": "grade",
-    "basis": "sourced",
+    "claimId": "tieguanyin:osmanthus",
+    "pageId": "tieguanyin",
+    "sectionKey": "osmanthus",
+    "label": "Osmanthus Tieguanyin",
+    "axis": "type",
+    "basis": "trade_knowledge",
     "listingEligible": true,
     "appliesWhen": {
-      "grade": "tuo-cha"
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi"
+      ],
+      "name_includes": [
+        "osmanthus"
+      ]
     },
     "terms": [
       {
-        "original": "下关",
-        "pinyin": "Xiaguan",
-        "gloss": "the town in Dali"
-      },
-      {
-        "original": "永昌祥",
-        "pinyin": "Yongchangxiang",
-        "gloss": "the trading firm"
+        "original": "桂花铁观音",
+        "pinyin": "guìhuā tiěguānyīn",
+        "gloss": "osmanthus Tieguanyin"
       }
     ],
     "rev": 1,
-    "scope": "Where and when the shape took its modern form.",
-    "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
-    "sourceIds": [
-      "wikipedia-puer",
-      "wikipedia-zh-tuocha",
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+    "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Where and when the shape took its modern form.",
-        "text": "The modern tuo comes from Xiaguan in Dali, the old caravan town below Erhai lake. The date usually given is 1902, when the trading house Yongchangxiang is credited with it, though other years are told. It suited the road. Several domes were wrapped, tied in a row and bound in straw for the mule trains, and one dome was far easier to buy than a whole brick. When a new factory opened there in 1941 it split its work by market: tight tea and cakes for Tibet, tuo for Sichuan. The name is explained by the round shape or by the Tuo river on the trade route, and neither is settled.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Entries opened; 1902 told as the usual date so it agrees with the live Dali page",
-        "evidenceIds": [
-          "EVIDENCE-D68A471A4530361C144C0562",
-          "EVIDENCE-C81458CA2226D564172520CC",
-          "EVIDENCE-4132C1ED2A6543FE512ADDA9",
-          "EVIDENCE-E5E477DC1B36E001E3830EB8"
-        ]
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Osmanthus Tieguanyin is a scented tea. Fresh osmanthus flowers are layered with the finished tea, which takes up their scent, and the tea is then dried again.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tuo-fu-hou:definition",
-    "pageId": "tuo-fu-hou",
+    "claimId": "tieguanyin:styles",
+    "pageId": "tieguanyin",
+    "sectionKey": "styles",
+    "label": "Light, roasted and aged",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "anxi"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "tieguanyin",
+        "guanyin",
+        "guan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "清香",
+        "pinyin": "qīngxiāng",
+        "gloss": "light fragrance"
+      },
+      {
+        "original": "浓香",
+        "pinyin": "nóngxiāng",
+        "gloss": "strong fragrance"
+      },
+      {
+        "original": "陈香",
+        "pinyin": "chénxiāng",
+        "gloss": "aged fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+    "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oolong from Anxi; osmanthus only on teas named for it",
+        "text": "Anxi Tieguanyin is sorted by style. The light-fragrance kind, qingxiang, is lightly oxidised and lightly roasted or not roasted at all, with a fresh orchid fragrance and a green-gold liquor. The strong-fragrance kind, nongxiang, is more oxidised and roasted, with a darker leaf, a gold to amber liquor and toasted, caramel and fruit notes. A third kind, chenxiang or old Tie, is Tieguanyin kept for years. The roasted style is the older one; the light green style is newer and took over in Anxi from the 1990s, and the roasted style is said to be slowly coming back.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 20)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tong-tian-xiang:definition",
+    "pageId": "tong-tian-xiang",
     "sectionKey": "definition",
-    "label": "The bush behind the hollow",
+    "label": "What Tong Tian Xiang is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "tong-tian-xiang"
+    },
+    "terms": [
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "fragrance reaching the sky"
+      },
+      {
+        "original": "姜花香",
+        "pinyin": "jiang hua xiang",
+        "gloss": "ginger flower fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two names and what they mean.",
+    "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Two names and what they mean.",
+        "text": "Tong Tian Xiang, the fragrance that reaches the sky, is a Phoenix Mountain Dancong of the ginger flower type, Jiang Hua Xiang, and the two names are used for one another. The first speaks of how high and far the scent carries. The second says what it recalls: the white ginger lily, with a light touch of ginger itself that some people find in the cup.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three independent places agree; matches live Dancong list",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tong-tian-xiang:family",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "family",
+    "label": "Ginger among the ten scents",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tuo-fu-hou"
+      "cultivar": "tong-tian-xiang"
     },
     "terms": [
       {
-        "original": "塌堀后",
-        "pinyin": "ta ku hou",
-        "gloss": "behind the hollow, the place name"
-      },
-      {
-        "original": "凹富后",
-        "pinyin": "ao fu hou",
-        "gloss": "the same name in kinder characters"
-      },
-      {
-        "original": "丹湖",
-        "pinyin": "dan hu",
-        "gloss": "a village on Phoenix Mountain"
+        "original": "黄柏梓",
+        "pinyin": "huang bai zi",
+        "gloss": "Phoenix tea scholar"
       }
     ],
     "rev": 1,
-    "scope": "Name, place and spellings",
-    "text": "Tuo Fu Hou is a gardenia bush of Phoenix Mountain, named for the spot where its mother tree grew: behind a hollow in the ground, near Dan Hu village. The local word for the hollow has no settled spelling, so the same tea is written with several sets of characters, some of them chosen because they contain the word for wealth. Ao Fu Hou is this tea too. A 2025 study lists a gardenia bush as Tuo Fu Xiang, which appears to be this one.",
+    "scope": "The ten fragrance sorting and its limits.",
+    "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
     "sourceIds": [
-      "liu-isotope-2025"
+      "global-tea-hut-2022-06-p23"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Name, place and spellings",
-        "text": "Tuo Fu Hou is a gardenia bush of Phoenix Mountain, named for the spot where its mother tree grew: behind a hollow in the ground, near Dan Hu village. The local word for the hollow has no settled spelling, so the same tea is written with several sets of characters, some of them chosen because they contain the word for wealth. Ao Fu Hou is this tea too. A 2025 study lists a gardenia bush as Tuo Fu Xiang, which appears to be this one.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree; gardenia placing matched in the isotope study",
+        "scope": "The ten fragrance sorting and its limits.",
+        "text": "Ginger is one of the ten fragrances by which Phoenix Dancong is usually sorted. The sorting is recent, and the local tea scholar Huang Bai Zi calls it a first step, not yet precise or complete. Each heading covers subtypes that differ in leaf, season and strength of scent, so two ginger flower teas need not come from the same kind of tree. No ginger is added to the leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 opened",
         "evidenceIds": [
-          "EVIDENCE-B06F278B9D1DA8419F7AE477"
+          "EVIDENCE-EE80FEA4E9E8368A73030B1F",
+          "EVIDENCE-0A03FA3DF061A75A5063977C"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "tuo-fu-hou:dna-why",
-    "pageId": "tuo-fu-hou",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
+    "claimId": "tong-tian-xiang:lookalikes",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "lookalikes",
+    "label": "Jiang Mu Xiang, its near namesake",
     "axis": "plant",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "tuo-fu-hou"
+      "cultivar": "tong-tian-xiang"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "mother ginger fragrance"
+      }
+    ],
     "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "In a 2022 study that read the chloroplast genome of 30 Dancong kinds, Tuo Fu Hou came out beside Da Wu Ye, the big dark leaf. Both are gardenia teas, so for once the nose and the mother line point the same way. The chloroplast carries only the seed parent's side, and the genomes of all 30 teas were very alike, so this is a hint of kinship and does not say which bush came first.",
+    "scope": "The related name and its uncertain boundary.",
+    "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
     "sourceIds": [
+      "global-tea-hut-2022-06-p23",
       "liu-2022-oolong-chloroplast"
     ],
     "reviewState": "approved",
@@ -127,840 +212,739 @@ export const PART: readonly DraftClaim[] = [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "In a 2022 study that read the chloroplast genome of 30 Dancong kinds, Tuo Fu Hou came out beside Da Wu Ye, the big dark leaf. Both are gardenia teas, so for once the nose and the mother line point the same way. The chloroplast carries only the seed parent's side, and the genomes of all 30 teas were very alike, so this is a hint of kinship and does not say which bush came first.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "uji:history",
-    "pageId": "uji",
-    "sectionKey": "history",
-    "label": "How Uji became the true tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "本茶",
-        "pinyin": "honcha",
-        "gloss": "true tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Medieval history of Uji tea",
-    "text": "In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto, and it was called honcha, true tea, as against all the rest. Seed from there is said to have been carried to Uji by the monk Myoe. In 1383 Uji was still ranked second. By 1460 it was the shogun's favourite, and by the end of the 1500s it had taken over the title of true tea. The rise of the tea ceremony, with its demand for powdered tea, did much of the work.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-en-uji-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Medieval history of Uji tea",
-        "text": "In medieval Japan the tea that counted came from Toganoo, in the hills of Kyoto, and it was called honcha, true tea, as against all the rest. Seed from there is said to have been carried to Uji by the monk Myoe. In 1383 Uji was still ranked second. By 1460 it was the shogun's favourite, and by the end of the 1500s it had taken over the title of true tea. The rise of the tea ceremony, with its demand for powdered tea, did much of the work.",
+        "scope": "The related name and its uncertain boundary.",
+        "text": "A second Dancong name sits very close: Jiang Mu Xiang, after mature ginger root, which some lists use for the ginger heading itself. Some accounts treat the two as one family, and others keep the root and the flower apart as different bushes. A 2022 genetic study sampled a Jiang Mu Xiang among its 30 Dancong kinds, but did not test the two names against each other, so the question is still open.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; dates 1383, 1460 and 1500s confirmed",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Global Tea Hut p29 and Liu 2022 sample list opened",
         "evidenceIds": [
-          "EVIDENCE-4A7375F068650AE3FE295C41",
-          "EVIDENCE-C644AF97659F1547DA5FA4E2"
+          "EVIDENCE-521D1FDD0243757336C9973B",
+          "EVIDENCE-4FFF94A67D342A8894B03B99"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "uji:shade-and-sencha",
-    "pageId": "uji",
-    "sectionKey": "shade-and-sencha",
-    "label": "Shade and the rolled leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "覆下栽培",
-        "pinyin": "oishita saibai",
-        "gloss": "growing under a roof"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      }
-    ],
-    "rev": 1,
-    "scope": "Techniques originating in the Uji area",
-    "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
-    "sourceIds": [
-      "wikipedia-en-uji-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Techniques originating in the Uji area",
-        "text": "Two ways of working that now mark Japanese tea began here. By the 15th century Uji growers were roofing their bushes with reeds and straw before picking, which gave the deep green, sweet leaf that matcha is ground from. In 1738 Nagatani Soen, a grower from nearby Ujitawara who could not use the covered gardens, worked out how to steam and roll open-grown leaf for infusing: sencha. Gyokuro later joined the two ideas, shaded leaf rolled as sencha is.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-27FE528137F24644587FF331",
-          "EVIDENCE-B6766F582883DB24A4529D4E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "uji:shade-why",
-    "pageId": "uji",
-    "sectionKey": "shade-why",
-    "label": "Why shade sweetens the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "テアニン",
-        "pinyin": "teanin",
-        "gloss": "theanine"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shading chemistry in tea generally",
-    "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
-    "sourceIds": [
-      "japan-green-tea-compounds-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shading chemistry in tea generally",
-        "text": "Theanine, the amino acid behind much of the brothy sweetness in tea, gathers in the young shoot. Under open sun it is quickly broken down into glutamic acid and ethylamine, and the carbon from the ethylamine goes largely into catechins, which taste bitter and astringent. A roof over the bush slows that turn: more theanine stays as theanine and fewer catechins are built. The leaf also makes more chlorophyll in the dim light, which is why shaded tea is such a deep green. In Uji this was learned by eye and tongue centuries before anyone could name the molecules.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 2026 Molecules review opened; mechanism matches its matcha section",
-        "evidenceIds": [
-          "EVIDENCE-41E18B9FA6B7BD131A7E792A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "uji:where-it-is",
-    "pageId": "uji",
-    "sectionKey": "where-it-is",
-    "label": "Where Uji is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "uji"
-      ]
-    },
-    "terms": [
-      {
-        "original": "宇治茶",
-        "pinyin": "Uji-cha",
-        "gloss": "Uji tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The city and the Uji tea name",
-    "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
-    "sourceIds": [
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-zh-uji-tea-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The city and the Uji tea name",
-        "text": "Uji is a city just south of Kyoto, and its name in tea reaches well past the city. The inland hills around it have colder winters and hotter summers than the coast, with dew and mist from the streams and from Lake Biwa. Uji tea today means more than town leaf: most of it is grown in Kyoto, Nara, Shiga or Mie and finished by makers in Kyoto Prefecture by methods that began in the Uji area.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-158C45BC489ACEAC131108C0",
-          "EVIDENCE-7C7B0EE3359A7A1340440559"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:definition",
-    "pageId": "ujihikari",
-    "sectionKey": "definition",
-    "label": "What Ujihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, breeder, year, use",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace origin quoted; institute, 1954 list and present use in Kyoto Prefecture papers",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:plant",
-    "pageId": "ujihikari",
-    "sectionKey": "plant",
-    "label": "The leaf",
+    "claimId": "tong-tian-xiang:story",
+    "pageId": "tong-tian-xiang",
+    "sectionKey": "story",
+    "label": "A scent that goes up",
     "axis": "plant",
     "basis": "trade_knowledge",
     "listingEligible": false,
     "appliesWhen": {
-      "cultivar": "ujihikari"
+      "cultivar": "tong-tian-xiang"
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "姜母香",
+        "pinyin": "jiang mu xiang",
+        "gloss": "ginger root scent"
+      },
+      {
+        "original": "通天香",
+        "pinyin": "tong tian xiang",
+        "gloss": "the scent that reaches the sky"
+      }
+    ],
     "rev": 1,
-    "scope": "Leaf form, scent, hardiness",
-    "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
+    "scope": "The name story, told as a story",
+    "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
     "sourceIds": [],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Leaf form, scent, hardiness",
-        "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
+        "scope": "The name story, told as a story",
+        "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reworded by the reader so the two names stay an open question",
         "evidenceIds": []
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "valle-del-cauca:bitaco",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "bitaco",
-    "label": "Bitaco, tea beside a cloud forest",
+    "claimId": "tongmu-village-wuyi:bushes-why",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "bushes-why",
+    "label": "What the DNA of the old bushes shows",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "valle del cauca"
+        "tongmu"
       ]
     },
-    "terms": [],
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha, vegetable tea"
+      },
+      {
+        "original": "星村",
+        "pinyin": "Xīngcūn",
+        "gloss": "Xingcun, a town on the rock tea side"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      }
+    ],
     "rev": 1,
-    "scope": "Bitaco and its plantation",
-    "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
+    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
     "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
+      "liu-2022-wuyi-snp"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Bitaco and its plantation",
-        "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; plantation name left out",
+        "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+        "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: groups, sample count and the authors suggestion all found in the text",
         "evidenceIds": [
-          "EVIDENCE-0B8F9C9ACEBA0AF4515764C2",
-          "EVIDENCE-E99B4F649C7080E42F2A09D6"
+          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
+          "EVIDENCE-FE570DF1EA8401F8E060C0A5"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "valle-del-cauca:mountain-setting",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "mountain-setting",
-    "label": "Fog at the pass",
+    "claimId": "tongmu-village-wuyi:forest",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "forest",
+    "label": "Tea inside a reserve",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "valle del cauca"
+        "tongmu"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Terrain around the plantation",
-    "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
+    "scope": "Protected forest around the village",
+    "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
     "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
+      "global-tea-hut-2017-06-p33",
+      "wiki-wuyi-en"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Terrain around the plantation",
-        "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pass, fog and roads read in both articles",
+        "scope": "Protected forest around the village",
+        "text": "Tongmu lies within the Wuyishan National Nature Reserve, some 565 square kilometres of protected forest on the western side of the range, so the gardens here are pockets in woodland and not an open tea plain. The forest is part of the tea's history too. Villagers cooked and kept warm with pine fires, and the smoke rose into the lofts where the leaf was withering.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Reserve area 56,527 ha and pine fires opened; the claim about the largest forest in the world removed",
         "evidenceIds": [
-          "EVIDENCE-079874402050A7064DC0C9D6",
-          "EVIDENCE-7FA60CD1A924D993190C4448"
+          "EVIDENCE-42CB94A7CD6BADD843CB76B5",
+          "EVIDENCE-223F80237A18639A88D328A8"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "valle-del-cauca:where-it-is",
-    "pageId": "valle-del-cauca",
+    "claimId": "tongmu-village-wuyi:new-tea",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "new-tea",
+    "label": "A village that changed its tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Smoked and unsmoked styles",
+    "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+    "sourceIds": [
+      "lapsang-enwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Smoked and unsmoked styles",
+        "text": "Tongmu became known abroad for its smoked tea, and later for leaving the smoke out. An unsmoked Lapsang was developed in the village early in this century and found its buyers mostly in China. Both styles now come from the same slopes, so Tongmu on a label does not tell you whether a tea is smoky.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Encyclopedia opened; early this century agrees with about 2005 on the live Lapsang page",
+        "evidenceIds": [
+          "EVIDENCE-8D9A0DDF752633A2EC575BBB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:weather",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "weather",
+    "label": "Cold, wet and short of sun",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and soil of the Tongmu growing area",
+    "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+    "sourceIds": [
+      "wiki-xiaozhong-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Climate and soil of the Tongmu growing area",
+        "text": "Weather sets this ground apart. Mountains close in on all sides, the air is cold, and more than 2,300 millimetres of rain fall in a year. Fog comes on more than 100 days, the hours of sun are short, and the frost season is long. The soil is moist, loose and rich in organic matter. Together these conditions keep the young shoots tender for longer.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Chinese encyclopedia opened: rain, fog days, soil and tender shoots all in the same passage",
+        "evidenceIds": [
+          "EVIDENCE-9650FE1B0F923FB25203423B",
+          "EVIDENCE-6D2AE9DE17DD7A89624D9AF2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongmu-village-wuyi:where-it-is",
+    "pageId": "tongmu-village-wuyi",
     "sectionKey": "where-it-is",
-    "label": "Where Valle del Cauca is",
+    "label": "Where Tongmu is",
     "axis": "place",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
       "origin_includes": [
-        "valle del cauca"
+        "tongmu"
       ]
     },
-    "terms": [],
-    "rev": 1,
-    "scope": "The department's location and land",
-    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-    "sourceIds": [
-      "wikipedia-valle-del-cauca"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
+    "terms": [
       {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The department's location and land",
-        "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Department article opened",
-        "evidenceIds": [
-          "EVIDENCE-F447D79F4CF50553C200C477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup",
-    "label": "Slow trees, small harvests",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Growing conditions and reported character",
-    "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p37"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Growing conditions and reported character",
-        "text": "The trees here are scattered among much taller forest trees, too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard. People look to these grounds for a marked fragrance, a thick, sweet and smooth liquor and a lingering aftertaste. Teas from the Manla side of Yiwu, which includes Wangong, are also said to carry a faint scent of sticky rice.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Shade, slow growth and rice scent cited",
-        "evidenceIds": [
-          "EVIDENCE-1203ADE27D94F9BFD945422E",
-          "EVIDENCE-80D9EC2180F2D3BB2E386C83"
-        ]
+        "original": "桐木",
+        "pinyin": "Tóngmù",
+        "gloss": "Tongmu village"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Growing conditions and reported character",
-        "text": "The trees are too far apart and too shaded to be farmed like a garden. Light is limited, spring shoots come slowly, and a dry year cuts the harvest hard.",
-        "approvedAt": "2026-12-29",
-        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
-        "evidenceIds": [
-          "EVIDENCE-1203ADE27D94F9BFD945422E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:forest-and-cup-why",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "forest-and-cup-why",
-    "label": "What forest changes in the leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-    "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-    "sourceIds": [
-      "forest-terrace-tea-sandu-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One forest and terrace comparison in Guizhou, not in Yiwu",
-        "text": "Forest tea and terrace tea can be told apart in the laboratory. A 2026 study in Sandu, Guizhou, compared shoots from the two and counted 864 compound signals that differed, 374 of them stronger in the forest leaf. The pathway that builds flavonoids and other defence compounds stood out, and a key gene at its entrance behaved differently. The authors say their findings still need confirming: nothing was tasted and no exact amounts were measured. So growing in forest changes the plant's chemistry, but the study does not show that the change makes a better cup, or what happens at Wangong or Bohetang.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; its own limits stated",
-        "evidenceIds": [
-          "EVIDENCE-38D0A41A5EAF97802FD8B6BC",
-          "EVIDENCE-B7FE05E3C9881E4E29867CB5",
-          "EVIDENCE-DC8C316D92EBD56878AAF720"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:found-again-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "found-again-history",
-    "label": "Who picks it now",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "Modern harvest at Wangong",
-    "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Modern harvest at Wangong",
-        "text": "The old trees came back into use around 2003, when Yao villagers from Dingjia learned in Yiwu town that leaf could be sold, and went looking in the forest. At first they carried it home on their backs in banana leaves, and it arrived yellowed. Prices then climbed year after year, neighbouring Lantian village began picking there too, and in 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source and matched",
-        "evidenceIds": [
-          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
-        ]
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
       },
       {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Modern harvest at Wangong",
-        "text": "Villagers from neighbouring Lantian began picking at Wangong too. In 2012 the local government split the ground, two parts to Dingjia and one to Lantian.",
-        "approvedAt": "2026-12-29",
-        "reason": "Cut only what the new leaf and story, approved by Adrian on 2026-12-29, now say.",
-        "evidenceIds": [
-          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6"
-        ]
+        "original": "正山小种",
+        "pinyin": "Zhèngshān Xiǎozhǒng",
+        "gloss": "Zhengshan Xiaozhong, Lapsang Souchong"
       }
     ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:leaf",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "leaf",
-    "label": "Mansa: tea from deep forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [],
     "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
+    "scope": "Location and setting",
+    "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p17"
+      "wiki-wuyi-en",
+      "wiki-xiaozhong-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "The old trees here are scattered through deep forest, under much taller trees, so they get little sun and grow slowly. The tea is thick and sweet, very fragrant, and it tastes wild.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "scope": "Location and setting",
+        "text": "Tongmu is a mountain village of Wuyishan City, in the west of the Wuyi range and close to the Jiangxi border. The name also appears as Tongmu Guan, the Tongmu pass. It lies well away from the red sandstone cliffs of the rock tea country: on this side the peaks are volcanic rock and granite. This is the home of Zhengshan Xiaozhong, known in the West as Lapsang Souchong, and high gardens nearby, where three counties meet, make it as well.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both encyclopedias opened; location agrees with the live Wuyi and Lapsang pages",
         "evidenceIds": [
-          "EVIDENCE-042CEF5ED8BA6A3C6D9BD3AE",
-          "EVIDENCE-A769A8FFC5DA1017F9745B86"
+          "EVIDENCE-3316A1755E4018757CB35FB9",
+          "EVIDENCE-568BA4019E212143F8CCE3CA"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wangong-and-bohetang:story",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "story",
-    "label": "The mountain that lost its name to Yiwu",
+    "claimId": "tongqinghao:antique-cakes",
+    "pageId": "tongqinghao",
+    "sectionKey": "antique-cakes",
+    "label": "Antique cakes and the price of the name",
     "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼撒",
-        "pinyin": "mànsā",
-        "gloss": "Mansa"
-      },
-      {
-        "original": "弯弓",
-        "pinyin": "wāngōng",
-        "gloss": "Wangong"
-      }
-    ],
-    "rev": 1,
-    "scope": "The leaf and the story, legends told as legends.",
-    "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p17"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The leaf and the story, legends told as legends.",
-        "text": "If you have had Yiwu tea from the deep forest, you may have been drinking Mansa.\n\nIts biggest village was Wangong, with more than four hundred families, some Han and some Hui Muslims. It had a mosque and a temple to the war god Guan Yu. Between 1874 and 1894 three great fires went over the mountain. People left, and nobody is sure why they never came back. Some say malaria, some say fighting. When the government next wrote down its six tea mountains, Mansa was gone from the list and Yiwu was in its place.\n\nThe forest closed over Wangong for about a hundred years. Then in 2003 some Yao villagers from Dingjia, about ten kilometres away, heard in town that people would pay for tea leaves. They went looking in the forest and found the old trees.\n\nThey carried the leaf home on their backs, wrapped in banana leaves. In 2005 it sold for less than one yuan a kilo. By 2012 it was 700.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
-        "evidenceIds": [
-          "EVIDENCE-4B793B68403427DAA377F67F",
-          "EVIDENCE-C5C481CF66B3903930A68928",
-          "EVIDENCE-AF3F7B1B64CDE2ACB3A20EF6",
-          "EVIDENCE-1E7BD0662C240ACF65A732B6",
-          "EVIDENCE-A48CB6418FE17ED757A4E147"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wangong-and-bohetang:wangong-history",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "wangong-history",
-    "label": "",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Qing period Wangong village",
-    "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-    "sourceIds": [],
-    "reviewState": "withdrawn",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing period Wangong village",
-        "text": "Before the 1850s Wangong was the largest village on Mansa, with more than four hundred Han and Hui families, a mosque and a temple to Guan Yu. Three great forest fires struck the mountain between 1874 and 1894, and people drifted away. By the end of the Guangxu reign the village was empty. Why it never came back is argued, with malaria and unrest both suggested. Only foundations and broken walls remain among the trees.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Read in the source; ethnic strife softened to unrest",
-        "evidenceIds": [
-          "EVIDENCE-4B793B68403427DAA377F67F",
-          "EVIDENCE-C5C481CF66B3903930A68928"
-        ]
-      }
-    ],
-    "withdrawn": {
-      "at": "2026-12-29",
-      "reason": "Told in full by the story Adrian approved on 2026-12-29."
-    }
-  },
-  {
-    "claimId": "wangong-and-bohetang:where-they-are",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "where-they-are",
-    "label": "Two forest grounds of old Mansa",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wangong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弯弓",
-        "pinyin": "Wangong",
-        "gloss": "bent bow"
-      },
-      {
-        "original": "薄荷塘",
-        "pinyin": "Bohetang",
-        "gloss": "mint pond"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two forest tea grounds and who holds them",
-    "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+    "scope": "standing of antique cakes",
+    "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p17"
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2018-06-p43"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The two forest tea grounds and who holds them",
-        "text": "Wangong and Bohetang are two tea grounds in the forest of the Yiwu mountains, both part of the older Mansa tea mountain. With Chawangshu they are often named as the three leading grounds of the Yiwu area today. Wangong is worked from the Yao village of Dingjia, just over 10 kilometres away. Bohetang, whose name reads as mint pond, has only a few dozen old trees, which belong to Pazhahe village.",
+        "scope": "standing of antique cakes",
+        "text": "Cakes from before the war are collectors' pieces, counted among the classic antique pu'er beside those of Songpin and Tongxing. Since 2004 they have changed hands at very high prices, and many people have joined in reviving the old labels. That standing belongs to the surviving old cakes. It says nothing about a newer tea that carries the same words.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Ownership and tree count read in the source",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles read in full",
         "evidenceIds": [
-          "EVIDENCE-3DD9928B3374F6F88FD53F73",
-          "EVIDENCE-8D8847D9947FFF5EBA7578EC"
+          "EVIDENCE-E97C739B4CB7C3FFF7015C93",
+          "EVIDENCE-7DA84AAEDDE353CD9D32A80F"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wangong-and-bohetang:yao-story",
-    "pageId": "wangong-and-bohetang",
-    "sectionKey": "yao-story",
-    "label": "The soybeans and the watermelon",
+    "claimId": "tongqinghao:bridge-story",
+    "pageId": "tongqinghao",
+    "sectionKey": "bridge-story",
+    "label": "The bridge that kept washing away",
     "axis": "maker_history",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wangong"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [
       {
-        "original": "李志明",
-        "pinyin": "lǐ zhìmíng",
-        "gloss": "Li Zhiming"
+        "original": "永安桥",
+        "pinyin": "yǒng’ān qiáo",
+        "gloss": "the bridge of eternal peace"
       },
       {
-        "original": "瑶族",
-        "pinyin": "yáozú",
-        "gloss": "Yao people"
+        "original": "承天桥",
+        "pinyin": "chéngtiān qiáo",
+        "gloss": "the bridge that holds up the sky"
       }
     ],
     "rev": 1,
-    "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
-    "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+    "scope": "The three bridges over the Mozhe river.",
+    "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
     "sourceIds": [
-      "global-tea-hut-2021-06-p17"
+      "global-tea-hut-2018-06-p43"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The Yao of Dingjia, and Li Zhiming's own memory.",
-        "text": "The Yao of Dingjia used to move every few years, burning a patch of forest, planting corn, then moving on.\n\nLi Zhiming, who grows tea in Dingjia, remembers the years before that. The day he went to ask for his wife, he walked the mountain with twenty kilos of soybeans on his back, because her village had none, and a watermelon, because her mother loved them. He arrived after nine at night. Her mother looked at him coldly and didn't ask if he had eaten. He cooked his own dinner. Aiyo, yo, yo, he says.",
+        "scope": "The three bridges over the Mozhe river.",
+        "text": "Tongqinghao pressed its Yiwu leaf into loose round cakes, and they left by horse caravan. The road north crossed the Mozhe river. Every summer the river flooded.\n\nThe first stone bridge was begun in 1830 and took six years. They named it Yong'an, eternal peace. A few years later a flood took it. The second was finished in 1850 and lasted about fifty years. Then a flood took that one.\n\nIn 1917 Liu Kuiguang, who owned Tongqinghao, helped raise the money for a third. It cost about 19,000 silver coins and only about 14,000 came in, so his family paid the rest. They called it the bridge that holds up the sky. In 1920 he was given a tablet for doing what was right, and people who carry on the Tongqing name still print its words on their business cards.\n\nThat bridge stood for more than eighty years. In 2002 a flood took it.",
         "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
         "evidenceIds": [
-          "EVIDENCE-C43CD113FBFF892D5C97C6CF",
-          "EVIDENCE-D15D854ECA129B35AA4F080B"
+          "EVIDENCE-9B754230E15C806C3D1308DE",
+          "EVIDENCE-5E540E45BADD46D8BF560D1A",
+          "EVIDENCE-5DA5EFA135E0007D277AFBE0",
+          "EVIDENCE-D9101D8094F0A23CD7D36045"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wazuka-town-kyoto:history",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "history",
-    "label": "Temple tea on the mountain",
-    "axis": "place",
+    "claimId": "tongqinghao:cakes-history",
+    "pageId": "tongqinghao",
+    "sectionKey": "cakes-history",
+    "label": "Loose pressing, a white horse and two lions",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wazuka"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [
       {
-        "original": "海住山寺",
-        "pinyin": "Kaijusen-ji",
-        "gloss": "the temple credited with the first planting"
+        "original": "龙马同庆",
+        "pinyin": "long ma tong qing",
+        "gloss": "dragon horse mark"
+      },
+      {
+        "original": "双狮旗图",
+        "pinyin": "shuang shi qi tu",
+        "gloss": "twin lions and flags mark"
+      },
+      {
+        "original": "刘葵光",
+        "pinyin": "Liu Kuiguang",
+        "gloss": "head of the house about 1920"
       }
     ],
-    "rev": 1,
-    "scope": "Wazuka tea history as told",
-    "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+    "rev": 2,
+    "scope": "pressing, inner slips, bridge",
+    "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
     "sourceIds": [
-      "wikipedia-en-uji-tea-2026",
-      "wikipedia-en-wazuka-2026"
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Wazuka tea history as told",
-        "text": "Local history gives the start to Kaijusen-ji, a temple in the hills, whose monk Jishin is said to have grown tea on Mount Jubu, from where it spread down to the village. That places it in the Kamakura period, and the town counts about 800 years as a source of Uji tea. Much later, more land in this southern part of Kyoto was cleared for tea, Wazuka's among it.",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips. Liu Kuiguang also helped raise the money for a stone bridge on the tea road in 1917, and the family covered the shortfall.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; told as local tradition",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
         "evidenceIds": [
-          "EVIDENCE-648BC686E3805ABEA35CE893",
-          "EVIDENCE-54044108C4C58C287107B677"
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "pressing, inner slips, bridge",
+        "text": "Old workers remembered the house pressing its round cakes loosely, so loosely that a puff of breath on one face could be felt through the other. Its early cakes carried a slip showing a white horse, a cloud dragon and a pagoda. As copies spread, the owners, Liu Kuiguang among them, changed it in 1920 to a pair of lions with flags, and collectors still tell the two periods apart by these slips.",
+        "approvedAt": "2026-12-30",
+        "reason": "The story beside it now tells the line taken out.",
+        "evidenceIds": [
+          "EVIDENCE-6E6142476C37D2CAA833C416",
+          "EVIDENCE-E905F6EEA8265AFC5D71E7C5",
+          "EVIDENCE-DFF82C4158B828363596A8C1"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "wazuka-town-kyoto:known-for",
-    "pageId": "wazuka-town-kyoto",
-    "sectionKey": "known-for",
-    "label": "What Wazuka grows",
-    "axis": "place",
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
       "origin_includes": [
-        "wazuka"
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
       ]
     },
     "terms": [],
     "rev": 1,
-    "scope": "Wazuka's role in Kyoto tea",
-    "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
     "sourceIds": [
-      "wikipedia-en-wazuka-2026",
-      "wikipedia-zh-wazuka-2026"
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "Wazuka's role in Kyoto tea",
-        "text": "Where Uji city carries the history, Wazuka carries much of the field work. By one count, about half of all Uji tea is grown here. Its strength is sencha, and no other place in Kyoto Prefecture makes more of it.",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
         "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
         "evidenceIds": [
-          "EVIDENCE-F1C91B2B0339E68D97C56B15",
-          "EVIDENCE-3EFB39C8F6009C29F70C4319"
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
+      },
+      {
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "family, founding, name",
+        "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and encyclopedia entry opened; both founding years confirmed",
+        "evidenceIds": [
+          "EVIDENCE-3AD87BEDB1E56C436DB99E34",
+          "EVIDENCE-227D3244DFCD7A4FC06A76B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who-holds-the-name",
+    "pageId": "tongqinghao",
+    "sectionKey": "who-holds-the-name",
+    "label": "When the name is on a label",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "copies and reuse of the name",
+    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "copies and reuse of the name",
+        "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Copies confirmed in the opened entry; reuse of the name in the article",
+        "evidenceIds": [
+          "EVIDENCE-5AFF157249E7095ED2861D60",
+          "EVIDENCE-B9ED84C4A941DFD11B8A813C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:burden-why",
+    "pageId": "tribute-tea",
+    "sectionKey": "burden-why",
+    "label": "Why an honour was a burden",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "斤",
+        "pinyin": "jin",
+        "gloss": "a Chinese weight unit"
+      }
+    ],
+    "rev": 1,
+    "scope": "the burden of tribute as described in a Ming memorial",
+    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the burden of tribute as described in a Ming memorial",
+        "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2D3826A7FC32A3C87D22DFD3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:definition",
+    "pageId": "tribute-tea",
+    "sectionKey": "definition",
+    "label": "Tea sent to the court",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "the historical institution of tribute tea in China",
+    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the historical institution of tribute tea in China",
+        "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-7CE77D4DF6E0A0E35D895F45",
+          "EVIDENCE-B6EE514DCDC4BB168E9443FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:ming-history",
+    "pageId": "tribute-tea",
+    "sectionKey": "ming-history",
+    "label": "The order to stop the cakes",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the Ming decrees of 1375 and 1391",
+    "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the Ming decrees of 1375 and 1391",
+        "text": "In 1391 the first Ming emperor ordered the dragon rounds abolished, because making them strained the people, and asked for tea buds in their place. It was his second such order: in 1375 he had already stopped the cakes of Guzhu in Zhejiang. By then whole leaf tea was widely drunk elsewhere, so the decree did not invent loose tea. It ended the court's demand for pressed cakes and the old art built around them.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-C92A6C310569C59313CAAAFC",
+          "EVIDENCE-D8DD87352A0FBD0D41E26D42"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:on-a-label",
+    "pageId": "tribute-tea",
+    "sectionKey": "on-a-label",
+    "label": "What the word on a label means now",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "the word on modern labels",
+    "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the word on modern labels",
+        "text": "The court that received tribute is gone, so a modern wrapper cannot mean that a tea went to an emperor. The word may point back to a place that once supplied the court, or it may simply be a rung on a grade ladder. On the basket tea of Qimen, special tribute and tribute tip are the top two grades of five. Neither use tells you who made the tea, how old the trees are or that any court standard was met.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-95418E710F24D6F4977DEB3F"
         ]
       }
     ],

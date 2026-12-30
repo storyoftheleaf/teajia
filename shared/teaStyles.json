@@ -18,6 +18,15 @@
     "nativeName": "安化黑茶"
   },
   {
+    "id": "awa-bancha",
+    "parent": "dark",
+    "word": "Awa bancha",
+    "names": [
+      "Awa bancha"
+    ],
+    "nativeName": "阿波晩茶"
+  },
+  {
     "id": "bai-hao-yin-zhen",
     "parent": "white",
     "word": "Silver Needle",
@@ -34,6 +43,15 @@
       "White Peony"
     ],
     "nativeName": "白牡丹"
+  },
+  {
+    "id": "batabata-cha",
+    "parent": "dark",
+    "word": "Batabata cha",
+    "names": [
+      "Batabata cha"
+    ],
+    "nativeName": "バタバタ茶"
   },
   {
     "id": "bi-luo-chun",
@@ -124,6 +142,15 @@
     "nativeName": "人参乌龙"
   },
   {
+    "id": "goishi-cha",
+    "parent": "dark",
+    "word": "Goishi cha",
+    "names": [
+      "Goishi cha"
+    ],
+    "nativeName": "碁石茶"
+  },
+  {
     "id": "gunpowder",
     "parent": "green",
     "word": "Gunpowder",
@@ -170,6 +197,15 @@
       "Huoshan Huangya"
     ],
     "nativeName": "霍山黄芽"
+  },
+  {
+    "id": "ishizuchi-kurocha",
+    "parent": "dark",
+    "word": "Ishizuchi kurocha",
+    "names": [
+      "Ishizuchi kurocha"
+    ],
+    "nativeName": "石鎚黒茶"
   },
   {
     "id": "jin-jun-mei",
@@ -295,6 +331,15 @@
       "Mengding Huangya"
     ],
     "nativeName": "蒙顶黄芽"
+  },
+  {
+    "id": "moonlight-white",
+    "parent": "white",
+    "word": "Moonlight White",
+    "names": [
+      "Moonlight White"
+    ],
+    "nativeName": "月光白"
   },
   {
     "id": "oriental-beauty",
@@ -482,5 +527,14 @@
       "Moonlight White"
     ],
     "nativeName": "云南白茶"
+  },
+  {
+    "id": "zhangping-shui-xian",
+    "parent": "oolong",
+    "word": "Zhangping Shui Xian",
+    "names": [
+      "Zhangping Shui Xian"
+    ],
+    "nativeName": "漳平水仙"
   }
 ]

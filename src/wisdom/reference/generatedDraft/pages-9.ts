@@ -5,6 +5,262 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "lao-xian-weng",
+    "slug": "lao-xian-weng",
+    "kind": "cultivar",
+    "label": "Lao Xian Weng",
+    "visibility": "public",
+    "nativeName": "老仙翁",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The old immortal",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "lapsang",
+    "slug": "lapsang",
+    "kind": "tea_type",
+    "label": "Lapsang Souchong (Zhengshan Xiaozhong)",
+    "visibility": "public",
+    "nativeName": "正山小种",
+    "parentId": "red",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p33",
+      "paper-tongmu-park-2019",
+      "sanlian-tongmu-red-2014",
+      "souchong-smoking-stages-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Lapsang Souchong is",
+        "sourceIds": []
+      },
+      {
+        "key": "leaf",
+        "label": "Tea trees that grow half wild",
+        "sourceIds": [
+          "paper-tongmu-park-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "The night an army slept on the tea",
+        "sourceIds": [
+          "sanlian-tongmu-red-2014"
+        ]
+      },
+      {
+        "key": "smoke",
+        "label": "Smoked and unsmoked",
+        "sourceIds": []
+      },
+      {
+        "key": "smoke-history",
+        "label": "Smoke by accident",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p33"
+        ]
+      },
+      {
+        "key": "smoke-why",
+        "label": "What the pine smoke leaves behind",
+        "sourceIds": [
+          "souchong-smoking-stages-2024"
+        ]
+      },
+      {
+        "key": "pine",
+        "label": "The pine is harder to come by",
+        "sourceIds": [
+          "paper-tongmu-park-2019"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How Lapsang is made",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Lapsang",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Lapsang",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in Lapsang kept for years",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "lei-kou-chai",
+    "slug": "lei-kou-chai",
+    "kind": "cultivar",
+    "label": "Lei Kou Chai",
+    "visibility": "public",
+    "nativeName": "雷扣柴",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The tree that was struck",
+        "sourceIds": []
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "li-shan",
+    "slug": "li-shan",
+    "kind": "tea_area",
+    "label": "Li Shan",
+    "visibility": "public",
+    "nativeName": "梨山",
+    "parentId": "taiwan",
+    "leaf": "oolong-rolled",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Li Shan is",
+        "sourceIds": []
+      },
+      {
+        "key": "why-people-value-it",
+        "label": "Why people value Li Shan tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "From orchards to tea",
+        "sourceIds": []
+      },
+      {
+        "key": "taichung-or-nantou",
+        "label": "Taichung or Nantou",
+        "sourceIds": []
+      },
+      {
+        "key": "on-a-label",
+        "label": "Li Shan on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "lincang",
+    "slug": "lincang",
+    "kind": "major_region",
+    "label": "Lincang",
+    "visibility": "public",
+    "nativeName": "临沧",
+    "parentId": "yunnan",
+    "leaf": "sheng",
+    "sourceIds": [
+      "puerh-origin-isotopes-foods-2024",
+      "puerh-origin-isotopes-sites-2024",
+      "teadb-lincang"
+    ],
+    "sections": [
+      {
+        "key": "scope",
+        "label": "Northern Pu’er country",
+        "sourceIds": [
+          "teadb-lincang"
+        ]
+      },
+      {
+        "key": "common-character",
+        "label": "A broad regional tendency",
+        "sourceIds": [
+          "teadb-lincang"
+        ]
+      },
+      {
+        "key": "common-character-why",
+        "label": "Does origin leave a mark?",
+        "sourceIds": [
+          "puerh-origin-isotopes-foods-2024",
+          "puerh-origin-isotopes-sites-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "History beyond single origins",
+        "sourceIds": [
+          "teadb-lincang"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ling-tou-dancong",
+    "slug": "ling-tou-dancong",
+    "kind": "cultivar",
+    "label": "Ling Tou Dancong",
+    "visibility": "public",
+    "nativeName": "岭头单丛",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The pale leaf from Raoping",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Picked out at Ling Tou",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "liu-an",
     "slug": "liu-an",
     "kind": "tea_type",
@@ -691,244 +947,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-doi-mae-salong",
           "wikipedia-santikhiri"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei",
-    "slug": "mahei",
-    "kind": "tea_area",
-    "label": "Mahei",
-    "visibility": "public",
-    "nativeName": "麻黑",
-    "parentId": "greater-yiwu",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-06-p43",
-      "ma-zhefeng-mahei-road",
-      "mengla-mahei-spring",
-      "sohu-yiwu-villages-2016"
-    ],
-    "sections": [
-      {
-        "key": "leaf",
-        "label": "Yiwu at its clearest",
-        "sourceIds": [
-          "sohu-yiwu-villages-2016"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "The village that came from Shiping",
-        "sourceIds": [
-          "global-tea-hut-2018-06-p43"
-        ]
-      },
-      {
-        "key": "village-road-and-harvest",
-        "label": "The road through Mahei",
-        "sourceIds": [
-          "ma-zhefeng-mahei-road",
-          "mengla-mahei-spring"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mahei-gushu-red",
-    "slug": "mahei-gushu-red",
-    "kind": "named_tea",
-    "label": "Mahei Gushu Red",
-    "visibility": "public",
-    "nativeName": "麻黑古树红茶",
-    "classOf": "red",
-    "sourceIds": [
-      "teajia-mahei-red"
-    ],
-    "sections": [
-      {
-        "key": "tea-name",
-        "label": "Reading the tea’s name",
-        "sourceIds": [
-          "teajia-mahei-red"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "malaysian-returned-liu-bao",
-    "slug": "malaysian-returned-liu-bao",
-    "kind": "named_tea",
-    "label": "Malaysian Returned Liu Bao",
-    "visibility": "public",
-    "nativeName": "马来回流六堡茶",
-    "classOf": "liu-bao",
-    "sourceIds": [
-      "cns-malaysia-liubao-trade",
-      "guangxi-archives-liubao",
-      "teajia-malaysian-returned"
-    ],
-    "sections": [
-      {
-        "key": "returned",
-        "label": "Why the tea is called “returned”",
-        "sourceIds": [
-          "cns-malaysia-liubao-trade",
-          "teajia-malaysian-returned"
-        ]
-      },
-      {
-        "key": "river-trade",
-        "label": "The river route to Malaya",
-        "sourceIds": [
-          "guangxi-archives-liubao"
-        ]
-      },
-      {
-        "key": "tea-came-back",
-        "label": "How older tea found its way back",
-        "sourceIds": [
-          "cns-malaysia-liubao-trade"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mansong",
-    "slug": "mansong",
-    "kind": "tea_area",
-    "label": "Mansong",
-    "visibility": "public",
-    "nativeName": "曼松",
-    "parentId": "yi-bang-village-yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31",
-      "huangshan-landraces-2025",
-      "leaf-size-gwas-2020",
-      "sina-mansong-tears-2017",
-      "sina-mansong-village-2018"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A village on Yibang",
-        "sourceIds": []
-      },
-      {
-        "key": "tribute-history",
-        "label": "Tea for the court",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25",
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "burned-garden-story",
-        "label": "The village that burned its own tea",
-        "sourceIds": [
-          "sina-mansong-tears-2017",
-          "sina-mansong-village-2018"
-        ]
-      },
-      {
-        "key": "small-leaf",
-        "label": "The small leaf",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "Gentle, and much imitated",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p31"
-        ]
-      },
-      {
-        "key": "small-leaf-why",
-        "label": "Why a small leaf stays, and why it drifts",
-        "sourceIds": [
-          "huangshan-landraces-2025",
-          "leaf-size-gwas-2020"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "manzhuan",
-    "slug": "manzhuan",
-    "kind": "tea_area",
-    "label": "Manzhuan",
-    "visibility": "public",
-    "nativeName": "蛮砖",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19",
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p35",
-      "global-tea-hut-2021-06-p41",
-      "global-tea-hut-2021-06-p9",
-      "netease-manzhuan-2021",
-      "unpruned-tea-trees-yunnan-2022"
-    ],
-    "sections": [
-      {
-        "key": "leaf",
-        "label": "One of the two strong ones",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p35"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "The tea inside other people’s cakes",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p35",
-          "netease-manzhuan-2021"
-        ]
-      },
-      {
-        "key": "where-it-is",
-        "label": "Where Manzhuan is",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p35",
-          "global-tea-hut-2021-06-p9"
-        ]
-      },
-      {
-        "key": "history-history",
-        "label": "A rich mountain before the fires",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p25",
-          "global-tea-hut-2021-06-p35"
-        ]
-      },
-      {
-        "key": "gardens",
-        "label": "Manlin and the forest trees",
-        "sourceIds": [
-          "global-tea-hut-2021-06-p35"
-        ]
-      },
-      {
-        "key": "known-for",
-        "label": "An old reputation",
-        "sourceIds": [
-          "global-tea-hut-2018-12-p19",
-          "global-tea-hut-2021-06-p35",
-          "global-tea-hut-2021-06-p41"
-        ]
-      },
-      {
-        "key": "tree-shape-why",
-        "label": "What a tree left to grow does",
-        "sourceIds": [
-          "unpruned-tea-trees-yunnan-2022"
         ]
       }
     ]

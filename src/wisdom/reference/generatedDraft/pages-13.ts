@@ -5,6 +5,354 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "purple-bud",
+    "slug": "purple-bud",
+    "kind": "leaf_grade",
+    "label": "Purple bud (zi ya)",
+    "visibility": "public",
+    "nativeName": "紫芽",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "csan1-zijuan-scirep-2016",
+      "global-tea-hut-2017-08-p15",
+      "global-tea-hut-2017-08-p3",
+      "purple-leaf-multiomics-2024",
+      "zisun-zhwiki",
+      "ziyan-uv-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What purple bud means",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p3"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "A few shoots to a tree",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p15"
+        ]
+      },
+      {
+        "key": "colour-why",
+        "label": "Sunscreen in the leaf",
+        "sourceIds": [
+          "csan1-zijuan-scirep-2016",
+          "global-tea-hut-2017-08-p3",
+          "purple-leaf-multiomics-2024",
+          "ziyan-uv-2020"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Three purples",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p15",
+          "global-tea-hut-2017-08-p3"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From nuisance to name",
+        "sourceIds": [
+          "global-tea-hut-2017-08-p15",
+          "zisun-zhwiki"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "qi-dan",
+    "slug": "qi-dan",
+    "kind": "cultivar",
+    "label": "Qi Dan",
+    "visibility": "public",
+    "nativeName": "奇丹",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "yue-2023-wuyi-aroma"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A bush that comes up red",
+        "sourceIds": []
+      },
+      {
+        "key": "story",
+        "label": "The stand-in for Da Hong Pao",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma",
+        "label": "Flowers and fruit in the roast",
+        "sourceIds": [
+          "yue-2023-wuyi-aroma"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qi-lan",
+    "slug": "qi-lan",
+    "kind": "cultivar",
+    "label": "Qi Lan",
+    "visibility": "public",
+    "nativeName": "奇兰",
+    "growsIn": "fujian",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "global-tea-hut-2018-08-p23",
+      "minnan-varieties-2026",
+      "plants-altitude-2025",
+      "qilan-wuyi-hainan-2026",
+      "wikipedia-qilan",
+      "wikipedia-zh-pinghe"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A southern Fujian orchid",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "wikipedia-zh-pinghe"
+        ]
+      },
+      {
+        "key": "white-bud",
+        "label": "The white-budded Pinghe one",
+        "sourceIds": [
+          "baiyaqilan-grades-2026",
+          "minnan-varieties-2026"
+        ]
+      },
+      {
+        "key": "travels",
+        "label": "Up into Wuyi and south to Hainan",
+        "sourceIds": [
+          "qilan-wuyi-hainan-2026",
+          "wikipedia-qilan"
+        ]
+      },
+      {
+        "key": "place-why",
+        "label": "The same bush, higher up",
+        "sourceIds": [
+          "plants-altitude-2025",
+          "qilan-wuyi-hainan-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What to notice",
+        "sourceIds": [
+          "baiyaqilan-grades-2026",
+          "wikipedia-qilan"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qi-men-zhong",
+    "slug": "qi-men-zhong",
+    "kind": "cultivar",
+    "label": "Qimen Zhong",
+    "visibility": "public",
+    "nativeName": "祁门种",
+    "growsIn": "qimen",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21",
+      "global-tea-hut-2017-06-p3",
+      "global-tea-hut-2017-06-p37",
+      "huangshan-landraces-2025",
+      "keemun-drying-2026",
+      "keemun-process-2023"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What the Qimen bush is",
+        "sourceIds": []
+      },
+      {
+        "key": "origin-history",
+        "label": "Older than the red tea",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p21",
+          "global-tea-hut-2017-06-p37"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "What the DNA says",
+        "sourceIds": [
+          "huangshan-landraces-2025"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The leaf",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3"
+        ]
+      },
+      {
+        "key": "uses",
+        "label": "One leaf, three teas",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p21"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not the only Keemun bush",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3",
+          "keemun-process-2023"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "What makes the Keemun scent",
+        "sourceIds": [
+          "keemun-drying-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p3"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qi-zi-bing",
+    "slug": "qi-zi-bing",
+    "kind": "leaf_grade",
+    "label": "Seven-son cake",
+    "visibility": "public",
+    "nativeName": "七子饼",
+    "classOf": "puer",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2015-10-p03",
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-05-p35",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2020-05-p5",
+      "sohu-fuyuanchang-auction-2",
+      "sohu-fuyuanchang-auction-2019",
+      "wikipedia-puer",
+      "wikipedia-zh-puer",
+      "wikipedia-zh-qizi-bing"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Seven cakes, one name",
+        "sourceIds": [
+          "wikipedia-puer",
+          "wikipedia-zh-puer",
+          "wikipedia-zh-qizi-bing"
+        ]
+      },
+      {
+        "key": "tong",
+        "label": "The tong and the case",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "global-tea-hut-2017-05-p35",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "auction-story",
+        "label": "The most expensive pot of pu'er",
+        "sourceIds": [
+          "global-tea-hut-2015-10-p03",
+          "global-tea-hut-2018-12-p19",
+          "sohu-fuyuanchang-auction-2",
+          "sohu-fuyuanchang-auction-2019"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From round tea to seven sons",
+        "sourceIds": [
+          "global-tea-hut-2020-05-p5",
+          "wikipedia-zh-qizi-bing"
+        ]
+      },
+      {
+        "key": "weight-why",
+        "label": "Why 357 grams",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p19",
+          "wikipedia-puer",
+          "wikipedia-zh-qizi-bing"
+        ]
+      },
+      {
+        "key": "papers",
+        "label": "What travels with a cake",
+        "sourceIds": [
+          "global-tea-hut-2020-05-p5"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "qimen",
+    "slug": "qimen",
+    "kind": "major_region",
+    "label": "Qimen",
+    "visibility": "public",
+    "nativeName": "祁门",
+    "parentId": "anhui",
+    "leaf": "red-dark",
+    "sourceIds": [
+      "global-tea-hut-2017-06-p21"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Qimen is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "Why people know Qimen",
+        "sourceIds": []
+      },
+      {
+        "key": "how-keemun-began",
+        "label": "How Keemun began",
+        "sourceIds": [
+          "global-tea-hut-2017-06-p21"
+        ]
+      },
+      {
+        "key": "on-a-label",
+        "label": "Keemun on a label",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "qing-xin",
     "slug": "qing-xin",
     "kind": "cultivar",
@@ -628,336 +976,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What straightening does",
         "sourceIds": [
           "tang-shaping-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "saemidori",
-    "slug": "saemidori",
-    "kind": "cultivar",
-    "label": "Saemidori",
-    "visibility": "public",
-    "nativeName": "さえみどり",
-    "growsIn": "kagoshima-prefecture",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Saemidori is",
-        "sourceIds": [
-          "japan-breeding-review-2026"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A cross that DNA confirms",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Why growers take it up",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "saitama-prefecture",
-    "slug": "saitama-prefecture",
-    "kind": "tea_area",
-    "label": "Saitama",
-    "visibility": "public",
-    "nativeName": "埼玉県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "wikipedia-en-iruma-2026",
-      "wikipedia-en-sayama-tea-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Sayama tea grows",
-        "sourceIds": [
-          "wikipedia-en-iruma-2026",
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      },
-      {
-        "key": "cold",
-        "label": "Tea near its northern edge",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Lost and revived",
-        "sourceIds": [
-          "wikipedia-en-sayama-tea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "samidori",
-    "slug": "samidori",
-    "kind": "cultivar",
-    "label": "Samidori",
-    "visibility": "public",
-    "nativeName": "さみどり",
-    "growsIn": "uji",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Samidori is",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Its children",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "san-he-liu-bao",
-    "slug": "san-he-liu-bao",
-    "kind": "named_tea",
-    "label": "San He Liu Bao",
-    "visibility": "public",
-    "nativeName": "三鹤六堡茶",
-    "classOf": "liu-bao",
-    "sourceIds": [
-      "china-coop-san-he-baskets",
-      "cns-wuzhou-aging-warehouse",
-      "guangxi-archives-liubao",
-      "mofcom-three-cranes"
-    ],
-    "sections": [
-      {
-        "key": "three-cranes",
-        "label": "The three cranes",
-        "sourceIds": [
-          "mofcom-three-cranes"
-        ]
-      },
-      {
-        "key": "export-buyers",
-        "label": "What buyers wanted from the leaf",
-        "sourceIds": [
-          "guangxi-archives-liubao"
-        ]
-      },
-      {
-        "key": "cold-water-piling",
-        "label": "Water and the Wuzhou pile",
-        "sourceIds": [
-          "mofcom-three-cranes"
-        ]
-      },
-      {
-        "key": "basket-weavers",
-        "label": "The basket makers",
-        "sourceIds": [
-          "china-coop-san-he-baskets"
-        ]
-      },
-      {
-        "key": "aging-warehouse",
-        "label": "A warehouse built for aging",
-        "sourceIds": [
-          "cns-wuzhou-aging-warehouse"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "sencha",
-    "slug": "sencha",
-    "kind": "tea_type",
-    "label": "Sencha",
-    "visibility": "public",
-    "nativeName": "煎茶",
-    "parentId": "green",
-    "madeIn": [
-      "japan"
-    ],
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p29",
-      "wikipedia-sencha-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What sencha is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "wikipedia-sencha-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Steam, then needles",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A way of rolling from 1738",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "steaming-why",
-        "label": "How long the steam runs",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shai-hong",
-    "slug": "shai-hong",
-    "kind": "tea_type",
-    "label": "Shai Hong (sun-dried red)",
-    "visibility": "public",
-    "nativeName": "晒红",
-    "parentId": "red",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Shai Hong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Shai Hong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping Shai Hong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "shan-lin-xi-nantou",
-    "slug": "shan-lin-xi-nantou",
-    "kind": "tea_area",
-    "label": "Shan Lin Xi",
-    "visibility": "public",
-    "nativeName": "杉林溪",
-    "parentId": "nantou",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p29",
-      "gth-mountain-pass-2019",
-      "gth-tw-history-2016",
-      "plants-altitude-2025",
-      "wang-altitude-2024",
-      "wiki-slx-zh",
-      "wiki-taiwan-tea-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The fir forest stream",
-        "sourceIds": [
-          "wiki-slx-zh"
-        ]
-      },
-      {
-        "key": "land",
-        "label": "Afternoon fog",
-        "sourceIds": [
-          "wiki-slx-zh",
-          "wiki-taiwan-tea-en"
-        ]
-      },
-      {
-        "key": "tea",
-        "label": "Qingxin at height",
-        "sourceIds": [
-          "global-tea-hut-2016-09-p29",
-          "gth-mountain-pass-2019",
-          "gth-tw-history-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Loggers first",
-        "sourceIds": [
-          "gth-mountain-pass-2019",
-          "wiki-slx-zh"
-        ]
-      },
-      {
-        "key": "altitude-why",
-        "label": "What height does to the leaf",
-        "sourceIds": [
-          "plants-altitude-2025",
-          "wang-altitude-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "shan-qie-ye",
-    "slug": "shan-qie-ye",
-    "kind": "cultivar",
-    "label": "Shan Qie Ye",
-    "visibility": "public",
-    "nativeName": "山茄叶",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A leaf like wild eggplant",
-        "sourceIds": [
-          "global-tea-hut-2022-06-p23"
         ]
       }
     ]

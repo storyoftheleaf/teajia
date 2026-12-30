@@ -725,247 +725,227 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
-    "claimId": "ailao-mountain:forest-why",
-    "pageId": "ailao-mountain",
-    "sectionKey": "forest-why",
-    "label": "What the wild trees carry",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ailao"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two studies of the Qianjiazhai forest.",
-    "text": "A 2023 study read DNA markers in 86 wild trees at four heights from 2,050 to 2,500 metres. It found high diversity for the species, with 87 percent of the variation inside each group of trees and little between heights, a sign that pollen and seed still move freely up and down the slope. A 2025 laser survey of seven forest plots found that the tea trees made up at least a fifth of the trees in each plot and in one plot half. Thin trunks far outnumbered thick ones, the pattern of a forest that keeps renewing itself. So this is a living, breeding population and not a few survivors.",
-    "sourceIds": [
-      "qianjiazhai-laser-scan-2025",
-      "wang-qianjiazhai-genes-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Two studies of the Qianjiazhai forest.",
-        "text": "A 2023 study read DNA markers in 86 wild trees at four heights from 2,050 to 2,500 metres. It found high diversity for the species, with 87 percent of the variation inside each group of trees and little between heights, a sign that pollen and seed still move freely up and down the slope. A 2025 laser survey of seven forest plots found that the tea trees made up at least a fifth of the trees in each plot and in one plot half. Thin trunks far outnumbered thick ones, the pattern of a forest that keeps renewing itself. So this is a living, breeding population and not a few survivors.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: All figures checked in both papers; young trees beneath reworded to the size pattern reported.",
-        "evidenceIds": [
-          "EVIDENCE-4585BFDF7BD5BF38E89FF018",
-          "EVIDENCE-F46392F98190237A53927FC0",
-          "EVIDENCE-403E415C88DB7E625B2ED491"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ailao-mountain:history",
-    "pageId": "ailao-mountain",
-    "sectionKey": "history",
-    "label": "Yinsheng, an old tea name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "ailao"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮书",
-        "pinyin": "Mán Shū",
-        "gloss": "Book on Barbarians, by Fan Chuo"
-      },
-      {
-        "original": "银生城",
-        "pinyin": "Yínshēng chéng",
-        "gloss": "Yinsheng city"
-      },
-      {
-        "original": "南诏",
-        "pinyin": "Nánzhào",
-        "gloss": "Nanzhao kingdom"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Tang account of tea near Yinsheng.",
-    "text": "A Tang account of 862, the Book on Barbarians, says that tea came from the mountains beyond Yinsheng city, was picked from scattered trees without processing, and was cooked with pepper, ginger and cassia. Yinsheng is placed at today's Jingdong County. It is one of the early written traces of tea in Yunnan, and it speaks of the mountains beyond the city, not of any one garden.",
-    "sourceIds": [
-      "global-tea-hut-2018-12-p19"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A Tang account of tea near Yinsheng.",
-        "text": "A Tang account of 862, the Book on Barbarians, says that tea came from the mountains beyond Yinsheng city, was picked from scattered trees without processing, and was cooked with pepper, ginger and cassia. Yinsheng is placed at today's Jingdong County. It is one of the early written traces of tea in Yunnan, and it speaks of the mountains beyond the city, not of any one garden.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Quote and Jingdong placing checked; the uncited Xishuangbanna view removed.",
-        "evidenceIds": [
-          "EVIDENCE-B26547DC4D886728B3FE9F7B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ailao-mountain:kucong-story",
-    "pageId": "ailao-mountain",
-    "sectionKey": "kucong-story",
-    "label": "Auntie Ai's tea for important guests",
-    "axis": "maker_history",
+    "claimId": "aged-white-tea:clock-why",
+    "pageId": "aged-white-tea",
+    "sectionKey": "clock-why",
+    "label": "The clock inside the leaf",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "ailao"
-      ]
+      "grade": "aged-white-tea"
     },
-    "terms": [
-      {
-        "original": "苦聪",
-        "pinyin": "kǔcōng",
-        "gloss": "Kucong people"
-      }
-    ],
-    "rev": 1,
-    "scope": "A Kucong tea, as seen being made in 2016.",
-    "text": "Auntie Ai is Kucong, one of the peoples of the Ailao mountains. She makes tea the way it was once made for important guests. She roasts raw pu'er leaves in a dry clay jar, and holds it out so everyone can smell them. She pops rice that has been dyed yellow with flowers. She melts brown sugar and pine resin over the coals until they bubble. Then it all goes into the jar with water and boils. Everyone gets one small cup, and she apologises that it is so little.",
+    "terms": [],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, and the fifteen year old teas had several times as much of it as the new ones.",
     "sourceIds": [
-      "global-tea-hut-2016-07-p23"
+      "white-tea-storage-years-2024"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "A Kucong tea, as seen being made in 2016.",
-        "text": "Auntie Ai is Kucong, one of the peoples of the Ailao mountains. She makes tea the way it was once made for important guests. She roasts raw pu'er leaves in a dry clay jar, and holds it out so everyone can smell them. She pops rice that has been dyed yellow with flowers. She melts brown sugar and pine resin over the coals until they bubble. Then it all goes into the jar with water and boils. Everyone gets one small cup, and she apologises that it is so little.",
+        "scope": "public Tea Wisdom page",
+        "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, new ones and ones up to fifteen years old.",
         "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-3A08FCE6F52A4531E67F03B6",
-          "EVIDENCE-FC0C843DCF81F7E8DDBA01A4"
+          "EVIDENCE-5261016E95000BF8C6E97257",
+          "EVIDENCE-1FF4E3C7A27CA267B3E720FE"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Theanine is the part of tea that tastes savoury. As dry leaf lies in store, theanine slowly joins up with the catechins, the part that tastes bitter, and makes something new. The longer the tea lies there, the more of it builds up, close to a straight line.\n\nSo a laboratory can use it as a clock. In 2024 researchers measured it in white teas from Fuding, Zhenghe and Jinggu, and the fifteen year old teas had several times as much of it as the new ones.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-5261016E95000BF8C6E97257",
+          "EVIDENCE-1FF4E3C7A27CA267B3E720FE"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "ailao-mountain:people",
-    "pageId": "ailao-mountain",
-    "sectionKey": "people",
-    "label": "Terraces and new shade",
-    "axis": "place",
+    "claimId": "aged-white-tea:definition",
+    "pageId": "aged-white-tea",
+    "sectionKey": "definition",
+    "label": "What aged white tea is",
+    "axis": "grade",
     "basis": "sourced",
     "listingEligible": true,
     "appliesWhen": {
-      "origin_includes": [
-        "ailao"
-      ]
+      "grade": "aged-white-tea"
     },
     "terms": [
       {
-        "original": "彝族",
-        "pinyin": "Yízú",
-        "gloss": "Yi people"
-      },
-      {
-        "original": "哈尼族",
-        "pinyin": "Hānízú",
-        "gloss": "Hani people"
+        "original": "老白茶",
+        "pinyin": "lǎo báichá",
+        "gloss": "old white tea"
       }
     ],
     "rev": 1,
-    "scope": "People and tea gardens of Jingdong and Qianjia Village.",
-    "text": "Yi people make up nearly half of Jingdong's population, and mountain customs there include sacred mountains and closing hills to cutting. Around Qianjia Village the lower slopes were once covered with the terraced fields of the Yi and Hani, many later given over to maize, tobacco and walnuts. Tea terraces there are now winning back their variety, with shade trees, wider spacing and crops on the forest floor.",
+    "scope": "public Tea Wisdom page",
+    "text": "Aged white tea, lao bai cha, is white tea that has been kept for years. Many drinkers start using the name at five or six. The silver down on the buds dulls to grey, and the leaves turn different colours at different speeds, so green, yellow, brown and black can all lie in one handful.\n\nThe cup goes from pale to amber and then red, and the taste from fresh and flowery to dates, honey and herbs. A lot of it is Shou Mei, the big, late, leafy pick.",
     "sourceIds": [
-      "global-tea-hut-2018-09-p81",
-      "jingdong-market-plants-2025"
+      "sina-old-shoumei-2014"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "People and tea gardens of Jingdong and Qianjia Village.",
-        "text": "Yi people make up nearly half of Jingdong's population, and mountain customs there include sacred mountains and closing hills to cutting. Around Qianjia Village the lower slopes were once covered with the terraced fields of the Yi and Hani, many later given over to maize, tobacco and walnuts. Tea terraces there are now winning back their variety, with shade trees, wider spacing and crops on the forest floor.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources checked; the line about the writer own childhood removed.",
+        "scope": "public Tea Wisdom page",
+        "text": "Aged white tea, lao bai cha, is white tea that has been kept for years. Many drinkers start using the name at five or six. The silver down on the buds dulls to grey, and the leaves turn different colours at different speeds, so green, yellow, brown and black can all lie in one handful.\n\nThe cup goes from pale to amber and then red, and the taste from fresh and flowery to dates, honey and herbs. A lot of it is Shou Mei, the big, late, leafy pick.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-6DE65FCEC6E24B331890084B",
-          "EVIDENCE-CA9B6243BF0ADD9894356670",
-          "EVIDENCE-D1C51F36CC9B60A25A7DF3C3",
-          "EVIDENCE-417FA4B53E3816724DC661E0"
+          "EVIDENCE-BA1BFD400FE11E8E8618D7F1",
+          "EVIDENCE-2A804E8DD7C9F8AA252A81EF"
         ]
       }
     ],
     "pageVisibility": "public"
   },
   {
-    "claimId": "ailao-mountain:where",
-    "pageId": "ailao-mountain",
-    "sectionKey": "where",
-    "label": "Where the Ailao range lies",
-    "axis": "place",
+    "claimId": "aged-white-tea:fakes",
+    "pageId": "aged-white-tea",
+    "sectionKey": "fakes",
+    "label": "How new tea is made to look old",
+    "axis": "grade",
     "basis": "sourced",
-    "listingEligible": true,
+    "listingEligible": false,
     "appliesWhen": {
-      "origin_includes": [
-        "ailao"
-      ]
+      "grade": "aged-white-tea"
     },
     "terms": [
       {
-        "original": "哀牢山",
-        "pinyin": "Āiláo Shān",
-        "gloss": "Ailao Mountains"
-      },
-      {
-        "original": "景东",
-        "pinyin": "Jǐngdōng",
-        "gloss": "Jingdong County"
-      },
-      {
-        "original": "镇沅",
-        "pinyin": "Zhènyuán",
-        "gloss": "Zhenyuan County"
-      },
-      {
-        "original": "千家寨",
-        "pinyin": "Qiānjiāzhài",
-        "gloss": "Qianjiazhai, Thousand Families Stockade"
+        "original": "做旧",
+        "pinyin": "zuò jiù",
+        "gloss": "made to look old"
       }
     ],
-    "rev": 1,
-    "scope": "The range and its tea counties.",
-    "text": "The Ailao Mountains run north-west to south-east across central Yunnan for about 500 kilometres, with a main peak of 3,166 metres. Pu'er lies to their west, Chuxiong and Yuxi to their east. Jingdong County sits between this range and the Wuliang Mountains. The old wild tea forest of Qianjiazhai is on the Ailao side, in Zhenyuan County.",
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens fast. Shao Keping, a senior technician at a white tea research centre in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf matters most. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
     "sourceIds": [
-      "enwiki-ailao-mountains-2026",
-      "jingdong-market-plants-2025",
-      "wang-qianjiazhai-genes-2023"
+      "sina-old-shoumei-2014"
     ],
     "reviewState": "approved",
     "previousRevisions": [
       {
         "rev": 1,
         "origin": "approved",
-        "scope": "The range and its tea counties.",
-        "text": "The Ailao Mountains run north-west to south-east across central Yunnan for about 500 kilometres, with a main peak of 3,166 metres. Pu'er lies to their west, Chuxiong and Yuxi to their east. Jingdong County sits between this range and the Wuliang Mountains. The old wild tea forest of Qianjiazhai is on the Ailao side, in Zhenyuan County.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Length, peak and county position checked.",
+        "scope": "public Tea Wisdom page",
+        "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens in days. Shao Keping, a master tea maker in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf is the second test. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
-          "EVIDENCE-E661B7070073BA6CF3ADC783",
-          "EVIDENCE-815E9F33F643D9FC768278E5",
-          "EVIDENCE-2CB8C5084DC09A48FBD28506",
-          "EVIDENCE-45BEEB51711C96E0205D920E"
+          "EVIDENCE-2A804E8DD7C9F8AA252A81EF",
+          "EVIDENCE-0AEDBFEE6F74710612B6D7D0"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The quick way is to spray new leaf with water and heap it up warm, so it darkens fast. Shao Keping, a senior technician at a white tea research centre in Fujian, looks at the colour first. Real old white tea is a mix of colours. A cake that is brown all through, or black all through, has usually been hurried.\n\nThe wet leaf matters most. In real old tea the veins still show and the leaf is still springy. Hurried leaf falls apart between your fingers.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-2A804E8DD7C9F8AA252A81EF",
+          "EVIDENCE-0AEDBFEE6F74710612B6D7D0"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-white-tea:notice",
+    "pageId": "aged-white-tea",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-white-tea"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In aged white tea people often notice dried dates, honey, old wood and Chinese herbs, an amber to red cup, and a thick, soft, sweet taste. The flowers of the young tea are mostly gone.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "In aged white tea people often notice dried dates, honey, old wood and Chinese herbs, an amber to red cup, and a thick, soft, sweet taste. The flowers of the young tea are mostly gone.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "aged-white-tea:road-pavilions",
+    "pageId": "aged-white-tea",
+    "sectionKey": "road-pavilions",
+    "label": "A vat for whoever was walking past",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "aged-white-tea"
+    },
+    "terms": [
+      {
+        "original": "白茶婆",
+        "pinyin": "báichá pó",
+        "gloss": "white tea granny"
+      },
+      {
+        "original": "奉茶亭",
+        "pinyin": "fèng chá tíng",
+        "gloss": "pavilion where tea is offered"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in some of the granny tea and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+    "sourceIds": [
+      "sina-old-shoumei-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in a handful of granny and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-032318D1E76636AFDA8E1B62"
+        ]
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The villagers around Fuding dried a rough, big-leaf tea for themselves and called it white tea granny. On the old road through the county there was a tea pavilion about every two and a half kilometres. Each day someone boiled water there, threw in some of the granny tea and filled a vat, and anyone walking by could drink. It could stand all day without going sour.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.' Corrected after a second reader.",
+        "evidenceIds": [
+          "EVIDENCE-032318D1E76636AFDA8E1B62"
         ]
       }
     ],

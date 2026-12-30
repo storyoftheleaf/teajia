@@ -5,6 +5,184 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "dancong",
+    "slug": "dancong",
+    "kind": "tea_type",
+    "label": "Phoenix Dancong",
+    "visibility": "public",
+    "nativeName": "凤凰单丛",
+    "parentId": "oolong",
+    "madeIn": [
+      "phoenix-mountain"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "dancong-aroma-2020",
+      "global-tea-hut-2022-06-p11",
+      "global-tea-hut-2022-06-p23",
+      "oolong-storage-2021",
+      "phoenix-mountain-wiki",
+      "song-zhong-legend"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Phoenix Dancong is",
+        "sourceIds": []
+      },
+      {
+        "key": "name",
+        "label": "Single bush",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-tree",
+        "label": "Mother tree",
+        "sourceIds": []
+      },
+      {
+        "key": "mother-tree-history",
+        "label": "The Song emperor's tea",
+        "sourceIds": [
+          "phoenix-mountain-wiki",
+          "song-zhong-legend"
+        ]
+      },
+      {
+        "key": "aromas",
+        "label": "The ten scents",
+        "sourceIds": []
+      },
+      {
+        "key": "aromas-why",
+        "label": "Why each strain smells different",
+        "sourceIds": [
+          "dancong-aroma-2020"
+        ]
+      },
+      {
+        "key": "zhi-lan-xiang",
+        "label": "Zhi Lan Xiang",
+        "sourceIds": []
+      },
+      {
+        "key": "ya-shi-xiang",
+        "label": "Ya Shi Xiang",
+        "sourceIds": []
+      },
+      {
+        "key": "mi-lan-xiang",
+        "label": "Mi Lan Xiang",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Dancong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "old-bushes",
+        "label": "Old bushes and Song tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "The local tea",
+        "sourceIds": []
+      },
+      {
+        "key": "history-tcm",
+        "label": "What the old Bird Beak tea was for",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p11"
+        ]
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "aged",
+        "label": "Aged Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "aged-why",
+        "label": "What the years change in the leaf",
+        "sourceIds": [
+          "oolong-storage-2021"
+        ]
+      },
+      {
+        "key": "aged-tcm",
+        "label": "Warmer with age",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Dancong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "strain-names",
+        "label": "How the bushes got their names",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "strain-count",
+        "label": "How many there are",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "daping-anxi",
+    "slug": "daping-anxi",
+    "kind": "tea_area",
+    "label": "Daping",
+    "visibility": "public",
+    "nativeName": "大坪乡",
+    "parentId": "anxi",
+    "leaf": "oolong-rolled",
+    "sourceIds": [
+      "global-tea-hut-2018-08-p23",
+      "wiki-daping-anxi-zh",
+      "wiki-maoxie-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "A township of Anxi",
+        "sourceIds": [
+          "wiki-daping-anxi-zh"
+        ]
+      },
+      {
+        "key": "mao-xie-home",
+        "label": "Home of Mao Xie",
+        "sourceIds": [
+          "global-tea-hut-2018-08-p23",
+          "wiki-maoxie-zh"
+        ]
+      }
+    ]
+  },
+  {
     "id": "darjeeling",
     "slug": "darjeeling",
     "kind": "tea_area",
@@ -324,6 +502,68 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "lei-biluochun-gwas-2023"
         ]
+      }
+    ]
+  },
+  {
+    "id": "dry-stored",
+    "slug": "dry-stored",
+    "kind": "leaf_grade",
+    "label": "Dry storage",
+    "visibility": "public",
+    "nativeName": "干仓",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p49",
+      "global-tea-hut-2017-05-p31",
+      "global-tea-hut-2017-05-p35",
+      "global-tea-hut-2017-05-p45",
+      "netease-storage-cities-2024",
+      "zhang-storage-environments-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Where a tea grew old",
+        "sourceIds": []
+      },
+      {
+        "key": "storeroom-story",
+        "label": "The customers who didn’t mind the dust",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p31"
+        ]
+      },
+      {
+        "key": "cities",
+        "label": "Hong Kong, Guangdong, Malaysia, Kunming",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p31",
+          "global-tea-hut-2017-05-p45",
+          "netease-storage-cities-2024",
+          "zhang-storage-environments-2026"
+        ]
+      },
+      {
+        "key": "director-story",
+        "label": "The maker who met her own tea again",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p45"
+        ]
+      },
+      {
+        "key": "too-dry",
+        "label": "When it is too dry",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p49",
+          "global-tea-hut-2017-05-p35"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
       }
     ]
   },
@@ -725,236 +965,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "fujian-white-cultivars-2026"
         ]
-      }
-    ]
-  },
-  {
-    "id": "fuding-da-hao",
-    "slug": "fuding-da-hao",
-    "kind": "cultivar",
-    "label": "Fuding Da Hao",
-    "visibility": "public",
-    "nativeName": "福鼎大毫茶",
-    "growsIn": "fuding",
-    "leaf": "white",
-    "sourceIds": [
-      "fddh-genome-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The bigger of Fuding’s two bushes",
-        "sourceIds": [
-          "fddh-genome-2026"
-        ]
-      },
-      {
-        "key": "story",
-        "label": "Big, or downy",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fujian",
-    "slug": "fujian",
-    "kind": "major_region",
-    "label": "Fujian",
-    "visibility": "public",
-    "nativeName": "福建",
-    "leaf": "oolong",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Fujian is",
-        "sourceIds": []
-      },
-      {
-        "key": "why-diverse",
-        "label": "Why so many teas come from one province",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Fujian is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "areas",
-        "label": "The four areas, and how they differ",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "Where black tea and oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "word-tea",
-        "label": "The word tea",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Fujian on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fujian-white",
-    "slug": "fujian-white",
-    "kind": "tea_type",
-    "label": "Fujian white",
-    "visibility": "public",
-    "nativeName": "福建白茶",
-    "parentId": "white",
-    "madeIn": [
-      "fuding",
-      "zhenghe"
-    ],
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Fujian white is",
-        "sourceIds": []
-      },
-      {
-        "key": "cultivars",
-        "label": "The bushes",
-        "sourceIds": []
-      },
-      {
-        "key": "fuding-and-zhenghe",
-        "label": "Fuding and Zhenghe",
-        "sourceIds": []
-      },
-      {
-        "key": "grades",
-        "label": "Grades",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How Fujian white is made",
-        "sourceIds": []
-      },
-      {
-        "key": "cakes",
-        "label": "White tea cakes",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Fujian white began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Fujian white",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Fujian white",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "fukuoka-prefecture",
-    "slug": "fukuoka-prefecture",
-    "kind": "tea_area",
-    "label": "Fukuoka",
-    "visibility": "public",
-    "nativeName": "福岡県",
-    "parentId": "japan",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29",
-      "japan-green-tea-compounds-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-en-yame-2026",
-      "wikipedia-gyokuro"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Yame is",
-        "sourceIds": [
-          "wikipedia-en-yame-2026"
-        ]
-      },
-      {
-        "key": "shaded-teas",
-        "label": "A home of shaded tea",
-        "sourceIds": [
-          "japan-green-tea-compounds-2026",
-          "wikipedia-en-tea-in-japan-2026",
-          "wikipedia-gyokuro"
-        ]
-      },
-      {
-        "key": "finishing",
-        "label": "A warmer finishing fire",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "gaba",
-    "slug": "gaba",
-    "kind": "tea_type",
-    "label": "GABA oolong",
-    "visibility": "public",
-    "nativeName": "佳葉龍茶",
-    "parentId": "oolong",
-    "leaf": "oolong-rolled",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What GABA oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How GABA oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How GABA tea began",
-        "sourceIds": []
-      },
-      {
-        "key": "threshold",
-        "label": "The 150 milligram line",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing GABA oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
       }
     ]
   }
