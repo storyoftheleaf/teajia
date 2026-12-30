@@ -5,6 +5,243 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "kagoshima-prefecture:where-it-is",
+    "pageId": "kagoshima-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Kagoshima is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "kagoshima"
+      ]
+    },
+    "terms": [
+      {
+        "original": "碾茶",
+        "pinyin": "tencha",
+        "gloss": "shaded leaf dried flat, ground into matcha"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kagoshima Prefecture",
+    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
+    "sourceIds": [
+      "wikipedia-en-kagoshima-prefecture-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-tencha-en"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kagoshima Prefecture",
+        "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; 2024 and 2025 lead added from an opened entry",
+        "evidenceIds": [
+          "EVIDENCE-6AA17F998F212F8BC6889162",
+          "EVIDENCE-3103E46DF544A6C98C6F6773",
+          "EVIDENCE-CE097FBDA5886CCE0C8F1D27"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:chloroplast-why",
+    "pageId": "kanayamidori",
+    "sectionKey": "chloroplast-why",
+    "label": "A test of which parent gives what",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Maternal inheritance of chloroplast DNA",
+    "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "tea-chloroplast-2011"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Maternal inheritance of chloroplast DNA",
+        "text": "A leaf cell carries DNA in its nucleus, from both parents, and a separate small loop inside each chloroplast, the green body that does photosynthesis. Kanayamidori was one of six Japanese plants crossed to find out where that loop comes from in tea. The parents of each cross differed at one spot in the loop, and in a study published in 2011 all 61 offspring carried their mother’s version. Chloroplast DNA can therefore say which parent of a tea plant was the mother. Ten years later the same principle confirmed the mothers of seven Japanese cultivars, among them Koshun, a child of Kanayamidori.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read: six cultivars, 61 progeny; seven maternities in the 2021 text",
+        "evidenceIds": [
+          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
+          "EVIDENCE-D2FE9FA1421C19B6D2388C55"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:definition",
+    "pageId": "kanayamidori",
+    "sectionKey": "definition",
+    "label": "What Kanayamidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "かなやみどり",
+        "pinyin": "Kanayamidori",
+        "gloss": "Kanaya green"
+      },
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, breeding, parents and season",
+    "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, breeding, parents and season",
+        "text": "Kanayamidori is a Japanese green tea cultivar bred at Kanaya, in Shizuoka, and registered in 1970. Kanaya is the tea town that gives it its name, joined to midori, green. It is a cross of S6, a bush from Shizuoka zairai, the local seed-grown tea, with Yabukita, the dominant Japanese cultivar. It is picked a few days after Yabukita, which helps a grower spread the spring harvest, and it stands cold well.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cross in the study table; 1970 and cold resistance in the 1971 journal abstract",
+        "evidenceIds": [
+          "EVIDENCE-931E2B0721D188E937BEA9E9"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kanayamidori:offspring",
+    "pageId": "kanayamidori",
+    "sectionKey": "offspring",
+    "label": "What it passed on",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "kanayamidori"
+    },
+    "terms": [
+      {
+        "original": "香駿",
+        "pinyin": "Koshun",
+        "gloss": "cultivar name; the first character means fragrance"
+      },
+      {
+        "original": "はるみどり",
+        "pinyin": "Harumidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "くらさわ",
+        "pinyin": "Kurasawa",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Cultivars descended from Kanayamidori",
+    "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Cultivars descended from Kanayamidori",
+        "text": "Its place in the family tree is larger than its place in the fields. Kanayamidori is the father of Koshun, the aromatic Shizuoka cultivar, whose mother is Kurasawa, and with Yabukita it is a parent of Harumidori. Both pedigrees stood when a 2021 study checked them against DNA.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both biparental results named in the study text; Koshun cross also in its breeding abstract",
+        "evidenceIds": [
+          "EVIDENCE-85FF15FD617825F2FA63240D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "kang-brick:definition",
+    "pageId": "kang-brick",
+    "sectionKey": "definition",
+    "label": "What a Kang brick is",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "kang-brick"
+    },
+    "terms": [
+      {
+        "original": "康砖",
+        "pinyin": "kang zhuan",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hong tai",
+        "gloss": "reddish stem, literally red moss"
+      }
+    ],
+    "rev": 1,
+    "scope": "The named brick within Sichuan border tea.",
+    "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+    "sourceIds": [
+      "kangzhuan-theabrownins-2022",
+      "wikipedia-zh-tibetan-tea-2026",
+      "xie-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The named brick within Sichuan border tea.",
+        "text": "Kang brick, Kangzhuan, is one of the named bricks of Ya'an Tibetan tea and the most widely drunk of them. Its sisters are Jinjian and, in some lists, Kangjian. The name has grown past the brick: some researchers use it for Ya'an Tibetan tea as a whole. Like its sisters it is built from the year's mature leaf and reddish stem, and of the two common bricks it is the one with more leaf and less stem. How old the name is, and whether Kang stands for the town of Kangding, is not established.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three sources opened; leaf and stem balance agrees with the live Sichuan page and the standards table",
+        "evidenceIds": [
+          "EVIDENCE-BBF6B31F3A1D9FD22692228C",
+          "EVIDENCE-DE04DC045DF97EA931BACDD3",
+          "EVIDENCE-243683B0C2FF0D9A5FA53495"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "kang-brick:old-leaf-why",
     "pageId": "kang-brick",
     "sectionKey": "old-leaf-why",
@@ -708,251 +945,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-C642C951512A599EBAFB49F9",
           "EVIDENCE-D93C9206CC91767B6310F0AB"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "korean-green-tea:history",
-    "pageId": "korean-green-tea",
-    "sectionKey": "history",
-    "label": "The man who begged for tea in a poem",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-    "sourceIds": [
-      "wikipedia-cho-ui",
-      "wikipedia-chong-yagyong"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian approved the five new tea stories for the site on 2026-12-29: \"Yeah, you can put them all to the side\" (dictation for site); two clauses narrowed to what the sources say",
-        "evidenceIds": [
-          "EVIDENCE-2346A02F7718E502EC4A9AFA",
-          "EVIDENCE-F79DDA9ADA2A249A9A50D822"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:cherry-leaf",
-    "pageId": "koshun",
-    "sectionKey": "cherry-leaf",
-    "label": "A trace of cherry leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "静7132",
-        "pinyin": "Shizu-7132",
-        "gloss": "trial number; the first character stands for Shizuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "Coumarin in Koshun",
-    "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Coumarin in Koshun",
-        "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Abstract read; Koushun named and levels compared",
-        "evidenceIds": [
-          "EVIDENCE-C4BA1D34E819FBE6394A5320"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:definition",
-    "pageId": "koshun",
-    "sectionKey": "definition",
-    "label": "What Koshun is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "かなやみどり",
-        "pinyin": "Kanayamidori",
-        "gloss": "Kanaya green"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding, growth and use",
-    "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Breeding, growth and use",
-        "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1999 breeding abstract gives the 1970 cross, yield, cold and anthracnose; parents in the study",
-        "evidenceIds": [
-          "EVIDENCE-85FF15FD617825F2FA63240D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:notice",
-    "pageId": "koshun",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common tasting notes",
-    "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common tasting notes",
-        "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three places agree on a strong floral aroma",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "koshun:parentage-why",
-    "pageId": "koshun",
-    "sectionKey": "parentage-why",
-    "label": "A pedigree that passed the test",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "DNA confirmation of both parents and the mother",
-    "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "DNA confirmation of both parents and the mother",
-        "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Study opened; Koushun named among biparental and maternal confirmations",
-        "evidenceIds": [
-          "EVIDENCE-ED2CA724DC227FAE214DBA43"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kunlu-mountain:common-impressions",
-    "pageId": "kunlu-mountain",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "kunlu mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "kunlu-mountain",
-    "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "kunlu-mountain",
-        "text": "Sellers most often describe a light, graceful fragrance and a sweet aftertaste, with some bitterness and astringency that turn sweet.",
-        "approvedAt": "2026-11-26",
-        "reason": "Approved by Adrian on the Wisdom Base Places review page, 2026-11-27",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

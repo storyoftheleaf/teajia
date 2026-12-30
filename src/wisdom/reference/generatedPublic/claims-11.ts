@@ -3,6 +3,81 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "fuding-da-bai:down-why",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "down-why",
+    "label": "What the down carries",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "aroma compounds in bud hairs of white tea",
+    "text": "The white down on the buds is made of fine single hairs, and it carries scent. A 2025 study took six white teas, silver needles and white peonies from Fuding Da Bai, Fuding Da Hao and Fu'an Da Bai, and separated the hairs from the leaf beneath. The same key aromas turned up in both, among them beta-ionone, beta-damascone and linalool. Most of the important ones were stronger in the hairs than in the body of the leaf, and they were the fruity, floral, sweet and green ones. The rule was not perfect: in the silver needle from Fuding Da Bai the leaf body had more scent in total.",
+    "sourceIds": [
+      "trichome-white-tea-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:first-bush-history",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "first-bush-history",
+    "label": "The first bush",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [
+      {
+        "original": "绿雪芽",
+        "pinyin": "lu xue ya",
+        "gloss": "green snow bud"
+      },
+      {
+        "original": "陈焕",
+        "pinyin": "Chen Huan",
+        "gloss": "the villager in the story"
+      },
+      {
+        "original": "太姥山",
+        "pinyin": "Taimu Shan",
+        "gloss": "Taimu Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin story, told as a story",
+    "text": "The story told in Fuding begins on Taimu Mountain, where an old bush called Lu Xue Ya, green snow bud, grows by Hongxue Cave and is honoured as the ancestor of white tea. A villager of Bailiu named Chen Huan is said to have carried a plant from the mountain down to his home, and his neighbours raised their own from it. Some date this to 1857 and others to the Guangxu reign, which began in 1875. It is a legend, and no one has shown that the bush on the mountain and the cultivar are the same plant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "fuding-da-bai:genome-why",
+    "pageId": "fuding-da-bai",
+    "sectionKey": "genome-why",
+    "label": "Two copies that differ",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fuding-da-bai"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "genome structure and what it means for seedlings",
+    "text": "A tea bush carries two copies of its genome, one from each parent, and in tea the two can be strikingly unlike. A 2026 study in Nature Communications separated the two copies in Fuding Da Bai, with help from the DNA of 107 single sperm cells. Stretches that were inserted, lost, doubled or flipped in one copy and not the other covered 23.8% of the genome, about twice the difference usually found between one tea plant and another. Tea also tends to refuse its own pollen, so a seed nearly always brings in a second parent and reshuffles the mix. A seedling of Fuding Da Bai is a new plant. Only a cutting is Fuding Da Bai.",
+    "sourceIds": [
+      "fddb-genome-2026",
+      "tea-self-incompatibility-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "fuding-da-bai:notice",
     "pageId": "fuding-da-bai",
     "sectionKey": "notice",
@@ -875,80 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 2,
     "scope": "GABA oolong process kit",
     "text": "Brew GABA oolong as you would other rolled oolong: about 5 to 6 grams to 100 ml in a gaiwan or small pot, water near the boil, about 95°C, and a quick rinse to open the leaf. Start with 15 to 25 seconds and add 5 to 10 seconds each round, for six to eight infusions. It is forgiving of small changes in water temperature and steeping time, so if a cup comes out thin, give the next one longer.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:common-impressions",
-    "pageId": "gaba",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "Ripe, dried or stewed fruit such as apricot, honeyed sweetness, a smooth, round body, and little bitterness or astringency; often brown sugar or roasted grain, sometimes wood or spice, and a light fruity sourness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:definition",
-    "pageId": "gaba",
-    "sectionKey": "definition",
-    "label": "What GABA oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [
-      {
-        "original": "佳葉龍茶",
-        "pinyin": "jiāyèlóng chá",
-        "gloss": "Jiayelong tea"
-      },
-      {
-        "original": "γ-氨基丁酸",
-        "pinyin": "γ ānjī dīngsuān",
-        "gloss": "gamma-aminobutyric acid"
-      }
-    ],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "GABA tea names a way of making tea, not a plant or a place. GABA, gamma-aminobutyric acid, is an amino acid found in tea leaf, and the leaf is treated so that the finished tea holds much more of it than ordinary tea. It can be made as green, oolong or red tea; oolong is the form Taiwan is best known for, where the tea research station named its version GABA oolong. In Japan, where the method began, it was called Gabaron, and in Taiwan the trade name is Jiayelong.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "gaba:history",
-    "pageId": "gaba",
-    "sectionKey": "history",
-    "label": "How GABA tea began",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "process_in_name": [
-        "gaba"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "GABA oolong process kit",
-    "text": "The method was found in Japan, by Dr Tsushida and colleagues at the government tea research institute, and the finding is dated to 1987. The first Japanese teas had a stuffy, sour smell and taste, and Taiwan's tea research station changed the method and adapted it to oolong. It spread among Taiwanese makers, and Taiwan is now a main source of GABA tea sold abroad. It needs no special leaf: ordinary oolong types serve.",
     "sourceIds": [],
     "reviewState": "approved"
   }

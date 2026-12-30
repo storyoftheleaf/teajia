@@ -5,6 +5,495 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "wuzhou-tea-factory:who",
+    "pageId": "wuzhou-tea-factory",
+    "sectionKey": "who",
+    "label": "Who the maker is",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangxi"
+      ],
+      "name_any": [
+        "sanhe",
+        "cranes"
+      ]
+    },
+    "terms": [
+      {
+        "original": "三鹤",
+        "pinyin": "san he",
+        "gloss": "Three Cranes"
+      }
+    ],
+    "rev": 2,
+    "scope": "the factory, not Liu Bao as a whole",
+    "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
+    "sourceIds": [
+      "global-tea-hut-2016-12-p21",
+      "global-tea-hut-2016-12-p43"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The factory as one maker: opened 1953 in Wuzhou, state or cooperative owned, sells under San He (Three Cranes). Not a statement about all Liu Bao.",
+        "text": "Wuzhou Tea Factory is a state-run Liu Bao factory in the city of Wuzhou, Guangxi, opened in 1953 as a tea works under the national tea company. It has stayed under state or cooperative ownership since, and was reorganised as a company in the 2020s. It is the best known single maker of Liu Bao, and it sells its tea under the San He brand, Three Cranes in English. Its own page covers the factory, not Liu Bao as a whole: farms in Cangwu and other makers in Wuzhou also make Liu Bao.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "the factory, not Liu Bao as a whole",
+        "text": "Wuzhou Tea Factory is a Liu Bao maker in the river city of Wuzhou, Guangxi, known by its Three Cranes brand. It is where much of Liu Bao moved from small family workshops to factory production. It is one maker among many: a survey by the city's agricultural bureau, published in 2016, counted 24 Liu Bao producers in the area.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: both articles opened; founding year left out because no openable source gives it",
+        "evidenceIds": [
+          "EVIDENCE-5F0FAEE4C6482F9DA1BE39C9",
+          "EVIDENCE-98D48C894263C24BBC6A114B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:history",
+    "pageId": "wuzhou",
+    "sectionKey": "history",
+    "label": "How the trade fell and came back",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
+    "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Decline and revival of Liu Bao trade centred on Wuzhou, not exact output figures",
+        "text": "Liu Bao sales were strong in the 1930s, then fell sharply after war reached the south in 1937 and the sea trade was cut. Later the planned economy and farmers leaving tea for other crops pushed output very low, and by the end of the 1980s very little was being made. Since the 1990s, and above all in the last fifteen years, Wuzhou has rebuilt the tea as a large local industry, with the city government backing it, new plantings, and a regional brand. Figures for output differ from one report to the next, so the size of the industry today is not settled here.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:liu-bao-trade",
+    "pageId": "wuzhou",
+    "sectionKey": "liu-bao-trade",
+    "label": "Wuzhou and Liu Bao",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuzhou's role in the Liu Bao trade, apart from any single factory",
+    "text": "Liu Bao is named for the town of Liubao, which lies in Cangwu County under Wuzhou, so the tea is grown and first made in the countryside around the city and not in the city itself. Wuzhou was where it was gathered, finished and sent on. Tea came down from the hills by small boat and raft to the river, then by larger boat to Guangzhou, and from there by sea to the Chinese communities of Malaya and Southeast Asia. The trade still calls this the old tea-boat road. This is why Liu Bao is commonly called a Wuzhou tea even though Liubao town is the source of its name.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou's role in the Liu Bao trade, apart from any single factory",
+        "text": "Liu Bao is named for the town of Liubao, which lies in Cangwu County under Wuzhou, so the tea is grown and first made in the countryside around the city and not in the city itself. Wuzhou was where it was gathered, finished and sent on. Tea came down from the hills by small boat and raft to the river, then by larger boat to Guangzhou, and from there by sea to the Chinese communities of Malaya and Southeast Asia. The trade still calls this the old tea-boat road. This is why Liu Bao is commonly called a Wuzhou tea even though Liubao town is the source of its name.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:on-a-label",
+    "pageId": "wuzhou",
+    "sectionKey": "on-a-label",
+    "label": "Wuzhou on a label",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the word Wuzhou does and does not tell a buyer on a Liu Bao label",
+    "text": "Wuzhou on a label names a city and its tea area, not a single maker. A Liu Bao sold as Wuzhou can come from a farm in Cangwu, from a factory in the city, or from one of the other counties around it, and the word alone does not say which. Liubao or Cangwu is the narrower claim and points to the original home of the tea. The Wuzhou Tea Factory is one maker in the city and has its own page, so its history is not the history of every Wuzhou tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "What the word Wuzhou does and does not tell a buyer on a Liu Bao label",
+        "text": "Wuzhou on a label names a city and its tea area, not a single maker. A Liu Bao sold as Wuzhou can come from a farm in Cangwu, from a factory in the city, or from one of the other counties around it, and the word alone does not say which. Liubao or Cangwu is the narrower claim and points to the original home of the tea. The Wuzhou Tea Factory is one maker in the city and has its own page, so its history is not the history of every Wuzhou tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:river-port",
+    "pageId": "wuzhou",
+    "sectionKey": "river-port",
+    "label": "The river port",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 1,
+    "scope": "Wuzhou as a river port and gateway to the coast",
+    "text": "Wuzhou is the gate between Guangxi and the coast. Goods from the hills of eastern Guangxi came down the rivers to its port and went on by water to Guangzhou, Hong Kong and the sea. It was opened to foreign trade as a treaty port in 1897, and it is still described as the main river port of Guangxi. For tea this meant a simple thing: leaf made in the hills had to reach Wuzhou to reach the world.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou as a river port and gateway to the coast",
+        "text": "Wuzhou is the gate between Guangxi and the coast. Goods from the hills of eastern Guangxi came down the rivers to its port and went on by water to Guangzhou, Hong Kong and the sea. It was opened to foreign trade as a treaty port in 1897, and it is still described as the main river port of Guangxi. For tea this meant a simple thing: leaf made in the hills had to reach Wuzhou to reach the world.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuzhou:where-it-is",
+    "pageId": "wuzhou",
+    "sectionKey": "where-it-is",
+    "label": "Where Wuzhou is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 2,
+    "scope": "Wuzhou's position in Guangxi and on the rivers",
+    "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+    "sourceIds": [
+      "wikipedia-wuzhou-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou's position in Guangxi and on the rivers",
+        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Xi and Gui rivers meet, and the stretch of river below the meeting is the road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Wuzhou's position in Guangxi and on the rivers",
+        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-DC6C19564B41797B128E192F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:france-story",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "france-story",
+    "label": "The bird's nest sold in French pharmacies",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "xiaguan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "销法沱",
+        "pinyin": "xiāo fǎ tuó",
+        "gloss": "the tuo sold to France"
+      }
+    ],
+    "rev": 1,
+    "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
+    "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
+    "sourceIds": [
+      "china-news-tuocha-france-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
+        "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-9014DCEA1D7545F000DA31E2",
+          "EVIDENCE-A83CA71EB87B1BED2671A5AE",
+          "EVIDENCE-9E0A2CD81BDC2CC70A23F8DB",
+          "EVIDENCE-5BFF92F9ED76F24682B76414"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:house-style-why",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "house-style-why",
+    "label": "Why its shapes matter",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "xiaguan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紧茶",
+        "pinyin": "jin cha",
+        "gloss": "tight tea, a mushroom shape"
+      },
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "bowl shaped pressed tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "traditional shape and grade practice",
+    "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "traditional shape and grade practice",
+        "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: grade split and its limits opened; unsupported claims on hardness and iron cakes removed",
+        "evidenceIds": [
+          "EVIDENCE-F1A38544CDF49A25F9A8BD70",
+          "EVIDENCE-3F5DD5C5BDB4B737569A86B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:maker-history",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A Dali maker built on the border trade",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "xiaguan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "康藏茶厂",
+        "pinyin": "kangzang chachang",
+        "gloss": "Kham and Tibet tea factory"
+      }
+    ],
+    "rev": 2,
+    "scope": "founding and first products",
+    "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
+    "sourceIds": [
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xiaguan Tea Factory as a maker: its 1941 start in Dali for the Tibet trade and its tuocha. Not a statement about Dali's leaf or any single tea.",
+        "text": "Xiaguan Tea Factory is one of Yunnan’s long-running pu’er makers, based in the town of Xiaguan in Dali, at the foot of the Cang mountains beside Erhai lake. It began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet and the border regions, and the trade still knows it for pressed tea above all. Its signature is the tuocha, a small bowl-shaped pressed tea. The shape is older than the factory, since Xiaguan tea houses were already pressing it decades earlier, and it suited the trade because a dense pressed piece carried well on long caravan routes. People care about Xiaguan because it is one of the few big names in pu’er from outside Xishuangbanna, so it stands for a different tradition from Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "founding and first products",
+        "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1941 and 1902 opened; both match the live tuo-cha page",
+        "evidenceIds": [
+          "EVIDENCE-E899DB1473B133452136E978"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "xiaguan-tea-factory:reading-the-name",
     "pageId": "xiaguan-tea-factory",
     "sectionKey": "reading-the-name",
@@ -153,6 +642,49 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: every date opened in the encyclopedia entry",
         "evidenceIds": [
           "EVIDENCE-2650085FD306097F70D8D409"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-qing-gan:cold-in-autumn-story",
+    "pageId": "xiao-qing-gan",
+    "sectionKey": "cold-in-autumn-story",
+    "label": "The wrong water in the pot",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "xiao-qing-gan"
+    },
+    "terms": [
+      {
+        "original": "罗天池",
+        "pinyin": "luó tiānchí",
+        "gloss": "Luo Tianchi"
+      }
+    ],
+    "rev": 1,
+    "scope": "A local legend, with one writer’s doubts.",
+    "text": "The green skin is full of bright, sharp oil, and it goes surprisingly well with dark, earthy tea. The story says that somebody found this out by mistake.\n\nLuo Tianchi was a painter and an official from Xinhui. He retired in 1847, and he brought home very little apart from a lot of pu'er. That autumn he caught a cold. He sat in his study with a book, and his wife boiled dried mandarin peel for his cough and carried it in.\n\nHe didn't look up. He thought it was hot water for his tea, and he poured it into the pot. Then he smelled it. He couldn't bear to throw away good pu'er, so he tasted it, and he liked it. The next day he asked his wife to make the peel water again.\n\nLater a cousin brought him mandarins. He tried wrapping tea in the peel, but it fell out. So he cut a lid in the fruit, took out the flesh, filled it with tea, put the lid back and left it in the sun.\n\nThat is the story told about his village, and not everyone believes it. One writer on mandarin peel went looking in the old medical books and the histories, and found no full account of stuffed fruit in either.",
+    "sourceIds": [
+      "sina-ganpu-doubts-2022",
+      "sohu-ganpu-luo-tianchi-2018"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "A local legend, with one writer’s doubts.",
+        "text": "The green skin is full of bright, sharp oil, and it goes surprisingly well with dark, earthy tea. The story says that somebody found this out by mistake.\n\nLuo Tianchi was a painter and an official from Xinhui. He retired in 1847, and he brought home very little apart from a lot of pu'er. That autumn he caught a cold. He sat in his study with a book, and his wife boiled dried mandarin peel for his cough and carried it in.\n\nHe didn't look up. He thought it was hot water for his tea, and he poured it into the pot. Then he smelled it. He couldn't bear to throw away good pu'er, so he tasted it, and he liked it. The next day he asked his wife to make the peel water again.\n\nLater a cousin brought him mandarins. He tried wrapping tea in the peel, but it fell out. So he cut a lid in the fruit, took out the flesh, filled it with tea, put the lid back and left it in the sun.\n\nThat is the story told about his village, and not everyone believes it. One writer on mandarin peel went looking in the old medical books and the histories, and found no full account of stuffed fruit in either.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-B510BC3670DE4CD5F9C39C29",
+          "EVIDENCE-9B192FA05DFDE399ABC1B67C",
+          "EVIDENCE-1B65407200510AA6FE8598B1"
         ]
       }
     ],
@@ -434,545 +966,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A342B14A37B3376860ED1BB3",
           "EVIDENCE-8F4D5ACFC1B4627DEACA955B",
           "EVIDENCE-0BDA82C1B8FC6057594CDDE2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiao-ye-zhong:notice",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu'er made from Yibang small leaf",
-    "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pu'er made from Yibang small leaf",
-        "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description, agrees with GTH on Yibang",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiao-ye-zhong:origin-history",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "origin-history",
-    "label": "Did it come from Sichuan?",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "四川",
-        "pinyin": "si chuan",
-        "gloss": "Sichuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin of Yibang small leaf tea",
-    "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin of Yibang small leaf tea",
-        "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kept as a told account; Sichuan settlers read in GTH; origin left open as on the Yibang page",
-        "evidenceIds": [
-          "EVIDENCE-5C6B50C54F23458CB659200C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiao-ye-zhong:parentage-why",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "parentage-why",
-    "label": "A switch near a leaf size gene",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "佛手",
-        "pinyin": "fo shou",
-        "gloss": "Buddha's hand, a large leaved cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
-    "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
-    "sourceIds": [
-      "an-2022-ovate"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
-        "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 184 letters, 133 varieties and Fo Shou matched",
-        "evidenceIds": [
-          "EVIDENCE-F6BE843394DC5C40D72BA3B4",
-          "EVIDENCE-C826472B6B3D04654CE516CA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiao-ye-zhong:plant",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "plant",
-    "label": "Cat's ear and its neighbours",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [
-      {
-        "original": "猫耳朵",
-        "pinyin": "mao er duo",
-        "gloss": "cat's ear"
-      },
-      {
-        "original": "柳叶形",
-        "pinyin": "liu ye xing",
-        "gloss": "willow leaf shape"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old seed grown gardens of Yibang",
-    "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Old seed grown gardens of Yibang",
-        "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Leaf shapes and crossing read in GTH",
-        "evidenceIds": [
-          "EVIDENCE-9B02AA48EA9C1E262A6513A5"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiao-ye-zhong:relatives-why",
-    "pageId": "xiao-ye-zhong",
-    "sectionKey": "relatives-why",
-    "label": "How different is it really?",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "xiao-ye-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
-    "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
-    "sourceIds": [
-      "chen-2005-yunnan"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
-        "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 87, 10, 64 and 4.6 percent matched; closing inference softened",
-        "evidenceIds": [
-          "EVIDENCE-405BCFCE9E80C5BBFEC9C093"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:altar-story",
-    "pageId": "xigui",
-    "sectionKey": "altar-story",
-    "label": "Tea for the altar",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昔归团茶",
-        "pinyin": "xīguī tuánchá",
-        "gloss": "Xigui ball tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
-    "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
-    "sourceIds": [
-      "sohu-xigui-tuancha-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
-        "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-30F98D378DFE5A5BFDB0CE75",
-          "EVIDENCE-28AC1E1AE9344B98CEED4245",
-          "EVIDENCE-E4040EDD419A70DA3CC4EDF4",
-          "EVIDENCE-748A030A80E840819B2457C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:aroma-why",
-    "pageId": "xigui",
-    "sectionKey": "aroma-why",
-    "label": "Why a floral note might show",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study, three Xigui samples.",
-    "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study, three Xigui samples.",
-        "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Percentages and sample count checked in the open paper.",
-        "evidenceIds": [
-          "EVIDENCE-5DAF79FC0B2167AB83364DD9",
-          "EVIDENCE-2EFAD63E135D3649B5551F3F",
-          "EVIDENCE-5D13BC9B9605DAB8F58700E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:history",
-    "pageId": "xigui",
-    "sectionKey": "history",
-    "label": "An old name on the river",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮鹿",
-        "pinyin": "Mánlù",
-        "gloss": "an older spelling of Manglu"
-      },
-      {
-        "original": "锡规",
-        "pinyin": "Xīguī",
-        "gloss": "an older spelling of Xigui"
-      },
-      {
-        "original": "缅宁",
-        "pinyin": "Miǎnníng",
-        "gloss": "the old county name for Linxiang"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two names in older county records.",
-    "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two names in older county records.",
-        "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree; kept as reported by later accounts.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:known-for",
-    "pageId": "xigui",
-    "sectionKey": "known-for",
-    "label": "Orchid aroma",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "兰香",
-        "pinyin": "lán xiāng",
-        "gloss": "orchid aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "Reputation of Xigui raw pu'er.",
-    "text": "In the usual short descriptions, raw pu'er from Xigui is the one with a strong orchid scent, set against the honey note people give Bingdao. It is also described as firm in the mouth, and some people find a mushroom note alongside the flowers.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Reputation of Xigui raw pu'er.",
-        "text": "In the usual short descriptions, raw pu'er from Xigui is the one with a strong orchid scent, set against the honey note people give Bingdao. It is also described as firm in the mouth, and some people find a mushroom note alongside the flowers.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Orchid and honey contrast is in the study introduction.",
-        "evidenceIds": [
-          "EVIDENCE-E3265CB304B827A8642FF0CC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:land",
-    "pageId": "xigui",
-    "sectionKey": "land",
-    "label": "Low by the river",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "邦东大叶种",
-        "pinyin": "Bāngdōng dàyè zhǒng",
-        "gloss": "Bangdong large-leaf type"
-      }
-    ],
-    "rev": 1,
-    "scope": "Heights are approximate and tree ages are estimates.",
-    "text": "Xigui sits low for Yunnan pu'er. The tea gardens stand at roughly 750 to 900 metres, in the warm river valley, on red soil, with tea mixed among other trees. That is well below most of Lincang's better known mountain teas. The growers use the local Bangdong large leaf, and the old trees are often put at around 200 years, by local estimate.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Heights are approximate and tree ages are estimates.",
-        "text": "Xigui sits low for Yunnan pu'er. The tea gardens stand at roughly 750 to 900 metres, in the warm river valley, on red soil, with tea mixed among other trees. That is well below most of Lincang's better known mountain teas. The growers use the local Bangdong large leaf, and the old trees are often put at around 200 years, by local estimate.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across three places; tree age kept as an estimate.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:origins-why",
-    "pageId": "xigui",
-    "sectionKey": "origins-why",
-    "label": "What the genomes suggest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "那罕",
-        "pinyin": "Nàhǎn",
-        "gloss": "Nahan tea mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "One genetic study of Lincang tea.",
-    "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang, and sorted the Lincang tea into three genetic groups. It named Xigui, together with the Nahan tea mountain nearby, as the likely birthplace of one of those groups. The same study found the groups widely interbred, with little separating one district from another. The birthplace is inferred from the pattern in living plants, and it says that this stretch of river has been tea country for a very long time.",
-    "sourceIds": [
-      "lincang-genomes-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One genetic study of Lincang tea.",
-        "text": "A 2022 study read the whole genomes of 1,350 tea plants, 1,235 of them from eight parts of Lincang, and sorted the Lincang tea into three genetic groups. It named Xigui, together with the Nahan tea mountain nearby, as the likely birthplace of one of those groups. The same study found the groups widely interbred, with little separating one district from another. The birthplace is inferred from the pattern in living plants, and it says that this stretch of river has been tea country for a very long time.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Corrected: 1,235 of the 1,350 plants came from Lincang, not all of them.",
-        "evidenceIds": [
-          "EVIDENCE-957C9D52C1978D4C79353007",
-          "EVIDENCE-0EA380DAEE57E8090B77D232"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:vine-pruning",
-    "pageId": "xigui",
-    "sectionKey": "vine-pruning",
-    "label": "Vine pruning",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "藤条茶",
-        "pinyin": "téngtiáo chá",
-        "gloss": "vine-branch tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "A practice at Xigui and nearby.",
-    "text": "One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine pruning, the lower leaves and side shoots are stripped from long branches so that only the tips carry leaf, and the tree looks like a set of bare canes, each with a tuft at the end. New shoots come from the tips. Banuo, in Mengku, does the same.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "A practice at Xigui and nearby.",
-        "text": "One habit sets Xigui and a few Lincang neighbours apart to the eye. In vine pruning, the lower leaves and side shoots are stripped from long branches so that only the tips carry leaf, and the tree looks like a set of bare canes, each with a tuft at the end. New shoots come from the tips. Banuo, in Mengku, does the same.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across four places in the note.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:where",
-    "pageId": "xigui",
-    "sectionKey": "where",
-    "label": "Where Xigui is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昔归",
-        "pinyin": "Xīguī",
-        "gloss": "Xigui, the village"
-      },
-      {
-        "original": "忙麓山",
-        "pinyin": "Mánglù Shān",
-        "gloss": "Manglu Mountain"
-      },
-      {
-        "original": "邦东",
-        "pinyin": "Bāngdōng",
-        "gloss": "Bangdong Township"
-      },
-      {
-        "original": "澜沧江",
-        "pinyin": "Láncāng Jiāng",
-        "gloss": "Lancang River, the upper Mekong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and the two names.",
-    "text": "Xigui is a small tea place in Bangdong township, Linxiang District, Lincang, beside the Lancang, the river that becomes the Mekong. The old tea grows on Manglu Mountain, which rises from the river, and the two names are often written together. Tea from the wider Bangdong slopes is close by but is not the same place, so it helps to know which one a label means.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Location and the two names.",
-        "text": "Xigui is a small tea place in Bangdong township, Linxiang District, Lincang, beside the Lancang, the river that becomes the Mekong. The old tea grows on Manglu Mountain, which rises from the river, and the two names are often written together. Tea from the wider Bangdong slopes is close by but is not the same place, so it helps to know which one a label means.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study places Xigui Manglu in Linxiang; river side claim dropped as uncited.",
-        "evidenceIds": [
-          "EVIDENCE-7B28D08CF4849E639A3CCE0A"
         ]
       }
     ],

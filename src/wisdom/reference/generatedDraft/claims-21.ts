@@ -5,6 +5,206 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "guangdong:drinking-culture",
+    "pageId": "guangdong",
+    "sectionKey": "drinking-culture",
+    "label": "How Guangdong drinks tea",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "工夫茶",
+        "pinyin": "gōngfu chá",
+        "gloss": "gongfu tea"
+      },
+      {
+        "original": "饮茶",
+        "pinyin": "yǐn chá",
+        "gloss": "yum cha, drinking tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chaozhou gongfu tea and yum cha as drinking habits of the province; not a rule for every household",
+    "text": "Tea is a daily habit here, in two very different forms. In the east, Chaozhou gongfu tea is the local way of brewing: small pots and cups, quick infusions, and a tea station at the front of many shops and homes. In Guangzhou and the delta, tea is drunk at yum cha, the morning or midday meal of a pot of tea with small dishes of dim sum. Pu'er, chrysanthemum and other teas are served this way, and pu'er has long been an everyday tea for ordinary people across the province.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chaozhou gongfu tea and yum cha as drinking habits of the province; not a rule for every household",
+        "text": "Tea is a daily habit here, in two very different forms. In the east, Chaozhou gongfu tea is the local way of brewing: small pots and cups, quick infusions, and a tea station at the front of many shops and homes. In Guangzhou and the delta, tea is drunk at yum cha, the morning or midday meal of a pot of tea with small dishes of dim sum. Pu'er, chrysanthemum and other teas are served this way, and pu'er has long been an everyday tea for ordinary people across the province.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:known-for",
+    "pageId": "guangdong",
+    "sectionKey": "known-for",
+    "label": "What Guangdong is known for",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush; Phoenix oolong"
+      },
+      {
+        "original": "英德红茶",
+        "pinyin": "Yīngdé hóngchá",
+        "gloss": "Yingde black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two teas Guangdong is known for as a tea producer; not volume or the other teas made in the province",
+    "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The two teas Guangdong is known for as a tea producer; not volume or the other teas made in the province",
+        "text": "Guangdong does not grow tea on the scale of Yunnan, Fujian or Hunan, and the trade knows it for two teas rather than for volume. One is the oolong of Phoenix Mountain, called dancong, which is the tea most buyers mean when they say Guangdong. The other is Yingde black tea. Beyond these, the province matters for what happens to tea after it is made: where it is traded, stored and drunk.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:phoenix-dancong",
+    "pageId": "guangdong",
+    "sectionKey": "phoenix-dancong",
+    "label": "Phoenix Mountain and dancong",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "凤凰单丛",
+        "pinyin": "Fènghuáng dāncóng",
+        "gloss": "Phoenix single-bush oolong"
+      }
+    ],
+    "rev": 1,
+    "scope": "Phoenix Mountain oolong as Guangdong's best known tea; details left to the phoenix-mountain page",
+    "text": "The oolong of Phoenix Mountain, in Chaozhou in the east, is the province's best known tea. It is valued for its strong scent, floral or fruity depending on the bush, and for old trees that give each tea its own character. The mountain, its villages and its trees have their own page, so this page does not repeat them. On a label, Guangdong alone says very little, and the mountain or village name is what points to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Phoenix Mountain oolong as Guangdong's best known tea; details left to the phoenix-mountain page",
+        "text": "The oolong of Phoenix Mountain, in Chaozhou in the east, is the province's best known tea. It is valued for its strong scent, floral or fruity depending on the bush, and for old trees that give each tea its own character. The mountain, its villages and its trees have their own page, so this page does not repeat them. On a label, Guangdong alone says very little, and the mountain or village name is what points to the tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:storage",
+    "pageId": "guangdong",
+    "sectionKey": "storage",
+    "label": "Hong Kong and Guangdong storage",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "香港仓",
+        "pinyin": "Xiānggǎng cāng",
+        "gloss": "Hong Kong storage"
+      }
+    ],
+    "rev": 1,
+    "scope": "Hong Kong and Guangzhou as named places of traditional pu'er storage; not a guarantee about any labelled tea",
+    "text": "Hong Kong and Guangzhou are the places the trade names when it talks about traditionally stored pu'er. Both are hot and humid, which ages tea faster and darker than a dry climate does. Old pu'er sat for decades in the storerooms of Hong Kong teahouses and restaurants, and the \"Hong Kong storage\" label grew out of that. Whether a given tea sold under that name was really kept in Hong Kong, and how damp it was, is not something the label settles. See the pu'er pages for what storage does to the tea.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Hong Kong and Guangzhou as named places of traditional pu'er storage; not a guarantee about any labelled tea",
+        "text": "Hong Kong and Guangzhou are the places the trade names when it talks about traditionally stored pu'er. Both are hot and humid, which ages tea faster and darker than a dry climate does. Old pu'er sat for decades in the storerooms of Hong Kong teahouses and restaurants, and the \"Hong Kong storage\" label grew out of that. Whether a given tea sold under that name was really kept in Hong Kong, and how damp it was, is not something the label settles. See the pu'er pages for what storage does to the tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "guangdong:trade-hub",
+    "pageId": "guangdong",
+    "sectionKey": "trade-hub",
+    "label": "A trading province",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "guangdong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "芳村",
+        "pinyin": "Fāngcūn",
+        "gloss": "Fangcun, tea market in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "Guangzhou and Fangcun as a tea trading centre; not a statement about where tea is grown",
+    "text": "Guangdong's weight in tea comes as much from its ports and markets as from its gardens. Guangzhou has been a gateway for tea leaving China, and its Fangcun market is described as the largest tea trading centre in the south, with thousands of shops and merchants from many provinces, Hong Kong and Taiwan. Pu'er in particular moves through Guangzhou, and for most of the last century its main buyers were in Hong Kong and Taiwan. A tea sold in Guangzhou is therefore not a tea grown in Guangdong.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Guangzhou and Fangcun as a tea trading centre; not a statement about where tea is grown",
+        "text": "Guangdong's weight in tea comes as much from its ports and markets as from its gardens. Guangzhou has been a gateway for tea leaving China, and its Fangcun market is described as the largest tea trading centre in the south, with thousands of shops and merchants from many provinces, Hong Kong and Taiwan. Pu'er in particular moves through Guangzhou, and for most of the last century its main buyers were in Hong Kong and Taiwan. A tea sold in Guangzhou is therefore not a tea grown in Guangdong.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "guangdong:where-it-is",
     "pageId": "guangdong",
     "sectionKey": "where-it-is",
@@ -724,237 +924,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-29",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim is in the research note's commonly agreed list: gushu means old tree (point 1), old trees rather than plantation bushes (point 4), and a word about the tree used on raw and ripe pu'er, red and white tea (point 3); it keeps grade and type apart, follows the page rules and house voice, and adds nothing invented.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:on-ripe-and-red",
-    "pageId": "gushu",
-    "sectionKey": "on-ripe-and-red",
-    "label": "On ripe pu’er and red tea",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 3,
-    "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-    "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-        "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the early twentieth century, so only the trees are old.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is in the research note's agreed list: gushu means old-tree leaf on ripe and red tea alike (points 1 and 3), gushu hong cha is dian hong from old trees and a group rather than one tea, and dian hong dates from the early twentieth century (point 7). The section keeps grade and style apart by saying only the trees are old, and it breaks none of the page rules or the house voice.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-        "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha is Yunnan red tea, dian hong, made from old-tree leaf instead of plantation leaf. It is a group of teas, not one variety, and dian hong itself is a young style from the late 1930s, so only the trees are old.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The only change swaps \"early twentieth century\" for \"the late 1930s\", which the research note's agreed point 7 supports (and the approved dian hong history section backs it), so the section is more exact and still true; every other claim is in the agreed list, grade and type stay separate, and it follows the page rules and house voice.",
-        "evidenceIds": []
-      },
-      {
-        "rev": 3,
-        "origin": "approved",
-        "scope": "What the word means on a ripe pu'er or a Yunnan red tea: it describes the leaf used.",
-        "text": "On a ripe pu’er, gushu says the leaf that went into the pile came from old trees. On a red tea, gushu hong cha means red tea made from old-tree leaf instead of plantation leaf. The word names the trees, not a style of red tea, so it does not tell you how the red tea was made or which kind of red tea it is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: The edit removes the live text's wrong claim that gushu hong cha is dian hong, which Adrian corrected on 2026-11-29; every remaining claim is supported by the research note (points 1, 3 and 4 and the correction), it keeps the grade apart from the type of tea, and it follows the house voice with no em-dashes or fine print.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:selling-word",
-    "pageId": "gushu",
-    "sectionKey": "selling-word",
-    "label": "A word sellers use",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
-    "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tree age is hard to prove from a finished tea, so on a label it is the seller's description; blending is common.",
-        "text": "Age is hard to prove for a tree: it is usually told by the villagers or guessed from the trunk, and the word on a label is the seller’s description. Gushu tea is often blended with younger or plantation leaf.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Each claim matches item 6 of the research note's commonly agreed list (6 of 8 sources: tree age is hard to prove, is estimated from the trunk or what villagers say, and gushu is blended with younger or plantation leaf), and the section follows the page rules and house voice, with no em dashes, no hype and nothing said about a type or maker that belongs to the grade.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:tree-kings-story",
-    "pageId": "gushu",
-    "sectionKey": "tree-kings-story",
-    "label": "How old are the ancient trees, really?",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "茶树王",
-        "pinyin": "cháshù wáng",
-        "gloss": "king of tea trees"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea king trees; Yu Fulian's figures and the Hani hunter seen through search only.",
-    "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
-    "sourceIds": [
-      "ma-zhefeng-tea-kings-2017",
-      "sohu-fengqing-tree-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The tea king trees; Yu Fulian's figures and the Hani hunter seen through search only.",
-        "text": "The sure way to age a tea tree is to count its rings, and that means cutting it down. The oldest ones are often hollow anyway, so the middle rings are gone. Almost every famous age is somebody's estimate.\n\nIn the early 1950s a Hani hunter led scientists to a big tea tree on Nannuo mountain. It was declared 800 years old and crowned the King of Tea Trees. In 1983 the government repaired 823 stone steps up to it and built a pavilion beside it. A road came next, and the visitors with it. By 1989 the king was dying. In 1994 it was dead, its trunk hollow. In 2002 another big tree on Nannuo was given the title.\n\nIt kept happening. The wild king of Bada, said to be 1,700 years old, stood 32 metres tall until a storm in the 1990s snapped it in half. It fell in September 2012, hollow at the root. The king of Luoshuidong in Yiwu died in August 2017, with wild bees nesting in the hollow. Some said it was 800 years old. A stone nearby said a thousand. The year before it died, villagers were already showing visitors which tree would be next.\n\nThe biggest claim belongs to a tree in Fengqing, almost six metres around. It is said to be 3,200 years old, older than Confucius by seven centuries. That number is said to come from an isotope test in the 1980s. We looked for the measurements behind it and found none. In 2007 one cake from its leaves sold for 400,000 yuan.\n\nYu Fulian, who wrote the standard book on China's old tea trees, says a trunk a metre thick may be only 200 to 250 years old, and that no tea tree in Yunnan has been shown to reach a thousand.\n\nA 200-year-old tree was planted when emperors still drank Yiwu's tea. It doesn't need the extra zero.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30, shown the eleven stories: Yes, put them all in.",
-        "evidenceIds": [
-          "EVIDENCE-4138DEBDBC2EB4F75442511D",
-          "EVIDENCE-C3A3D534372AA949F7CC37D6",
-          "EVIDENCE-5EEBFEEA01B657C0CAEC5016",
-          "EVIDENCE-C90683D374B3C351A25CA0BA",
-          "EVIDENCE-FB0DF634B5F4B4AE16DB09F4",
-          "EVIDENCE-D3AC4734B0A066A23B52E552",
-          "EVIDENCE-8BECCAE01FFE39DF0FF387F1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gushu:why-valued",
-    "pageId": "gushu",
-    "sectionKey": "why-valued",
-    "label": "Why the trade values it",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "gushu"
-    },
-    "terms": [
-      {
-        "original": "古树",
-        "pinyin": "gǔ shù",
-        "gloss": "old tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
-    "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Why old-tree leaf is valued: low yield, and the fuller, longer-lasting cup drinkers describe; the price rests on both.",
-        "text": "Old trees give little leaf, so there is far less of it than plantation tea. Drinkers who prize it describe a fuller, deeper cup that stays sweet and lingers. The price rests on both: the cup, and how little there is.",
-        "approvedAt": "2026-11-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-11-29: Every claim is backed by the research note: low yield and the fuller, longer cup are in agreed point 5 (4 of 5 sources), and the cup is put as what drinkers describe, which matches the open dispute over whether the chemistry really differs. Tying price to the cup and to scarcity is common trade knowledge. It answers why people care (rule 1), avoids data-only numbers (rule 2), is clear without being thin (rule 3), has no em-dashes or superlatives, and speaks only of the grade.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "gyokuro:definition",
-    "pageId": "gyokuro",
-    "sectionKey": "definition",
-    "label": "What gyokuro is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "gyokuro"
-      ]
-    },
-    "terms": [
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "jade dew"
-      },
-      {
-        "original": "かぶせ茶",
-        "pinyin": "kabusecha",
-        "gloss": "covered tea, shaded more briefly"
-      },
-      {
-        "original": "八女",
-        "pinyin": "Yame",
-        "gloss": "district in Fukuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition, shading period, regions",
-    "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-gyokuro"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "definition, shading period, regions",
-        "text": "Gyokuro, jade dew, is a Japanese green tea from bushes covered for about three weeks as the first spring shoots grow. After picking it is handled like sencha: steamed, rolled into slim dark needles and dried. The covering is the whole difference. Leaf shaded for a shorter spell is usually called kabusecha. Yame in Fukuoka makes more than 40 percent of it, and Uji is the other name most tied to it. All of it together is about 0.3 percent of Japan's tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-BA20A2E90387B1155A47CB9C",
-          "EVIDENCE-97EC1B64AC8D6858C29A4282"
-        ]
       }
     ],
     "pageVisibility": "public"

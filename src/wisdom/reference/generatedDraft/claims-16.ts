@@ -5,6 +5,121 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "fu-an-city-fujian:where-it-is",
+    "pageId": "fu-an-city-fujian",
+    "sectionKey": "where-it-is",
+    "label": "River valley between two ranges",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "fuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "交溪",
+        "pinyin": "Jiao Xi",
+        "gloss": "main river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Terrain.",
+    "text": "Fu'an is a city of Ningde in north eastern Fujian. The land falls from north to south, with mountains on both sides and a middle valley of hills that follows the Jiaoxi river down to the sea at Sansha bay. The western side climbs to Baiyun mountain, at 1,449 metres the city's highest point.",
+    "sourceIds": [
+      "wiki-fuan-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Terrain.",
+        "text": "Fu'an is a city of Ningde in north eastern Fujian. The land falls from north to south, with mountains on both sides and a middle valley of hills that follows the Jiaoxi river down to the sea at Sansha bay. The western side climbs to Baiyun mountain, at 1,449 metres the city's highest point.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain read in the city article",
+        "evidenceIds": [
+          "EVIDENCE-879B213657AD06FECB65C3EE",
+          "EVIDENCE-27948CBAD921AA33E54AC7BF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fu-an-da-bai:definition",
+    "pageId": "fu-an-da-bai",
+    "sectionKey": "definition",
+    "label": "Few buds, and fat ones",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fu-an-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福安大白茶",
+        "pinyin": "fú'ān dà bái chá",
+        "gloss": "the big white of Fu’an"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "The leaf is deep green with an oily shine, and it folds inward along the middle. The plant puts out fewer buds than most, and each one is fat: a hundred young shoots can weigh from 98 to 134 grams. It comes early, in the first days of March. Its white tea is a shade darker than Fuding’s, sweet and full in the cup.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "fu-an-da-bai:story",
+    "pageId": "fu-an-da-bai",
+    "sectionKey": "story",
+    "label": "Once called emperor tea",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "fu-an-da-bai"
+    },
+    "terms": [
+      {
+        "original": "福安大白茶",
+        "pinyin": "fú'ān dà bái chá",
+        "gloss": "the big white of Fu’an"
+      }
+    ],
+    "rev": 1,
+    "scope": "The leaf and the name story, legends told as legends.",
+    "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The leaf and the name story, legends told as legends.",
+        "text": "People called it Huangdi Cha, emperor tea. We found no record of which emperor, or why. It comes from a mountain village in Fu’an, and there are two accounts of how it got there. In one, the grandfather of a man named Lin Xiuzhu picked it out from among wild tea plants. In the other, it was brought in from the country around Zhenghe and Jianyang. In 1973 it was given the plain name it has now. Zhenghe’s silver needles are made from it too, beside Zhenghe’s own big white.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian said to put it on the site, 2026-12-29; checked by a separate reader against its sources.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "fu-brick:definition",
     "pageId": "fu-brick",
     "sectionKey": "definition",
@@ -841,132 +956,6 @@ export const PART: readonly DraftClaim[] = [
         "text": "Weigh about 5 grams to 100 ml, about a third of a gaiwan, because the leaf is light and bulky. Fuding and Zhenghe Silver Needle take water around 85 to 90°C and a first steep of 20 to 30 seconds; White Peony a little hotter, up to about 95°C; Shou Mei and Gong Mei take water just off a full boil. Then add about 5 seconds each round, for five to eight infusions. An aged white or a cake takes boiling water and a rinse or two, which wakes the leaf and clears any storage smell; keep the first pours short and lengthen them as the pressed leaf opens.",
         "approvedAt": "2026-11-29",
         "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:cakes",
-    "pageId": "fujian-white",
-    "sectionKey": "cakes",
-    "label": "White tea cakes",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白茶饼",
-        "pinyin": "báichá bǐng",
-        "gloss": "white tea cake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Pressed white tea is new. Cakes began in the 2000s and spread around 2010, because a cake is smaller and easier to keep and carry than loose leaf. A cake is made from one of several grades, White Peony, Gong Mei or Shou Mei, so its grade has to be read from its own description. Some cakes are pressed from leaf already aged loose for a few years, so the year on a cake can be the year it was pressed rather than picked.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "Pressed white tea is new. Cakes began in the 2000s and spread around 2010, because a cake is smaller and easier to keep and carry than loose leaf. A cake is made from one of several grades, White Peony, Gong Mei or Shou Mei, so its grade has to be read from its own description. Some cakes are pressed from leaf already aged loose for a few years, so the year on a cake can be the year it was pressed rather than picked.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:common-impressions",
-    "pageId": "fujian-white",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "In young Fuding tea: a sweet cup, floral, fresh and brisk, with the scent of the down. Zhenghe tea is most often called thick and full.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "In young Fuding tea: a sweet cup, floral, fresh and brisk, with the scent of the down. Zhenghe tea is most often called thick and full.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "fujian-white:cultivars",
-    "pageId": "fujian-white",
-    "sectionKey": "cultivars",
-    "label": "The bushes",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福鼎大白",
-        "pinyin": "fúdǐng dàbái",
-        "gloss": "Fuding Da Bai"
-      },
-      {
-        "original": "福鼎大毫",
-        "pinyin": "fúdǐng dàháo",
-        "gloss": "Fuding Da Hao"
-      },
-      {
-        "original": "政和大白",
-        "pinyin": "zhènghé dàbái",
-        "gloss": "Zhenghe Da Bai"
-      },
-      {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Fujian white style kit",
-    "text": "Fuding grows two named cultivars, Fuding Da Bai and Fuding Da Hao, and Fuding Silver Needle is made from their buds; Fuding Da Bai comes from Bailiu village in Diantou and has plump buds heavy with white down. Zhenghe has its own, Zhenghe Da Bai, used for its Silver Needle and White Peony. Both replaced, mostly from the late 1800s on, the older small-leaf local plants grown from seed, called Cai Cha.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Fujian white style kit",
-        "text": "Fuding grows two named cultivars, Fuding Da Bai and Fuding Da Hao, and Fuding Silver Needle is made from their buds; Fuding Da Bai comes from Bailiu village in Diantou and has plump buds heavy with white down. Zhenghe has its own, Zhenghe Da Bai, used for its Silver Needle and White Peony. Both replaced, mostly from the late 1800s on, the older small-leaf local plants grown from seed, called Cai Cha.",
-        "approvedAt": "2026-11-25",
-        "reason": "Adrian approved the Fujian white kit 2026-11-25",
         "evidenceIds": []
       }
     ],

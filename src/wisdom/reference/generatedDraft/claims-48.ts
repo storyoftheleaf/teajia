@@ -5,6 +5,369 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "pinghe-county-fujian:the-teas",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "the-teas",
+    "label": "An oolong county",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白芽奇兰",
+        "pinyin": "bai ya qi lan",
+        "gloss": "White Bud Qi Lan"
+      },
+      {
+        "original": "黄旦",
+        "pinyin": "huang dan",
+        "gloss": "Huang Dan"
+      },
+      {
+        "original": "奇兰",
+        "pinyin": "qi lan",
+        "gloss": "Qi Lan"
+      },
+      {
+        "original": "八仙茶",
+        "pinyin": "ba xian cha",
+        "gloss": "Eight Immortals"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas of the county.",
+    "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
+    "sourceIds": [
+      "baiyaqilan-grades-2026",
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas of the county.",
+        "text": "Pinghe is chiefly an oolong county, growing Huang Dan, Qi Lan and Ba Xian. The name it is known by beyond the county is Bai Ya Qi Lan, White Bud Qi Lan, an oolong that is withered, turned, fired, rolled, rolled again in cloth and then roasted. The county runs its own quality contest for it, which drew 215 entries at the seventeenth round in 2024.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: County article and paper opened; pellet shape removed",
+        "evidenceIds": [
+          "EVIDENCE-17EFAAE0A085D71E4E2C0789",
+          "EVIDENCE-FCA262101D6E4FB914DEADBF",
+          "EVIDENCE-2DA94935168C7E3A5DFB9955"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinghe-county-fujian:where-it-is",
+    "pageId": "pinghe-county-fujian",
+    "sectionKey": "where-it-is",
+    "label": "Hill county of south western Zhangzhou",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinghe"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Position and crops.",
+    "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
+    "sourceIds": [
+      "wikipedia-zh-pinghe"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Position and crops.",
+        "text": "Pinghe is a county in the south west of Zhangzhou in southern Fujian, on the Guangdong side, with Zhao'an to the south. Most people speak Southern Min, with Hakka the second tongue. The county grows the Guanxi pomelo, a protected fruit, as well as tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Borders, tongues and pomelo read in the county article",
+        "evidenceIds": [
+          "EVIDENCE-F6EE2D47D1E421EC77419917",
+          "EVIDENCE-000DBE29CA4D9E9AE5591340"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:history",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "history",
+    "label": "From indigo to tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大菁",
+        "pinyin": "da jing",
+        "gloss": "Assam indigo, a dye plant"
+      },
+      {
+        "original": "南港",
+        "pinyin": "Nan Gang",
+        "gloss": "Taipei district where fragrant Baozhong was worked out"
+      }
+    ],
+    "rev": 1,
+    "scope": "Settlement, crops and markets",
+    "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
+    "sourceIds": [
+      "gth-tw-history-2016",
+      "wiki-pinglin-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Settlement, crops and markets",
+        "text": "Han settlers opened this country from the 1820s, with guards posted against the Indigenous peoples already living there. An early crop was a dye plant, an indigo for cotton cloth. When synthetic dyes took over, tea gardens took its place. From the years of Japanese rule, most of Pinglin's tea was shipped to Southeast Asia and little was sold at home. After the war, a richer Taiwan began to buy fine tea, and growers' incomes improved. The modern way of making Baozhong fragrant without added flowers was worked out by makers in Nangang, not far off.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 1821 opening, indigo and export trade read in the entry; Nangang makers read in the 2016 article",
+        "evidenceIds": [
+          "EVIDENCE-82C7B7DDC9290940C64F0026",
+          "EVIDENCE-AFBFEF7869EB0F3AFA1D9520"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:land",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "land",
+    "label": "Mist on acid slopes",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Soil, weather and the look of the gardens",
+    "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
+    "sourceIds": [
+      "gth-north-2016",
+      "li-water-2024",
+      "wiki-pinglin-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Soil, weather and the look of the gardens",
+        "text": "The tea gardens lie at around 400 to 500 metres, on acid soil that takes water in and lets it go, and rain falls in all four seasons. Mountains ring the district and mist often fills it. Gardens of all sizes turn up at almost every bend of the small roads, among forest and streams.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Soil, height, mist and gardens each quoted from an opened source",
+        "evidenceIds": [
+          "EVIDENCE-85CD2B1EAA2E2F64EC39F7D4",
+          "EVIDENCE-3502DAA74DEB4FEF7B5E230E",
+          "EVIDENCE-695D3429C242B41AF7F77DB8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:water",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "water",
+    "label": "Tea above the city's water",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "翡翠水库",
+        "pinyin": "Fei Cui Shui Ku",
+        "gloss": "Feitsui, or Jade, Reservoir"
+      },
+      {
+        "original": "水源保护区",
+        "pinyin": "shui yuan bao hu qu",
+        "gloss": "water source protection area"
+      }
+    ],
+    "rev": 1,
+    "scope": "Reservoir watershed and farming",
+    "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
+    "sourceIds": [
+      "gth-north-2016",
+      "hsieh-lowp-2014",
+      "li-water-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Reservoir watershed and farming",
+        "text": "Pinglin lies in the watershed of the Feitsui Reservoir, which gives drinking water to more than five million people in northern Taiwan. That sets terms on farming that few tea areas face. More than 80% of household sewage in the watershed is now collected and treated, while run-off from tea farms remains the harder problem. Some growers have changed how they farm. One Pinglin farmer uses no added fertiliser and lets the weeds grow up around his bushes.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Population, sewage share and run-off quoted from two studies",
+        "evidenceIds": [
+          "EVIDENCE-D2DDB2A8259F3D1BA7BFD906",
+          "EVIDENCE-6C3A50992897D482DB9E15F9",
+          "EVIDENCE-48D5089AC0FAA44B33BDE006"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:water-why",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "water-why",
+    "label": "Less phosphorus, same harvest",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One fertiliser trial in the Feitsui watershed",
+    "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
+    "sourceIds": [
+      "hsieh-lowp-2014"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One fertiliser trial in the Feitsui watershed",
+        "text": "Phosphorus is a worry in a reservoir because it feeds algae, and tea fertiliser is one source of it. Researchers from the reservoir administration and the tea research station tried a fertiliser with less than half the usual phosphorus on test fields in the same watershed, in neighbouring Shiding, planted with Jin Xuan. Phosphorus in the run-off trended down to about half that of the ordinary field, while growth and yield did not differ significantly. The spring tea from the low phosphorus field had more theanine, and a panel of three tasters gave it 76 points against 67. One trial of two fields cannot settle the matter, but it suggests that these gardens could be fed less and lose nothing.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Fertiliser, run-off, yield, theanine and scores checked in the 2014 study",
+        "evidenceIds": [
+          "EVIDENCE-0CA1E8621BD3673008C7CCC4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "pinglin-district-new-taipei:where-it-is",
+    "pageId": "pinglin-district-new-taipei",
+    "sectionKey": "where-it-is",
+    "label": "Where Pinglin is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "pinglin"
+      ]
+    },
+    "terms": [
+      {
+        "original": "北势溪",
+        "pinyin": "Bei Shi Xi",
+        "gloss": "north stream"
+      },
+      {
+        "original": "文山",
+        "pinyin": "Wen Shan",
+        "gloss": "old district name covering Pinglin and neighbours"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and the Wenshan name",
+    "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
+    "sourceIds": [
+      "gth-north-2016",
+      "wiki-pinglin-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Location and the Wenshan name",
+        "text": "Pinglin is a mountain district at the southeast end of New Taipei City, on the road from Taipei across to Yilan. The Beishi stream winds through it, and the town sits at about 200 metres on the flat ground along the banks, with hills on every side. Its tea is Baozhong, a lightly oxidised, twisted oolong usually sold under the older district name Wenshan. Most Wenshan Baozhong comes from Pinglin and neighbouring Shiding.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Location quoted; the share of Baozhong quoted from the 2016 article",
+        "evidenceIds": [
+          "EVIDENCE-821949965B7D23438E8D9262",
+          "EVIDENCE-56BBAE079847F4E73A577425"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "po-tou:definition",
+    "pageId": "po-tou",
+    "sectionKey": "definition",
+    "label": "Named for its village",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "po-tou"
+    },
+    "terms": [
+      {
+        "original": "陂头",
+        "pinyin": "po tou",
+        "gloss": "a place name"
+      },
+      {
+        "original": "夜来香",
+        "pinyin": "ye lai xiang",
+        "gloss": "fragrance that comes at night"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and scent family",
+    "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and scent family",
+        "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the place name and the night flower scent",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "po-tou:dna-why",
     "pageId": "po-tou",
     "sectionKey": "dna-why",
@@ -589,390 +952,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-5B1AC33CAC9C5C015CA7CA80"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "puer:modern-family",
-    "pageId": "puer",
-    "sectionKey": "modern-family",
-    "label": "The modern family",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {},
-    "terms": [],
-    "rev": 1,
-    "scope": "Pu’er",
-    "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
-    "sourceIds": [
-      "ctma-puer-history-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pu’er",
-        "text": "Modern Pu’er includes sheng and shou. Their processing paths differ, but both sit within a twentieth-century industry that restored tea gardens, expanded production, and developed distinct forms for domestic and export markets.",
-        "approvedAt": "2026-11-23",
-        "reason": "Backfilled from pages",
-        "evidenceIds": [
-          "EVIDENCE-AAAA07C79A04F58BAF100676"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:colour-why",
-    "pageId": "purple-bud",
-    "sectionKey": "colour-why",
-    "label": "Sunscreen in the leaf",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Pigment chemistry, light, and born against stress colour",
-    "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "ziyan-uv-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Pigment chemistry, light, and born against stress colour",
-        "text": "Purple comes from anthocyanins, the pigments of blueberries and black rice. Light can call them up. When the purple cultivar Ziyan was grown under ultraviolet light, anthocyanins rose, by about 66 percent under UV-A, while catechins and chlorophyll fell. Genes set how readily a plant does it: in the Zi Juan cultivar a switch gene called CsAN1 drives the pigment into young leaf and stem. So there are two kinds of purple. Some plants are born to it and colour every young shoot, and others turn purple only when temperature, water or strong light pushes them.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three studies opened; 66 percent, CsAN1 and two types match",
-        "evidenceIds": [
-          "EVIDENCE-89FD33C3C4869638B1829EDD",
-          "EVIDENCE-FE1077E63D339F00D304BE54",
-          "EVIDENCE-B85B18AF60A8802BE1F7062E",
-          "EVIDENCE-A27C6657774EEA4DF8E8C326"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:definition",
-    "pageId": "purple-bud",
-    "sectionKey": "definition",
-    "label": "What purple bud means",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫芽",
-        "pinyin": "zi ya",
-        "gloss": "purple bud"
-      }
-    ],
-    "rev": 1,
-    "scope": "Meaning of the term",
-    "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Meaning of the term",
-        "text": "Zi ya, purple bud, describes the leaf: young shoots that come up purple instead of green. It is a word about the plant, not a kind of tea and not one cultivar, and purple leaf turns up in most families of tea. In Yunnan it appears wherever trees are raised from seed and so left free to vary. On most such trees the purple buds slowly turn green as they open into mature leaves.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Opened: not a genre, seed raised trees, buds turning green",
-        "evidenceIds": [
-          "EVIDENCE-604542EE40BAC4F14A2BE72B",
-          "EVIDENCE-D66646DC4635315C8D92320A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:history",
-    "pageId": "purple-bud",
-    "sectionKey": "history",
-    "label": "From nuisance to name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫者上",
-        "pinyin": "zi zhe shang",
-        "gloss": "purple ones are superior"
-      },
-      {
-        "original": "紫笋",
-        "pinyin": "zi sun",
-        "gloss": "purple bamboo shoot, a Zhejiang green tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Changing value of purple leaf and the Lu Yu line",
-    "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "zisun-zhwiki"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Changing value of purple leaf and the Lu Yu line",
-        "text": "Farmers once had little use for purple shoots, avoided them or hid them among the green, and cut down some of the trees. From around 2000 purple bud began to be made as a tea of its own in many parts of Yunnan, and by 2008 it cost more than twice as much as green leaf from the same place. A line in Lu Yu's Classic of Tea, from the eighth century, ranks purple above green and is often quoted for Yunnan, though the passage does not name Yunnan. The green tea Zi Sun of Zhejiang is named for the same purple, bamboo shoot look.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: 2000 and 2008 opened; Zi Sun naming opened",
-        "evidenceIds": [
-          "EVIDENCE-03396BFE7CF3BEF49017B829",
-          "EVIDENCE-EDBD5F7BBEDA1C9DCF0A07AC"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:notice",
-    "pageId": "purple-bud",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of purple bud teas",
-    "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of purple bud teas",
-        "text": "In teas called purple bud, people often notice darker leaf than usual, a fruity and floral edge, a full mouthfeel, and some bitterness, with wide differences from one tree and maker to the next.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of four places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:picking",
-    "pageId": "purple-bud",
-    "sectionKey": "picking",
-    "label": "A few shoots to a tree",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Scarcity and picking of natural purple shoots",
-    "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Scarcity and picking of natural purple shoots",
-        "text": "On old seed-grown trees only some carry purple shoots, and such a tree may show as few as three and seldom more than twenty or so. A batch has to be gathered shoot by shoot, and supply is small. Planted purple cultivars are another matter, because every bush in the field is purple. The words purple bud on a label do not say which of the two it was.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Count corrected to the source: three to about twenty shoots",
-        "evidenceIds": [
-          "EVIDENCE-E9DBCA29FA583A49D4871B2D"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "purple-bud:relatives",
-    "pageId": "purple-bud",
-    "sectionKey": "relatives",
-    "label": "Three purples",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "purple-bud"
-    },
-    "terms": [
-      {
-        "original": "紫娟",
-        "pinyin": "zi juan",
-        "gloss": "purple beauty cultivar"
-      },
-      {
-        "original": "野生紫",
-        "pinyin": "ye sheng zi",
-        "gloss": "wild purple"
-      }
-    ],
-    "rev": 1,
-    "scope": "Purple bud against Zi Juan and wild purple",
-    "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Purple bud against Zi Juan and wild purple",
-        "text": "In Yunnan three things answer to purple tea. Purple bud is the natural trait on seed-grown trees. Wild purple, ye sheng zi, is a type of forest tree from Dehong, treated by botanists as a variety of its own though it still crosses with other tea. Zi Juan is a cultivar, traced in one account to a single tree noticed among some 600,000 in 1985 and then multiplied, and in another to a cross with a Wuyi plant. Purple bud is therefore neither another word for Zi Juan nor proof of wild trees.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three kinds, Dehong variety and 1985 tree opened",
-        "evidenceIds": [
-          "EVIDENCE-ED0D984AD5911EDC6EF07FBA",
-          "EVIDENCE-043F0ACC29844DFF2A562A8A",
-          "EVIDENCE-3189A43612190A5F04F77ABD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-dan:aroma",
-    "pageId": "qi-dan",
-    "sectionKey": "aroma",
-    "label": "Flowers and fruit in the roast",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of finished teas",
-    "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One comparison of finished teas",
-        "text": "In a 2023 study one tea master made rock tea from 16 different bushes, all from the same area. Qi Dan was one of six that scored high for both flowers and fruit. The other five were all bred from Huang Dan, a bush known for its scent.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
-        "evidenceIds": [
-          "EVIDENCE-D34E1BFAEF4C615B3311C954"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-dan:definition",
-    "pageId": "qi-dan",
-    "sectionKey": "definition",
-    "label": "A bush that comes up red",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "rare red"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the spring shoots look, and its tie to Da Hong Pao",
-    "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the spring shoots look, and its tie to Da Hong Pao",
-        "text": "In early spring the new shoots come up purplish red, and from a distance the whole bush looks red. If that sounds like Da Hong Pao, there is a reason. By its genes Qi Dan is the same plant as two of the six Da Hong Pao bushes kept on a cliff in the Wuyi mountains.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "qi-dan:story",
-    "pageId": "qi-dan",
-    "sectionKey": "story",
-    "label": "The stand-in for Da Hong Pao",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-dan"
-    },
-    "terms": [
-      {
-        "original": "奇丹",
-        "pinyin": "qí dān",
-        "gloss": "rare red"
-      }
-    ],
-    "rev": 1,
-    "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
-    "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Accounts of the temple, Lin Fuquan and Zhang Tianfu; they differ and the page says so",
-        "text": "Da Hong Pao was so famous that visitors helped themselves to its leaves. The monks of Tianxin temple, who owned it, are said to have found a way to protect it. They showed people another bush instead, halfway up the cliff and hard to climb to, and later the name Da Hong Pao was carved in the rock beside it. By Lin Fuquan's account, the bush they showed was Qi Dan.\n\nLin was a tea scientist, and in 1941 he wanted to see the real one. The temple's tea maker kept his methods to himself, so he came to him as a pupil, and in time the two became sworn brothers. Then Lin was shown an old bush at the foot of the cliff, with water running past its roots all year and moss on its trunk. He took a colleague, Zhang Tianfu, to see it. Half a century later Zhang could still describe it, though not as Lin did. He remembered a strong, healthy bush, and he called it a Qi Dan too.\n\nZhang went back in 1954 and could not find it. A man weeding nearby turned out to be someone he knew from the old days. It was gone, the man said. The spring before, he had heard, a young worker had been too eager in looking after it and had heaped a big basket of wood ash on it, and it slowly died.\n\nSo what is sold today as pure Da Hong Pao is often Qi Dan. By Lin's account that makes it the stand-in. Others say the two were always one plant with two names. Tests reported in 2009 found it matched two of the six bushes on the cliff, an old one and a younger one grown from it in 1980. Dan is an old word for red, and for cinnabar. The usual explanation of the name is those red spring shoots.",
-        "approvedAt": "2026-12-29",
-        "reason": "Adrian said to put it on the site, 2026-12-29, after a separate reader checked it against its sources and the faults were fixed.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "global-tea-hut-2021-06-p31",
+    "publisher": "Global Tea Hut",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "Yibang",
+    "author": "Luo Yingyin",
+    "publishedDate": "2021-06",
+    "url": "https://globalteahut.org"
+  },
+  {
     "sourceId": "global-tea-hut-2021-06-p35",
     "publisher": "Global Tea Hut",
     "publisherRoleLabel": "Specialist editorial",
@@ -894,14 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Liu Zhi-Wei and colleagues",
     "publishedDate": "2017",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5383724/"
-  },
-  {
-    "sourceId": "liubao-zhwiki",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Liupao tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
   }
 ];

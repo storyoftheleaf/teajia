@@ -3,6 +3,287 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "okuhikari:plant",
+    "pageId": "okuhikari",
+    "sectionKey": "plant",
+    "label": "In the garden",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okuhikari"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Cold and disease",
+    "text": "Growers in colder places look to Okuhikari because it stands winter cold better than Yabukita and its late shoots stay clear of many spring frosts. It also resists anthracnose, the fungus that troubles Yabukita. Its own weak point is bacterial shoot blight, which it takes badly.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okumidori:definition",
+    "pageId": "okumidori",
+    "sectionKey": "definition",
+    "label": "What Okumidori is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "おくみどり",
+        "pinyin": "Okumidori",
+        "gloss": "late green"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, purpose, share",
+    "text": "Okumidori, late green, is a late Japanese green tea cultivar, a child of Yabukita, released in the early 1970s. It was bred to ease the crush that comes when one cultivar covers most of a country and every garden is ready at once. It is among the more planted cultivars in Japan, with 3.4% of the tea ground.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okumidori:parentage-why",
+    "pageId": "okumidori",
+    "sectionKey": "parentage-why",
+    "label": "A father on paper",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "在来",
+        "pinyin": "zairai",
+        "gloss": "native, long established; tea grown from seed"
+      }
+    ],
+    "rev": 1,
+    "scope": "Recorded and tested parentage",
+    "text": "Okumidori was recorded as Yabukita crossed with a seed-grown Shizuoka bush, Shizuoka zairai number 16, and is still often listed that way. DNA work has since found that this bush does not seem to be the father. The mother stands, and the father is open. Pollen travels freely between tea bushes, so DNA markers are how a recorded father gets checked: a true parent has to share a copy with its child at each marker, and a plant that does not is ruled out.",
+    "sourceIds": [
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "okumidori:uses",
+    "pageId": "okumidori",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "okumidori"
+    },
+    "terms": [
+      {
+        "original": "玉露",
+        "pinyin": "gyokuro",
+        "gloss": "shaded, rolled green tea"
+      },
+      {
+        "original": "さみどり",
+        "pinyin": "Samidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Teas made from it and what people notice",
+    "text": "Okumidori is used for sencha and for the shaded teas, gyokuro and matcha, where it often appears alongside Samidori. In the cup people notice a mild, mellow tea with little astringency, sometimes with a faintly smoky note. Its later buds also make it a natural choice for replanting old Yabukita gardens.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:definition",
+    "pageId": "old-tea-stems",
+    "sectionKey": "definition",
+    "label": "Stems as a tea of their own",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "茶梗",
+        "pinyin": "cha geng",
+        "gloss": "tea stem"
+      },
+      {
+        "original": "老茶梗",
+        "pinyin": "lao cha geng",
+        "gloss": "old tea stems"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kuki cha",
+        "gloss": "stem tea, Japanese"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the term",
+    "text": "Cha geng are tea stems: the stalk that carries the bud and leaves, picked with them and often sorted out later. Lao cha geng are old ones, stems kept for years. Stems can come from any family of tea, so the words name a part of the plant and an age, not a way of making. Japan has a well known stem tea of its own, kukicha, or twig tea.",
+    "sourceIds": [
+      "wikipedia-kukicha"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:notice",
+    "pageId": "old-tea-stems",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Stem against leaf in two studies",
+    "text": "Compared with leaf from the same shoots, stems give a sweeter, more savoury and less bitter cup, and tender stems more so than woody ones. With roasting come nutty, toasted notes.",
+    "sourceIds": [
+      "huang-stems-2024",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:sorting",
+    "pageId": "old-tea-stems",
+    "sectionKey": "sorting",
+    "label": "Where they come from",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "拣梗",
+        "pinyin": "jian geng",
+        "gloss": "sorting out stems"
+      },
+      {
+        "original": "大叶黄茶",
+        "pinyin": "da ye huang cha",
+        "gloss": "large leaf yellow tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "How stem material arises",
+    "text": "Much tea is plucked as a shoot, leaf and stalk together, and the stalk can make up about 35 percent of what is picked. Makers may leave it in or take it out when the tea is finished. Some teas are built on it: large leaf yellow tea from the Dabie mountains is made from mature shoots of a bud with four or five leaves, stem and all.",
+    "sourceIds": [
+      "huang-stems-2024",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "old-tea-stems:stems-why",
+    "pageId": "old-tea-stems",
+    "sectionKey": "stems-why",
+    "label": "The sweet part of the shoot",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "cha an suan",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:brewing",
+    "pageId": "oolong",
+    "sectionKey": "brewing",
+    "label": "Brewing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oolong:common-impressions",
+    "pageId": "oolong",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "oolong:definition",
     "pageId": "oolong",
     "sectionKey": "definition",
@@ -680,262 +961,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wang-xishuangbanna-metabolomics-2026"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:land",
-    "pageId": "pasha",
-    "sectionKey": "land",
-    "label": "A high, misty mountain",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Altitude and climate of the Pasha gardens.",
-    "text": "Pasha stands high for Menghai. Much of its tea grows from about 1600 to 1800 metres, with frequent fog, plenty of rain and forest around the gardens. The Pasha leaf in a 2026 study of Xishuangbanna teas was picked at 1800 metres, above the samples from Nannuo, Hekai and Lao Banzhang in the same set.",
-    "sourceIds": [
-      "wang-xishuangbanna-metabolomics-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:tied-branches-story",
-    "pageId": "pasha",
-    "sectionKey": "tied-branches-story",
-    "label": "They tied the branches down",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Local telling on the old trees and villages of Pasha.",
-    "text": "The old tea trees on Pasha are strikingly tall, with branches that shoot high into the air. They look like trees nobody ever touched. It was the other way round.\n\nThe Hani here never cut a tea tree to keep it low. They bent the top branches over and tied them to the branches underneath, so that the tree grew downwards. After 1949 people stopped doing it. The ties came off, and the branches sprang back up and kept going.\n\nThe village has grown in its own way too. When a Hani village reached about a hundred houses, some of the families left and began a new one. Seven or eight villages have come out of Old Pasha like that. One of them is Lao Banzhang, whose tea is now far more famous than Pasha's.\n\nThe tea runs on between them. From Old Pasha you can walk the old path toward Hekai for two hours and still be among tea trees.\n\nIn 2011 a visitor found one of the old trees lying dead beside the road. Somebody had already bought it, to decorate a tea shop.",
-    "sourceIds": [
-      "sina-pasha-visit-2011",
-      "sohu-pasha-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "pasha:where-it-is",
-    "pageId": "pasha",
-    "sectionKey": "where-it-is",
-    "label": "Where Pasha is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "帕沙老寨",
-        "pinyin": "Pasha Laozhai",
-        "gloss": "Old Pasha village"
-      },
-      {
-        "original": "帕沙中寨",
-        "pinyin": "Pasha Zhongzhai",
-        "gloss": "Middle Pasha village"
-      }
-    ],
-    "rev": 1,
-    "scope": "Location and hamlets of Pasha.",
-    "text": "Pasha is a group of Hani mountain villages in Gelanghe township, Menghai County, with Hekai next to it on the west. The name covers several hamlets, among them Old, Middle and New Pasha, so a cake marked Pasha may come from any of them. In the days of rough roads, one way up to Lao Banzhang went over the Pasha tea mountain.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate",
-    "label": "Mist, cool air and slow leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "山韵",
-        "pinyin": "shān yùn",
-        "gloss": "mountain rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "The climate of the tea gardens on Phoenix Mountain, and why the trade values it.",
-    "text": "People value the mountain for the weather the tea grows in. Cloud and mist sit on the upper slopes for much of the year, the light is soft, and the nights are cool. The bushes grow slowly in these conditions, and the trade links that slow growth to the thick leaf and the lasting scent prized in this tea. The higher the garden, the cooler it is, and the more a tea is expected to show what the trade calls mountain rhyme.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:mist-and-climate-why",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "mist-and-climate-why",
-    "label": "What mist does to the leaf",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What mist and soft light do to tea leaf",
-    "text": "Soft light works on tea the way a grower's shade cloth does. In a 2022 shading trial, leaf grown under 85 and 95% shade had more theanine, the amino acid behind a brothy sweetness, and fewer of the catechins behind bitterness. Cloud on a high slope cuts the light the same way, and cool nights slow the growth further.",
-    "sourceIds": [
-      "tea-shading-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:old-trees",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "old-trees",
-    "label": "The old trees",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "古茶树",
-        "pinyin": "gǔ cháshù",
-        "gloss": "old tea tree"
-      },
-      {
-        "original": "宋种",
-        "pinyin": "Sòngzhǒng",
-        "gloss": "Song variety"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea trees of Phoenix Mountain; no tree age is established.",
-    "text": "The mountain is known for tea trees that stand where they have grown for hundreds of years, left unpruned so that they grow tall and send roots deep into the granite. A few are said to be 600 or 700 years old, and are tied by tradition to the Song dynasty, though no age is agreed or proven. Their leaf is made on its own and sold at very high prices, because each gives only a few kilograms a year. Most of what is sold today comes from bushes grown from these trees, not from the trees themselves.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:people",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "people",
-    "label": "The people of the mountain",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "畲族",
-        "pinyin": "Shēzú",
-        "gloss": "She people"
-      },
-      {
-        "original": "潮州工夫茶",
-        "pinyin": "Cháozhōu gōngfū chá",
-        "gloss": "Chaozhou gongfu tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The She people and Chaozhou gongfu tea in relation to the mountain; no start date for tea is established.",
-    "text": "Phoenix Mountain is widely named as the homeland of the She people, who are tied to the tea of the mountain by local tradition. The mountain is also the home of Chaozhou gongfu tea, the small-cup way of brewing the region is known for. Tea has been made here for centuries, but no start date is agreed: sources give 700, 900 and more than 1,000 years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:where-it-is",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "where-it-is",
-    "label": "Where Phoenix Mountain is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凤凰山",
-        "pinyin": "Fènghuáng Shān",
-        "gloss": "Phoenix Mountain"
-      },
-      {
-        "original": "凤凰镇",
-        "pinyin": "Fènghuáng zhèn",
-        "gloss": "Fenghuang town"
-      }
-    ],
-    "rev": 1,
-    "scope": "Where the Phoenix Mountain range lies and what a Phoenix Mountain label refers to.",
-    "text": "Phoenix Mountain, Fenghuang Shan, is a mountain range in Fenghuang town, in Chao'an district of Chaozhou, in eastern Guangdong. It is the high ground of the Chaoshan region, with its top peak rising to about 1,500 metres. Tea grows on its slopes from low foothills up to roughly 1,100 metres, and the name on a tea label usually means this range as a whole rather than one village.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "phoenix-mountain:wudong-and-villages",
-    "pageId": "phoenix-mountain",
-    "sectionKey": "wudong-and-villages",
-    "label": "Wudong and the other gardens",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "乌岽",
-        "pinyin": "Wūdōng",
-        "gloss": "Wudong"
-      },
-      {
-        "original": "大庵",
-        "pinyin": "Dà'ān",
-        "gloss": "Da'an"
-      },
-      {
-        "original": "石古坪",
-        "pinyin": "Shígǔpíng",
-        "gloss": "Shiguping"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wudong and the named gardens of Phoenix Mountain; village character is not settled.",
-    "text": "Wudong, the high ridge around the top of the range, is the part named most often as the heart of the mountain, and its high gardens are the ones the trade prices highest. Wudong village sits high on the ridge, with gardens near and above 900 metres. Da'an, lower on gentler slopes in Fengxi, is known for the largest old tea garden on the mountain. Other villages such as Shiguping, Lizipping and Guantou are also named, and each is said to give its own character, though little of that is written down plainly. A village name on a tea tells you more about where it grew than the mountain name does.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

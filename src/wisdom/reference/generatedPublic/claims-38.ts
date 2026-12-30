@@ -3,6 +3,298 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "small-yellow-mark:definition",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "definition",
+    "label": "What the name means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "小黄印",
+        "pinyin": "xiao huang yin",
+        "gloss": "small yellow mark"
+      },
+      {
+        "original": "印级茶",
+        "pinyin": "yin ji cha",
+        "gloss": "mark grade tea, the colour named cakes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name",
+    "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:faded-ink-story",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "faded-ink-story",
+    "label": "It used to be green",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "小黄印",
+        "pinyin": "xiǎo huáng yìn",
+        "gloss": "Small Yellow Mark"
+      }
+    ],
+    "rev": 1,
+    "scope": "One collector’s explanation of the name.",
+    "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
+    "sourceIds": [
+      "sina-small-yellow-mark-2013"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:history",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "history",
+    "label": "Between two eras",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "印级茶",
+        "pinyin": "yin ji cha",
+        "gloss": "mark grade tea, the colour named cakes"
+      },
+      {
+        "original": "七子饼茶",
+        "pinyin": "qi zi bing cha",
+        "gloss": "seven sons cake tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Era placement of Yellow Mark cakes",
+    "text": "Collectors split the state years in two. The Masterpiece Era is the 1950s and 1960s, the time of the Red Mark and Blue Mark round cakes. The Seven Sons Era opens in 1972, when a new export company took charge. Era names like these were mostly coined by writers in the 1990s. Yellow Mark cakes belong to the second: one published example is dated to the middle or late 1970s. No record from the factory fixes the first or last year of the Small Yellow Mark.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2014-09-p49"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:raw-or-ripe",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "raw-or-ripe",
+    "label": "Raw by name",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "生茶",
+        "pinyin": "sheng cha",
+        "gloss": "raw tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Raw or ripe for 1970s tea",
+    "text": "The name is used for raw cakes. The years matter here, because ripe pu'er entered factory production in 1973, and much early ripe tea was only partly fermented. Such tea has been sold as raw to people who did not know the difference. A yellow mark on the paper is therefore a sign of what a cake was meant to be, and the leaf itself is the evidence of what was pressed.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:small-and-large",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "small-and-large",
+    "label": "Small, large and the recipe numbers",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Disagreement over Small and Large and the 7542 link",
+    "text": "Collectors also speak of a Large Yellow Mark, and they do not agree on what the two words measure: the size of the cake, the size of the printed character and the leaf are all offered. Some file the Small Yellow Mark as an early form of the Menghai factory's 7542 recipe, a number whose first two digits point to a blend begun in 1975. That link is not settled, and the name on its own proves neither a year nor a factory.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sofu:aroma-why",
+    "pageId": "sofu",
+    "sectionKey": "aroma-why",
+    "label": "A grape note in a green tea",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "sofu"
+    },
+    "terms": [
+      {
+        "original": "そうふう",
+        "pinyin": "Sofu",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma compound and its source",
+    "text": "The signature of Sofu is methyl anthranilate, the compound that gives Concord grapes their smell. Japanese researchers named it as the thing that sets Sofu apart, and a later study linked it, together with methyl jasmonate, a jasmine-like compound, to the fruity and floral side of the tea. It was found in the father, Inzatsu 131, as well, and came down from the Assam side of the family. Nothing has to be added for a sencha to smell this way: the scent is in the plant.",
+    "sourceIds": [
+      "japan-volatiles-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sofu:definition",
+    "pageId": "sofu",
+    "sectionKey": "definition",
+    "label": "What Sofu is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "sofu"
+    },
+    "terms": [
+      {
+        "original": "そうふう",
+        "pinyin": "Sofu",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, use, season, aroma",
+    "text": "Sofu, also written Soufuu, is a Japanese tea cultivar bred at the national tea institute for green tea and for partly oxidised tea, and registered in 2002. It buds early. It is planted for its aroma, which is floral and fruity in a way most Japanese sencha is not.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sofu:parentage-why",
+    "pageId": "sofu",
+    "sectionKey": "parentage-why",
+    "label": "An Assam grandparent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "sofu"
+    },
+    "terms": [
+      {
+        "original": "印雑",
+        "pinyin": "inzatsu",
+        "gloss": "Indian hybrid"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      }
+    ],
+    "rev": 1,
+    "scope": "Parentage and test",
+    "text": "Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another.",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "japan-volatiles-2026",
+      "seimei-genome-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "song-zhong:definition",
+    "pageId": "song-zhong",
+    "sectionKey": "definition",
+    "label": "The Song variety",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "song-zhong"
+    },
+    "terms": [
+      {
+        "original": "宋种",
+        "pinyin": "song zhong",
+        "gloss": "Song variety"
+      },
+      {
+        "original": "宋茶",
+        "pinyin": "song cha",
+        "gloss": "Song tea"
+      },
+      {
+        "original": "黄枝香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "yellow sprig aroma"
+      }
+    ],
+    "rev": 1,
+    "scope": "What the name covers",
+    "text": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p2"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "song-zhong:huang-zhi-xiang",
+    "pageId": "song-zhong",
+    "sectionKey": "huang-zhi-xiang",
+    "label": "Huang Zhi Xiang, the gardenia scent",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "song-zhong"
+    },
+    "terms": [
+      {
+        "original": "黄枝香",
+        "pinyin": "huang zhi xiang",
+        "gloss": "yellow sprig aroma"
+      },
+      {
+        "original": "黄栀",
+        "pinyin": "huang zhi",
+        "gloss": "gardenia"
+      },
+      {
+        "original": "东方红",
+        "pinyin": "dong fang hong",
+        "gloss": "the East is Red"
+      }
+    ],
+    "rev": 1,
+    "scope": "The scent name and its tie to Song Zhong",
+    "text": "Huang Zhi Xiang is usually written as yellow sprig. Said aloud it is the same as the scent of huang zhi, the gardenia, and that is how a scholar of the mountain writes it. It is a scent group with many strains: one 2025 study files seven under it, Song Zhong, Dong Fang Hong and Ya Shi among them. So a tea marked Huang Zhi Xiang without the words Song Zhong claims the scent, and says nothing about an old tree or its line.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-isotope-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "song-zhong:notice",
     "pageId": "song-zhong",
     "sectionKey": "notice",
@@ -643,314 +935,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 2,
     "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
     "text": "Taiwan has a tradition of keeping oolong for years, called lao cha, old tea. The tea chosen for keeping starts well roasted and dry, and many keepers roast it again at low heat from time to time to drive out the moisture it takes in. Others never do, and rely on keeping it dry. Stored cool, dry, dark and sealed, it loses its bitterness and astringency with the years, the cup turns smooth, round and sweet, and the liquor deepens through amber towards red-brown. No standard says how many years make an oolong old; those who give a figure put it somewhere between ten and thirty years.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:baozhong",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "baozhong",
-    "label": "Baozhong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "baozhong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "包種",
-        "pinyin": "bāozhǒng",
-        "gloss": "wrapped kind"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Baozhong is made in the north of Taiwan, mostly in Pinglin and the nearby Wenshan area, and is the most lightly oxidised Taiwan oolong. Unlike most Taiwan oolong it is left as a long twisted strip, not rolled into balls, and it is normally dried rather than roasted. The name means wrapped kind, from the old habit of wrapping the tea in paper.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:brewing",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "brewing",
-    "label": "Brewing Taiwan oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Use about 6 grams to 100 ml in a gaiwan or small pot. High mountain oolong and roasted Dong Ding both take water at or near a full boil, 95 to 100°C, because the tight balls need the heat to open. Rinse by filling and pouring off at once. Give the first steep a little longer, about 25 to 45 seconds, so the balls can open, then add 5 to 15 seconds each round, for six to ten infusions. Oriental Beauty is the exception and takes cooler water, around 90°C. Aged oolong takes very hot water, in a pot that holds its heat, clay above all.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:common-impressions",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "In light high mountain tea: a sweet, floral cup, often creamy or buttery, with little bitterness and a long sweet aftertaste. In roasted Dong Ding: caramel, ripe fruit, nuts and a toasted aroma. In Baozhong: floral notes and a clear, bright liquor. In Oriental Beauty: ripe fruit and honey, with little bitterness.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:definition",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "definition",
-    "label": "What Taiwan oolong is",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "青心烏龍",
-        "pinyin": "qīngxīn wūlóng",
-        "gloss": "Qingxin oolong"
-      },
-      {
-        "original": "金萱",
-        "pinyin": "jīnxuān",
-        "gloss": "Jinxuan"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Taiwan oolong is the oolong of Taiwan, whose tea plants and craft came from Fujian. Most of it is lightly to moderately oxidised and rolled into balls, and Qingxin oolong is the main cultivar, with Jinxuan the other common one. The island makes several distinct styles: high mountain tea, Dong Ding from Lugu in Nantou, Baozhong from the north, and Oriental Beauty from Hsinchu and Miaoli.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:dong-ding",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "dong-ding",
-    "label": "Dong Ding",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "dong",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "凍頂",
-        "pinyin": "dòngdǐng",
-        "gloss": "Dong Ding"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Dong Ding oolong comes from Lugu Township in Nantou County, and its name is also used for the style made elsewhere. The leaf is withered in the sun and indoors with tossing, fixed, rolled into balls in cloth, dried, and then roasted. Traditional Dong Ding is roasted over charcoal, longan wood among the fuels; electric roasters are used too. It grows near or below the high mountain line, so it is not counted as high mountain tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:high-mountain",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "high-mountain",
-    "label": "High mountain tea",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "high",
-        "mountain"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "High mountain tea, gao shan cha, is tea from gardens at about 1,000 metres and higher. It is a label for where the tea grew, not a cultivar or a recipe. The best-known areas are Alishan in Chiayi, Lishan in Taichung, Shanlinxi and Yushan, and Dayuling. At altitude the leaf grows slowly and comes out thick and fleshy, and the trade explains its sweetness and low bitterness by that slow growth. The usual high mountain tea is lightly oxidised, rolled into balls and left unroasted or only lightly roasted.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:history",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "history",
-    "label": "How Taiwan oolong grew",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oolong came to Taiwan with settlers from Fujian and was grown for sale in the nineteenth century. In the 1860s the Scottish merchant John Dodd, working with the Taipei merchant Li Chunsheng, sold it abroad as Formosa Oolong, and tea became one of the island’s leading exports, which it stayed under Japanese rule. In the late twentieth century the market turned inward: more Taiwan tea was drunk at home than sold abroad, and high mountain oolong became one of the island’s most prized teas.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:muzha",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "muzha",
-    "label": "Muzha Tieguanyin",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan",
-        "muzha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "木柵鐵觀音",
-        "pinyin": "mùzhà tiěguānyīn",
-        "gloss": "Muzha Tieguanyin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oolong from Muzha, Taiwan",
-    "text": "Muzha, in southern Taipei, is the home of Taiwan’s traditional Tieguanyin. The tea master Zhang Naimiao is credited with bringing the cultivar there from Anxi, with a clansman, during the years of Japanese rule in Taiwan; the year is told differently. The traditional Muzha style is a more oxidised, charcoal-roasted tea, its leaf wrapped in cloth and rolled again and again.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:notice-aged",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "notice-aged",
-    "label": "What people often notice in aged Taiwan oolong",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "A smooth, mellow, thick cup with little astringency, often plum or prune, sometimes something like medicinal herbs or ginseng, and an amber to red-brown liquor.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan-oolong:oriental-beauty",
-    "pageId": "taiwan-oolong",
-    "sectionKey": "oriental-beauty",
-    "label": "Oriental Beauty",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_includes": [
-        "oriental",
-        "beauty"
-      ]
-    },
-    "terms": [
-      {
-        "original": "東方美人",
-        "pinyin": "dōngfāng měirén",
-        "gloss": "Oriental Beauty"
-      },
-      {
-        "original": "膨風茶",
-        "pinyin": "pèngfēng chá",
-        "gloss": "bragging tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
-    "text": "Oriental Beauty is made from buds and leaves bitten by a small green leafhopper. The bite starts the leaf’s change on the bush and is the root of the tea’s character, which is why its growers avoid insecticide on those fields. It is picked in early summer, is far more oxidised than other Taiwan oolong, close to red tea, and comes mainly from Hsinchu County, around Beipu and Emei, and from Miaoli. Its older name is Pengfeng tea, bragging tea.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiwan:areas",
-    "pageId": "taiwan",
-    "sectionKey": "areas",
-    "label": "How the tea areas sit on the island",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiwan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南投",
-        "pinyin": "Nántóu",
-        "gloss": "Nantou"
-      },
-      {
-        "original": "嘉義",
-        "pinyin": "Jiāyì",
-        "gloss": "Chiayi"
-      },
-      {
-        "original": "坪林",
-        "pinyin": "Pínglín",
-        "gloss": "Pinglin"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which counties and districts hold which tea areas, as the trade groups them; no area is described in depth",
-    "text": "The tea areas fall into a few groups. In the north, around Taipei and New Taipei, are Pinglin, home of Baozhong, and Muzha, home of Tieguanyin. Further along the north and northwest, Hsinchu and Miaoli are where Oriental Beauty is made. In the centre, Nantou is the largest tea county, with Lugu (Dong Ding), Shanlinxi and the red tea around Yuchi, and it is joined by the Taichung mountains of Lishan and Dayuling. In the southwest, Chiayi holds the Alishan area. The east coast, in Hualien and Taitung, is smaller and makes a wider mix of teas. The high mountain tea areas are mostly in Nantou, Chiayi and Taichung, and the older, lower areas are mostly in the north.",
     "sourceIds": [],
     "reviewState": "approved"
   }

@@ -5,6 +5,64 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "junshan-yinzhen",
+    "slug": "junshan-yinzhen",
+    "kind": "tea_type",
+    "label": "Junshan Yinzhen",
+    "visibility": "public",
+    "nativeName": "君山银针",
+    "parentId": "yellow",
+    "leaf": "yellow",
+    "sourceIds": [
+      "pingyang-yellowing-2025",
+      "wiki-junshan-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Buds from one island",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "Nine reasons to leave a bud",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Wrapped twice in paper",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "tribute-history",
+        "label": "Tribute tips and downy tea",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      },
+      {
+        "key": "yellow-why",
+        "label": "Where the green goes",
+        "sourceIds": [
+          "pingyang-yellowing-2025"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "wiki-junshan-zh"
+        ]
+      }
+    ]
+  },
+  {
     "id": "kagoshima-prefecture",
     "slug": "kagoshima-prefecture",
     "kind": "tea_area",

@@ -3,6 +3,76 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "da-ye-zhong:definition",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "definition",
+    "label": "What Yunnan large leaf is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "云南大叶种",
+        "pinyin": "yunnan da ye zhong",
+        "gloss": "Yunnan large-leaf kind"
+      },
+      {
+        "original": "普洱茶树",
+        "pinyin": "pu er cha shu",
+        "gloss": "pu'er tea tree, another name for the variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, botanical rank and range of the Yunnan large-leaf group.",
+    "text": "Da Ye Zhong means large-leaf kind. In Yunnan it is the name for Camellia sinensis var. assamica, the Assam variety of the tea plant, native to the south of the province. It is not one cultivar. It covers many seed-grown local populations, and several have names and national listings of their own, among them Mengku, Fengqing and Menghai large leaf. Pu'er, Dian Hong and Yunnan white tea are all built on it.",
+    "sourceIds": [
+      "dayecha-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-ye-zhong:notice",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas from Yunnan large leaf.",
+    "text": "People often notice big downy buds and long, thick leaf in teas made from Yunnan large leaf, a full and strong cup, and a bitterness and astringency that can turn to a returning sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "da-ye-zhong:origin-why",
+    "pageId": "da-ye-zhong",
+    "sectionKey": "origin-why",
+    "label": "More than one birth",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "da-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Genetic evidence for a separate domestication of Chinese Assam tea",
+    "text": "Assam tea in Yunnan and Assam tea in India share a name and a variety, yet their DNA sets them apart. A 2016 study of 23 DNA markers found three lineages, China type, Chinese Assam type and Indian Assam type, and concluded that each was probably domesticated on its own. A follow-up added chloroplast DNA, which passes down the mother's line. It found two maternal groups inside Yunnan: southern trees sat with the wild species Camellia taliensis, western ones nearer Indian Assam. Its model put the split between the Chinese and Indian lines about 2,770 years ago, close to the first records of tea in Yunnan.",
+    "sourceIds": [
+      "tea-domestication-frontiers-2018",
+      "three-domestications-plos-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "da-ye-zhong:parentage-why",
     "pageId": "da-ye-zhong",
     "sectionKey": "parentage-why",
@@ -879,82 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2022-06-p23"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:strain-names",
-    "pageId": "dancong",
-    "sectionKey": "strain-names",
-    "label": "How the bushes got their names",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "type": "Oolong",
-      "name_any": [
-        "dancong",
-        "cong",
-        "duck",
-        "ya"
-      ]
-    },
-    "terms": [
-      {
-        "original": "娘仔伞",
-        "pinyin": "niang zai san",
-        "gloss": "a bride's umbrella, a tree name"
-      },
-      {
-        "original": "竹叶",
-        "pinyin": "zhu ye",
-        "gloss": "bamboo leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "How Dancong strains are named",
-    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dancong:ya-shi-xiang",
-    "pageId": "dancong",
-    "sectionKey": "ya-shi-xiang",
-    "label": "Ya Shi Xiang",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "phoenix mountain"
-      ],
-      "name_any": [
-        "ya",
-        "duck"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鸭屎香",
-        "pinyin": "yā shǐ xiāng",
-        "gloss": "duck shit aroma"
-      },
-      {
-        "original": "银花香",
-        "pinyin": "yínhuā xiāng",
-        "gloss": "silver flower aroma"
-      }
-    ],
-    "rev": 2,
-    "scope": "Phoenix Dancong style kit",
-    "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

@@ -3,6 +3,165 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "junshan-island-hunan:river-goddesses-history",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "river-goddesses-history",
+    "label": "Named for two river goddesses",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "湘妃",
+        "pinyin": "Xiang Fei",
+        "gloss": "consorts of the Xiang river"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old names and legend.",
+    "text": "The island was anciently Mount Xiang, and also Mount Dongting. Its present name comes from the legend of the Xiang river goddesses, Ehuang and Nuying, who followed their husband the sage king Shun south and were kept back by storms on the lake. When news came that he had died, their tears mottled the bamboo, and they died of grief. A tomb to them stands on the island.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-island-hunan:where-it-is",
+    "pageId": "junshan-island-hunan",
+    "sectionKey": "where-it-is",
+    "label": "An island in Dongting Lake",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "junshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山银针",
+        "pinyin": "jun shan yin zhen",
+        "gloss": "Junshan Silver Needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Position and size.",
+    "text": "Junshan is a small island, under 1 square kilometre, in Dongting Lake at Yueyang in Hunan. It is described as an oval with 72 small peaks, and it was once a Daoist retreat. It is the home of Junshan Yinzhen, the yellow bud tea, and the smallness of the ground is the first thing to know about the name.",
+    "sourceIds": [
+      "wiki-junshan-island-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:definition",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "definition",
+    "label": "Buds from one island",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "君山",
+        "pinyin": "Junshan",
+        "gloss": "the island in Dongting Lake"
+      },
+      {
+        "original": "银针",
+        "pinyin": "yinzhen",
+        "gloss": "silver needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "Identity and name",
+    "text": "Junshan Yinzhen is a yellow tea made only from buds that have not yet opened, and its home is Junshan, an island in Dongting Lake in Hunan. The name joins the island to silver needle, for the fine, tightly rolled bud. The growing ground is small and each bud weighs very little, so there is never much of it. Fujian's Silver Needle, a white tea, shares only the last two words and the picking of buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:making",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "making",
+    "label": "Wrapped twice in paper",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "初包",
+        "pinyin": "chu bao",
+        "gloss": "first wrapping"
+      },
+      {
+        "original": "复包",
+        "pinyin": "fu bao",
+        "gloss": "second wrapping"
+      }
+    ],
+    "rev": 1,
+    "scope": "The eight steps and the two wrappings; the last sentence is interpretation",
+    "text": "The craft has eight steps, and the paper matters most. After the first heat and a rest, the buds are dried to about half, wrapped in kraft paper and closed in a box until they begin to turn. They are dried again to about eight tenths, cooled, and wrapped a second time until the buds are golden and the scent is full. A slow fire then dries them through. Splitting the yellowing in two gives the maker a chance to look, and to stop before it goes too far.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:notice",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Appearance in the glass",
+    "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "junshan-yinzhen:picking",
     "pageId": "junshan-yinzhen",
     "sectionKey": "picking",
@@ -781,183 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Most Korean tea is green, from the south of the country. Around the mountain Jirisan some of the bushes grow half wild on steep slopes. The finest is made by hand. The leaf goes into a very hot iron cauldron, comes out to be rolled on a straw mat, is shaken apart leaf by leaf, and goes back in, up to nine times.\n\nThe name tells you when it was picked. Ujeon, before the rain, is the first, in April. Sejak, thin sparrow, is the small leaf that follows.",
     "sourceIds": [
       "global-tea-hut-2016-05-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "korean-green-tea:forgotten",
-    "pageId": "korean-green-tea",
-    "sectionKey": "forgotten",
-    "label": "A tea a king did not know",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 828 tea seeds came from Tang China, and the king had them planted on Jirisan. Temples kept tea going for centuries. By the 1590s it had faded so far that when a Chinese commander praised the good tea plants he had found in Korea, the king told him his people had no custom of drinking it.",
-    "sourceIds": [
-      "wikipedia-korean-tea",
-      "wikipedia-korean-tea-ceremony"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "korean-green-tea:history",
-    "pageId": "korean-green-tea",
-    "sectionKey": "history",
-    "label": "The man who begged for tea in a poem",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "korea"
-      ],
-      "name_any": [
-        "korean",
-        "ujeon",
-        "woojeon",
-        "sejak",
-        "jirisan",
-        "hadong",
-        "boseong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1801 the scholar Jeong Yak-yong was banished to the far south, in a crackdown on Catholics that killed members of his own family. He lived in the back room of a poor tavern, and the food ruined his stomach. In 1805 he walked up a hill to a temple and met its new head monk, Hyejang. A few days later he sent the monk a poem asking for leaves from the hill behind it.\n\nHe later moved to a thatched house on a hill the local people called Dasan, tea mountain, and he is still known by that name. There he taught a young monk, Choui, who in 1837 wrote a long poem in praise of Korean tea.\n\nChoui sent tea to his friend Kim Jeong-hui, the great calligrapher, banished in his turn to Jeju island. In one letter Kim teases that he has no wish to see Choui, or even to hear from him. He only wants the tea, and Choui is behind on it.",
-    "sourceIds": [
-      "wikipedia-cho-ui",
-      "wikipedia-chong-yagyong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "koshun:cherry-leaf",
-    "pageId": "koshun",
-    "sectionKey": "cherry-leaf",
-    "label": "A trace of cherry leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "つゆひかり",
-        "pinyin": "Tsuyuhikari",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "静7132",
-        "pinyin": "Shizu-7132",
-        "gloss": "trial number; the first character stands for Shizuoka"
-      }
-    ],
-    "rev": 1,
-    "scope": "Coumarin in Koshun",
-    "text": "Part of its scent has been measured. A 2009 study found a sweet, herbal smell in green tea from Koshun, Tsuyuhikari and Shizu-7132, and found coumarin in all three, at levels above those of common green tea. Coumarin is the compound that scents the salted cherry leaves wrapped around spring sweets in Japan.",
-    "sourceIds": [
-      "coumarin-japan-green-tea-2009"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "koshun:definition",
-    "pageId": "koshun",
-    "sectionKey": "definition",
-    "label": "What Koshun is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "香駿",
-        "pinyin": "Koshun",
-        "gloss": "cultivar name; the first character means fragrance"
-      },
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "かなやみどり",
-        "pinyin": "Kanayamidori",
-        "gloss": "Kanaya green"
-      }
-    ],
-    "rev": 1,
-    "scope": "Breeding, growth and use",
-    "text": "Koshun is a Shizuoka green tea cultivar bred for aroma and registered in 2000. The cross, Kurasawa with Kanayamidori, was made in 1970 at the prefecture’s tea station, and the seedling was then tested for decades. It is picked at about the same time as Yabukita, yields more, and stands up better to winter cold and to the leaf disease anthracnose. It is made chiefly into sencha.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "koshun:notice",
-    "pageId": "koshun",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common tasting notes",
-    "text": "People often notice a strong floral and fruity scent in Koshun, fresh and cool, sometimes with a soft milky or cherry leaf side.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "koshun:parentage-why",
-    "pageId": "koshun",
-    "sectionKey": "parentage-why",
-    "label": "A pedigree that passed the test",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "koshun"
-    },
-    "terms": [
-      {
-        "original": "くらさわ",
-        "pinyin": "Kurasawa",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 1,
-    "scope": "DNA confirmation of both parents and the mother",
-    "text": "Pollen travels freely between tea bushes, so a written pedigree can be wrong, and DNA has corrected several. Koshun passed the check. A 2021 study of 79 cultivars compared short repeated stretches of DNA, where a child must share one copy with each parent, and both recorded parents fitted without a mismatch. It then read the DNA of the chloroplast, the green body in the leaf cell, which tea passes down through the mother only. Koshun matched Kurasawa, the parent written down as its mother.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
     ],
     "reviewState": "approved"
   }

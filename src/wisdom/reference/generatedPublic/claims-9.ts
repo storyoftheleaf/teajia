@@ -3,6 +3,82 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "dancong:strain-names",
+    "pageId": "dancong",
+    "sectionKey": "strain-names",
+    "label": "How the bushes got their names",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "dancong",
+        "cong",
+        "duck",
+        "ya"
+      ]
+    },
+    "terms": [
+      {
+        "original": "娘仔伞",
+        "pinyin": "niang zai san",
+        "gloss": "a bride's umbrella, a tree name"
+      },
+      {
+        "original": "竹叶",
+        "pinyin": "zhu ye",
+        "gloss": "bamboo leaf"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Dancong strains are named",
+    "text": "Growers name a bush for whatever tells it from its neighbours. A local scholar counts more than eighty named strains, around twenty-five of them named for the leaf, such as bamboo leaf, fifteen for what the tree resembles, such as mother's umbrella, and twenty-six for the look of the finished tea, such as rocky thread. A few have names of another kind, Eight Immortals and Fishing a Needle from the Sea among them. Many others go by scent, and often the grower's or the village's name is put in front to tell one gardenia bush from the next.",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "dancong:ya-shi-xiang",
+    "pageId": "dancong",
+    "sectionKey": "ya-shi-xiang",
+    "label": "Ya Shi Xiang",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "phoenix mountain"
+      ],
+      "name_any": [
+        "ya",
+        "duck"
+      ]
+    },
+    "terms": [
+      {
+        "original": "鸭屎香",
+        "pinyin": "yā shǐ xiāng",
+        "gloss": "duck shit aroma"
+      },
+      {
+        "original": "银花香",
+        "pinyin": "yínhuā xiāng",
+        "gloss": "silver flower aroma"
+      }
+    ],
+    "rev": 2,
+    "scope": "Phoenix Dancong style kit",
+    "text": "Ya Shi Xiang, duck shit aroma, is the market name for a very floral Dancong, and most lists of the ten leave it out even though it sells widely. It is also called Yinhua Xiang, silver flower or honeysuckle aroma, a name put forward in 2014 for a scent likened to the wild honeysuckle of the mountain; many sellers keep the old name. Its line is traced to Pingkengtou village. Three stories explain the name, all told as stories: that it was chosen to put thieves off the bush, that it comes from the yellow local soil called duck shit soil, and that duck shit lay on the bush. The tea tastes nothing like its name: every account of the cup gives flowers, usually with milk or cream, honey or fruit.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "dancong:zhi-lan-xiang",
     "pageId": "dancong",
     "sectionKey": "zhi-lan-xiang",
@@ -877,81 +953,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "dongding-aroma-2023",
       "roast-volatiles-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-ding:rolling",
-    "pageId": "dong-ding",
-    "sectionKey": "rolling",
-    "label": "Cloth rolling arrives from Anxi",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "taiwan"
-      ],
-      "name_any": [
-        "dongding",
-        "ding"
-      ]
-    },
-    "terms": [
-      {
-        "original": "热团揉",
-        "pinyin": "re tuanrou",
-        "gloss": "warm ball rolling"
-      },
-      {
-        "original": "王友泰",
-        "pinyin": "Wang Youtai",
-        "gloss": "Anxi tea maker"
-      }
-    ],
-    "rev": 1,
-    "scope": "origin of the balled shape",
-    "text": "The tight shape came from across the strait by way of two men from Anxi, Wang Youtai and Wang De, who brought the cloth-wrapped rolling of Tieguanyin to Taiwan in 1939. It reached Mingjian and then, after 1941, Dong Ding. A local machine for rolling the cloth bundles followed in 1973. The leaf is still bundled, kneaded warm and broken open again and again to let off heat, until it curls close.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49",
-      "wikipedia-zh-dongding"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "dong-fang-hong:definition",
-    "pageId": "dong-fang-hong",
-    "sectionKey": "definition",
-    "label": "The Song tree with a modern name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "dong-fang-hong"
-    },
-    "terms": [
-      {
-        "original": "东方红",
-        "pinyin": "dong fang hong",
-        "gloss": "the East is red"
-      },
-      {
-        "original": "宋种1号",
-        "pinyin": "song zhong yi hao",
-        "gloss": "Song variety number one"
-      },
-      {
-        "original": "李仔坪",
-        "pinyin": "li zai ping",
-        "gloss": "a village on Wudong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Identity, place and name",
-    "text": "Dong Fang Hong, the East is Red, is the later name of one of the old Song trees of Phoenix Mountain, also called Song Zhong number one. The tree stood at Li Zai Ping village on Wudong and was a gardenia tea. The name is the title of a song in praise of Mao that was sung all over China in those years, and the tree was given it in that period; accounts differ on the year. Tea sold under it now comes from bushes grown from the old tree.",
-    "sourceIds": [
-      "liu-isotope-2025"
     ],
     "reviewState": "approved"
   }

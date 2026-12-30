@@ -5,6 +5,105 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-mansong-tears-2017",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Prince Mountain at Mansong, the sweetness of tears",
+    "author": "",
+    "publishedDate": "2017-06-28",
+    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
+  },
+  {
+    "sourceId": "sina-mansong-village-2018",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Interview",
+    "title": "The head of Mansong village talks about its tea",
+    "author": "",
+    "publishedDate": "2018-03-21",
+    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
+  },
+  {
+    "sourceId": "sina-menghai-factory-history",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The past of the Menghai Tea Factory",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
+  },
+  {
+    "sourceId": "sina-palace-puer",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The palace’s pu’er, with Wang Yufeng’s account",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
+  },
+  {
+    "sourceId": "sina-pasha-visit-2011",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "A visit to Middle Pasha",
+    "author": "",
+    "publishedDate": "2011-10-31",
+    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
+  },
+  {
+    "sourceId": "sina-small-yellow-mark-2013",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "The Small Yellow Mark of the 1970s",
+    "author": "",
+    "publishedDate": "2013-05-29",
+    "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
+  },
+  {
+    "sourceId": "sina-zhen-chun-ya",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "The 1996 Zhen Chun Ya cakes",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
+  },
+  {
+    "sourceId": "sina-zhen-chun-ya-lin",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
+  },
+  {
+    "sourceId": "six-tea-mountains-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "six-tea-mountains-names-enwiki",
+    "publisher": "English Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Pu'er tea (Six Great Tea Mountains)",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+  },
+  {
+    "sourceId": "sohu-bamboo-tea-2016",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What real bamboo tube tea is",
+    "author": "",
+    "publishedDate": "2016-10-21",
+    "url": "https://www.sohu.com/a/116795142_388929"
+  },
+  {
     "sourceId": "sohu-chuncheng-factory-2024",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea producer",
@@ -50,6 +149,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/317354412_816901"
   },
   {
+    "sourceId": "sohu-ganpu-luo-tianchi-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Ganpu tea and Luo Tianchi",
+    "author": "",
+    "publishedDate": "2018-06-02",
+    "url": "https://m.sohu.com/a/233842569_223686/"
+  },
+  {
     "sourceId": "sohu-gedeng-2018",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -66,6 +174,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026-10-21",
     "url": "https://www.sohu.com/a/1090789547_121123844"
+  },
+  {
+    "sourceId": "sohu-huang-pian-2018",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Yellow leaf from old trees",
+    "author": "",
+    "publishedDate": "2018-12-28",
+    "url": "https://www.sohu.com/a/775856882_121894856"
+  },
+  {
+    "sourceId": "sohu-human-puer-2019",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Book extract",
+    "title": "A tea light in taste and scented like lotus",
+    "author": "",
+    "publishedDate": "2019-01-05",
+    "url": "https://m.sohu.com/a/286925641_99926724/"
+  },
+  {
+    "sourceId": "sohu-kunming-iron-cake-2024",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "The Kunming iron cake",
+    "author": "",
+    "publishedDate": "2024-07-31",
+    "url": "https://m.sohu.com/a/797437355_563023/"
   },
   {
     "sourceId": "sohu-kunming-ripe-tea-2025",
@@ -104,6 +239,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://www.sohu.com/a/209016070_100075945"
   },
   {
+    "sourceId": "sohu-tea-notes-bingdao-2023",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Notes on tea, Bingdao",
+    "author": "",
+    "publishedDate": "2023-06-09",
+    "url": "https://www.sohu.com/a/683692175_121123898"
+  },
+  {
     "sourceId": "sohu-terrace-tea-2017",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea writer",
@@ -111,6 +255,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-07-19",
     "url": "https://www.sohu.com/a/158445345_259312"
+  },
+  {
+    "sourceId": "sohu-wenshan-tea-customs-2020",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Tea customs of Wenshan",
+    "author": "",
+    "publishedDate": "2020-10-08",
+    "url": "https://www.sohu.com/a/423267250_680727"
   },
   {
     "sourceId": "sohu-wuliang-2016",
@@ -363,6 +516,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+  },
+  {
+    "sourceId": "thepaper-red-eight-zhong-2021",
+    "publisher": "The Paper",
+    "publisherRoleLabel": "Company history",
+    "title": "The story behind the red eight zhong mark",
+    "author": "",
+    "publishedDate": "2021-06-04",
+    "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
   },
   {
     "sourceId": "thepaper-tea-mountains-2022",
@@ -741,167 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E9%87%91%E5%AF%A8%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-junshan-island-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Junshan Island",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Junshan_Island"
-  },
-  {
-    "sourceId": "wiki-junshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Junshan Yinzhen (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%90%9B%E5%B1%B1%E9%93%B6%E9%92%88"
-  },
-  {
-    "sourceId": "wiki-keemun-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Keemun",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Keemun"
-  },
-  {
-    "sourceId": "wiki-langxi-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Langxi County (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%83%8E%E6%BA%AA%E5%8E%BF"
-  },
-  {
-    "sourceId": "wiki-liubao-town-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Liubao town",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E9%95%87"
-  },
-  {
-    "sourceId": "wiki-longjing-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Longjing tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BE%99%E4%BA%95%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-maoxie-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Maoxie",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AF%9B%E8%9F%B9_%28%E8%8C%B6%29"
-  },
-  {
-    "sourceId": "wiki-mengding-huangya-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Mengding Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%92%99%E9%A1%B6%E9%BB%84%E8%8A%BD"
-  },
-  {
-    "sourceId": "wiki-pinglin-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pinglin District",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%9D%AA%E6%9E%97%E5%8D%80"
-  },
-  {
-    "sourceId": "wiki-qihong-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Qimen red tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A5%81%E9%97%A8%E7%BA%A2%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-shuixian-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Shui Xian tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%B0%B4%E4%BB%99%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-slx-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Sun Link Sea Forest and Nature Resort",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%9D%89%E6%9E%97%E6%BA%AA"
-  },
-  {
-    "sourceId": "wiki-taiwan-tea-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Taiwanese tea",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Taiwanese_tea"
-  },
-  {
-    "sourceId": "wiki-wuyi-en",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Wuyi Mountains",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://en.wikipedia.org/wiki/Wuyi_Mountains"
-  },
-  {
-    "sourceId": "wiki-xiaozhong-zh",
-    "publisher": "Wikipedia (Chinese)",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhengshan Xiaozhong",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E6%AD%A3%E5%B1%B1%E5%B0%8F%E7%A8%AE"
-  },
-  {
-    "sourceId": "wiki-xihu-longjing-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "West Lake Longjing (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/zh-cn/%E8%A5%BF%E6%B9%96%E9%BE%99%E4%BA%95"
-  },
-  {
-    "sourceId": "wiki-zhang-tianfu-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhang Tianfu",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%BC%A0%E5%A4%A9%E7%A6%8F"
-  },
-  {
-    "sourceId": "wiki-zhaoan-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Zhao'an County",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E8%AF%8F%E5%AE%89%E5%8E%BF"
   }
 ];

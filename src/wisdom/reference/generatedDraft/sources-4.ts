@@ -5,6 +5,15 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "liubao-zhwiki",
+    "publisher": "Chinese Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Liupao tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/wiki/%E5%85%AD%E5%A0%A1%E8%8C%B6"
+  },
+  {
     "sourceId": "liupao-aspergillus-cristatus-wang-2022",
     "publisher": "Foods",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -318,6 +327,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-02-06",
     "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
+  },
+  {
+    "sourceId": "netease-fu-brick-2025",
+    "publisher": "NetEase",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Fu brick, Jingyang or Anhua?",
+    "author": "",
+    "publishedDate": "2025-07-16",
+    "url": "https://www.163.com/dy/article/K4K8ROQ10514CN0M.html"
   },
   {
     "sourceId": "netease-keemun-origins",
@@ -815,6 +833,69 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/42561853"
   },
   {
+    "sourceId": "sina-bingdao-origins",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Where Bingdao tea came from",
+    "author": "",
+    "publishedDate": "2013-04-05",
+    "url": "https://blog.sina.com.cn/s/blog_a2b9a1ac010177uz.html"
+  },
+  {
+    "sourceId": "sina-deng-shihai-interview",
+    "publisher": "Pu’er magazine, on Sina Blog",
+    "publisherRoleLabel": "Interview",
+    "title": "Deng Shihai, between science and art",
+    "author": "",
+    "publishedDate": "2015-07-06",
+    "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
+  },
+  {
+    "sourceId": "sina-ganpu-doubts-2022",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Ganpu, small green mandarin and Xinhui peel",
+    "author": "",
+    "publishedDate": "2022-02-14",
+    "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html"
+  },
+  {
+    "sourceId": "sina-girls-tea-2020",
+    "publisher": "People’s Daily Online, on Sina News",
+    "publisherRoleLabel": "News report",
+    "title": "The girls’ tea of Guangnan",
+    "author": "",
+    "publishedDate": "2020-05-18",
+    "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
+  },
+  {
+    "sourceId": "sina-golden-needle-2013",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Where Golden Needle White Lotus came from",
+    "author": "",
+    "publishedDate": "2013-12-27",
+    "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
+  },
+  {
+    "sourceId": "sina-gu-hua-cha-2015",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea writer",
+    "title": "What grain flower tea is",
+    "author": "",
+    "publishedDate": "2015-10-18",
+    "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
+  },
+  {
+    "sourceId": "sina-huang-pian-2017",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Plain on the outside, gentle inside: yellow leaf",
+    "author": "",
+    "publishedDate": "2017-12-21",
+    "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
+  },
+  {
     "sourceId": "sina-jino-mountain",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Travel writer",
@@ -822,86 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://blog.sina.com.cn/s/blog_4a7e48660100hatr.html"
-  },
-  {
-    "sourceId": "sina-mansong-tears-2017",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Prince Mountain at Mansong, the sweetness of tears",
-    "author": "",
-    "publishedDate": "2017-06-28",
-    "url": "https://blog.sina.com.cn/s/blog_65bee3750102x76q.html"
-  },
-  {
-    "sourceId": "sina-mansong-village-2018",
-    "publisher": "Sina News",
-    "publisherRoleLabel": "Interview",
-    "title": "The head of Mansong village talks about its tea",
-    "author": "",
-    "publishedDate": "2018-03-21",
-    "url": "https://k.sina.cn/article_6442675747_180036e230010074rd.html"
-  },
-  {
-    "sourceId": "sina-menghai-factory-history",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The past of the Menghai Tea Factory",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_4bbf94590102edvb.html"
-  },
-  {
-    "sourceId": "sina-palace-puer",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "The palace’s pu’er, with Wang Yufeng’s account",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_3d3258570100puoe.html"
-  },
-  {
-    "sourceId": "sina-pasha-visit-2011",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea writer",
-    "title": "A visit to Middle Pasha",
-    "author": "",
-    "publishedDate": "2011-10-31",
-    "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "The 1996 Zhen Chun Ya cakes",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_e3e6857f0102xpe2.html"
-  },
-  {
-    "sourceId": "sina-zhen-chun-ya-lin",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "Zhen Chun Ya, with an interview with Lin Zongqi",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_70a43ce2010180rm.html"
-  },
-  {
-    "sourceId": "six-tea-mountains-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains; Tribute tea)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
-  },
-  {
-    "sourceId": "six-tea-mountains-names-enwiki",
-    "publisher": "English Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Pu'er tea (Six Great Tea Mountains)",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
   }
 ];

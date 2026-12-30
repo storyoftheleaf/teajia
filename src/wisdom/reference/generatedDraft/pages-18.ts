@@ -5,6 +5,141 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "yancha",
+    "slug": "yancha",
+    "kind": "tea_type",
+    "label": "Wuyi rock tea (yancha)",
+    "visibility": "public",
+    "nativeName": "武夷岩茶",
+    "parentId": "oolong",
+    "madeIn": [
+      "wuyi-mountains"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2018-10-p35",
+      "qidan-roast-aroma-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Wuyi rock tea is",
+        "sourceIds": []
+      },
+      {
+        "key": "rock-rhyme",
+        "label": "Rock rhyme",
+        "sourceIds": []
+      },
+      {
+        "key": "growing-areas",
+        "label": "Where in Wuyi it grows",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How Wuyi rock tea is made",
+        "sourceIds": []
+      },
+      {
+        "key": "roast-levels",
+        "label": "Light, medium and full roast",
+        "sourceIds": []
+      },
+      {
+        "key": "roast-levels-why",
+        "label": "Roast and the smell of baking",
+        "sourceIds": [
+          "qidan-roast-aroma-2024"
+        ]
+      },
+      {
+        "key": "da-hong-pao",
+        "label": "Da Hong Pao",
+        "sourceIds": []
+      },
+      {
+        "key": "rougui",
+        "label": "Rougui",
+        "sourceIds": []
+      },
+      {
+        "key": "shui-xian",
+        "label": "Shui Xian",
+        "sourceIds": []
+      },
+      {
+        "key": "zhuangyuan-hong",
+        "label": "Zhuangyuan Hong",
+        "sourceIds": []
+      },
+      {
+        "key": "meizhan",
+        "label": "Meizhan",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Wuyi rock tea began",
+        "sourceIds": []
+      },
+      {
+        "key": "history-history",
+        "label": "The poet who disliked Wuyi tea",
+        "sourceIds": [
+          "global-tea-hut-2018-10-p35"
+        ]
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing Wuyi rock tea",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing Wuyi rock tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged Wuyi rock tea",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "ye-lai-xiang",
+    "slug": "ye-lai-xiang",
+    "kind": "cultivar",
+    "label": "Ye Lai Xiang",
+    "visibility": "public",
+    "nativeName": "夜来香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The scent that comes at night",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "story",
+        "label": "Why the night",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "yellow",
     "slug": "yellow",
     "kind": "tea_family",
@@ -818,120 +953,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "names-vary",
         "label": "Grade names vary by seller",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "zhenghe",
-    "slug": "zhenghe",
-    "kind": "major_region",
-    "label": "Zhenghe",
-    "visibility": "public",
-    "nativeName": "政和",
-    "parentId": "fujian",
-    "leaf": "white",
-    "sourceIds": [
-      "wikipedia-zh-zhenghe-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Zhenghe is",
-        "sourceIds": []
-      },
-      {
-        "key": "known-for",
-        "label": "What Zhenghe is known for",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-and-fuding",
-        "label": "Zhenghe and Fuding",
-        "sourceIds": []
-      },
-      {
-        "key": "zhenghe-gongfu",
-        "label": "Zhenghe Gongfu",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Zhenghe's tea story is told",
-        "sourceIds": [
-          "wikipedia-zh-zhenghe-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "zhenghe-da-bai",
-    "slug": "zhenghe-da-bai",
-    "kind": "cultivar",
-    "label": "Zhenghe Da Bai",
-    "visibility": "public",
-    "nativeName": "政和大白茶",
-    "growsIn": "zhenghe",
-    "leaf": "white",
-    "sourceIds": [
-      "fddh-genome-2026",
-      "fujian-white-cultivars-2026",
-      "tea-shoot-angle-2021",
-      "triploid-leaf-2023",
-      "wikipedia-fuding-dabai-2026",
-      "wikipedia-zhenghe-dabai-2026"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Zhenghe Da Bai is",
-        "sourceIds": [
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "Where it came from",
-        "sourceIds": [
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "triploid-why",
-        "label": "Three sets of chromosomes",
-        "sourceIds": [
-          "triploid-leaf-2023"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "How it stands in the garden",
-        "sourceIds": [
-          "tea-shoot-angle-2021",
-          "wikipedia-zhenghe-dabai-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not to be confused with",
-        "sourceIds": [
-          "fddh-genome-2026",
-          "fujian-white-cultivars-2026",
-          "wikipedia-fuding-dabai-2026"
-        ]
-      },
-      {
-        "key": "white-tea-why",
-        "label": "Why its white tea runs darker",
-        "sourceIds": [
-          "fujian-white-cultivars-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "fujian-white-cultivars-2026"
-        ]
       }
     ]
   }

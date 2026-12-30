@@ -5,6 +5,120 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "zhenghe",
+    "slug": "zhenghe",
+    "kind": "major_region",
+    "label": "Zhenghe",
+    "visibility": "public",
+    "nativeName": "政和",
+    "parentId": "fujian",
+    "leaf": "white",
+    "sourceIds": [
+      "wikipedia-zh-zhenghe-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Zhenghe is",
+        "sourceIds": []
+      },
+      {
+        "key": "known-for",
+        "label": "What Zhenghe is known for",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-and-fuding",
+        "label": "Zhenghe and Fuding",
+        "sourceIds": []
+      },
+      {
+        "key": "zhenghe-gongfu",
+        "label": "Zhenghe Gongfu",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How Zhenghe's tea story is told",
+        "sourceIds": [
+          "wikipedia-zh-zhenghe-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "zhenghe-da-bai",
+    "slug": "zhenghe-da-bai",
+    "kind": "cultivar",
+    "label": "Zhenghe Da Bai",
+    "visibility": "public",
+    "nativeName": "政和大白茶",
+    "growsIn": "zhenghe",
+    "leaf": "white",
+    "sourceIds": [
+      "fddh-genome-2026",
+      "fujian-white-cultivars-2026",
+      "tea-shoot-angle-2021",
+      "triploid-leaf-2023",
+      "wikipedia-fuding-dabai-2026",
+      "wikipedia-zhenghe-dabai-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Zhenghe Da Bai is",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "Where it came from",
+        "sourceIds": [
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "triploid-why",
+        "label": "Three sets of chromosomes",
+        "sourceIds": [
+          "triploid-leaf-2023"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "How it stands in the garden",
+        "sourceIds": [
+          "tea-shoot-angle-2021",
+          "wikipedia-zhenghe-dabai-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not to be confused with",
+        "sourceIds": [
+          "fddh-genome-2026",
+          "fujian-white-cultivars-2026",
+          "wikipedia-fuding-dabai-2026"
+        ]
+      },
+      {
+        "key": "white-tea-why",
+        "label": "Why its white tea runs darker",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "fujian-white-cultivars-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "zhengyan-area-wuyi",
     "slug": "zhengyan-area-wuyi",
     "kind": "tea_area",

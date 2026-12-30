@@ -5,6 +5,113 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "sheng",
+    "slug": "sheng",
+    "kind": "tea_type",
+    "label": "Sheng Pu’er",
+    "visibility": "public",
+    "nativeName": "生普洱",
+    "parentId": "puer",
+    "sourceIds": [
+      "global-tea-hut-2017-05-p17",
+      "global-tea-hut-2021-07-p27",
+      "marshaln-young-puer-2013",
+      "teaguardian-raw-cooked-puer"
+    ],
+    "sections": [
+      {
+        "key": "identity",
+        "label": "What sheng means",
+        "sourceIds": [
+          "teaguardian-raw-cooked-puer"
+        ]
+      },
+      {
+        "key": "processing",
+        "label": "From maocha to finished tea",
+        "sourceIds": [
+          "teaguardian-raw-cooked-puer"
+        ]
+      },
+      {
+        "key": "aging",
+        "label": "Change through storage",
+        "sourceIds": [
+          "marshaln-young-puer-2013"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "How raw pu’er is made",
+        "sourceIds": []
+      },
+      {
+        "key": "pressing",
+        "label": "Pressing",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "How the trade grew",
+        "sourceIds": []
+      },
+      {
+        "key": "history-modern",
+        "label": "Collectors and mountains",
+        "sourceIds": []
+      },
+      {
+        "key": "storage",
+        "label": "Storage",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young raw pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Raw pu’er with age",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing-tcm",
+        "label": "Cold when young, warm when old",
+        "sourceIds": [
+          "global-tea-hut-2017-05-p17"
+        ]
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing raw pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing-pressed",
+        "label": "Breaking a pressed cake",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions-mind",
+        "label": "Three mouths",
+        "sourceIds": [
+          "global-tea-hut-2021-07-p27"
+        ]
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged raw pu’er",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "shi-da-cha",
     "slug": "shi-da-cha",
     "kind": "cultivar",
@@ -657,7 +764,8 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2014-09-p15",
       "global-tea-hut-2014-09-p29",
       "global-tea-hut-2014-09-p49",
-      "global-tea-hut-2018-12-p53"
+      "global-tea-hut-2018-12-p53",
+      "sina-small-yellow-mark-2013"
     ],
     "sections": [
       {
@@ -674,6 +782,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p29",
           "global-tea-hut-2014-09-p49"
+        ]
+      },
+      {
+        "key": "faded-ink-story",
+        "label": "It used to be green",
+        "sourceIds": [
+          "sina-small-yellow-mark-2013"
         ]
       },
       {
@@ -828,110 +943,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "common-impressions",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "suan-gan-cha",
-    "slug": "suan-gan-cha",
-    "kind": "leaf_grade",
-    "label": "Suan Gan Cha",
-    "visibility": "public",
-    "nativeName": "酸柑茶",
-    "classOf": "own",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "moa-suan-gan-cha-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Suan Gan Cha is",
-        "sourceIds": []
-      },
-      {
-        "key": "how-made",
-        "label": "How it is made",
-        "sourceIds": []
-      },
-      {
-        "key": "altar-fruit-story",
-        "label": "The fruit nobody could eat",
-        "sourceIds": [
-          "moa-suan-gan-cha-2014"
-        ]
-      },
-      {
-        "key": "what-it-tells",
-        "label": "What the name does and does not tell you",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tai-di-cha",
-    "slug": "tai-di-cha",
-    "kind": "leaf_grade",
-    "label": "Garden bushes",
-    "visibility": "public",
-    "nativeName": "台地茶",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "sohu-terrace-tea-2017"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What garden bushes means",
-        "sourceIds": []
-      },
-      {
-        "key": "salt-officer-story",
-        "label": "The salt officer who planted tea in rows",
-        "sourceIds": [
-          "sohu-terrace-tea-2017"
-        ]
-      },
-      {
-        "key": "reading",
-        "label": "Reading the word",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiping-county-anhui",
-    "slug": "taiping-county-anhui",
-    "kind": "tea_area",
-    "label": "Taiping",
-    "visibility": "public",
-    "nativeName": "太平县",
-    "parentId": "huangshan",
-    "leaf": "green",
-    "sourceIds": [
-      "wiki-huangshan-district-zh",
-      "wikipedia-taiping-houkui-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "A county that changed its name",
-        "sourceIds": [
-          "wiki-huangshan-district-zh"
-        ]
-      },
-      {
-        "key": "houkeng-villages",
-        "label": "Houkeng, Hougang and Yanjia",
-        "sourceIds": [
-          "wikipedia-taiping-houkui-zh"
-        ]
       }
     ]
   }

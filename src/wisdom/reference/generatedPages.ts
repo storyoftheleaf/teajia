@@ -1022,6 +1022,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "dixu-aroma-2025",
         "global-tea-hut-2017-08-p21",
         "global-tea-hut-2018-12-p19",
+        "sina-girls-tea-2020",
+        "sohu-bamboo-tea-2016",
+        "sohu-wenshan-tea-customs-2020",
         "wikipedia-puer"
       ],
       "sections": [
@@ -1041,6 +1044,16 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The usual method starts with sun dried or freshly fixed leaf and a length of newly cut bamboo. The tube stands near the hearth until the leaf inside turns soft. The maker rams it down with a stick, adds more leaf and warms it again, until the tube is packed solid. It is then dried right through and the bamboo split away. For a 2025 study in Guangnan, the leaf was fixed, rolled, packed into tubes and roasted over a charcoal fire for 18 hours.",
           "sourceIds": [
             "dixu-aroma-2025"
+          ]
+        },
+        {
+          "key": "girls-tea-story",
+          "label": "The girls' tea",
+          "text": "It tastes of young leaf, green bamboo and a little sticky rice. In Guangnan, in the east of Yunnan, they call it girls' tea.\n\nZhuang girls there made it in spring. They picked the tips, dried and steamed them over rice, packed them into young golden bamboo and roasted the tube slowly by the fire. Then they gave it to the boy they liked.\n\nIn 2020 a reporter met Liang Luming, a tea maker of 51 in Guangnan. He still had the tube his wife gave him when they were courting, 33 years before. They drank some of it at the wedding. He is keeping the rest.\n\nAnother explanation comes from the weddings themselves. A Zhuang bride used to go back to her parents a few days after the wedding and live there until the first child was coming. She went back and forth between the two houses, and she often brought home tea in bamboo. Her family told everyone that it was the girl's own tea.\n\nThe Lahu, further west, also have a girls' tea in bamboo. Theirs is called that because the leaf is so tender.",
+          "sourceIds": [
+            "sina-girls-tea-2020",
+            "sohu-bamboo-tea-2016",
+            "sohu-wenshan-tea-customs-2020"
           ]
         },
         {
@@ -1824,6 +1837,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2014-12-p3",
         "raw-puer-ageing-markers-2025",
+        "sina-deng-shihai-interview",
         "wikipedia-camphor-2026",
         "wikipedia-puer",
         "zhou-2026"
@@ -1835,6 +1849,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Camphor aroma, zhang xiang, is one of the named scents of old tea, set beside ginseng, jujube and plain old age when people describe pu'er. It is a cool, clear, woody smell with some of the lift of a camphor chest, and some drinkers feel it as a mint-like freshness in the mouth. The word is used for aged Liu Bao too. It describes a smell and names no ingredient: no camphor goes into the tea, and the word alone does not prove a tea's age or where it grew.",
           "sourceIds": [
             "wikipedia-puer"
+          ]
+        },
+        {
+          "key": "teacher-story",
+          "label": "The teacher who said it was there",
+          "text": "Very old pu'er can lose almost all its taste. You swallow something close to warm water, and then a cool, woody scent stays in your mouth.\n\nDeng Shihai wrote that this was camphor, and he was told he was wrong. He was a teacher in Taiwan who also taught tai chi, and he had grown up in Malaysia, where old tea was what people drank. He liked to say that he was 66 and had been drinking pu'er for 67 years.\n\nHis book on pu'er came out in 1995. It said that pu'er gets better with age, and that some of it smells of camphor. Tea experts objected strongly to the camphor. He had no proof. He said he could smell it.\n\nYears later researchers found that some pu'er contains linalool. It smells of flowers, but its Chinese name has the word for the camphor tree in it, and Deng took it as his answer. He also said that science and art are two different things, and that he was talking about art.\n\nHe had a reason for insisting. New pu'er has many scents, he said, and one by one they all go. Camphor is the one that is still there at the end.",
+          "sourceIds": [
+            "sina-deng-shihai-interview"
           ]
         },
         {
@@ -2241,6 +2263,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2017-11-p19",
         "global-tea-hut-2017-11-p23",
         "global-tea-hut-2018-12-p43",
+        "thepaper-red-eight-zhong-2021",
         "wikipedia-zh-chinatea-2026"
       ],
       "sections": [
@@ -2261,6 +2284,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p29",
             "wikipedia-zh-chinatea-2026"
+          ]
+        },
+        {
+          "key": "logo-contest-story",
+          "label": "A prize for the best drawing",
+          "text": "On the old cakes the first thing you notice is the mark: one green character for tea, with eight red ones around it. It came out of a newspaper competition.\n\nThe company was not two years old and had no mark of its own. For three days in March 1951 it put the same notice on the front page of the People's Daily. Anybody could send in a drawing. It had to be simple, it had to say something about tea, it had to work when it was printed small, and it could use two colours at most.\n\nFirst prize was one million yuan. That was in the old money, and it came to about three months' pay for an ordinary official.\n\nMore than a hundred drawings arrived at the office in a Beijing lane. The winner was Cao Chengxi, from Shanghai. He had used exactly two colours. Red China, green tea, going out in every direction.",
+          "sourceIds": [
+            "thepaper-red-eight-zhong-2021"
           ]
         },
         {
@@ -4229,10 +4260,12 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "dark",
       "sourceIds": [
         "chen-2017",
+        "chinanews-fu-brick-2014",
         "ge-2016",
         "global-tea-hut-2015-12-p11",
         "hu-2024",
         "ma-2026",
+        "netease-fu-brick-2025",
         "yan-2026"
       ],
       "sections": [
@@ -4261,6 +4294,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "ge-2016",
             "yan-2026"
+          ]
+        },
+        {
+          "key": "three-cannots-story",
+          "label": "Three reasons it could never be made in Hunan",
+          "text": "Break open a good Fu brick and it is dusted inside with tiny yellow specks. The tea around them turns smooth and loses most of its roughness.\n\nThe story of the first ones is about an accident. Dark tea from Hunan was being unloaded at Jingyang in Shaanxi, about a thousand years ago as it is usually told, and a few baskets fell in the river. The merchants fished them out, dried the tea and put it away. When they opened it again it was covered in yellow spots and smelled wonderful.\n\nAfter that Hunan grew the leaf, and Jingyang made the bricks. The people of Jingyang were sure it could be done nowhere else, and they gave three reasons. You needed Jingyang's water, Jingyang's weather and Jingyang's hands.\n\nTea makers in Anhua, in Hunan, tried anyway. They had tried in the war and after it, and the flowers wouldn't grow. A new state factory opened there in 1950, and workers, technicians and a biology professor went on trying. In March 1953 a brick flowered.\n\nFive years later the government decided it made no sense to carry leaf all that way to be pressed. It gave the whole trade to Hunan, and the Jingyang workshops closed.",
+          "sourceIds": [
+            "chinanews-fu-brick-2014",
+            "netease-fu-brick-2025"
           ]
         },
         {
@@ -4526,6 +4568,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "huang-2025",
         "li-amino-2025",
+        "sina-gu-hua-cha-2015",
         "wikipedia-zh-puer"
       ],
       "sections": [
@@ -4543,6 +4586,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The rough leaf of pu'er is sorted by three seasons. Spring comes first and is split into early, middle and late, the earliest being chun jian, spring tips. Summer leaf is called er shui, second water. Autumn follows as gu hua. Spring tips and gu hua are the two named together as the fragrant leaf of the year.",
           "sourceIds": [
             "wikipedia-zh-puer"
+          ]
+        },
+        {
+          "key": "dry-rice-story",
+          "label": "Named by the rice in the next field",
+          "text": "Autumn leaf has gold on its tips and a lighter, more fragrant cup than spring. Farmers named it after what was flowering nearby.\n\nThat was rice, but not the kind that stands in water. In the Yunnan hills people grew dry rice on the slopes, near the tea. When the rice came into flower the tea trees put out new shoots, so the tea was called grain flower.\n\nThe other seasons had plain names. After spring came second water, then third water. Those are the wet months, when the leaf grows large and thin and the tea is rough. Grain flower is what comes when the rain stops.\n\nIn 1958 the state did away with all the season names. From then on tea was bought by how tender it was, in five grades, whatever season it came from. People went on saying grain flower all the same.",
+          "sourceIds": [
+            "sina-gu-hua-cha-2015"
           ]
         },
         {
@@ -5660,7 +5711,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2015-05-p21",
         "global-tea-hut-2019-04-p4",
-        "li-2016"
+        "li-2016",
+        "sina-huang-pian-2017",
+        "sohu-huang-pian-2018"
       ],
       "sections": [
         {
@@ -5678,6 +5731,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2015-05-p21",
             "global-tea-hut-2019-04-p4"
+          ]
+        },
+        {
+          "key": "shennong-story",
+          "label": "What fell into Shennong's pot",
+          "text": "These are the big, loose, yellowish leaves that won't roll up. They are sweet and hardly bitter at all.\n\nThey are picked out of the good tea one by one with chopsticks, because they spoil the look of it. They never sold for much. Tea farmers put a handful in their own big mugs every day and drank it themselves.\n\nThere is a joke about them in the pu'er world, and a Taiwanese tea man is supposed to have started it. Everyone knows how tea was discovered. Shennong, who tasted every plant to find out what it did, had poisoned himself. He drank from a pot of water where some leaves had blown in from a tree, and he got better.\n\nSo which leaves were they? Nobody had picked them. They had come down by themselves, and young buds don't do that. The first tea anyone ever drank, he said, must have been huang pian.",
+          "sourceIds": [
+            "sina-huang-pian-2017",
+            "sohu-huang-pian-2018"
           ]
         },
         {
@@ -9637,7 +9699,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "leaf": "sheng",
       "sourceIds": [
         "lincang-resequencing-frontiers-2022",
-        "mengku-daye-zhwiki"
+        "mengku-daye-zhwiki",
+        "sina-bingdao-origins",
+        "sohu-tea-notes-bingdao-2023"
       ],
       "sections": [
         {
@@ -9662,6 +9726,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "The source is placed in Bingdao village, above Mengku town. The usual story is that the Dai chief of Mengmeng had tea seed planted there in the late fifteenth century, and that those gardens later supplied seed across Mengku. Where Bingdao's own first seed came from is argued.",
           "sourceIds": [
             "mengku-daye-zhwiki"
+          ]
+        },
+        {
+          "key": "carrying-pole-story",
+          "label": "Seeds inside a carrying pole",
+          "text": "The leaf is long, thick and very large, and the tea is strong. The story says that it was smuggled in.\n\nA trader called Li San lived at Bingdao in the 1480s. He had been in the south, where he saw people growing tea, and as he crossed the famous tea mountains he picked up some seeds. At the river crossing on the way home the guards searched him and took them.\n\nThe Dai chief at Mengmeng heard about it. In 1485 he sent Li San back with four other men, Yan Xin, Yan Zhuang, San Pa and Ni Bo. This time they brought their loads home on bamboo carrying poles. They had knocked through the joints inside the bamboo, and the poles were full of seeds.\n\nThere were a little over 200. At Bingdao about 150 of them grew.\n\nThe seeds travelled again in 1761, and nobody had to hide them. A later chief's daughter married the chief at Fengqing, and her dowry included several hundred pounds of tea seed. The large leaf tea of Fengqing is said to come from it.",
+          "sourceIds": [
+            "sina-bingdao-origins",
+            "sohu-tea-notes-bingdao-2023"
           ]
         },
         {
@@ -13929,7 +14002,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "global-tea-hut-2014-09-p15",
         "global-tea-hut-2014-09-p29",
         "global-tea-hut-2014-09-p49",
-        "global-tea-hut-2018-12-p53"
+        "global-tea-hut-2018-12-p53",
+        "sina-small-yellow-mark-2013"
       ],
       "sections": [
         {
@@ -13948,6 +14022,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p29",
             "global-tea-hut-2014-09-p49"
+          ]
+        },
+        {
+          "key": "faded-ink-story",
+          "label": "It used to be green",
+          "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
+          "sourceIds": [
+            "sina-small-yellow-mark-2013"
           ]
         },
         {
@@ -14704,6 +14786,7 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
         "aw-puerh-storage-2026",
         "global-tea-hut-2014-09-p15",
         "ma-storage-2026",
+        "sohu-kunming-iron-cake-2024",
         "wikipedia-puer"
       ],
       "sections": [
@@ -14723,6 +14806,14 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "global-tea-hut-2014-09-p15",
             "wikipedia-puer"
+          ]
+        },
+        {
+          "key": "closed-factory-story",
+          "label": "The factory that closed and kept working",
+          "text": "An iron cake from Kunming is strong tea, with camphor and honey in the scent. It is so hard and flat that you look for a way in and there isn't one.\n\nThe Kunming factory was making them in the 1960s, when most people knew it for bricks. In 1995 it went bankrupt. That should have been the end of the Kunming iron cake, but there are Kunming iron cakes from 2001.\n\nSome of the workers had rented a building on the edge of the city, at a place called Shilipu. They used the factory's name, took orders and went on pressing tea until 2004. A year later the provincial company took the name back and opened a new factory.\n\nSo for nine years there was a Kunming Tea Factory that had closed and was still making tea. A cake from those years was pressed by some of the same people as before, in a factory that officially wasn't there.",
+          "sourceIds": [
+            "sohu-kunming-iron-cake-2024"
           ]
         },
         {
@@ -15878,7 +15969,9 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "sourceIds": [
         "global-tea-hut-2014-09-p15",
         "global-tea-hut-2018-12-p19",
-        "li-pile-aroma-2024"
+        "li-pile-aroma-2024",
+        "sina-golden-needle-2013",
+        "sohu-human-puer-2019"
       ],
       "sections": [
         {
@@ -15892,6 +15985,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "label": "Two orders of the same words",
           "text": "The Menghai cake sold today is called Golden Needle White Lotus, jin zhen bai lian, with the two colours swapped. White Needle Golden Lotus is commonly given as the earlier name, attached to loose ripe tea of the 1980s. Collectors dispute whether the later cake continues that tea or only borrows its name, and other factories have pressed cakes under both.",
           "sourceIds": []
+        },
+        {
+          "key": "swapped-name-story",
+          "label": "The name that was the wrong way round",
+          "text": "The tea is made of thin, tight buds with gold down on them, and the leaf around them is chestnut brown with a pale grey cast. People smell lotus in it.\n\nThe Menghai factory had an old tea in mind when they made it. In the Qing dynasty there was a pu'er called maidens' tea, picked by unmarried girls and sent to the palace.\n\nFor years the tea was sold loose, and people called it White Needle Golden Lotus. One writer says that Hong Kong tea merchants gave it the name. Then the blenders at Menghai looked again at what was in front of them. The needles were gold. The pale part was the leaf, and the leaf was where the lotus scent came from. The name had the colours on the wrong things.\n\nSo they swapped them, and registered it as Golden Needle White Lotus. In October 2005 it won a gold medal at a tea fair. Plenty of people still call it by the old name.",
+          "sourceIds": [
+            "sina-golden-needle-2013",
+            "sohu-human-puer-2019"
+          ]
         },
         {
           "key": "lotus",
@@ -16414,6 +16516,8 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "classOf": "shou",
       "sourceIds": [
         "deng-2023",
+        "sina-ganpu-doubts-2022",
+        "sohu-ganpu-luo-tianchi-2018",
         "xiao-2021",
         "zheng-2021"
       ],
@@ -16441,6 +16545,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "text": "Citrus peel and tea were already drunk together in the Tang dynasty, in the eighth century, and dried mandarin peel has a long life of its own in Chinese medicine and cooking. The stuffed fruit as a tea to buy is much newer. It took off in China from about 2015: the value of Ganpu tea made in 2016 was put at about 1.6 billion yuan, nearly three times the year before, and in 2017 more than 2,000 new Ganpu businesses were registered in Xinhui.",
           "sourceIds": [
             "xiao-2021"
+          ]
+        },
+        {
+          "key": "cold-in-autumn-story",
+          "label": "The wrong water in the pot",
+          "text": "The green skin is full of bright, sharp oil, and it goes surprisingly well with dark, earthy tea. The story says that somebody found this out by mistake.\n\nLuo Tianchi was a painter and an official from Xinhui. He retired in 1847, and he brought home very little apart from a lot of pu'er. That autumn he caught a cold. He sat in his study with a book, and his wife boiled dried mandarin peel for his cough and carried it in.\n\nHe didn't look up. He thought it was hot water for his tea, and he poured it into the pot. Then he smelled it. He couldn't bear to throw away good pu'er, so he tasted it, and he liked it. The next day he asked his wife to make the peel water again.\n\nLater a cousin brought him mandarins. He tried wrapping tea in the peel, but it fell out. So he cut a lid in the fruit, took out the flesh, filled it with tea, put the lid back and left it in the sun.\n\nThat is the story told about his village, and not everyone believes it. One writer on mandarin peel went looking in the old medical books and the histories, and found no full account of stuffed fruit in either.",
+          "sourceIds": [
+            "sina-ganpu-doubts-2022",
+            "sohu-ganpu-luo-tianchi-2018"
           ]
         },
         {
@@ -18903,6 +19016,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://productandservice.cofco.com/upload/1/zl/platform/1993169302277591040.pdf"
+    },
+    {
+      "sourceId": "chinanews-fu-brick-2014",
+      "publisher": "China News Service",
+      "publisherRoleLabel": "News report",
+      "title": "Fu brick, the first dark tea of the Silk Road",
+      "author": "",
+      "publishedDate": "2014-11-28",
+      "url": "https://www.chinanews.com.cn/cul/2014/11-28/6824443.shtml"
     },
     {
       "sourceId": "chinanews-li-mingshan-2023",
@@ -21461,6 +21583,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.163.com/dy/article/IQ8T350N055074ZM.html"
     },
     {
+      "sourceId": "netease-fu-brick-2025",
+      "publisher": "NetEase",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Fu brick, Jingyang or Anhua?",
+      "author": "",
+      "publishedDate": "2025-07-16",
+      "url": "https://www.163.com/dy/article/K4K8ROQ10514CN0M.html"
+    },
+    {
       "sourceId": "netease-keemun-origins",
       "publisher": "NetEase",
       "publisherRoleLabel": "Tea writer",
@@ -21947,6 +22078,69 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://europepmc.org/article/MED/42561853"
     },
     {
+      "sourceId": "sina-bingdao-origins",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Where Bingdao tea came from",
+      "author": "",
+      "publishedDate": "2013-04-05",
+      "url": "https://blog.sina.com.cn/s/blog_a2b9a1ac010177uz.html"
+    },
+    {
+      "sourceId": "sina-deng-shihai-interview",
+      "publisher": "Pu’er magazine, on Sina Blog",
+      "publisherRoleLabel": "Interview",
+      "title": "Deng Shihai, between science and art",
+      "author": "",
+      "publishedDate": "2015-07-06",
+      "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
+    },
+    {
+      "sourceId": "sina-ganpu-doubts-2022",
+      "publisher": "Sina News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Ganpu, small green mandarin and Xinhui peel",
+      "author": "",
+      "publishedDate": "2022-02-14",
+      "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html"
+    },
+    {
+      "sourceId": "sina-girls-tea-2020",
+      "publisher": "People’s Daily Online, on Sina News",
+      "publisherRoleLabel": "News report",
+      "title": "The girls’ tea of Guangnan",
+      "author": "",
+      "publishedDate": "2020-05-18",
+      "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
+    },
+    {
+      "sourceId": "sina-golden-needle-2013",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Where Golden Needle White Lotus came from",
+      "author": "",
+      "publishedDate": "2013-12-27",
+      "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html"
+    },
+    {
+      "sourceId": "sina-gu-hua-cha-2015",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What grain flower tea is",
+      "author": "",
+      "publishedDate": "2015-10-18",
+      "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html"
+    },
+    {
+      "sourceId": "sina-huang-pian-2017",
+      "publisher": "Sina News",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Plain on the outside, gentle inside: yellow leaf",
+      "author": "",
+      "publishedDate": "2017-12-21",
+      "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html"
+    },
+    {
       "sourceId": "sina-jino-mountain",
       "publisher": "Sina Blog",
       "publisherRoleLabel": "Travel writer",
@@ -22001,6 +22195,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://blog.sina.com.cn/s/blog_8714408c0100xqcn.html"
     },
     {
+      "sourceId": "sina-small-yellow-mark-2013",
+      "publisher": "Sina Blog",
+      "publisherRoleLabel": "Tea collector",
+      "title": "The Small Yellow Mark of the 1970s",
+      "author": "",
+      "publishedDate": "2013-05-29",
+      "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html"
+    },
+    {
       "sourceId": "sina-zhen-chun-ya",
       "publisher": "Sina Blog",
       "publisherRoleLabel": "Tea collector",
@@ -22035,6 +22238,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://en.wikipedia.org/wiki/Pu-erh_tea"
+    },
+    {
+      "sourceId": "sohu-bamboo-tea-2016",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "What real bamboo tube tea is",
+      "author": "",
+      "publishedDate": "2016-10-21",
+      "url": "https://www.sohu.com/a/116795142_388929"
     },
     {
       "sourceId": "sohu-chuncheng-factory-2024",
@@ -22082,6 +22294,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/317354412_816901"
     },
     {
+      "sourceId": "sohu-ganpu-luo-tianchi-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Ganpu tea and Luo Tianchi",
+      "author": "",
+      "publishedDate": "2018-06-02",
+      "url": "https://m.sohu.com/a/233842569_223686/"
+    },
+    {
       "sourceId": "sohu-gedeng-2018",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -22098,6 +22319,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2026-10-21",
       "url": "https://www.sohu.com/a/1090789547_121123844"
+    },
+    {
+      "sourceId": "sohu-huang-pian-2018",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Yellow leaf from old trees",
+      "author": "",
+      "publishedDate": "2018-12-28",
+      "url": "https://www.sohu.com/a/775856882_121894856"
+    },
+    {
+      "sourceId": "sohu-human-puer-2019",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Book extract",
+      "title": "A tea light in taste and scented like lotus",
+      "author": "",
+      "publishedDate": "2019-01-05",
+      "url": "https://m.sohu.com/a/286925641_99926724/"
+    },
+    {
+      "sourceId": "sohu-kunming-iron-cake-2024",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "The Kunming iron cake",
+      "author": "",
+      "publishedDate": "2024-07-31",
+      "url": "https://m.sohu.com/a/797437355_563023/"
     },
     {
       "sourceId": "sohu-kunming-ripe-tea-2025",
@@ -22136,6 +22384,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://www.sohu.com/a/209016070_100075945"
     },
     {
+      "sourceId": "sohu-tea-notes-bingdao-2023",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Notes on tea, Bingdao",
+      "author": "",
+      "publishedDate": "2023-06-09",
+      "url": "https://www.sohu.com/a/683692175_121123898"
+    },
+    {
       "sourceId": "sohu-terrace-tea-2017",
       "publisher": "Sohu",
       "publisherRoleLabel": "Tea writer",
@@ -22143,6 +22400,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2017-07-19",
       "url": "https://www.sohu.com/a/158445345_259312"
+    },
+    {
+      "sourceId": "sohu-wenshan-tea-customs-2020",
+      "publisher": "Sohu",
+      "publisherRoleLabel": "Tea writer",
+      "title": "Tea customs of Wenshan",
+      "author": "",
+      "publishedDate": "2020-10-08",
+      "url": "https://www.sohu.com/a/423267250_680727"
     },
     {
       "sourceId": "sohu-wuliang-2016",
@@ -22377,6 +22643,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "",
       "url": "https://www.teajia.com/shop/product/9b5b05f1-a6d6-4651-9126-0fe42c5c5e86"
+    },
+    {
+      "sourceId": "thepaper-red-eight-zhong-2021",
+      "publisher": "The Paper",
+      "publisherRoleLabel": "Company history",
+      "title": "The story behind the red eight zhong mark",
+      "author": "",
+      "publishedDate": "2021-06-04",
+      "url": "https://m.thepaper.cn/newsDetail_forward_12989307"
     },
     {
       "sourceId": "thepaper-tea-mountains-2022",

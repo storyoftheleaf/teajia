@@ -526,7 +526,9 @@ export const PART: readonly DraftReferencePage[] = [
     "leaf": "sheng",
     "sourceIds": [
       "lincang-resequencing-frontiers-2022",
-      "mengku-daye-zhwiki"
+      "mengku-daye-zhwiki",
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
     ],
     "sections": [
       {
@@ -548,6 +550,14 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The Bingdao gardens",
         "sourceIds": [
           "mengku-daye-zhwiki"
+        ]
+      },
+      {
+        "key": "carrying-pole-story",
+        "label": "Seeds inside a carrying pole",
+        "sourceIds": [
+          "sina-bingdao-origins",
+          "sohu-tea-notes-bingdao-2023"
         ]
       },
       {
@@ -942,44 +952,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Jasmine without the flower",
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "moc-chau-son-la",
-    "slug": "moc-chau-son-la",
-    "kind": "tea_area",
-    "label": "Moc Chau",
-    "visibility": "public",
-    "nativeName": "木州",
-    "parentId": "northern-vietnam-highlands",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-moc-chau",
-      "wikipedia-son-la"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Moc Chau is",
-        "sourceIds": [
-          "wikipedia-moc-chau",
-          "wikipedia-son-la"
-        ]
-      },
-      {
-        "key": "plateau",
-        "label": "A cool plateau between two rivers",
-        "sourceIds": [
-          "wikipedia-moc-chau"
-        ]
-      },
-      {
-        "key": "tea-and-people",
-        "label": "Green hills and their people",
-        "sourceIds": [
-          "wikipedia-moc-chau"
         ]
       }
     ]

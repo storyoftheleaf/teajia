@@ -5,6 +5,104 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "qing-xin-da-mao",
+    "slug": "qing-xin-da-mao",
+    "kind": "cultivar",
+    "label": "Qing Xin Da Mao",
+    "visibility": "public",
+    "nativeName": "青心大冇",
+    "growsIn": "hsinchu",
+    "leaf": "oolong-tippy",
+    "sourceIds": [
+      "cho-2007",
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026",
+      "wikipedia-qing-xin"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Qing Xin Da Mao is",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "origin-history",
+        "label": "An old strain of the north",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "wikipedia-qing-xin"
+        ]
+      },
+      {
+        "key": "made-into",
+        "label": "Oriental Beauty and more",
+        "sourceIds": [
+          "hu-tea-germplasm-2014",
+          "hung-taiwan-native-teas-2026"
+        ]
+      },
+      {
+        "key": "relatives",
+        "label": "Not a form of Qing Xin",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "leafhopper-why",
+        "label": "What the making adds to a bitten leaf",
+        "sourceIds": [
+          "cho-2007"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "qing-xin-gan-zhi",
+    "slug": "qing-xin-gan-zhi",
+    "kind": "cultivar",
+    "label": "Qing Xin Gan Zi",
+    "visibility": "public",
+    "nativeName": "青心柑仔",
+    "growsIn": "taiwan",
+    "leaf": "green",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026",
+      "wikipedia-zh-sanxia"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The green tea bush of Sanxia",
+        "sourceIds": [
+          "hu-tea-germplasm-2014"
+        ]
+      },
+      {
+        "key": "sanxia-history",
+        "label": "How Sanxia turned it green",
+        "sourceIds": [
+          "wikipedia-zh-sanxia"
+        ]
+      },
+      {
+        "key": "amino-why",
+        "label": "Full of the savoury acids",
+        "sourceIds": [
+          "hung-taiwan-native-teas-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "qing-zhuan",
     "slug": "qing-zhuan",
     "kind": "tea_type",
@@ -852,113 +950,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2017-11-p49"
         ]
-      }
-    ]
-  },
-  {
-    "id": "sheng",
-    "slug": "sheng",
-    "kind": "tea_type",
-    "label": "Sheng Pu’er",
-    "visibility": "public",
-    "nativeName": "生普洱",
-    "parentId": "puer",
-    "sourceIds": [
-      "global-tea-hut-2017-05-p17",
-      "global-tea-hut-2021-07-p27",
-      "marshaln-young-puer-2013",
-      "teaguardian-raw-cooked-puer"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "What sheng means",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "processing",
-        "label": "From maocha to finished tea",
-        "sourceIds": [
-          "teaguardian-raw-cooked-puer"
-        ]
-      },
-      {
-        "key": "aging",
-        "label": "Change through storage",
-        "sourceIds": [
-          "marshaln-young-puer-2013"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "How raw pu’er is made",
-        "sourceIds": []
-      },
-      {
-        "key": "pressing",
-        "label": "Pressing",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade grew",
-        "sourceIds": []
-      },
-      {
-        "key": "history-modern",
-        "label": "Collectors and mountains",
-        "sourceIds": []
-      },
-      {
-        "key": "storage",
-        "label": "Storage",
-        "sourceIds": []
-      },
-      {
-        "key": "age-young",
-        "label": "Young raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Raw pu’er with age",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing-tcm",
-        "label": "Cold when young, warm when old",
-        "sourceIds": [
-          "global-tea-hut-2017-05-p17"
-        ]
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing raw pu’er",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing-pressed",
-        "label": "Breaking a pressed cake",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions-mind",
-        "label": "Three mouths",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged raw pu’er",
-        "sourceIds": []
       }
     ]
   }

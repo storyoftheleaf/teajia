@@ -5,6 +5,32 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hengfengyuan",
+    "slug": "hengfengyuan",
+    "kind": "reference_topic",
+    "label": "Hengfengyuan",
+    "visibility": "draft",
+    "nativeName": "恒丰源",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "who",
+        "label": "Who Hengfengyuan is",
+        "sourceIds": []
+      },
+      {
+        "key": "ripe-brand",
+        "label": "A name for ripe tea",
+        "sourceIds": []
+      },
+      {
+        "key": "golden-bull",
+        "label": "Golden Bull is a separate mark",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "high-mountain",
     "slug": "high-mountain",
     "kind": "leaf_grade",
@@ -568,7 +594,9 @@ export const PART: readonly DraftReferencePage[] = [
     "sourceIds": [
       "global-tea-hut-2015-05-p21",
       "global-tea-hut-2019-04-p4",
-      "li-2016"
+      "li-2016",
+      "sina-huang-pian-2017",
+      "sohu-huang-pian-2018"
     ],
     "sections": [
       {
@@ -584,6 +612,14 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2015-05-p21",
           "global-tea-hut-2019-04-p4"
+        ]
+      },
+      {
+        "key": "shennong-story",
+        "label": "What fell into Shennong's pot",
+        "sourceIds": [
+          "sina-huang-pian-2017",
+          "sohu-huang-pian-2018"
         ]
       },
       {
@@ -937,46 +973,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Two teas domesticated apart",
         "sourceIds": [
           "three-domestications-plos-2016"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "inzatsu-131",
-    "slug": "inzatsu-131",
-    "kind": "cultivar",
-    "label": "Inzatsu 131",
-    "visibility": "public",
-    "nativeName": "印雑131",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024",
-      "tea-ssr-map-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Inzatsu 131 is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "seimei-genome-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "The grape note",
-        "sourceIds": [
-          "japan-volatiles-2026"
-        ]
-      },
-      {
-        "key": "mapping",
-        "label": "A parent of the first tea gene map",
-        "sourceIds": [
-          "tea-ssr-map-2014"
         ]
       }
     ]

@@ -213,6 +213,7 @@ export const PART: readonly DraftReferencePage[] = [
       "global-tea-hut-2017-11-p19",
       "global-tea-hut-2017-11-p23",
       "global-tea-hut-2018-12-p43",
+      "thepaper-red-eight-zhong-2021",
       "wikipedia-zh-chinatea-2026"
     ],
     "sections": [
@@ -231,6 +232,13 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2014-09-p29",
           "wikipedia-zh-chinatea-2026"
+        ]
+      },
+      {
+        "key": "logo-contest-story",
+        "label": "A prize for the best drawing",
+        "sourceIds": [
+          "thepaper-red-eight-zhong-2021"
         ]
       },
       {

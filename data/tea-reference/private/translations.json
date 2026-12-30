@@ -48691,6 +48691,888 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "sina-deng-shihai-interview",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Pu’er magazine, on Sina Blog",
+        "publisher_role_label": "Interview",
+        "title": "Deng Shihai, between science and art",
+        "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html",
+        "published_date": "2015-07-06"
+      },
+      "original_title": "“普洱茶第一人”邓时海访谈：在科学和艺术之间",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-3624B18AC4617B489851E82B",
+          "locator": {
+            "heading": "Camphor",
+            "section": "Camphor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3624b18ac4617b489851e82b288f5aad1260925efae9b063d75bfc49c465b14d",
+          "uses": [
+            {
+              "page_id": "camphor-aroma",
+              "section_key": "teacher-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EADA9216D2540FEFB848AC12",
+          "locator": {
+            "heading": "Camphor",
+            "section": "Camphor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "eada9216d2540fefb848ac12b4819c001a5e718d60cd2215c8520b6c0e5fc7c7",
+          "uses": [
+            {
+              "page_id": "camphor-aroma",
+              "section_key": "teacher-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-108760E2765F31DFC14A170B",
+          "locator": {
+            "heading": "Camphor",
+            "section": "Camphor",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "108760e2765f31dfc14a170b3df27915e52b8581069739fec2c8422de49d28fa",
+          "uses": [
+            {
+              "page_id": "camphor-aroma",
+              "section_key": "teacher-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0353E013F20527231BF4C373",
+          "locator": {
+            "heading": "His own words",
+            "section": "His own words",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0353e013f20527231bf4c37306124959d11dab57199722d82beabed419f0bdf7",
+          "uses": [
+            {
+              "page_id": "camphor-aroma",
+              "section_key": "teacher-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "chinanews-fu-brick-2014",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "China News Service",
+        "publisher_role_label": "News report",
+        "title": "Fu brick, the first dark tea of the Silk Road",
+        "url": "https://www.chinanews.com.cn/cul/2014/11-28/6824443.shtml",
+        "published_date": "2014-11-28"
+      },
+      "original_title": "茯砖茶为古丝绸之路最早黑茶产品 被誉\"生命之茶\"",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1F567A3CFFCD6F6112097425",
+          "locator": {
+            "heading": "The baskets in the river",
+            "section": "The baskets in the river",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1f567a3cffcd6f61120974251c6b3a554bc346b2c7975cfd0234c468b25bd3cb",
+          "uses": [
+            {
+              "page_id": "golden-flower",
+              "section_key": "three-cannots-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "netease-fu-brick-2025",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "NetEase",
+        "publisher_role_label": "Tea writer",
+        "title": "Fu brick, Jingyang or Anhua?",
+        "url": "https://www.163.com/dy/article/K4K8ROQ10514CN0M.html",
+        "published_date": "2025-07-16"
+      },
+      "original_title": "深扒茯砖茶的前世今生，泾阳vs安化谁才是本源？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-65EF225E8002500FC5DDE893",
+          "locator": {
+            "heading": "Three cannots",
+            "section": "Three cannots",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "65ef225e8002500fc5dde89327455465f1c5d09f995f697624294461e88a0d1c",
+          "uses": [
+            {
+              "page_id": "golden-flower",
+              "section_key": "three-cannots-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-BFF6E347CB7CCFEAD6AD082D",
+          "locator": {
+            "heading": "1953",
+            "section": "1953",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bff6e347cb7ccfead6ad082dbca2db27dcd6648b34c28b2689eccb845d653bde",
+          "uses": [
+            {
+              "page_id": "golden-flower",
+              "section_key": "three-cannots-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-443B8F87B4EA81EC8219DE84",
+          "locator": {
+            "heading": "1958",
+            "section": "1958",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "443b8f87b4ea81ec8219de848b484355ec4da20194b8963fa50d16b67a3f79d0",
+          "uses": [
+            {
+              "page_id": "golden-flower",
+              "section_key": "three-cannots-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "thepaper-red-eight-zhong-2021",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "The Paper",
+        "publisher_role_label": "Company history",
+        "title": "The story behind the red eight zhong mark",
+        "url": "https://m.thepaper.cn/newsDetail_forward_12989307",
+        "published_date": "2021-06-04"
+      },
+      "original_title": "信物百年 | 商标背后的红色血脉，传承至今守护国人餐桌",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-BBD318E213A48E9E1E580432",
+          "locator": {
+            "heading": "The notice",
+            "section": "The notice",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "bbd318e213a48e9e1e5804323c5450868f38f7d34f2f59af686db859df7cc38a",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "logo-contest-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0BF6540BD5D4EA510504EF89",
+          "locator": {
+            "heading": "The rules",
+            "section": "The rules",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0bf6540bd5d4ea510504ef89ac95c2553d87dee5bbbfba1c14a247bc9bd3aa85",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "logo-contest-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D7B7D3CB21D6A961B44352E9",
+          "locator": {
+            "heading": "The winner",
+            "section": "The winner",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d7b7d3cb21d6a961b44352e91210085f7ccf91fc756cbb94a7385361c4e3e1be",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "logo-contest-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AE0DF858CA9A1FFA4A42D8EB",
+          "locator": {
+            "heading": "The winner",
+            "section": "The winner",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ae0df858ca9a1ffa4a42d8ebf541ee8eb438711f05d1b5ae606c6f39d660aadf",
+          "uses": [
+            {
+              "page_id": "china-national-tea-corporation",
+              "section_key": "logo-contest-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-ganpu-luo-tianchi-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Ganpu tea and Luo Tianchi",
+        "url": "https://m.sohu.com/a/233842569_223686/",
+        "published_date": "2018-06-02"
+      },
+      "original_title": "想了解柑普茶，看这篇就够了",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-B510BC3670DE4CD5F9C39C29",
+          "locator": {
+            "heading": "The wrong water",
+            "section": "The wrong water",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "b510bc3670de4cd5f9c39c2968d5cdf7570f9b1da8a61caedb2b19cf48b6b2fc",
+          "uses": [
+            {
+              "page_id": "xiao-qing-gan",
+              "section_key": "cold-in-autumn-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9B192FA05DFDE399ABC1B67C",
+          "locator": {
+            "heading": "The fruit",
+            "section": "The fruit",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9b192fa05dfde399abc1b67c6c54be461a0c32a01b1cd2ced3501b5a6040da89",
+          "uses": [
+            {
+              "page_id": "xiao-qing-gan",
+              "section_key": "cold-in-autumn-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-ganpu-doubts-2022",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina News",
+        "publisher_role_label": "Tea writer",
+        "title": "Ganpu, small green mandarin and Xinhui peel",
+        "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html",
+        "published_date": "2022-02-14"
+      },
+      "original_title": "说说“柑普、小青柑、新会陈皮”三者的关系！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-1B65407200510AA6FE8598B1",
+          "locator": {
+            "heading": "The records",
+            "section": "The records",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1b65407200510aa6fe8598b15f3bda62ea0d838c44d5bc9808d80453b55b34b7",
+          "uses": [
+            {
+              "page_id": "xiao-qing-gan",
+              "section_key": "cold-in-autumn-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-small-yellow-mark-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea collector",
+        "title": "The Small Yellow Mark of the 1970s",
+        "url": "https://blog.sina.com.cn/s/blog_6748e7fe0101dmym.html",
+        "published_date": "2013-05-29"
+      },
+      "original_title": "1970年代七子小黄印",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-D4497768E246CC05A683E4D4",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d4497768e246cc05a683e4d452432e089f34ce2e4c0c58c5c1db0362233adb1c",
+          "uses": [
+            {
+              "page_id": "small-yellow-mark",
+              "section_key": "faded-ink-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DD555D861D8DE1A8FC387572",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "dd555d861d8de1a8fc387572142d2dc7957fc9152ed9c6976bbe6fd8a38c48cc",
+          "uses": [
+            {
+              "page_id": "small-yellow-mark",
+              "section_key": "faded-ink-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C02635B0BB0752B096A9FA60",
+          "locator": {
+            "heading": "The copies",
+            "section": "The copies",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c02635b0bb0752b096a9fa60b303a7fb3697cc2544e84fb5cc65ca9ee6fb9bc9",
+          "uses": [
+            {
+              "page_id": "small-yellow-mark",
+              "section_key": "faded-ink-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-human-puer-2019",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Book extract",
+        "title": "A tea light in taste and scented like lotus",
+        "url": "https://m.sohu.com/a/286925641_99926724/",
+        "published_date": "2019-01-05"
+      },
+      "original_title": "《我的人文普洱》第一辑：此茶味淡香如荷",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-8A64BFBAF30C5EF44643452A",
+          "locator": {
+            "heading": "Maidens’ tea",
+            "section": "Maidens’ tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8a64bfbaf30c5ef44643452ae0db8c80a293d2a579e5c6bab0c98ae4952c5e5f",
+          "uses": [
+            {
+              "page_id": "white-needle-golden-lotus",
+              "section_key": "swapped-name-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-9584CB92DFEE30D6DA2470BF",
+          "locator": {
+            "heading": "The Hong Kong name",
+            "section": "The Hong Kong name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9584cb92dfee30d6da2470bf93431cc0faad2c20d098795a33d6470ac61a4624",
+          "uses": [
+            {
+              "page_id": "white-needle-golden-lotus",
+              "section_key": "swapped-name-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-golden-needle-2013",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea writer",
+        "title": "Where Golden Needle White Lotus came from",
+        "url": "https://blog.sina.com.cn/s/blog_49d2ecbc0101i0ul.html",
+        "published_date": "2013-12-27"
+      },
+      "original_title": "大益高端熟茶金针白莲的渊源",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-4DB0B54BF53FFCB32506FB5C",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4db0b54bf53ffcb32506fb5c1bdfe1083de7478eaf2bd54ddacbe65e4546da40",
+          "uses": [
+            {
+              "page_id": "white-needle-golden-lotus",
+              "section_key": "swapped-name-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C4D5D3FC6327DF5B67C72771",
+          "locator": {
+            "heading": "The leaf",
+            "section": "The leaf",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c4d5d3fc6327df5b67c727714de3115840426fc29bd030c9f6efbd5a625bf94b",
+          "uses": [
+            {
+              "page_id": "white-needle-golden-lotus",
+              "section_key": "swapped-name-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-C9CA0108BD67D5A57C398616",
+          "locator": {
+            "heading": "2005",
+            "section": "2005",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c9ca0108bd67d5a57c3986169dd7704fa7a07b61be1c840bc2c81523fb56ed5b",
+          "uses": [
+            {
+              "page_id": "white-needle-golden-lotus",
+              "section_key": "swapped-name-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-girls-tea-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "People’s Daily Online, on Sina News",
+        "publisher_role_label": "News report",
+        "title": "The girls’ tea of Guangnan",
+        "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html",
+        "published_date": "2020-05-18"
+      },
+      "original_title": "广南“姑娘茶” 舌尖上的“琼浆玉液”",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-64A6560286BB8C2A11B12120",
+          "locator": {
+            "heading": "Liang Luming",
+            "section": "Liang Luming",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "64a6560286bb8c2a11b121207319443cc516d43f9d96ecc14500a704b9147dab",
+          "uses": [
+            {
+              "page_id": "bamboo-tube",
+              "section_key": "girls-tea-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6956E0CB04A309ABD67C4466",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6956e0cb04a309abd67c4466ec40f184a69487d12c72411ef559985815a861b9",
+          "uses": [
+            {
+              "page_id": "bamboo-tube",
+              "section_key": "girls-tea-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-wenshan-tea-customs-2020",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Tea customs of Wenshan",
+        "url": "https://www.sohu.com/a/423267250_680727",
+        "published_date": "2020-10-08"
+      },
+      "original_title": "文山茶文化，迷人的民族风情",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5DA8D25FBCF77EB0236E1BC1",
+          "locator": {
+            "heading": "The bride’s tea",
+            "section": "The bride’s tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5da8d25fbcf77eb0236e1bc19eae9ad58910ae380f0cb14457f728cfb66604c2",
+          "uses": [
+            {
+              "page_id": "bamboo-tube",
+              "section_key": "girls-tea-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-bamboo-tea-2016",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "What real bamboo tube tea is",
+        "url": "https://www.sohu.com/a/116795142_388929",
+        "published_date": "2016-10-21"
+      },
+      "original_title": "这样的竹筒茶才是正宗的，别再被人骗啦！",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C056D5DF34FE7BDC5D10E8A2",
+          "locator": {
+            "heading": "The Lahu",
+            "section": "The Lahu",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c056d5df34fe7bdc5d10e8a2aa0f0862335811b26bfec9f4b1f37f85fddfe3df",
+          "uses": [
+            {
+              "page_id": "bamboo-tube",
+              "section_key": "girls-tea-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-kunming-iron-cake-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "The Kunming iron cake",
+        "url": "https://m.sohu.com/a/797437355_563023/",
+        "published_date": "2024-07-31"
+      },
+      "original_title": "蓝印昆明铁饼：印级茶与七子饼过渡产品",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-33A7DBBABD22A5E085F36A4A",
+          "locator": {
+            "heading": "After 1995",
+            "section": "After 1995",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "33a7dbbabd22a5e085f36a4a302760c19ded358f57340db16e3ea20638e3adec",
+          "uses": [
+            {
+              "page_id": "tie-bing",
+              "section_key": "closed-factory-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-5943EECAFD9F0F41B5975AB4",
+          "locator": {
+            "heading": "The 1960s",
+            "section": "The 1960s",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5943eecafd9f0f41b5975ab40ee20a4bc7a8a3836ba569ae73200b16ee7f036a",
+          "uses": [
+            {
+              "page_id": "tie-bing",
+              "section_key": "closed-factory-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-tea-notes-bingdao-2023",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Notes on tea, Bingdao",
+        "url": "https://www.sohu.com/a/683692175_121123898",
+        "published_date": "2023-06-09"
+      },
+      "original_title": "茶叶小知识",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-20A08FB8371FC6B036343C59",
+          "locator": {
+            "heading": "Li San",
+            "section": "Li San",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "20a08fb8371fc6b036343c59ac2037ba5bf4b7d134e39cb150f09b4454950f00",
+          "uses": [
+            {
+              "page_id": "mengku-da-ye-zhong",
+              "section_key": "carrying-pole-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-51B852E6B5E9C6B5E5AD1BCE",
+          "locator": {
+            "heading": "The second journey",
+            "section": "The second journey",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "51b852e6b5e9c6b5e5ad1bceea0bbe07c557839061e6d15f07e910acef527231",
+          "uses": [
+            {
+              "page_id": "mengku-da-ye-zhong",
+              "section_key": "carrying-pole-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-bingdao-origins",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea writer",
+        "title": "Where Bingdao tea came from",
+        "url": "https://blog.sina.com.cn/s/blog_a2b9a1ac010177uz.html",
+        "published_date": "2013-04-05"
+      },
+      "original_title": "一起走进冰岛普洱茶",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-55156006D671C9BCB8C776E2",
+          "locator": {
+            "heading": "1761",
+            "section": "1761",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "55156006d671c9bcb8c776e227eb8a342c9dfe7277339ebeb94c811e6a721c69",
+          "uses": [
+            {
+              "page_id": "mengku-da-ye-zhong",
+              "section_key": "carrying-pole-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-gu-hua-cha-2015",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina Blog",
+        "publisher_role_label": "Tea writer",
+        "title": "What grain flower tea is",
+        "url": "https://blog.sina.com.cn/s/blog_142b3c34a0102w2kr.html",
+        "published_date": "2015-10-18"
+      },
+      "original_title": "普洱中有一种茶叫“谷花茶”你知道是什么茶吗？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-5D4DF4AABD24CF647C2940C3",
+          "locator": {
+            "heading": "The name",
+            "section": "The name",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "5d4df4aabd24cf647c2940c3e3d2fd67f5ac6d953d61ed25670456514ad81bfd",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "dry-rice-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EF76C69808F7D491D6DFB521",
+          "locator": {
+            "heading": "1958",
+            "section": "1958",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ef76c69808f7d491d6dfb5213d06b719d7e9d3f2f72212111ffeaada6ef53b44",
+          "uses": [
+            {
+              "page_id": "gu-hua-cha",
+              "section_key": "dry-rice-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sina-huang-pian-2017",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sina News",
+        "publisher_role_label": "Tea writer",
+        "title": "Plain on the outside, gentle inside: yellow leaf",
+        "url": "https://k.sina.cn/article_6405521695_17dcc811f001002lny.html",
+        "published_date": "2017-12-21"
+      },
+      "original_title": "黄金叶 · 我很丑，但是我很温柔，黄片的秘密……",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-F8A829B724AE50DA70260077",
+          "locator": {
+            "heading": "The farmers’ tea",
+            "section": "The farmers’ tea",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f8a829b724ae50da70260077450e1050d07584fb18891ad433b2e97b4a9c0820",
+          "uses": [
+            {
+              "page_id": "huang-pian",
+              "section_key": "shennong-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "sohu-huang-pian-2018",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Sohu",
+        "publisher_role_label": "Tea writer",
+        "title": "Yellow leaf from old trees",
+        "url": "https://www.sohu.com/a/775856882_121894856",
+        "published_date": "2018-12-28"
+      },
+      "original_title": "普洱茶黄片老树黄片的历史与品质",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-2C444F9BA9728AE78C69538E",
+          "locator": {
+            "heading": "Shennong",
+            "section": "Shennong",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "2c444f9ba9728ae78c69538eda516e73395f9529a3b66e89474c1a5c8dd7a0d7",
+          "uses": [
+            {
+              "page_id": "huang-pian",
+              "section_key": "shennong-story"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -57359,6 +58241,618 @@
       },
       "original": "“红八中”茶叶共出口创汇1.4亿美元",
       "english": "Tea under the red eight zhong mark had earned 140 million US dollars abroad.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-3624B18AC4617B489851E82B",
+      "source_id": "sina-deng-shihai-interview",
+      "locator": {
+        "heading": "Camphor",
+        "section": "Camphor",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当初提到普洱茶有樟香，很多专家学者都强烈反对，质疑普洱茶是否具有樟香。",
+      "english": "When I first said that pu’er has a camphor scent, many experts and scholars objected strongly and doubted that it did.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-EADA9216D2540FEFB848AC12",
+      "source_id": "sina-deng-shihai-interview",
+      "locator": {
+        "heading": "Camphor",
+        "section": "Camphor",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当年虽然我没有科学研究证明，但凭自己的感觉、直觉樟香是存在的。",
+      "english": "I had no scientific proof then, but by my own sense and instinct the camphor scent was there.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-108760E2765F31DFC14A170B",
+      "source_id": "sina-deng-shihai-interview",
+      "locator": {
+        "heading": "Camphor",
+        "section": "Camphor",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "新的普洱茶有很多很多种香气，但这些香气到最后都会消失，唯独留下樟香这一种香气。",
+      "english": "New pu’er has a great many scents, but in the end they all disappear and only the camphor scent is left.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-0353E013F20527231BF4C373",
+      "source_id": "sina-deng-shihai-interview",
+      "locator": {
+        "heading": "His own words",
+        "section": "His own words",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "我活了66年喝了67年普洱茶。",
+      "english": "I have lived 66 years and drunk pu’er for 67.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1F567A3CFFCD6F6112097425",
+      "source_id": "chinanews-fu-brick-2014",
+      "locator": {
+        "heading": "The baskets in the river",
+        "section": "The baskets in the river",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "几篓茶叶掉进泾河里，商家急忙捞起，带回县城作坊，晾晒后打包入库",
+      "english": "A few baskets of tea fell in the Jing river. The merchants hurried to fish them out, took them back to the workshop in town, dried them and packed them away.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-65EF225E8002500FC5DDE893",
+      "source_id": "netease-fu-brick-2025",
+      "locator": {
+        "heading": "Three cannots",
+        "section": "Three cannots",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "西北茶商甚至扬言安化有“三不能制”",
+      "english": "The tea merchants of the northwest even declared that there were three reasons Anhua could not make it.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-BFF6E347CB7CCFEAD6AD082D",
+      "source_id": "netease-fu-brick-2025",
+      "locator": {
+        "heading": "1953",
+        "section": "1953",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在茶工、技术人员及生物学教授的无数次研究试验下，湖南第一片品质合格的茯砖茶于1953年3月试制成功",
+      "english": "After countless trials by tea workers, technicians and a biology professor, Hunan’s first Fu brick of proper quality was made in March 1953.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-443B8F87B4EA81EC8219DE84",
+      "source_id": "netease-fu-brick-2025",
+      "locator": {
+        "heading": "1958",
+        "section": "1958",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "下令将茯砖茶加工任务全部移交给湖南承担",
+      "english": "It was ordered that all the making of Fu brick be handed to Hunan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-BBD318E213A48E9E1E580432",
+      "source_id": "thepaper-red-eight-zhong-2021",
+      "locator": {
+        "heading": "The notice",
+        "section": "The notice",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1951年3月25-27日，《人民日报》头版连续三天出现了同一条有偿商标征集广告，第一名的酬金达100万元人民币，相当于当时一般干部的三个月工资。",
+      "english": "On 25 to 27 March 1951 the same notice asking for trademark designs ran for three days on the front page of the People’s Daily. First prize was one million yuan, about three months’ wages for an ordinary official then.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-0BF6540BD5D4EA510504EF89",
+      "source_id": "thepaper-red-eight-zhong-2021",
+      "locator": {
+        "heading": "The rules",
+        "section": "The rules",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "一是简单明了、醒目，且便于缩小；二是能表示茶叶特征或机制品质优良意义；三是最多使用二套色。",
+      "english": "First, simple, clear, striking and easy to reduce. Second, able to show what tea is or that it is well made. Third, two colours at most.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D7B7D3CB21D6A961B44352E9",
+      "source_id": "thepaper-red-eight-zhong-2021",
+      "locator": {
+        "heading": "The winner",
+        "section": "The winner",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "上百份设计稿便从全国各地寄往北京东四礼士胡同",
+      "english": "Over a hundred designs were posted from all over the country to Lishi Hutong at Dongsi in Beijing.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-AE0DF858CA9A1FFA4A42D8EB",
+      "source_id": "thepaper-red-eight-zhong-2021",
+      "locator": {
+        "heading": "The winner",
+        "section": "The winner",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "由上海曹承熙先生设计的“红八中绿茶”方案脱颖而出",
+      "english": "The design with eight red zhong and a green tea by Cao Chengxi of Shanghai came out on top.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-B510BC3670DE4CD5F9C39C29",
+      "source_id": "sohu-ganpu-luo-tianchi-2018",
+      "locator": {
+        "heading": "The wrong water",
+        "section": "The wrong water",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "罗天池把陈皮水直接倒入茶壶中，待香气飘出后，这才发觉原来倒下的是止咳化痰的陈皮水，而非白开水。",
+      "english": "Luo Tianchi poured the peel water straight into the teapot, and only when the scent rose did he notice that it was the peel water for his cough and not plain hot water.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9B192FA05DFDE399ABC1B67C",
+      "source_id": "sohu-ganpu-luo-tianchi-2018",
+      "locator": {
+        "heading": "The fruit",
+        "section": "The fruit",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用刀子将柑桔底部割一小块，把果肉去掉，用普洱茶将空桔皮填充结实，再盖上刚割下来的柑桔皮",
+      "english": "With a knife he cut a small piece from the fruit, took out the flesh, packed the empty skin with pu’er and put the piece of peel back on.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-1B65407200510AA6FE8598B1",
+      "source_id": "sina-ganpu-doubts-2022",
+      "locator": {
+        "heading": "The records",
+        "section": "The records",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "无论从中药还是历史记载上，都没有小青柑和柑皮的完整记载",
+      "english": "Neither in Chinese medicine nor in the histories is there a full record of small green mandarin and its peel.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-D4497768E246CC05A683E4D4",
+      "source_id": "sina-small-yellow-mark-2013",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "源自外包纸上面的「八中茶商标」绿色茶字，因为经时间历练油墨氧化，渐渐变成了黄色",
+      "english": "It comes from the green character for tea in the mark on the wrapper. With time the ink oxidized and slowly turned yellow.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-DD555D861D8DE1A8FC387572",
+      "source_id": "sina-small-yellow-mark-2013",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "饼模比传统的印级茶为小",
+      "english": "The mould was smaller than that of the traditional mark cakes.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C02635B0BB0752B096A9FA60",
+      "source_id": "sina-small-yellow-mark-2013",
+      "locator": {
+        "heading": "The copies",
+        "section": "The copies",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "干脆把《小黄印》三个中文字，印到外包纸上或外竹壳上",
+      "english": "They simply printed the three characters Small Yellow Mark on the wrapper or the bamboo husk.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-4DB0B54BF53FFCB32506FB5C",
+      "source_id": "sina-golden-needle-2013",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "发现此习惯叫法词不达意，与产品特征不符，故又重新定义，更名为“金针白莲”，并注册为勐海茶厂商标",
+      "english": "They found that the customary name did not say what was meant and did not fit the tea, so they defined it again, renamed it Golden Needle White Lotus and registered it as a mark of the Menghai Tea Factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C4D5D3FC6327DF5B67C72771",
+      "source_id": "sina-golden-needle-2013",
+      "locator": {
+        "heading": "The leaf",
+        "section": "The leaf",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "色泽栗色泛灰白，透荷香之气",
+      "english": "The colour is chestnut with a grey white cast, and it gives off a scent of lotus.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C9CA0108BD67D5A57C398616",
+      "source_id": "sina-golden-needle-2013",
+      "locator": {
+        "heading": "2005",
+        "section": "2005",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "同年10月，大益推出了高档熟茶“金针白莲”",
+      "english": "In October of the same year the fine ripe tea Golden Needle White Lotus was brought out.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-8A64BFBAF30C5EF44643452A",
+      "source_id": "sohu-human-puer-2019",
+      "locator": {
+        "heading": "Maidens’ tea",
+        "section": "Maidens’ tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这种茶只能由未出嫁的少女亲手采摘制作精细，曾作为宫延普洱贡品",
+      "english": "This tea could only be picked by the hands of unmarried girls. It was once a pu’er tribute to the palace.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9584CB92DFEE30D6DA2470BF",
+      "source_id": "sohu-human-puer-2019",
+      "locator": {
+        "heading": "The Hong Kong name",
+        "section": "The Hong Kong name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "香港茶商赠予它美名“白针金莲”",
+      "english": "Hong Kong tea merchants gave it the fine name White Needle Golden Lotus.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-64A6560286BB8C2A11B12120",
+      "source_id": "sina-girls-tea-2020",
+      "locator": {
+        "heading": "Liang Luming",
+        "section": "Liang Luming",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "梁陆明至今保存着33年前恋爱时妻子送的“姑娘茶”，“结婚的时候喝了一点，剩下的留下来，当作纪念。”",
+      "english": "Liang Luming still has the girls’ tea his wife gave him 33 years ago when they were in love. “We drank a little when we married and kept the rest to remember it by.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-6956E0CB04A309ABD67C4466",
+      "source_id": "sina-girls-tea-2020",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "因过去常作为壮家姑娘赠送情郎的信物，所以又名“姑娘茶”",
+      "english": "It is also called girls’ tea because Zhuang girls used to give it to the young man they loved as a token.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5DA8D25FBCF77EB0236E1BC1",
+      "source_id": "sohu-wenshan-tea-customs-2020",
+      "locator": {
+        "heading": "The bride’s tea",
+        "section": "The bride’s tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "每次女方回娘家，都要带些礼物回去，比如竹筒茶",
+      "english": "Each time she went back to her parents’ home she took presents, such as bamboo tube tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-C056D5DF34FE7BDC5D10E8A2",
+      "source_id": "sohu-bamboo-tea-2016",
+      "locator": {
+        "heading": "The Lahu",
+        "section": "The Lahu",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "又加其原料细嫩，被雅称为“姑娘茶”",
+      "english": "Because its leaf is fine and tender it is also given the pretty name of girls’ tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-33A7DBBABD22A5E085F36A4A",
+      "source_id": "sohu-kunming-iron-cake-2024",
+      "locator": {
+        "heading": "After 1995",
+        "section": "After 1995",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "昆明茶厂1995年宣布破产后，一直处于倒而不闭的状态，一些员工在昆明市郊的十里铺租了厂房，以昆明茶厂部门的名义，继续接单生产，一直运作到2004年。",
+      "english": "After the Kunming factory was declared bankrupt in 1995 it had fallen but not closed. Some of the workers rented a building at Shilipu on the edge of Kunming and went on taking orders in the factory’s name until 2004.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5943EECAFD9F0F41B5975AB4",
+      "source_id": "sohu-kunming-iron-cake-2024",
+      "locator": {
+        "heading": "The 1960s",
+        "section": "The 1960s",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "昆明茶厂以茶砖闻名，但其生产铁饼的历史由来已久",
+      "english": "The Kunming factory is known for bricks, but it has made iron cakes for a long time.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-20A08FB8371FC6B036343C59",
+      "source_id": "sohu-tea-notes-bingdao-2023",
+      "locator": {
+        "heading": "Li San",
+        "section": "Li San",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "捡得部分茶籽带回，到大蚌渡口过筏时被关口检查没收",
+      "english": "He picked up some tea seed to take home, and at the Dabang crossing, as he went over by raft, it was found by the guards and taken away.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-51B852E6B5E9C6B5E5AD1BCE",
+      "source_id": "sohu-tea-notes-bingdao-2023",
+      "locator": {
+        "heading": "The second journey",
+        "section": "The second journey",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "回来时用竹筒做扁担，打通竹节，将茶籽装入竹筒中，带回200多粒茶籽，回到冰岛培育试种成功150多株",
+      "english": "Coming back they made carrying poles of bamboo, broke through the joints and put the seed inside. They brought back more than 200 seeds, and at Bingdao over 150 of them grew.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-55156006D671C9BCB8C776E2",
+      "source_id": "sina-bingdao-origins",
+      "locator": {
+        "heading": "1761",
+        "section": "1761",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "双江傣族第十一代土司罕木庄发的女儿嫁给顺宁（今凤庆县）土司，并赠顺宁土司勐库茶籽数百斤",
+      "english": "The daughter of Han Muzhuangfa, eleventh Dai chief of Shuangjiang, married the chief of Shunning, now Fengqing, and several hundred pounds of Mengku tea seed were given with her.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-5D4DF4AABD24CF647C2940C3",
+      "source_id": "sina-gu-hua-cha-2015",
+      "locator": {
+        "heading": "The name",
+        "section": "The name",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "是指云南地区的旱地谷子（旱谷）开花时节发出来的茶",
+      "english": "It means the tea that sprouts in Yunnan when the dry land rice is in flower.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-EF76C69808F7D491D6DFB521",
+      "source_id": "sina-gu-hua-cha-2015",
+      "locator": {
+        "heading": "1958",
+        "section": "1958",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "不分季节而一律按质量（嫩度）分为五级十等",
+      "english": "Whatever the season, all was sorted by quality, meaning tenderness, into five grades and ten ranks.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-F8A829B724AE50DA70260077",
+      "source_id": "sina-huang-pian-2017",
+      "locator": {
+        "heading": "The farmers’ tea",
+        "section": "The farmers’ tea",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用筷子一片一片挑出来的“老黄片”，通常卖不了什么好价钱，茶农们每天都会自己的大茶缸里投入一把老黄片",
+      "english": "Yellow leaf picked out piece by piece with chopsticks does not usually sell for much, and every day the farmers throw a handful into their own big mugs.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-2C444F9BA9728AE78C69538E",
+      "source_id": "sohu-huang-pian-2018",
+      "locator": {
+        "heading": "Shennong",
+        "section": "Shennong",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "叶子又是自动漂到锅里的，那也就不可能是细嫩的芽叶，肯定是老树黄片了",
+      "english": "The leaves had drifted into the pot by themselves, so they could not have been tender buds. They must have been yellow leaf from an old tree.",
       "method": "direct translation",
       "translator": "Teajia research",
       "version": "1",

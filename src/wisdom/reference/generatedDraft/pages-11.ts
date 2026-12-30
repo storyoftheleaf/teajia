@@ -5,6 +5,44 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "moc-chau-son-la",
+    "slug": "moc-chau-son-la",
+    "kind": "tea_area",
+    "label": "Moc Chau",
+    "visibility": "public",
+    "nativeName": "木州",
+    "parentId": "northern-vietnam-highlands",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-moc-chau",
+      "wikipedia-son-la"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Moc Chau is",
+        "sourceIds": [
+          "wikipedia-moc-chau",
+          "wikipedia-son-la"
+        ]
+      },
+      {
+        "key": "plateau",
+        "label": "A cool plateau between two rivers",
+        "sourceIds": [
+          "wikipedia-moc-chau"
+        ]
+      },
+      {
+        "key": "tea-and-people",
+        "label": "Green hills and their people",
+        "sourceIds": [
+          "wikipedia-moc-chau"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mother-tree",
     "slug": "mother-tree",
     "kind": "leaf_grade",
@@ -888,72 +926,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "wikipedia-dongfang-meiren-2026",
           "wikipedia-zh-oriental-beauty-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "osmanthus-scented",
-    "slug": "osmanthus-scented",
-    "kind": "leaf_grade",
-    "label": "Osmanthus scented tea",
-    "visibility": "public",
-    "nativeName": "桂花茶",
-    "classOf": "any",
-    "leaf": "oolong",
-    "sourceIds": [
-      "beta-ionone-2021",
-      "global-tea-hut-2017-04-p21",
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024",
-      "osmanthus-moisture-2026",
-      "wikipedia-zh-huacha"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Flowers lending their scent",
-        "sourceIds": [
-          "osmanthus-longjing-2024",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Scenting, yin zhi",
-        "sourceIds": [
-          "osmanthus-black-2026",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A Ming recipe",
-        "sourceIds": [
-          "global-tea-hut-2017-04-p21",
-          "wikipedia-zh-huacha"
-        ]
-      },
-      {
-        "key": "living-flower-why",
-        "label": "The flower is still working",
-        "sourceIds": [
-          "osmanthus-moisture-2026"
-        ]
-      },
-      {
-        "key": "natural-why",
-        "label": "Osmanthus smell without osmanthus",
-        "sourceIds": [
-          "beta-ionone-2021"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "osmanthus-black-2026",
-          "osmanthus-longjing-2024"
         ]
       }
     ]

@@ -5,6 +5,72 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "osmanthus-scented",
+    "slug": "osmanthus-scented",
+    "kind": "leaf_grade",
+    "label": "Osmanthus scented tea",
+    "visibility": "public",
+    "nativeName": "桂花茶",
+    "classOf": "any",
+    "leaf": "oolong",
+    "sourceIds": [
+      "beta-ionone-2021",
+      "global-tea-hut-2017-04-p21",
+      "osmanthus-black-2026",
+      "osmanthus-longjing-2024",
+      "osmanthus-moisture-2026",
+      "wikipedia-zh-huacha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Flowers lending their scent",
+        "sourceIds": [
+          "osmanthus-longjing-2024",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Scenting, yin zhi",
+        "sourceIds": [
+          "osmanthus-black-2026",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A Ming recipe",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "wikipedia-zh-huacha"
+        ]
+      },
+      {
+        "key": "living-flower-why",
+        "label": "The flower is still working",
+        "sourceIds": [
+          "osmanthus-moisture-2026"
+        ]
+      },
+      {
+        "key": "natural-why",
+        "label": "Osmanthus smell without osmanthus",
+        "sourceIds": [
+          "beta-ionone-2021"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "osmanthus-black-2026",
+          "osmanthus-longjing-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "pasha",
     "slug": "pasha",
     "kind": "tea_area",
@@ -874,104 +940,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin-da-mao",
-    "slug": "qing-xin-da-mao",
-    "kind": "cultivar",
-    "label": "Qing Xin Da Mao",
-    "visibility": "public",
-    "nativeName": "青心大冇",
-    "growsIn": "hsinchu",
-    "leaf": "oolong-tippy",
-    "sourceIds": [
-      "cho-2007",
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-qing-xin"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Qing Xin Da Mao is",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "An old strain of the north",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-qing-xin"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Oriental Beauty and more",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "hung-taiwan-native-teas-2026"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Not a form of Qing Xin",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "leafhopper-why",
-        "label": "What the making adds to a bitten leaf",
-        "sourceIds": [
-          "cho-2007"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qing-xin-gan-zhi",
-    "slug": "qing-xin-gan-zhi",
-    "kind": "cultivar",
-    "label": "Qing Xin Gan Zi",
-    "visibility": "public",
-    "nativeName": "青心柑仔",
-    "growsIn": "taiwan",
-    "leaf": "green",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "hung-taiwan-native-teas-2026",
-      "wikipedia-zh-sanxia"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The green tea bush of Sanxia",
-        "sourceIds": [
-          "hu-tea-germplasm-2014"
-        ]
-      },
-      {
-        "key": "sanxia-history",
-        "label": "How Sanxia turned it green",
-        "sourceIds": [
-          "wikipedia-zh-sanxia"
-        ]
-      },
-      {
-        "key": "amino-why",
-        "label": "Full of the savoury acids",
-        "sourceIds": [
-          "hung-taiwan-native-teas-2026"
-        ]
       }
     ]
   }
