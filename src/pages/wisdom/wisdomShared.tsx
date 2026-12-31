@@ -750,9 +750,9 @@ export const HoldingRow: React.FC<{
           <Link
             to={shop.to}
             data-row-shop
-            className={`${CELL_CLASS} relative tap-target font-serif italic text-tea-gold-lt figures-tab block mt-0.5 min-w-0 transition-colors hover:text-tea-gold lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end lg:text-right`}
+            className={`${CELL_CLASS} relative tap-target font-serif italic text-tea-gold-lt figures-tab mt-0.5 min-w-0 transition-colors hover:text-tea-gold lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end`}
           >
-            {shop.photo && <ThumbImage src={shop.photo} size={24} className="inline-block h-6 w-6 -my-1 mr-2 align-middle object-cover" />}
+            {shop.photo && <ThumbImage src={shop.photo} size={24} className="h-6 w-6 flex-none mr-2 object-cover" />}
             {shop.text}
             <span aria-hidden className="pl-1.5">›</span>
           </Link>

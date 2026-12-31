@@ -115,12 +115,6 @@ export const ReferenceTeas: React.FC<{
 }> = ({ products, emptyLine }) => {
   const availableProducts = products.filter(product => product.status !== 'Sold Out');
   const previouslyOfferedProducts = products.filter(product => product.status === 'Sold Out');
-  /* Arriving from "N teas in the shop" on a list: land on the teas, once they are drawn. */
-  const teasRef = useRef<HTMLDivElement>(null);
-  const hasTeas = availableProducts.length > 0;
-  useEffect(() => {
-    if (hasTeas && window.location.hash === '#teas') teasRef.current?.scrollIntoView({ block: 'start' });
-  }, [hasTeas]);
   if (!products.length && !emptyLine) return null;
   const productRows = (matchingProducts: readonly PublicProduct[]) => (
     <IndexList>
@@ -143,7 +137,7 @@ export const ReferenceTeas: React.FC<{
   return (
     <>
       {(availableProducts.length > 0 || previouslyOfferedProducts.length === 0) && (
-        <div id="teas" ref={teasRef} className={`${SPACE.section} scroll-mt-24`}>
+        <div id="teas" className={`${SPACE.section} scroll-mt-24`}>
           <SectionHead label="Available teas" count={availableProducts.length || undefined} />
           {availableProducts.length > 0 ? (
             productRows(availableProducts)
