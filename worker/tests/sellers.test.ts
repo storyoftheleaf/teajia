@@ -368,6 +368,9 @@ describe('on the shelf', () => {
     expect(await read(db, seller.link)).toMatchObject({ name: 'Leafroom', shop: { name: 'Leafroom' }, person: { name: 'Someone' }, web_address: 'leafroom.teajia.com' });
     expect(await call(db, 'get_seller', { seller: 'leafroom' })).toMatchObject({ name: 'Leafroom' });
     expect(seller.seller).toBe('leafroom');
+    // Their order alerts go to Teajia's own address, whichever way the page was reached.
+    const reached = await (await send(db, seller.link, {}, 'teajia-api.example.workers.dev')).json() as any;
+    expect(reached.alerts.address).toMatch(/^https:\/\/api\.teajia\.com\/api\/webhooks\/shopify\//);
   });
 
   it('lets the owner invite and look after a seller from Manage, and nobody else', async () => {
