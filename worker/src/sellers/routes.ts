@@ -32,6 +32,11 @@ export async function sellerPage(env: SellerEnv, seller: SellerRow, apiOrigin: s
   });
 }
 
+/** A change to a whole shelf can use up what one request may do, so reading it back can be refused though it is kept. The page then reads itself again. */
+const saidBack = async (read: () => Promise<Response>): Promise<Response> => {
+  try { return await read(); } catch (error) { console.error('A kept change could not be read back', error); return answer({ saved: true }); }
+};
+
 export async function changeSellerPage(env: SellerEnv, token: string, request: Request): Promise<Response> {
   const seller = await sellerByLink(env.DB, token);
   if (!seller) return sellerNotFound();
@@ -44,7 +49,7 @@ export async function changeSellerPage(env: SellerEnv, token: string, request: R
     if (error instanceof SellerShopError) return answer({ error: error.message, code: error.code }, 502);
     throw error;
   }
-  return sellerPage(env, (await sellerByLink(env.DB, token))!, new URL(request.url).origin);
+  return saidBack(async () => sellerPage(env, (await sellerByLink(env.DB, token))!, new URL(request.url).origin));
 }
 
 // ── The owner's list, in Manage. The caller has already been shown to be Teajia's owner. ──
@@ -60,7 +65,7 @@ export async function ownerSellers(env: OwnerEnv): Promise<Response> {
   return answer({ sellers: (await listSellers(env.DB)).map(seller => sellerSummary(seller, env.APP_URL)) });
 }
 
-/** A private shop, page and link for someone new, with their teas brought in when their shop's address is given. */
+/** A private shop, page and link for someone new. When their shop's address is given, its teas follow the answer (fillShelf). */
 export async function ownerInvites(env: OwnerEnv, request: Request, stewardAccountId: string): Promise<Response> {
   const body = (await request.json().catch(() => null) ?? {}) as Record<string, unknown>;
   const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';

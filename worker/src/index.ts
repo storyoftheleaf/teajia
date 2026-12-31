@@ -65,7 +65,7 @@ import { readProposalByLink } from './clientProposals';
 import { bringPhotos } from './sellers/photos';
 import { closeSellerMonths } from './sellers/sales';
 import { changeSellerPage, handOver, hearShopAlert, ownerChanges, ownerInvites, ownerSellers, sellerNotFound, sellerPage } from './sellers/routes';
-import { isSellerAccount, keepSellerFile, pageIsOpen, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
+import { fillShelf, isSellerAccount, keepSellerFile, listSellers, pageIsOpen, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -26886,18 +26886,30 @@ const handleGetAlsoFrom: Handler = async (_request, env, params) => {
 const limitSellerLink = (request: Request, env: Env) =>
   enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${request.headers.get('CF-Connecting-IP') || 'unknown'}:seller-link`);
 
-const handleGetSellerPage: Handler = async (request, env, params) => {
+// After the answer: a shop just given comes in whole. Otherwise the first photographs come in while they look; the five-minute tick brings the rest.
+async function bringSeller(env: Env, token: string, gaveShop: boolean): Promise<void> {
+  try {
+    const seller = await sellerByLink(env.DB, token);
+    if (!seller) return;
+    if (gaveShop) await fillShelf(env, seller.account_id, true);
+    else await bringPhotos(env, 15, seller.account_id);
+  } catch (error) { console.error('A seller’s teas or photographs did not come', error); }
+}
+const stillToCome = (seller: { shop_host: string | null; last_synced_at: string | null }) => Boolean(seller.shop_host && !seller.last_synced_at);
+const askAgain = (env: Env, accountId: string) => fillShelf(env, accountId).catch(error => console.error('A seller’s teas did not come', error));
+
+const handleGetSellerPage: Handler = async (request, env, params, ctx) => {
   const seller = await sellerByLink(env.DB, params.token);
+  if (seller && stillToCome(seller)) ctx?.waitUntil(askAgain(env, seller.account_id));
   return seller ? sellerPage(env, seller, new URL(request.url).origin) : sellerNotFound();
 };
 
 const handleChangeSellerPage: Handler = async (request, env, params, ctx) => {
   const limited = await limitSellerLink(request, env);
   if (limited) return limited;
+  const gaveShop = Boolean((await request.clone().json().catch(() => null) as { shop_address?: unknown } | null)?.shop_address);
   const answer = await changeSellerPage(env, params.token, request);
-  // The first photographs come in while they look; the five-minute tick brings the rest.
-  const seller = answer.ok ? await sellerByLink(env.DB, params.token) : null;
-  if (seller) ctx?.waitUntil(bringPhotos(env, 15, seller.account_id).catch(error => console.error('A seller’s photographs did not come', error)));
+  if (answer.ok) ctx?.waitUntil(bringSeller(env, params.token, gaveShop));
   return answer;
 };
 
@@ -26923,12 +26935,21 @@ const handleUploadSellerFile: Handler = async (request, env, params) => {
   return sellerPage(env, (await sellerByLink(env.DB, params.token))!, new URL(request.url).origin);
 };
 
-const handleListSellers: Handler = async (request, env) => await requirePlatformOwner(request, env) ?? ownerSellers(env);
+const handleListSellers: Handler = async (request, env, _params, ctx) => {
+  const refused = await requirePlatformOwner(request, env);
+  if (refused) return refused;
+  const waiting = (await listSellers(env.DB)).find(stillToCome);
+  if (waiting) ctx?.waitUntil(askAgain(env, waiting.account_id));
+  return ownerSellers(env);
+};
 const handleInviteSeller: Handler = async (request, env, _params, ctx) => {
   const refused = await requirePlatformOwner(request, env);
   if (refused) return refused;
   const answer = await ownerInvites(env, request, BALI_ACCOUNT_ID);
-  if (answer.ok) ctx?.waitUntil(bringPhotos(env, 15).catch(error => console.error('A seller’s photographs did not come', error)));
+  if (answer.ok) {
+    const { seller } = await answer.clone().json() as { seller: { link: string; shop: string | null } };
+    if (seller.shop) ctx?.waitUntil(bringSeller(env, seller.link.split('/').pop()!, true));
+  }
   return answer;
 };
 const handleChangeSeller: Handler = async (request, env, params) => await requirePlatformOwner(request, env) ?? ownerChanges(env, params.slug, request);
@@ -37729,7 +37750,8 @@ const requestHandler = {
       // A table whose day or hour changed: guests with no account hear by email on the same tick (tableMoved.ts).
       try { await sendTableMovedMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
       catch (error) { console.error('Table moved email tick failed', error); }
-      try { await bringPhotos(env, 40); }
+      // Each photograph writes four rows, and this tick may write 128 in all.
+      try { await bringPhotos(env, 20); }
       catch (error) { console.error('Bringing in sellers’ photographs failed', error); }
       return;
     }
