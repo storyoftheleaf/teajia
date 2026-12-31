@@ -18,7 +18,7 @@ import { canonicalCurrency } from '../../../src/lib/currency';
 import { inventoryTeaType, TEA_TYPES } from '../../../src/wisdom/vocabulary';
 import { ID_LIST, idList } from '../idList';
 import { nameProductColumns } from '../productDefaults';
-import { buildProductMirrorInserts } from '../productMirror';
+import { productMirrorRows } from '../productMirror';
 import { lookupRateToUsd } from '../productPricing';
 import { encryptSecret, type SealEnv } from '../secretSeal';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from '../sessionHost';
@@ -146,7 +146,18 @@ export async function connectShop(env: SellerEnv, seller: SellerRow, address: un
     env.DB.prepare(`UPDATE sellers SET shop_host = ?, updated_at = datetime('now') WHERE account_id = ?`).bind(host, seller.account_id),
     ...(seller.shop_host ? [] : await nameAfterShop(env.DB, seller, shop.name)),
   ]);
-  await syncSeller(env, seller.account_id, {}, fetcher);
+}
+
+/**
+ * Read a shop whose address has just been given (`now`), or one that has not
+ * come in a minute after it was. This runs once the answer has gone: a request
+ * may add only so much to the shared allowance (allowanceGuard.mjs), and a
+ * whole shelf is past it, so it goes in as the request's own last write.
+ */
+export async function fillShelf(env: SellerEnv, accountId: string, now = false, fetcher: Fetcher = fetch): Promise<void> {
+  if (!now && !await env.DB.prepare(`UPDATE sellers SET updated_at = datetime('now') WHERE account_id = ? AND shop_host IS NOT NULL
+      AND last_synced_at IS NULL AND updated_at < datetime('now', '-1 minute') RETURNING account_id`).bind(accountId).first()) return;
+  await syncSeller(env, accountId, {}, Infinity, fetcher);
 }
 
 /**
@@ -182,25 +193,41 @@ const stockIn = (kind: string, packs: readonly OutsidePack[]) => kind === 'Teawa
 const piecesIn = (kind: string, packs: readonly OutsidePack[]) => kind === 'Teaware' ? packs.filter(pack => pack.available).length : null;
 
 /** On the shelf when the seller picked it, the owner approved it and nothing is missing. The listing row follows, and so does the profile, but only while the store is open. */
-const settleShelf = (db: D1Database, accountId: string): D1PreparedStatement[] => {
-  const mine = `account_id = ? AND id IN (SELECT product_id FROM seller_teas)`;
-  return [
-    db.prepare(`UPDATE products SET shown_in_shop = (SELECT t.picked * t.approved * (COALESCE(t.gap, '') <> 'weight') FROM seller_teas t WHERE t.product_id = products.id)
-      WHERE ${mine}`).bind(accountId),
-    db.prepare(`UPDATE product_listings SET (shown_in_shop, stock_grams) = (SELECT p.shown_in_shop, p.stock_grams FROM products p WHERE p.id = product_listings.legacy_product_id)
-      WHERE account_id = ? AND legacy_product_id IN (SELECT product_id FROM seller_teas)`).bind(accountId),
-    db.prepare(`UPDATE tea_profiles SET network_visible = (SELECT p.shown_in_shop * a.public_enabled FROM products p JOIN accounts a ON a.id = p.account_id WHERE 'prof_' || p.id = tea_profiles.id)
-      WHERE id IN (SELECT 'prof_' || product_id FROM seller_teas WHERE account_id = ?)`).bind(accountId),
-  ];
-};
+const settleShelf = (db: D1Database, accountId: string): D1PreparedStatement[] => [
+  db.prepare(`UPDATE products SET shown_in_shop = t.shown
+    FROM (SELECT product_id, picked * approved * (COALESCE(gap, '') <> 'weight') AS shown FROM seller_teas WHERE account_id = ?1) t
+    WHERE products.id = t.product_id AND products.account_id = ?1 AND products.shown_in_shop IS NOT t.shown`).bind(accountId),
+  db.prepare(`UPDATE product_listings SET shown_in_shop = p.shown_in_shop, stock_grams = p.stock_grams
+    FROM seller_teas t JOIN products p ON p.id = t.product_id
+    WHERE t.account_id = ?1 AND product_listings.legacy_product_id = p.id AND product_listings.account_id = ?1
+      AND (product_listings.shown_in_shop IS NOT p.shown_in_shop OR product_listings.stock_grams IS NOT p.stock_grams)`).bind(accountId),
+  db.prepare(`UPDATE tea_profiles SET network_visible = p.shown_in_shop * a.public_enabled
+    FROM seller_teas t JOIN products p ON p.id = t.product_id JOIN accounts a ON a.id = p.account_id
+    WHERE t.account_id = ?1 AND tea_profiles.id = 'prof_' || p.id AND tea_profiles.network_visible IS NOT p.shown_in_shop * a.public_enabled`).bind(accountId),
+];
 
+/** Many rows in one statement, since the shared allowance counts statements and a shop brings hundreds of rows. */
+const AT_ONCE = 40;
+function addRows(db: D1Database, table: string, rows: Array<Record<string, unknown>>, clash = ''): D1PreparedStatement[] {
+  if (!rows.length) return [];
+  const columns = Object.keys(rows[0]);
+  const sql = `INSERT INTO ${table} (${columns.join(', ')}) SELECT ${columns.map((_, at) => `json_extract(value, '$[${at}]')`).join(', ')} FROM json_each(?) WHERE true ${clash}`;
+  return Array.from({ length: Math.ceil(rows.length / AT_ONCE) }, (_, part) =>
+    db.prepare(sql).bind(JSON.stringify(rows.slice(part * AT_ONCE, (part + 1) * AT_ONCE).map(row => columns.map(column => row[column] ?? null)))));
+}
+
+type Row = Record<string, unknown>;
 interface KnownTea { outside_id: string; product_id: string; type: string; gap: string | null; whole_grams: number | null; packs: string }
 
 const packRow = (pack: OutsidePack) =>
   [pack.outsideId, pack.label, pack.grams, pack.priceAmount, pack.priceCurrency, pack.available ? 1 : 0] as const;
 
-/** Read a seller's shop and bring Teajia's side up to it. `kinds` names teas the shop's own words did not. */
-export async function syncSeller(env: SellerEnv, accountId: string, kinds: Record<string, ShelfKind> = {}, fetcher: Fetcher = fetch): Promise<void> {
+/**
+ * Read a seller's shop and bring Teajia's side up to it. `kinds` names teas the
+ * shop's own words did not. `room` is about how many rows this may write: what
+ * does not fit is still different at the next reading, and goes in then.
+ */
+export async function syncSeller(env: SellerEnv, accountId: string, kinds: Record<string, ShelfKind> = {}, room = Infinity, fetcher: Fetcher = fetch): Promise<void> {
   const { DB: db } = env;
   const seller = await sellerById(db, accountId);
   if (!seller?.shop_host) throw new SellerInputError('no_shop', 'This seller has not given a shop yet.');
@@ -222,12 +249,13 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
 
   const leftOut: Array<{ id: string; name: string }> = [];
   const arrivals: Array<{ tea: OutsideTea; kind: ShelfKind; packs: OutsidePack[] }> = [];
-  const writes: D1PreparedStatement[] = [];
+  const changed: Array<{ id: string; gap: string | null; stock: number | null; pieces: number | null; packs: OutsidePack[] }> = [];
   const here = new Set<string>();
-  const addPacks = (productId: string, packs: OutsidePack[]) => packs.map((pack, position) => db.prepare(
-    `INSERT INTO seller_packs (outside_id, label, grams, price_amount, price_currency, available, account_id, product_id, position)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-  ).bind(...packRow(pack), accountId, productId, position));
+  const fits = (rows: number) => { const fit = room > 0; if (fit) room -= rows; return fit; };
+  const packRows = (productId: string, packs: OutsidePack[]) => packs.map((pack, position) => {
+    const [outside_id, label, grams, price_amount, price_currency, available] = packRow(pack);
+    return { outside_id, label, grams, price_amount, price_currency, available, account_id: accountId, product_id: productId, position };
+  });
 
   for (const tea of read.teas) {
     const before = known.get(tea.outsideId);
@@ -235,61 +263,72 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
       .map(pack => ({ ...pack, label: labelOf(pack.label) || (pack.grams ? `${pack.grams} g` : tea.packs.length === 1 ? 'One piece' : pack.label.trim()) }));
     if (!before) {
       const kind = kinds[tea.outsideId] ?? kindOf(tea);
-      if (kind) arrivals.push({ tea, kind, packs });
+      if (kind) { if (fits(20 + 3 * packs.length)) arrivals.push({ tea, kind, packs }); }
       else leftOut.push({ id: tea.outsideId, name: tea.name });
       continue;
     }
     here.add(tea.outsideId);
     const gap = gapIn(before.type, packs);
-    if (gap === before.gap && before.packs === JSON.stringify(packs.map(packRow))) continue;
-    writes.push(
-      db.prepare(`UPDATE products SET stock_grams = COALESCE(?, 0), quantity_units = ?, updated_at = datetime('now') WHERE id = ? AND account_id = ?`)
-        .bind(stockIn(before.type, packs), piecesIn(before.type, packs), before.product_id, accountId),
-      db.prepare('UPDATE seller_teas SET gap = ? WHERE product_id = ?').bind(gap, before.product_id),
-      db.prepare('DELETE FROM seller_packs WHERE account_id = ? AND product_id = ?').bind(accountId, before.product_id),
-      ...addPacks(before.product_id, packs),
-    );
+    // Read back through JSON, since the database writes $30 as 30.0.
+    if (gap === before.gap && JSON.stringify(JSON.parse(before.packs)) === JSON.stringify(packs.map(packRow))) continue;
+    if (fits(3 + packs.length)) changed.push({ id: before.product_id, gap, stock: stockIn(before.type, packs), pieces: piecesIn(before.type, packs), packs });
   }
 
   const wanted = arrivals.map(({ tea }) => slugOf(nameOf(tea.name).given ?? nameOf(tea.name).product) || 'tea');
+  const theirs = (stem: string) => `${stem}-${seller.slug}`;
   const taken = new Set(arrivals.length ? (await db.prepare(`SELECT slug FROM products WHERE slug IN ${ID_LIST}`)
-    .bind(idList(wanted.flatMap(stem => [stem, ...[...Array(20)].map((_, n) => `${stem}-${seller.slug}${n ? `-${n + 1}` : ''}`)])))
-    .all<{ slug: string }>()).results.map(row => row.slug) : []);
+    .bind(idList(wanted.flatMap(stem => [stem, theirs(stem)]))).all<{ slug: string }>()).results.map(row => row.slug) : []);
+  const rows = { products: [] as Row[], tea_profiles: [] as Row[], product_listings: [] as Row[], seller_teas: [] as Row[], seller_packs: [] as Row[] };
   arrivals.forEach(({ tea, kind, packs }, index) => {
     const productId = crypto.randomUUID();
     const name = nameOf(tea.name);
-    let slug = wanted[index];
-    for (let n = 0; taken.has(slug); n++) slug = `${wanted[index]}-${seller.slug}${n ? `-${n + 1}` : ''}`;
+    const stem = wanted[index];
+    const slug = [stem, theirs(stem)].find(word => !taken.has(word)) ?? `${theirs(stem)}-${productId.slice(0, 8)}`;
     taken.add(slug);
-    const row = nameProductColumns<Record<string, unknown>>({
+    const row = nameProductColumns<Row>({
       id: productId, account_id: accountId, type: inventoryTeaType(kind), form: kind === 'Teaware' ? null : formOf(tea.name), given_name: name.given, product_name: name.product, year: name.year,
       description: setHealthAside(tea.description).words || null, image_url: null, additional_images: '[]', slug,
       // Credited to the person who found it. Their own source is theirs and is never read.
       sourced_by: seller.person_id,
       status: 'Active', is_public: 1, shown_in_shop: 0, stock_grams: stockIn(kind, packs) ?? 0, quantity_units: piecesIn(kind, packs), can_reorder: 1,
     });
-    const columns = Object.keys(row);
-    writes.push(
-      db.prepare(`INSERT INTO products (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`).bind(...Object.values(row)),
-      ...buildProductMirrorInserts(env, productId, accountId, row),
-      db.prepare('INSERT INTO seller_teas (product_id, account_id, outside_id, gap, original_name, original_words, photos_waiting) VALUES (?, ?, ?, ?, ?, ?, ?)')
-        .bind(productId, accountId, tea.outsideId, gapIn(kind, packs), tea.name, tea.description, JSON.stringify(tea.images)),
-      ...addPacks(productId, packs),
-    );
+    rows.products.push(row);
+    if (kind !== 'Teaware') {
+      const { profile, listing } = productMirrorRows(productId, accountId, row);
+      rows.tea_profiles.push({ ...profile, network_visible: 0 });
+      rows.product_listings.push(listing);
+    }
+    rows.seller_teas.push({
+      product_id: productId, account_id: accountId, outside_id: tea.outsideId, gap: gapIn(kind, packs), original_name: tea.name, original_words: tea.description,
+      photos_waiting: JSON.stringify(tea.images),
+    });
+    rows.seller_packs.push(...packRows(productId, packs));
   });
 
   // Only a whole read can say a tea is gone. It leaves the shelf; the page and
   // everyone's notes on it stay.
-  if (read.complete) {
-    for (const [outsideId, tea] of known) {
-      if (here.has(outsideId) || tea.gap === 'gone') continue;
-      writes.push(
-        db.prepare(`UPDATE products SET stock_grams = 0, quantity_units = CASE WHEN type = 'Teaware' THEN 0 END, updated_at = datetime('now') WHERE id = ? AND account_id = ?`).bind(tea.product_id, accountId),
-        db.prepare(`UPDATE seller_teas SET gap = 'gone' WHERE product_id = ?`).bind(tea.product_id),
-        db.prepare('UPDATE seller_packs SET available = 0 WHERE account_id = ? AND product_id = ?').bind(accountId, tea.product_id),
-      );
-    }
-  }
+  const gone = read.complete ? [...known].filter(([outsideId, tea]) => !here.has(outsideId) && tea.gap !== 'gone' && fits(5)).map(([, tea]) => tea.product_id) : [];
+  const renewed = changed.flatMap(({ id, packs }) => packRows(id, packs));
+  const writes = [
+    ...(Object.keys(rows) as Array<keyof typeof rows>).flatMap(table => addRows(db, table, rows[table])),
+    ...(changed.length ? [
+      db.prepare(`UPDATE products SET stock_grams = COALESCE(json_extract(tea.value, '$.stock'), 0), quantity_units = json_extract(tea.value, '$.pieces'), updated_at = datetime('now')
+        FROM json_each(?) tea WHERE products.id = json_extract(tea.value, '$.id') AND products.account_id = ?`).bind(JSON.stringify(changed), accountId),
+      db.prepare(`UPDATE seller_teas SET gap = json_extract(tea.value, '$.gap') FROM json_each(?) tea
+        WHERE seller_teas.product_id = json_extract(tea.value, '$.id') AND seller_teas.gap IS NOT json_extract(tea.value, '$.gap')`).bind(JSON.stringify(changed)),
+      db.prepare(`DELETE FROM seller_packs WHERE account_id = ? AND product_id IN ${ID_LIST} AND outside_id NOT IN ${ID_LIST}`)
+        .bind(accountId, idList(changed.map(tea => tea.id)), idList(renewed.map(pack => pack.outside_id))),
+      ...addRows(db, 'seller_packs', renewed, `ON CONFLICT (account_id, outside_id) DO UPDATE SET label = excluded.label, grams = excluded.grams, price_amount = excluded.price_amount,
+        price_currency = excluded.price_currency, available = excluded.available, product_id = excluded.product_id, position = excluded.position
+        WHERE (label, grams, price_amount, price_currency, available, product_id, position)
+          IS NOT (excluded.label, excluded.grams, excluded.price_amount, excluded.price_currency, excluded.available, excluded.product_id, excluded.position)`),
+    ] : []),
+    ...(gone.length ? [
+      db.prepare(`UPDATE products SET stock_grams = 0, quantity_units = CASE WHEN type = 'Teaware' THEN 0 END, updated_at = datetime('now') WHERE account_id = ? AND id IN ${ID_LIST}`).bind(accountId, idList(gone)),
+      db.prepare(`UPDATE seller_teas SET gap = 'gone' WHERE product_id IN ${ID_LIST}`).bind(idList(gone)),
+      db.prepare(`UPDATE seller_packs SET available = 0 WHERE account_id = ? AND product_id IN ${ID_LIST} AND available = 1`).bind(accountId, idList(gone)),
+    ] : []),
+  ];
   await db.batch([
     ...writes,
     ...(writes.length ? settleShelf(db, accountId) : []),
@@ -300,11 +339,17 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   ]);
 }
 
-/** Every connected shop read again, on the hourly tick, the longest untried first. One shop that is down does not hold up the rest. */
+/**
+ * Every connected shop read again on the hourly tick, the longest untried
+ * first. The tick's jobs share one small allowance, and going over it pauses
+ * all of them, so this takes a few shops and a few changes each hour. A shop
+ * not read yet is never read whole here (fillShelf does that). One shop that
+ * is down does not hold up the rest.
+ */
 export async function syncEverySeller(env: SellerEnv, fetcher: Fetcher = fetch): Promise<void> {
-  const { results } = await env.DB.prepare('SELECT account_id FROM sellers WHERE shop_host IS NOT NULL ORDER BY updated_at LIMIT 20').all<{ account_id: string }>();
+  const { results } = await env.DB.prepare('SELECT account_id FROM sellers WHERE shop_host IS NOT NULL AND last_synced_at IS NOT NULL ORDER BY updated_at LIMIT 3').all<{ account_id: string }>();
   for (const { account_id } of results) {
-    try { await syncSeller(env, account_id, {}, fetcher); }
+    try { await syncSeller(env, account_id, {}, Math.floor(60 / results.length), fetcher); }
     catch (error) { console.error('A seller shop could not be read', { accountId: account_id, code: error instanceof SellerShopError ? error.code : 'failed' }); }
   }
 }
@@ -361,7 +406,7 @@ export async function changeByLink(env: SellerEnv, seller: SellerRow, change: Se
   }
   if (writes.length) await db.batch([...writes, ...settleShelf(db, mine)]);
   // A weight or a kind changes how the shop's own words are read, so it is read again.
-  if (weights.length || kinds.length) await syncSeller(env, mine, Object.fromEntries(kinds) as Record<string, ShelfKind>, fetcher);
+  if (weights.length || kinds.length) await syncSeller(env, mine, Object.fromEntries(kinds) as Record<string, ShelfKind>, Infinity, fetcher);
 }
 
 export async function sellerTeas(db: D1Database, accountId: string) {

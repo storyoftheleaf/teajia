@@ -36,11 +36,14 @@ function useStep() {
 }
 const Trouble = ({ step }: { step: { error: Error | null } }) => step.error && <p role="alert" className="font-body text-ui-14 text-tea-error">{step.error.message}</p>;
 
+/** Their shop is given and its teas are on the way: they come in a moment after, all at once. */
+const comingIn = (page: SellerPageData | null | undefined) => Boolean(page?.shop && !page.shop.last_read && !page.shop.trouble);
+
 export default function SellPage() {
   const { token = '' } = useParams();
   const queryClient = useQueryClient();
   const key = ['seller-page', token];
-  const read = useQuery({ queryKey: key, queryFn: () => readSellerPage(token), retry: false, staleTime: 0 });
+  const read = useQuery({ queryKey: key, queryFn: () => readSellerPage(token), retry: false, staleTime: 0, refetchInterval: ({ state }) => comingIn(state.data) ? 3000 : false });
   const keep = async (answer: Promise<SellerPageData>) => { queryClient.setQueryData(key, await answer); };
   const page = read.data;
   return (
@@ -80,7 +83,7 @@ function Steps(props: StepProps) {
       </Band>
       {stage === 'open' && <Sales page={page} />}
       <Shop {...props} />
-      {page.shop && (
+      {page.shop?.last_read && (
         <>
           <Teas {...props} />
           <Shipping {...props} />
@@ -108,7 +111,8 @@ function Shop({ page, save }: StepProps) {
   const step = useStep();
   if (page.shop) {
     return (
-      <Step title="Your shop" done={`${page.shop.name} is connected at ${page.shop.address}`}>
+      <Step title="Your shop" done={`${page.shop.name || page.name} is connected at ${page.shop.address}`}>
+        {comingIn(page) && <p role="status" className={NOTE}>Your teas are coming in. This page fills by itself in a moment.</p>}
         {page.shop.trouble && <p role="status" className="font-body text-ui-14 text-tea-error">{page.shop.trouble}</p>}
       </Step>
     );

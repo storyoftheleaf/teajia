@@ -96,8 +96,14 @@ const env = (db: SqliteD1) => ({
   DB: new AsyncD1(db), APP_URL: 'https://www.teajia.com', JWT_SECRET: JWT, KEY_ENCRYPTION_SECRET: 'k'.repeat(40), PROVIDER_LIMITER: limiter, INQUIRY_LIMITER: limiter,
   MEDIA_BUCKET: { put: async (key: string, body: unknown) => { files.set(key, body); } },
 }) as any;
-const ctx = { waitUntil() {}, passThroughOnException() {} } as any;
-const send = (db: SqliteD1, path: string, init: RequestInit = {}, host = 'api.teajia.com') => worker.fetch(new Request(`https://${host}${path}`, init), env(db), ctx);
+/** What the worker leaves for after its answer (a shop being read) is done before a test looks. */
+const later: Promise<unknown>[] = [];
+const ctx = { waitUntil(work: Promise<unknown>) { later.push(work); }, passThroughOnException() {} } as any;
+const send = async (db: SqliteD1, path: string, init: RequestInit = {}, host = 'api.teajia.com', more = {}) => {
+  const answer = await worker.fetch(new Request(`https://${host}${path}`, init), { ...env(db), ...more }, ctx);
+  while (later.length) await Promise.allSettled(later.splice(0));
+  return answer;
+};
 const read = async (db: SqliteD1, path: string) => (await send(db, path)).json() as Promise<any>;
 const post = async (db: SqliteD1, path: string, body: unknown, headers: Record<string, string> = {}) => {
   const response = await send(db, path, { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) });
@@ -118,7 +124,11 @@ const confirmed = async (db: SqliteD1, name: string, args: Record<string, unknow
 const INVITE = { name: 'Leafroom', share_percent: 10, shop_address: `https://${HOST}/collections/all` };
 async function invited(db: SqliteD1, args: Record<string, unknown> = INVITE) {
   const made = await confirmed(db, 'invite_seller', args);
-  return { ...made, link: `/api/public/sellers/${made.link.split('/sell/')[1]}` };
+  const link = `/api/public/sellers/${made.link.split('/sell/')[1]}`;
+  // A minute on, the link is opened for the first time and the shop is read.
+  db.sqlite.exec("UPDATE sellers SET updated_at = datetime('now', '-2 minutes') WHERE last_synced_at IS NULL");
+  await read(db, link);
+  return { ...made, link };
 }
 async function opened(db: SqliteD1) {
   const seller = await invited(db);
@@ -158,7 +168,7 @@ describe('joining', () => {
     expect(db.sqlite.prepare('SELECT COUNT(*) AS n FROM sellers').get()).toMatchObject({ n: 0 });
 
     const seller = await invited(db);
-    expect(seller).toMatchObject({ seller: 'leafroom', teas_brought_in: 3 });
+    expect(seller).toMatchObject({ seller: 'leafroom', teas: expect.stringContaining('come in') });
     const page = await read(db, seller.link);
     expect(page).toMatchObject({ stage: 'choosing', shop: { address: HOST, name: 'Leafroom' }, ships_to: ['ID', 'US'], not_teas: [{ name: 'Gift Card' }] });
     const [rain, iron, pot] = ['Lincang', 'Iron', 'Teapot'].map(word => page.teas.find((tea: any) => tea.product_name.includes(word)));
@@ -260,6 +270,67 @@ describe('on the shelf', () => {
     const teas = await inTheirStore(db);
     expect(teas).toHaveLength(1);
     expect(teas[0]).toMatchObject({ description: 'Our own words.', exact_pack_price_usd: 35, packs: [{ available: true }, { available: false }] });
+  });
+
+  it('brings a whole large shop in, and follows it, inside the shared allowance', async () => {
+    const db = await makeDb();
+    seedIdentity(db, { userId: 'house', accountId: 'acc_teajia_bali' });
+    shop.products = Array.from({ length: 130 }, (_, at) => product(100 + at, `Tea ${at} Sheng Puerh Cake`, [1, 2, 3].map(n => size(1000 + at * 3 + n, `${n * 100}g`, String(n * 10)))));
+    // The governor's own numbers for one request (i64os/ops/quota-guard), and what a row costs: eight with its indexes when it is new, two at most when it changes.
+    const settled: Array<{ asked: string; rowsWritten: number }> = [];
+    const written = () => Number((db.sqlite.prepare('SELECT total_changes() AS n').get() as { n: number }).n);
+    const metered = <T,>(work: () => Promise<T>, each = 2) => async () => {
+      const before = written();
+      const result = await work() as any;
+      const one = (r: any, rows: number) => ({ ...r, meta: { ...r?.meta, rows_read: r?.results?.length ?? 0, rows_written: rows * each } });
+      const rows = written() - before;
+      return Array.isArray(result) ? result.map((r, at) => one(r, at ? 0 : rows)) : one(result, rows);
+    };
+    const plain = new AsyncD1(db);
+    const DB = {
+      prepare(sql: string) {
+        const statement = plain.prepare(sql);
+        const meter: any = { sql, inner: statement.inner, bind: (...values: unknown[]) => { statement.bind(...values); return meter; }, first: () => statement.first(), all: metered(() => statement.all()), run: metered(() => statement.run()) };
+        return meter;
+      },
+      batch: (statements: any[]) => metered(() => plain.batch(statements), statements.some(s => /INSERT INTO products/.test(s.sql)) ? 8 : 2)(),
+    };
+    let asking = '';
+    const SHARED_ALLOWANCE = { idFromName: (name: string) => name, get: () => ({ fetch: async (url: string, init: any) => {
+      const body = JSON.parse(init.body);
+      if (url.endsWith('/settle')) { settled.push({ asked: asking, rowsWritten: body.rowsWritten }); return Response.json({ settled: true }); }
+      asking = body.priority;
+      return Response.json({ allowed: true, id: crypto.randomUUID(), rows: 5000, writes: 128, statements: 200, expiresAt: Date.now() + 60_000 });
+    } }) };
+    const guarded = { DB, SHARED_ALLOWANCE, SHARED_ALLOWANCE_REQUIRED: 'true' };
+    const headers = { Authorization: `Bearer ${await signedToken(JWT, { sub: 'owner', email: 'owner@test.dev', name: 'owner' })}`, 'Content-Type': 'application/json' };
+    const made = await send(db, '/api/admin/sellers', { method: 'POST', headers, body: JSON.stringify({ name: 'Ann', shop_address: HOST }) }, undefined, guarded);
+    expect(made.status).toBe(201);
+    const link = `/api/public/sellers/${(await made.json() as any).seller.link.split('/sell/')[1]}`;
+    const page = await (await send(db, link, {}, undefined, guarded)).json() as any;
+    expect(page).toMatchObject({ stage: 'choosing', photos_coming: 130 });
+    expect(page.teas).toHaveLength(130);
+    expect(page.teas[0].packs).toHaveLength(3);
+    // Every tea picked at once is kept, even when it is too much to be read back in the same request.
+    const picked = await send(db, link, { method: 'POST', headers, body: JSON.stringify({ pick: page.teas.map((tea: any) => tea.id) }) }, undefined, guarded);
+    expect(picked.status).toBe(200);
+    expect((await read(db, link)).teas.every((tea: any) => tea.picked)).toBe(true);
+
+    // A sale across the shop comes in a few teas an hour: a scheduled run past its writes would pause every other job here.
+    for (const each of shop.products) for (const pack of each.variants.nodes) pack.price.amount = '7.0';
+    const changed = () => Number((db.sqlite.prepare('SELECT COUNT(*) AS n FROM seller_packs WHERE price_amount = 7').get() as { n: number }).n);
+    settled.length = 0;
+    const tick = async (cron: string) => { await worker.scheduled({ cron, scheduledTime: Date.now() } as any, { ...env(db), ...guarded }, ctx); while (later.length) await Promise.allSettled(later.splice(0)); };
+    await tick('0 * * * *');
+    const first = changed();
+    expect(first).toBeGreaterThan(0);
+    await tick('0 * * * *');
+    expect(changed()).toBeGreaterThan(first);
+    await tick('*/5 * * * *');
+    expect((await read(db, link)).photos_coming).toBe(110);
+    const runs = settled.filter(run => run.asked === 'background');
+    expect(runs).toHaveLength(3);
+    for (const run of runs) expect(run.rowsWritten).toBeLessThanOrEqual(128);
   });
 
   it('keeps what it knows when the shop does not answer, and says so to the seller and the owner', async () => {

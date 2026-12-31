@@ -59,10 +59,13 @@ export async function readSellerPage(token: string): Promise<SellerPageData | nu
 }
 
 /** Bringing a whole shop in reads it page by page, so this one is given longer. */
-export const changeSellerPage = async (token: string, change: SellerPageChange): Promise<SellerPageData> =>
-  handleResponse(await fetchWithTimeout(pageUrl(token), {
+export async function changeSellerPage(token: string, change: SellerPageChange): Promise<SellerPageData> {
+  const answer: SellerPageData | { saved: true } = await handleResponse(await fetchWithTimeout(pageUrl(token), {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(change), timeoutMs: 60_000, reportIncident: false,
   }));
+  // Kept, but too much at once to be read back in the same request.
+  return 'saved' in answer ? (await readSellerPage(token))! : answer;
+}
 
 export async function giveSellerFile(token: string, slot: 'portrait' | 'voice', file: File): Promise<SellerPageData> {
   const body = new FormData();
@@ -74,7 +77,7 @@ export async function giveSellerFile(token: string, slot: 'portrait' | 'voice', 
 /** One seller in the owner's list in Manage. */
 export interface OwnerSeller {
   seller: string; name: string; stage: SellerPageData['stage']; paused: boolean; shop: string | null;
-  share_percent: number | null; share_agreed: number | null; ships_only_to: string[] | null; link: string; trouble: string | null;
+  share_percent: number | null; share_agreed: number | null; ships_only_to: string[] | null; link: string; last_read: string | null; trouble: string | null;
 }
 const SELLERS_URL = `${API_URL}/api/admin/sellers`;
 export const listOwnerSellers = async (): Promise<OwnerSeller[]> => (await authedFetch(SELLERS_URL)).sellers;

@@ -42,7 +42,7 @@ const invite: ToolHandler = async (env, auth, args) => {
       try { await connectShop(env, seller, ticket.address); }
       catch (error) { return { ...made, shop: said(error) }; }
       // They go by their shop's name from here, so the slug may have changed.
-      return { ...made, seller: (await sellerById(env.DB, seller.account_id))!.slug, teas_brought_in: (await sellerTeas(env.DB, seller.account_id)).length };
+      return { ...made, seller: (await sellerById(env.DB, seller.account_id))!.slug, teas: 'They come in, hidden, a moment after the private link or Manage (People, Sellers) is first opened. Then get_seller lists them.' };
     } catch (error) { return said(error); }
   }
   const name = str(args?.name, 120);
@@ -86,7 +86,9 @@ const change: ToolHandler = async (env, auth, args) => {
       await decideSeller(env, seller, ticket.change);
       if (ticket.change.sameAs && !await linkSameTea(env.DB, ticket.change.sameAs.tea, ticket.change.sameAs.other)) return { error: 'tea_not_found', message: 'Both teas are product ids.' };
     } catch (error) { return said(error); }
-    return { committed: true, ...summary(env, (await sellerBySlug(env.DB, ticket.slug))!) };
+    // A whole shelf can use up what one request may do, so reading it back can be refused though it is kept.
+    try { return { committed: true, ...summary(env, (await sellerBySlug(env.DB, ticket.slug))!) }; }
+    catch { return { committed: true, seller: ticket.slug, note: 'Kept. Read it with get_seller.' }; }
   }
   const seller = await sellerBySlug(env.DB, str(args?.seller, 120) ?? '');
   if (!seller) return NOT_FOUND;
@@ -134,7 +136,7 @@ export const sellerTools: ToolModule = {
         properties: {
           name: text('What the seller or their shop is called.'),
           share_percent: { type: 'number', description: 'Teajia\'s share of each tea sold here, as the owner said it. Leave out if they have not agreed one; never suggest a number as theirs.' },
-          shop_address: text('Their shop\'s web address, when the owner has it. Their teas then come in at once, hidden.'),
+          shop_address: text('Their shop\'s web address, when the owner has it. Their teas then come in hidden once the link is first opened.'),
           contributor_id: text('Their page here, when they have one (list_contributors).'),
           confirm: { type: 'string' },
         },
