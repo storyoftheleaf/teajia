@@ -193,17 +193,18 @@ const stockIn = (kind: string, packs: readonly OutsidePack[]) => kind === 'Teawa
 const piecesIn = (kind: string, packs: readonly OutsidePack[]) => kind === 'Teaware' ? packs.filter(pack => pack.available).length : null;
 
 /** On the shelf when the seller picked it, the owner approved it and nothing is missing. The listing row follows, and so does the profile, but only while the store is open. */
+// D1 refuses UPDATE ... FROM on a table this wide, so each looks its value up instead.
+const SHOWN = `(SELECT t.picked * t.approved * (COALESCE(t.gap, '') <> 'weight') FROM seller_teas t WHERE t.product_id = products.id)`;
+const NETWORK = `(SELECT p.shown_in_shop * a.public_enabled FROM products p JOIN accounts a ON a.id = p.account_id WHERE p.id = substr(tea_profiles.id, 6))`;
 const settleShelf = (db: D1Database, accountId: string): D1PreparedStatement[] => [
-  db.prepare(`UPDATE products SET shown_in_shop = t.shown
-    FROM (SELECT product_id, picked * approved * (COALESCE(gap, '') <> 'weight') AS shown FROM seller_teas WHERE account_id = ?1) t
-    WHERE products.id = t.product_id AND products.account_id = ?1 AND products.shown_in_shop IS NOT t.shown`).bind(accountId),
-  db.prepare(`UPDATE product_listings SET shown_in_shop = p.shown_in_shop, stock_grams = p.stock_grams
-    FROM seller_teas t JOIN products p ON p.id = t.product_id
-    WHERE t.account_id = ?1 AND product_listings.legacy_product_id = p.id AND product_listings.account_id = ?1
-      AND (product_listings.shown_in_shop IS NOT p.shown_in_shop OR product_listings.stock_grams IS NOT p.stock_grams)`).bind(accountId),
-  db.prepare(`UPDATE tea_profiles SET network_visible = p.shown_in_shop * a.public_enabled
-    FROM seller_teas t JOIN products p ON p.id = t.product_id JOIN accounts a ON a.id = p.account_id
-    WHERE t.account_id = ?1 AND tea_profiles.id = 'prof_' || p.id AND tea_profiles.network_visible IS NOT p.shown_in_shop * a.public_enabled`).bind(accountId),
+  db.prepare(`UPDATE products SET shown_in_shop = ${SHOWN} WHERE account_id = ?1
+    AND id IN (SELECT product_id FROM seller_teas WHERE account_id = ?1) AND shown_in_shop IS NOT ${SHOWN}`).bind(accountId),
+  db.prepare(`UPDATE product_listings SET (shown_in_shop, stock_grams) = (SELECT p.shown_in_shop, p.stock_grams FROM products p WHERE p.id = product_listings.legacy_product_id)
+    WHERE account_id = ?1 AND legacy_product_id IN (SELECT product_id FROM seller_teas WHERE account_id = ?1)
+      AND (shown_in_shop, stock_grams) IS NOT (SELECT p.shown_in_shop, p.stock_grams FROM products p WHERE p.id = product_listings.legacy_product_id)`).bind(accountId),
+  // A tea's profile is its product id after "prof_" (productMirror.ts).
+  db.prepare(`UPDATE tea_profiles SET network_visible = ${NETWORK}
+    WHERE id IN (SELECT 'prof_' || product_id FROM seller_teas WHERE account_id = ?1) AND network_visible IS NOT ${NETWORK}`).bind(accountId),
 ];
 
 /** Many rows in one statement, since the shared allowance counts statements and a shop brings hundreds of rows. */
@@ -309,13 +310,15 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   // everyone's notes on it stay.
   const gone = read.complete ? [...known].filter(([outsideId, tea]) => !here.has(outsideId) && tea.gap !== 'gone' && fits(5)).map(([, tea]) => tea.product_id) : [];
   const renewed = changed.flatMap(({ id, packs }) => packRows(id, packs));
+  const byId = JSON.stringify(Object.fromEntries(changed.map(({ id, stock, pieces, gap }) => [id, { stock, pieces, gap }])));
   const writes = [
     ...(Object.keys(rows) as Array<keyof typeof rows>).flatMap(table => addRows(db, table, rows[table])),
     ...(changed.length ? [
-      db.prepare(`UPDATE products SET stock_grams = COALESCE(json_extract(tea.value, '$.stock'), 0), quantity_units = json_extract(tea.value, '$.pieces'), updated_at = datetime('now')
-        FROM json_each(?) tea WHERE products.id = json_extract(tea.value, '$.id') AND products.account_id = ?`).bind(JSON.stringify(changed), accountId),
-      db.prepare(`UPDATE seller_teas SET gap = json_extract(tea.value, '$.gap') FROM json_each(?) tea
-        WHERE seller_teas.product_id = json_extract(tea.value, '$.id') AND seller_teas.gap IS NOT json_extract(tea.value, '$.gap')`).bind(JSON.stringify(changed)),
+      // Each tea's own line, by its id: { "<id>": { stock, pieces, gap } }.
+      db.prepare(`UPDATE products SET stock_grams = COALESCE(json_extract(?1, '$."' || id || '".stock'), 0), quantity_units = json_extract(?1, '$."' || id || '".pieces'), updated_at = datetime('now')
+        WHERE account_id = ?2 AND id IN (SELECT key FROM json_each(?1))`).bind(byId, accountId),
+      db.prepare(`UPDATE seller_teas SET gap = json_extract(?1, '$."' || product_id || '".gap')
+        WHERE product_id IN (SELECT key FROM json_each(?1)) AND gap IS NOT json_extract(?1, '$."' || product_id || '".gap')`).bind(byId),
       db.prepare(`DELETE FROM seller_packs WHERE account_id = ? AND product_id IN ${ID_LIST} AND outside_id NOT IN ${ID_LIST}`)
         .bind(accountId, idList(changed.map(tea => tea.id)), idList(renewed.map(pack => pack.outside_id))),
       ...addRows(db, 'seller_packs', renewed, `ON CONFLICT (account_id, outside_id) DO UPDATE SET label = excluded.label, grams = excluded.grams, price_amount = excluded.price_amount,

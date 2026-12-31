@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { bringPhotos } from '../src/sellers/photos';
@@ -331,6 +332,15 @@ describe('on the shelf', () => {
     const runs = settled.filter(run => run.asked === 'background');
     expect(runs).toHaveLength(3);
     for (const run of runs) expect(run.rowsWritten).toBeLessThanOrEqual(128);
+  });
+
+  it('never updates a wide table from a join, which the live database refuses and the one here allows', () => {
+    const source = readFileSync('worker/src/sellers/sellers.ts', 'utf8') + readFileSync('worker/src/sellers/photos.ts', 'utf8');
+    const statements = source.match(/`UPDATE [^`]*`/g) ?? [];
+    expect(statements.length).toBeGreaterThan(10);
+    // A FROM outside every bracket belongs to the UPDATE itself.
+    const outside = (sql: string) => { let text = sql; for (let last = ''; text !== last;) { last = text; text = text.replace(/\([^()]*\)/g, ''); } return text; };
+    expect(statements.filter(sql => /\sFROM\s/.test(outside(sql)))).toEqual([]);
   });
 
   it('keeps what it knows when the shop does not answer, and says so to the seller and the owner', async () => {
