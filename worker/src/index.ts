@@ -26886,7 +26886,7 @@ const handleGetAlsoFrom: Handler = async (_request, env, params) => {
 const limitSellerLink = (request: Request, env: Env) =>
   enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${request.headers.get('CF-Connecting-IP') || 'unknown'}:seller-link`);
 
-// After the answer: a shop just given comes in whole. Otherwise the first photographs come in while they look; the five-minute tick brings the rest.
+// After the answer: a shop just given comes in whole. Otherwise some photographs come in, as they do at every look at the page; the five-minute tick brings the rest.
 async function bringSeller(env: Env, token: string, gaveShop: boolean): Promise<void> {
   try {
     const seller = await sellerByLink(env.DB, token);
@@ -26900,7 +26900,8 @@ const askAgain = (env: Env, accountId: string) => fillShelf(env, accountId).catc
 
 const handleGetSellerPage: Handler = async (request, env, params, ctx) => {
   const seller = await sellerByLink(env.DB, params.token);
-  if (seller && stillToCome(seller)) ctx?.waitUntil(askAgain(env, seller.account_id));
+  // Photographs come in while they look, too: the tick stands still on a day the shared allowance runs low.
+  if (seller) ctx?.waitUntil(stillToCome(seller) ? askAgain(env, seller.account_id) : bringPhotos(env, 15, seller.account_id).catch(error => console.error('A seller’s photographs did not come', error)));
   return seller ? sellerPage(env, seller, new URL(request.url).origin) : sellerNotFound();
 };
 
