@@ -27,7 +27,8 @@ export async function sellerPage(env: SellerEnv, seller: SellerRow, apiOrigin: s
     ships_from: seller.ships_from, ships_to: reachOf(seller), ships_limited: seller.ships_only_to !== null, photos_coming: photos!.waiting, not_teas: JSON.parse(seller.left_out),
     teas, person: person && { slug: person.id, name: person.display_name, story: person.story, portrait_url: person.portrait_url, voice_clip_url: person.voice_clip_url },
     share: { offered: seller.rate_offered, agreed: seller.rate_agreed, agreed_at: seller.agreed_at },
-    alerts: { address: `${apiOrigin}/api/webhooks/shopify/${seller.webhook_key}`, key_saved: Boolean(seller.webhook_secret_encrypted), last_heard: seller.last_heard_at },
+    // The site's own pages reach the worker by its workers.dev name, which means nothing to a seller.
+    alerts: { address: `${/\.workers\.dev$/.test(new URL(apiOrigin).hostname) ? 'https://api.teajia.com' : apiOrigin}/api/webhooks/shopify/${seller.webhook_key}`, key_saved: Boolean(seller.webhook_secret_encrypted), last_heard: seller.last_heard_at },
     sales,
   });
 }
