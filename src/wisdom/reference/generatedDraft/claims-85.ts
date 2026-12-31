@@ -5,6 +5,226 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "wuzhou:where-it-is",
+    "pageId": "wuzhou",
+    "sectionKey": "where-it-is",
+    "label": "Where Wuzhou is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuzhou"
+      ]
+    },
+    "terms": [
+      {
+        "original": "梧州",
+        "pinyin": "Wúzhōu",
+        "gloss": "Wuzhou"
+      },
+      {
+        "original": "六堡茶",
+        "pinyin": "Liùbǎo chá",
+        "gloss": "Liu Bao tea"
+      },
+      {
+        "original": "苍梧",
+        "pinyin": "Cāngwú",
+        "gloss": "Cangwu County"
+      },
+      {
+        "original": "西江",
+        "pinyin": "Xījiāng",
+        "gloss": "Xi River"
+      }
+    ],
+    "rev": 2,
+    "scope": "Wuzhou's position in Guangxi and on the rivers",
+    "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+    "sourceIds": [
+      "wikipedia-wuzhou-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Wuzhou's position in Guangxi and on the rivers",
+        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Xi and Gui rivers meet, and the stretch of river below the meeting is the road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Wuzhou's position in Guangxi and on the rivers",
+        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": [
+          "EVIDENCE-DC6C19564B41797B128E192F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:france-story",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "france-story",
+    "label": "The bird's nest sold in French pharmacies",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "xiaguan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "销法沱",
+        "pinyin": "xiāo fǎ tuó",
+        "gloss": "the tuo sold to France"
+      }
+    ],
+    "rev": 1,
+    "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
+    "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
+    "sourceIds": [
+      "china-news-tuocha-france-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
+        "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-9014DCEA1D7545F000DA31E2",
+          "EVIDENCE-A83CA71EB87B1BED2671A5AE",
+          "EVIDENCE-9E0A2CD81BDC2CC70A23F8DB",
+          "EVIDENCE-5BFF92F9ED76F24682B76414"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:house-style-why",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "house-style-why",
+    "label": "Why its shapes matter",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "xiaguan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紧茶",
+        "pinyin": "jin cha",
+        "gloss": "tight tea, a mushroom shape"
+      },
+      {
+        "original": "沱茶",
+        "pinyin": "tuo cha",
+        "gloss": "bowl shaped pressed tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "traditional shape and grade practice",
+    "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "traditional shape and grade practice",
+        "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: grade split and its limits opened; unsupported claims on hardness and iron cakes removed",
+        "evidenceIds": [
+          "EVIDENCE-F1A38544CDF49A25F9A8BD70",
+          "EVIDENCE-3F5DD5C5BDB4B737569A86B6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaguan-tea-factory:maker-history",
+    "pageId": "xiaguan-tea-factory",
+    "sectionKey": "maker-history",
+    "label": "A Dali maker built on the border trade",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "xiaguan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "康藏茶厂",
+        "pinyin": "kangzang chachang",
+        "gloss": "Kham and Tibet tea factory"
+      }
+    ],
+    "rev": 2,
+    "scope": "founding and first products",
+    "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
+    "sourceIds": [
+      "wikipedia-zh-xiaguan-tuocha-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xiaguan Tea Factory as a maker: its 1941 start in Dali for the Tibet trade and its tuocha. Not a statement about Dali's leaf or any single tea.",
+        "text": "Xiaguan Tea Factory is one of Yunnan’s long-running pu’er makers, based in the town of Xiaguan in Dali, at the foot of the Cang mountains beside Erhai lake. It began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet and the border regions, and the trade still knows it for pressed tea above all. Its signature is the tuocha, a small bowl-shaped pressed tea. The shape is older than the factory, since Xiaguan tea houses were already pressing it decades earlier, and it suited the trade because a dense pressed piece carried well on long caravan routes. People care about Xiaguan because it is one of the few big names in pu’er from outside Xishuangbanna, so it stands for a different tradition from Menghai.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "founding and first products",
+        "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1941 and 1902 opened; both match the live tuo-cha page",
+        "evidenceIds": [
+          "EVIDENCE-E899DB1473B133452136E978"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "xiaguan-tea-factory:reading-the-name",
     "pageId": "xiaguan-tea-factory",
     "sectionKey": "reading-the-name",
@@ -753,220 +973,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-C4284B5A06659CEBEFBCD040",
           "EVIDENCE-F6B5B15A16521DA044FCCDAD"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiaohusai:rivers-story",
-    "pageId": "xiaohusai",
-    "sectionKey": "rivers-story",
-    "label": "The rivers that saved the trees",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "xiaohusai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "茶山河",
-        "pinyin": "cháshān hé",
-        "gloss": "Tea Mountain River"
-      }
-    ],
-    "rev": 1,
-    "scope": "Xiaohusai: The rivers that saved the trees",
-    "text": "Xiaohusai is soft and sweet. It smells of honey and is hardly bitter at all, and people who love Bingdao say this is the tea that comes closest to it.\n\nThe wild tea forest is only two kilometres behind the houses, but the cliffs are so steep that nobody goes up this way. Two streams come down from it. The villagers call them Tea Mountain Ditch and Tea Mountain River, and the names are so old that no one knows who gave them.\n\nEvery road into Xiaohusai has to cross water. From June to September the rivers rose, and neither people nor mules could get through. Even trucks couldn’t get in. It made life hard. It also meant that when the old gardens elsewhere were being cut back and replanted, it went much more slowly here.\n\nSo the old trees are still standing, in front of the houses and behind them. You can’t tell if the village was built inside the tea or the tea was planted inside the village. Walk for three hours and you still haven’t reached the end of it.",
-    "sourceIds": [
-      "sohu-xiaohusai-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xiaohusai: The rivers that saved the trees",
-        "text": "Xiaohusai is soft and sweet. It smells of honey and is hardly bitter at all, and people who love Bingdao say this is the tea that comes closest to it.\n\nThe wild tea forest is only two kilometres behind the houses, but the cliffs are so steep that nobody goes up this way. Two streams come down from it. The villagers call them Tea Mountain Ditch and Tea Mountain River, and the names are so old that no one knows who gave them.\n\nEvery road into Xiaohusai has to cross water. From June to September the rivers rose, and neither people nor mules could get through. Even trucks couldn’t get in. It made life hard. It also meant that when the old gardens elsewhere were being cut back and replanted, it went much more slowly here.\n\nSo the old trees are still standing, in front of the houses and behind them. You can’t tell if the village was built inside the tea or the tea was planted inside the village. Walk for three hours and you still haven’t reached the end of it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
-        "evidenceIds": [
-          "EVIDENCE-4830EE4DA5E48E887F794425",
-          "EVIDENCE-1992F6FC70B55BCC7D6F3229",
-          "EVIDENCE-188408F44B38042D78B78243",
-          "EVIDENCE-FD70993628DEF84D36B205A4",
-          "EVIDENCE-BEB686B243E3EF106B2D3312"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiaohusai:where-it-is",
-    "pageId": "xiaohusai",
-    "sectionKey": "where-it-is",
-    "label": "Where Xiaohusai is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xiaohusai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Xiaohusai: Where Xiaohusai is",
-    "text": "Xiaohusai is part of Gongnong village in Mengku, in Lincang, high on the western side of the valley under Mengku’s big snow mountain. It is three hamlets in a row, two of them Lahu and one Han, with a little over 200 families. Bulang people lived here before any of them, and are thought to have planted the first tea.",
-    "sourceIds": [
-      "sohu-xiaohusai-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xiaohusai: Where Xiaohusai is",
-        "text": "Xiaohusai is part of Gongnong village in Mengku, in Lincang, high on the western side of the valley under Mengku’s big snow mountain. It is three hamlets in a row, two of them Lahu and one Han, with a little over 200 families. Bulang people lived here before any of them, and are thought to have planted the first tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
-        "evidenceIds": [
-          "EVIDENCE-4EE62FB7496077C7C9B41D5D",
-          "EVIDENCE-95D8BE0F0B78E009E4815BD1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:altar-story",
-    "pageId": "xigui",
-    "sectionKey": "altar-story",
-    "label": "Tea for the altar",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "昔归团茶",
-        "pinyin": "xīguī tuánchá",
-        "gloss": "Xigui ball tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
-    "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
-    "sourceIds": [
-      "sohu-xigui-tuancha-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xigui’s ball tea and ferry, told by people of the trade there.",
-        "text": "Before Xigui's tea was pressed into cakes it was made into balls. The leaf was steamed soft, mixed with the water rice was boiled in, and kneaded by hand until it kept its shape. The balls were made for the altar, to set out at ceremonies.\n\nThe Su family, who are Yi, made them first. Later the Ruan family, who are Dai, began to make them too. Su Qiliang still does. In 2017 he made 1,600, and it took fourteen days from the first ball to the last one dried and wrapped.\n\nXigui is a Dai name, and it means the place where they twist hemp rope. When the ferry was busy there were inns, tea houses and a market here for people crossing between Lincang and Pu'er. Around 1970 the village had to send a hundred kilos of its old-tree tea to the county every year. People called it the county committee's tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-30F98D378DFE5A5BFDB0CE75",
-          "EVIDENCE-28AC1E1AE9344B98CEED4245",
-          "EVIDENCE-E4040EDD419A70DA3CC4EDF4",
-          "EVIDENCE-748A030A80E840819B2457C2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:aroma-why",
-    "pageId": "xigui",
-    "sectionKey": "aroma-why",
-    "label": "Why a floral note might show",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One study, three Xigui samples.",
-    "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
-    "sourceIds": [
-      "puerh-aroma-regions-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One study, three Xigui samples.",
-        "text": "A 2025 study compared raw pu'er from five producing areas, with three samples from Manglu Mountain at Xigui. Beta-ionone, a compound that smells of violets and forms as the orange carotenoid pigments in the leaf break down, was highest in the Xigui tea, at 4.93 percent of the aroma against about 3.9 to 4 percent in Menghai and Yiwu. A related compound from the same breakdown was highest there too. The well known floral compounds linalool and geraniol were lowest at Xigui. So if Xigui smells of flowers, violet-like notes may be doing more of the work than usual. A person smells the whole mixture, though, and not one compound.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Percentages and sample count checked in the open paper.",
-        "evidenceIds": [
-          "EVIDENCE-5DAF79FC0B2167AB83364DD9",
-          "EVIDENCE-2EFAD63E135D3649B5551F3F",
-          "EVIDENCE-5D13BC9B9605DAB8F58700E0"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xigui:history",
-    "pageId": "xigui",
-    "sectionKey": "history",
-    "label": "An old name on the river",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "xigui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "蛮鹿",
-        "pinyin": "Mánlù",
-        "gloss": "an older spelling of Manglu"
-      },
-      {
-        "original": "锡规",
-        "pinyin": "Xīguī",
-        "gloss": "an older spelling of Xigui"
-      },
-      {
-        "original": "缅宁",
-        "pinyin": "Miǎnníng",
-        "gloss": "the old county name for Linxiang"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two names in older county records.",
-    "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The two names in older county records.",
-        "text": "The name has been around for some time. The county gazetteers of the Qing and Republican years are said to have noted the teas of Manglu and Xigui, written then with different characters, as good local tea. There was also an old ferry crossing on the Lancang below the village, so tea and travellers passed the same way.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three places agree; kept as reported by later accounts.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

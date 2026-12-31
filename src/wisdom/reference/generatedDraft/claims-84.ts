@@ -5,6 +5,240 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "wuliang-mountain:where",
+    "pageId": "wuliang-mountain",
+    "sectionKey": "where",
+    "label": "Where Wuliang Mountain is",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuliang mountain"
+      ]
+    },
+    "terms": [
+      {
+        "original": "无量山",
+        "pinyin": "wúliàng shān",
+        "gloss": "Wuliang Mountain, literally 'without measure'"
+      }
+    ],
+    "rev": 1,
+    "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
+    "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Where the Wuliang range lies and which counties it crosses; a range, not a single village; peak height only roughly",
+        "text": "Wuliang Mountain is a long mountain range in west-central Yunnan, not a single village or peak. It starts near Nanjian in Dali Prefecture, runs south through Jingdong, Zhenyuan and Jinggu in Pu’er City, and fades out toward Ning’er and the old tea mountains of Xishuangbanna. The Lancang River (the upper Mekong) lies on its west side, and the range runs beside the Ailao Mountains. Its highest peaks are a little over 3,000 metres, though places give different names and figures for the top.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuyi-cai-cha:definition",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "definition",
+    "label": "The old seed-grown bushes of Wuyi",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "武夷菜茶",
+        "pinyin": "Wǔyí càichá",
+        "gloss": "Wuyi Cai Cha, vegetable tea"
+      },
+      {
+        "original": "群体种",
+        "pinyin": "qun ti zhong",
+        "gloss": "population variety"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and kind of plant",
+    "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "lapsang-longan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name and kind of plant",
+        "text": "Wuyi Cai Cha, vegetable tea, is the old mixed stock of small-leaf tea bushes of the Wuyi Mountains, grown from seed. It is not a cultivar in the narrow sense, because no two plants are copies of each other. The plain name sets it against the named bushes and the modern clones. Botanists call such a population a landrace: a crop shaped by long growing in one place.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2026 study opened; landrace quoted",
+        "evidenceIds": [
+          "EVIDENCE-45D02A85C12D6B0829DB15D5",
+          "EVIDENCE-87454F8C188188B2D57B0ACE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuyi-cai-cha:origin-history",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "origin-history",
+    "label": "Where the named bushes came from",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "名丛",
+        "pinyin": "míng cóng",
+        "gloss": "named bush"
+      },
+      {
+        "original": "铁罗汉",
+        "pinyin": "tiě luóhàn",
+        "gloss": "Tie Luo Han, iron arhat"
+      },
+      {
+        "original": "水金龟",
+        "pinyin": "shuǐ jīnguī",
+        "gloss": "Shui Jin Gui, golden water turtle"
+      },
+      {
+        "original": "白鸡冠",
+        "pinyin": "bái jīguān",
+        "gloss": "Bai Ji Guan, white cockscomb"
+      },
+      {
+        "original": "半天腰",
+        "pinyin": "bàntiān yāo",
+        "gloss": "Ban Tian Yao, halfway up the sky"
+      }
+    ],
+    "rev": 1,
+    "scope": "Selection of named bushes from the population",
+    "text": "Many of the named bushes of Wuyi began here. In the late Qing and early Republic, tea makers picked out single bushes in the mixed gardens that had a character of their own and gave them names, partly because a good name helped to sell the tea. Tie Luo Han, Shui Jin Gui, Bai Ji Guan and Ban Tian Yao were all selected from Wuyi Cai Cha. From then on each was multiplied by cuttings and stayed one plant, while the old gardens went on from seed.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p29",
+      "jiang-2024-fujian-snp"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Selection of named bushes from the population",
+        "text": "Many of the named bushes of Wuyi began here. In the late Qing and early Republic, tea makers picked out single bushes in the mixed gardens that had a character of their own and gave them names, partly because a good name helped to sell the tea. Tie Luo Han, Shui Jin Gui, Bai Ji Guan and Ban Tian Yao were all selected from Wuyi Cai Cha. From then on each was multiplied by cuttings and stayed one plant, while the old gardens went on from seed.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Global Tea Hut and the 2024 genetics paper opened; matches the pages of those bushes",
+        "evidenceIds": [
+          "EVIDENCE-A48292ABFEDC8A0F84BA84C9",
+          "EVIDENCE-1EF326AB5493B85A787903B5",
+          "EVIDENCE-05EF2A623CF38A3EA2CFADCE"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuyi-cai-cha:parentage",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "parentage",
+    "label": "What the DNA says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [
+      {
+        "original": "星村",
+        "pinyin": "Xīngcūn",
+        "gloss": "Xingcun, a town on the rock tea side"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      }
+    ],
+    "rev": 1,
+    "scope": "DNA study of Wuyi tea plants",
+    "text": "A population has no parents to name, but it does have a family shape. A 2022 study compared 137 tea plants from Wuyi and nearby by their DNA. The old seed-grown bushes of the mountain fell into two groups. One, which includes plants from Xingcun, on the rock tea side, had mixed with teas from elsewhere in Fujian. The other, from Tongmu Guan and the neighbouring counties, stood more on its own. Both were distinct from the wild tea sampled in Fujian.",
+    "sourceIds": [
+      "liu-2022-wuyi-snp"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "DNA study of Wuyi tea plants",
+        "text": "A population has no parents to name, but it does have a family shape. A 2022 study compared 137 tea plants from Wuyi and nearby by their DNA. The old seed-grown bushes of the mountain fell into two groups. One, which includes plants from Xingcun, on the rock tea side, had mixed with teas from elsewhere in Fujian. The other, from Tongmu Guan and the neighbouring counties, stood more on its own. Both were distinct from the wild tea sampled in Fujian.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Study opened: 137 plants, two groups, distinct from wild type; same wording as the Tongmu page",
+        "evidenceIds": [
+          "EVIDENCE-F9AE80FBC9192326B7DC4CC9",
+          "EVIDENCE-081BE2273F0EE8E16FFAA5C8",
+          "EVIDENCE-F8FB8C3110EF01646759CBF6"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "wuyi-cai-cha:seed-why",
+    "pageId": "wuyi-cai-cha",
+    "sectionKey": "seed-why",
+    "label": "Why every seedling differs",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "wuyi-cai-cha"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Self-incompatibility and seed variation",
+    "text": "A tea flower largely refuses its own pollen, a trait called self-incompatibility, so a seed almost always has two different parents. Each parent is itself mixed, with many genes that come in two unlike copies. The seeds of one bush therefore repeat neither the bush nor each other. A garden grown from seed is a crowd of siblings and cousins, each a little different in leaf and scent. That is also why it is good ground for finding something new: a fresh character can turn up in any seedling, and only a cutting will copy it unchanged.",
+    "sourceIds": [
+      "global-tea-hut-2019-09-p45",
+      "japan-ssr-parentage-2021",
+      "tea-self-incompatibility-2016"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Self-incompatibility and seed variation",
+        "text": "A tea flower largely refuses its own pollen, a trait called self-incompatibility, so a seed almost always has two different parents. Each parent is itself mixed, with many genes that come in two unlike copies. The seeds of one bush therefore repeat neither the bush nor each other. A garden grown from seed is a crowd of siblings and cousins, each a little different in leaf and scent. That is also why it is good ground for finding something new: a fresh character can turn up in any seedling, and only a cutting will copy it unchanged.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two studies and Global Tea Hut opened; the claims about budding days removed",
+        "evidenceIds": [
+          "EVIDENCE-4B46DDDD83C6576AD2F106D8",
+          "EVIDENCE-A6B1B12CE57E479AE199CE12",
+          "EVIDENCE-9E04BB20496D001238634CA2",
+          "EVIDENCE-6F1CB8DF67BA832C21AF32D5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "wuyi-cai-cha:uses",
     "pageId": "wuyi-cai-cha",
     "sectionKey": "uses",
@@ -723,226 +957,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wuzhou:where-it-is",
-    "pageId": "wuzhou",
-    "sectionKey": "where-it-is",
-    "label": "Where Wuzhou is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wuzhou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梧州",
-        "pinyin": "Wúzhōu",
-        "gloss": "Wuzhou"
-      },
-      {
-        "original": "六堡茶",
-        "pinyin": "Liùbǎo chá",
-        "gloss": "Liu Bao tea"
-      },
-      {
-        "original": "苍梧",
-        "pinyin": "Cāngwú",
-        "gloss": "Cangwu County"
-      },
-      {
-        "original": "西江",
-        "pinyin": "Xījiāng",
-        "gloss": "Xi River"
-      }
-    ],
-    "rev": 2,
-    "scope": "Wuzhou's position in Guangxi and on the rivers",
-    "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
-    "sourceIds": [
-      "wikipedia-wuzhou-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Wuzhou's position in Guangxi and on the rivers",
-        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Xi and Gui rivers meet, and the stretch of river below the meeting is the road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Wuzhou's position in Guangxi and on the rivers",
-        "text": "Wuzhou is a city in the east of Guangxi, right on the border with Guangdong. It stands where the Gui and Xun rivers meet to form the Xi, the river road down to Guangzhou. The city has been a river town for more than two thousand years, and that position, not its own tea fields, is the reason it matters in tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": [
-          "EVIDENCE-DC6C19564B41797B128E192F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:france-story",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "france-story",
-    "label": "The bird's nest sold in French pharmacies",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "销法沱",
-        "pinyin": "xiāo fǎ tuó",
-        "gloss": "the tuo sold to France"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
-    "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
-    "sourceIds": [
-      "china-news-tuocha-france-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The tuo cha in France, told by the factory’s head of quality; no health claim is made.",
-        "text": "This is a small dome of pu'er with a hollow underneath, made at Xiaguan since 1975. The French call its smell toasted. At the factory they call it smoky.\n\nIn 1976 a French businessman named Fred Kempler finished some work in Hong Kong and went for a walk. In a tea shop he saw a tea shaped like a bird's nest, and asked what it was. The owner told him it was tuo cha, from Yunnan.\n\nHe was about sixty. He went through diplomats to get himself into the factory in Dali and watched the tea being made. When he got home he ordered two tonnes.\n\nIn France it wasn't sold with the groceries. It went into pharmacies and health shops. The factory's head of quality says doctors even wrote it on prescriptions for patients with high blood fats, who took the paper to the pharmacy and went home to make tea.\n\nIn the 1980s and 90s he used to ask people in France which Chinese products they knew. They all knew two: Yunnan tuo cha and Tsingtao beer.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
-        "evidenceIds": [
-          "EVIDENCE-9014DCEA1D7545F000DA31E2",
-          "EVIDENCE-A83CA71EB87B1BED2671A5AE",
-          "EVIDENCE-9E0A2CD81BDC2CC70A23F8DB",
-          "EVIDENCE-5BFF92F9ED76F24682B76414"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:house-style-why",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "house-style-why",
-    "label": "Why its shapes matter",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紧茶",
-        "pinyin": "jin cha",
-        "gloss": "tight tea, a mushroom shape"
-      },
-      {
-        "original": "沱茶",
-        "pinyin": "tuo cha",
-        "gloss": "bowl shaped pressed tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "traditional shape and grade practice",
-    "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p29",
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "traditional shape and grade practice",
-        "text": "Tight tea, a mushroom shape made for Tibet, and the bowl shaped tuo are the two things Xiaguan is known for. In the older practice, shape also told you something about the leaf. The first four leaf grades, the smaller ones, often went into tuo and mushroom tea, while grades five to nine were kept for cakes and bricks. A traditional tuo could therefore be made of smaller leaf than a full cake. Smaller is not the same as better: in pu'er the grade describes the size of the leaf and where it sat on the stem. Factories now blend across the grades, so this is the logic behind the old shapes and not a rule for any one wrapper.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: grade split and its limits opened; unsupported claims on hardness and iron cakes removed",
-        "evidenceIds": [
-          "EVIDENCE-F1A38544CDF49A25F9A8BD70",
-          "EVIDENCE-3F5DD5C5BDB4B737569A86B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xiaguan-tea-factory:maker-history",
-    "pageId": "xiaguan-tea-factory",
-    "sectionKey": "maker-history",
-    "label": "A Dali maker built on the border trade",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "yunnan"
-      ],
-      "name_any": [
-        "xiaguan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "康藏茶厂",
-        "pinyin": "kangzang chachang",
-        "gloss": "Kham and Tibet tea factory"
-      }
-    ],
-    "rev": 2,
-    "scope": "founding and first products",
-    "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
-    "sourceIds": [
-      "wikipedia-zh-xiaguan-tuocha-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Xiaguan Tea Factory as a maker: its 1941 start in Dali for the Tibet trade and its tuocha. Not a statement about Dali's leaf or any single tea.",
-        "text": "Xiaguan Tea Factory is one of Yunnan’s long-running pu’er makers, based in the town of Xiaguan in Dali, at the foot of the Cang mountains beside Erhai lake. It began in 1941 as the Kangzang Tea Factory, set up to press tea for Tibet and the border regions, and the trade still knows it for pressed tea above all. Its signature is the tuocha, a small bowl-shaped pressed tea. The shape is older than the factory, since Xiaguan tea houses were already pressing it decades earlier, and it suited the trade because a dense pressed piece carried well on long caravan routes. People care about Xiaguan because it is one of the few big names in pu’er from outside Xishuangbanna, so it stands for a different tradition from Menghai.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "founding and first products",
-        "text": "Xiaguan Tea Factory stands in the Xiaguan district of Dali, in western Yunnan, far to the north of the Xishuangbanna hills. It opened in 1941 as the Kangzang Tea Factory, a joint venture that split its work by market: tight tea and cakes for Tibet, and tuo cha for Sichuan. The tuo is older than the factory. The usual date for it is 1902, so the maker took up a shape the town already pressed.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1941 and 1902 opened; both match the live tuo-cha page",
-        "evidenceIds": [
-          "EVIDENCE-E899DB1473B133452136E978"
-        ]
       }
     ],
     "pageVisibility": "public"

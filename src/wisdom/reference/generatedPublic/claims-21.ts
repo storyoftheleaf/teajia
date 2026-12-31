@@ -3,6 +3,101 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "hua-juan:notice",
+    "pageId": "hua-juan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions, not a promise for any lot.",
+    "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p4",
+      "xia-aroma-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hua-juan:palace-tea",
+    "pageId": "hua-juan",
+    "sectionKey": "palace-tea",
+    "label": "The emperor’s tea with the wrong label",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "树形普洱",
+        "pinyin": "shù xíng pǔ’ěr",
+        "gloss": "tree-shaped pu’er"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
+    "sourceIds": [
+      "xinhua-palace-tea-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hua-juan:rolls-history",
+    "pageId": "hua-juan",
+    "sectionKey": "rolls-history",
+    "label": "Stopped and recovered",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [
+      {
+        "original": "白沙溪",
+        "pinyin": "Baishaxi",
+        "gloss": "White Sand Creek, the factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "Two published histories; the founding date is disputed.",
+    "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
+    "sourceIds": [
+      "global-tea-hut-2019-04-p33",
+      "global-tea-hut-2019-04-p51"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hua-juan:storage-why",
+    "pageId": "hua-juan",
+    "sectionKey": "storage-why",
+    "label": "Why a log changes over the years",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "hua-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Two 2026 studies of stored Qian Liang.",
+    "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
+    "sourceIds": [
+      "xia-aroma-2026",
+      "xia-taste-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hualien-county:honey-red",
     "pageId": "hualien-county",
     "sectionKey": "honey-red",
@@ -854,117 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "A 2025 study read ten DNA markers in 292 tea plants from across Huangshan city, 287 of them local bushes, each from a different village. They fell into two groups, and bushes from every district turned up in both. The authors put that down to the short distances between them. What varies here is one bush against the next, more than one county against another. About a third of the plants, 102 of them, were enough to stand for almost all of the variety in the whole set, which is how a collection small enough to look after can still keep it.",
     "sourceIds": [
       "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan-qunti-zhong:place-why",
-    "pageId": "huangshan-qunti-zhong",
-    "sectionKey": "place-why",
-    "label": "The same plant moved north",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "huangshan-qunti-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One comparison of two sites.",
-    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
-    "sourceIds": [
-      "huangshanzhong-translocation-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan:houkui",
-    "pageId": "huangshan",
-    "sectionKey": "houkui",
-    "label": "Houkui, from the Taiping side",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "猴坑",
-        "pinyin": "Houkeng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "柿大茶",
-        "pinyin": "shidacha",
-        "gloss": "persimmon large tea, a local landrace"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiping Houkui places within the Huangshan area",
-    "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
-    "sourceIds": [
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan:land",
-    "pageId": "huangshan",
-    "sectionKey": "land",
-    "label": "Cloud, pine and granite",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Climate and landform of the range",
-    "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p17",
-      "wikipedia-huangshan-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "huangshan:maofeng",
-    "pageId": "huangshan",
-    "sectionKey": "maofeng",
-    "label": "Maofeng, the downy peak",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "huangshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "毛峰",
-        "pinyin": "maofeng",
-        "gloss": "fur peak"
-      },
-      {
-        "original": "谢正安",
-        "pinyin": "Xie Zhengan",
-        "gloss": "a Huizhou tea merchant"
-      }
-    ],
-    "rev": 1,
-    "scope": "Huangshan Maofeng and its history",
-    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
-    "sourceIds": [
-      "global-tea-hut-2017-07-p3",
-      "wikipedia-huangshan-maofeng-zh"
     ],
     "reviewState": "approved"
   }

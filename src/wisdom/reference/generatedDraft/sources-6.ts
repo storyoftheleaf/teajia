@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-flea-market-brick",
+    "publisher": "A traveller’s blog, on Sina",
+    "publisherRoleLabel": "Personal essay",
+    "title": "Zhaoliqiao brick tea",
+    "author": "",
+    "publishedDate": "2019-04-14",
+    "url": "https://blog.sina.com.cn/s/blog_40d0bd8d0102zmvf.html"
+  },
+  {
+    "sourceId": "sina-ganpu-doubts-2022",
+    "publisher": "Sina News",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Ganpu, small green mandarin and Xinhui peel",
+    "author": "",
+    "publishedDate": "2022-02-14",
+    "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html"
+  },
+  {
+    "sourceId": "sina-girls-tea-2020",
+    "publisher": "People’s Daily Online, on Sina News",
+    "publisherRoleLabel": "News report",
+    "title": "The girls’ tea of Guangnan",
+    "author": "",
+    "publishedDate": "2020-05-18",
+    "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
+  },
+  {
     "sourceId": "sina-golden-needle-2013",
     "publisher": "Sina Blog",
     "publisherRoleLabel": "Tea writer",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2023-06-09",
     "url": "https://www.sohu.com/a/683692175_121123898"
-  },
-  {
-    "sourceId": "sohu-tea-terms-2023",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea reference list",
-    "title": "Tea knowledge: a list of teas",
-    "author": "",
-    "publishedDate": "2023",
-    "url": "https://www.sohu.com/a/675502284_120818171"
-  },
-  {
-    "sourceId": "sohu-ten-yellow-teas-2020",
-    "publisher": "A Cup of Green Tea, on Sohu",
-    "publisherRoleLabel": "Tea guide",
-    "title": "Ten well-known yellow teas, where they come from and what is told about them",
-    "author": "",
-    "publishedDate": "2020-05-25",
-    "url": "https://www.sohu.com/a/397503791_100148576"
-  },
-  {
-    "sourceId": "sohu-terrace-tea-2017",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Where terrace tea came from",
-    "author": "",
-    "publishedDate": "2017-07-19",
-    "url": "https://www.sohu.com/a/158445345_259312"
   }
 ];

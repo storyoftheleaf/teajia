@@ -76978,6 +76978,338 @@
         }
       ],
       "withdrawn": null
+    },
+    {
+      "claim_id": "lao-tong-zhi:name-line",
+      "basis": "sourced",
+      "axis": "named_tea_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "named_tea": "lao-tong-zhi"
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Lao Tong Zhi: where the name comes from",
+          "text": "Lao Tong Zhi, Haiwan Tea’s pu’er brand, means “old comrade,” which is what a Taiwanese buyer called the tea maker Zou Bingliang.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-D3FE519038B6B6365DC3A054"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-tong-zhi:name",
+      "basis": "sourced",
+      "axis": "named_tea_history",
+      "listing_eligible": true,
+      "applies_when": {
+        "named_tea": "lao-tong-zhi"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "老同志",
+          "pinyin": "lǎo tóngzhì",
+          "gloss": "old comrade"
+        },
+        {
+          "original": "邹炳良",
+          "pinyin": "zōu bǐngliáng",
+          "gloss": "Zou Bingliang"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Lao Tong Zhi: where the name comes from",
+          "text": "Lao Tong Zhi means “old comrade,” and the comrade is a real person. In 1997 a tea merchant from Taiwan, Mr Yang, came to Kunming to find Zou Bingliang, who had run Menghai Tea Factory for years. Yang wanted a batch of ripe pu’er bricks to sell at home. Zou made them, Yang called Zou “old comrade,” and that became the name of the bricks. Zou’s daughter was telling the story to Pu’er Magazine years later when Zou broke in: “Back then the old comrade meant me.” Haiwan Tea, the company Zou helped to start in 1999, registered it as a brand in 2003.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-9274A2D6F31D8A16346276B1",
+            "EVIDENCE-D3FE519038B6B6365DC3A054",
+            "EVIDENCE-023B1BD9E577B162CCC893E9",
+            "EVIDENCE-EED4C387DBAA681D7F8FB887",
+            "EVIDENCE-8508C97AE3D618D36DE98A71"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-tong-zhi:name-why",
+      "basis": "sourced",
+      "axis": "named_tea_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "named_tea": "lao-tong-zhi"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "同志",
+          "pinyin": "tóngzhì",
+          "gloss": "comrade; same will"
+        },
+        {
+          "original": "邹晓兰",
+          "pinyin": "zōu xiǎolán",
+          "gloss": "Zou Xiaolan"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Lao Tong Zhi: why the word comrade",
+          "text": "Tongzhi, comrade, is made of two words, same and will: someone who wants what you want. With lao, old, in front, it became a respectful name in mainland China after 1949 for an admired elder, or for someone who had done outstanding work in a field. Zou’s daughter, Zou Xiaolan, remembers that people who came from Taiwan and Hong Kong in those years had real feeling for the mainland, and liked to call people comrade when they met. When the buyer from Taiwan said it to Zou in 1997, Zou had been working in tea for close to forty years, and the name stuck.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-6DC78025AB19676957FA6113",
+            "EVIDENCE-DA29078A025D3146F2452BC5",
+            "EVIDENCE-7C9C2EA42277F2AC30D762F5",
+            "EVIDENCE-998F92A8AC1DDEDB63B41E96"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-tong-zhi:bamboo-slip",
+      "basis": "sourced",
+      "axis": "named_tea_history",
+      "listing_eligible": true,
+      "applies_when": {
+        "named_tea": "lao-tong-zhi"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "竹片",
+          "pinyin": "zhúpiàn",
+          "gloss": "slip of bamboo"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "The 1997 bricks and their bamboo slips",
+          "text": "Mr Yang’s 1997 bricks carried a slip of bamboo where a paper ticket would usually go. There was no direct trade or shipping with Taiwan yet, and nothing in the mainland’s simplified characters was allowed on the packing. So the name of the tea was burned into the bamboo with a hot metal stamp, and a slip was pressed into each brick. The bricks went out four to a brown paper bag, by water through Vietnam. Around 2000 a merchant from Taiwan found Zou’s new works in Anning, holding one of the slips, and asked for the brick to be made again. Buyers from Guangdong came the same way.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-1DA9FE0D8340F33CBEB0A7AF",
+            "EVIDENCE-4117BF3637079518B8737E8E",
+            "EVIDENCE-0312DEE1CFF9BAFE7F9CE142",
+            "EVIDENCE-3119DB84E4C54546FADE84AE",
+            "EVIDENCE-95B34C115EBCA15FDDCBB57D"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "lao-tong-zhi:maker",
+      "basis": "sourced",
+      "axis": "named_tea_history",
+      "listing_eligible": true,
+      "applies_when": {
+        "named_tea": "lao-tong-zhi"
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "卢国龄",
+          "pinyin": "lú guólíng",
+          "gloss": "Lu Guoling"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Who makes Lao Tong Zhi",
+          "text": "Lao Tong Zhi is a brand of Haiwan Tea, the company Zou Bingliang and Lu Guoling started in 1999 in Anning, beside Kunming. Zou came to it from Menghai Tea Factory, and had been there when ripe pu’er was being worked out. When Yunnan’s factories sent people to Guangdong to learn wet piling, Zou was one of the two who went from Menghai. Zou then ran the factory from 1984 to 1997.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-24998C6AC93CA53FF39F4DD8",
+            "EVIDENCE-EED4C387DBAA681D7F8FB887",
+            "EVIDENCE-30C67912350C8519A7B00C8F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "haiwan-tea:maker-history-line",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "haiwan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Haiwan Tea: who started it",
+          "text": "Haiwan is the tea company Zou Bingliang and Lu Guoling started near Kunming after their years at Menghai Tea Factory.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-C8A730EDC5787FB4A2527E09",
+            "EVIDENCE-30C67912350C8519A7B00C8F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "haiwan-tea:maker-history",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "haiwan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "海湾",
+          "pinyin": "hǎiwān",
+          "gloss": "bay; the village the works stood in"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Haiwan Tea: how it began",
+          "text": "Zou Bingliang and Lu Guoling had been in Yunnan’s tea trade since the 1950s and had both led Menghai Tea Factory. They retired from it in 1997. Two years later they started again, in Anning, a small city beside Kunming and a long way north of Menghai’s tea mountains. Zou was one of the two people Menghai had sent to Guangdong to learn wet piling, the method behind ripe pu’er. Haiwan, which means “bay,” was the name of the village where they built the works.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-24998C6AC93CA53FF39F4DD8",
+            "EVIDENCE-3C09B02A83299B05F72D9B74",
+            "EVIDENCE-C8A730EDC5787FB4A2527E09",
+            "EVIDENCE-30C67912350C8519A7B00C8F"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "haiwan-tea:brand-names",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "haiwan"
+        ]
+      },
+      "attribution": null,
+      "terms": [
+        {
+          "original": "加嘉",
+          "pinyin": "jiā jiā",
+          "gloss": "add good; Haiwan’s first brand"
+        },
+        {
+          "original": "好上加好",
+          "pinyin": "hǎo shàng jiā hǎo",
+          "gloss": "better still"
+        }
+      ],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Haiwan Tea: its brand names",
+          "text": "Haiwan’s first brand was Jia Jia. At Menghai, Zou had launched the Dayi brand. After Zou left, the hope was simply to do better still, so the new brand was called Jia Jia, from jia, “add,” and jia, “good.” Lao Tong Zhi, “old comrade,” was already the name of a brick Zou had made in 1997. In 2002 teas came out under its mark of three sunflowers, which stand for harvest, hard work and a hopeful outlook, and in 2003 Haiwan registered Lao Tong Zhi as a brand.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-F0A837706C27E3D8F9B95BEB",
+            "EVIDENCE-8508C97AE3D618D36DE98A71"
+          ]
+        }
+      ],
+      "withdrawn": null
+    },
+    {
+      "claim_id": "haiwan-tea:recipe-numbers",
+      "basis": "sourced",
+      "axis": "maker_history",
+      "listing_eligible": false,
+      "applies_when": {
+        "origin_includes": [
+          "yunnan"
+        ],
+        "name_any": [
+          "haiwan"
+        ]
+      },
+      "attribution": null,
+      "terms": [],
+      "status": "approved",
+      "current_rev": 1,
+      "revisions": [
+        {
+          "rev": 1,
+          "origin": "approved",
+          "scope": "Haiwan Tea: how its numbers read",
+          "text": "Many pu’er teas carry a four digit number, a habit from the state factories, and Haiwan’s follow the same pattern. Take 9978. The 99 is for 1999, the year the company began. The 7 is the grade of the leaf. The 8 is Haiwan, in the place where 7542 and 7572 have a 2 for Menghai. That is how Zou explained it to Pu’er Magazine.",
+          "approved_at": "2026-12-31",
+          "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+          "evidence_ids": [
+            "EVIDENCE-AB55F654626FE0A02C0BBE7A"
+          ]
+        }
+      ],
+      "withdrawn": null
     }
   ]
 }

@@ -235,4 +235,5 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "fda7f05a-c754-41ff-b6ba-0c9afe5923a3": "An Cha and Liu An are one and the same, a dark tea that is packed in small bamboo baskets, and this one was made in 2020.",
   "fed37e7f-fb67-4422-a888-27f5cca1f022": "Inspiration is a raw pu’er from Yunnan, sold as loose leaf rather than pressed.",
   "ff4e1549-98ee-4498-be19-f80730c38ece": "Bai cha simply means white tea, so the word that matters in this name is Yunnan.",
+  "holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09": "Lao Tong Zhi means “old comrade,” and the comrade is the tea maker Zou Bingliang.",
 };

@@ -5,6 +5,305 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "lao-tong-zhi:bamboo-slip",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "bamboo-slip",
+    "label": "The slip of bamboo",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "竹片",
+        "pinyin": "zhúpiàn",
+        "gloss": "slip of bamboo"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1997 bricks and their bamboo slips",
+    "text": "Mr Yang’s 1997 bricks carried a slip of bamboo where a paper ticket would usually go. There was no direct trade or shipping with Taiwan yet, and nothing in the mainland’s simplified characters was allowed on the packing. So the name of the tea was burned into the bamboo with a hot metal stamp, and a slip was pressed into each brick. The bricks went out four to a brown paper bag, by water through Vietnam. Around 2000 a merchant from Taiwan found Zou’s new works in Anning, holding one of the slips, and asked for the brick to be made again. Buyers from Guangdong came the same way.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The 1997 bricks and their bamboo slips",
+        "text": "Mr Yang’s 1997 bricks carried a slip of bamboo where a paper ticket would usually go. There was no direct trade or shipping with Taiwan yet, and nothing in the mainland’s simplified characters was allowed on the packing. So the name of the tea was burned into the bamboo with a hot metal stamp, and a slip was pressed into each brick. The bricks went out four to a brown paper bag, by water through Vietnam. Around 2000 a merchant from Taiwan found Zou’s new works in Anning, holding one of the slips, and asked for the brick to be made again. Buyers from Guangdong came the same way.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-1DA9FE0D8340F33CBEB0A7AF",
+          "EVIDENCE-4117BF3637079518B8737E8E",
+          "EVIDENCE-0312DEE1CFF9BAFE7F9CE142",
+          "EVIDENCE-3119DB84E4C54546FADE84AE",
+          "EVIDENCE-95B34C115EBCA15FDDCBB57D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-tong-zhi:maker",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "maker",
+    "label": "Who makes it",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "卢国龄",
+        "pinyin": "lú guólíng",
+        "gloss": "Lu Guoling"
+      }
+    ],
+    "rev": 1,
+    "scope": "Who makes Lao Tong Zhi",
+    "text": "Lao Tong Zhi is a brand of Haiwan Tea, the company Zou Bingliang and Lu Guoling started in 1999 in Anning, beside Kunming. Zou came to it from Menghai Tea Factory, and had been there when ripe pu’er was being worked out. When Yunnan’s factories sent people to Guangdong to learn wet piling, Zou was one of the two who went from Menghai. Zou then ran the factory from 1984 to 1997.",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017",
+      "puer-magazine-lao-tong-zhi-2024",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Who makes Lao Tong Zhi",
+        "text": "Lao Tong Zhi is a brand of Haiwan Tea, the company Zou Bingliang and Lu Guoling started in 1999 in Anning, beside Kunming. Zou came to it from Menghai Tea Factory, and had been there when ripe pu’er was being worked out. When Yunnan’s factories sent people to Guangdong to learn wet piling, Zou was one of the two who went from Menghai. Zou then ran the factory from 1984 to 1997.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-24998C6AC93CA53FF39F4DD8",
+          "EVIDENCE-EED4C387DBAA681D7F8FB887",
+          "EVIDENCE-30C67912350C8519A7B00C8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-tong-zhi:name",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "name",
+    "label": "The tea named for a nickname",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "老同志",
+        "pinyin": "lǎo tóngzhì",
+        "gloss": "old comrade"
+      },
+      {
+        "original": "邹炳良",
+        "pinyin": "zōu bǐngliáng",
+        "gloss": "Zou Bingliang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lao Tong Zhi: where the name comes from",
+    "text": "Lao Tong Zhi means “old comrade,” and the comrade is a real person. In 1997 a tea merchant from Taiwan, Mr Yang, came to Kunming to find Zou Bingliang, who had run Menghai Tea Factory for years. Yang wanted a batch of ripe pu’er bricks to sell at home. Zou made them, Yang called Zou “old comrade,” and that became the name of the bricks. Zou’s daughter was telling the story to Pu’er Magazine years later when Zou broke in: “Back then the old comrade meant me.” Haiwan Tea, the company Zou helped to start in 1999, registered it as a brand in 2003.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lao Tong Zhi: where the name comes from",
+        "text": "Lao Tong Zhi means “old comrade,” and the comrade is a real person. In 1997 a tea merchant from Taiwan, Mr Yang, came to Kunming to find Zou Bingliang, who had run Menghai Tea Factory for years. Yang wanted a batch of ripe pu’er bricks to sell at home. Zou made them, Yang called Zou “old comrade,” and that became the name of the bricks. Zou’s daughter was telling the story to Pu’er Magazine years later when Zou broke in: “Back then the old comrade meant me.” Haiwan Tea, the company Zou helped to start in 1999, registered it as a brand in 2003.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-9274A2D6F31D8A16346276B1",
+          "EVIDENCE-D3FE519038B6B6365DC3A054",
+          "EVIDENCE-023B1BD9E577B162CCC893E9",
+          "EVIDENCE-EED4C387DBAA681D7F8FB887",
+          "EVIDENCE-8508C97AE3D618D36DE98A71"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-tong-zhi:name-line",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "name-line",
+    "label": "An old comrade, in one line",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lao Tong Zhi: where the name comes from",
+    "text": "Lao Tong Zhi, Haiwan Tea’s pu’er brand, means “old comrade,” which is what a Taiwanese buyer called the tea maker Zou Bingliang.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lao Tong Zhi: where the name comes from",
+        "text": "Lao Tong Zhi, Haiwan Tea’s pu’er brand, means “old comrade,” which is what a Taiwanese buyer called the tea maker Zou Bingliang.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-D3FE519038B6B6365DC3A054"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-tong-zhi:name-why",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "name-why",
+    "label": "Why a Taiwanese buyer said comrade",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "同志",
+        "pinyin": "tóngzhì",
+        "gloss": "comrade; same will"
+      },
+      {
+        "original": "邹晓兰",
+        "pinyin": "zōu xiǎolán",
+        "gloss": "Zou Xiaolan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lao Tong Zhi: why the word comrade",
+    "text": "Tongzhi, comrade, is made of two words, same and will: someone who wants what you want. With lao, old, in front, it became a respectful name in mainland China after 1949 for an admired elder, or for someone who had done outstanding work in a field. Zou’s daughter, Zou Xiaolan, remembers that people who came from Taiwan and Hong Kong in those years had real feeling for the mainland, and liked to call people comrade when they met. When the buyer from Taiwan said it to Zou in 1997, Zou had been working in tea for close to forty years, and the name stuck.",
+    "sourceIds": [
+      "haiwan-name-story-2024",
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Lao Tong Zhi: why the word comrade",
+        "text": "Tongzhi, comrade, is made of two words, same and will: someone who wants what you want. With lao, old, in front, it became a respectful name in mainland China after 1949 for an admired elder, or for someone who had done outstanding work in a field. Zou’s daughter, Zou Xiaolan, remembers that people who came from Taiwan and Hong Kong in those years had real feeling for the mainland, and liked to call people comrade when they met. When the buyer from Taiwan said it to Zou in 1997, Zou had been working in tea for close to forty years, and the name stuck.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-6DC78025AB19676957FA6113",
+          "EVIDENCE-DA29078A025D3146F2452BC5",
+          "EVIDENCE-7C9C2EA42277F2AC30D762F5",
+          "EVIDENCE-998F92A8AC1DDEDB63B41E96"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-xian-weng:definition",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "definition",
+    "label": "The old immortal",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [
+      {
+        "original": "老仙翁",
+        "pinyin": "lao xian weng",
+        "gloss": "old immortal"
+      }
+    ],
+    "rev": 2,
+    "scope": "Name, scent family and the mother tree",
+    "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Name, scent family and the mother tree",
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. That mother tree is reported dead since the 2000s. The tea on sale comes from its descendants.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on name, scent family and the loss of the tree",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Name, scent family and the mother tree",
+        "text": "Lao Xian Weng, the old immortal, is a Phoenix Mountain bush grown for Dancong, usually placed in the gardenia family, Huang Zhi Xiang. The name is the one given to the white bearded god of long life in Chinese pictures, and it honours the great age of the tree the bushes were taken from. Accounts differ on whether that mother tree still stands. The tea on sale comes from its descendants.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: reports conflict on the mother tree, so the page now says so; wording suggested by the reader",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "lao-xian-weng:dna-why",
+    "pageId": "lao-xian-weng",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "lao-xian-weng"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One sample in one chloroplast study",
+        "text": "Lao Xian Weng was one of the 30 Dancong kinds in a 2022 chloroplast study. This DNA comes down through the seed parent alone. Its closest partner was Rou Gui Xiang, the cinnamon scented tea, and not one of the gardenia bushes it is usually grouped with. That is a small lesson in how Phoenix names work: the scent families are made by the nose, and they do not have to follow descent. All 30 genomes were very alike and pollen parents cannot be seen this way, so the pair is a hint of a shared mother line and no more.",
+        "approvedAt": "2026-12-29",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
+        "evidenceIds": [
+          "EVIDENCE-A7649D68E928E2824AAE3FC2"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "laoshan-green:definition",
     "pageId": "laoshan-green",
     "sectionKey": "definition",
@@ -676,308 +975,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-F812DDAC3174A78AF144321F"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lapsang:smoke-why",
-    "pageId": "lapsang",
-    "sectionKey": "smoke-why",
-    "label": "What the pine smoke leaves behind",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "wuyi mountains"
-      ],
-      "name_any": [
-        "lapsang",
-        "zhengshan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "What the pine smoke leaves behind",
-    "text": "A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made.",
-    "sourceIds": [
-      "souchong-smoking-stages-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the pine smoke leaves behind",
-        "text": "A 2024 study in Food Chemistry: X made Souchong black tea with smoke added at different stages and compared it with traditional Lapsang. Guaiacol, nerolidol, beta-caryophyllene and alpha-terpineol, all known for woody or smoky smells, stood out in the traditional tea. Smoke added only at the drying stage, with a special fuel rod in place of pinewood, gave the same compounds at significantly lower levels and a softer smell. How much smoke a Lapsang carries is a matter of how and when it is made.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian, 2026-12-15 14:48 ('ready to start filling this out for all of the teas'), overnight chips run; every excerpt checked word for word against the fetched source (Food Chemistry: X 2024-12-29).",
-        "evidenceIds": [
-          "EVIDENCE-6B15F345472A3A63DF551D44"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lei-kou-chai:definition",
-    "pageId": "lei-kou-chai",
-    "sectionKey": "definition",
-    "label": "The tree that was struck",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lei-kou-chai"
-    },
-    "terms": [
-      {
-        "original": "雷扣柴",
-        "pinyin": "lei kou chai",
-        "gloss": "wood struck by lightning"
-      }
-    ],
-    "rev": 2,
-    "scope": "Name story and scent family",
-    "text": "Lei Kou Chai means wood struck by lightning. The story told of its mother tree on Phoenix Mountain is that lightning struck it and it slowly died, but cuttings were taken in time, and the bushes grown from them carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Name story and scent family",
-        "text": "Lei Kou Chai means wood struck by lightning. Its mother tree on Phoenix Mountain was hit in a storm and lived, and the bushes grown from it carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Several independent Chinese lists agree on the lightning; both scent placings are given because lists differ",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Name story and scent family",
-        "text": "Lei Kou Chai means wood struck by lightning. The story told of its mother tree on Phoenix Mountain is that lightning struck it and it slowly died, but cuttings were taken in time, and the bushes grown from them carry the name. It is usually placed in the orchid family, Zhi Lan Xiang, though some lists put it with ginger flower.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by an independent Opus reader under Adrian's written rules, 2026-12-29: accounts say the struck tree withered and was saved by cuttings; none says it lived",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "lei-kou-chai:dna-why",
-    "pageId": "lei-kou-chai",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "lei-kou-chai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "A 2022 study compared the chloroplast genomes of 30 Dancong kinds, DNA that comes down from the seed parent. Lei Kou Chai paired most closely with Ba Xian, eight immortals, a well known orchid tea. Lists disagree on whether Lei Kou Chai smells of orchid or of ginger flower, and this does not decide it, since bushes from different scent families paired in the same study. The genomes were very alike across all the teas and the pollen side is unseen, so the pairing is a hint of kinship and no more.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "One sample in one chloroplast study",
-        "text": "A 2022 study compared the chloroplast genomes of 30 Dancong kinds, DNA that comes down from the seed parent. Lei Kou Chai paired most closely with Ba Xian, eight immortals, a well known orchid tea. Lists disagree on whether Lei Kou Chai smells of orchid or of ginger flower, and this does not decide it, since bushes from different scent families paired in the same study. The genomes were very alike across all the teas and the pollen side is unseen, so the pairing is a hint of kinship and no more.",
-        "approvedAt": "2026-12-29",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-29: Liu 2022 opened; pair and the authors own caution matched",
-        "evidenceIds": [
-          "EVIDENCE-A7649D68E928E2824AAE3FC2"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "li-shan:history",
-    "pageId": "li-shan",
-    "sectionKey": "history",
-    "label": "From orchards to tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "How tea arrived in Li Shan after fruit orchards; no start date or planter established",
-    "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How tea arrived in Li Shan after fruit orchards; no start date or planter established",
-        "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "li-shan:on-a-label",
-    "pageId": "li-shan",
-    "sectionKey": "on-a-label",
-    "label": "Li Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      },
-      {
-        "original": "福壽山",
-        "pinyin": "Fúshòushān",
-        "gloss": "Fushoushan farm"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name Li Shan on a tea label does and does not establish",
-    "text": "Li Shan on a label is a trade place name, and its edges are not fixed. Neighbouring high ground, such as Fu Shou Shan farm and the gardens near Da Yu Ling, is sometimes sold as Li Shan and sometimes under its own name. Some sellers say a tea sold as Li Shan should come from above 2,000 metres, but this is not a common rule. A label that says Li Shan but gives no garden, height or harvest season does not say much beyond the general area.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the name Li Shan on a tea label does and does not establish",
-        "text": "Li Shan on a label is a trade place name, and its edges are not fixed. Neighbouring high ground, such as Fu Shou Shan farm and the gardens near Da Yu Ling, is sometimes sold as Li Shan and sometimes under its own name. Some sellers say a tea sold as Li Shan should come from above 2,000 metres, but this is not a common rule. A label that says Li Shan but gives no garden, height or harvest season does not say much beyond the general area.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "li-shan:soldiers-story",
-    "pageId": "li-shan",
-    "sectionKey": "soldiers-story",
-    "label": "A hundred soldiers on foot",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan",
-        "lishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福壽山農場",
-        "pinyin": "fúshòushān nóngchǎng",
-        "gloss": "Fushoushan Farm"
-      },
-      {
-        "original": "榮民",
-        "pinyin": "róngmín",
-        "gloss": "retired soldiers"
-      },
-      {
-        "original": "總統茶",
-        "pinyin": "zǒngtǒng chá",
-        "gloss": "the president’s tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
-    "sourceIds": [
-      "taiwan-tea-news-dayuling-2014",
-      "wikipedia-zh-fushoushan",
-      "wikipedia-zh-lishan-tea"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-A2E2B8A2E7A5C93F24ABD490",
-          "EVIDENCE-A990AB65D866DE5FA9623D3A",
-          "EVIDENCE-3DD0595FAB5B4F85A9D9860A",
-          "EVIDENCE-0725E5F24AA4A62E435EC3AF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "li-shan:taichung-or-nantou",
-    "pageId": "li-shan",
-    "sectionKey": "taichung-or-nantou",
-    "label": "Taichung or Nantou",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "和平",
-        "pinyin": "Hépíng",
-        "gloss": "Heping District, Taichung"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which county Li Shan belongs to and why records sometimes say Nantou",
-    "text": "Most places put Li Shan in Heping District, Taichung City, not in Nantou. A few seller pages file it under Nantou, and it sits close to the Nantou border, near Ren'ai Township, which is probably why the two are mixed. A record that says Lishan, Nantou follows that looser habit. Treat Taichung as the usual answer for the place, and treat the county on a seller's label as a convenience.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Which county Li Shan belongs to and why records sometimes say Nantou",
-        "text": "Most places put Li Shan in Heping District, Taichung City, not in Nantou. A few seller pages file it under Nantou, and it sits close to the Nantou border, near Ren'ai Township, which is probably why the two are mixed. A record that says Lishan, Nantou follows that looser habit. Treat Taichung as the usual answer for the place, and treat the county on a seller's label as a convenience.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

@@ -5,6 +5,43 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "jinzhai-county-lu-an",
+    "slug": "jinzhai-county-lu-an",
+    "kind": "tea_area",
+    "label": "Jinzhai",
+    "visibility": "public",
+    "nativeName": "金寨县",
+    "parentId": "anhui",
+    "leaf": "green",
+    "sourceIds": [
+      "guapian-germplasm-2025",
+      "wiki-jinzhai-zh"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "The Dabie mountains corner of Anhui",
+        "sourceIds": [
+          "wiki-jinzhai-zh"
+        ]
+      },
+      {
+        "key": "guapian-ground",
+        "label": "Core ground of Guapian",
+        "sourceIds": [
+          "guapian-germplasm-2025"
+        ]
+      },
+      {
+        "key": "local-bushes-why",
+        "label": "Why the local bushes matter",
+        "sourceIds": [
+          "guapian-germplasm-2025"
+        ]
+      }
+    ]
+  },
+  {
     "id": "jiu-qu-hong-mei",
     "slug": "jiu-qu-hong-mei",
     "kind": "tea_type",
@@ -875,104 +912,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Green tea and Taiwanese oolong",
         "sourceIds": [
           "vietnam-wild-ancient-teas-molecules-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lao-man-e",
-    "slug": "lao-man-e",
-    "kind": "tea_area",
-    "label": "Lao Man'e",
-    "visibility": "public",
-    "nativeName": "老曼峨",
-    "parentId": "bulang-mountain",
-    "leaf": "sheng",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p17",
-      "global-tea-hut-2021-07-p27",
-      "wang-xishuangbanna-metabolomics-2026",
-      "yan-laomane-consecration-2023",
-      "zhang-puerh-raw-material-2022"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Lao Man'e is",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p17",
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "The village the others paid",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "salt-story",
-        "label": "Fifty kilos of tea for one of salt",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "temple-and-trees",
-        "label": "Temple and tea trees",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27",
-          "yan-laomane-consecration-2023"
-        ]
-      },
-      {
-        "key": "bitter-and-sweet",
-        "label": "Bitter tea and sweet tea",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "against-neighbours",
-        "label": "Beside Banzhang",
-        "sourceIds": [
-          "global-tea-hut-2021-07-p27"
-        ]
-      },
-      {
-        "key": "bitterness-why",
-        "label": "What bitterness is made of",
-        "sourceIds": [
-          "wang-xishuangbanna-metabolomics-2026",
-          "zhang-puerh-raw-material-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "lao-xian-weng",
-    "slug": "lao-xian-weng",
-    "kind": "cultivar",
-    "label": "Lao Xian Weng",
-    "visibility": "public",
-    "nativeName": "老仙翁",
-    "growsIn": "phoenix-mountain",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The old immortal",
-        "sourceIds": []
-      },
-      {
-        "key": "dna-why",
-        "label": "What the mother line says",
-        "sourceIds": [
-          "liu-2022-oolong-chloroplast"
         ]
       }
     ]

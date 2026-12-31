@@ -5,6 +5,182 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "longji-tea",
+    "slug": "longji-tea",
+    "kind": "tea_type",
+    "label": "Longji tea",
+    "visibility": "public",
+    "nativeName": "龙脊茶",
+    "parentId": "green",
+    "madeIn": [
+      "guangxi"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "guilin-daily-tea-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea from the Dragon’s Backbone",
+        "sourceIds": [
+          "guilin-daily-tea-2022"
+        ]
+      },
+      {
+        "key": "stone-story",
+        "label": "The villagers who took it to the prefecture",
+        "sourceIds": [
+          "guilin-daily-tea-2022"
+        ]
+      },
+      {
+        "key": "liudong-story",
+        "label": "The neighbours did it too",
+        "sourceIds": [
+          "guilin-daily-tea-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "longjing",
+    "slug": "longjing",
+    "kind": "tea_type",
+    "label": "Longjing (Dragon Well)",
+    "visibility": "public",
+    "nativeName": "龙井",
+    "parentId": "green",
+    "madeIn": [
+      "west-lake-hangzhou"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2019-07-p49",
+      "longjing-flat-aroma-2024",
+      "wiki-longjing-zh",
+      "wiki-xihu-longjing-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Longjing is",
+        "sourceIds": [
+          "wiki-longjing-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "One pan, no rolling",
+        "sourceIds": [
+          "wiki-xihu-longjing-zh"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "Temple tea to tribute",
+        "sourceIds": [
+          "global-tea-hut-2019-07-p49",
+          "wiki-longjing-zh"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "Old seed bushes and Number 43",
+        "sourceIds": []
+      },
+      {
+        "key": "chestnut-why",
+        "label": "Where the chestnut smell comes from",
+        "sourceIds": [
+          "longjing-flat-aroma-2024"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "luan-guapian",
+    "slug": "luan-guapian",
+    "kind": "tea_type",
+    "label": "Lu'an Guapian (Melon Seed)",
+    "visibility": "public",
+    "nativeName": "六安瓜片",
+    "parentId": "green",
+    "madeIn": [
+      "anhui"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p31",
+      "guapian-germplasm-2025",
+      "guapian-grain-rain-2024",
+      "guapian-roasting-2026",
+      "guapian-varieties-2024",
+      "wikipedia-luan-guapian-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A green tea with no bud",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p31",
+          "guapian-germplasm-2025"
+        ]
+      },
+      {
+        "key": "picking",
+        "label": "Waiting for Grain Rain",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p31",
+          "guapian-grain-rain-2024"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Three fires, the last one fierce",
+        "sourceIds": [
+          "guapian-roasting-2026"
+        ]
+      },
+      {
+        "key": "roast-why",
+        "label": "What the fire changes",
+        "sourceIds": [
+          "guapian-roasting-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "A name about a century old",
+        "sourceIds": [
+          "wikipedia-luan-guapian-zh"
+        ]
+      },
+      {
+        "key": "bushes",
+        "label": "The bushes behind it",
+        "sourceIds": [
+          "guapian-varieties-2024"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p31",
+          "guapian-grain-rain-2024",
+          "guapian-roasting-2026",
+          "guapian-varieties-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "lugu",
     "slug": "lugu",
     "kind": "tea_area",
@@ -778,186 +954,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "What people often notice",
         "sourceIds": [
           "ou-meizhan-2025"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "meiryoku",
-    "slug": "meiryoku",
-    "kind": "cultivar",
-    "label": "Meiryoku",
-    "visibility": "public",
-    "nativeName": "めいりょく",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Meiryoku is",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "What growers see in it",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father who may not be the one on record",
-        "sourceIds": [
-          "japan-ssr-parentage-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "meitan-cuiya",
-    "slug": "meitan-cuiya",
-    "kind": "tea_type",
-    "label": "Meitan Cuiya",
-    "visibility": "public",
-    "nativeName": "湄潭翠芽",
-    "parentId": "green",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "paper-guizhou-teas-2019",
-      "sohu-meitan-chen-yingsong-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Like a sunflower seed",
-        "sourceIds": [
-          "paper-guizhou-teas-2019",
-          "sohu-meitan-chen-yingsong-2022"
-        ]
-      },
-      {
-        "key": "university-story",
-        "label": "The university that moved in",
-        "sourceIds": [
-          "sohu-meitan-chen-yingsong-2022"
-        ]
-      },
-      {
-        "key": "wooden-story",
-        "label": "The factory made of wood",
-        "sourceIds": [
-          "sohu-meitan-chen-yingsong-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mengding-ganlu-green",
-    "slug": "mengding-ganlu-green",
-    "kind": "tea_type",
-    "label": "Mengding Ganlu",
-    "visibility": "public",
-    "nativeName": "蒙顶甘露",
-    "parentId": "green",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "green",
-    "sourceIds": [
-      "mengding-green-aroma-2025",
-      "mengshan-ganlu-aroma-2014",
-      "wikipedia-mengding-ganlu-en"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The sweet dew of Meng Mountain",
-        "sourceIds": [
-          "wikipedia-mengding-ganlu-en"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three pannings, three rollings",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "An old name on a remade tea",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma-why",
-        "label": "What a sweet dew smells of",
-        "sourceIds": [
-          "mengding-green-aroma-2025",
-          "mengshan-ganlu-aroma-2014"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mengding-huangya",
-    "slug": "mengding-huangya",
-    "kind": "tea_type",
-    "label": "Mengding Huangya",
-    "visibility": "public",
-    "nativeName": "蒙顶黄芽",
-    "parentId": "yellow",
-    "madeIn": [
-      "mengding-mountain-ya-an"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "mengding-bud-yellow-aroma-2026",
-      "mengding-bud-yellow-taste-2026",
-      "wiki-mengding-huangya-zh"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The yellow bud of Mengding",
-        "sourceIds": [
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "making",
-        "label": "Three yellowings, three fryings",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From tribute to the Republic",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026",
-          "wiki-mengding-huangya-zh"
-        ]
-      },
-      {
-        "key": "sweetness-why",
-        "label": "Which round does the work",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026",
-          "mengding-bud-yellow-taste-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "mengding-bud-yellow-aroma-2026"
         ]
       }
     ]

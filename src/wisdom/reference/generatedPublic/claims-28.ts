@@ -3,6 +3,83 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "lam-dong-province:where-it-is",
+    "pageId": "lam-dong-province",
+    "sectionKey": "where-it-is",
+    "label": "Where Lam Dong is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lam dong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Location, 2025 merger and the tea plateaus",
+    "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
+    "sourceIds": [
+      "wikipedia-lam-dong"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:against-neighbours",
+    "pageId": "lao-man-e",
+    "sectionKey": "against-neighbours",
+    "label": "Beside Banzhang",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Comparison with Lao Banzhang.",
+    "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-man-e:bitter-and-sweet",
+    "pageId": "lao-man-e",
+    "sectionKey": "bitter-and-sweet",
+    "label": "Bitter tea and sweet tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "lao mane"
+      ]
+    },
+    "terms": [
+      {
+        "original": "苦茶",
+        "pinyin": "ku cha",
+        "gloss": "bitter tea"
+      },
+      {
+        "original": "甜茶",
+        "pinyin": "tian cha",
+        "gloss": "sweet tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The two local categories of old garden tea.",
+    "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
+    "sourceIds": [
+      "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "lao-man-e:bitterness-why",
     "pageId": "lao-man-e",
     "sectionKey": "bitterness-why",
@@ -130,6 +207,143 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "global-tea-hut-2021-07-p17",
       "global-tea-hut-2021-07-p27"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-tong-zhi:bamboo-slip",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "bamboo-slip",
+    "label": "The slip of bamboo",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "竹片",
+        "pinyin": "zhúpiàn",
+        "gloss": "slip of bamboo"
+      }
+    ],
+    "rev": 1,
+    "scope": "The 1997 bricks and their bamboo slips",
+    "text": "Mr Yang’s 1997 bricks carried a slip of bamboo where a paper ticket would usually go. There was no direct trade or shipping with Taiwan yet, and nothing in the mainland’s simplified characters was allowed on the packing. So the name of the tea was burned into the bamboo with a hot metal stamp, and a slip was pressed into each brick. The bricks went out four to a brown paper bag, by water through Vietnam. Around 2000 a merchant from Taiwan found Zou’s new works in Anning, holding one of the slips, and asked for the brick to be made again. Buyers from Guangdong came the same way.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-tong-zhi:maker",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "maker",
+    "label": "Who makes it",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "卢国龄",
+        "pinyin": "lú guólíng",
+        "gloss": "Lu Guoling"
+      }
+    ],
+    "rev": 1,
+    "scope": "Who makes Lao Tong Zhi",
+    "text": "Lao Tong Zhi is a brand of Haiwan Tea, the company Zou Bingliang and Lu Guoling started in 1999 in Anning, beside Kunming. Zou came to it from Menghai Tea Factory, and had been there when ripe pu’er was being worked out. When Yunnan’s factories sent people to Guangdong to learn wet piling, Zou was one of the two who went from Menghai. Zou then ran the factory from 1984 to 1997.",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017",
+      "puer-magazine-lao-tong-zhi-2024",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-tong-zhi:name",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "name",
+    "label": "The tea named for a nickname",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "老同志",
+        "pinyin": "lǎo tóngzhì",
+        "gloss": "old comrade"
+      },
+      {
+        "original": "邹炳良",
+        "pinyin": "zōu bǐngliáng",
+        "gloss": "Zou Bingliang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lao Tong Zhi: where the name comes from",
+    "text": "Lao Tong Zhi means “old comrade,” and the comrade is a real person. In 1997 a tea merchant from Taiwan, Mr Yang, came to Kunming to find Zou Bingliang, who had run Menghai Tea Factory for years. Yang wanted a batch of ripe pu’er bricks to sell at home. Zou made them, Yang called Zou “old comrade,” and that became the name of the bricks. Zou’s daughter was telling the story to Pu’er Magazine years later when Zou broke in: “Back then the old comrade meant me.” Haiwan Tea, the company Zou helped to start in 1999, registered it as a brand in 2003.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-tong-zhi:name-line",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "name-line",
+    "label": "An old comrade, in one line",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Lao Tong Zhi: where the name comes from",
+    "text": "Lao Tong Zhi, Haiwan Tea’s pu’er brand, means “old comrade,” which is what a Taiwanese buyer called the tea maker Zou Bingliang.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "lao-tong-zhi:name-why",
+    "pageId": "lao-tong-zhi",
+    "sectionKey": "name-why",
+    "label": "Why a Taiwanese buyer said comrade",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "lao-tong-zhi"
+    },
+    "terms": [
+      {
+        "original": "同志",
+        "pinyin": "tóngzhì",
+        "gloss": "comrade; same will"
+      },
+      {
+        "original": "邹晓兰",
+        "pinyin": "zōu xiǎolán",
+        "gloss": "Zou Xiaolan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lao Tong Zhi: why the word comrade",
+    "text": "Tongzhi, comrade, is made of two words, same and will: someone who wants what you want. With lao, old, in front, it became a respectful name in mainland China after 1949 for an admired elder, or for someone who had done outstanding work in a field. Zou’s daughter, Zou Xiaolan, remembers that people who came from Taiwan and Hong Kong in those years had real feeling for the mainland, and liked to call people comrade when they met. When the buyer from Taiwan said it to Zou in 1997, Zou had been working in tea for close to forty years, and the name stuck.",
+    "sourceIds": [
+      "haiwan-name-story-2024",
+      "puer-magazine-lao-tong-zhi-2024"
     ],
     "reviewState": "approved"
   },
@@ -732,239 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "How tea arrived in Li Shan after fruit orchards; no start date or planter established",
     "text": "Fruit came to Li Shan before tea. After the Central Cross-Island Highway opened, the high ground was settled and planted with temperate fruit, and Li Shan became known for its pears. Tea was planted among the orchards later, in the last decades of the twentieth century, and it spread because the leaf sold well. By the 1990s Li Shan counted as one of Taiwan's main high mountain tea names. Places do not agree on who planted the first tea or in which year, so no start date is given here.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "li-shan:on-a-label",
-    "pageId": "li-shan",
-    "sectionKey": "on-a-label",
-    "label": "Li Shan on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      },
-      {
-        "original": "福壽山",
-        "pinyin": "Fúshòushān",
-        "gloss": "Fushoushan farm"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name Li Shan on a tea label does and does not establish",
-    "text": "Li Shan on a label is a trade place name, and its edges are not fixed. Neighbouring high ground, such as Fu Shou Shan farm and the gardens near Da Yu Ling, is sometimes sold as Li Shan and sometimes under its own name. Some sellers say a tea sold as Li Shan should come from above 2,000 metres, but this is not a common rule. A label that says Li Shan but gives no garden, height or harvest season does not say much beyond the general area.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "li-shan:soldiers-story",
-    "pageId": "li-shan",
-    "sectionKey": "soldiers-story",
-    "label": "A hundred soldiers on foot",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan",
-        "lishan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "福壽山農場",
-        "pinyin": "fúshòushān nóngchǎng",
-        "gloss": "Fushoushan Farm"
-      },
-      {
-        "original": "榮民",
-        "pinyin": "róngmín",
-        "gloss": "retired soldiers"
-      },
-      {
-        "original": "總統茶",
-        "pinyin": "zǒngtǒng chá",
-        "gloss": "the president’s tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In the autumn of 1957, before the road was open, a party of old soldiers walked up here from Guguan. A hundred was the official number, though there were really fewer. They had come to Taiwan with the army that lost the war in China, most of them were single, and they couldn’t go home. They had been picked for being strong, and each man carried dry food for three days. On the third day they came out onto open grassland and stopped.\n\nThey split into five groups, built huts, and named their camps after the great dynasties: Zhou, Han, Tang, Song and Ming. The first job was vegetables, to feed the men who were building the road up behind them. Then they tried fruit, and failed for years. In the early 1960s the peaches, plums and pears did well at last, and Li Shan was known for them all over Taiwan.\n\nThe place is called Fushoushan Farm. It planted tea too, in the 1970s or in 1980, depending on who is telling it, and others on the mountain followed. One president after another served the farm’s tea to guests from abroad, so people call it the president’s tea.",
-    "sourceIds": [
-      "taiwan-tea-news-dayuling-2014",
-      "wikipedia-zh-fushoushan",
-      "wikipedia-zh-lishan-tea"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "li-shan:taichung-or-nantou",
-    "pageId": "li-shan",
-    "sectionKey": "taichung-or-nantou",
-    "label": "Taichung or Nantou",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "和平",
-        "pinyin": "Hépíng",
-        "gloss": "Heping District, Taichung"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "Which county Li Shan belongs to and why records sometimes say Nantou",
-    "text": "Most places put Li Shan in Heping District, Taichung City, not in Nantou. A few seller pages file it under Nantou, and it sits close to the Nantou border, near Ren'ai Township, which is probably why the two are mixed. A record that says Lishan, Nantou follows that looser habit. Treat Taichung as the usual answer for the place, and treat the county on a seller's label as a convenience.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "li-shan:where-it-is",
-    "pageId": "li-shan",
-    "sectionKey": "where-it-is",
-    "label": "Where Li Shan is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      },
-      {
-        "original": "華崗",
-        "pinyin": "Huágǎng",
-        "gloss": "Hua Gang, a sub-area of Li Shan"
-      }
-    ],
-    "rev": 2,
-    "scope": "Li Shan as a tea area in central Taiwan and the altitude its gardens are quoted at",
-    "text": "Li Shan, which means Pear Mountain, is a high mountain area in the middle of Taiwan, on the Central Cross-Island Highway. It is a tea area and also a town, with orchards of pears, peaches and apples around it. The tea gardens are among the highest in Taiwan, at roughly 1,800 to 2,500 metres, though places quote the range differently and some start as low as about 1,450. On a tea record the name covers the whole area, and a garden or sub-area inside it, such as Hua Gang, is the finer place.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "li-shan:why-people-value-it",
-    "pageId": "li-shan",
-    "sectionKey": "why-people-value-it",
-    "label": "Why people value Li Shan tea",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "li shan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "梨山",
-        "pinyin": "Líshān",
-        "gloss": "Li Shan; Pear Mountain"
-      },
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The high mountain oolong style and conditions of Li Shan, as sellers and growers describe it",
-    "text": "Li Shan is valued for cold. At this height the nights are cool, mist and cloud sit on the slopes, there is little direct sun, and frost or snow can reach the gardens in winter. Leaves grow slowly, come out thick and soft, and are said to carry more sweetness and less bitterness. The usual tea is a lightly oxidised, ball-rolled high mountain oolong, most often from the Qing Xin cultivar. Sellers describe it as sweet, thick in the mouth and clean, with a fresh green finish. The cold also limits how often it can be picked: spring and autumn crops are usual, and the coldest gardens may give only two or three harvests a year or skip winter. That, with the cost of working steep ground at this height, is why it is priced high.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lianghe:huilong-name-story",
-    "pageId": "lianghe",
-    "sectionKey": "huilong-name-story",
-    "label": "The tea that had no name",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lianghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "回龙茶",
-        "pinyin": "huílóng chá",
-        "gloss": "Huilong tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lianghe: The tea that had no name",
-    "text": "In December 1956 people from both sides of the border came together for a big celebration. China’s premier, Zhou Enlai, was there, and he served the Burmese prime minister, Ba Swe, some of the local tea.\n\nAfterwards he asked what it was and where it came from. One of the province’s leaders told him it was the pan-dried tea from Huilong hamlet in Dachang. “Huilong village, Huilong tea,” said Zhou. “Good tea!”\n\nThe news got back to Dachang, and it has been called Huilong tea ever since.",
-    "sourceIds": [
-      "zhwiki-dachang-township-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lianghe:poppy-story",
-    "pageId": "lianghe",
-    "sectionKey": "poppy-story",
-    "label": "Pull up the poppies, plant tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lianghe"
-      ]
-    },
-    "terms": [
-      {
-        "original": "孙朝钦",
-        "pinyin": "sūn cháoqīn",
-        "gloss": "Sun Chaoqin"
-      },
-      {
-        "original": "封维德",
-        "pinyin": "fēng wéidé",
-        "gloss": "Feng Weide"
-      },
-      {
-        "original": "种茶浅说",
-        "pinyin": "zhòng chá qiǎn shuō",
-        "gloss": "Simple Talks on Growing Tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lianghe: Pull up the poppies, plant tea",
-    "text": "Huilong is a green tea dried in a hot pan. It smells of roast chestnuts, and it’s strong without being harsh.\n\nA hundred years ago the crop to grow around here was opium. Tea trees were chopped down all over Dehong to make room for poppies.\n\nIn 1941 a young farmer from Dachang called Sun Chaoqin went to a tea growing class over in Tengchong. He came home with one basket of tea seed and planted it at the hamlet of Huilong, on a piece of ground about a fifth the size of a football field.\n\nThree years later Lianghe got a new man in charge, Feng Weide. His father had been planting tea along the Longchuan river since 1912. Feng had more than thirty mule loads of tea seed brought in. He wrote a little book, Simple Talks on Growing Tea, printed 500 copies and gave them to the village heads. In August 1945 he put up a notice telling everyone to give up opium and plant tea. Then he bought a slope next to Huilong and planted one himself.\n\nIt took a while. The last of the poppies were only banned in 1954. By 2017 Lianghe had more than 3,500 hectares of tea.",
-    "sourceIds": [
-      "global-tea-hut-2017-08-p21",
-      "sohu-huilong-2018",
-      "thepaper-puchuan-tea-2020"
-    ],
     "reviewState": "approved"
   }
 ];

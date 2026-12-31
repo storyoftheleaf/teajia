@@ -6660,6 +6660,55 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "haiwan-tea",
+      "slug": "haiwan-tea",
+      "kind": "producer",
+      "label": "Haiwan Tea",
+      "nativeName": "海湾茶业",
+      "leaf": "shou",
+      "sourceIds": [
+        "hello-tea-cup-haiwan-2017",
+        "puer-magazine-lao-tong-zhi-2024",
+        "wikipedia-zh-kunming-factory-2026"
+      ],
+      "sections": [
+        {
+          "key": "maker-history-line",
+          "label": "Haiwan in one line",
+          "text": "Haiwan is the tea company Zou Bingliang and Lu Guoling started near Kunming after their years at Menghai Tea Factory.",
+          "sourceIds": [
+            "hello-tea-cup-haiwan-2017"
+          ]
+        },
+        {
+          "key": "maker-history",
+          "label": "A second start after Menghai",
+          "text": "Zou Bingliang and Lu Guoling had been in Yunnan’s tea trade since the 1950s and had both led Menghai Tea Factory. They retired from it in 1997. Two years later they started again, in Anning, a small city beside Kunming and a long way north of Menghai’s tea mountains. Zou was one of the two people Menghai had sent to Guangdong to learn wet piling, the method behind ripe pu’er. Haiwan, which means “bay,” was the name of the village where they built the works.",
+          "sourceIds": [
+            "hello-tea-cup-haiwan-2017",
+            "puer-magazine-lao-tong-zhi-2024",
+            "wikipedia-zh-kunming-factory-2026"
+          ]
+        },
+        {
+          "key": "brand-names",
+          "label": "Jia Jia, then Lao Tong Zhi",
+          "text": "Haiwan’s first brand was Jia Jia. At Menghai, Zou had launched the Dayi brand. After Zou left, the hope was simply to do better still, so the new brand was called Jia Jia, from jia, “add,” and jia, “good.” Lao Tong Zhi, “old comrade,” was already the name of a brick Zou had made in 1997. In 2002 teas came out under its mark of three sunflowers, which stand for harvest, hard work and a hopeful outlook, and in 2003 Haiwan registered Lao Tong Zhi as a brand.",
+          "sourceIds": [
+            "puer-magazine-lao-tong-zhi-2024"
+          ]
+        },
+        {
+          "key": "recipe-numbers",
+          "label": "The number that ends in 8",
+          "text": "Many pu’er teas carry a four digit number, a habit from the state factories, and Haiwan’s follow the same pattern. Take 9978. The 99 is for 1999, the year the company began. The 7 is the grade of the leaf. The 8 is Haiwan, in the place where 7542 and 7572 have a 2 for Menghai. That is how Zou explained it to Pu’er Magazine.",
+          "sourceIds": [
+            "puer-magazine-lao-tong-zhi-2024"
+          ]
+        }
+      ]
+    },
+    {
       "id": "hanoi-lotus-tea",
       "slug": "hanoi-lotus-tea",
       "kind": "tea_type",
@@ -10098,6 +10147,65 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
           "sourceIds": [
             "wang-xishuangbanna-metabolomics-2026",
             "zhang-puerh-raw-material-2022"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lao-tong-zhi",
+      "slug": "lao-tong-zhi",
+      "kind": "named_tea",
+      "label": "Lao Tong Zhi",
+      "nativeName": "老同志",
+      "classOf": "any",
+      "sourceIds": [
+        "haiwan-name-story-2024",
+        "hello-tea-cup-haiwan-2017",
+        "puer-magazine-lao-tong-zhi-2024",
+        "wikipedia-zh-kunming-factory-2026"
+      ],
+      "sections": [
+        {
+          "key": "name-line",
+          "label": "An old comrade, in one line",
+          "text": "Lao Tong Zhi, Haiwan Tea’s pu’er brand, means “old comrade,” which is what a Taiwanese buyer called the tea maker Zou Bingliang.",
+          "sourceIds": [
+            "puer-magazine-lao-tong-zhi-2024"
+          ]
+        },
+        {
+          "key": "name",
+          "label": "The tea named for a nickname",
+          "text": "Lao Tong Zhi means “old comrade,” and the comrade is a real person. In 1997 a tea merchant from Taiwan, Mr Yang, came to Kunming to find Zou Bingliang, who had run Menghai Tea Factory for years. Yang wanted a batch of ripe pu’er bricks to sell at home. Zou made them, Yang called Zou “old comrade,” and that became the name of the bricks. Zou’s daughter was telling the story to Pu’er Magazine years later when Zou broke in: “Back then the old comrade meant me.” Haiwan Tea, the company Zou helped to start in 1999, registered it as a brand in 2003.",
+          "sourceIds": [
+            "puer-magazine-lao-tong-zhi-2024"
+          ]
+        },
+        {
+          "key": "name-why",
+          "label": "Why a Taiwanese buyer said comrade",
+          "text": "Tongzhi, comrade, is made of two words, same and will: someone who wants what you want. With lao, old, in front, it became a respectful name in mainland China after 1949 for an admired elder, or for someone who had done outstanding work in a field. Zou’s daughter, Zou Xiaolan, remembers that people who came from Taiwan and Hong Kong in those years had real feeling for the mainland, and liked to call people comrade when they met. When the buyer from Taiwan said it to Zou in 1997, Zou had been working in tea for close to forty years, and the name stuck.",
+          "sourceIds": [
+            "haiwan-name-story-2024",
+            "puer-magazine-lao-tong-zhi-2024"
+          ]
+        },
+        {
+          "key": "bamboo-slip",
+          "label": "The slip of bamboo",
+          "text": "Mr Yang’s 1997 bricks carried a slip of bamboo where a paper ticket would usually go. There was no direct trade or shipping with Taiwan yet, and nothing in the mainland’s simplified characters was allowed on the packing. So the name of the tea was burned into the bamboo with a hot metal stamp, and a slip was pressed into each brick. The bricks went out four to a brown paper bag, by water through Vietnam. Around 2000 a merchant from Taiwan found Zou’s new works in Anning, holding one of the slips, and asked for the brick to be made again. Buyers from Guangdong came the same way.",
+          "sourceIds": [
+            "puer-magazine-lao-tong-zhi-2024"
+          ]
+        },
+        {
+          "key": "maker",
+          "label": "Who makes it",
+          "text": "Lao Tong Zhi is a brand of Haiwan Tea, the company Zou Bingliang and Lu Guoling started in 1999 in Anning, beside Kunming. Zou came to it from Menghai Tea Factory, and had been there when ripe pu’er was being worked out. When Yunnan’s factories sent people to Guangdong to learn wet piling, Zou was one of the two who went from Menghai. Zou then ran the factory from 1984 to 1997.",
+          "sourceIds": [
+            "hello-tea-cup-haiwan-2017",
+            "puer-magazine-lao-tong-zhi-2024",
+            "wikipedia-zh-kunming-factory-2026"
           ]
         }
       ]
@@ -25367,6 +25475,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10888334/"
     },
     {
+      "sourceId": "haiwan-name-story-2024",
+      "publisher": "Haiwan Tea",
+      "publisherRoleLabel": "Tea producer",
+      "title": "How much do you know about the story of the Lao Tong Zhi brand?",
+      "author": "",
+      "publishedDate": "2024-10-15",
+      "url": "https://m.ipucha.com/show-163-8467.html"
+    },
+    {
       "sourceId": "hangzhou-gongmei-2025",
       "publisher": "Foods",
       "publisherRoleLabel": "Original research",
@@ -25392,6 +25509,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "He Chang et al.",
       "publishedDate": "2022",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498329/"
+    },
+    {
+      "sourceId": "hello-tea-cup-haiwan-2017",
+      "publisher": "Hello Tea Cup",
+      "publisherRoleLabel": "Tea writer",
+      "title": "History of Haiwan Tea Industry",
+      "author": "Sonia",
+      "publishedDate": "2017-10-04",
+      "url": "https://helloteacup.com/2017/10/04/history-of-haiwan-tea-industry/"
     },
     {
       "sourceId": "hengzhou-zhwiki",
@@ -27147,6 +27273,15 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "Cheng Xin",
       "publishedDate": "2017-02",
       "url": "https://m.ipucha.com/show-24-7921.html"
+    },
+    {
+      "sourceId": "puer-magazine-lao-tong-zhi-2024",
+      "publisher": "Pu’er Magazine",
+      "publisherRoleLabel": "Tea magazine",
+      "title": "The friendly “old comrade,” the 97 ripe brick",
+      "author": "",
+      "publishedDate": "2024-08-21",
+      "url": "https://k.sina.cn/article_1835329250_6d64e6e2019015bh4.html"
     },
     {
       "sourceId": "puer-mountain-aroma-2024",

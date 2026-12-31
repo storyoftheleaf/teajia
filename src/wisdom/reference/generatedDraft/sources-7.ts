@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-tea-terms-2023",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea reference list",
+    "title": "Tea knowledge: a list of teas",
+    "author": "",
+    "publishedDate": "2023",
+    "url": "https://www.sohu.com/a/675502284_120818171"
+  },
+  {
+    "sourceId": "sohu-ten-yellow-teas-2020",
+    "publisher": "A Cup of Green Tea, on Sohu",
+    "publisherRoleLabel": "Tea guide",
+    "title": "Ten well-known yellow teas, where they come from and what is told about them",
+    "author": "",
+    "publishedDate": "2020-05-25",
+    "url": "https://www.sohu.com/a/397503791_100148576"
+  },
+  {
+    "sourceId": "sohu-terrace-tea-2017",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Where terrace tea came from",
+    "author": "",
+    "publishedDate": "2017-07-19",
+    "url": "https://www.sohu.com/a/158445345_259312"
+  },
+  {
     "sourceId": "sohu-three-bricks-2020",
     "publisher": "A tea writer on Sohu",
     "publisherRoleLabel": "Tea guide",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Wikipedia contributors",
     "publishedDate": "2026",
     "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%AE%89%E5%B8%82"
-  },
-  {
-    "sourceId": "wiki-huangcha-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Yellow tea (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E8%8C%B6"
-  },
-  {
-    "sourceId": "wiki-huangshan-district-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huangshan District",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%BB%84%E5%B1%B1%E5%8C%BA"
-  },
-  {
-    "sourceId": "wiki-huoshan-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Huoshan Huangya (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E9%9C%8D%E5%B1%B1%E9%BB%84%E8%8A%BD"
   }
 ];

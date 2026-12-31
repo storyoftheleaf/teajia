@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wuyi-roast-levels-2021",
+    "publisher": "RSC Advances",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Chemical characterization of Wuyi rock tea with different roasting degrees and their discrimination based on volatile profiles (Liu, Liu, Li, Yang, Wang, Kim, Wu, He, Li, Tu)",
+    "author": "",
+    "publishedDate": "2021-03-25",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8696517/"
+  },
+  {
+    "sourceId": "wuyi-rock-zones-microbes-2025",
+    "publisher": "Frontiers in Microbiology",
+    "publisherRoleLabel": "Peer-reviewed study",
+    "title": "Differences in abundance and functional intensity of characteristic microorganisms of tea plant rhizosphere soils contribute to the differentiation of tea quality in different rocky zones (Jia et al.)",
+    "author": "",
+    "publishedDate": "2025-11-14",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12660103/"
+  },
+  {
+    "sourceId": "xia-aroma-2026",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Aroma evolution of Anhua Qianliang tea across different storage years",
+    "author": "Xia M",
+    "publishedDate": "2026-07",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13330534/"
+  },
+  {
     "sourceId": "xia-taste-2026",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",

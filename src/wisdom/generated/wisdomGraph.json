@@ -1050,6 +1050,13 @@
       "growsIn": "phoenix-mountain"
     },
     {
+      "id": "haiwan-tea",
+      "label": "Haiwan Tea",
+      "kind": "producer",
+      "cn": "海湾茶业",
+      "leaf": "shou"
+    },
+    {
       "id": "hanoi-lotus-tea",
       "label": "Hanoi lotus tea",
       "kind": "tea_type",
@@ -1640,6 +1647,16 @@
       "cn": "老曼峨",
       "leaf": "sheng",
       "parent": "bulang-mountain"
+    },
+    {
+      "id": "lao-tong-zhi",
+      "label": "Lao Tong Zhi",
+      "kind": "named_tea",
+      "cn": "老同志",
+      "open": "any",
+      "foundOn": [
+        "shou"
+      ]
     },
     {
       "id": "lao-xian-weng",
@@ -5323,6 +5340,13 @@
       "pages": [
         "white",
         "yunnan-white"
+      ]
+    },
+    {
+      "id": "holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09",
+      "pages": [
+        "lao-tong-zhi",
+        "shou"
       ]
     }
   ]
