@@ -14,6 +14,7 @@ import { TeaInventory } from './TeaInventory';
 import { Icons } from './Icons';
 import { STARTER_TEA_SETS, STARTER_TEAWARE_SETS } from '../constants';
 import { ShopRowsOutline } from './shared/sectionOutlines';
+import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { resolvePublicSetItems } from './shop/setContents';
 import { SetLedger } from './shop/SetLedger';
 import { useShopPrice } from './shop/shopPrice';
@@ -40,7 +41,7 @@ function sameKind(a: string, b: string): boolean {
 }
 
 /* The teaware shelf is drawn only on its own tab, so it stays out of the shop's first download (scripts/check-loading-budget.mjs). */
-const TeawareCatalog = lazy(() => import('./TeawareCatalog').then(m => ({ default: m.TeawareCatalog })));
+const TeawareCatalog = lazyWithRetry(() => import('./TeawareCatalog').then(m => ({ default: m.TeawareCatalog })));
 const UnpublishedShop = lazy(() => import('./shop/UnpublishedShop'));
 const AddProductModal = lazy(() => import('../admin/components/AddProductModal').then(m => ({ default: m.AddProductModal })));
 const ProductEditPanel = lazy(() => import('../admin/components/ProductEditPanel').then(m => ({ default: m.ProductEditPanel })));
@@ -605,8 +606,9 @@ export const Shop: React.FC<ShopProps> = ({
           />
         )}
 
+        {/* The shelf draws the bar, so the page holds it while the shelf's code arrives. */}
         {wareShelfShown && (
-          <Suspense fallback={<ShopRowsOutline />}>
+          <Suspense fallback={<>{barHead && <ShopBar head={barHead} />}<ShopRowsOutline /></>}>
             <TeawareCatalog
               externalInventory={browseTeaware}
               onAddToCart={showUnpublished ? undefined : onAddToCart}

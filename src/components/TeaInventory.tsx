@@ -132,9 +132,9 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
   return Boolean(common?.[categoryId]?.includes(termId));
 }
 
-/* Its own small file: the shop's first download stays inside its budget (scripts/check-loading-budget.mjs). */
 /* Shown only after "Find a tea" is pressed. */
-const TeaFinder = React.lazy(() => import('./shop/TeaFinder').then(part => ({ default: part.TeaFinder })));
+const TeaFinder = lazyWithRetry(() => import('./shop/TeaFinder').then(part => ({ default: part.TeaFinder })));
+/* Its own small file: the shop's first download stays inside its budget (scripts/check-loading-budget.mjs). */
 const StarterTeas = React.lazy(() => import('./shop/StarterTeas').then(part => ({ default: part.StarterTeas })));
 
 export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
