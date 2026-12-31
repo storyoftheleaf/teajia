@@ -17,10 +17,12 @@ describe('the family tree of the tea plants', () => {
     expect(family.ties).toHaveLength(TIES.length);
   });
 
-  it('gives a cross a mother and a father, and any other tie one parent', () => {
+  it('gives a cross two parents, named mother and father together or not at all, and any other tie one', () => {
     for (const id of family.plants.keys()) {
       const ties = family.parents(id);
-      if (ties.length > 1) expect(ties.map(tie => `${tie.kind} ${tie.role}`).sort(), id).toEqual(['cross father', 'cross mother']);
+      const kinds = ties.map(tie => [tie.kind, tie.role].filter(Boolean).join(' ')).sort().join(', ');
+      if (ties.some(tie => tie.kind === 'cross')) expect(['cross father, cross mother', 'cross, cross'], id).toContain(kinds);
+      else expect(ties.length, id).toBeLessThanOrEqual(1);
     }
   });
 
