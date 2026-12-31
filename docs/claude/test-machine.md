@@ -1,5 +1,14 @@
 # Running the tests on the owner's own PC
 
+**Not in use (2026-12-31).** The repository stays public by the owner's choice,
+and the tests run on GitHub. In a trial the PC was too slow: with two jobs side
+by side, unit tests took 9.3 minutes against 1.7 on GitHub, half the worker
+suite 6.1 against 1.9, a sixth of the browser suite 35 against 16, and five
+browser tests failed that pass on GitHub. Going private needs faster machines;
+the switch below works for any that join. Two things to fix first: in Docker
+`localhost` can mean `::1` while the test site's own requests go to
+`127.0.0.1`, and the tea-story skill's raw GitHub photo links stop opening.
+
 GitHub runs the tests free only while the code is public. A private repository
 on GitHub Pro gets about 3,000 minutes a month; on 2026-12-30 the tests alone
 billed about 2,600 in one day. So once the code is private, the tests run on
