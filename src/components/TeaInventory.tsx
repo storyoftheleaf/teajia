@@ -10,7 +10,9 @@ import { PageHeaderTabs } from './shared/PageHeaderTabs';
 import { useShopPrice } from './shop/shopPrice';
 import { ShopBar, ShopBarHeadContext, type ShopBarFilters } from './shop/ShopBar';
 import { InventoryItem } from '../types';
-import { TEA_TYPES as WISDOM_TEA_TYPES, findRegion, normalizeTeaType } from '../wisdom';
+// Named files, not '../wisdom': that one brings every tea variety into the shop's first download.
+import { TEA_TYPES as WISDOM_TEA_TYPES, normalizeTeaType } from '../wisdom/vocabulary';
+import { findRegion } from '../wisdom/regions';
 import { SALE_ITEM_IDS } from '../data/curatedCollections';
 import { useAppStore } from '../lib/store';
 import { useProductModalRoute, PRODUCT_PATH_RE } from '../hooks/useProductModalRoute';
