@@ -78,6 +78,7 @@ const NAME_LINK = 'transition-colors duration-300 hover:text-tea-gold focus-visi
 function useWelcome(onAddToOrder?: AddToOrder) {
   const authUser = useAppStore(s => s.authUser);
   const cart = useAppStore(s => s.publicCart);
+  const sellerCart = useAppStore(s => s.sellerCart);
   const openOrder = useAppStore(s => s.setIsCartOpen);
   const { teas } = useMyBoughtTeas();
   const { inventory } = useInventory(Boolean(authUser));
@@ -119,8 +120,9 @@ function useWelcome(onAddToOrder?: AddToOrder) {
     .sort((a, b) => (a.created_at < b.created_at ? 1 : -1))[0];
 
   let now: Now | null = null;
-  if (cart.length > 0) {
-    now = { kind: 'cart', teas: cart.map(line => ({ key: line.lineKey ?? line.id, name: line.name, href: line.category === 'tea' ? buildPublicProductHref({ id: line.id }, line.storeSlug || DEFAULT_PUBLIC_STORE_SLUG) : null, image: line.image || null, grams: line.category === 'tea' ? line.quantityGrams : null })) };
+  if (cart.length + sellerCart.length > 0) {
+    const fromSellers = sellerCart.map(line => ({ key: line.packId, name: line.name, href: buildPublicProductHref({ id: line.productId, slug: line.slug }), image: line.image || null, grams: null }));
+    now = { kind: 'cart', teas: [...cart.map(line => ({ key: line.lineKey ?? line.id, name: line.name, href: line.category === 'tea' ? buildPublicProductHref({ id: line.id }, line.storeSlug || DEFAULT_PUBLIC_STORE_SLUG) : null, image: line.image || null, grams: line.category === 'tea' ? line.quantityGrams : null })), ...fromSellers] };
   } else if (liveOrder?.journey) {
     const onIt = teas.filter(tea => tea.invoice_numbers.includes(liveOrder.invoice_number));
     now = { kind: 'order', stage: liveOrder.journey.stage as LiveStage, teas: onIt.map(boughtAsNow) };

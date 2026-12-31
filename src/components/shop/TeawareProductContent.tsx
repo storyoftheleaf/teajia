@@ -10,6 +10,9 @@ import { TeaFactsBox } from './TeaFactsBox';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { teawareOrderSizes, teawareRemaining, teawareUnitPrice } from '../../lib/teawareOrder';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { inOneSize } from '../../lib/sellerShop';
+import { SellerPanel } from './SellerPanel';
+import { useSellerSizes } from './useSellerSizes';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { useAppStore } from '../../lib/store';
 import { useIsWide } from '../../hooks/useIsWide';
@@ -52,7 +55,10 @@ export function TeawareProductContent({
   const { copied: shareCopied, share, sheet: shareSheet } = useCardShare();
   const handleShare = () => { void share(shareTarget); };
 
+  const { chosen: sellerPack, sizes: sellerSizes } = useSellerSizes(item);
+
   function handleAdd() {
+    if (sellerPack) { onAddToCart?.(inOneSize(item, sellerPack), 1, sellerPack.usd); return; }
     if (unitPrice == null || !onAddToCart || count < 1 || count > teawareRemaining(item, useAppStore.getState().publicCart)) return;
     onAddToCart(item, count, count * unitPrice);
   }
@@ -75,7 +81,7 @@ export function TeawareProductContent({
         formatPrice={(price, count) => shopPrice.total(price * count)} formatTotal={shopPrice.total}
         added={false} shareCopied={shareCopied} favorited={favoriteTeas.includes(item.id)} inSampleCart={false}
         variant={card ? 'pinned' : 'docked'} toggleFavoriteTea={toggleFavoriteTea} toggleSampleCart={() => {}}
-        handleShare={handleShare} handleAdd={handleAdd}
+        handleShare={handleShare} handleAdd={handleAdd} sellerSizes={sellerSizes}
         {...(ledge && { onChooseAmount: setChosenUnits, onAdd: handleAdd, allOrderedNote, availabilityContact, formatPlainTotal: shopPrice.plainTotal })} />}
       {!units && availabilityContact && !ledge && (
         <div className="px-4 pb-3 text-center">
@@ -104,6 +110,7 @@ export function TeawareProductContent({
       factsTitle="The Piece"
       order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
+      seller={publicHref !== null && item.seller && <SellerPanel item={item} />}
       reading={reading}
       teaOrder={ledge}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}

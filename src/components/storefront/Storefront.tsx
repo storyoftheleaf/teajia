@@ -15,6 +15,8 @@ import { Cover, Dek, GroupHead, IndexRow, Kicker, SplitName } from '../people/im
 import { ContributorIdentityMark } from '../shared/ContributorIdentityMark';
 import type { PublicPerson } from '../../types';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { QUIET_LINK } from '../../pages/wisdom/frame';
+import { ShippingWords, ShipToPicker } from '../shop/SellerPanel';
 
 interface StorefrontProps {
   onAddToCart: (item: InventoryItem, qty: number, total: number) => void;
@@ -78,6 +80,11 @@ export const Storefront: React.FC<StorefrontProps> = ({
 
   const teaInventory = useMemo(() => products.filter(p => p.category === 'tea'), [products]);
   const teawareInventory = useMemo(() => products.filter(p => p.category === 'ware'), [products]);
+
+  // Someone selling their own teas has a shop and themselves: no table, no
+  // events, and nobody at Teajia to write to about their orders.
+  const seller = products.find(product => product.seller)?.seller;
+  const tabs = seller ? TABS.filter(tab => tab.id === 'shop') : TABS;
 
   // Page metadata
   useEffect(() => {
@@ -147,7 +154,7 @@ export const Storefront: React.FC<StorefrontProps> = ({
             />
           )}
           <p className="label-caps text-tea-text-dim mb-3">
-            A Teajia table
+            {seller ? 'On Teajia' : 'A Teajia table'}
           </p>
           <h1 className="h1 mb-3">
             {store.name}
@@ -157,7 +164,14 @@ export const Storefront: React.FC<StorefrontProps> = ({
               {store.tagline}
             </p>
           )}
-          {location && (
+          {seller && (
+            <div className="flex flex-col items-center gap-2">
+              {seller.personSlug && <Link to={`/people/${encodeURIComponent(seller.personSlug)}`} className={QUIET_LINK}>Meet {store.people?.find(person => person.slug === seller.personSlug)?.display_name ?? 'who finds these teas'}</Link>}
+              <ShippingWords seller={seller} />
+              <ShipToPicker id="store-ship-to" />
+            </div>
+          )}
+          {location && !seller && (
             <p className="label-caps flex items-center gap-2">
               <Icons.Location className="w-3.5 h-3.5 text-tea-gold" />
               {location}
@@ -167,12 +181,12 @@ export const Storefront: React.FC<StorefrontProps> = ({
       </header>
 
       {/* Tab nav, bottom-border underline (§6) */}
-      <nav
+      {tabs.length > 1 && <nav
         className="sticky top-[env(safe-area-inset-top)] z-sticky bg-tea-bg/90 backdrop-blur-md border-b border-tea-border"
         aria-label="Storefront sections"
       >
         <div className="max-w-5xl mx-auto flex items-center justify-center gap-6 px-4">
-          {TABS.map(tab => {
+          {tabs.map(tab => {
             const isActive = activeTab === tab.id;
             return (
               <button
@@ -190,7 +204,7 @@ export const Storefront: React.FC<StorefrontProps> = ({
             );
           })}
         </div>
-      </nav>
+      </nav>}
 
       {/* Content sections */}
       <div className="max-w-7xl mx-auto px-0 md:px-2 pt-6 pb-12">

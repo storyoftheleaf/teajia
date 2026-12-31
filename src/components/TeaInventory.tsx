@@ -20,9 +20,9 @@ import type { Product } from '../admin/types';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { TeaFinder } from './shop/TeaFinder';
 import { TeaLedger } from './shop/TeaLedger';
+import { useSellerInOrder, useSellerView } from '../lib/sellerCart';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
-import { SendAsCollection } from './shop/SendAsCollection';
 import { boughtAmount, boughtTeaHref, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import {
   applyFinderIntent,
@@ -35,6 +35,7 @@ import {
 
 /** Every amount of one tea, opened by a tap, so the shop's first download does not carry it. */
 const TeaQuantityPicker = lazyWithRetry(() => import('./shop/TeaQuantityPicker').then(m => ({ default: m.TeaQuantityPicker })));
+const SendAsCollection = lazyWithRetry(() => import('./shop/SendAsCollection').then(m => ({ default: m.SendAsCollection })));
 
 // Use shared type alias for backward compatibility in this component if needed,
 // or directly use InventoryItem
@@ -494,8 +495,11 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   /* The shop's one top bar (shop/ShopBar.tsx) is drawn here, with this list's
      own controls; the shelves, cart and owner's view come from the page. */
   const barHead = useContext(ShopBarHeadContext);
+  // A seller's store opens on their photographs; the list is one press away.
+  const sellerView = useSellerView(inventory);
   /* What this person's open order already holds of each tea, in grams: the row says so, and its Add reads "Add more". */
   const publicCart = useAppStore(state => state.publicCart);
+  const sellerInOrder = useSellerInOrder();
   const gramsInOrder = useMemo(() => {
     const grams = new Map<string, number>();
     for (const line of publicCart) {
@@ -629,7 +633,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
          ) : (
            <>
 
-         <ShopBar head={barHead} filters={barFilters} />
+         <ShopBar head={barHead} filters={barFilters} fixedPrices={inventory.some(item => item.seller)} />
 
          {/* The region's own chip is gone. It existed because a region could
              only arrive from a product page and had no control of its own, so
@@ -834,7 +838,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              </div>
            ) : (
              <>
-             {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
+             {savedOnly && <Suspense fallback={null}><SendAsCollection productIds={filteredInventory.map(item => item.id)} /></Suspense>}
              {/* The newcomer's three, only on the whole shelf: any filter, search or shelf of one's own hides them. */}
              {barHead && !openPreview && !savedOnly && !boughtOnly && activeType === 'All' && specialFilter === 'None' && !searchText && !activeRegion && !activeFeeling && !tastingFilter && activeMoodTags.length === 0 && activeFlavorTags.length === 0 && (
                <React.Suspense fallback={null}>
@@ -863,9 +867,10 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
-               shopList={Boolean(barHead) && !openPreview}
-               view={barHead && !openPreview ? { current: shopTeaView, set: setShopTeaView } : undefined}
+               shopList={Boolean(barHead || sellerView) && !openPreview}
+               view={openPreview ? undefined : sellerView ?? (barHead ? { current: shopTeaView, set: setShopTeaView } : undefined)}
                inOrderFor={onAddToCart && !openPreview ? item => {
+                 if (item.seller) return sellerInOrder(item);
                  const grams = gramsInOrder.get(item.id);
                  return grams ? `In your order · ${grams}g` : null;
                } : undefined}

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import type { InventoryItem } from '../../types';
-import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
+import { sellerOptions, TeaWeighControl, type WeighOption } from './TeaWeighControl';
 
 interface TeawareCartControlProps {
   item: InventoryItem;
@@ -12,6 +12,7 @@ interface TeawareCartControlProps {
 
 /** What a buyer can take of a piece: one, two, up to all there are. None when it cannot be bought. */
 export function wareOptions(item: InventoryItem): WeighOption[] {
+  if (item.packs) return sellerOptions(item);
   // Teaware stock is held in stock_g as whole pieces (legacy field name),
   // and price_50g is the price of one piece, the same reading as its page.
   const unit = parseFloat(item.price_50g || '0');

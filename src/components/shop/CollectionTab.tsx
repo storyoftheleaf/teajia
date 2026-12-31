@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import type { Location } from 'react-router-dom';
 import { TeaPlaceholder } from './TeaPlaceholder';
 import { Icons } from '../Icons';
@@ -11,7 +11,10 @@ import { quoteForDisplay } from '../../lib/teaPricing';
 import { openingPart, pieceWeightWords } from '../../lib/oldPressedTea';
 import { AddToSampleButton } from '../samples/AddToSampleButton';
 import { BODY, HEADING, NUMERAL } from '../shared/typeRoles';
-import { SendAsCollection } from './SendAsCollection';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
+
+// Making a collection is a press away, so the shop's first download does not carry it.
+const SendAsCollection = lazyWithRetry(() => import('./SendAsCollection').then(m => ({ default: m.SendAsCollection })));
 
 interface CollectionTabProps {
   inventory: InventoryItem[];
@@ -233,7 +236,7 @@ export const CollectionTab: React.FC<CollectionTabProps> = ({ inventory, onAddTo
           navigation to the product page now, one address with one rendering, so
           this never received an item again. Removed rather than left dark. */}
       {newCollectionFrom && (
-        <SendAsCollection productIds={newCollectionFrom} startOpen onMade={onCollectionMade} onClose={onNewCollectionClosed} />
+        <Suspense fallback={null}><SendAsCollection productIds={newCollectionFrom} startOpen onMade={onCollectionMade} onClose={onNewCollectionClosed} /></Suspense>
       )}
 
       {/* Empty state */}

@@ -117,6 +117,7 @@ const HostTablePage = lazyWithRetry(() => import('./pages/HostTablePage'));
 const ConnectAssistantPage = lazyWithRetry(() => import('./pages/ConnectAssistantPage'));
 const HostedTablePage = lazyWithRetry(() => import('./pages/HostedTablePage'));
 const ProposalPage = lazyWithRetry(() => import('./pages/ProposalPage'));
+const SellPage = lazyWithRetry(() => import('./pages/SellPage'));
 const PourInvitePage = lazyWithRetry(() => import('./pages/PourInvitePage'));
 const SessionPage = lazyWithRetry(() => import('./pages/SessionPage'));
 const JoinPage = lazyWithRetry(() => import('./pages/JoinPage'));
@@ -187,7 +188,8 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { fetchStore } from './lib/storefrontApi';
 import { Story, ContentType, ViewState, Person, InventoryItem, Section } from './types';
 import type { Account } from './types';
-import { useAppStore } from './lib/store';
+import { itemsInCart, useAppStore } from './lib/store';
+import { addToSellerOrder } from './lib/sellerCart';
 import { api } from './lib/api';
 import { authPagePath } from './lib/authNavigation';
 import { classifyIncident } from './lib/incidents';
@@ -314,6 +316,7 @@ const AppContent = () => {
     setIsPublicCartOpen: setIsCartOpen,
     shopStoreSlug,
   } = useAppStore();
+  const cartCount = useAppStore(itemsInCart);
   const { isAdmin, isAuthenticated, isSessionReady, completeSignIn } = useAuth();
   const syncEnabled = isAuthenticated && isSessionReady;
   // Start a download on intent. An idle main thread can still have a busy
@@ -556,10 +559,16 @@ const AppContent = () => {
   // `link` is set when the tea is added from a collection link: the line belongs
   // to that link's store and carries the link, so the order keeps its price.
   const handleAddToCart = (item: InventoryItem, qty: number, total: number, link?: { storeSlug: string; storeName: string; collectionSlug?: string; quoted?: boolean }) => {
+    // A tea someone else sells goes to that seller's own order, in the size chosen.
+    const sellerToast = addToSellerOrder(item);
+    if (sellerToast) {
+      setFlyAnimation({ ...flyOrigin(), image: item.image });
+      return setCartToast(sellerToast);
+    }
     if (item.stock_g !== undefined && item.stock_g <= 0) {
       /* Reported, not confirmed. The band carries its own label per tone, so
          the name stays the name and the state stops being smuggled into it. */
-      setCartToast({ itemName: item.name, tone: 'unavailable', cartCount: useAppStore.getState().publicCart.length });
+      setCartToast({ itemName: item.name, tone: 'unavailable', cartCount: itemsInCart(useAppStore.getState()) });
       return;
     }
 
@@ -606,7 +615,6 @@ const AppContent = () => {
       return;
     }
     // Show cart toast, read fresh count from store (Zustand updates synchronously)
-    const freshCart = useAppStore.getState().publicCart;
     setCartToast({
       itemName: item.name,
       /* The size that was actually added. Two 50g packs of the same tea are
@@ -614,7 +622,7 @@ const AppContent = () => {
          names the tea cannot tell them apart. Teaware is sold by the piece,
          so it has no weight to state. */
       detail: item.category === 'tea' ? `${qty} g` : undefined,
-      cartCount: freshCart.length,
+      cartCount: itemsInCart(useAppStore.getState()),
     });
   };
 
@@ -932,7 +940,7 @@ const AppContent = () => {
   // (/store-launch-playbook?v=steps) keep the shell's padding.
   // The Tea spaces front page and each space's own page too, and Host a table's card (2026-12-04); Offerings' cover (2026-12-07).
   const isTeaSpaceBandRoute = location.pathname === '/for-your-space' ||
-    location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname.startsWith('/proposal/') || location.pathname === '/tea-table' ||
+    location.pathname === '/tea-houses' || location.pathname.startsWith('/tea-houses/space/') || location.pathname.startsWith('/proposal/') || location.pathname.startsWith('/sell/') || location.pathname === '/tea-table' ||
     location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
@@ -970,7 +978,7 @@ const AppContent = () => {
           where the design puts it. The bar is now what it was drawn as: the
           phone's navigation. */}
       {!isFocusedShareRoute && (
-        <LeftSidebar activeSection={activeSection} onNavigate={setActiveSection} onAccountClick={handleOpenAccount} onCartClick={handleOpenCart} onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }} cartItemCount={cart.length} />
+        <LeftSidebar activeSection={activeSection} onNavigate={setActiveSection} onAccountClick={handleOpenAccount} onCartClick={handleOpenCart} onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }} cartItemCount={cartCount} />
       )}
 
       {/* Main Content Area. Every route clears the sidebar on the desk, public
@@ -1009,7 +1017,7 @@ const AppContent = () => {
                           onAddToCart={handleAddToCart}
                           onCartClick={handleOpenCart}
                           onAccountClick={handleOpenAccount}
-                          cartItemCount={cart.length}
+                          cartItemCount={cartCount}
                         />
                       </Suspense>
                     </ErrorBoundary>
@@ -1125,7 +1133,7 @@ const AppContent = () => {
                   <ErrorBoundary>
                     <Suspense fallback={<ShopOutline />}>
                       <div className="w-full">
-                        <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cart.length} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
+                        <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cartCount} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
                       </div>
                     </Suspense>
                   </ErrorBoundary>
@@ -1138,14 +1146,14 @@ const AppContent = () => {
                       <ProductPage
                         onAddToCart={handleAddToCart}
                         onCartClick={handleOpenCart}
-                        cartItemCount={cart.length}
+                        cartItemCount={cartCount}
                       />
                     </Suspense>
                   </ErrorBoundary>
                 } />
                 <Route path="/advise" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<PageOutline />}><AdvisePage onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cart.length} /></Suspense>
+                    <Suspense fallback={<PageOutline />}><AdvisePage onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cartCount} /></Suspense>
                   </ErrorBoundary>
                 } />
                 {/* Legacy route, old links to /consult keep working. */}
@@ -1293,6 +1301,7 @@ const AppContent = () => {
                 <Route path="/connect/:requestId" element={<ErrorBoundary><Suspense fallback={null}><ConnectAssistantPage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/host/:id" element={<ErrorBoundary><Suspense fallback={null}><HostedTablePage /></Suspense></ErrorBoundary>} />
                 <Route path="/proposal/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><ProposalPage /></Suspense></ErrorBoundary>} />
+                <Route path="/sell/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><SellPage /></Suspense></ErrorBoundary>} />
                 <Route path="/pour/:token" element={<ErrorBoundary><Suspense fallback={<PageOutline />}><PourInvitePage /></Suspense></ErrorBoundary>} />
                 <Route path="/account/briefing"element={<ErrorBoundary><Suspense fallback={<PageOutline />}><BriefingPage /></Suspense></ErrorBoundary>} />
                 {CurateStockPreview && <Route path="/ux-preview/curate-stock/*" element={<ErrorBoundary><Suspense fallback={null}><CurateStockPreview /></Suspense></ErrorBoundary>} />}
@@ -1340,7 +1349,7 @@ const AppContent = () => {
                         onAddToCart={handleAddToCart}
                         onCartClick={handleOpenCart}
                         onAccountClick={handleOpenAccount}
-                        cartItemCount={cart.length}
+                        cartItemCount={cartCount}
                       />
                     </Suspense>
                   </ErrorBoundary>
@@ -1515,7 +1524,7 @@ const AppContent = () => {
           onClose={() => setShowSiteMenu(false)}
           onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }}
           onCartClick={handleOpenCart}
-          cartItemCount={cart.length}
+          cartItemCount={cartCount}
         />
       )}
 

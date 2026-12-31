@@ -138,6 +138,11 @@ export const SHOP_TOOL_GROUPS: readonly ToolGroup[] = [
     tools: ['write_space_proposal', 'list_space_proposals', 'get_space_proposal', 'share_space_proposal'],
   },
   {
+    title: 'People who sell through Teajia',
+    copy: 'Invite someone with their own Shopify shop, look over their teas, open their store, and see what sold.',
+    tools: ['invite_seller', 'list_sellers', 'get_seller', 'change_seller'],
+  },
+  {
     title: 'Sessions and the Tea Table',
     copy: 'Open sessions, answer who is coming, and look after what is shown on the Tea Table.',
     tools: [
