@@ -336,8 +336,10 @@ describe('on the shelf', () => {
     expect(first).toBeGreaterThan(0);
     await tick('0 * * * *');
     expect(changed()).toBeGreaterThan(first);
+    const waiting = () => Number((db.sqlite.prepare('SELECT SUM(json_array_length(photos_waiting)) AS n FROM seller_teas').get() as { n: number }).n);
+    const before = waiting();
     await tick('*/5 * * * *');
-    expect((await read(db, link)).photos_coming).toBe(110);
+    expect(waiting()).toBe(before - 20);
     const runs = settled.filter(run => run.asked === 'background');
     expect(runs).toHaveLength(3);
     for (const run of runs) expect(run.rowsWritten).toBeLessThanOrEqual(128);
@@ -470,7 +472,7 @@ describe('photographs', () => {
     photosAsked.length = 0;
     // Nothing of the shop's own picture host is ever put on the site, which would show it blank.
     expect(photosOf(db).map(tea => tea.image_url)).toEqual([null, null]);
-    expect((await read(db, seller.link)).photos_coming).toBe(6);
+    expect(photosOf(db).map(tea => JSON.parse(tea.photos_waiting).length)).toEqual([3, 3]);
 
     await bringPhotos(env(db), 2);
     expect(photosAsked.sort()).toEqual(['https://cdn.shopify.com/1a.jpg?v=1&width=1600', 'https://cdn.shopify.com/2a.jpg?v=1&width=1600']);
@@ -482,6 +484,17 @@ describe('photographs', () => {
     // The shop read again brings no second copy.
     await post(db, seller.link, { shop_address: HOST });
     expect((await read(db, seller.link)).photos_coming).toBe(0);
+  });
+
+  it('come in at every look at the seller\u2019s page, without waiting for the tick', async () => {
+    const db = await makeDb();
+    shop.products = Array.from({ length: 20 }, (_, at) => product(1 + at, `Tea ${at} 100g Shu Puerh`, [size(100 + at, '100g', '30.0')], { images: { nodes: [{ url: `https://cdn.shopify.com/${at}.jpg` }] } }));
+    const seller = await invited(db);
+    const waiting = (await read(db, seller.link)).photos_coming;
+    await Promise.allSettled(later.splice(0));
+    const next = (await read(db, seller.link)).photos_coming;
+    await Promise.allSettled(later.splice(0));
+    expect([waiting, next, photosOf(db).filter(tea => !tea.image_url).length]).toEqual([20, 5, 0]);
   });
 
   it('lets a broken one go after a few misses, and never asks another host', async () => {

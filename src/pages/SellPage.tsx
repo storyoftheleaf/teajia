@@ -43,7 +43,7 @@ export default function SellPage() {
   const { token = '' } = useParams();
   const queryClient = useQueryClient();
   const key = ['seller-page', token];
-  const read = useQuery({ queryKey: key, queryFn: () => readSellerPage(token), retry: false, staleTime: 0, refetchInterval: ({ state }) => comingIn(state.data) ? 3000 : false });
+  const read = useQuery({ queryKey: key, queryFn: () => readSellerPage(token), retry: false, staleTime: 0, refetchInterval: ({ state }) => comingIn(state.data) ? 3000 : state.data?.photos_coming ? 12_000 : false });
   const keep = async (answer: Promise<SellerPageData>) => { queryClient.setQueryData(key, await answer); };
   const page = read.data;
   return (
@@ -143,7 +143,7 @@ function Teas({ page, save }: StepProps) {
   const reading = here.find(tea => tea.id === open);
   return (
     <Step title="Your teas" done={picked.length ? `${picked.length} of ${here.length} chosen` : undefined}>
-      <p className={NOTE}>Choose what sells here. This is how each one reads in your store.{waiting > 0 && ` ${waiting} ${waiting === 1 ? 'needs its' : 'need their'} weight first.`}{page.photos_coming > 0 && ` ${page.photos_coming} of your photographs are still on their way in.`}</p>
+      <p className={NOTE}>Choose what sells here. This is how each one reads in your store.{waiting > 0 && ` ${waiting} ${waiting === 1 ? 'needs its' : 'need their'} weight first.`}{page.photos_coming > 0 && ` ${page.photos_coming} of your photographs are still on their way in, a few at a time while this page is open.`}</p>
       <div className="flex flex-wrap gap-3">
         <Button variant="secondary" size="sm" disabled={step.isPending || picked.length === here.length} onClick={() => step.mutate(() => save({ pick: here.map(tea => tea.id) }))}>Choose all</Button>
         {picked.length > 0 && <Button variant="quiet" size="sm" disabled={step.isPending} onClick={() => step.mutate(() => save({ unpick: here.map(tea => tea.id) }))}>Choose none</Button>}
