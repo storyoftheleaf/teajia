@@ -4,10 +4,10 @@
 
 import { hearShop, salesOf } from './sales';
 import {
-  changeByLink, handOverCart, reachOf, readHandoff, SellerInputError, sellerByLink, sellerBySlug, sellerPerson, sellerTeas, sellerWords, stageOf,
+  changeByLink, connectShop, decideSeller, handOverCart, inviteSeller, listSellers, reachOf, readHandoff, SellerInputError, sellerByLink, sellerBySlug, sellerPerson, sellerSummary, sellerTeas, sellerWords, stageOf,
   type SellerChange, type SellerEnv, type SellerRow,
 } from './sellers';
-import { SellerShopError } from './shopify';
+import { SellerShopError, shopHost } from './shopify';
 
 const answer = (data: unknown, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow' },
@@ -45,6 +45,55 @@ export async function changeSellerPage(env: SellerEnv, token: string, request: R
     throw error;
   }
   return sellerPage(env, (await sellerByLink(env.DB, token))!, new URL(request.url).origin);
+}
+
+// ── The owner's list, in Manage. The caller has already been shown to be Teajia's owner. ──
+
+type OwnerEnv = SellerEnv & { APP_URL?: string };
+const refusal = (error: unknown): Response => {
+  if (error instanceof SellerInputError) return answer({ error: error.message, code: error.code }, 400);
+  if (error instanceof SellerShopError) return answer({ error: error.message, code: error.code }, 502);
+  throw error;
+};
+
+export async function ownerSellers(env: OwnerEnv): Promise<Response> {
+  return answer({ sellers: (await listSellers(env.DB)).map(seller => sellerSummary(seller, env.APP_URL)) });
+}
+
+/** A private shop, page and link for someone new, with their teas brought in when their shop's address is given. */
+export async function ownerInvites(env: OwnerEnv, request: Request, stewardAccountId: string): Promise<Response> {
+  const body = (await request.json().catch(() => null) ?? {}) as Record<string, unknown>;
+  const name = typeof body.name === 'string' ? body.name.trim().slice(0, 120) : '';
+  const address = typeof body.shop_address === 'string' ? body.shop_address.trim() : '';
+  if (!name) return answer({ error: 'Say what the seller is called.', code: 'name' }, 400);
+  if (address) {
+    const host = shopHost(address);
+    if (!host) return answer({ error: 'That is not a web address. It looks like yourshop.com.', code: 'shop_address' }, 400);
+    // Asked before anything is made, so pressing twice never makes the same seller twice.
+    if ((await listSellers(env.DB)).some(seller => seller.shop_host === host)) return answer({ error: 'That shop is already here.', code: 'taken' }, 409);
+  }
+  try {
+    const made = await inviteSeller(env, { name, rate: null, contributorId: null, stewardAccountId });
+    // The link stands even when the shop does not answer: they can give the address on it themselves.
+    let trouble: string | null = null;
+    if (address) {
+      try { await connectShop(env, made, address); }
+      catch (error) { trouble = ((await refusal(error).json()) as { error: string }).error; }
+    }
+    return answer({ seller: sellerSummary((await sellerByLink(env.DB, made.link_token))!, env.APP_URL), trouble }, 201);
+  } catch (error) { return refusal(error); }
+}
+
+/** Where their teas go for now. The share and opening a seller are not here: those are shown and agreed step by step (change_seller). */
+export async function ownerChanges(env: OwnerEnv, slug: string, request: Request): Promise<Response> {
+  const seller = await sellerBySlug(env.DB, slug);
+  if (!seller) return answer({ error: 'Seller not found', code: 'seller_not_found' }, 404);
+  const { ships_only_to: only } = (await request.json().catch(() => null) ?? {}) as Record<string, unknown>;
+  if (!Array.isArray(only) || !only.every(code => typeof code === 'string')) return answer({ error: 'Choose the countries.', code: 'ships_only_to' }, 400);
+  try {
+    await decideSeller(env, seller, { shipsOnlyTo: only });
+  } catch (error) { return refusal(error); }
+  return answer({ seller: sellerSummary((await sellerBySlug(env.DB, slug))!, env.APP_URL) });
 }
 
 /** A buyer's teas from one seller, priced by that seller's shop, or handed to its checkout. */

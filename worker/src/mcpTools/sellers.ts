@@ -7,7 +7,7 @@
  * sends a message, and opening is the only step a buyer can see.
  */
 import {
-  connectShop, decideSeller, inviteSeller, linkSameTea, listSellers, SellerInputError, sellerById, sellerPerson, sellerBySlug, sellerTeas, sellerWords, stageOf, type SellerRow,
+  connectShop, decideSeller, inviteSeller, linkSameTea, listSellers, SellerInputError, sellerById, sellerPerson, sellerBySlug, sellerSummary, sellerTeas, sellerWords, type SellerRow,
 } from '../sellers/sellers';
 import { salesOf } from '../sellers/sales';
 import { SellerShopError, shopHost } from '../sellers/shopify';
@@ -20,7 +20,6 @@ type Decision = { open?: boolean; paused?: boolean; rate?: number; approve?: str
 type ChangeTicket = { kind: 'sellers:change'; accountId: string; userId: string; slug: string; change: Decision };
 
 const NOT_FOUND = { error: 'seller_not_found', message: 'seller is a slug from list_sellers.' };
-const linkOf = (env: ToolEnv, seller: SellerRow) => `${(env.APP_URL || 'https://www.teajia.com').replace(/\/+$/, '')}/sell/${seller.link_token}`;
 const said = (error: unknown) => {
   if (error instanceof SellerInputError || error instanceof SellerShopError) return { error: error.code, message: error.message };
   throw error;
@@ -37,7 +36,7 @@ const invite: ToolHandler = async (env, auth, args) => {
     if (!ticket || ticket.userId !== auth.userId) return INVALID_TICKET;
     try {
       const seller = await inviteSeller(env, { name: ticket.name, rate: ticket.rate, contributorId: ticket.contributorId, stewardAccountId: auth.accountId });
-      const made = { committed: true, seller: seller.slug, link: linkOf(env, seller), note: 'Nothing was sent. Pass the link on yourself.' };
+      const made = { committed: true, seller: seller.slug, link: summary(env, seller).link, note: 'Nothing was sent. Pass the link on yourself.' };
       if (!ticket.address) return made;
       // The invite stands even when the shop does not answer: they can give the address themselves.
       try { await connectShop(env, seller, ticket.address); }
@@ -62,11 +61,7 @@ const invite: ToolHandler = async (env, auth, args) => {
   }, token);
 };
 
-const summary = (env: ToolEnv, seller: SellerRow) => ({
-  seller: seller.slug, name: seller.name, stage: stageOf(seller), paused: seller.paused === 1, shop: seller.shop_host,
-  share_percent: seller.rate_offered, share_agreed: seller.rate_agreed, ships_from: seller.ships_from, ships_only_to: seller.ships_only_to && JSON.parse(seller.ships_only_to),
-  link: linkOf(env, seller), last_read: seller.last_synced_at, trouble: seller.last_sync_error, sales_alerts_on: Boolean(seller.last_heard_at),
-});
+const summary = (env: ToolEnv, seller: SellerRow) => sellerSummary(seller, env.APP_URL);
 
 const list: ToolHandler = async env => ({ sellers: (await listSellers(env.DB)).map(seller => summary(env, seller)) });
 

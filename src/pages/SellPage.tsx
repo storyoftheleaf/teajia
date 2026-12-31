@@ -1,7 +1,7 @@
 // A seller's own private page, at /sell/<token>. Before they are open it walks
 // them from their shop's address to an agreed share, each step saved as it is
 // done. Afterwards it is where they and Teajia both see what sold. The link is
-// theirs alone: made with invite_seller (worker/src/mcpTools/sellers.ts).
+// theirs alone: made in Manage (People, Sellers) or with invite_seller.
 import { useState, type ReactNode } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Helmet } from 'react-helmet-async';

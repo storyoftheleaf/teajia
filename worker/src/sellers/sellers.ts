@@ -81,6 +81,15 @@ export type SellerStage = 'invited' | 'choosing' | 'agreed' | 'open';
 export const stageOf = (seller: SellerRow): SellerStage =>
   seller.public_enabled ? 'open' : seller.agreed_at ? 'agreed' : seller.shop_host ? 'choosing' : 'invited';
 
+/** One seller as the owner sees them in Manage and through an assistant, with their private link. */
+export const sellerSummary = (seller: SellerRow, appUrl: string | undefined) => ({
+  seller: seller.slug, name: seller.name, stage: stageOf(seller), paused: seller.paused === 1, shop: seller.shop_host,
+  share_percent: seller.rate_offered, share_agreed: seller.rate_agreed, ships_from: seller.ships_from,
+  ships_only_to: seller.ships_only_to === null ? null : listIn(seller.ships_only_to),
+  link: `${(appUrl || 'https://www.teajia.com').replace(/\/+$/, '')}/sell/${seller.link_token}`,
+  last_read: seller.last_synced_at, trouble: seller.last_sync_error, sales_alerts_on: Boolean(seller.last_heard_at),
+});
+
 // ── Joining ──
 
 /** A seller's own private shop and page, and the link they set both up on. Nothing is sent to them. */

@@ -1,5 +1,5 @@
 /** A seller's own private page, read and changed by its link (worker/src/sellers/routes.ts). */
-import { API_URL, fetchWithTimeout, handleResponse } from './api';
+import { API_URL, authedFetch, fetchWithTimeout, handleResponse } from './api';
 
 export interface SellerPageTea {
   id: string;
@@ -70,3 +70,15 @@ export async function giveSellerFile(token: string, slot: 'portrait' | 'voice', 
   body.set('file', file);
   return handleResponse(await fetchWithTimeout(`${pageUrl(token)}/file`, { method: 'POST', body, timeoutMs: 60_000, reportIncident: false }));
 }
+
+/** One seller in the owner's list in Manage. */
+export interface OwnerSeller {
+  seller: string; name: string; stage: SellerPageData['stage']; paused: boolean; shop: string | null;
+  share_percent: number | null; share_agreed: number | null; ships_only_to: string[] | null; link: string; trouble: string | null;
+}
+const SELLERS_URL = `${API_URL}/api/admin/sellers`;
+export const listOwnerSellers = async (): Promise<OwnerSeller[]> => (await authedFetch(SELLERS_URL)).sellers;
+export const inviteOwnerSeller = (invite: { name: string; shop_address: string }): Promise<{ seller: OwnerSeller; trouble: string | null }> =>
+  authedFetch(SELLERS_URL, { method: 'POST', body: JSON.stringify(invite), timeoutMs: 60_000 });
+export const changeOwnerSeller = (seller: string, change: { ships_only_to: string[] }): Promise<{ seller: OwnerSeller }> =>
+  authedFetch(`${SELLERS_URL}/${encodeURIComponent(seller)}`, { method: 'PATCH', body: JSON.stringify(change) });
