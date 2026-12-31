@@ -24,7 +24,7 @@ permissions:
 
 jobs:
   wait:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc-small' || 'ubuntu-latest' }}
     timeout-minutes: 20
     outputs:
       behind: ${{ steps.watch.outputs.behind }}
