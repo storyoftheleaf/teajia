@@ -1,4 +1,9 @@
-import React from 'react';
+import React, { useMemo } from 'react';
+import { useStepParam } from '../../hooks/useStepParam';
+import { useShopPrice } from '../../components/shop/shopPrice';
+import { publicProductToInventoryItem } from '../../lib/adapters';
+import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { tinyPhoto } from '../../lib/smallShopPhoto';
 import { Helmet } from 'react-helmet-async';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import '../../wisdom/reference/wisdomDataEager';
@@ -17,7 +22,26 @@ import {
 } from './wisdomShared';
 
 const TeaTypeIndexPage: React.FC = () => {
-  const { catalogue, isLoading, isError } = useTeaReferenceCatalogue();
+  const { catalogue, products, isLoading, isError } = useTeaReferenceCatalogue();
+  const shopPrice = useShopPrice();
+  const [show, setShow] = useStepParam('show');
+  /* What each type has on sale now: how many teas can be bought, the lowest 50g price, one photo. */
+  const onSale = useMemo(() => {
+    const items = new Map(products.map(product => [product.id, publicProductToInventoryItem(product)]));
+    const out = new Map<string, { count: number; fromUsd: number; photo: string | null }>();
+    for (const type of catalogue?.types ?? []) {
+      const quotes = type.productIds.flatMap(id => {
+        const item = items.get(id);
+        const quote = item ? teaPurchaseQuote(item, 50) : null;
+        return item && quote ? [{ item, totalUsd: quote.totalUsd }] : [];
+      });
+      if (!quotes.length) continue;
+      const photo = quotes.find(quote => quote.item.image)?.item.image ?? null;
+      out.set(type.id, { count: quotes.length, fromUsd: Math.min(...quotes.map(quote => quote.totalUsd)), photo: photo ? tinyPhoto(photo) : null });
+    }
+    return out;
+  }, [catalogue, products]);
+  const shopOnly = show === 'shop' && onSale.size > 0;
 
   return (
     <article className={PREVIEW_PAGE}>
@@ -57,15 +81,32 @@ const TeaTypeIndexPage: React.FC = () => {
           </section>
           <section className={SPACE.section}>
             <SectionHead label="Tea types" count={catalogue.types.length || undefined} />
+            {onSale.size > 0 && (
+              <div data-types-show className="flex flex-wrap gap-x-6 gap-y-1 mb-2">
+                {([['', `All ${catalogue.types.length}`], ['shop', `In the shop ${onSale.size}`]] as const).map(([value, label]) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={shopOnly === (value === 'shop')}
+                    onClick={() => setShow(value || null, { refine: true })} // history: refine
+                    className={`tap-target font-sans text-ui-11 uppercase tracking-[0.14em] transition-colors hover:text-tea-text ${shopOnly === (value === 'shop') ? 'text-tea-text' : 'text-tea-text-dim'}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
             <IndexList>
-              {catalogue.types.map(type => {
+              {catalogue.types.filter(type => !shopOnly || onSale.has(type.id)).map(type => {
                 const family = catalogue.families.find(entry => entry.id === type.familyId);
+                const sale = onSale.get(type.id);
                 return (
                   <HoldingRow
                     key={type.id}
                     to={`/wisdom/type/${type.id}`}
                     name={type.name}
-                    cells={[family?.name, type.productIds.length ? `${type.productIds.length} ${type.productIds.length === 1 ? 'tea' : 'teas'}` : undefined]}
+                    cells={[family?.name]}
+                    shop={sale ? { text: `${sale.count} ${sale.count === 1 ? 'tea' : 'teas'} in the shop, from ${shopPrice.symbolTotal(sale.fromUsd)}`, photo: sale.photo } : undefined}
                   />
                 );
               })}

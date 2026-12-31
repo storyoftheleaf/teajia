@@ -20,6 +20,7 @@ import type { Product } from '../admin/types';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { TeaFinder } from './shop/TeaFinder';
 import { TeaLedger } from './shop/TeaLedger';
+import { StarterTeas } from './shop/StarterTeas';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
 import { SendAsCollection } from './shop/SendAsCollection';
@@ -832,6 +833,16 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
            ) : (
              <>
              {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
+             {/* The newcomer's three, only on the whole shelf: any filter, search or shelf of one's own hides them. */}
+             {barHead && !openPreview && !savedOnly && !boughtOnly && activeType === 'All' && specialFilter === 'None' && !searchText && !activeRegion && !activeFeeling && !tastingFilter && activeMoodTags.length === 0 && activeFlavorTags.length === 0 && (
+               <StarterTeas
+                 inventory={filteredInventory}
+                 priceWeight={shopPriceWeight}
+                 formatPrice={shopPrice.symbolTotal}
+                 onOpen={openProduct}
+                 onAdd={onAddToCart ? handleAddWithFeedback : undefined}
+               />
+             )}
              <TeaLedger
                groups={groupedInventory}
                photoLook="leaf"

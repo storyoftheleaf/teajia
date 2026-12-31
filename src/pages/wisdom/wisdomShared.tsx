@@ -684,7 +684,9 @@ export const HoldingRow: React.FC<{
   chineseName?: string;
   cells?: RowCell[];
   note?: string;
-}> = ({ to, name, chineseName, cells = [], note }) => {
+  /** Teas of this record on sale now: quiet words, and one tea's small photo, at the row's right. */
+  shop?: { text: string; photo?: string | null };
+}> = ({ to, name, chineseName, cells = [], note, shop }) => {
   // A fact that only repeats the name (Guangdong, in Guangdong) says nothing, nor does 7572 beside 7572.
   const runIn = cells.filter(cell => hasContent(cell) && cell !== name);
   return (
@@ -710,7 +712,7 @@ export const HoldingRow: React.FC<{
           </span>
           {note && <span className={`${FACT} ${MEASURE} block mt-1.5`}>{note}</span>}
         </span>
-        {runIn.length > 0 && (
+        {!shop && runIn.length > 0 && (
           /* `lg:row-start-1` lifts the facts onto the name's own baseline once
              there is a second track to put them in. */
           <span
@@ -740,6 +742,13 @@ export const HoldingRow: React.FC<{
                 )}
               </React.Fragment>
             ))}
+          </span>
+        )}
+        {shop && (
+          /* Not a second link: the row already opens the page that lists these teas. */
+          <span data-row-shop className={`${CELL_CLASS} font-serif italic text-tea-gold-lt figures-tab block mt-0.5 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:text-right`}>
+            {shop.photo && <img src={shop.photo} alt="" loading="lazy" decoding="async" className="inline-block h-6 w-6 -my-1 mr-2 align-middle object-cover" />}
+            {shop.text}
           </span>
         )}
       </div>
