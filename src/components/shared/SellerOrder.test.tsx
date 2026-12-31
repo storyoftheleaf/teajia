@@ -123,7 +123,7 @@ describe('a seller’s tea', () => {
 describe('a seller’s private page', () => {
   const page = {
     name: 'Leafroom', web_address: 'leafroom.teajia.com', stage: 'choosing', paused: false,
-    shop: { address: 'leafroom.example', name: 'Leafroom', currency: 'USD', last_read: null, trouble: null },
+    shop: { address: 'leafroom.example', name: 'Leafroom', currency: 'USD', last_read: '2026-11-10 10:00:00', trouble: null },
     ships_from: 'US', ships_to: ['US'], ships_limited: true, photos_coming: 12, not_teas: [{ id: 'x', name: 'Gift card' }],
     teas: [
       { id: 'a', given_name: 'Hill Wind', product_name: 'Hill Wind', type: 'Sheng Puer', year: 2012, image_url: null, description: 'Soft.', picked: true, approved: false, gap: null, original_name: 'HILL WIND!!', original_words: 'Soft.', health_words: [], packs: [{ label: '50g', grams: 50, price_amount: 20, price_currency: 'USD', available: 1 }] },
@@ -150,6 +150,11 @@ describe('a seller’s private page', () => {
     expect(drawn).toContain('You can skip this and still sell.');
     expect(drawn).toContain('12 of your photographs are still on their way in.');
     expect(drawn).toContain('Through Teajia your teas go only to the United States for now.');
+  });
+  it('says the teas are on their way before it asks for anything', () => {
+    const drawn = open({ shop: { address: 'leafroom.example', name: '', currency: 'USD', last_read: null, trouble: null }, teas: [] });
+    expect(drawn).toContain('Your teas are coming in.');
+    expect(drawn).not.toContain('Teajia has not set the share yet.');
   });
   it('shows the share to agree once it is set', () => {
     const drawn = open({ share: { offered: 7, agreed: null, agreed_at: null } });
