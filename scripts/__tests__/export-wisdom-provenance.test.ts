@@ -31,6 +31,13 @@ describe('the tea research is read on its pages, never handed out as data', () =
     expect(readdirSync(resolve(projectRoot, 'public/wisdom'))).toEqual(['sitemap.xml']);
   });
 
+  it('sends the old data addresses to the pages, ahead of the catch-all', () => {
+    const rules = read('_redirects').split('\n').filter(line => line.startsWith('/'));
+    expect(rules).toContain('/wisdom/tea-wisdom.json /wisdom 301');
+    expect(rules).toContain('/wisdom/region/:id.json /wisdom/region/:id 301');
+    expect(rules.at(-1)).toBe('/* /index.html 200');
+  });
+
   it('offers no data files and no free license to machines', () => {
     expect(read('public/llms.txt')).not.toMatch(/CC BY|creative commons|open data|dataset|\/wisdom\/\S*\.(json|csv)/i);
   });

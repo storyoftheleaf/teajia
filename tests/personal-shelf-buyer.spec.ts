@@ -250,7 +250,7 @@ test('an anonymous buyer orders the exact seller pack through the standard cart'
   await page.screenshot({ path: testInfo.outputPath('seller-profile.png'), fullPage: true });
   await listing.click();
   await expect(page).toHaveURL(new RegExp(`\\?store=${store}$`));
-  await page.getByRole('button', { name: 'Add to order', exact: true }).click();
+  await page.getByRole('button', { name: 'Add to order', exact: true }).first().click();
   await page.getByRole('button', { name: /Added Autumn oolong, 50 g\. Open order/ }).click();
   const cart = page;
   await expect(cart.getByRole('heading', { name: 'Your order' })).toBeVisible();

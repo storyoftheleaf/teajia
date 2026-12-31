@@ -7,7 +7,7 @@
  * without anyone editing a list.
  */
 import React, { useMemo } from 'react';
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { WisdomNext } from './WisdomNext';
 import { Helmet } from 'react-helmet-async';
 import {
@@ -37,7 +37,7 @@ import {
 } from './wisdomShared';
 import { EntryResearchSection } from './EntryResearchSection';
 import { WisdomPublicStateGate, WisdomRelatedMaterial } from './WisdomRelatedMaterial';
-import { mapSearchLink } from './mapLinks';
+import { mapSearchLink, regionMapHref } from './mapLinks';
 import { ReferenceFacts, useOpening } from './ReferenceFactSections';
 import { usePageStatements } from './pageStatements';
 import { publicWisdomData } from './wisdomPilotData';
@@ -135,6 +135,7 @@ const RegionPage: React.FC = () => {
   }
 
   const map = mapSearchLink([region.name, region.province], region.country);
+  const onTeaMap = regionMapHref(region.id);
   const elevation = regionElevationPresentation(region);
   const directOrNestedPlants = plants.length > 0
     ? plants.map(plant => ({ plant, place: null }))
@@ -186,7 +187,10 @@ const RegionPage: React.FC = () => {
             )}
           </>
         )],
-        ['On the map', <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{map.label}</a>],
+        ['On the map', <span className="inline-flex flex-wrap gap-x-4">
+          {onTeaMap && <Link to={onTeaMap} className={`${QUIET_LINK} tap-target`}>See it on its land</Link>}
+          <a href={map.url} target="_blank" rel="noreferrer" className={`${QUIET_LINK} tap-target`}>{map.label}</a>
+        </span>],
       ]} />
 
       {sourced

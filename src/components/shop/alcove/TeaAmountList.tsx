@@ -17,6 +17,8 @@ export interface TeaAmountListProps {
   formatRate?: (usdPerGram: number) => { value: string; unit: string };
   formatPlainTotal?: (usd: number) => string;
   inOrderLabel?: string;
+  /** Just added from the bar: the list asks whether another amount is wanted, and choosing one swaps it (Adrian, 2026-12-30). */
+  justAdded?: boolean;
   /** What the shop has to say about stock before an amount is chosen, as one sentence. */
   stockSentence?: string;
   onChoose: (grams: number) => void;
@@ -194,8 +196,10 @@ export function buildTeaAmountCells({
 
 /** The existing list layout also renders the footer's counted teaware cells. */
 export function AmountCellList({
-  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, stockSentence, countedPieces, byPiece, title,
+  cells, wholePiece, variant = 'pinned', id, showCurrency, inOrderLabel, justAdded, stockSentence, countedPieces, byPiece, title,
 }: {
+  /** Just added from the bar: the list asks whether another amount is wanted. */
+  justAdded?: boolean;
   /** The tea's name, set over the open list like its plaque (Adrian, 2026-12-17). */
   title?: string;
   cells: TeaAmountCell[];
@@ -279,7 +283,11 @@ export function AmountCellList({
       {stockSentence && (
         <p className="m-0 px-3.5 pb-2 font-sans text-ui-12 leading-[1.4] text-tea-text-sec">{stockSentence}</p>
       )}
-      {inOrderLabel && (
+      {justAdded ? (
+        <p role="status" className="m-0 px-3.5 pb-2 font-sans text-ui-12 leading-[1.4] text-tea-gold-lt">
+          {inOrderLabel ? `${inOrderLabel} is in your order.` : 'Added to your order.'} Pick another amount to change it.
+        </p>
+      ) : inOrderLabel && (
         <p className="m-0 px-3.5 pb-2 font-sans text-ui-10 tracking-[0.02em] text-tea-gold-lt">
           {inOrderLabel} of this already in your order
         </p>
@@ -363,6 +371,7 @@ export function TeaAmountList(props: TeaAmountListProps) {
     id={props.id}
     showCurrency={!!props.formatPlainTotal}
     inOrderLabel={props.inOrderLabel}
+    justAdded={props.justAdded}
     stockSentence={props.stockSentence}
     title={props.title}
   />;

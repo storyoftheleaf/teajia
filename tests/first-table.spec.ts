@@ -216,7 +216,7 @@ for (const size of SIZES) {
       await page.getByRole('region', { name: 'Teas served' }).getByRole('button', { name: `Open ${WHITE}`, exact: true }).click();
       await expect(page.getByText('Poured at this sit', { exact: false }).first()).toBeVisible();
 
-      await page.getByRole('button', { name: 'Add to order', exact: true }).click();
+      await page.getByRole('button', { name: 'Add to order', exact: true }).first().click();
       await page.getByRole('button', { name: /Open order with 1 item/ }).first().click();
       await expect(page.getByText('Your order', { exact: true })).toBeVisible();
 

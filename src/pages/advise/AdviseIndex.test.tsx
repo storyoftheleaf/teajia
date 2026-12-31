@@ -153,7 +153,7 @@ describe('AdviseIndex, visitor', () => {
     const sources = [...html.matchAll(/<img[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
     expect(sources.length).toBeGreaterThan(4);
     for (const src of sources) {
-      expect(src, `unexpected photograph ${src}`).toMatch(/^\/(photos\/(tea-houses|lessons)|start|read\/essay)\//);
+      expect(src, `unexpected photograph ${src}`).toMatch(/^\/(photos\/(tea-houses|lessons|table)|start)\//);
     }
   });
 

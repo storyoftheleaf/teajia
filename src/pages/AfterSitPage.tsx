@@ -33,7 +33,9 @@ type AddToCart = (item: InventoryItem, grams: number, totalUsd: number) => void;
 export default function AfterSitPage({ onAddToCart }: { onAddToCart?: AddToCart }) {
   const { state, key } = useLocation();
   const revision = useSyncExternalStore(subscribeAfterSitCredential, getAfterSitRevision);
-  return <AfterSitContent key={`${key}:${revision}`} credential={currentAfterSitCredential(state)} onAddToCart={onAddToCart} />;
+  const credential = currentAfterSitCredential(state);
+  // Keyed by the link too: a link reopened in this tab can arrive under the same entry key, and one sit's recap must never carry another's credential.
+  return <AfterSitContent key={`${key}:${revision}:${credential}`} credential={credential} onAddToCart={onAddToCart} />;
 }
 
 /** The after-sit page for one link, also shown on the guest's own seat link once the sit is over. */

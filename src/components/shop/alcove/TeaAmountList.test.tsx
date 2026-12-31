@@ -30,6 +30,10 @@ describe('shared tea amount list', () => {
     expect(html).toContain('Other amount');
     expect(html).toContain('Quantity provides a lower price.');
     expect(html).toContain('2 × 50g of this already in your order');
+    // Right after the bar's Add, the list asks whether another amount is wanted (Adrian, 2026-12-30).
+    const added = renderToStaticMarkup(<TeaAmountList {...props} variant="picker" inOrderLabel="50g" justAdded />);
+    expect(added).toContain('50g is in your order. Pick another amount to change it.');
+    expect(added).not.toContain('of this already in your order');
     expect(html.match(/Currency control/g)).toHaveLength(1);
   });
 

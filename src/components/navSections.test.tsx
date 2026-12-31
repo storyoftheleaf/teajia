@@ -29,7 +29,7 @@ vi.mock('./manageNav', () => ({
 import { BottomTabBar } from './BottomTabBar';
 import { LeftSidebar } from './LeftSidebar';
 import { SiteMenu } from './SiteMenu';
-import { BAR_WORDS, barSectionActive, barSections, sectionKeyPaths } from './navSections';
+import { BAR_WORDS, barSectionActive, barSections, sectionKeyPaths, sectionMap } from './navSections';
 
 function bar(path = '/', section: Section = 'HOME') {
   return renderToStaticMarkup(
@@ -56,6 +56,11 @@ function barWords(html: string): string[] {
 function railWords(html: string): string[] {
   const browse = html.slice(html.indexOf('aria-label="Browse"'), html.indexOf('</nav>', html.indexOf('aria-label="Browse"')));
   return [...browse.matchAll(/class="nav-rail-word[^"]*"[^>]*>([^<]+)</g)].map(m => m[1]);
+}
+
+/** The rail without the leaves beside its words: the four words and the foot alone. */
+function railItself(html: string): string {
+  return html.replace(/<div class="rail-leaf"[\s\S]*?<\/div>/g, '');
 }
 
 /** The words lit on the bar. */
@@ -123,6 +128,15 @@ describe('with the new bar on', () => {
     expect(words).toEqual(['Read', 'Tea table', 'Offerings', 'Shop']);
   });
 
+  it('each rail word carries a leaf of the pages behind it, the footer\'s own list', () => {
+    const html = rail();
+    for (const section of sectionMap()) {
+      const leaf = html.match(new RegExp(`data-rail-leaf="${section.id}"[^>]*>([\\s\\S]*?)</div>`))?.[1] ?? '';
+      expect(section.links.length).toBeGreaterThan(0);
+      for (const link of section.links) expect(leaf).toContain(`href="${link.to}"`);
+    }
+  });
+
   it('marks the bar so its words go one size smaller under 340px', () => {
     expect(bar()).toContain('data-bar-words="launch-4"');
   });
@@ -137,8 +151,8 @@ describe('with the new bar on', () => {
     const open = rail();
     expect(open).toContain('href="/tea-table"');
     expect(open).toContain('href="/offerings"');
-    // Tea spaces left the bar (Adrian, 2026-12-07): its page is reached from Tea table.
-    expect(open).not.toContain('href="/tea-houses"');
+    // Tea spaces left the bar (Adrian, 2026-12-07): its page is reached from Tea table, whose leaf lists it.
+    expect(railItself(open)).not.toContain('href="/tea-houses"');
   });
 
   it('read lights on all three shelves; table on sessions, people and the tea spaces; offerings on its front and its pages', () => {
@@ -150,7 +164,7 @@ describe('with the new bar on', () => {
   });
 
   it('the rail foot is the three glyphs: People and Places live under the words', () => {
-    const html = rail();
+    const html = railItself(rail());
     expect(html).not.toContain('href="/people"');
     expect(html).not.toContain('href="/spaces"');
   });

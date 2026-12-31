@@ -125,7 +125,10 @@ test('the owner can switch to unpublished items and open a private pot preview',
   await page.getByRole('button', { name: 'Save clay' }).click();
   expect((await claySave).postDataJSON()).toEqual({ teaware_details: { clay_type: 'Hongni', is_yixing: true } });
   await expect(page.getByText('Clay subtype saved.')).toBeVisible();
-  await expect(page.getByTestId('tea-facts').getByText('Hongni', { exact: true })).toBeVisible();
+  // The clay panel names a Yixing pot's clay, so the facts row does not say it twice.
+  const clayPanel = page.getByRole('region', { name: 'Clay', exact: true });
+  await expect(clayPanel.getByRole('heading', { name: /^Hong Ni\b/ })).toBeVisible();
+  await expect(page.getByTestId('tea-facts').getByText('Hongni', { exact: true })).toHaveCount(0);
   await expect(page.getByText('Incised test mark', { exact: true })).toBeVisible();
 
   await page.reload();
@@ -134,6 +137,7 @@ test('the owner can switch to unpublished items and open a private pot preview',
   await unconfirmed.click();
   await page.getByRole('button', { name: 'Save clay' }).click();
   await expect(page.getByText('Clay subtype left unconfirmed.')).toBeVisible();
+  await expect(clayPanel.getByRole('heading', { name: /^Yixing clay\b/ })).toBeVisible();
   await expect(page.getByText('Incised test mark', { exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Back to unpublished' }).click();
   await expect(potRow).toBeVisible();

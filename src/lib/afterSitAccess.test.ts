@@ -56,4 +56,17 @@ describe('the thank-you link across signing in', () => {
     access.captureAfterSitCredential();
     expect(access.getAfterSitCredential().credential).toBe('');
   });
+
+  it('reads a link opened in the same tab before the address is cleaned', async () => {
+    openPage();
+    const access = await import('./afterSitAccess');
+    vi.stubGlobal('history', { state: null });
+    vi.stubGlobal('location', { pathname: '/after-sit', hash: `#${credential}` });
+    expect(access.currentAfterSitCredential(null)).toBe(credential);
+    vi.stubGlobal('location', { pathname: '/shop', hash: `#${credential}` });
+    expect(access.currentAfterSitCredential(null)).toBe('');
+    vi.stubGlobal('location', { pathname: '/after-sit', hash: '#teas' });
+    vi.stubGlobal('history', { state: { afterSitCredential: credential } });
+    expect(access.currentAfterSitCredential(null)).toBe(credential);
+  });
 });
