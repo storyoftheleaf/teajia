@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { getTeaLedgerTones } from '../../designTokens';
 import { useTheme } from '../../context/ThemeContext';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
-import { tinyPhoto } from '../../lib/smallShopPhoto';
+import { ThumbImage } from '../shared/ThumbImage';
 import type { InventoryItem } from '../../types';
 import { starterTeasFrom } from './starterTeas';
 
@@ -44,7 +44,7 @@ export function StarterTeas({ inventory, priceWeight, formatPrice, onOpen, onAdd
               style={{ backgroundImage: `linear-gradient(to right, ${tones.wash}, transparent 70%)` } as CSSProperties}
             >
               {item.image
-                ? <img src={tinyPhoto(item.image)} alt="" loading="lazy" decoding="async" className="h-16 w-16 flex-none object-cover" />
+                ? <ThumbImage src={item.image} size={64} className="h-16 w-16 flex-none object-cover" />
                 : <span aria-hidden className="h-16 w-16 flex-none" style={{ background: tones.markBg }} />}
               <span className="min-w-0 flex-1">
                 <span className="block font-serif italic text-ui-13 text-tea-text-sec">{kind}</span>

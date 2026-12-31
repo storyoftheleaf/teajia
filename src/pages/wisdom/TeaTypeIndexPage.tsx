@@ -3,7 +3,6 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { useShopPrice } from '../../components/shop/shopPrice';
 import { publicProductToInventoryItem } from '../../lib/adapters';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
-import { tinyPhoto } from '../../lib/smallShopPhoto';
 import { Helmet } from 'react-helmet-async';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import '../../wisdom/reference/wisdomDataEager';
@@ -37,7 +36,7 @@ const TeaTypeIndexPage: React.FC = () => {
       });
       if (!quotes.length) continue;
       const photo = quotes.find(quote => quote.item.image)?.item.image ?? null;
-      out.set(type.id, { count: quotes.length, fromUsd: Math.min(...quotes.map(quote => quote.totalUsd)), photo: photo ? tinyPhoto(photo) : null });
+      out.set(type.id, { count: quotes.length, fromUsd: Math.min(...quotes.map(quote => quote.totalUsd)), photo });
     }
     return out;
   }, [catalogue, products]);

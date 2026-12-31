@@ -14,6 +14,7 @@
  * imports no data so `App.tsx` can render it in the first frame. This module
  * re-exports the lot, so a page still imports from one place.
  */
+import { ThumbImage } from '../../components/shared/ThumbImage';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { filterPublicWisdomEntries, type PublicWisdomNodeState } from './publicIndexVisibility';
@@ -747,7 +748,7 @@ export const HoldingRow: React.FC<{
         {shop && (
           /* Not a second link: the row already opens the page that lists these teas. */
           <span data-row-shop className={`${CELL_CLASS} font-serif italic text-tea-gold-lt figures-tab block mt-0.5 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:text-right`}>
-            {shop.photo && <img src={shop.photo} alt="" loading="lazy" decoding="async" className="inline-block h-6 w-6 -my-1 mr-2 align-middle object-cover" />}
+            {shop.photo && <ThumbImage src={shop.photo} size={24} className="inline-block h-6 w-6 -my-1 mr-2 align-middle object-cover" />}
             {shop.text}
           </span>
         )}
