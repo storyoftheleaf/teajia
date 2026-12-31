@@ -18,7 +18,6 @@ import { CompareView } from './shop/CompareView';
 import { useTastingCounts } from '../hooks/useTastingCount';
 import type { Product } from '../admin/types';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
-import { TeaFinder } from './shop/TeaFinder';
 import { TeaLedger } from './shop/TeaLedger';
 import { useSellerInOrder, useSellerView } from '../lib/sellerCart';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
@@ -134,6 +133,8 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
 }
 
 /* Its own small file: the shop's first download stays inside its budget (scripts/check-loading-budget.mjs). */
+/* Shown only after "Find a tea" is pressed. */
+const TeaFinder = React.lazy(() => import('./shop/TeaFinder').then(part => ({ default: part.TeaFinder })));
 const StarterTeas = React.lazy(() => import('./shop/StarterTeas').then(part => ({ default: part.StarterTeas })));
 
 export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
@@ -628,7 +629,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
          {teaView === 'find' ? (
            <div className="pt-6">
              {!showViewTabs && <h2 className="mb-3 font-display text-ui-26 text-tea-text">Find a tea</h2>}
-             <TeaFinder onChoose={handleFinderChoose} />
+             <Suspense fallback={null}><TeaFinder onChoose={handleFinderChoose} /></Suspense>
            </div>
          ) : (
            <>

@@ -11,7 +11,6 @@ import { InventoryItem, Account } from '../types';
 import { CollectionTab } from './shop/CollectionTab';
 import { ShopBar, ShopBarHeadContext, type ShopBarHead } from './shop/ShopBar';
 import { TeaInventory } from './TeaInventory';
-import { TeawareCatalog } from './TeawareCatalog';
 import { Icons } from './Icons';
 import { STARTER_TEA_SETS, STARTER_TEAWARE_SETS } from '../constants';
 import { ShopRowsOutline } from './shared/sectionOutlines';
@@ -40,6 +39,8 @@ function sameKind(a: string, b: string): boolean {
   return kind(a) === kind(b);
 }
 
+/* The teaware shelf is drawn only on its own tab, so it stays out of the shop's first download (scripts/check-loading-budget.mjs). */
+const TeawareCatalog = lazy(() => import('./TeawareCatalog').then(m => ({ default: m.TeawareCatalog })));
 const UnpublishedShop = lazy(() => import('./shop/UnpublishedShop'));
 const AddProductModal = lazy(() => import('../admin/components/AddProductModal').then(m => ({ default: m.AddProductModal })));
 const ProductEditPanel = lazy(() => import('../admin/components/ProductEditPanel').then(m => ({ default: m.ProductEditPanel })));
@@ -605,12 +606,14 @@ export const Shop: React.FC<ShopProps> = ({
         )}
 
         {wareShelfShown && (
-          <TeawareCatalog
-            externalInventory={browseTeaware}
-            onAddToCart={showUnpublished ? undefined : onAddToCart}
-            openPreview={openPreview}
-            modalLocation={modalLocation}
-          />
+          <Suspense fallback={<ShopRowsOutline />}>
+            <TeawareCatalog
+              externalInventory={browseTeaware}
+              onAddToCart={showUnpublished ? undefined : onAddToCart}
+              openPreview={openPreview}
+              modalLocation={modalLocation}
+            />
+          </Suspense>
         )}
 
         {!browseError && browseTab === 'sets' && renderSets()}
