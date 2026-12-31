@@ -1,14 +1,15 @@
 /**
  * /wisdom/cultivars. The index of tea plants.
  *
- * An editorial contents page with real columns, not a data table: three ways in
- * (origin, tea type, alphabetical), one toolbar line carrying the search and the
+ * An editorial contents page with real columns, not a data table: four ways in
+ * (origin, tea type, alphabetical, and the family tree), one toolbar line carrying the search and the
  * count, and one line of record per plant under a labelled header. The origin
  * and alphabetical views read the lean index and are instant. The tea type view
  * waits on the prose corpus, because type is a property of the teas a plant is
- * made into, not of the plant.
+ * made into, not of the plant. The family view is a drawing (PlantFamily) and
+ * loads when it is asked for.
  */
-import React, { useMemo } from 'react';
+import React, { Suspense, useMemo } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { CULTIVARS, TEA_TYPES, type Cultivar, type TeaType } from '../../wisdom';
 import {
@@ -34,14 +35,18 @@ import {
   WisdomToolbar,
   useCultivarTypes,
 } from './wisdomShared';
+import { lazyWithRetry } from '../../lib/lazyWithRetry';
 import { buildWisdomCollectionData, usePublicWisdomEntries, WisdomIndexVisibilityNotice } from './publicIndexVisibility';
 
-type View = 'origin' | 'type' | 'alphabetical';
+const PlantFamily = lazyWithRetry(() => import('./PlantFamily'));
+
+type View = 'origin' | 'type' | 'alphabetical' | 'family';
 
 const VIEWS: Array<{ id: View; label: string }> = [
   { id: 'origin', label: 'By origin' },
   { id: 'type', label: 'By tea type' },
   { id: 'alphabetical', label: 'A to Z' },
+  { id: 'family', label: 'Family' },
 ];
 
 const matchKey = (value: string) => value.normalize('NFKD').toLowerCase();
@@ -131,7 +136,7 @@ const CultivarIndexPage: React.FC = () => {
 
   /** The groups on screen, for the running head and the jump control alike. */
   const groups = useMemo(
-    () => jumpFrom(view === 'origin' ? byCountry : view === 'type' ? byType : byLetter),
+    () => jumpFrom(view === 'origin' ? byCountry : view === 'type' ? byType : view === 'alphabetical' ? byLetter : []),
     [view, byCountry, byType, byLetter],
   );
 
@@ -193,6 +198,12 @@ const CultivarIndexPage: React.FC = () => {
             {view === 'origin' && byCountry.map(([country, rows]) => <Group key={country} label={country} rows={rows} />)}
 
             {view === 'alphabetical' && byLetter.map(([letter, rows]) => <Group key={letter} label={letter} rows={rows} />)}
+
+            {view === 'family' && (
+              <Suspense fallback={<p className={`${FACT} py-12`}>Drawing the family.</p>}>
+                <PlantFamily plants={publicState.entries} found={query.trim() ? visible : null} />
+              </Suspense>
+            )}
 
             {view === 'type' && typesLoading && (
               <p className={`${FACT} ${AXIS_INDENT} py-12`}>Reading the record.</p>
