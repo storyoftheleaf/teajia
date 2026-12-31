@@ -39,6 +39,8 @@ export interface PublicCartProps {
   storeSlug: string;
   storeName: string;
   cart: PublicCartItem[];
+  /** The other orders in the cart, one for each seller, to move between. */
+  orders?: React.ReactNode;
   onRemoveItem: (lineKey: string) => void;
   onUpdateQuantity: (lineKey: string, grams: number) => void;
   onUpdatePacks: (lineKey: string, packs: number) => void;
@@ -168,7 +170,7 @@ async function requestCheckoutCredit(invoiceId: string, userId: string): Promise
   } catch { /* Checkout can complete while its separate credit request is unconfirmed. */ }
 }
 
-export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, cart, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onSavingChange, onClose }) => {
+export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, cart, orders, onRemoveItem, onUpdateQuantity, onUpdatePacks, onAddItem, isOpen, whatsappNumber, contactEmail, canBePaid, checkoutState = 'ready', onRetryStore, onSavingChange, onClose }) => {
   const navigate = useNavigate();
   const [placedOrder, setPlacedOrder] = useState<SavedOrder | null>(null);
   const items = placedOrder?.items ?? cart;
@@ -628,6 +630,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
       </select>}
     </div>
     <div ref={scrollRef} className="flex-1 min-h-0 overflow-y-auto tea-card-scroll px-4 pt-1 pb-6">
+      {orders && <div className="mb-5">{orders}</div>}
       {placedOrder ? <section className="space-y-7" aria-label="Order request confirmation">
         {/* The saved order in the cart's own vocabulary: the same tea rows, the
             same figures, the same footer button. It used to switch to plain

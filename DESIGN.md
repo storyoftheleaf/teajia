@@ -185,4 +185,4 @@ Small corners: 4px on every control (`--radius-control`), 6 to 8px on panels and
 - **Don't** use accordions or show/hide disclosures (Adrian, 2026-10-29); simplify the information instead.
 - **Don't** add pills, badges with fills, gradient text, glows, KPI tiles, kicker labels above headings, or fine print.
 - **Don't** draw a coffee cup; a teacup is small and handleless.
-- **Don't** show a tea's seller or a tea space's location on any public page.
+- **Don't** show a tea's seller or a tea space's location on any public page. The one exception is a tea sold from someone's own store here (`/store/:slug` of a `seller` account): the buyer pays that person, so their store, the tea's page and the order all say who sells it and where it ships. Where they bought it is never shown.

@@ -184,7 +184,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const productStore = useQuery({
     queryKey: ['storefront', 'store', activeStore],
     queryFn: () => fetchStore(activeStore),
-    enabled: !!item && !item.ordersPaused && (item.stock_g <= 0 || item.exactPackPriceUsd != null),
+    enabled: !!item && !item.seller && !item.ordersPaused && (item.stock_g <= 0 || item.exactPackPriceUsd != null),
     retry: false,
   });
 
@@ -368,7 +368,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const privateBuyerTea = (sellerScopedLink && !linkListing) || item === privatePurchase;
   const productUrl = `${siteOrigin}${productHref}`;
   const storeProfile = productStore.data?.slug === activeStore ? productStore.data : undefined;
-  const sellerStore = item.exactPackPriceUsd != null ? storeProfile : undefined;
+  const sellerStore = item.seller ?? (item.exactPackPriceUsd != null ? storeProfile : undefined);
   const contact = isSoldOut && storeProfile ? resolveContactChannels({
     whatsappNumber: storeProfile.whatsapp_number,
     email: storeProfile.contact_email,
@@ -416,7 +416,16 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const offerCurrency = PUBLISHED_CURRENCY;
   const offerPrice = (usd: number) => usd.toFixed(2);
   const availability = isSoldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
-  const quantityOffers = quotedOffers.map(({ quantity, totalUsd }) => ({
+  const quantityOffers = item.seller ? (item.packs ?? []).map(pack => ({
+    '@type': 'Offer',
+    '@id': `${productUrl}#offer-${pack.id.split('/').pop()}`,
+    name: pack.label,
+    price: offerPrice(pack.amount),
+    priceCurrency: pack.currency,
+    availability: `https://schema.org/${pack.available ? 'InStock' : 'OutOfStock'}`,
+    seller: { '@type': 'Organization', name: item.seller!.name },
+    url: productUrl,
+  })) : quotedOffers.map(({ quantity, totalUsd }) => ({
     '@type': 'Offer',
     '@id': `${productUrl}#offer-${quantity}${isWare ? '-piece' : 'g'}`,
     price: offerPrice(totalUsd),
@@ -443,7 +452,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         name: item.name,
         description,
         image: item.image || undefined,
-        brand: { '@type': 'Brand', name: 'Teajia' },
+        ...(!item.seller && { brand: { '@type': 'Brand', name: 'Teajia' } }),
         category: item.category === 'ware' ? 'Teaware' : `${item.type} Tea`,
         ...(item.origin && { countryOfOrigin: { '@type': 'Country', name: item.origin } }),
         ...((lineageCultivar || lineageRegion) && {
@@ -474,7 +483,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         // made of this plant. It is the one property on Product whose range
         // accepts the plant's address without bending the vocabulary.
         ...(cultivarUrl && { material: cultivarUrl }),
-        offers: quantityOffers.length > 1
+        offers: item.seller ? quantityOffers : quantityOffers.length > 1
           ? {
               '@type': 'AggregateOffer',
               priceCurrency: offerCurrency,
@@ -513,11 +522,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         '@type': 'BreadcrumbList',
         '@id': `${productUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Shop', item: `${siteOrigin}${shopHref}` },
-          ...(crumbType && typeHref
+          item.seller
+            ? { '@type': 'ListItem', position: 1, name: item.seller.name, item: `${siteOrigin}/store/${encodeURIComponent(item.seller.slug)}` }
+            : { '@type': 'ListItem', position: 1, name: 'Shop', item: `${siteOrigin}${shopHref}` },
+          ...(!item.seller && crumbType && typeHref
             ? [{ '@type': 'ListItem', position: 2, name: crumbType, item: `${siteOrigin}${typeHref}` }]
             : []),
-          { '@type': 'ListItem', position: crumbType ? 3 : 2, name: item.name, item: productUrl },
+          { '@type': 'ListItem', position: crumbType && !item.seller ? 3 : 2, name: item.name, item: productUrl },
         ],
       },
     ],

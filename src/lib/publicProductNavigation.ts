@@ -10,6 +10,7 @@ type PublicProductLinkSource = {
   account_slug?: unknown;
   source_account_slug?: unknown;
   store_slug?: unknown;
+  seller?: unknown;
 };
 
 function cleanSlug(value: unknown): string | null {
@@ -22,6 +23,9 @@ export function resolveInventoryStoreSlug(searchParams: URLSearchParams, persist
 }
 
 function storeSlugFor(source: PublicProductLinkSource, fallbackStoreSlug?: string | null): string | null {
+  // A seller's tea has one address of its own. Naming their store in it would
+  // leave the main shop showing that store to whoever followed the link.
+  if (source.seller) return null;
   return cleanSlug(source.account_slug)
     ?? cleanSlug(source.source_account_slug)
     ?? cleanSlug(source.store_slug)

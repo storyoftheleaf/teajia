@@ -123,6 +123,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/tea-houses/visit` | redirect to `/tea-houses` (2026-12-16) | Behind `TEA_HOUSES_OPEN` |
 | `/community` |  | redirect to `/tea-houses` |
 | `/store/:slug` | Storefront |  |
+| `/sell/:token` | SellPage | A seller's private page, by its link alone |
 | `/people/:slug` | ContributorProfilePage |  |
 | `/people/:slug/favorites` | ProfileFavoritesPage |  |
 | `/people/:slug/pay` | ProfilePaymentPage |  |
@@ -253,6 +254,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 ### /store/:storeSlug
 - Location/Tea Master public storefront
 - Products by account, store profile, contact, WhatsApp order button
+- A seller who runs their own Shopify shop (`worker/src/sellers/`) has the same store: their name, their page, where they ship, and their teas in the sizes and money their shop sells them in. The order goes to their own checkout. A subdomain spelled as their shop's name leads here once they are open.
 - **Status:** WIRED
 
 ### /about

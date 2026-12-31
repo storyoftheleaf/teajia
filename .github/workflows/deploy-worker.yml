@@ -223,7 +223,7 @@ jobs:
 
       - name: Worker proof observer tests
         if: github.event_name != 'push' || steps.push_guard.outputs.action == 'deploy'
-        run: node --test scripts/verify-worker-release.test.mjs scripts/check-worker-push.test.mjs
+        run: node --test scripts/verify-worker-release.test.mjs scripts/check-worker-push.test.mjs scripts/seller-domains.test.mjs
 
       - name: Coordinated publication observer tests
         if: github.event_name == 'workflow_dispatch' && inputs.publish_main_expected != ''
@@ -282,7 +282,17 @@ jobs:
           CANDIDATE_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          npx wrangler deploy --var "RELEASE_GIT_SHA:$CANDIDATE_SHA" | tee "$RUNNER_TEMP/worker-deploy.log"
+          # A seller's own address (their shop's name before teajia.com) is kept
+          # in the database, never in this public repository or its logs. Every
+          # deploy names each open seller's, because one that is left out is
+          # taken down. A seller who is not open yet is left out on purpose: an
+          # address gets a certificate, and certificates are listed publicly.
+          npx wrangler d1 execute teajia-db --remote --json --command "SELECT w.word FROM seller_addresses w JOIN accounts a ON a.id = w.account_id AND a.public_enabled = 1 AND a.status = 'active' ORDER BY w.word" > "$RUNNER_TEMP/seller-addresses.json"
+          mapfile -t SELLERS < "$(node ../scripts/seller-domains.mjs "$RUNNER_TEMP/seller-addresses.json" "$RUNNER_TEMP/seller-domains")"
+          rm "$RUNNER_TEMP/seller-addresses.json"
+          for host in "${SELLERS[@]}"; do echo "::add-mask::$host"; done
+          npx wrangler deploy --var "RELEASE_GIT_SHA:$CANDIDATE_SHA" "${SELLERS[@]/#/--domain=}" \
+            | sed -E '/\(custom domain\)/{/ api\.teajia\.com /!d}' | tee "$RUNNER_TEMP/worker-deploy.log"
 
       - name: Prove exact Worker revision and runtime version
         if: github.event_name != 'push' || steps.push_guard.outputs.action == 'deploy'

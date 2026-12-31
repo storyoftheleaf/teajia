@@ -75,10 +75,12 @@ interface ProductDetailLayoutProps {
   teaOrder?: boolean;
   modals?: ReactNode;
   soldOut?: boolean;
+  /** Whose it is and where it ships, when the shop itself does not sell it. */
+  seller?: ReactNode;
 }
 
 export function ProductDetailLayout({
-  identity, gallery, actions, facts, factsTitle, history, order, ledger, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview, descriptiveGrade,
+  identity, gallery, actions, facts, factsTitle, history, order, ledger, tasting, ownTasting, cup, journal, reading, related, styleReference, teaOrder, modals, soldOut, ownerPreviewNavigation, galleryCaption, privatePreview, descriptiveGrade, seller,
 }: ProductDetailLayoutProps) {
   // Wisdom data arrives after the page (wisdomData.ts); draw again when it does.
   useWisdomData();
@@ -258,6 +260,7 @@ export function ProductDetailLayout({
             cup={!wide ? undefined : folioStrip ? cupPart('words') : cup} />
           {!wide && teaLine('tea-facts__line')}
           {!wide && cup && <div className="tea-product-cup">{cup}</div>}
+          {seller}
           {/* Notes on the tea follow its facts and the cup (Folio, 2026-12-17). */}
           {ownTasting}
           {hasProductActions && actions && !cup && !(teaOrder && order) && <ProductDetailActions {...actions} key={`actions-${item.id}`} />}

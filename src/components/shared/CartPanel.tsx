@@ -7,8 +7,11 @@ import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { lazyPreload } from '../../lib/lazyWithRetry';
 import { EmblemLoader } from './EmblemLoader';
 import { useAppStore } from '../../lib/store';
+import { sellerOrders } from '../../lib/sellerShop';
 
 const PublicCart = lazyPreload(() => import('./PublicCart').then(m => ({ default: m.PublicCart })));
+const SellerOrder = lazyPreload(() => import('./SellerOrder').then(m => ({ default: m.SellerOrder })));
+const OrderTabs = lazyPreload(() => import('./SellerOrder').then(m => ({ default: m.OrderTabs })));
 
 const AdminCart = lazy(() => import('./AdminCart').then(m => ({ default: m.AdminCart })));
 // The owner's buying basket: lazy, so the shop's own bundle never carries it.
@@ -55,6 +58,20 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
   const hasOrder = props.mode === 'public' && props.cart.length > 0;
   useEffect(() => { if (hasOrder) void PublicCart.preload(); }, [hasOrder]);
   const isAdmin = props.mode === 'admin';
+
+  // Each seller's teas are an order of their own, paid at their own checkout.
+  const sellerCart = useAppStore(state => state.sellerCart);
+  const cartSeller = useAppStore(state => state.cartSeller);
+  const fromSellers = props.mode === 'public' ? sellerOrders(sellerCart) : [];
+  // Sending the house order empties it, and its receipt stays up until the panel closes.
+  const onHouse = useRef(false);
+  const sellerOrder = fromSellers.find(order => order.seller.slug === cartSeller) ?? (hasOrder || onHouse.current ? undefined : fromSellers[0]);
+  useEffect(() => { onHouse.current = isOpen && (onHouse.current || hasOrder) && !sellerOrder; });
+  const hasSellerOrder = fromSellers.length > 0;
+  useEffect(() => { if (hasSellerOrder) { void SellerOrder.preload(); void OrderTabs.preload(); } }, [hasSellerOrder]);
+  const orderTabs = props.mode !== 'public' || fromSellers.length + (hasOrder ? 1 : 0) < 2 ? undefined : (
+    <OrderTabs house={hasOrder ? { name: props.storeName, count: props.cart.length } : undefined} fromSellers={fromSellers} active={sellerOrder?.seller.slug} />
+  );
 
   const isPublic = props.mode === 'public';
 
@@ -219,7 +236,9 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
             {/* Content */}
             <div className="flex flex-col flex-1 min-h-0">
               <Suspense fallback={<EmblemLoader />}>
-                <PublicCart
+                {sellerOrder && !savingOrder ? <SellerOrder key={sellerOrder.seller.slug} order={sellerOrder} orders={orderTabs} isOpen={isOpen} onClose={onClose} />
+                : <PublicCart
+                  orders={orderTabs}
                   key={buyerId ?? ''}
                   storeSlug={props.storeSlug}
                   storeName={props.storeName}
@@ -236,7 +255,7 @@ export const CartPanel: React.FC<CartPanelProps> = (props) => {
                   onRetryStore={props.onRetryStore}
                   onSavingChange={setSavingOrder}
                   onClose={onClose}
-                />
+                />}
               </Suspense>
             </div>
           </div>

@@ -5,6 +5,7 @@ import { Icons } from '../Icons';
 import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
+import { mediaUrl } from '../../lib/mediaUrl';
 import { TEA_TYPE_HAN } from '../../lib/teaTypeHan';
 import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
@@ -15,6 +16,7 @@ import { piecePortions, pieceWeightWords } from '../../lib/oldPressedTea';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
 import type { InventoryItem } from '../../types';
+import { packMoney } from '../../lib/sellerShop';
 
 const SHOP_RECOMMENDATIONS = new Set([
   '186380ba-6839-448f-baaf-2b84ef7e5556', // Mahei Gushu Red
@@ -251,12 +253,12 @@ export function TeaLedger({
     /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
     const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
     const inOrder = inOrderFor?.(item) ?? null;
-    const solePackInOrder = item.exactPackPriceUsd != null && !!inOrder;
+    const solePackInOrder = item.exactPackPriceUsd != null && !item.seller && !!inOrder;
 
     const trailing = ware ? ware.trailing(item, inOrder ? 'Add more' : undefined) : purchase ? (
       <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
         onAddToCart={solePackInOrder ? undefined : onAddToCart}
-        onChooseAmount={solePackInOrder ? undefined : onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
+        onChooseAmount={solePackInOrder ? undefined : item.seller ? onOpenProduct : onChooseAmount} options={linkOptions} onTaste={acts ? onTaste : undefined}
         addWord={inOrder ? 'Add more' : undefined} lastOfStock={shopList} />
     ) : (
       <span className="tea-ledger-closed text-ui-11 uppercase tracking-[0.1em] text-tea-text-dim">
@@ -278,7 +280,7 @@ export function TeaLedger({
           recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
           priceWeight={priceWeight}
           formatPrice={formatPrice}
-          onAdd={solePackInOrder ? undefined : chooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
+          onAdd={solePackInOrder ? undefined : item.packs && item.packs.length > 1 ? tea => onOpenProduct(tea) : chooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
           closed={purchase ? null : trailing}
           ware={ware && { label: ware.label(item), mark: ware.mark(item), quote: purchase && { grams: 1, totalUsd: purchase.totalUsd } }}
         />
@@ -635,15 +637,17 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
   const part = ware ? undefined : piecePortions(item, item.stock_g).at(-1);
   const quote = closed ? null : ware ? ware.quote : teaPurchaseQuote(item, part?.grams ?? piece?.grams ?? priceWeight);
   const fixedPack = item.exactPackPriceUsd != null;
+  const pack = item.packs?.find(size => size.available);
+  const sizes = item.packs?.length ?? 1;
   const stock = Math.floor(item.stock_g ?? 0);
-  const amount = !quote ? '' : ware ? (stock <= 1 ? 'Last one' : 'a piece') : part ? `${part.label} · ${pieceWeightWords(item, part.grams, 'g')}` : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
+  const amount = !quote ? '' : pack ? `${pack.label}${sizes > 1 ? ` · ${sizes} sizes` : ''}` : ware ? (stock <= 1 ? 'Last one' : 'a piece') : part ? `${part.label} · ${pieceWeightWords(item, part.grams, 'g')}` : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
     : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
   const han = !photo && item.chineseName ? hanColumns(item.chineseName) : null;
   return (
     <div className="tea-square" data-tea-square>
       <div className="tea-square-photo">
         <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="tea-square-open">
-          {photo ? <img src={smallShopPhoto(photo)} alt="" loading="lazy" decoding="async" draggable={false} />
+          {photo ? <img src={smallShopPhoto(mediaUrl(photo))} alt="" loading="lazy" decoding="async" draggable={false} />
             : han ? (
               <span className="tea-square-han" lang="zh" aria-hidden="true">
                 {han.map((column, index) => <span key={index}>{column.join('')}</span>)}
@@ -675,13 +679,13 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
       <div className="tea-square-buy">
         {quote ? (
           <>
-            <span className="tea-square-price">{fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
+            <span className="tea-square-price">{pack ? packMoney(pack) : fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
             <span className="tea-square-amount">{amount}</span>
             {onAdd && (
               <button type="button" className="tea-square-add" aria-haspopup={fixedPack || ware ? undefined : 'dialog'}
-                aria-label={ware ? `Add ${item.name} to cart` : fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
+                aria-label={sizes > 1 ? `Choose a size of ${item.name}` : ware ? `Add ${item.name} to cart` : fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
                 onClick={() => onAdd(item, quote)}>
-                {inOrder ? 'Add more' : 'Add'}
+                {sizes > 1 ? 'Choose' : inOrder ? 'Add more' : 'Add'}
               </button>
             )}
           </>

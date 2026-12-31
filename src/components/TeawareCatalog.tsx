@@ -5,6 +5,7 @@ import type { InventoryItem } from '../types';
 import { BODY, LINK } from './shared/typeRoles';
 import { TeaItem } from './TeaInventory';
 import { TeaLedger } from './shop/TeaLedger';
+import { useSellerInOrder, useSellerView } from '../lib/sellerCart';
 import { TeawareCartControl, wareOptions } from './shop/TeawareCartControl';
 import { TeawareGlyph, teawareVesselFor } from './shop/TeawareGlyph';
 import { useShopPrice } from './shop/shopPrice';
@@ -92,6 +93,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
       return { ...group, items };
     }).filter(group => group.items.length > 0);
   }, [groups, activeKind, searchText, sort.id]);
+  const sellerInOrder = useSellerInOrder();
   const inOrder = useMemo(() => {
     const pieces = new Map<string, number>();
     for (const line of publicCart) if (line.category !== 'tea') pieces.set(line.id, (pieces.get(line.id) ?? 0) + (line.quantityGrams || 0));
@@ -99,7 +101,8 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
   }, [publicCart]);
 
   const barHead = useContext(ShopBarHeadContext);
-  const shopList = Boolean(barHead) && !openPreview;
+  const sellerView = useSellerView(externalInventory);
+  const shopList = Boolean(barHead || sellerView) && !openPreview;
   const barWare: ShopWareFilters = {
     category: {
       name: 'Type',
@@ -131,7 +134,7 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
   return (
     <div className="w-full pb-32">
       <div className="max-w-full mx-auto md:px-4">
-        <ShopBar head={barHead} ware={barWare} />
+        <ShopBar head={barHead} ware={barWare} fixedPrices={externalInventory.some(item => item.seller)} />
         {shown.length === 0 ? (
           <div className="py-24 text-center">
             <p className={`${BODY} italic text-tea-text-sec mb-3`}>Nothing matched. Try different filters.</p>
@@ -154,8 +157,9 @@ export const TeawareCatalog: React.FC<TeawareCatalogProps> = ({ onAddToCart, ext
             preview={Boolean(openPreview)}
             onAddToCart={onAddToCart}
             shopList={shopList}
-            view={shopList ? { current: shopTeaView, set: setShopTeaView } : undefined}
+            view={sellerView ?? (shopList ? { current: shopTeaView, set: setShopTeaView } : undefined)}
             inOrderFor={onAddToCart && !openPreview ? item => {
+              if (item.seller) return sellerInOrder(item);
               const pieces = inOrder.get(item.id);
               return pieces ? `In your order · ${pieces} ${pieces === 1 ? 'piece' : 'pieces'}` : null;
             } : undefined}

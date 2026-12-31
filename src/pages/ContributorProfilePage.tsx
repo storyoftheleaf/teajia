@@ -61,6 +61,7 @@ import { mediaUrl } from '../lib/mediaUrl';
 import { FAMILY_PAGE_WORDS } from '../lib/familyContract';
 import { isReadPathPublic, type ReadPublishOverrides } from './read/articleLive';
 import { useKnownReadOverrides } from './read/publishGate';
+import { ShippingWords, ShipToPicker } from '../components/shop/SellerPanel';
 import storyPeople from './read/storyPeople.generated.json';
 
 // /people/:slug. A creator's public page, phone first: the page that goes in
@@ -237,8 +238,13 @@ export default function ContributorProfilePage() {
   );
   const legacyShelf = !shelfError && shelfRead && shelf && !shelf.store_slug && shelf.contributor_slug === data?.id
     && shelf.slug === data?.orderable_shelf_slug && shelf.seller_name?.trim() ? shelf : null;
-  const offers = storeSlug
-    ? (!storeOffers.isError && storeOffers.isFetchedAfterMount ? storeOffers.data ?? [] : []).flatMap(item => {
+  const sold = !storeOffers.isError && storeOffers.isFetchedAfterMount ? storeOffers.data ?? [] : [];
+  // Someone with a shop of their own shows a first few here, and their store holds the rest.
+  const seller = sold.find(item => item.seller)?.seller;
+  const offers = seller
+    ? sold.slice(0, 5).map(item => ({ id: item.id, name: item.name, href: buildPublicProductHref(item), detail: '', item }))
+    : storeSlug
+    ? sold.flatMap(item => {
       if (item.category !== 'tea' || item.exactPackPriceUsd == null) return [];
       const pack = teaPurchaseQuote(item);
       if (!pack) return [];
@@ -410,6 +416,7 @@ export default function ContributorProfilePage() {
           {showOffers && allOffersHref && (
             <section aria-label="Teas for sale">
               <GroupHead label="Teas for sale" />
+              {seller && <div className={"mb-3 flex flex-wrap items-center gap-x-5 gap-y-1"}><ShippingWords seller={seller} /><ShipToPicker id="profile-ship-to" /></div>}
               {offers.map(offer => offer.item ? (
                 // The shop's own tea row; a personal offer counts by the pack.
                 <SaleTeaRow key={offer.id} identity={offer.item} sale={offer.item} href={offer.href} count="pack" />
@@ -423,7 +430,7 @@ export default function ContributorProfilePage() {
                 />
               ))}
               <Link to={allOffersHref} state={{ sellerProfile: data.id }} className="btn-quiet mt-2">
-                View all teas for sale
+                {seller && sold.length > offers.length ? `See all ${sold.length} at ${seller.name}` : 'View all teas for sale'}
               </Link>
             </section>
           )}

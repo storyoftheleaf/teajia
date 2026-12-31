@@ -159,7 +159,11 @@ const DrawerMark: React.FC<{
   </button>
 );
 
-export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFilters; ware?: ShopWareFilters }> = ({ head, filters, ware }) => {
+export const ShopBar: React.FC<{
+  head?: ShopBarHead | null; filters?: ShopBarFilters; ware?: ShopWareFilters;
+  /** A seller's store: its prices are that shop's own, in its own money, so there is nothing to change. */
+  fixedPrices?: boolean;
+}> = ({ head, filters, ware, fixedPrices }) => {
   const { code: currency, currencyCodes } = useShopPrice();
   const setCurrency = useAppStore(s => s.setCurrency);
   const saved = head?.activeTab === 'collection' ? head.saved : undefined;
@@ -370,7 +374,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
             </DrawerMark>
           )}
           {/* Plain words with a chevron, so it reads as something to press without a second box beside the tabs. */}
-          <button
+          {!fixedPrices && <button
             type="button"
             aria-label={`Prices in ${currency}${filters ? `, for ${filters.weight.value} grams` : ''}`}
             aria-expanded={drawer === 'price'}
@@ -385,7 +389,7 @@ export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFil
               <span>{currency}{filters ? <span className={head && head.tabs.length > 3 ? 'hidden min-[440px]:inline' : 'hidden min-[375px]:inline'}>{` · ${filters.weight.value}g`}</span> : null}</span>
               <Icons.ChevronDown className={`hidden h-3 w-3 transition-transform duration-200 motion-reduce:transition-none min-[390px]:block ${drawer === 'price' ? 'rotate-180' : ''}`} aria-hidden="true" />
             </span>
-          </button>
+          </button>}
           {head?.cart && (
             <button type="button" onClick={head.cart.open} aria-label="Open shopping cart" className="relative -mr-2 flex h-12 w-9 shrink-0 items-center justify-center text-tea-text-sec transition-colors hover:text-tea-text lg:hidden">
               <Icons.Bag className="h-5 w-5" aria-hidden="true" />

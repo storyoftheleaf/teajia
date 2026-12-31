@@ -15,6 +15,8 @@ workers_dev = true
 # provisions the DNS record + TLS cert on `wrangler deploy`, provided the
 # teajia.com zone lives on this Cloudflare account. The *.workers.dev host
 # keeps working in parallel, so this is a safe, additive cutover.
+# Open sellers' own addresses are added by the deploy workflow from the database
+# (scripts/seller-domains.mjs). A deploy by hand leaves them out and takes them down.
 [[routes]]
 pattern = "api.teajia.com"
 custom_domain = true
@@ -82,7 +84,8 @@ bucket_name = "teajia-atlas-private"
 
 [triggers]
 # The hourly tick runs the shop's jobs; the five-minute tick only writes
-# Your Table's Needs you emails (worker/src/needsYouMail.ts).
+# Your Table's Needs you emails (worker/src/needsYouMail.ts) and copies in a new
+# seller's photographs while any wait (worker/src/sellers/photos.ts).
 crons = ["0 * * * *", "*/5 * * * *"]
 
 # Edge rate limiter for the public, unauthenticated MCP (/mcp/public).
