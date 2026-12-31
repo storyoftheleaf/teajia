@@ -1,5 +1,5 @@
 import React from 'react';
-import { normalizeTeaType, NON_TEA_TYPES, type TeaType } from '../../wisdom';
+import { normalizeTeaType, NON_TEA_TYPES, type TeaType } from '../../wisdom/vocabulary';
 
 /**
  * Minimal SVG placeholder illustrations for each tea category.

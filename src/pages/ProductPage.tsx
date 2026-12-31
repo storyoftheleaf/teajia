@@ -8,7 +8,7 @@ import { useInventory } from '../context/InventoryContext';
 import { useAuth } from '../hooks/useAuth';
 import { ProductDetailContent } from '../components/shop/AlcoveCard';
 import { reviewedLotProse } from '../wisdom/reference/namedTeaLots';
-import { normalizeTeaType } from '../wisdom';
+import { normalizeTeaType } from '../wisdom/vocabulary';
 import { cultivarPath, resolveLineage } from '../components/wisdom/TeaLineage';
 import type { TeaReferenceProduct } from '../components/wisdom/TeaReference';
 import type { TastingItem } from '../components/tasting/TastingSession';

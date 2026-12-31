@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo, useCallback, useRef, lazy, Suspense } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Link, useLocation, useNavigate, useSearchParams, type Location } from 'react-router-dom';
-import { normalizeTeaType } from '../wisdom';
+import { normalizeTeaType } from '../wisdom/vocabulary';
 import { TYPOGRAPHY_CLASSES } from '../designTokens';
 import { resolveTermLabel } from '../data/tastingTaxonomy';
 import { PRODUCT_PATH_RE } from '../hooks/useProductModalRoute';
