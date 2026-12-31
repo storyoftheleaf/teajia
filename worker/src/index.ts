@@ -64,7 +64,7 @@ import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, sp
 import { readProposalByLink } from './clientProposals';
 import { bringPhotos } from './sellers/photos';
 import { closeSellerMonths } from './sellers/sales';
-import { changeSellerPage, handOver, hearShopAlert, sellerNotFound, sellerPage } from './sellers/routes';
+import { changeSellerPage, handOver, hearShopAlert, ownerChanges, ownerInvites, ownerSellers, sellerNotFound, sellerPage } from './sellers/routes';
 import { isSellerAccount, keepSellerFile, pageIsOpen, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
@@ -26923,6 +26923,16 @@ const handleUploadSellerFile: Handler = async (request, env, params) => {
   return sellerPage(env, (await sellerByLink(env.DB, params.token))!, new URL(request.url).origin);
 };
 
+const handleListSellers: Handler = async (request, env) => await requirePlatformOwner(request, env) ?? ownerSellers(env);
+const handleInviteSeller: Handler = async (request, env, _params, ctx) => {
+  const refused = await requirePlatformOwner(request, env);
+  if (refused) return refused;
+  const answer = await ownerInvites(env, request, BALI_ACCOUNT_ID);
+  if (answer.ok) ctx?.waitUntil(bringPhotos(env, 15).catch(error => console.error('A seller’s photographs did not come', error)));
+  return answer;
+};
+const handleChangeSeller: Handler = async (request, env, params) => await requirePlatformOwner(request, env) ?? ownerChanges(env, params.slug, request);
+
 const handleSellerCheckout: Handler = async (request, env, params) => {
   const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${request.headers.get('CF-Connecting-IP') || 'unknown'}:seller-checkout`);
   if (limited) return limited;
@@ -36318,6 +36328,9 @@ const routes: [string, string, Handler][] = [
   ['GET', '/api/public/proposals/:token', handleReadProposal],
 
   ['POST', '/api/sellers/:slug/checkout', handleSellerCheckout],
+  ['GET', '/api/admin/sellers', handleListSellers],
+  ['POST', '/api/admin/sellers', handleInviteSeller],
+  ['PATCH', '/api/admin/sellers/:slug', handleChangeSeller],
   ['GET', '/api/public/sellers/:token', handleGetSellerPage],
   ['POST', '/api/public/sellers/:token', handleChangeSellerPage],
   ['POST', '/api/public/sellers/:token/file', handleUploadSellerFile],

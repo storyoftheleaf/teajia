@@ -289,6 +289,32 @@ describe('on the shelf', () => {
     expect(seller.seller).toBe('leafroom');
   });
 
+  it('lets the owner invite and look after a seller from Manage, and nobody else', async () => {
+    const db = await makeDb();
+    seedIdentity(db, { userId: 'house', accountId: 'acc_teajia_bali' });
+    const as = async (sub: string) => ({ Authorization: `Bearer ${await signedToken(JWT, { sub, email: `${sub}@test.dev`, name: sub })}`, 'Content-Type': 'application/json' });
+    const owner = await as('owner');
+    const asked = async (method: string, path: string, body?: unknown, headers = owner) => {
+      const response = await send(db, `/api/admin/sellers${path}`, { method, headers, ...(body ? { body: JSON.stringify(body) } : {}) });
+      return { status: response.status, ...(await response.json() as any) };
+    };
+    expect(await asked('GET', '', undefined, await as('buyer'))).toMatchObject({ status: 403 });
+    expect(await asked('POST', '', { name: 'Ann' }, await as('buyer'))).toMatchObject({ status: 403 });
+    expect(await asked('POST', '', { name: ' ' })).toMatchObject({ status: 400, code: 'name' });
+    const made = await asked('POST', '', { name: 'Ann', shop_address: HOST });
+    expect(made).toMatchObject({ status: 201, trouble: null, seller: { seller: 'leafroom', name: 'Leafroom', stage: 'choosing', share_percent: null, ships_only_to: null } });
+    const page = await read(db, `/api/public/sellers/${made.seller.link.split('/sell/')[1]}`);
+    expect(page).toMatchObject({ person: { name: 'Ann' }, stage: 'choosing' });
+    expect(page.teas.length).toBeGreaterThan(0);
+    // A second press finds the shop already here.
+    expect(await asked('POST', '', { name: 'Ann', shop_address: `https://${HOST}` })).toMatchObject({ status: 409, code: 'taken' });
+    expect(await asked('PATCH', '/leafroom', { ships_only_to: ['US'], share_percent: 12 })).toMatchObject({ seller: { ships_only_to: ['US'], share_percent: null, stage: 'choosing' } });
+    expect(await asked('PATCH', '/leafroom', { share_percent: 12 })).toMatchObject({ status: 400 });
+    expect((await asked('GET', '')).sellers).toHaveLength(1);
+    shop.down = true;
+    expect(await asked('POST', '', { name: 'Bo', shop_address: 'other.example' })).toMatchObject({ status: 201, seller: { stage: 'invited' }, trouble: expect.any(String) });
+  });
+
   it('keeps approved teas out of the partner catalogue, always when closed and never to carry', async () => {
     const db = await makeDb();
     const { seller, link } = await invited(db);

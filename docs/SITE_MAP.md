@@ -12,7 +12,7 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 | Stock | `/admin/stock` | catalog or stock | Tea Glossary, Capture, Curate, Carry from network (catalog) |
 | Sales | `/admin/activity` | sell | Collections (`?tab=collections`, with publish too), Wholesale |
 | Publish > Collections | `/admin/collections` | publish without sell | |
-| People | `/admin/people` | any bundle | Customers (tags are words over the list, Edit tags at `?tags=edit`), Suppliers, Hosts (owner tier, `?tab=hosts`) |
+| People | `/admin/people` | any bundle | Customers (tags are words over the list, Edit tags at `?tags=edit`), Suppliers, Hosts (owner tier, `?tab=hosts`), Sellers (Teajia's owner alone, `?tab=sellers`: invite someone who sells here, copy their private link, limit where they ship) |
 | Events | `/admin/events` | gather | |
 | Magazine | `/admin/magazine` | publish | Tasting Notes |
 | Wisdom | `/admin/wisdom` | publish | |

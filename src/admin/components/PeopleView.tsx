@@ -14,7 +14,7 @@ import { useAppStore as useMainStore, selectHasBundle, selectIsOwnerTier } from 
 // (Adrian, 2026-12-25). Earlier moves: todo/plans/archive/manage-regroup.md.
 // Team was a deprecated copy of Members; Audit moved to Settings; Purchase
 // Orders moved to Curate. Their old tab links forward to where they live now.
-type PeopleTab = 'customers' | 'sources' | 'hosts';
+type PeopleTab = 'customers' | 'sources' | 'hosts' | 'sellers';
 const MOVED_TABS: Record<string, string> = {
   team: '/admin/access',
   audit: '/admin/audit',
@@ -24,6 +24,7 @@ const MOVED_TABS: Record<string, string> = {
 
 // The host editor carries the photo tools, so it is not part of opening the list.
 const ContributorsView = lazyPreload(() => import('../views/ContributorsView').then(m => ({ default: m.ContributorsView })));
+const SellersView = lazyPreload(() => import('../views/SellersView').then(m => ({ default: m.SellersView })));
 
 interface PeopleViewProps {
   userRole: string;
@@ -48,10 +49,14 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
   // The same people the Manage list and the old Hosts address let in.
   const canSeeHosts = ownsThisShop || effectiveRole === 'owner' || effectiveRole === 'admin';
 
+  // People who sell their own teas through Teajia: Teajia's owner alone.
+  const ownsTeajia = useMainStore(state => state.platformRole === 'platform_owner');
+
   const tabs: { id: PeopleTab; label: string; visible: boolean }[] = [
     { id: 'customers', label: 'Customers', visible: true },
     { id: 'sources',   label: 'Suppliers', visible: canSeeSources },
     { id: 'hosts',     label: 'Hosts',  visible: canSeeHosts },
+    { id: 'sellers',   label: 'Sellers', visible: ownsTeajia },
   ];
 
   const visibleTabs = tabs.filter(t => t.visible);
@@ -86,6 +91,7 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
         {activeTab === 'customers' && <CustomersView />}
         {activeTab === 'sources' && canSeeSources && <SourcesView />}
         {activeTab === 'hosts' && <Suspense fallback={null}><ContributorsView /></Suspense>}
+        {activeTab === 'sellers' && <Suspense fallback={null}><SellersView /></Suspense>}
       </div>
     </div>
   );
