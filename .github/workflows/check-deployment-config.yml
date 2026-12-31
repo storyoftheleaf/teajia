@@ -28,7 +28,7 @@ permissions:
 
 jobs:
   repository-variable:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc-small' || 'ubuntu-latest' }}
     timeout-minutes: 2
     env:
       WORKER_ORIGIN: ${{ vars.WORKER_ORIGIN }}

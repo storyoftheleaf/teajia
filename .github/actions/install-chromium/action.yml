@@ -12,17 +12,22 @@ description: >-
 # Playwright version; restore-keys keep last week's debs when either moves,
 # so a new key never starts from nothing. Caches saved on main (every merge
 # that runs, and the nightly run) are the ones pull requests read.
+#
+# On the owner's own machine (ops/test-machine) the packages are already in the
+# image and the browser stays on its disk, so only the last step runs there.
 runs:
   using: composite
   steps:
     - id: key
+      if: runner.environment == 'github-hosted'
       shell: bash
       run: |
         set -euo pipefail
         echo "playwright=$(node -p "require('playwright-core/package.json').version")" >> "$GITHUB_OUTPUT"
         echo "image=${ImageOS:-image}-${ImageVersion:-unknown}" >> "$GITHUB_OUTPUT"
 
-    - uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+    - if: runner.environment == 'github-hosted'
+      uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
       with:
         path: |
           ~/.cache/ms-playwright
@@ -32,7 +37,8 @@ runs:
           chromium-${{ runner.os }}-${{ runner.arch }}-${{ steps.key.outputs.playwright }}-
           chromium-${{ runner.os }}-${{ runner.arch }}-
 
-    - shell: bash
+    - if: runner.environment == 'github-hosted'
+      shell: bash
       run: |
         set -euo pipefail
         debs="$HOME/.cache/playwright-apt"
@@ -57,3 +63,7 @@ runs:
         if compgen -G "/var/cache/apt/archives/*.deb" >/dev/null; then
           cp /var/cache/apt/archives/*.deb "$debs"/
         fi
+
+    - if: runner.environment != 'github-hosted'
+      shell: bash
+      run: npx playwright install chromium

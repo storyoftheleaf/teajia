@@ -137,3 +137,21 @@ test('the whole browser suite still runs on main, by merge and by the clock', ()
   assert.match(suite, /cancel-in-progress: false/);
   assert.match(suite, /--project="Desktop Chrome" --project="Mobile Chrome"/);
 });
+
+test("the owner's PC runs only private, secret-free test jobs", () => {
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  const onPc = [];
+  for (const file of readdirSync(dir).filter((name) => name.endsWith('.yml'))) {
+    const jobs = read(`.github/workflows/${file}`).split(/^jobs:\n/m)[1].split(/^(?=  [\w-]+:\n)/m);
+    for (const job of jobs) {
+      const runsOn = job.match(/^    runs-on: (.*)$/m)?.[1];
+      if (!runsOn || runsOn === 'ubuntu-latest') continue;
+      const where = `${file} ${job.split(':')[0].trim()}`;
+      // A public repository must never send work there: a stranger's pull request would run on the PC.
+      assert.match(runsOn, /^\$\{\{ github\.event\.repository\.private && vars\.TESTS_ON_PC == 'yes' && 'teajia-pc(-small)?' \|\| 'ubuntu-latest' \}\}$/, where);
+      assert.doesNotMatch(job, /secrets\./, `${where}: a job with a secret stays on GitHub`);
+      onPc.push(where);
+    }
+  }
+  assert.ok(onPc.includes('browser-suite.yml e2e') && onPc.includes('playwright.yml checks-static'));
+});

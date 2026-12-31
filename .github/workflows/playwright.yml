@@ -59,7 +59,7 @@ jobs:
   # there. Any doubt runs everything, and a gate that breaks leaves the
   # required checks red rather than skipped, since skipped counts as passed.
   gate:
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc-small' || 'ubuntu-latest' }}
     timeout-minutes: 3
     # Reading the marks needs actions: read; without it the lookup fails and
     # everything runs.
@@ -107,7 +107,7 @@ jobs:
     # bundle Cloudflare Pages produces. The worker suite, the API's own
     # contract, runs beside this in `worker-tests`, and `checks` below joins
     # the two into the one verdict the branch rule and the deploy read.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
     timeout-minutes: 15
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             worker/package-lock.json
@@ -163,7 +163,7 @@ jobs:
     # this machine because the build leaves it free after a minute and a half;
     # behind the phone pages in `mobile` they made that the longest lane, 5
     # minutes (2026-12-25). `checks` requires both.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
     timeout-minutes: 15
@@ -173,7 +173,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
 
       - name: Install dependencies
         run: npm ci
@@ -193,7 +193,7 @@ jobs:
     # and the suite fell to about a sixth of the work. Every test still runs:
     # vitest's --shard partitions the whole file list, and `checks` fails
     # unless every shard passed.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name != 'schedule'
     timeout-minutes: 15
@@ -207,7 +207,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
           cache-dependency-path: |
             package-lock.json
             worker/package-lock.json
@@ -228,7 +228,7 @@ jobs:
     # as an artifact named worker-tests-passed-<tree>. deploy-worker.yml
     # looks for that name and skips rerunning the worker suite for a tree
     # already proven here, which is what a merge of an up-to-date PR is.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc-small' || 'ubuntu-latest' }}
     needs: [gate, checks-static, build, worker-tests]
     if: always() && needs.gate.outputs.run != 'false' && github.event_name != 'schedule'
     timeout-minutes: 3
@@ -259,7 +259,7 @@ jobs:
 
   mobile:
     # The phone account pages, in a browser.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: gate
     if: "!cancelled() && needs.gate.outputs.run != 'false' && github.event_name != 'schedule'"
     timeout-minutes: 15
@@ -269,7 +269,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
 
       - name: Install dependencies
         run: npm ci
@@ -295,7 +295,7 @@ jobs:
     # Pull requests only: which browser specs this PR changed, against its
     # base branch, and how many machines they are worth. Most PRs change
     # none. Listing needs neither the browser nor the dev server.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: gate
     if: needs.gate.outputs.run == 'true' && github.event_name == 'pull_request'
     timeout-minutes: 10
@@ -312,7 +312,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
 
       - name: Install dependencies
         run: npm ci
@@ -329,7 +329,7 @@ jobs:
   e2e-changed-shard:
     # The selected specs, on as many machines as they need (one for most PRs).
     # Same projects as the full suite, so a spec that passes here passes there.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: [gate, e2e-changed-select]
     if: needs.gate.outputs.run == 'true' && github.event_name == 'pull_request' && needs.e2e-changed-select.outputs.total != '0'
     timeout-minutes: 35
@@ -343,7 +343,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
 
       - name: Install dependencies
         run: npm ci
@@ -369,7 +369,7 @@ jobs:
   e2e-changed:
     # Keep one stable required check. It passes when the selection ran and
     # either chose nothing (the shards skip) or every shard passed.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc-small' || 'ubuntu-latest' }}
     needs: [gate, e2e-changed-select, e2e-changed-shard]
     if: always() && needs.gate.outputs.run != 'false' && github.event_name == 'pull_request'
     timeout-minutes: 3
@@ -406,7 +406,7 @@ jobs:
     # seconds earlier instead of racing cold. If a cold-vs-warm CI run
     # shows this still isn't enough margin, raise the config's own
     # timeout with the measurement in a comment there.
-    runs-on: ubuntu-latest
+    runs-on: ${{ github.event.repository.private && vars.TESTS_ON_PC == 'yes' && 'teajia-pc' || 'ubuntu-latest' }}
     needs: gate
     # Nightly and by hand only: this lane never blocks a merge, so running it
     # on every push spent minutes (8 a run) proving nothing new.
@@ -418,7 +418,7 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
-          cache: npm
+          cache: ${{ runner.environment == 'github-hosted' && 'npm' || '' }}
 
       - name: Install dependencies
         run: npm ci

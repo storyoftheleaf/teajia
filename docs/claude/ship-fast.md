@@ -89,6 +89,9 @@ files in the Actions cache: on 2026-12-04 the Ubuntu mirror served them at
 call `playwright install` in a workflow directly. A flaky test is fixed or deleted the day it is seen, never retried
 by hand and never skipped: a rerun costs the same five minutes as a fix.
 
+Once the repository is private, the test jobs run on the owner's PC instead of
+GitHub's machines, by one switch: [test-machine.md](test-machine.md).
+
 Deploys: a worker deploy skips the suite when Playwright already proved the
 exact tree (a squash merge of a PR that was up to date with main), else runs
 the worker suite, in two shards.
