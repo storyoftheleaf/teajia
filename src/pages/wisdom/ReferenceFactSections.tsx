@@ -137,7 +137,7 @@ export const ReferenceTeas: React.FC<{
   return (
     <>
       {(availableProducts.length > 0 || previouslyOfferedProducts.length === 0) && (
-        <div className={SPACE.section}>
+        <div id="teas" className={`${SPACE.section} scroll-mt-24`}>
           <SectionHead label="Available teas" count={availableProducts.length || undefined} />
           {availableProducts.length > 0 ? (
             productRows(availableProducts)
