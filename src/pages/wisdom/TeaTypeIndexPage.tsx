@@ -3,6 +3,7 @@ import { useStepParam } from '../../hooks/useStepParam';
 import { useShopPrice } from '../../components/shop/shopPrice';
 import { publicProductToInventoryItem } from '../../lib/adapters';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { Helmet } from 'react-helmet-async';
 import { useTeaReferenceCatalogue } from '../../wisdom/reference/client';
 import '../../wisdom/reference/wisdomDataEager';
@@ -27,7 +28,7 @@ const TeaTypeIndexPage: React.FC = () => {
   /* What each type has on sale now: how many teas can be bought, the lowest 50g price, one photo. */
   const onSale = useMemo(() => {
     const items = new Map(products.map(product => [product.id, publicProductToInventoryItem(product)]));
-    const out = new Map<string, { count: number; fromUsd: number; photo: string | null }>();
+    const out = new Map<string, { count: number; fromUsd: number; photo: string | null; only: string | null }>();
     for (const type of catalogue?.types ?? []) {
       const quotes = type.productIds.flatMap(id => {
         const item = items.get(id);
@@ -36,7 +37,9 @@ const TeaTypeIndexPage: React.FC = () => {
       });
       if (!quotes.length) continue;
       const photo = quotes.find(quote => quote.item.image)?.item.image ?? null;
-      out.set(type.id, { count: quotes.length, fromUsd: Math.min(...quotes.map(quote => quote.totalUsd)), photo });
+      /* One tea: its own page. Several: the type's page, at its list of them. */
+      const only = quotes.length === 1 ? products.find(product => product.id === quotes[0].item.id) : null;
+      out.set(type.id, { count: quotes.length, fromUsd: Math.min(...quotes.map(quote => quote.totalUsd)), photo, only: only ? buildPublicProductHref({ id: only.id, slug: only.slug }) : null });
     }
     return out;
   }, [catalogue, products]);
@@ -105,7 +108,7 @@ const TeaTypeIndexPage: React.FC = () => {
                     to={`/wisdom/type/${type.id}`}
                     name={type.name}
                     cells={[family?.name]}
-                    shop={sale ? { text: `${sale.count} ${sale.count === 1 ? 'tea' : 'teas'} in the shop, from ${shopPrice.symbolTotal(sale.fromUsd)}`, photo: sale.photo } : undefined}
+                    shop={sale ? { text: `${sale.count} ${sale.count === 1 ? 'tea' : 'teas'} in the shop, from ${shopPrice.symbolTotal(sale.fromUsd)}`, photo: sale.photo, to: sale.only ?? `/wisdom/type/${type.id}#teas` } : undefined}
                   />
                 );
               })}

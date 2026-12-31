@@ -686,7 +686,7 @@ export const HoldingRow: React.FC<{
   cells?: RowCell[];
   note?: string;
   /** Teas of this record on sale now: quiet words, and one tea's small photo, at the row's right. */
-  shop?: { text: string; photo?: string | null };
+  shop?: { text: string; photo?: string | null; to: string };
 }> = ({ to, name, chineseName, cells = [], note, shop }) => {
   // A fact that only repeats the name (Guangdong, in Guangdong) says nothing, nor does 7572 beside 7572.
   const runIn = cells.filter(cell => hasContent(cell) && cell !== name);
@@ -746,11 +746,16 @@ export const HoldingRow: React.FC<{
           </span>
         )}
         {shop && (
-          /* Not a second link: the row already opens the page that lists these teas. */
-          <span data-row-shop className={`${CELL_CLASS} font-serif italic text-tea-gold-lt figures-tab block mt-0.5 min-w-0 lg:col-start-2 lg:row-start-1 lg:mt-0 lg:text-right`}>
+          /* Its own link, above the stretched name link: the name opens the story, these words open the teas. */
+          <Link
+            to={shop.to}
+            data-row-shop
+            className={`${CELL_CLASS} relative tap-target font-serif italic text-tea-gold-lt figures-tab block mt-0.5 min-w-0 transition-colors hover:text-tea-gold lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end lg:text-right`}
+          >
             {shop.photo && <ThumbImage src={shop.photo} size={24} className="inline-block h-6 w-6 -my-1 mr-2 align-middle object-cover" />}
             {shop.text}
-          </span>
+            <span aria-hidden className="pl-1.5">›</span>
+          </Link>
         )}
       </div>
     </li>
