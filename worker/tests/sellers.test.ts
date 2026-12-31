@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { bringPhotos } from '../src/sellers/photos';
-import { kindOf, labelOf, nameOf, plainText, setHealthAside, weighPacks } from '../src/sellers/readTea';
+import { kindOf, labelOf, nameOf, placeOf, plainText, setHealthAside, weighPacks } from '../src/sellers/readTea';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 /*
@@ -255,14 +255,14 @@ describe('on the shelf', () => {
     expect(JSON.stringify(teas)).not.toMatch(/vendor|source nobody|rate_|webhook|link_token/);
     expect(teas.find((tea: any) => tea.type === 'Teaware')).toMatchObject({ fixed_retail_price_usd: 200, quantity_units: 1 });
     // Paid elsewhere, so the store can be bought from, and is not one of the tea houses to visit.
-    expect(await read(db, '/api/s/leafroom')).toMatchObject({ can_be_paid: true });
+    expect(await read(db, '/api/s/leafroom')).toMatchObject({ can_be_paid: true, seller: { name: 'Leafroom', ships_to: ['ID', 'US'], ships_from: 'US' } });
     expect((await read(db, '/api/network/stores')).map((store: any) => store.slug)).not.toContain('leafroom');
   });
 
   it('follows the shop’s prices and sizes, never the words a person edited, and takes a tea that is gone off the shelf', async () => {
     const db = await makeDb();
     await opened(db);
-    db.sqlite.exec("UPDATE tea_profiles SET description = 'Our own words.'");
+    db.sqlite.exec("UPDATE tea_profiles SET description = 'Our own words.'; UPDATE products SET origin_region = 'Our own hill'");
     shop.products[0].variants.nodes[0].price.amount = '35.0';
     shop.products[0].variants.nodes[1].availableForSale = false;
     (shop.products[0] as any).descriptionHtml = '<p>Changed there.</p>';
@@ -270,7 +270,16 @@ describe('on the shelf', () => {
     await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
     const teas = await inTheirStore(db);
     expect(teas).toHaveLength(1);
-    expect(teas[0]).toMatchObject({ description: 'Our own words.', exact_pack_price_usd: 35, packs: [{ available: true }, { available: false }] });
+    expect(teas[0]).toMatchObject({ description: 'Our own words.', origin_region: 'Our own hill', exact_pack_price_usd: 35, packs: [{ available: true }, { available: false }] });
+  });
+
+  it('gives a tea that came in before places were read the one its name says', async () => {
+    const db = await makeDb();
+    await opened(db);
+    db.sqlite.exec('UPDATE products SET origin_region = NULL, origin_country = NULL; UPDATE tea_profiles SET origin_region = NULL, origin_country = NULL');
+    await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    expect((await inTheirStore(db)).find((tea: any) => tea.given_name === 'Night Rain')).toMatchObject({ origin_region: 'Lincang, Yunnan', origin_country: 'China' });
+    expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM tea_profiles WHERE origin_region = 'Lincang, Yunnan'").get()).toMatchObject({ n: 1 });
   });
 
   it('brings a whole large shop in, and follows it, inside the shared allowance', async () => {
@@ -643,7 +652,7 @@ describe('reading how another shop writes', () => {
 
   it.each([
     [['1/4 slice', 'Full 350g cake', 'Tong (7 Cakes) Save 20%'], [88, 350, 2450]],
-    [['15g Samples x 6', '15g each (120g total)', '4 Bricks (4 x 250g cakes)'], [90, 120, 1000]],
+    [['15g Samples x 6', '15g each (120g total)', '4 Bricks (4 x 250g cakes)', '100g Box Set (10 x 10g bags)'], [90, 120, 1000, 100]],
     [['1/4 Brick (approx 60-63g)', '1 kg', '12oz bag'], [60, 1000, 340]],
     [['100g Tuo', '5 Tuo Pack'], [100, 500]],
     [['1/4 Cake', 'Whole Cake', '25g each'], [null, null, null]],
@@ -658,6 +667,11 @@ describe('reading how another shop writes', () => {
     ['The Rain - 1990s Loose Leaf Shu Puerh', [], 'Shou'], ['2021 Wild Tree Red Tea', [], 'Red'], ['Red Mark 2005 Shu Puerh', [], 'Shou'],
     ['1960s Liu An', ['Dark tea'], 'Dark'], ['1990s Yixing Teapot', ['All Shu'], 'Teaware'], ['Shu/Sheng Blend', ['All Sheng'], null], ['Single Estate Coffee', [], null],
   ])('sorts %s', (name, filedUnder, kind) => { expect(kindOf({ name, filedUnder })).toBe(kind); });
+
+  it.each([
+    ['The Rain - 2008 Lincang Clay Urn Aged Shu Puerh', 'Lincang, Yunnan'], ['2011 Rou Gui Wuyi Rock Oolong', 'Wuyi Mountains, Fujian'], ['Wild Red Tea - Sun Moon Lake, Taiwan', 'Sun Moon Lake'],
+    ['1990s Dry Taiwan Aged Loose Leaf', undefined], ['1980s Taiwan Storage Brick', undefined], ['2009 Palace Puer Brick', undefined], ['Yiwu and Menghai Set', undefined],
+  ])('reads where %s grew only when its name says so', (name, region) => { expect(placeOf(name)?.region).toBe(region); });
 
   it('parts a name from what the tea is, and tidies a size', () => {
     expect(nameOf('*NEW Deep Cake - 2008 Lincang Shu')).toEqual({ given: 'Deep Cake', product: '2008 Lincang Shu', year: '2008' });

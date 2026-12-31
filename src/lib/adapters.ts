@@ -13,14 +13,17 @@ import { writtenProse } from '../../shared/writtenProse';
  * stores) resolved no plant on any product page while a store-scoped one did.
  * Two mappings for one payload is one mapping too many.
  */
+/** The seller as a store or a tea carries them. */
+export const readSeller = (seller: any): NonNullable<PublicProduct['seller']> => ({
+  slug: seller.slug, name: seller.name, personSlug: seller.person_slug ?? null,
+  shipsTo: Array.isArray(seller.ships_to) ? seller.ships_to : [], shipsFrom: seller.ships_from ?? null,
+});
+
 /** Who sells it and in what sizes, for a tea that is not the shop's own. */
 function soldBy(p: any): Pick<PublicProduct, 'seller' | 'foundBy' | 'packs'> {
   if (!p.seller?.slug) return {};
   return {
-    seller: {
-      slug: p.seller.slug, name: p.seller.name, personSlug: p.seller.person_slug ?? null,
-      shipsTo: Array.isArray(p.seller.ships_to) ? p.seller.ships_to : [], shipsFrom: p.seller.ships_from ?? null,
-    },
+    seller: readSeller(p.seller),
     foundBy: p.found_by ?? undefined,
     packs: (Array.isArray(p.packs) ? p.packs : []).map((pack: any) => ({
       id: pack.id, label: pack.label, grams: pack.grams ?? null, amount: pack.price_amount, currency: pack.price_currency, usd: pack.price_usd, available: pack.available === true,

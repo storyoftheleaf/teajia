@@ -1,5 +1,4 @@
-import { useState } from 'react';
-import type { InventoryItem } from '../types';
+import type { InventoryItem, SellerCartLine } from '../types';
 import { sellerLine } from './sellerShop';
 import { itemsInCart, useAppStore } from './store';
 
@@ -15,13 +14,11 @@ export function addToSellerOrder(item: InventoryItem): { itemName: string; detai
 export function useSellerInOrder(): (item: InventoryItem) => string | null {
   const cart = useAppStore(state => state.sellerCart);
   return item => {
-    const sizes = cart.filter(line => line.productId === item.id).map(line => `${line.quantity > 1 ? `${line.quantity} × ` : ''}${line.label}`);
-    return sizes.length ? `In your order · ${sizes.join(' and ')}` : null;
+    const sizes = sizesHeld(cart, item);
+    return sizes ? `In your order · ${sizes}` : null;
   };
 }
 
-/** How a seller's own store is laid out: on their photographs until the visitor picks the list. Undefined in the shop. */
-export function useSellerView(items: readonly InventoryItem[]): { current: 'list' | 'squares'; set: (view: 'list' | 'squares') => void } | undefined {
-  const [current, set] = useState<'list' | 'squares'>('squares');
-  return items.length > 0 && items.every(item => item.seller) ? { current, set } : undefined;
-}
+/** The sizes of one tea an order holds: "50g and 2 × Whole cake". Empty when it holds none. */
+export const sizesHeld = (cart: readonly SellerCartLine[], item: InventoryItem): string =>
+  cart.filter(line => line.productId === item.id).map(line => `${line.quantity > 1 ? `${line.quantity} × ` : ''}${line.label}`).join(' and ');

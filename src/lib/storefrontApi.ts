@@ -5,7 +5,7 @@
 
 import type { Account, InventoryItem } from '../types';
 import type { TeaEvent } from '../types/events';
-import { normalizeProduct, publicProductToInventoryItem } from './adapters';
+import { normalizeProduct, publicProductToInventoryItem, readSeller } from './adapters';
 import { takeEarlyRead } from './earlyRead';
 
 // In production, call the API on the app's own origin (relative paths) so it
@@ -33,7 +33,7 @@ export async function fetchNetworkStores(): Promise<Account[]> {
 /** Fetch a single store's public profile by slug. */
 export async function fetchStore(slug: string): Promise<Account> {
   const data = await fetchJson<Account>(`/api/s/${encodeURIComponent(slug)}`);
-  return data;
+  return data.seller ? { ...data, seller: readSeller(data.seller) } : data;
 }
 
 /**

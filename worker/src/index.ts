@@ -65,7 +65,7 @@ import { readProposalByLink } from './clientProposals';
 import { bringPhotos } from './sellers/photos';
 import { closeSellerMonths } from './sellers/sales';
 import { changeSellerPage, handOver, hearShopAlert, ownerChanges, ownerInvites, ownerSellers, sellerNotFound, sellerPage } from './sellers/routes';
-import { fillShelf, isSellerAccount, keepSellerFile, listSellers, pageIsOpen, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
+import { fillShelf, isSellerAccount, keepSellerFile, listSellers, pageIsOpen, publicSeller, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -26767,7 +26767,7 @@ const handleGetPublicAccount: Handler = async (_request, env, params) => {
       ORDER BY ca.is_host DESC, ca.display_order ASC, c.display_name ASC`
   ).bind(acc.id).all<Record<string, any>>();
   const people = (peopleRows.results ?? []).map(projectPublicPerson);
-  return cachedJson({ ...acc, can_be_paid: gap === null, people }, 300);
+  return cachedJson({ ...acc, can_be_paid: gap === null, people, seller: await publicSeller(env.DB, String(acc.id)) }, 300);
 };
 
 /** A person on somebody else's page: slug, name, one line in their words. Nothing private. */

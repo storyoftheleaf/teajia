@@ -1,7 +1,7 @@
 
 // Tea type vocabulary lives in the shared wisdom base (src/wisdom), re-exported here so
 // existing consumers keep working without importing from ../wisdom. Do not redeclare it.
-import type { SoldBySeller } from './sellerTypes';
+import type { SoldBySeller, TeaSeller } from './sellerTypes';
 import { NON_TEA_TYPES, type TeaType } from './wisdom/vocabulary';
 import type { NoteEntry } from './lib/noteEntries';
 import type { PlantFacts } from './lib/plantFacts';
@@ -1011,6 +1011,8 @@ export interface Account {
    * the public store payload. Each speaks in their own first line.
    */
   people?: PublicPerson[];
+  /** Someone selling their own teas here: their store is the shop's own page with their teas in it. Public store payload only. */
+  seller?: TeaSeller | null;
   /**
    * The house's next coming session, served only on the network directory
    * (GET /api/network/stores). Only a session the house lists publicly, and

@@ -441,7 +441,8 @@ const AppContent = () => {
   useEffect(() => { if (tab) document.title = tab; }, [activeSection, tab]);
 
   const setActiveSection = useCallback((section: Section) => {
-    if (section === activeSection) {
+    // A store is a page of the shop, and the shop's own word still leads to the shop.
+    if (section === activeSection && !window.location.pathname.startsWith('/store/')) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
     }
@@ -1344,7 +1345,7 @@ const AppContent = () => {
                 <Route path="/community" element={<Navigate to="/tea-houses" replace />} />
                 <Route path="/store/:slug" element={
                   <ErrorBoundary>
-                    <Suspense fallback={<PageOutline />}>
+                    <Suspense fallback={<ShopOutline />}>
                       <Storefront
                         onAddToCart={handleAddToCart}
                         onCartClick={handleOpenCart}

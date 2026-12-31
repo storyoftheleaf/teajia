@@ -3,7 +3,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 
 /** Reading pages carry their own; the shop is a list, and its bar already has one gold line (Adrian, 2026-12-23). */
 export const shouldShowGlobalScrollProgress = (pathname: string) =>
-  pathname !== '/shop' && pathname !== '/read' && !pathname.startsWith('/read/');
+  pathname !== '/shop' && !pathname.startsWith('/store/') && pathname !== '/read' && !pathname.startsWith('/read/');
 
 /** Thin gold progress bar fixed at the top of the viewport. */
 export const ScrollProgressBar: React.FC = () => {

@@ -6,7 +6,7 @@ import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { TEA_PRICING } from '../../lib/teaPricing';
 import { piecePortions } from '../../lib/oldPressedTea';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
-import { inOneSize, packMoney } from '../../lib/sellerShop';
+import { inOneSize } from '../../lib/sellerShop';
 import { TeaCup } from '../TeaCupIcon';
 
 export interface WeighOption {
@@ -26,7 +26,7 @@ export interface WeighOption {
  * words. A piece of teaware counts as one.
  */
 export const sellerOptions = (item: InventoryItem): WeighOption[] => (item.packs ?? []).filter(pack => pack.available)
-  .map(pack => ({ grams: pack.grams ?? 1, totalUsd: pack.usd, label: pack.grams ? `${Math.round(pack.grams)}g` : pack.label, price: packMoney(pack), pack }));
+  .map(pack => ({ grams: pack.grams ?? 1, totalUsd: pack.usd, label: pack.grams ? `${Math.round(pack.grams)}g` : pack.label, pack }));
 
 /**
  * The amounts one tea can be bought in from the list, smallest first. They are
@@ -65,7 +65,7 @@ export function startingIndex(options: WeighOption[], preferredGrams: number): n
 interface TeaWeighControlProps {
   item: InventoryItem;
   preferredGrams: number;
-  formatPrice: (usd: number) => string;
+  formatPrice: (usd: number, pack?: SellerPack) => string;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
   /** Weigh itself is a button: it opens the full amount list, custom sizes included. */
   onChooseAmount?: (item: InventoryItem) => void;
@@ -140,7 +140,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const stepClass = `${stepTarget} items-center justify-center text-ui-14 leading-none transition-colors disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-tea-gold`;
 
   // Outside the shop every price box reads the same way, in the visitor's chosen currency.
-  const priceText = current.price ?? (item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd) : formatPersonalTeaMoney(current.totalUsd, 'USD'));
+  const priceText = current.price ?? (current.pack || item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd, current.pack) : formatPersonalTeaMoney(current.totalUsd, 'USD'));
   // The fixed line on an invoice shows both its weight and its full currency amount.
   const invoiceAmount = current.price != null && options.length === 1 && !onAddToCart && !onChooseAmount && !href;
   const priceBox = 'tea-weigh-price flex h-9 items-baseline justify-center gap-2 whitespace-nowrap px-1 pt-[10px]';
@@ -194,7 +194,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
           <span className="text-ui-12 text-tea-gold-lt">{addWord}</span>
         ) : stepsShown ? (
           <>
-            {onAddToCart && (picked ? <Check size={14} weight="bold" aria-hidden="true" className="self-center" /> : <span>{priceText.length > 4 && current.price ? '+' : 'Add'}</span>)}
+            {onAddToCart && (picked ? <Check size={14} weight="bold" aria-hidden="true" className="self-center" /> : <span>{priceText.length > 4 && (current.price || current.pack) ? '+' : 'Add'}</span>)}
             <span data-testid="grid-price" className="num text-ui-12 font-medium tabular-nums text-tea-text">
               {priceText}
             </span>
@@ -235,7 +235,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
             onKeyDown={stopKeys}
             className={`group ${countClass}`}
           >
-            <span className={`num ${item.packs ? 'block max-w-[4.5rem] truncate' : 'whitespace-nowrap'} text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? (item.category === 'tea' ? `Last ${weightText}` : 'Last one') : weightText}</span>
+            <span className={`num ${item.packs && item.category !== 'tea' ? 'block max-w-[4.5rem] truncate leading-normal' : 'whitespace-nowrap'} text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? (item.category === 'tea' ? `Last ${weightText}` : 'Last one') : weightText}</span>
           </button>}
           <button type="button" aria-label={spoken?.more ?? 'Weigh more'} disabled={atMax} onClick={step(1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-gold-lt enabled:hover:bg-tea-gold/8 enabled:hover:text-tea-text ${stepsIdle ? 'invisible' : ''}`}>
             +
