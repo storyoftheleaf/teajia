@@ -11,18 +11,23 @@ vi.stubGlobal('sessionStorage', { getItem: () => null, setItem: () => undefined,
 vi.mock('../../lib/store', async importOriginal => {
   const original = await importOriginal<typeof import('../../lib/store')>();
   const useAppStore = Object.assign(
-    (select: (value: ReturnType<typeof original.useAppStore.getState>) => unknown) => select(original.useAppStore.getState()),
+    (select?: (value: ReturnType<typeof original.useAppStore.getState>) => unknown) => (select ? select(original.useAppStore.getState()) : original.useAppStore.getState()),
     original.useAppStore,
   );
   return { ...original, useAppStore };
 });
 
+// A server render has nowhere to open a menu.
+vi.mock('./AnchoredMenu', () => ({ AnchoredMenu: ({ trigger }: { trigger: (props: object) => React.ReactNode }) => trigger({}) }));
+
 const { useAppStore, itemsInCart } = await import('../../lib/store');
 const { publicProductToInventoryItem, normalizeProduct } = await import('../../lib/adapters');
 const { sellerLine, sellerMoney, sellerOrders, sellerShipsTo } = await import('../../lib/sellerShop');
-const { buildPublicProductHref } = await import('../../lib/publicProductNavigation');
+const { buildPublicProductHref, shelfOf } = await import('../../lib/publicProductNavigation');
 const { SellerOrder } = await import('./SellerOrder');
 const { SellerPanel } = await import('../shop/SellerPanel');
+const { Storefront } = await import('../storefront/Storefront');
+const { Shop } = await import('../Shop');
 const { default: SellPage } = await import('../../pages/SellPage');
 const { Route, Routes } = await import('react-router-dom');
 const { ThemeProvider } = await import('../../context/ThemeContext');
@@ -89,7 +94,43 @@ describe('the cart with teas from people who sell here themselves', () => {
   });
 });
 
+describe('a seller’s store', () => {
+  // The shop reads its tab from the address as it opens.
+  beforeEach(() => { vi.stubGlobal('window', { location: { search: '', pathname: '/store/leafroom', origin: 'https://www.teajia.com' } }); return () => { vi.stubGlobal('window', undefined); }; });
+  const onSale = { stock_grams: 407, piece_weight_g: 50, exact_pack_price_usd: 20, sold_in_whole_units: 1, retail_price_per_gram_usd: 0.4 };
+  const teas = [tea('Leafroom', 'one', { ...onSale, image_url: 'https://media.teajia.co/one.jpg' }), tea('Leafroom', 'two', { ...onSale, given_name: 'Low Cloud', packs: [pack('two-a', '10g sample', 10, 12), pack('two-b', '100g', 100, 47.5)] })];
+  const store = () => {
+    const client = new QueryClient();
+    client.setQueryData(['storefront', 'store', 'leafroom'], { id: 'l', slug: 'leafroom', name: 'Leafroom', people: [], seller: { slug: 'leafroom', name: 'Leafroom', personSlug: null, shipsTo: ['US'], shipsFrom: 'US' } });
+    client.setQueryData(['storefront', 'products', 'leafroom'], teas);
+    return client;
+  };
+  /** Everything from the bar down, without what a page numbers for itself. */
+  const fromTheBar = (page: string) => page.slice(page.indexOf('data-testid="shop-bar"')).replace(/_R_\w+_/g, '').replace(/(<\/div>)+$/, '');
+
+  it('is the shop’s own page with their teas in it, so a change to the shop reaches it too', () => {
+    const theirs = draw(<Storefront slug="leafroom" onAddToCart={() => {}} onCartClick={() => {}} />, store());
+    const shop = draw(<Shop teaInventory={teas} teawareInventory={[]} onAddToCart={() => {}} onCartClick={() => {}} />, store());
+    expect(theirs).toContain('Leafroom</h1>');
+    expect(theirs).toContain('Ships only to the United States.');
+    expect(fromTheBar(theirs)).toContain('Low Cloud');
+    expect(fromTheBar(theirs)).toBe(fromTheBar(shop));
+  });
+
+  it('prices the size nearest the weight the shop is set to, to the cent, and shows their photograph', () => {
+    const page = draw(<Storefront slug="leafroom" onAddToCart={() => {}} />, store());
+    expect(page).toContain('Add 50g of Hill Wind to cart');
+    expect(page).toContain('Add 10g of Low Cloud to cart');
+    expect(page).toContain('$12<');
+    expect(page).toContain('/api/media/one.jpg');
+  });
+});
+
 describe('a seller’s tea', () => {
+  it('leads back to their store', () => {
+    expect(shelfOf(tea('Leafroom', 'one'), 'another')).toBe('/store/leafroom');
+    expect([shelfOf({}, 'another'), shelfOf({})]).toEqual(['/shop?store=another', '/shop']);
+  });
   it('has its own page, with no store of the house in the address', () => {
     expect(buildPublicProductHref(tea('Leafroom', 'one'))).toBe('/shop/product/one');
   });

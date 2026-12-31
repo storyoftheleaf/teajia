@@ -37,7 +37,7 @@ import { FavouriteButton } from './FavouriteButton';
 import { Heart, Share } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
-import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { buildPublicProductHref, shelfOf } from '../../lib/publicProductNavigation';
 import { inOneSize } from '../../lib/sellerShop';
 import { AlsoFrom, SellerPanel } from './SellerPanel';
 import { useSellerSizes } from './useSellerSizes';
@@ -612,7 +612,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
    * a tea with no recorded taste simply shows fewer threads.
    */
   const shopStoreSlug = new URLSearchParams(search).get('store')?.trim() || useAppStore.getState().shopStoreSlug;
-  const threadBase = shopStoreSlug ? `/shop?store=${encodeURIComponent(shopStoreSlug)}&` : '/shop?';
+  const shelf = shelfOf(item, shopStoreSlug);
+  const threadBase = `${shelf}${shelf.includes('?') ? '&' : '?'}`;
   const threadOriginName = (item.origin ?? '').split(',')[0]?.trim();
   const firstFlavor = item.tastingSource === 'owner' ? item.tasting?.flavor?.[0] : undefined;
   const threads = [

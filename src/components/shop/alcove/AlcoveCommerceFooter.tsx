@@ -457,7 +457,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 cells={cells}
                 variant={isLedger ? 'docked' : variant}
                 id={amountsId}
-                showCurrency={!!formatPlainTotal && !sellerSizes}
+                showCurrency={!!formatPlainTotal}
                 inOrderLabel={(sellerSizes ? inOrderLabel : inOrderGrams > 0 && inOrderLabel) || undefined}
                 stockSentence={reserveSentence}
               />

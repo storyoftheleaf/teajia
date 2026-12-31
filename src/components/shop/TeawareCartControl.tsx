@@ -1,10 +1,10 @@
 import { useMemo } from 'react';
-import type { InventoryItem } from '../../types';
+import type { InventoryItem, SellerPack } from '../../types';
 import { sellerOptions, TeaWeighControl, type WeighOption } from './TeaWeighControl';
 
 interface TeawareCartControlProps {
   item: InventoryItem;
-  formatPrice: (usd: number) => string;
+  formatPrice: (usd: number, pack?: SellerPack) => string;
   onAddToCart?: (item: InventoryItem, units: number, totalUsd: number) => void;
   /** "Add more", once the piece is in the order. */
   addWord?: string;

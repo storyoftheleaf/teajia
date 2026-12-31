@@ -27,14 +27,18 @@ export function ShipToPicker({ id }: { id: string }) {
   );
 }
 
-/** One sentence on whether it reaches them. */
-export function ShippingWords({ seller }: { seller: TeaSeller }) {
+/** So few countries that naming them says it all, wherever the reader is. */
+export const shipsToFew = (seller: TeaSeller) => seller.shipsTo.length > 0 && seller.shipsTo.length <= 3;
+
+/** One sentence on whether it reaches them. `brief` stands under the seller's own name and always says where they ship. */
+export function ShippingWords({ seller, brief }: { seller: TeaSeller; brief?: boolean }) {
   const [country] = useShipCountry();
   const reaches = sellerShipsTo(seller, country);
-  const few = seller.shipsTo.length > 0 && seller.shipsTo.length <= 3;
+  const few = shipsToFew(seller);
   return (
     <p role="status" className={`font-body text-ui-14 ${reaches ? 'text-tea-text-sec' : 'text-tea-text'}`} data-testid="seller-shipping">
-      {few && !(country && reaches) ? `${seller.name} ships ${goesOnlyTo(seller.shipsTo)}.`
+      {few && brief ? `Ships ${goesOnlyTo(seller.shipsTo)}.`
+        : few && !(country && reaches) ? `${seller.name} ships ${goesOnlyTo(seller.shipsTo)}.`
         : !country ? 'Choose your country to see if it reaches you.'
         : !reaches ? `${seller.name} does not ship to ${theCountry(country)}.`
         : seller.shipsTo.length ? `Ships to ${theCountry(country)}${seller.shipsFrom && seller.shipsFrom !== country ? ` from ${theCountry(seller.shipsFrom)}` : ''}.`

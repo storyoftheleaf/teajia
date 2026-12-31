@@ -4,6 +4,7 @@
 // person fills it in.
 
 import { normalizeTeaForm, normalizeTeaType, type TeaForm, type TeaType } from '../../../src/wisdom/vocabulary';
+import { findRegion, regionAncestors } from '../../../src/wisdom/regions';
 import type { OutsidePack, OutsideTea } from './shopify';
 
 const wordsOf = (text: string) => text.split(/[^\p{L}]+/u).filter(Boolean);
@@ -61,6 +62,34 @@ export function nameOf(title: string): { given: string | null; product: string; 
   return isOwnName ? { given: first.trim(), product: rest.join(', ').trim(), year } : { given: null, product: whole, year };
 }
 
+/** The province of the places a tea's name says most, which the place list does not hold. */
+const PROVINCE: Record<string, string> = { Lincang: 'Yunnan', Menghai: 'Yunnan', Xiaguan: 'Yunnan', Kunming: 'Yunnan', 'Wuyi Mountains': 'Fujian' };
+
+/**
+ * Where a tea grew, when its own name says so: "2005 Yiwu Ancient Tree". A
+ * place it was only kept in ("Dry Taiwan Aged") is not where it grew, "puer" is
+ * a kind, and two places that do not hold one another are a question.
+ */
+export function placeOf(title: string): { region: string | null; country: string } | null {
+  const words = title.split(/[^\p{L}'\u2019]+/u).filter(Boolean);
+  let found: { region: string | null; country: string } | null = null;
+  for (let at = 0; at < words.length; at++) {
+    for (const long of [3, 2, 1]) {
+      const place = at + long <= words.length ? findRegion(words.slice(at, at + long).join(' ')) : null;
+      if (!place || place.name === "Pu'er" || place.name === 'China') continue;
+      if (/^(dry |traditional )?(aged|storage|stored)/i.test(words.slice(at + long, at + long + 2).join(' '))) break;
+      const name = place.name === 'Wuyi' ? 'Wuyi Mountains' : place.name;
+      const within = place.province ?? PROVINCE[name] ?? regionAncestors(place)[0]?.name;
+      const here = name === place.country ? { region: null, country: name } : { region: [name, within].filter((part, i, all) => part && all.indexOf(part) === i).join(', '), country: place.country };
+      if (found?.region && here.region && here.region !== found.region && !found.region.endsWith(`, ${here.region}`)) return null;
+      if (!found?.region) found = here;
+      at += long - 1;
+      break;
+    }
+  }
+  return found;
+}
+
 /**
  * What a size weighs, read only from words that say so. The shop's own
  * shipping weight counts the tin and the box, so it is never used. Of a range,
@@ -102,7 +131,10 @@ function partOf(label: string): number | null {
 export function weighPacks(packs: readonly OutsidePack[], title: string, description: string, said: number | null): OutsidePack[] {
   const read = packs.map(pack => {
     const total = /(\d+\s*g(?:rams?)?)\s+total\b/i.exec(pack.label)?.[1];
-    const times = /\b[x\u00d7]\s*(\d+)(?!\s*(?:g|\d))/i.exec(pack.label) ?? /\b(\d+)\s*[x\u00d7]\s*\d+\s*g/i.exec(pack.label);
+    // "10 x 10g" says it all, whatever total stands before it ("100g Box Set (10 x 10g bags)").
+    const bags = /\b(\d+)\s*[x\u00d7]\s*(\d+(?:\.\d+)?)\s*g/i.exec(pack.label);
+    if (!total && bags) return { pack, part: null, grams: Math.round(Number(bags[1]) * Number(bags[2])) };
+    const times = /\b[x\u00d7]\s*(\d+)(?!\s*(?:g|\d))/i.exec(pack.label);
     if (!total && EACH_OF_MANY.test(pack.label)) {
       const each = gramsIn(pack.label);
       return { pack, part: null, grams: each && said ? each * said : null };

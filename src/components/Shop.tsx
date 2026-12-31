@@ -60,6 +60,12 @@ interface ShopProps {
   error?: Error | null;
   onRetry?: () => void;
   modalLocation?: Location;
+  /**
+   * The store of someone who sells their own teas here. It is this page, with
+   * their teas in it, so whatever changes in the shop changes there too
+   * (Adrian, 2026-12-31). Only their name and where they ship are added, on top.
+   */
+  store?: { slug: string; name: string; top: React.ReactNode };
 }
 
 // Text only. Four glyphs above four words said nothing the words did not, and
@@ -94,6 +100,7 @@ export const Shop: React.FC<ShopProps> = ({
   error,
   onRetry,
   modalLocation,
+  store,
 }) => {
   /* The tab lives in the address. It used to be local state, which was fine
      while opening a tea kept the shop mounted underneath as a modal: coming
@@ -116,7 +123,7 @@ export const Shop: React.FC<ShopProps> = ({
   // then offset itself by the header's height INSIDE that div, never stuck,
   // and sat permanently 50px down over the first type heading ("Red"), at
   // every width. Restoring on the window is also the only mode that restored.
-  useScrollRestoration('scroll-shop', { useWindow: true });
+  useScrollRestoration(store ? `scroll-${store.slug}` : 'scroll-shop', { useWindow: true });
 
   const shopStoreSlug = useAppStore(state => state.shopStoreSlug);
   const setShopStoreSlug = useAppStore(state => state.setShopStoreSlug);
@@ -216,6 +223,7 @@ export const Shop: React.FC<ShopProps> = ({
   const { data: networkStores = [] } = useQuery<Account[]>({
     queryKey: ['network', 'stores'],
     queryFn: fetchNetworkStores,
+    enabled: !store,
     staleTime: 1000 * 60 * 30,
   });
 
@@ -254,7 +262,7 @@ export const Shop: React.FC<ShopProps> = ({
   const ownerTier = useAppStore(selectIsOwnerTier);
   const accountSlug = useAppStore(state => state.memberships.find(member => member.account_id === state.activeAccountId)?.slug
     ?? state.activeAccount?.slug);
-  const canReview = sessionReady && (isAdmin || ownerTier) && accountSlug === resolveInventoryStoreSlug(searchParams, shopStoreSlug);
+  const canReview = !store && sessionReady && (isAdmin || ownerTier) && accountSlug === resolveInventoryStoreSlug(searchParams, shopStoreSlug);
   const showUnpublished = canReview && searchParams.get('visibility') === 'unpublished';
   const unpublishedStock = useProducts({ enabled: showUnpublished });
   const selectedDraft = showUnpublished ? searchParams.get('draft') : null;
@@ -477,7 +485,7 @@ export const Shop: React.FC<ShopProps> = ({
     onTab: tabId => setActiveTab(tabId as ShopTab),
     review: canReview ? { unpublished: showUnpublished, set: setReviewMode } : undefined,
     cart: showUnpublished || !onCartClick ? undefined : { count: cartItemCount ?? 0, open: onCartClick },
-    stores: networkStores.length > 1 ? {
+    stores: !store && networkStores.length > 1 ? {
       options: networkStores.map(store => ({ id: store.slug, label: store.location_city || store.name })),
       active: shopStoreSlug || 'teajia-bali',
       label: activeStoreLabel,
@@ -499,10 +507,10 @@ export const Shop: React.FC<ShopProps> = ({
     <ShopBarHeadContext.Provider value={barHead}>
     <div className="flex flex-col flex-1">
       <Helmet>
-        <title>Shop · Teajia</title>
-        <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />
+        <title>{`${store?.name ?? 'Shop'} · Teajia`}</title>
+        {!store && <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />}
       </Helmet>
-      <h1 className="sr-only">Shop</h1>
+      {store ? store.top : <h1 className="sr-only">Shop</h1>}
 
       {/* Content */}
       {/*

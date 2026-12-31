@@ -12,7 +12,8 @@
 //
 // Prices, sizes and what is on sale follow the seller's shop from then on. The
 // words and photographs are read once, when a tea first arrives, and belong to
-// whoever edits the page after that: a later read never writes over them.
+// whoever edits the page after that: a later read never writes over them. Only a
+// tea with no place at all is still given the one its name says.
 
 import { canonicalCurrency } from '../../../src/lib/currency';
 import { inventoryTeaType, TEA_TYPES } from '../../../src/wisdom/vocabulary';
@@ -22,7 +23,7 @@ import { productMirrorRows } from '../productMirror';
 import { lookupRateToUsd } from '../productPricing';
 import { encryptSecret, type SealEnv } from '../secretSeal';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from '../sessionHost';
-import { formOf, kindOf, labelOf, nameOf, setHealthAside, weighPacks, type ShelfKind } from './readTea';
+import { formOf, kindOf, labelOf, nameOf, placeOf, setHealthAside, weighPacks, type ShelfKind } from './readTea';
 import { createCart, isOwnCheckout, readShop, readTeas, SellerShopError, shopHost, type OutsidePack, type OutsideTea } from './shopify';
 
 export interface SellerEnv extends SealEnv { DB: D1Database }
@@ -218,7 +219,7 @@ function addRows(db: D1Database, table: string, rows: Array<Record<string, unkno
 }
 
 type Row = Record<string, unknown>;
-interface KnownTea { outside_id: string; product_id: string; type: string; gap: string | null; whole_grams: number | null; packs: string }
+interface KnownTea { outside_id: string; product_id: string; type: string; placed: number; gap: string | null; whole_grams: number | null; packs: string }
 
 const packRow = (pack: OutsidePack) =>
   [pack.outsideId, pack.label, pack.grams, pack.priceAmount, pack.priceCurrency, pack.available ? 1 : 0] as const;
@@ -242,7 +243,7 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   }
 
   const known = new Map((await db.prepare(
-    `SELECT t.outside_id, t.product_id, p.type, t.gap, t.whole_grams,
+    `SELECT t.outside_id, t.product_id, p.type, t.gap, t.whole_grams, COALESCE(p.origin_region, p.origin_country, '') <> '' AS placed,
             (SELECT json_group_array(json_array(k.outside_id, k.label, k.grams, k.price_amount, k.price_currency, k.available))
                FROM (SELECT * FROM seller_packs WHERE product_id = t.product_id ORDER BY position) k) AS packs
        FROM seller_teas t JOIN products p ON p.id = t.product_id WHERE t.account_id = ?`,
@@ -252,6 +253,7 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   const arrivals: Array<{ tea: OutsideTea; kind: ShelfKind; packs: OutsidePack[] }> = [];
   const changed: Array<{ id: string; gap: string | null; stock: number | null; pieces: number | null; packs: OutsidePack[] }> = [];
   const here = new Set<string>();
+  const places: Record<string, { region: string | null; country: string }> = {};
   const fits = (rows: number) => { const fit = room > 0; if (fit) room -= rows; return fit; };
   const packRows = (productId: string, packs: OutsidePack[]) => packs.map((pack, position) => {
     const [outside_id, label, grams, price_amount, price_currency, available] = packRow(pack);
@@ -269,6 +271,8 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
       continue;
     }
     here.add(tea.outsideId);
+    const place = before.placed || before.type === 'Teaware' ? null : placeOf(tea.name);
+    if (place && fits(3)) places[before.product_id] = place;
     const gap = gapIn(before.type, packs);
     // Read back through JSON, since the database writes $30 as 30.0.
     if (gap === before.gap && JSON.stringify(JSON.parse(before.packs)) === JSON.stringify(packs.map(packRow))) continue;
@@ -283,11 +287,13 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   arrivals.forEach(({ tea, kind, packs }, index) => {
     const productId = crypto.randomUUID();
     const name = nameOf(tea.name);
+    const place = kind === 'Teaware' ? null : placeOf(tea.name);
     const stem = wanted[index];
     const slug = [stem, theirs(stem)].find(word => !taken.has(word)) ?? `${theirs(stem)}-${productId.slice(0, 8)}`;
     taken.add(slug);
     const row = nameProductColumns<Row>({
       id: productId, account_id: accountId, type: inventoryTeaType(kind), form: kind === 'Teaware' ? null : formOf(tea.name), given_name: name.given, product_name: name.product, year: name.year,
+      origin_region: place?.region ?? null, origin_country: place?.country ?? null,
       description: setHealthAside(tea.description).words || null, image_url: null, additional_images: '[]', slug,
       // Credited to the person who found it. Their own source is theirs and is never read.
       sourced_by: seller.person_id,
@@ -326,6 +332,9 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
         WHERE (label, grams, price_amount, price_currency, available, product_id, position)
           IS NOT (excluded.label, excluded.grams, excluded.price_amount, excluded.price_currency, excluded.available, excluded.product_id, excluded.position)`),
     ] : []),
+    ...(Object.keys(places).length ? [['products', ''], ['tea_profiles', 'prof_']].map(([table, mark]) =>
+      db.prepare(`UPDATE ${table} SET origin_region = json_extract(?1, '$."' || substr(id, ?2) || '".region'), origin_country = json_extract(?1, '$."' || substr(id, ?2) || '".country')
+        WHERE id IN (SELECT ?3 || key FROM json_each(?1)) AND COALESCE(origin_region, origin_country, '') = ''`).bind(JSON.stringify(places), mark.length + 1, mark)) : []),
     ...(gone.length ? [
       db.prepare(`UPDATE products SET stock_grams = 0, quantity_units = CASE WHEN type = 'Teaware' THEN 0 END, updated_at = datetime('now') WHERE account_id = ? AND id IN ${ID_LIST}`).bind(accountId, idList(gone)),
       db.prepare(`UPDATE seller_teas SET gap = 'gone' WHERE product_id IN ${ID_LIST}`).bind(idList(gone)),
@@ -502,6 +511,16 @@ export async function linkSameTea(db: D1Database, productId: string, otherId: st
 export interface PublicPack { id: string; label: string; grams: number | null; price_amount: number; price_currency: string; price_usd: number; available: boolean }
 export interface PublicSeller { slug: string; name: string; person_slug: string | null; ships_to: string[]; ships_from: string | null }
 
+const shownSeller = (seller: SellerRow, person: { id: string; published: number } | null): PublicSeller => ({
+  slug: seller.slug, name: seller.name, person_slug: person?.published ? person.id : null, ships_to: reachOf(seller), ships_from: seller.ships_from,
+});
+
+/** Whose store this is, so its page stands on the shop's own before its teas have arrived. Null for one of Teajia's own shops. */
+export async function publicSeller(db: D1Database, accountId: string): Promise<PublicSeller | null> {
+  const seller = await sellerById(db, accountId);
+  return seller && shownSeller(seller, await sellerPerson(db, seller.person_id));
+}
+
 /**
  * Lay a seller's sizes and their own prices over the public rows of their
  * teas. The first size on sale is the tea's fixed pack, the same shape a
@@ -532,9 +551,7 @@ export async function withSellerPacks(
     }]);
   }
   const foundBy = new Map(finders.results.map(({ id, ...finder }) => [id, finder]));
-  const shown: PublicSeller = {
-    slug: seller.slug, name: seller.name, person_slug: person?.published ? person.id : null, ships_to: reachOf(seller), ships_from: seller.ships_from,
-  };
+  const shown = shownSeller(seller, person);
   return rows.map(row => {
     const teaware = row.type === 'Teaware';
     // A size of tea nobody gave a weight is not offered: every page here says what a pack holds.

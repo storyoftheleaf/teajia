@@ -18,7 +18,7 @@ import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
 import { useAppStore } from '../lib/store';
 import { tastingReturnPath } from '../lib/authNavigation';
-import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam } from '../lib/publicProductNavigation';
+import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam, shelfOf } from '../lib/publicProductNavigation';
 import { fetchStore, fetchStoreProduct } from '../lib/storefrontApi';
 import { resolveContactChannels } from '../lib/contact';
 import { teawareUnitPrice } from '../lib/teawareOrder';
@@ -268,11 +268,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   // Tasting-term cross-reference: send the reader into the filtered shop.
   const handleTermClick = useCallback((termId: string, categoryId: string) => {
     const param = categoryId === 'feeling' ? 'feel' : 'flavor';
-    const next = new URLSearchParams();
-    if (storeSlug) next.set('store', storeSlug);
-    next.set(param, termId);
-    navigate(`/shop?${next.toString()}`);
-  }, [navigate, storeSlug]);
+    const shelf = shelfOf({ seller: item?.seller }, storeSlug);
+    navigate(`${shelf}${shelf.includes('?') ? '&' : '?'}${new URLSearchParams({ [param]: termId })}`);
+  }, [navigate, storeSlug, item?.seller]);
 
   // The tasting overlay now also carries the tea's details form, which needs
   // the whole record. Use the real one when the admin catalogue has loaded and
@@ -557,7 +555,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
 
       <ProductDetailPageContext.Provider value={{
         shopHref: sellerStore ? `/store/${encodeURIComponent(sellerStore.slug)}` : shopHref,
-        shopName: sellerStore?.name, crumbType: sellerStore ? null : crumbType, selectedBy, onCartClick, cartItemCount,
+        shopName: sellerStore?.name, crumbType: sellerStore && !item.seller ? null : crumbType, selectedBy, onCartClick, cartItemCount,
         onBack: link?.onBack ?? (backText ? () => navigate(-1) : undefined),
         backText,
         underNav: yoursLine

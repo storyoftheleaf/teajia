@@ -18,6 +18,11 @@ export const packMoney = (pack: Pick<SellerPack, 'amount' | 'currency'>) => sell
 export const sellerShipsTo = (seller: Pick<TeaSeller, 'shipsTo'>, country: string | null) =>
   !country || !seller.shipsTo.length || seller.shipsTo.includes(country);
 
+/** The size on sale nearest the weight the shop is pricing at. A piece of teaware has no weight, so its first. */
+export const packNear = (item: Pick<InventoryItem, 'packs'>, grams: number): SellerPack | undefined =>
+  item.packs?.filter(pack => pack.available).reduce<SellerPack | undefined>((best, pack) =>
+    best && !(pack.grams && best.grams && Math.abs(pack.grams - grams) < Math.abs(best.grams - grams)) ? best : pack, undefined);
+
 /** The tea narrowed to the one size chosen, which is how a size travels to the order. */
 export const inOneSize = (item: InventoryItem, pack: SellerPack): InventoryItem => ({ ...item, packs: [pack] });
 

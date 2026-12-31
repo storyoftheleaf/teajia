@@ -254,7 +254,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 ### /store/:storeSlug
 - Location/Tea Master public storefront
 - Products by account, store profile, contact, WhatsApp order button
-- A seller who runs their own Shopify shop (`worker/src/sellers/`) has the same store: their name, their page, where they ship, and their teas in the sizes and money their shop sells them in. The order goes to their own checkout. A subdomain spelled as their shop's name leads here once they are open.
+- A seller who runs their own Shopify shop (`worker/src/sellers/`) has the shop itself (Adrian, 2026-12-31): `Storefront` draws `Shop` with their teas in it, so a change to the shop reaches every seller's store. On top stand only their name, their page and where they ship. A tea's sizes and money are their shop's own. The order goes to their own checkout. A subdomain spelled as their shop's name leads here once they are open.
 - **Status:** WIRED
 
 ### /about

@@ -21,7 +21,7 @@ import { useTastingCounts } from '../hooks/useTastingCount';
 import type { Product } from '../admin/types';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
 import { TeaLedger } from './shop/TeaLedger';
-import { useSellerInOrder, useSellerView } from '../lib/sellerCart';
+import { useSellerInOrder } from '../lib/sellerCart';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
 import { boughtAmount, boughtTeaHref, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
@@ -498,8 +498,6 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   /* The shop's one top bar (shop/ShopBar.tsx) is drawn here, with this list's
      own controls; the shelves, cart and owner's view come from the page. */
   const barHead = useContext(ShopBarHeadContext);
-  // A seller's store opens on their photographs; the list is one press away.
-  const sellerView = useSellerView(inventory);
   /* What this person's open order already holds of each tea, in grams: the row says so, and its Add reads "Add more". */
   const publicCart = useAppStore(state => state.publicCart);
   const sellerInOrder = useSellerInOrder();
@@ -636,7 +634,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
          ) : (
            <>
 
-         <ShopBar head={barHead} filters={barFilters} fixedPrices={inventory.some(item => item.seller)} />
+         <ShopBar head={barHead} filters={barFilters} />
 
          {/* The region's own chip is gone. It existed because a region could
              only arrive from a product page and had no control of its own, so
@@ -870,8 +868,8 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                boughtFor={openPreview ? undefined : item => { const tea = boughtById.get(item.id); return tea ? boughtAmount(tea) : null; }}
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
-               shopList={Boolean(barHead || sellerView) && !openPreview}
-               view={openPreview ? undefined : sellerView ?? (barHead ? { current: shopTeaView, set: setShopTeaView } : undefined)}
+               shopList={Boolean(barHead) && !openPreview}
+               view={openPreview || !barHead ? undefined : { current: shopTeaView, set: setShopTeaView }}
                inOrderFor={onAddToCart && !openPreview ? item => {
                  if (item.seller) return sellerInOrder(item);
                  const grams = gramsInOrder.get(item.id);
