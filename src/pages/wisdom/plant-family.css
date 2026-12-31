@@ -1,0 +1,106 @@
+/* The family tree of the tea plants (PlantFamily): the ring, an opened home, and the chosen plant's card. */
+.plant-family { padding-top: var(--space-4); color: var(--tea-text); scroll-margin-top: calc(var(--space-8) * 2); }
+.plant-family :is(ul, dl, dd, h2, h3, p) { margin: 0; padding: 0; list-style: none; }
+.plant-family small { font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-dim); }
+.plant-family .native { font-family: var(--font-body); font-weight: 400; }
+.plant-family .native.brush { font-family: var(--font-brush); }
+
+/* Lines and marks: how sure a tie is shows in its line, and a plant with no page is hollow. */
+.plant-tie { fill: none; stroke: currentColor; color: var(--tea-text-dim); opacity: 0.8; transition: opacity var(--dur-micro); }
+.plant-tie .hollow { stroke: var(--tea-bg); }
+.plant-mark { fill: currentColor; stroke: none; color: var(--tea-text-dim); }
+.plant-mark.hollow { fill: var(--tea-bg); stroke: currentColor; stroke-width: 1.1; }
+[data-dim] .plant-tie { opacity: 0.18; }
+[data-dim] .plant-tie[data-lit] { opacity: 1; }
+
+/* The ring */
+.plant-rings { display: block; margin-inline: auto; max-width: 100%; }
+.plant-rings text { font-family: var(--font-body); font-variant-numeric: lining-nums; fill: var(--tea-text-sec); paint-order: stroke; stroke: var(--tea-bg); stroke-width: 4px; stroke-linejoin: round; }
+.plant-rings .ring { fill: none; stroke: var(--tea-border); }
+.plant-rings .slice { fill: transparent; transition: fill var(--dur-micro); }
+.plant-rings a:hover .slice { fill: rgb(var(--tea-gold-rgb) / 0.07); }
+.plant-rings a { outline: none; transition: opacity var(--dur-micro); }
+.plant-rings a:focus-visible text { fill: var(--tea-gold-lt); text-decoration: underline; }
+.plant-rings text.great { font-family: var(--font-display); font-weight: 500; fill: var(--tea-text); }
+.plant-rings text.home { font-family: var(--font-sans); font-size: var(--fs-ui-11); font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; }
+.plant-rings text.native { font-size: var(--fs-ui-22); }
+.plant-rings text.touched { font-size: var(--fs-ui-15); fill: var(--tea-text); pointer-events: none; }
+.plant-rings a:hover :is(text.great, text.home) { fill: var(--tea-gold-lt); }
+.plant-rings[data-dim] a[data-plant]:not([data-lit]) { opacity: 0.3; }
+.plant-whole[data-small] text.native { font-size: var(--fs-ui-17); }
+
+.plant-whole { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-8); position: relative; }
+.plant-whole > svg { grid-column: 1 / -1; }
+.plant-whole[data-small] { display: block; }
+.plant-whole[data-small] > div { margin-top: var(--space-6); }
+.plant-whole[data-wide] { display: block; }
+.plant-whole[data-wide] > div { position: absolute; left: 0; }
+.plant-whole[data-wide] > .beside-names { top: var(--space-4); }
+.plant-whole[data-wide] > .beside-key { bottom: 0; }
+.plant-whole .rings-say { margin-top: var(--space-4); font-family: var(--font-body); font-size: var(--fs-ui-15); color: var(--tea-text-sec); }
+.plant-names ul { margin-top: var(--space-1); }
+.plant-names a { display: inline-flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-1); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-19); line-height: 1.3; }
+.plant-names a:hover, .plant-homes a:hover b { color: var(--tea-gold-lt); }
+.plant-whole:not([data-wide]) .plant-names a { min-height: var(--tap-min); align-items: center; }
+
+.plant-key ul { margin-top: var(--space-2); }
+.plant-key li { display: flex; align-items: center; gap: var(--space-3); padding-block: var(--space-1); font-family: var(--font-sans); font-size: var(--fs-ui-13); line-height: 1.4; color: var(--tea-text-sec); }
+.plant-key svg { flex: none; }
+
+/* The homes as a list: under the ring on a phone, and at the foot of an opened home */
+.plant-homes { border-top: 1px solid var(--tea-border); }
+.plant-homes a { display: flex; align-items: center; gap: var(--space-3); min-height: var(--tap-min); border-bottom: 1px solid var(--tea-border); }
+.plant-homes i { width: var(--space-2); height: var(--space-2); flex: none; }
+.plant-homes b { flex: 1; font-family: var(--font-body); font-weight: 400; font-size: var(--fs-ui-16); }
+.plant-homes .native { font-size: var(--fs-ui-18); color: var(--tea-text-sec); }
+.plant-homes small { min-width: 1.5em; text-align: right; }
+.plant-homes a[aria-current] b { color: var(--tea-gold-lt); }
+
+/* An opened home */
+.plant-family > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
+.plant-family > header h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-28); line-height: 1.2; }
+.plant-opened { display: grid; grid-template-columns: minmax(0, 1fr) var(--plant-family-aside); gap: var(--space-8); align-items: start; margin-block: var(--space-6) var(--space-8); animation: plant-family-in var(--dur-standard) both; }
+.plant-opened > aside { position: sticky; top: calc(var(--space-8) * 2); }
+.plant-opened > aside .plant-card { margin-bottom: var(--space-8); padding-bottom: var(--space-8); border-bottom: 1px solid var(--tea-border); }
+.plant-opened[data-small] { display: block; }
+.plant-opened[data-small] > aside { position: static; margin-top: var(--space-8); }
+.plant-family > header ~ .plant-homes { display: grid; grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr)); column-gap: var(--space-8); }
+
+.plant-register { position: relative; display: grid; column-gap: var(--space-12); align-items: start; }
+.plant-register[data-columns='2'] { grid-template-columns: 1fr 1fr; }
+.plant-register > div > ul { margin-bottom: var(--space-3); }
+/* Children that ran on from the first column hang below the line that brings them. */
+.plant-register > [data-runs-on] { padding-top: var(--plant-family-row-great); }
+.plant-register h3 { padding-block: var(--space-3) var(--space-1); }
+.plant-register .lines { position: absolute; inset: 0; width: 100%; block-size: 100%; overflow: visible; pointer-events: none; }
+.plant-register li { position: relative; }
+.plant-register a[data-row] { display: flex; align-items: center; gap: var(--space-2); height: var(--plant-family-row); padding-left: calc(var(--depth) * var(--plant-family-step)); transition: opacity var(--dur-micro); }
+.plant-register a[data-row] > svg { flex: none; }
+.plant-register .words { display: inline-flex; align-items: baseline; gap: var(--space-2); white-space: nowrap; }
+.plant-register .words i { font-style: normal; color: var(--tea-text-dim); }
+.plant-register .words b { font-family: var(--font-body); font-weight: 400; font-size: var(--fs-ui-15); }
+.plant-register a[data-great] { height: var(--plant-family-row-great); }
+.plant-register a[data-great] b { font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-22); }
+.plant-register a[data-unheld] b { color: var(--tea-text-dim); font-size: var(--fs-ui-14); }
+.plant-register a[data-row]:hover b { color: var(--tea-gold-lt); }
+.plant-register a[aria-current] b { font-weight: 600; color: var(--tea-text); }
+.plant-register a[data-row]:focus-visible { outline: var(--wisdom-hairline) solid var(--tea-gold-lt); }
+.plant-register[data-dim] a[data-row]:not([data-lit]) { opacity: 0.45; }
+.plant-opened[data-small] .plant-register a[data-row] { min-height: var(--tap-min); scroll-margin-block: calc(var(--space-8) * 2) 40vh; }
+
+/* The chosen plant */
+.plant-card .brush, .plant-card .native { margin-left: 0.35em; font-size: var(--fs-ui-24); color: var(--tea-gold-lt); }
+.plant-card h3 { margin-block: var(--space-1); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-32); line-height: 1.1; }
+.plant-card p:not([class]), .plant-card .meaning, .plant-card dd { font-family: var(--font-body); font-size: var(--fs-ui-15); line-height: 1.5; }
+.plant-card .meaning { margin-bottom: var(--space-3); color: var(--tea-text-sec); }
+.plant-card dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2) var(--space-4); align-items: baseline; margin-top: var(--space-3); }
+.plant-card dd a { text-decoration: underline; text-decoration-color: var(--tea-keyline); text-underline-offset: 4px; }
+.plant-card dd a:hover { text-decoration-color: var(--tea-gold); }
+.plant-card dd small { margin-left: var(--space-2); white-space: nowrap; }
+.plant-card-in dl { display: block; }
+.plant-card-in dt { margin-top: var(--space-3); }
+.plant-card > a { margin-top: var(--space-6); }
+.plant-card-in { position: relative; z-index: 1; margin: var(--space-1) 0 var(--space-4) calc(var(--depth) * var(--plant-family-step) + 22px); padding: var(--space-4); background: var(--tea-surface); }
+
+@keyframes plant-family-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .plant-opened { animation: none; } }

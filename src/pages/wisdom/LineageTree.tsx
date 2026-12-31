@@ -284,6 +284,9 @@ export const LineageTree: React.FC<{ cultivar: Cultivar }> = ({ cultivar }) => {
             <p className={`${FACT} ${MEASURE}`}>{lineage.raw}</p>
           </div>
         )}
+        <Link to={`/wisdom/cultivars?view=family&plant=${cultivar.id}`} className={`inline-flex items-center min-h-tap mt-4 ${CELL_CLASS} ${QUIET_LINK}`}>
+          See it in the family tree
+        </Link>
       </div>
     </section>
   );

@@ -33,7 +33,8 @@ function el<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Attrs, parent?:
 function clear(node: Element) { while (node.firstChild) node.removeChild(node.firstChild); }
 
 let measure: CanvasRenderingContext2D | null = null;
-function tw(text: string, size: number, font = FONT): number {
+/** How wide a word is in a face, before it is drawn. */
+export function tw(text: string, size: number, font = FONT): number {
   if (!measure) measure = document.createElement('canvas').getContext('2d');
   if (!measure) return text.length * size * 0.5;
   measure.font = `${size}px ${font}`;
