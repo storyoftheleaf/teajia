@@ -6,7 +6,6 @@
 name: teajia-tests
 
 x-machine: &machine
-  build: .
   image: teajia-test-machine
   init: true
   restart: unless-stopped
@@ -27,6 +26,7 @@ x-small: &small
 services:
   long-1:
     <<: *long
+    build: . # once: the other three run the image it makes
     environment: { RUNNER_NAME: studio-long-1, RUNNER_LABEL: teajia-pc, REPO_URL: "https://github.com/storyoftheleaf/teajia" }
     volumes: ["long-1:/home/runner"]
   long-2:

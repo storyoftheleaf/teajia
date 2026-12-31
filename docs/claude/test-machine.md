@@ -3,8 +3,9 @@
 GitHub runs the tests free only while the code is public. A private repository
 on GitHub Pro gets about 3,000 minutes a month; on 2026-12-30 the tests alone
 billed about 2,600 in one day. So once the code is private, the tests run on
-the owner's Windows PC, in Docker, and only the jobs that hold a shop secret
-(deploys, the nightly database copy, the hourly checks) stay on GitHub.
+the owner's Windows PC, in Docker. The jobs that hold a shop secret (deploys,
+the nightly database copy, the hourly checks) stay on GitHub, as does the
+deploy's few-second look for an earlier test pass.
 
 ## The switch
 
@@ -46,6 +47,11 @@ The files are in `ops/test-machine/`. On the PC, inside Ubuntu (WSL2):
    `gh api -X POST repos/storyoftheleaf/teajia/actions/runners/registration-token --jq .token | ./join.sh`
 3. Set the variable `TESTS_ON_PC` to `yes` and watch one pull request go green.
 
-The runner program updates itself. When Playwright moves to a new version and
-Chromium misses a library, rebuild: `docker compose build --no-cache --pull && docker compose up -d`.
+The runner program updates itself. When Playwright moves to a new version,
+change it in the `Dockerfile` too (the hardening test says so), copy the folder
+over again and run `docker compose build --pull && docker compose up -d`.
+
+GitHub forgets a machine that has been off for 14 days. To join again:
+`docker compose down -v`, then step 2.
+
 `docker compose logs -f long-1` shows what a machine is doing.

@@ -24,6 +24,11 @@ name: Playwright
 #
 # What each lane costs, and why there are this few: docs/claude/ship-fast.md.
 
+# Read only: these lanes can run on the owner's PC, and none of them writes.
+permissions:
+  actions: read
+  contents: read
+
 on:
   schedule:
     # Nightly slot for the advisory recovery lane.
