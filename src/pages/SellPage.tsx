@@ -139,8 +139,8 @@ function Teas({ page, save }: StepProps) {
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
   // The ones that need something from them come first.
-  const here = page.teas.filter(tea => tea.gap !== 'gone').sort((a, b) => Number(b.gap === 'weight') - Number(a.gap === 'weight'));
-  const waiting = here.filter(tea => tea.gap === 'weight').length;
+  const here = page.teas.filter(tea => tea.gap !== 'gone').sort((a, b) => Number(needsWeight(b)) - Number(needsWeight(a)));
+  const waiting = here.filter(needsWeight).length;
   const picked = here.filter(tea => tea.picked);
   const reading = here.find(tea => tea.id === open);
   return (
@@ -169,9 +169,9 @@ function Teas({ page, save }: StepProps) {
                     <span className="block font-sans text-ui-11 text-tea-text-sec">{sizes.length > 1 ? `${sizes.length} sizes` : cheapest.label}</span>
                   </span>
                 )}
-                below={tea.gap === 'weight' ? <span className="font-body text-ui-13 text-tea-text">Needs its weight before it can sell</span> : undefined}
+                below={needsWeight(tea) ? <span className="font-body text-ui-13 text-tea-text">{tea.gap === 'weight' ? 'Needs its weight before it can sell' : 'Some sizes need its weight before they can sell'}</span> : undefined}
               />
-              {tea.gap === 'weight' && tea.picked && <Weight tea={tea} save={save} />}
+              {needsWeight(tea) && tea.picked && <Weight tea={tea} save={save} />}
             </div>
           );
         })}
@@ -201,6 +201,9 @@ function Weight({ tea, save }: { tea: SellerPageTea; save: StepProps['save'] }) 
     </form>
   );
 }
+
+/** Nothing of it, or not every size of it, can sell until someone says what a whole piece weighs. */
+const needsWeight = (tea: SellerPageTea) => tea.gap === 'weight' || (tea.type !== 'Teaware' && tea.packs.some(pack => pack.available && pack.grams === null && !/\beach\b/i.test(pack.label)));
 
 /** A tea's words here beside the ones in the seller's own shop, which stay as they wrote them. */
 function Words({ tea }: { tea: SellerPageTea }) {
