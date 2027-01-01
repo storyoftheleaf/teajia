@@ -43,6 +43,7 @@ data/                  the Wisdom Base records and pages, logistics lanes
 public/                files served as they are
 preview/               static design studies the browser tests open
 ops/incidents/         the incident queue a workflow writes
+ops/test-machine/      the Docker machines the tests run on at the owner's PC (docs/claude/test-machine.md)
 ```
 
 ## Naming

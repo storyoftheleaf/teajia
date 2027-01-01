@@ -7815,7 +7815,7 @@ a.tea-ladder__rung { text-decoration: underline; text-decoration-color: var(--te
   /* "Other amount" and "The cake" are words, not figures: they take the first two columns. */
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button:is([data-whole], :last-child) { grid-template-columns: auto minmax(0, 1fr) 3.5rem 3rem; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button:last-child > span:first-child > span + span { grid-column: 2 / 4; }
-  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) { inline-size: auto; text-align: end; }
+  :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) { grid-column: -3 / -2; inline-size: auto; text-align: end; }
   :is(.commerce-dock[data-tea-product-order], .tea-amount-sheet) [role='group'][aria-label='Amount'] > button > span:nth-child(2) > span:first-child {
     font-family: var(--font-sans); font-size: var(--fs-ui-12); color: var(--tea-text-sec); font-variant-numeric: lining-nums tabular-nums;
   }

@@ -12,7 +12,7 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 | Stock | `/admin/stock` | catalog or stock | Tea Glossary, Capture, Curate, Carry from network (catalog) |
 | Sales | `/admin/activity` | sell | Collections (`?tab=collections`, with publish too), Wholesale |
 | Publish > Collections | `/admin/collections` | publish without sell | |
-| People | `/admin/people` | any bundle | Customers (tags are words over the list, Edit tags at `?tags=edit`), Suppliers, Hosts (owner tier, `?tab=hosts`) |
+| People | `/admin/people` | any bundle | Customers (tags are words over the list, Edit tags at `?tags=edit`), Suppliers, Hosts (owner tier, `?tab=hosts`), Sellers (Teajia's owner alone, `?tab=sellers`: invite someone who sells here, copy their private link, limit where they ship) |
 | Events | `/admin/events` | gather | |
 | Magazine | `/admin/magazine` | publish | Tasting Notes |
 | Wisdom | `/admin/wisdom` | publish | |
@@ -123,6 +123,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 | `/tea-houses/visit` | redirect to `/tea-houses` (2026-12-16) | Behind `TEA_HOUSES_OPEN` |
 | `/community` |  | redirect to `/tea-houses` |
 | `/store/:slug` | Storefront |  |
+| `/sell/:token` | SellPage | A seller's private page, by its link alone |
 | `/people/:slug` | ContributorProfilePage |  |
 | `/people/:slug/favorites` | ProfileFavoritesPage |  |
 | `/people/:slug/pay` | ProfilePaymentPage |  |
@@ -253,6 +254,7 @@ The phone's admin bar carries four of these words per role (`src/components/admi
 ### /store/:storeSlug
 - Location/Tea Master public storefront
 - Products by account, store profile, contact, WhatsApp order button
+- A seller who runs their own Shopify shop (`worker/src/sellers/`) has the shop itself (Adrian, 2026-12-31): `Storefront` draws `Shop` with their teas in it, so a change to the shop reaches every seller's store. On top stand only their name, their page and where they ship. A tea's sizes and money are their shop's own. The order goes to their own checkout. A subdomain spelled as their shop's name leads here once they are open.
 - **Status:** WIRED
 
 ### /about

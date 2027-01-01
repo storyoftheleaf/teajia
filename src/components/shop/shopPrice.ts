@@ -6,7 +6,8 @@ import type { Currency, ExchangeRate } from '../../admin/types';
 import { fmtShopPrice, fmtShopPricePerGram } from '../../utils/formatNumber';
 import { CURRENCY_SYMBOLS } from '../../utils/currency';
 import { canonicalCurrency, isoCurrencyCode, rateToUsd } from '../../lib/currency';
-import type { CostCurrency } from '../../types';
+import type { CostCurrency, SellerPack } from '../../types';
+import { packMoney } from '../../lib/sellerShop';
 
 /**
  * What a tea costs, in the currency the reader chose.
@@ -126,9 +127,13 @@ export interface ShopPrice {
    * `symbol` above, so a currency with no rate reads as the dollars it really
    * is.
    */
-  symbolTotal: (usd: number) => string;
-  /** A total, rounded up to a whole unit, as the shop has always quoted totals. */
-  total: (usd: number) => string;
+  symbolTotal: (usd: number, pack?: SellerPack) => string;
+  /**
+   * A total, rounded up to a whole unit, as the shop has always quoted totals.
+   * A size from a seller's own shop, given with it, reads to the cent in the
+   * money that shop charges, and is converted like any price in another.
+   */
+  total: (usd: number, pack?: SellerPack) => string;
   /**
    * The same total, with the currency's own name taken off the front.
    *
@@ -138,7 +143,7 @@ export interface ShopPrice {
    * reader chose themselves, and it pushed the numbers into a ragged right
    * margin where no two of them started in the same place.
    */
-  plainTotal: (usd: number) => string;
+  plainTotal: (usd: number, pack?: SellerPack) => string;
   /** A rate, carrying its own `/g`. */
   perGram: (usdPerGram: number) => string;
   /**
@@ -188,14 +193,15 @@ export function useShopPrice(): ShopPrice {
     [localised, currency, rates],
   );
   const total = useCallback(
-    (usd: number) => {
+    (usd: number, pack?: SellerPack) => {
+      if (pack && isoCurrencyCode(pack.currency) === quotedIn) return packMoney(pack);
       const plain = stripCode(codedTotal(usd));
       const lead = /^[~-]/.test(plain) ? plain[0] : '';
       // A currency with no symbol of its own (AUD) keeps its code, set off by a space.
       const glue = /^[A-Z]{3}$/.test(symbol) ? ' ' : '';
       return lead + symbol + glue + plain.slice(lead.length);
     },
-    [codedTotal, symbol],
+    [codedTotal, symbol, quotedIn],
   );
 
   // A rate needs its precision. formatCurrency rounds up and drops decimals,
@@ -211,7 +217,7 @@ export function useShopPrice(): ShopPrice {
   );
 
   const plainTotal = useCallback(
-    (usd: number) => stripCode(total(usd)),
+    (usd: number, pack?: SellerPack) => stripCode(total(usd, pack)),
     [total],
   );
 

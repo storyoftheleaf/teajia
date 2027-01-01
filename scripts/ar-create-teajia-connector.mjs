@@ -13,6 +13,9 @@ export const AR_CREATE_ORIGIN = 'http://127.0.0.1:8841';
 export const TEAJIA_ORIGIN = 'https://www.teajia.com';
 export const BRIDGE_PATH = '/api/curate/ar-create';
 export const CREDENTIAL_PATH = join(homedir(), '.codex', 'connections', 'teajia-ar-create.json');
+/** Only sources from these AR Create roots may be seen or read for Teajia. A root connected to AR Create
+ * later stays out until it is named here on purpose, so a newly connected folder is never shared by default. */
+export const SHAREABLE_ROOT_IDS = Object.freeze(['library', 'kept-transcripts', 'study-originals', 'recordings']);
 export const LIMITS = Object.freeze({ candidates: 30, reads: 10, results: 30, snippet: 1000, text: 200_000, query: 300, responseBytes: 16 * 1024 * 1024, requestMs: 15_000, pairMs: 10 * 60_000, dailyPolls: 4000, maxTransientFailures: 6, maxIdleMs: 30_000 });
 
 class ConnectorError extends Error {}
@@ -133,7 +136,7 @@ export function createConnector({ fetchImpl = fetch, sleep = delay, now = Date.n
   async function sources() {
     const tree = await ar('/api/sources/tree');
     if (!Array.isArray(tree.sources)) throw new ConnectorError('AR Create returned an invalid source tree.');
-    return tree.sources.filter(source => source && safeId(source.id) && !source.missing && !source.sourceUnavailable);
+    return tree.sources.filter(source => source && safeId(source.id) && !source.missing && !source.sourceUnavailable && SHAREABLE_ROOT_IDS.includes(source.rootId));
   }
   async function readSource(sourceId, knownSources) {
     if (!safeId(sourceId)) throw new ConnectorError('Use a source ID returned by AR Create search.');

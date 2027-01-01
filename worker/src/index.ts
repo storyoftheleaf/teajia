@@ -62,6 +62,10 @@ import { servesAtRoutes } from './servesAt';
 import { setTeaSpaceShown, teaSpacesPageRoutes } from './teaSpacesPage';
 import { answerAsk, askForSpace, HOST_ASK_SQL, readOtherSpace, readOwnerAsks, spaceSaidYes, withdrawAsk } from './teaSpaceAsks';
 import { readProposalByLink } from './clientProposals';
+import { bringPhotos } from './sellers/photos';
+import { closeSellerMonths } from './sellers/sales';
+import { changeSellerPage, handOver, hearShopAlert, ownerChanges, ownerInvites, ownerSellers, sellerNotFound, sellerPage } from './sellers/routes';
+import { fillShelf, isSellerAccount, keepSellerFile, listSellers, pageIsOpen, publicSeller, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -105,7 +109,8 @@ import { attachPublicTeawareDetails, TEAWARE_TEXT_LIMIT } from './teawareDetails
 import { refreshShippingWhatsAppApproval } from './shippingWhatsAppApproval';
 import { readOrderUpdateEmail } from './orderUpdateEmail';
 import { changeOnGiveBack, emailHostAboutSeat, type HostSeatChange } from './hostSeatEmail';
-import { isPersonalOffer, profileIsPersonalOfferSql } from './personalOfferNetwork';
+import { profileIsPersonalOfferSql } from './personalOfferNetwork';
+import { buildProductMirrorInserts } from './productMirror';
 import { PERSONAL_OFFER_TAKEN, personalOfferTaken } from './personalOfferTaken';
 import { baliOrderUpdate, shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
 import { paypalLiveRoutes, paypalLiveEnabled, verifyPayPalLiveWebhook, paypalUSShipping, type PayPalLiveEnv } from './paypalLive';
@@ -1427,7 +1432,8 @@ function buildProductMirrorStmts(
     profileVals.push(body.status === 'Archived' ? 'archived' : body.status === 'Draft' ? 'draft' : 'published');
   }
   if (body.is_public !== undefined) {
-    profileCols.push('network_visible = ?');
+    // A seller's tea follows their own shelf (settleShelf), so an edit never puts it in front of anyone.
+    profileCols.push(`network_visible = CASE WHEN EXISTS (SELECT 1 FROM seller_teas WHERE product_id = substr(tea_profiles.id, 6)) THEN network_visible ELSE ? END`);
     profileVals.push(body.is_public ? 1 : 0);
   }
   if (profileCols.length > 0) {
@@ -1538,115 +1544,6 @@ async function mintProductSlug(
   }
   // Unreachable in practice; the id suffix is a last-resort guarantee.
   return claim(`${base}-${productId.slice(0, 6)}`);
-}
-
-// Build INSERT statements for the profile + listing pair when a new tea product
-// is created. Skips teaware. Mirrors the migration 048 backfill shape so old
-// and new rows look identical regardless of which path created them.
-function buildProductMirrorInserts(
-  env: Env, productId: string, accountId: string, body: Record<string, any>, forceDraftListing = false, requireProduct = false,
-): D1PreparedStatement[] {
-  // Teaware: no profile/listing row per the rollout plan.
-  if (body.type === 'Teaware') return [];
-
-  // Slug: same shape as migration backfill — tea_key (or name+year) + product id suffix.
-  const baseSlug = String(body.tea_key || (body.product_name + (body.year ? `-${body.year}` : '')) || productId)
-    .toLowerCase().replace(/['']/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-  const slug = `${baseSlug}-${productId.slice(0, 6)}`.replace(/-+/g, '-');
-
-  // network_visible: same gating as migration backfill.
-  const networkVisible = (body.is_public === undefined || !!body.is_public)
-    && !body.is_personal
-    && !body.is_sample
-    && !isPersonalOffer(body) ? 1 : 0;
-
-  // Status mapping: products legacy values → profile lifecycle.
-  const profileStatus = body.status === 'Archived' ? 'archived'
-    : body.status === 'Draft' ? 'draft'
-    : 'published';
-  const listingStatus = body.status === 'Archived' ? 'archived'
-    : forceDraftListing ? 'draft'
-    : 'active';
-
-  const productGuard = requireProduct ? 'WHERE EXISTS (SELECT 1 FROM products WHERE id = ?)' : '';
-  const profileInsert = env.DB.prepare(`
-    INSERT INTO tea_profiles (
-      id, slug, originated_by_account_id, curated_by_account_id,
-      name, chinese_name, type, form,
-      origin_country, origin_region, harvest_year,
-      description, lore, processing_notes, terroir, mood, experience,
-      tasting_notes, image_url, canonical_photos,
-      network_visible, status
-    ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-    ${productGuard}
-  `).bind(
-    `prof_${productId}`, slug, accountId, accountId,
-    body.product_name ?? null, body.chinese_name ?? null, body.type ?? null, body.form ?? null,
-    body.origin_country ?? null, body.origin_region ?? null, body.year ?? null,
-    body.description ?? null, body.lore ?? null, body.processing_notes ?? null,
-    body.terroir ?? null, body.mood ?? null, body.experience ?? null,
-    body.tasting_notes ?? '[]',
-    body.image_url ?? null,
-    body.additional_images ?? '[]',
-    networkVisible, profileStatus,
-    ...(requireProduct ? [productId] : []),
-  );
-
-  const listingInsert = env.DB.prepare(`
-    INSERT INTO product_listings (
-      id, account_id, profile_id,
-      stock_grams, low_stock_threshold, recheck_stock,
-      /* markup_multiplier is written as NULL when unstated: the row follows the
-         shop markup rather than carrying a copy of it that can drift. See
-         worker/src/markup.ts. */
-      fixed_retail_price_usd, markup_multiplier,
-      vendor, vendor_id, cost_amount, cost_currency, cost_currency_source,
-      shipping_rate_per_kg, quantity_purchased, source_compass_entry_id,
-      stock_verified_at,
-      is_personal, can_reorder, is_public, is_featured, is_curated, is_sample, in_transit,
-      show_wisdom, is_custom_wisdom,
-      status, sold_out_at,
-      tasting, tasting_source,
-      owner_user_id, shown_in_shop, inventory_purpose, stock_known_at,
-      legacy_product_id
-    ) SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
-    ${productGuard}
-  `).bind(
-    `list_${productId}`, accountId, `prof_${productId}`,
-    body.stock_grams ?? 0, body.low_stock_threshold ?? 100, body.recheck_stock ?? 0,
-    body.fixed_retail_price_usd ?? null, body.markup_multiplier ?? null,
-    body.vendor ?? null, body.vendor_id ?? null,
-    /* NULL, not 0 and not 'USD'. The mirror is fed by every create door
-       including the three intake ones, which land teas whose cost this shop
-       does not know. `?? 0` made the listing say the tea was free and
-       `?? 'USD'` made it say the nothing was paid in dollars, so the mirror
-       reimplemented both halves of the schema default it exists to copy. A row
-       that was never told a cost says so. */
-    body.cost_amount ?? null, body.cost_currency ?? null,
-    /* The provenance is COPIED from the product row, never re-derived from the
-       currency sitting next to it. The update mirror already carried this
-       column; leaving it off the create mirror meant even a stamped single
-       create produced a listing saying nobody had answered. Copying is also the
-       only correct rule: the compass promotion writes a currency it took from a
-       compass entry and deliberately does not stamp it, and a mirror that read
-       the currency would stamp the listing while the product stayed honest. */
-    body.cost_currency_source ?? null,
-    // NULL, not 0: nobody has entered a rate, so pricing applies the shop
-    // default. A stored 0 is Adrian saying this one ships free.
-    body.shipping_rate_per_kg ?? null, body.quantity_purchased ?? null, body.source_compass_entry_id ?? null,
-    body.stock_verified_at ?? null,
-    body.is_personal ?? 0, body.can_reorder ?? 0, body.is_public ?? 1, body.is_featured ?? 0,
-    body.is_curated ?? 0, body.is_sample ?? 0, body.in_transit ?? 0,
-    body.show_wisdom ?? 1, body.is_custom_wisdom ?? 0,
-    listingStatus, body.sold_out_at ?? null,
-    body.tasting ?? '{}', body.tasting_source ?? null,
-    body.owner_user_id ?? null, body.shown_in_shop ?? 1,
-    body.inventory_purpose ?? null, body.stock_known_at ?? null,
-    productId,
-    ...(requireProduct ? [productId] : []),
-  );
-
-  return [profileInsert, listingInsert];
 }
 
 async function requireAuth(request: Request, env: Env): Promise<Response | null> {
@@ -3221,7 +3118,13 @@ function productKeyFromPath(segment: string): string {
 // Used by the Pages crawler middleware to inject og:* meta + Product JSON-LD
 // on /shop/product/:id without pulling the whole catalog.
 const handleGetPublicProduct: Handler = async (_request, env, params) => {
-  const products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, productKeyFromPath(params.id));
+  const key = productKeyFromPath(params.id);
+  let products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, key);
+  // A tea someone else sells here opens at the same kind of address as the shop's own.
+  if (products.length === 0) {
+    const seller = await sellerOfTea(env.DB, key);
+    if (seller) products = await fetchPublicProductsForAccount(env, seller, key);
+  }
   if (products.length === 0) return json({ error: 'Product not found' }, 404);
   return cachedJson(products[0], 60);
 };
@@ -3234,7 +3137,8 @@ const handleProductSitemap: Handler = async (_request, env) => {
   const { results } = await env.DB.prepare(
     `SELECT COALESCE(p.slug, p.id) AS id, p.updated_at FROM products p
      JOIN accounts a ON a.id = p.account_id AND a.status = 'active' AND a.public_enabled = 1
-     WHERE p.is_public = 1 AND p.shown_in_shop = 1 AND p.status IN ('Active', 'Sold Out') AND p.account_id = ?
+     WHERE p.is_public = 1 AND p.shown_in_shop = 1 AND p.status IN ('Active', 'Sold Out')
+       AND (p.account_id = ? OR EXISTS (SELECT 1 FROM sellers s WHERE s.account_id = p.account_id))
      ORDER BY p.created_at DESC`
   ).bind(BALI_ACCOUNT_ID).all();
   const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -17269,6 +17173,9 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
     const store = await getPublicStoreIdentity(env, normalized.value.storeSlug);
     if (!store) return json({ error: 'Store not found' }, 404);
     const accountId = store.id;
+    if (await isSellerAccount(env.DB, accountId)) {
+      return restError(400, 'These teas are ordered from the seller’s own checkout.', 'seller_checkout_required');
+    }
     const personalSeller = store.personal_inventory_user_id;
     if (personalSeller && source !== 'website') {
       return restError(400, 'Use website checkout to order from this seller.', 'personal_store_checkout_required');
@@ -24692,6 +24599,8 @@ async function storePayabilityGap(env: Env, accountId: string): Promise<StorePay
     SELECT personal_inventory_user_id FROM accounts WHERE id = ? AND personal_inventory_user_id IS NOT NULL
   `).bind(accountId).first<{ personal_inventory_user_id: string }>();
   if (personal) return personalSellerPayabilityGap(env, accountId, personal.personal_inventory_user_id);
+  // Their own shop takes the payment, so nothing here has to.
+  if (await isSellerAccount(env.DB, accountId)) return null;
 
   const candidates = await env.DB.prepare(STORE_RECIPIENT_CANDIDATES)
     .bind(accountId, accountId, accountId, accountId)
@@ -26789,7 +26698,7 @@ const handleGetNetworkStores: Handler = async (_request, env) => {
     const { results } = await env.DB.prepare(
       `SELECT id, slug, name, tagline, logo_url, location_city, location_country
        FROM accounts a
-       WHERE a.public_enabled = 1 AND a.status = 'active'
+       WHERE a.public_enabled = 1 AND a.status = 'active' AND NOT EXISTS (SELECT 1 FROM sellers WHERE account_id = a.id)
          AND EXISTS (
            SELECT 1 FROM products p
             WHERE p.account_id = a.id AND p.status = 'Active' AND p.is_public = 1
@@ -26813,7 +26722,7 @@ const handleGetNetworkStores: Handler = async (_request, env) => {
         ORDER BY e.event_date ASC
         LIMIT 1
      )
-     WHERE a.public_enabled = 1 AND a.status = 'active'
+     WHERE a.public_enabled = 1 AND a.status = 'active' AND NOT EXISTS (SELECT 1 FROM sellers WHERE account_id = a.id)
        AND EXISTS (
          SELECT 1 FROM products p
           WHERE p.account_id = a.id AND p.status = 'Active' AND p.is_public = 1
@@ -26858,7 +26767,7 @@ const handleGetPublicAccount: Handler = async (_request, env, params) => {
       ORDER BY ca.is_host DESC, ca.display_order ASC, c.display_name ASC`
   ).bind(acc.id).all<Record<string, any>>();
   const people = (peopleRows.results ?? []).map(projectPublicPerson);
-  return cachedJson({ ...acc, can_be_paid: gap === null, people }, 300);
+  return cachedJson({ ...acc, can_be_paid: gap === null, people, seller: await publicSeller(env.DB, String(acc.id)) }, 300);
 };
 
 /** A person on somebody else's page: slug, name, one line in their words. Nothing private. */
@@ -26940,7 +26849,7 @@ async function fetchPublicProductsForAccount(
     rates.set(r.currency as string, r.rate_to_usd as number);
   }
   const freightDefaults = await accountFreightDefaults(env, accountId, rates);
-  return (result.results as any[]).map(p => {
+  const rows = (result.results as any[]).map(p => {
     if (typeof p.tasting_notes === 'string') {
       try { p.tasting_notes = JSON.parse(p.tasting_notes); } catch { p.tasting_notes = []; }
     }
@@ -26963,7 +26872,96 @@ async function fetchPublicProductsForAccount(
     maskCountPendingCommerce(safe, accountId, p);
     return safe;
   });
+  return withSellerPacks(env.DB, accountId, rows, rates);
 }
+
+
+// GET /api/products/:id/also-from: the same tea from someone else here, as each of them sells it.
+const handleGetAlsoFrom: Handler = async (_request, env, params) => {
+  const others = await sameTeaElsewhere(env.DB, params.id);
+  const teas = (await Promise.all(others.map(other => fetchPublicProductsForAccount(env, other.account_id, other.product_id)))).flat();
+  return cachedJson(teas, 60);
+};
+
+const limitSellerLink = (request: Request, env: Env) =>
+  enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${request.headers.get('CF-Connecting-IP') || 'unknown'}:seller-link`);
+
+// After the answer: a shop just given comes in whole. Otherwise some photographs come in, as they do at every look at the page; the five-minute tick brings the rest.
+async function bringSeller(env: Env, token: string, gaveShop: boolean): Promise<void> {
+  try {
+    const seller = await sellerByLink(env.DB, token);
+    if (!seller) return;
+    if (gaveShop) await fillShelf(env, seller.account_id, true);
+    else await bringPhotos(env, 15, seller.account_id);
+  } catch (error) { console.error('A seller’s teas or photographs did not come', error); }
+}
+const stillToCome = (seller: { shop_host: string | null; last_synced_at: string | null }) => Boolean(seller.shop_host && !seller.last_synced_at);
+const askAgain = (env: Env, accountId: string) => fillShelf(env, accountId).catch(error => console.error('A seller’s teas did not come', error));
+
+const handleGetSellerPage: Handler = async (request, env, params, ctx) => {
+  const seller = await sellerByLink(env.DB, params.token);
+  // Photographs come in while they look, too: the tick stands still on a day the shared allowance runs low.
+  if (seller) ctx?.waitUntil(stillToCome(seller) ? askAgain(env, seller.account_id) : bringPhotos(env, 15, seller.account_id).catch(error => console.error('A seller’s photographs did not come', error)));
+  return seller ? sellerPage(env, seller, new URL(request.url).origin) : sellerNotFound();
+};
+
+const handleChangeSellerPage: Handler = async (request, env, params, ctx) => {
+  const limited = await limitSellerLink(request, env);
+  if (limited) return limited;
+  const gaveShop = Boolean((await request.clone().json().catch(() => null) as { shop_address?: unknown } | null)?.shop_address);
+  const answer = await changeSellerPage(env, params.token, request);
+  if (answer.ok) ctx?.waitUntil(bringSeller(env, params.token, gaveShop));
+  return answer;
+};
+
+// A seller's photograph or voice note, given on their own link before they have an account here.
+const handleUploadSellerFile: Handler = async (request, env, params) => {
+  const limited = await limitSellerLink(request, env);
+  if (limited) return limited;
+  const seller = await sellerByLink(env.DB, params.token);
+  if (!seller) return sellerNotFound();
+  if (await pageIsOpen(env.DB, seller)) return restError(409, 'Your page is open now, so tell Teajia what to change.', 'page_open');
+  if (!(request.headers.get('Content-Type') || '').includes('multipart/form-data')) return json({ error: 'Expected multipart/form-data' }, 400);
+  const tooLarge = validateContentLength(request, MAX_AUDIO_BYTES);
+  if (tooLarge) return tooLarge;
+  const form = await request.formData();
+  const file = form.get('file') as File | null;
+  const slot = form.get('slot') === 'voice' ? 'voice' : 'portrait';
+  if (!file || typeof file === 'string') return json({ error: 'No file provided' }, 400);
+  const fileError = await validateUpload(file, slot === 'voice' ? 'audio' : 'image', slot === 'voice' ? MAX_AUDIO_BYTES : MAX_IMAGE_BYTES);
+  if (fileError) return fileError;
+  const key = `people/${seller.person_id}/${crypto.randomUUID()}-${slot}.${safeUploadExtension(file.type)}`;
+  await env.MEDIA_BUCKET.put(key, file.stream(), { httpMetadata: { contentType: file.type } });
+  await keepSellerFile(env.DB, seller, slot, `https://media.teajia.co/${key}`);
+  return sellerPage(env, (await sellerByLink(env.DB, params.token))!, new URL(request.url).origin);
+};
+
+const handleListSellers: Handler = async (request, env, _params, ctx) => {
+  const refused = await requirePlatformOwner(request, env);
+  if (refused) return refused;
+  const waiting = (await listSellers(env.DB)).find(stillToCome);
+  if (waiting) ctx?.waitUntil(askAgain(env, waiting.account_id));
+  return ownerSellers(env);
+};
+const handleInviteSeller: Handler = async (request, env, _params, ctx) => {
+  const refused = await requirePlatformOwner(request, env);
+  if (refused) return refused;
+  const answer = await ownerInvites(env, request, BALI_ACCOUNT_ID);
+  if (answer.ok) {
+    const { seller } = await answer.clone().json() as { seller: { link: string; shop: string | null } };
+    if (seller.shop) ctx?.waitUntil(bringSeller(env, seller.link.split('/').pop()!, true));
+  }
+  return answer;
+};
+const handleChangeSeller: Handler = async (request, env, params) => await requirePlatformOwner(request, env) ?? ownerChanges(env, params.slug, request);
+
+const handleSellerCheckout: Handler = async (request, env, params) => {
+  const limited = await enforceDurableLimit(env.PROVIDER_LIMITER, 'PROVIDER_LIMITER', `${request.headers.get('CF-Connecting-IP') || 'unknown'}:seller-checkout`);
+  if (limited) return limited;
+  return handOver(env, params.slug, request, (await optionalAuthenticatedUser(request, env))?.userId ?? null);
+};
+
+const handleSellerShopAlert: Handler = (request, env, params) => hearShopAlert(env, params.key, request);
 
 /** A poured tea's public listing, read through the shop's own catalogue rule. */
 function sessionTeaReader(env: Env): PublicProductReader {
@@ -30083,7 +30081,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
      LIMIT 12`
   ).bind(subjectMatch, nameNeedle, nameNeedle, nameNeedle, nameNeedle, scriptNeedle, scriptNeedle, scriptNeedle, slug);
   const hostAccountStmt = env.DB.prepare(
-    `SELECT a.id, a.slug, a.name, a.tagline, a.public_shop_path, a.location_city, a.location_country
+    `SELECT a.id, a.slug, a.name, a.tagline, a.public_shop_path, a.location_city, a.location_country,
+            EXISTS (SELECT 1 FROM sellers WHERE account_id = a.id) AS is_seller
        FROM contributor_accounts ca JOIN accounts a ON a.id = ca.account_id
       WHERE ca.contributor_id = ? AND ca.is_host = 1
         AND a.kind = 'master' AND a.public_enabled = 1 AND a.status = 'active'
@@ -30359,7 +30358,8 @@ const handleGetPublicContributor: Handler = async (request, env, params) => {
     is_published: effectivelyPublished ? 1 : 0,
     contributor_slug: row.id,
     ...(publicShelf ? { shelf_slug: publicShelf, orderable_shelf_slug: publicShelf } : {}),
-    ...(personalAccount ? { personal_store_slug: personalAccount.slug } : {}),
+    // What this person sells here themselves: their own shelf, or the shop they run elsewhere.
+    ...(personalAccount ? { personal_store_slug: personalAccount.slug } : hostAccount?.is_seller ? { personal_store_slug: hostAccount.slug } : {}),
     articles: words,
     pull_quotes: pullQuotes,
     featured_in: featuredIn,
@@ -33316,6 +33316,8 @@ const handleNetworkCatalog: Handler = async (request, env) => {
       WHERE p.network_visible = 1
         AND p.status = 'published'
         AND NOT ${profileIsPersonalOfferSql('p')}
+        -- A seller's teas stand in their own store and are never carried by another.
+        AND NOT EXISTS (SELECT 1 FROM sellers WHERE account_id = p.curated_by_account_id)
         AND p.curated_by_account_id != ?
         AND NOT EXISTS (
           SELECT 1 FROM product_listings pl
@@ -33520,7 +33522,7 @@ const handleCarryListing: Handler = async (request, env) => {
   if (!profile) return json({ error: 'Tea profile not found' }, 404);
 
   const personalOffer = await env.DB.prepare(`SELECT 1 AS yes FROM tea_profiles p WHERE p.id = ? AND ${profileIsPersonalOfferSql('p')}`).bind(profileId).first();
-  if (profile.status !== 'published' || profile.network_visible !== 1 || personalOffer) {
+  if (profile.status !== 'published' || profile.network_visible !== 1 || personalOffer || await isSellerAccount(env.DB, profile.curated_by_account_id)) {
     return json({ error: 'This tea is not currently available in the network catalog.' }, 400);
   }
 
@@ -36346,6 +36348,16 @@ const routes: [string, string, Handler][] = [
   ['GET',  '/api/public/c/:slug', handleGetPublicCollection],
   ['POST', '/api/public/c/:slug/view', handlePublicCollectionView],
   ['GET', '/api/public/proposals/:token', handleReadProposal],
+
+  ['POST', '/api/sellers/:slug/checkout', handleSellerCheckout],
+  ['GET', '/api/admin/sellers', handleListSellers],
+  ['POST', '/api/admin/sellers', handleInviteSeller],
+  ['PATCH', '/api/admin/sellers/:slug', handleChangeSeller],
+  ['GET', '/api/public/sellers/:token', handleGetSellerPage],
+  ['POST', '/api/public/sellers/:token', handleChangeSellerPage],
+  ['POST', '/api/public/sellers/:token/file', handleUploadSellerFile],
+  ['GET', '/api/products/:id/also-from', handleGetAlsoFrom],
+  ['POST', '/api/webhooks/shopify/:key', handleSellerShopAlert],
   ['POST', '/api/public/link-tea-opened', handlePublicLinkTeaOpened],
   ['GET', '/api/admin/sends', handleListSends],
   ['GET', '/api/admin/kept-lately', handleKeptLately],
@@ -37424,6 +37436,8 @@ async function reportStaleExchangeRates(env: Env, lastRefresh?: RateRefreshResul
 const requestHandler = {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    const seller = await sellerAddress(env.DB, url.hostname);
+    if (seller) return Response.redirect(seller, 302);
     const origin = request.headers.get('Origin') || '';
     // Localhost CORS is granted only to this narrowly scoped API, never the normal app API.
     const corsOrigin = url.pathname.startsWith('/api/dev/library-preview/') && origin === LIBRARY_PREVIEW_ORIGIN
@@ -37726,7 +37740,8 @@ const requestHandler = {
   },
 
   async scheduled(event: ScheduledEvent, env: Env, _ctx: ExecutionContext): Promise<void> {
-    // The five-minute tick writes Your Table's Needs you emails and phone alerts, and tells guests of a table that moved; nothing else.
+    // The five-minute tick writes Your Table's Needs you emails and phone alerts, tells guests of a table that moved,
+    // and brings in a new seller's photographs while any wait.
     if (event.cron === NEEDS_YOU_MAIL_CRON) {
       try {
         await sendNeedsYouMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com',
@@ -37736,6 +37751,9 @@ const requestHandler = {
       // A table whose day or hour changed: guests with no account hear by email on the same tick (tableMoved.ts).
       try { await sendTableMovedMail(env.DB, (to, subject, html) => sendEmail(env, to, subject, html), env.APP_URL || 'https://www.teajia.com'); }
       catch (error) { console.error('Table moved email tick failed', error); }
+      // Each photograph writes four rows, and this tick may write 128 in all.
+      try { await bringPhotos(env, 20); }
+      catch (error) { console.error('Bringing in sellers’ photographs failed', error); }
       return;
     }
     try { await retryKeptPhotoCleanup(env.DB, env.ATLAS_BUCKET); }
@@ -37790,6 +37808,12 @@ const requestHandler = {
     } catch (err) {
       console.error('Exchange rate staleness check failed', err);
     }
+
+    // After the rates, which a month's invoice is written with.
+    try { await syncEverySeller(env); }
+    catch (err) { console.error('Reading the sellers’ shops failed', err); }
+    try { await closeSellerMonths(env); }
+    catch (err) { console.error('Closing the sellers’ month failed', err); }
 
     /* Needs fixing is a to-do list, so a problem that has stopped happening
        leaves it on its own. It comes back by itself if it happens again. */

@@ -159,7 +159,9 @@ const DrawerMark: React.FC<{
   </button>
 );
 
-export const ShopBar: React.FC<{ head?: ShopBarHead | null; filters?: ShopBarFilters; ware?: ShopWareFilters }> = ({ head, filters, ware }) => {
+export const ShopBar: React.FC<{
+  head?: ShopBarHead | null; filters?: ShopBarFilters; ware?: ShopWareFilters;
+}> = ({ head, filters, ware }) => {
   const { code: currency, currencyCodes } = useShopPrice();
   const setCurrency = useAppStore(s => s.setCurrency);
   const saved = head?.activeTab === 'collection' ? head.saved : undefined;

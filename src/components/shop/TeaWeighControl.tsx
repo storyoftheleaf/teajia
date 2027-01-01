@@ -1,11 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { Check } from '@phosphor-icons/react/dist/csr/Check';
 import { Link } from 'react-router-dom';
-import type { InventoryItem } from '../../types';
+import type { InventoryItem, SellerPack } from '../../types';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { TEA_PRICING } from '../../lib/teaPricing';
 import { piecePortions } from '../../lib/oldPressedTea';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
+import { inOneSize } from '../../lib/sellerShop';
 import { TeaCup } from '../TeaCupIcon';
 
 export interface WeighOption {
@@ -15,7 +16,17 @@ export interface WeighOption {
   label?: string;
   /** The price as the caller words it (an invoice in Rupiah, a tea with no price yet). */
   price?: string;
+  /** The size of a seller's own shop this is, so the order holds that size and not one of the same weight. */
+  pack?: SellerPack;
 }
+
+/**
+ * The sizes a seller's own shop has on sale, each at that shop's price. A list
+ * has room for the weight; the tea's page says each size in the shop's own
+ * words. A piece of teaware counts as one.
+ */
+export const sellerOptions = (item: InventoryItem): WeighOption[] => (item.packs ?? []).filter(pack => pack.available)
+  .map(pack => ({ grams: pack.grams ?? 1, totalUsd: pack.usd, label: pack.grams ? `${Math.round(pack.grams)}g` : pack.label, pack }));
 
 /**
  * The amounts one tea can be bought in from the list, smallest first. They are
@@ -25,6 +36,7 @@ export interface WeighOption {
  * piece steps through its parts instead: an eighth, a quarter, a half, the whole.
  */
 export function weighOptions(item: InventoryItem): WeighOption[] {
+  if (item.packs) return sellerOptions(item);
   const portions = piecePortions(item, item.stock_g).flatMap(({ share, grams }) => {
     const quote = teaPurchaseQuote(item, grams);
     return quote ? [{ grams, totalUsd: quote.totalUsd, label: share }] : [];
@@ -53,7 +65,7 @@ export function startingIndex(options: WeighOption[], preferredGrams: number): n
 interface TeaWeighControlProps {
   item: InventoryItem;
   preferredGrams: number;
-  formatPrice: (usd: number) => string;
+  formatPrice: (usd: number, pack?: SellerPack) => string;
   onAddToCart?: (item: InventoryItem, grams: number, totalUsd: number) => void;
   /** Weigh itself is a button: it opens the full amount list, custom sizes included. */
   onChooseAmount?: (item: InventoryItem) => void;
@@ -128,7 +140,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const stepClass = `${stepTarget} items-center justify-center text-ui-14 leading-none transition-colors disabled:cursor-default disabled:opacity-40 focus-visible:outline focus-visible:outline-tea-gold`;
 
   // Outside the shop every price box reads the same way, in the visitor's chosen currency.
-  const priceText = current.price ?? (item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd) : formatPersonalTeaMoney(current.totalUsd, 'USD'));
+  const priceText = current.price ?? (current.pack || item.exactPackPriceUsd == null || href ? formatPrice(current.totalUsd, current.pack) : formatPersonalTeaMoney(current.totalUsd, 'USD'));
   // The fixed line on an invoice shows both its weight and its full currency amount.
   const invoiceAmount = current.price != null && options.length === 1 && !onAddToCart && !onChooseAmount && !href;
   const priceBox = 'tea-weigh-price flex h-9 items-baseline justify-center gap-2 whitespace-nowrap px-1 pt-[10px]';
@@ -137,11 +149,12 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
   const weightText = current.label ?? `${current.grams}g`;
   // The steps show between them the weight they change, so the box above
   // carries only the price (and, with a cart, the word that says it adds).
-  const stepsShown = !href && item.exactPackPriceUsd == null && (options.length > 1 || !!onChooseAmount || !!lastOfStock);
+  const oneSize = item.exactPackPriceUsd != null && !item.packs;
+  const stepsShown = !href && !oneSize && (options.length > 1 || !!onChooseAmount || !!lastOfStock);
   // With one amount neither step can move: they stand aside, the weight stays.
   const stepsIdle = atMin && atMax;
   // A picker that keeps the amount (onStep) says "Last" of a tea only; its pieces keep their count.
-  const lastOfIt = lastOfStock && stepsIdle && !href && (item.category === 'tea' || !onStep) && (item.stock_g ?? 0) <= current.grams;
+  const lastOfIt = lastOfStock && !item.packs && stepsIdle && !href && (item.category === 'tea' || !onStep) && (item.stock_g ?? 0) <= current.grams;
 
   return (
     // `tea-weigh-price` draws the box; `tea-weigh` and `tea-weigh-steps` are
@@ -164,7 +177,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
           event.stopPropagation();
           // Without a cart the price box opens the full list, as Weigh does.
           if (!onAddToCart) { onChooseAmount?.(item); return; }
-          onAddToCart(item, current.grams, current.totalUsd);
+          onAddToCart(current.pack ? inOneSize(item, current.pack) : item, current.grams, current.totalUsd);
           // A lit box already says it is on.
           if (picked !== undefined) return;
           setAdded(true);
@@ -181,7 +194,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
           <span className="text-ui-12 text-tea-gold-lt">{addWord}</span>
         ) : stepsShown ? (
           <>
-            {onAddToCart && (picked ? <Check size={14} weight="bold" aria-hidden="true" className="self-center" /> : <span>{priceText.length > 4 && current.price ? '+' : 'Add'}</span>)}
+            {onAddToCart && (picked ? <Check size={14} weight="bold" aria-hidden="true" className="self-center" /> : <span>{priceText.length > 4 && (current.price || current.pack) ? '+' : 'Add'}</span>)}
             <span data-testid="grid-price" className="num text-ui-12 font-medium tabular-nums text-tea-text">
               {priceText}
             </span>
@@ -199,7 +212,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
         )}
       </button>}
 
-      {(href || (item.exactPackPriceUsd == null && (options.length > 1 || onChooseAmount || lastOfStock))) && (
+      {(href || (!oneSize && (options.length > 1 || onChooseAmount || lastOfStock))) && (
         <div className={`tea-weigh-steps flex items-center justify-between${linkedSteps ? ' -mx-2 min-h-tap' : ''}`}>
           <button type="button" aria-label={spoken?.less ?? 'Weigh less'} disabled={atMin} onClick={step(-1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-text-dim enabled:hover:bg-tea-gold/8 enabled:hover:text-tea-text ${stepsIdle ? 'invisible' : ''}`}>
             &minus;
@@ -222,7 +235,7 @@ export function TeaWeighControl({ item, preferredGrams, formatPrice, onAddToCart
             onKeyDown={stopKeys}
             className={`group ${countClass}`}
           >
-            <span className={`num whitespace-nowrap text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? (item.category === 'tea' ? `Last ${weightText}` : 'Last one') : weightText}</span>
+            <span className={`num ${item.packs && item.category !== 'tea' ? 'block max-w-[4.5rem] truncate leading-normal' : 'whitespace-nowrap'} text-ui-12 tabular-nums text-tea-text-sec underline decoration-tea-border underline-offset-4 transition-colors group-enabled:group-hover:text-tea-gold-lt${lastOfIt ? ' tea-weigh-last' : ''}`}>{lastOfIt ? (item.category === 'tea' ? `Last ${weightText}` : 'Last one') : weightText}</span>
           </button>}
           <button type="button" aria-label={spoken?.more ?? 'Weigh more'} disabled={atMax} onClick={step(1)} onKeyDown={stopKeys} className={`${stepClass} text-tea-gold-lt enabled:hover:bg-tea-gold/8 enabled:hover:text-tea-text ${stepsIdle ? 'invisible' : ''}`}>
             +

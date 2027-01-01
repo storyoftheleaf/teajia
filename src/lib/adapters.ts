@@ -13,6 +13,24 @@ import { writtenProse } from '../../shared/writtenProse';
  * stores) resolved no plant on any product page while a store-scoped one did.
  * Two mappings for one payload is one mapping too many.
  */
+/** The seller as a store or a tea carries them. */
+export const readSeller = (seller: any): NonNullable<PublicProduct['seller']> => ({
+  slug: seller.slug, name: seller.name, personSlug: seller.person_slug ?? null,
+  shipsTo: Array.isArray(seller.ships_to) ? seller.ships_to : [], shipsFrom: seller.ships_from ?? null,
+});
+
+/** Who sells it and in what sizes, for a tea that is not the shop's own. */
+function soldBy(p: any): Pick<PublicProduct, 'seller' | 'foundBy' | 'packs'> {
+  if (!p.seller?.slug) return {};
+  return {
+    seller: readSeller(p.seller),
+    foundBy: p.found_by ?? undefined,
+    packs: (Array.isArray(p.packs) ? p.packs : []).map((pack: any) => ({
+      id: pack.id, label: pack.label, grams: pack.grams ?? null, amount: pack.price_amount, currency: pack.price_currency, usd: pack.price_usd, available: pack.available === true,
+    })),
+  };
+}
+
 export function normalizeProduct(p: any): PublicProduct {
   // A tea's year lives in the vintage box, never in its name (splitNameYear).
   // Teaware keeps its name as typed: it has no year box, and an antique's date
@@ -28,6 +46,7 @@ export function normalizeProduct(p: any): PublicProduct {
       ? (/^\d{4}$/.test(liftedYear) ? Number(liftedYear) : liftedYear)
       : p.year;
   return {
+    ...soldBy(p),
     id: p.id,
     // Undefined for rows created before the slug migration; links fall back
     // to the id, which the API still resolves.
@@ -97,6 +116,7 @@ export function publicProductToInventoryItem(p: PublicProduct): InventoryItem {
   // A piece is priced at the whole dollar the shop shows and the order charges.
   const price = retail == null ? undefined : String(isTea ? retail : warePieceUsd(retail));
   return {
+    ...(p.seller && { seller: p.seller, foundBy: p.foundBy, packs: p.packs }),
     id: p.id,
     ordersPaused: p.ordersPaused,
     slug: p.slug,

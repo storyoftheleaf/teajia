@@ -315,8 +315,8 @@ describe('the guard against the next door', () => {
        from a compass row and deliberately leaves the mark off) and a mirror that
        read the currency would stamp the listing while the product stayed
        honest. No door does both today; the rule is what keeps it that way. */
-    const rest = stripComments(readFileSync(here('../src/index.ts'), 'utf8'));
-    expect(rest).toMatch(/body\.cost_currency_source \?\? null/);
+    const mirror = stripComments(readFileSync(here('../src/productMirror.ts'), 'utf8'));
+    expect(mirror).toMatch(/body\.cost_currency_source \?\? null/);
     const mcp = stripComments(readFileSync(here('../src/mcp.ts'), 'utf8'));
     expect(mcp).toMatch(/buildCreateTeaMirrorInserts\(env, id, m, costCurrencySource(?:\s*,|\s*\))/);
   });
@@ -324,7 +324,7 @@ describe('the guard against the next door', () => {
   it('the stamp is decided in one place, so no door can reach a different answer', () => {
     const rule = stripComments(readFileSync(here('../src/costCurrency.ts'), 'utf8'));
     expect(rule).toMatch(/export function costCurrencySourceFor/);
-    for (const file of ['../src/index.ts', '../src/mcp.ts', '../src/mcpTools/costCurrency.ts']) {
+    for (const file of ['../src/index.ts', '../src/productMirror.ts', '../src/mcp.ts', '../src/mcpTools/costCurrency.ts']) {
       const source = stripComments(readFileSync(here(file), 'utf8'));
       /* The literal belongs to the rule module. A door typing 'stated' for
          itself is how one constant becomes several that drift. */

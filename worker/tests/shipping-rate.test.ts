@@ -113,6 +113,7 @@ describe('what freight adds to a gram', () => {
 describe('nothing else in the shop decides the rate', () => {
   const worker = read('../src/index.ts');
   const pricing = read('../src/productPricing.ts');
+  const mirror = read('../src/productMirror.ts');
 
   it('prices through the shared helper', () => {
     expect(pricing).toContain('shippingPerGramUsd({');
@@ -121,11 +122,11 @@ describe('nothing else in the shop decides the rate', () => {
   it('never reads a missing rate as free freight again', () => {
     // The original bug, in one expression: `|| 0` turned "nobody entered one"
     // into "this tea ships for nothing".
-    expect(worker + pricing).not.toMatch(/shipping_rate_per_kg\s*(\|\||\?\?)\s*0\b/);
+    expect(worker + pricing + mirror).not.toMatch(/shipping_rate_per_kg\s*(\|\||\?\?)\s*0\b/);
   });
 
   it('stores an unentered rate as NULL, so the two states stay distinct', () => {
-    expect(worker).toContain('body.shipping_rate_per_kg ?? null');
+    expect(mirror).toContain('body.shipping_rate_per_kg ?? null');
   });
 
   it('states the same number in every agent tool that writes it', () => {

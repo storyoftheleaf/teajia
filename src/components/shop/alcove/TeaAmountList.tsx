@@ -1,4 +1,5 @@
-import type { InventoryItem } from '../../../types';
+import type { InventoryItem, SellerPack } from '../../../types';
+import type { ShopPrice } from '../shopPrice';
 import { fmtShopPrice } from '../../../utils/formatNumber';
 import { piecePortions, pieceWeightWords } from '../../../lib/oldPressedTea';
 import { offeredSizes, quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
@@ -58,6 +59,31 @@ export interface TeaAmountCell {
   active: boolean;
   ariaLabel?: string;
   onSelect: () => void;
+}
+
+/* What each amount is FOR, in the words the design file uses. A price list
+   that says only "25 g" makes the reader do the arithmetic of their own
+   week; this says how long it lasts, which is the actual question. Keyed by
+   the standard sizes, so a tea with an unusual size simply shows no caption
+   rather than a wrong one. */
+const SIZE_CAPTION: Record<number, string> = {
+  10: 'a few sittings',
+  25: 'enough to know it',
+  50: 'a fortnight of it',
+  100: 'a month',
+  200: 'a season',
+};
+
+/** A size from a seller's own shop as a row of the same list, at that shop's price. */
+export function packCell(pack: SellerPack, price: ShopPrice, active: boolean, onSelect: () => void): TeaAmountCell {
+  const { grams, label, usd } = pack;
+  return {
+    key: pack.id, label, active, onSelect,
+    sub: price.plainTotal(usd, pack), subFull: price.total(usd, pack),
+    rate: grams ? price.rate(usd / grams) : undefined,
+    // A size they named at length ("100g Box Set (10 x 10g bags)") fills its line without a caption.
+    caption: !grams ? undefined : !label.includes(String(grams)) ? `${grams}g` : label.length > 14 ? undefined : SIZE_CAPTION[grams],
+  };
 }
 
 /** Shared amount labels and quotes, also read by the product page's closed bar. */
@@ -124,19 +150,6 @@ export function buildTeaAmountCells({
     .sort((a, b) => a.grams - b.grams);
   const stripGrams = sizeQuotes.map(q => q.grams);
   const customActive = grams != null && (customMode || !stripGrams.includes(grams));
-
-  /* What each amount is FOR, in the words the design file uses. A price list
-     that says only "25 g" makes the reader do the arithmetic of their own
-     week; this says how long it lasts, which is the actual question. Keyed by
-     the standard sizes, so a tea with an unusual size simply shows no caption
-     rather than a wrong one. */
-  const SIZE_CAPTION: Record<number, string> = {
-    10: 'a few sittings',
-    25: 'enough to know it',
-    50: 'a fortnight of it',
-    100: 'a month',
-    200: 'a season',
-  };
 
   return [
     ...sizeQuotes.map(q => {
@@ -310,7 +323,7 @@ export function AmountCellList({
         >
           <span className="min-w-0 flex-1 text-left">
             <span
-              className={`block whitespace-nowrap font-display tabular-nums ${
+              className={`block ${cell.label.length > 14 ? 'text-balance pb-2' : 'whitespace-nowrap'} font-display tabular-nums ${
                 isRail ? 'text-ui-14' : 'text-ui-15'
               } ${cell.active ? 'text-tea-text' : 'text-tea-text-sec'}`}
             >

@@ -5,6 +5,7 @@ import { Icons } from '../Icons';
 import { teaStyleWord } from '../../../shared/teaStyle';
 import { TeaSaveTile, type TeaPhotoLook } from './TeaSaveTile';
 import { shopLeafPhoto } from '../../lib/photoPlaces';
+import { mediaUrl } from '../../lib/mediaUrl';
 import { TEA_TYPE_HAN } from '../../lib/teaTypeHan';
 import { smallShopPhoto } from '../../lib/smallShopPhoto';
 import { getTeaLedgerTones } from '../../designTokens';
@@ -14,7 +15,8 @@ import { sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { piecePortions, pieceWeightWords } from '../../lib/oldPressedTea';
 import { TeaWeighControl, type WeighOption } from './TeaWeighControl';
 import { useTheme } from '../../context/ThemeContext';
-import type { InventoryItem } from '../../types';
+import type { InventoryItem, SellerPack } from '../../types';
+import { packNear } from '../../lib/sellerShop';
 
 const SHOP_RECOMMENDATIONS = new Set([
   '186380ba-6839-448f-baaf-2b84ef7e5556', // Mahei Gushu Red
@@ -36,7 +38,7 @@ interface TeaLedgerProps {
   specialFilter: string;
   tastingCounts: ReadonlyMap<string, number>;
   priceWeight: number;
-  formatPrice: (price: number) => string;
+  formatPrice: (price: number, pack?: SellerPack) => string;
   favoriteIds: ReadonlySet<string>;
   showShopRecommendations?: boolean;
   onToggleFavorite?: (itemId: string, event: MouseEvent) => void;
@@ -248,10 +250,10 @@ export function TeaLedger({
     const soldOut = item.category === 'tea' && stockG <= 0;
 
     const tastingCount = productId ? tastingCounts.get(productId) ?? 0 : 0;
-    /* Only leaves: a photo not known to be the dry leaf is not shown at all. */
-    const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) : null;
+    /* Only leaves: a photo not known to be the dry leaf is not shown at all. A seller's photos name nothing, so their first stands in. */
+    const leaf = photoLook ? shopLeafPhoto(item.image, item.additionalImages) ?? (item.seller ? item.image || null : null) : null;
     const inOrder = inOrderFor?.(item) ?? null;
-    const solePackInOrder = item.exactPackPriceUsd != null && !!inOrder;
+    const solePackInOrder = item.exactPackPriceUsd != null && !item.seller && !!inOrder;
 
     const trailing = ware ? ware.trailing(item, inOrder ? 'Add more' : undefined) : purchase ? (
       <TeaWeighControl item={item} preferredGrams={priceWeight} formatPrice={formatPrice}
@@ -264,7 +266,7 @@ export function TeaLedger({
       </span>
     );
     if (squares) {
-      const chooseAmount = item.exactPackPriceUsd == null ? onChooseAmount : undefined;
+      const chooseAmount = item.packs || item.exactPackPriceUsd == null ? onChooseAmount : undefined;
       return (
         <TeaSquare
           key={item.id}
@@ -278,7 +280,7 @@ export function TeaLedger({
           recommended={showShopRecommendations && !!purchase && SHOP_RECOMMENDATIONS.has(item.id)}
           priceWeight={priceWeight}
           formatPrice={formatPrice}
-          onAdd={solePackInOrder ? undefined : chooseAmount ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
+          onAdd={solePackInOrder ? undefined : chooseAmount ?? (item.packs && item.packs.length > 1 ? tea => onOpenProduct(tea) : undefined) ?? (onAddToCart ? (tea, quote) => onAddToCart(tea, quote.grams, quote.totalUsd) : undefined)}
           closed={purchase ? null : trailing}
           ware={ware && { label: ware.label(item), mark: ware.mark(item), quote: purchase && { grams: 1, totalUsd: purchase.totalUsd } }}
         />
@@ -392,8 +394,11 @@ export function TeaLedger({
   );
 }
 
+/** A seller often names a tea in words of their own ("Hall of Mosses") and says what it is beside it. */
+const styleOf = (item: TeaLedgerIdentity) => teaStyleWord(item) ?? (item.seller ? teaStyleWord({ ...item, name: item.variant }) : null);
+
 export type TeaLedgerIdentity = Pick<InventoryItem, 'name' | 'year' | 'type' | 'origin'>
-  & Partial<Pick<InventoryItem, 'description' | 'terroir' | 'processingNotes' | 'chineseName'>>;
+  & Partial<Pick<InventoryItem, 'variant' | 'seller' | 'description' | 'terroir' | 'processingNotes' | 'chineseName'>>;
 
 interface TeaLedgerRowProps {
   item: TeaLedgerIdentity;
@@ -433,7 +438,7 @@ interface TeaLedgerRowProps {
 /** The shop's tea row, shared verbatim with Library; actions belong to the caller. */
 export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tastingCount = 0, recommended, trailing, selected, expanded, openLabel, headingId, label, mark, bought, inOrder, kindless, tileAction, below, collectId, photoLook, photo }: TeaLedgerRowProps) {
   /* The shop list's square: with no year, the style the tea's name places it in (Yancha for a Rougui), else only its Keep. */
-  const styleWord = kindless && !item.year && mark == null ? teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type }) : null;
+  const styleWord = kindless && !item.year && mark == null ? styleOf(item) : null;
   /* No year and no style either: the tea's short Chinese name, so no square stands empty (Adrian, 2026-12-23). */
   const han = kindless && !item.year && mark == null && !styleWord ? shortHan(item.chineseName) : null;
   const { theme } = useTheme();
@@ -464,7 +469,7 @@ export function TeaLedgerRow({ item, showType, saved, onToggleSave, onOpen, tast
             {shown && (
               <span className="tea-ledger-leaf">
                 <img
-                  src={smallShopPhoto(shown)}
+                  src={smallShopPhoto(mediaUrl(shown))}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -585,7 +590,7 @@ interface TeaSquareProps {
   bought?: string | null;
   recommended?: boolean;
   priceWeight: number;
-  formatPrice: (price: number) => string;
+  formatPrice: (price: number, pack?: SellerPack) => string;
   /** Add: opens the tea page's amount list, where any amount is chosen. */
   onAdd?: (item: InventoryItem, quote: { grams: number; totalUsd: number }) => void;
   /** What stands in the price's place when the tea cannot be bought (sold out, paused). */
@@ -628,22 +633,23 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
   const tones = getTeaLedgerTones(item.type, theme);
   const origin = splitOrigin(item.origin || '');
   const placeParts = ware ? (ware.label ? [ware.label] : []) : [origin.near, origin.mid].filter(Boolean);
-  const styleWord = item.year ? null : teaStyleWord({ name: item.name, chineseName: item.chineseName, type: item.type });
+  const styleWord = item.year ? null : styleOf(item);
   const photo = item.image || null;
   const piece = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits) ?? wholePieceOf(item.form, item.pieceWeightG);
   // An old piece with no whole one left shows the largest part the shop has.
   const part = ware ? undefined : piecePortions(item, item.stock_g).at(-1);
   const quote = closed ? null : ware ? ware.quote : teaPurchaseQuote(item, part?.grams ?? piece?.grams ?? priceWeight);
   const fixedPack = item.exactPackPriceUsd != null;
+  const pack = packNear(item, priceWeight);
   const stock = Math.floor(item.stock_g ?? 0);
-  const amount = !quote ? '' : ware ? (stock <= 1 ? 'Last one' : 'a piece') : part ? `${part.label} · ${pieceWeightWords(item, part.grams, 'g')}` : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
+  const amount = !quote ? '' : pack ? pack.label : ware ? (stock <= 1 ? 'Last one' : 'a piece') : part ? `${part.label} · ${pieceWeightWords(item, part.grams, 'g')}` : piece && quote.grams === piece.grams ? `${piece.label} · ${piece.grams}g`
     : quote.grams >= stock && quote.grams < (piece?.grams ?? priceWeight) ? `Last ${quote.grams}g` : `${quote.grams}g`;
   const han = !photo && item.chineseName ? hanColumns(item.chineseName) : null;
   return (
     <div className="tea-square" data-tea-square>
       <div className="tea-square-photo">
         <button type="button" onClick={onOpen} aria-label={`View ${item.name}`} className="tea-square-open">
-          {photo ? <img src={smallShopPhoto(photo)} alt="" loading="lazy" decoding="async" draggable={false} />
+          {photo ? <img src={smallShopPhoto(mediaUrl(photo))} alt="" loading="lazy" decoding="async" draggable={false} />
             : han ? (
               <span className="tea-square-han" lang="zh" aria-hidden="true">
                 {han.map((column, index) => <span key={index}>{column.join('')}</span>)}
@@ -675,11 +681,11 @@ function TeaSquare({ item, saved, onToggleSave, collectId, onOpen, inOrder, boug
       <div className="tea-square-buy">
         {quote ? (
           <>
-            <span className="tea-square-price">{fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
+            <span className="tea-square-price">{pack ? formatPrice(pack.usd, pack) : fixedPack ? formatPersonalTeaMoney(quote.totalUsd, 'USD') : formatPrice(quote.totalUsd)}</span>
             <span className="tea-square-amount">{amount}</span>
             {onAdd && (
-              <button type="button" className="tea-square-add" aria-haspopup={fixedPack || ware ? undefined : 'dialog'}
-                aria-label={ware ? `Add ${item.name} to cart` : fixedPack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
+              <button type="button" className="tea-square-add" aria-haspopup={ware || (fixedPack && !pack) ? undefined : 'dialog'}
+                aria-label={ware ? `Add ${item.name} to cart` : fixedPack && !pack ? `Add ${quote.grams}g of ${item.name} to cart` : `Add ${item.name}: choose an amount`}
                 onClick={() => onAdd(item, quote)}>
                 {inOrder ? 'Add more' : 'Add'}
               </button>

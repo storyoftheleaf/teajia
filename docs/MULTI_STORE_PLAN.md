@@ -260,3 +260,14 @@ How it stays clean (and why it does NOT reopen the marketplace):
 - It is the natural **collector-to-public-seller** growth path: a private shelf flips public without needing a shop or a location membership.
 
 Rejected alternatives: making them a hidden Bali member (that is step 2, and Adrian explicitly wants "not listed on Bali"); a full marketplace where Teajia takes the order and pays them out (that is the deferred marketplace — real payments + splits, not built).
+
+## The seller with a shop of their own (added 2026-12-30)
+
+A sixth shape: a person who already sells from their own Shopify shop, and sells through Teajia as well. It takes the seller's own front door named under Deferred, without a payout for Teajia to run.
+
+- **One account, one store.** Each has an account of kind `seller`, a page at `/people/:slug` and a store at `/store/:slug`. Nothing of theirs is in `/shop`, and nothing of the house is in theirs.
+- **Their shop stays the record.** Name, sizes, prices, stock and where they ship are read from it (`worker/src/sellers/shopify.ts`). Teajia keeps its own wording of each tea beside the seller's, which is never changed.
+- **Their photographs lead.** They are copied here, never linked, and their store opens on squares; the list is one press away.
+- **One checkout per seller.** The cart holds one order per seller beside the house order, each paid at its own checkout (`SellerOrder.tsx`).
+- **The share is counted, not collected.** Paid orders and refunds reach Teajia signed by the seller's shop, without the buyer, and one draft invoice a month holds what is owed.
+- **Nothing opens by itself.** The link lets a seller set up; the owner opens them. Their address before teajia.com is kept in `seller_addresses`, never in this repository: each Worker deploy reads the open sellers' and names them all (`scripts/seller-domains.mjs`). It exists from the first deploy after they open, because an address gets a certificate and certificates are listed publicly.

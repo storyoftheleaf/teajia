@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CartItem as AdminCartItem, Currency, Product } from '../admin/types';
-import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, InventoryItem, PlatformRole } from '../types';
+import { Account, AccountMembership, CartItem as PublicCartItem, CustomerTasting, InventoryItem, PlatformRole, SellerCartLine } from '../types';
 import { cartPricingOf, catalogueCanPrice } from './cartPricing';
 import type { TeaDiscoveryProfile } from '../components/TeaDiscovery/types';
 import { canAddToStoreCart } from './publicCartDomain';
@@ -129,6 +129,21 @@ interface AppState {
 
   // Public Cart (for customer checkout)
   publicCart: PublicCartItem[];
+  /** Sizes chosen from people who sell here themselves. One order per seller, each at their own checkout. */
+  sellerCart: SellerCartLine[];
+  /** Where this person has things sent, chosen once. */
+  shipCountry: string | null;
+  /** Which order the cart opens on: a seller's slug, or null for the shop's own. Not kept. */
+  cartSeller: string | null;
+  /** Sellers whose checkout they went on to with this order, so the cart can ask how it went. */
+  sentToSeller: string[];
+  addSellerLine: (line: SellerCartLine) => void;
+  /** Zero takes it out. */
+  setSellerLineQuantity: (packId: string, quantity: number) => void;
+  clearSellerOrder: (sellerSlug: string) => void;
+  setShipCountry: (country: string) => void;
+  setCartSeller: (sellerSlug: string | null) => void;
+  markSentToSeller: (sellerSlug: string) => void;
   isPublicCartOpen: boolean;
   addToPublicCart: (item: PublicCartItem) => void;
   /** How many packs on one line. Keyed by line, not by tea: see cartLineKey. */
@@ -330,6 +345,9 @@ const scopedStateReset = () => ({
   cartVendorName: '',
   cartSourceEventId: null,
   publicCart: [],
+  sellerCart: [],
+  sentToSeller: [],
+  cartSeller: null,
   isPublicCartOpen: false,
   favoriteTeas: [],
   tastingJournal: [],
@@ -346,6 +364,9 @@ const scopedStateReset = () => ({
   upcomingEventsCount: 0,
   cartLastAddedAt: null,
 });
+
+/** Everything in the cart, the shop's own and every seller's. */
+export const itemsInCart = (state: Pick<AppState, 'publicCart' | 'sellerCart'>) => state.publicCart.length + state.sellerCart.length;
 
 /** The localStorage key the store persists under. */
 const APP_STORAGE_KEY = 'teajia-storage';
@@ -434,10 +455,12 @@ const createdAppStore = create<AppState>()(
                   ? withPacking({ ...c, pricePerGram: item.pricePerGram, exactPackPriceUsd: item.exactPackPriceUsd, unitGrams: item.unitGrams ?? c.unitGrams }, size, packCountOf(c) + packCountOf(item))
                   : c
               ),
+              cartSeller: null,
               cartLastAddedAt: Date.now(),
             };
           }
           return {
+            cartSeller: null,
             publicCart: [...state.publicCart, withPacking(item, size, packCountOf(item))],
             cartLastAddedAt: Date.now(),
           };
@@ -485,6 +508,34 @@ const createdAppStore = create<AppState>()(
         })),
 
       clearPublicCart: () => set({ publicCart: [] }),
+
+      sellerCart: [],
+      shipCountry: null,
+      cartSeller: null,
+      sentToSeller: [],
+      addSellerLine: (line) => set((state) => {
+        const had = state.sellerCart.find((other) => other.packId === line.packId);
+        return {
+          cartSeller: line.seller.slug,
+          // Something new is a new order, whatever they did with the last one.
+          sentToSeller: state.sentToSeller.filter((slug) => slug !== line.seller.slug),
+          sellerCart: had
+            ? state.sellerCart.map((other) => other === had ? { ...line, quantity: Math.min(99, had.quantity + line.quantity) } : other)
+            : [...state.sellerCart, line],
+        };
+      }),
+      setSellerLineQuantity: (packId, quantity) => set((state) => ({
+        sellerCart: quantity < 1
+          ? state.sellerCart.filter((line) => line.packId !== packId)
+          : state.sellerCart.map((line) => line.packId === packId ? { ...line, quantity: Math.min(99, quantity) } : line),
+      })),
+      clearSellerOrder: (slug) => set((state) => ({
+        sellerCart: state.sellerCart.filter((line) => line.seller.slug !== slug),
+        sentToSeller: state.sentToSeller.filter((other) => other !== slug),
+      })),
+      setShipCountry: (shipCountry) => set({ shipCountry }),
+      setCartSeller: (cartSeller) => set({ cartSeller }),
+      markSentToSeller: (slug) => set((state) => ({ sentToSeller: [...state.sentToSeller.filter((other) => other !== slug), slug] })),
       repricePublicCart: (catalogue) => {
         const moved = new Set<string>();
         set((state) => {
@@ -764,7 +815,7 @@ const createdAppStore = create<AppState>()(
             // saved and the order they were building come with them (Adrian,
             // 2026-11-27: "so they don't lose where they were").
             : state.activeUserId === null
-              ? { ...scopedStateReset(), activeUserId, favoriteTeas: state.favoriteTeas, publicCart: state.publicCart }
+              ? { ...scopedStateReset(), activeUserId, favoriteTeas: state.favoriteTeas, publicCart: state.publicCart, sellerCart: state.sellerCart, sentToSeller: state.sentToSeller }
               : { ...scopedStateReset(), activeUserId }
         )),
       setActiveAccountId: (activeAccountId) =>
@@ -819,6 +870,9 @@ const createdAppStore = create<AppState>()(
         cartDirection: state.cartDirection,
         cartVendorName: state.cartVendorName,
         publicCart: state.publicCart,
+        sellerCart: state.sellerCart,
+        sentToSeller: state.sentToSeller,
+        shipCountry: state.shipCountry,
         currency: state.currency,
         hasCurrencyPreference: state.hasCurrencyPreference,
         aiPromptTemplate: state.aiPromptTemplate,

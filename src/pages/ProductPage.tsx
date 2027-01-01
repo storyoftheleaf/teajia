@@ -8,7 +8,7 @@ import { useInventory } from '../context/InventoryContext';
 import { useAuth } from '../hooks/useAuth';
 import { ProductDetailContent } from '../components/shop/AlcoveCard';
 import { reviewedLotProse } from '../wisdom/reference/namedTeaLots';
-import { normalizeTeaType } from '../wisdom';
+import { normalizeTeaType } from '../wisdom/vocabulary';
 import { cultivarPath, resolveLineage } from '../components/wisdom/TeaLineage';
 import type { TeaReferenceProduct } from '../components/wisdom/TeaReference';
 import type { TastingItem } from '../components/tasting/TastingSession';
@@ -18,7 +18,7 @@ import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
 import { useAppStore } from '../lib/store';
 import { tastingReturnPath } from '../lib/authNavigation';
-import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam } from '../lib/publicProductNavigation';
+import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam, shelfOf } from '../lib/publicProductNavigation';
 import { fetchStore, fetchStoreProduct } from '../lib/storefrontApi';
 import { resolveContactChannels } from '../lib/contact';
 import { teawareUnitPrice } from '../lib/teawareOrder';
@@ -184,7 +184,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const productStore = useQuery({
     queryKey: ['storefront', 'store', activeStore],
     queryFn: () => fetchStore(activeStore),
-    enabled: !!item && !item.ordersPaused && (item.stock_g <= 0 || item.exactPackPriceUsd != null),
+    enabled: !!item && !item.seller && !item.ordersPaused && (item.stock_g <= 0 || item.exactPackPriceUsd != null),
     retry: false,
   });
 
@@ -268,11 +268,9 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   // Tasting-term cross-reference: send the reader into the filtered shop.
   const handleTermClick = useCallback((termId: string, categoryId: string) => {
     const param = categoryId === 'feeling' ? 'feel' : 'flavor';
-    const next = new URLSearchParams();
-    if (storeSlug) next.set('store', storeSlug);
-    next.set(param, termId);
-    navigate(`/shop?${next.toString()}`);
-  }, [navigate, storeSlug]);
+    const shelf = shelfOf({ seller: item?.seller }, storeSlug);
+    navigate(`${shelf}${shelf.includes('?') ? '&' : '?'}${new URLSearchParams({ [param]: termId })}`);
+  }, [navigate, storeSlug, item?.seller]);
 
   // The tasting overlay now also carries the tea's details form, which needs
   // the whole record. Use the real one when the admin catalogue has loaded and
@@ -368,7 +366,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const privateBuyerTea = (sellerScopedLink && !linkListing) || item === privatePurchase;
   const productUrl = `${siteOrigin}${productHref}`;
   const storeProfile = productStore.data?.slug === activeStore ? productStore.data : undefined;
-  const sellerStore = item.exactPackPriceUsd != null ? storeProfile : undefined;
+  const sellerStore = item.seller ?? (item.exactPackPriceUsd != null ? storeProfile : undefined);
   const contact = isSoldOut && storeProfile ? resolveContactChannels({
     whatsappNumber: storeProfile.whatsapp_number,
     email: storeProfile.contact_email,
@@ -416,7 +414,16 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
   const offerCurrency = PUBLISHED_CURRENCY;
   const offerPrice = (usd: number) => usd.toFixed(2);
   const availability = isSoldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock';
-  const quantityOffers = quotedOffers.map(({ quantity, totalUsd }) => ({
+  const quantityOffers = item.seller ? (item.packs ?? []).map(pack => ({
+    '@type': 'Offer',
+    '@id': `${productUrl}#offer-${pack.id.split('/').pop()}`,
+    name: pack.label,
+    price: offerPrice(pack.amount),
+    priceCurrency: pack.currency,
+    availability: `https://schema.org/${pack.available ? 'InStock' : 'OutOfStock'}`,
+    seller: { '@type': 'Organization', name: item.seller!.name },
+    url: productUrl,
+  })) : quotedOffers.map(({ quantity, totalUsd }) => ({
     '@type': 'Offer',
     '@id': `${productUrl}#offer-${quantity}${isWare ? '-piece' : 'g'}`,
     price: offerPrice(totalUsd),
@@ -443,7 +450,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         name: item.name,
         description,
         image: item.image || undefined,
-        brand: { '@type': 'Brand', name: 'Teajia' },
+        ...(!item.seller && { brand: { '@type': 'Brand', name: 'Teajia' } }),
         category: item.category === 'ware' ? 'Teaware' : `${item.type} Tea`,
         ...(item.origin && { countryOfOrigin: { '@type': 'Country', name: item.origin } }),
         ...((lineageCultivar || lineageRegion) && {
@@ -474,7 +481,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         // made of this plant. It is the one property on Product whose range
         // accepts the plant's address without bending the vocabulary.
         ...(cultivarUrl && { material: cultivarUrl }),
-        offers: quantityOffers.length > 1
+        offers: item.seller ? quantityOffers : quantityOffers.length > 1
           ? {
               '@type': 'AggregateOffer',
               priceCurrency: offerCurrency,
@@ -513,11 +520,13 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
         '@type': 'BreadcrumbList',
         '@id': `${productUrl}#breadcrumb`,
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Shop', item: `${siteOrigin}${shopHref}` },
-          ...(crumbType && typeHref
+          item.seller
+            ? { '@type': 'ListItem', position: 1, name: item.seller.name, item: `${siteOrigin}/store/${encodeURIComponent(item.seller.slug)}` }
+            : { '@type': 'ListItem', position: 1, name: 'Shop', item: `${siteOrigin}${shopHref}` },
+          ...(!item.seller && crumbType && typeHref
             ? [{ '@type': 'ListItem', position: 2, name: crumbType, item: `${siteOrigin}${typeHref}` }]
             : []),
-          { '@type': 'ListItem', position: crumbType ? 3 : 2, name: item.name, item: productUrl },
+          { '@type': 'ListItem', position: crumbType && !item.seller ? 3 : 2, name: item.name, item: productUrl },
         ],
       },
     ],
@@ -546,7 +555,7 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
 
       <ProductDetailPageContext.Provider value={{
         shopHref: sellerStore ? `/store/${encodeURIComponent(sellerStore.slug)}` : shopHref,
-        shopName: sellerStore?.name, crumbType: sellerStore ? null : crumbType, selectedBy, onCartClick, cartItemCount,
+        shopName: sellerStore?.name, crumbType: sellerStore && !item.seller ? null : crumbType, selectedBy, onCartClick, cartItemCount,
         onBack: link?.onBack ?? (backText ? () => navigate(-1) : undefined),
         backText,
         underNav: yoursLine

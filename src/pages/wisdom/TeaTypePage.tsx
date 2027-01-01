@@ -34,11 +34,28 @@ const TeaTypePage: React.FC = () => {
   const type = catalogue?.types.find(entry => entry.id === id);
   const { line, story, brief, rest } = useOpening(type?.id, type?.facts ?? NO_FACTS);
   const pilotData = useWisdomPilotData();
-  // A link from a tea's entry names a section; land on it once the page has loaded.
+  // A link from a tea's entry names a section, and "N teas in the shop" names #teas; land on it once
+  // the page has loaded. A frame later, after the app's own scroll to the top of a new page.
   const location = useLocation();
   useEffect(() => {
     const target = decodeURIComponent(location.hash.replace(/^#/, ''));
-    if (target && type) document.getElementById(target)?.scrollIntoView({ block: 'start' });
+    if (!target || !type) return;
+    // The story above fills in after the page mounts and pushes the section down, so one scroll
+    // lands short: hold the section in place for a moment, and let go as soon as the reader moves.
+    const deadline = Date.now() + 1500;
+    let frame = 0;
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.removeEventListener(name, stop);
+    };
+    for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) window.addEventListener(name, stop, { passive: true });
+    const hold = () => {
+      document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      if (Date.now() > deadline) stop();
+      else frame = requestAnimationFrame(hold);
+    };
+    frame = requestAnimationFrame(hold);
+    return stop;
   }, [location.hash, type]);
   const isType = (page: { id: string; kind: string }) => page.id === id && page.kind === 'tea_type';
   const writtenTypePage = publicWisdomData().pages.some(isType)

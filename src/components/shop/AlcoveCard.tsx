@@ -37,7 +37,10 @@ import { FavouriteButton } from './FavouriteButton';
 import { Heart, Share } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
-import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { buildPublicProductHref, shelfOf } from '../../lib/publicProductNavigation';
+import { inOneSize } from '../../lib/sellerShop';
+import { AlsoFrom, SellerPanel } from './SellerPanel';
+import { useSellerSizes } from './useSellerSizes';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
 import { formatPersonalTeaMoney } from '../../lib/personalTeaMoney';
@@ -297,7 +300,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const alcoveBg = 'var(--tea-bg)';
   const identity = {
     ...productIdentity(item), isAdmin,
-    footNote: layout === 'page' && wholePieceGrams
+    footNote: layout === 'page' && wholePieceGrams && !item.seller
       ? `One whole ${(wholePiece?.label ?? '').toLowerCase()} · ${pieceWeightWords(item, wholePieceGrams, 'g')}`
       : undefined,
     onNavigateSource: () => navigate(`/admin/people?tab=sources&search=${encodeURIComponent(item.supplier ?? '')}`),
@@ -352,12 +355,14 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
     onAddToCart(item, to.grams, to.totalUsd);
   };
 
+  const { chosen: sellerPack, sizes: sellerSizes } = useSellerSizes(item);
   const handleAdd = () => {
     if (isSoldOut) return;
     setAdded(true);
     setTimeout(() => setAdded(false), 1800);
     if (onAddToCart) {
-      onAddToCart(item, grams, numericTotal);
+      if (sellerPack) onAddToCart(inOneSize(item, sellerPack), sellerPack.grams ?? 1, sellerPack.usd);
+      else onAddToCart(item, grams, numericTotal);
     }
   };
 
@@ -410,8 +415,9 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
          picker beside its heading. */
       formatPlainTotal={formatPrice ? undefined : shopPrice.plainTotal}
       onChooseAmount={variant === 'docked' ? handleChooseAmount : undefined}
-      onAdd={variant === 'docked' ? handleAddAmount : undefined}
-      onSwapAmount={variant === 'docked' ? handleSwapAmount : undefined}
+      onAdd={variant === 'docked' ? (sellerPack ? handleAdd : handleAddAmount) : undefined}
+      onSwapAmount={variant === 'docked' && !sellerPack ? handleSwapAmount : undefined}
+      sellerSizes={sellerSizes}
       onOpenOrder={variant === 'docked' ? onOpenOrder : undefined}
       variant={variant}
     />
@@ -606,7 +612,8 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
    * a tea with no recorded taste simply shows fewer threads.
    */
   const shopStoreSlug = new URLSearchParams(search).get('store')?.trim() || useAppStore.getState().shopStoreSlug;
-  const threadBase = shopStoreSlug ? `/shop?store=${encodeURIComponent(shopStoreSlug)}&` : '/shop?';
+  const shelf = shelfOf(item, shopStoreSlug);
+  const threadBase = `${shelf}${shelf.includes('?') ? '&' : '?'}`;
   const threadOriginName = (item.origin ?? '').split(',')[0]?.trim();
   const firstFlavor = item.tastingSource === 'owner' ? item.tasting?.flavor?.[0] : undefined;
   const threads = [
@@ -655,6 +662,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
           : linkFooter !== undefined ? linkFooter ?? undefined
           : wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('docked')}
         ledger={privatePreview || linkFooter !== undefined || wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('ledger')}
+        seller={linkFooter === undefined && item.seller && <SellerPanel item={item} />}
         privatePreview={Boolean(privatePreview)}
         teaOrder
         tasting={characterBand}
@@ -668,6 +676,7 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
           {composed && !privatePreview && (
             <Suspense fallback={null}><WebCorner at={`t:${item.id}`} className="alcove-body-section mt-7" /></Suspense>
           )}
+          {!privatePreview && linkFooter === undefined && publicHref !== null && item.seller && <AlsoFrom item={item} />}
           {tableSection}{threadSection}
         </>}
         styleReference={<AlcoveWisdomStyleReferences listing={wisdomPassages} />}

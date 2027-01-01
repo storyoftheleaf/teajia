@@ -300,6 +300,10 @@
   --region-map-row-open: 170px;
   --region-map-native: 0.85em;                    /* the characters beside a big name */
   --region-map-side: clamp(16px, 3vw, 40px);
+  --plant-family-aside: 20rem;                    /* the chosen plant beside its family */
+  --plant-family-row: 30px;                       /* a name in an opened family, and one with many children */
+  --plant-family-row-great: 38px;
+  --plant-family-step: 18px;                      /* how far a child is set in under its parent */
   --wisdom-hairline: 1px;
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
   --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.3), 0 2px 8px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(184, 146, 78, 0.05);
@@ -618,6 +622,11 @@
   --tea-error: #c46a5a;
   --tea-error-rgb: 196 106 90;
 
+  /* The homes of the tea plants, on the family tree. Each is also named in words. */
+  --plant-home-phoenix: #d0904e; --plant-home-wuyi: #b0604f; --plant-home-anxi: #7ea56c;
+  --plant-home-whites: #cfc7b5; --plant-home-yunnan: #9a7aa8; --plant-home-india: #bd7f8c;
+  --plant-home-gardens: #b3a85a; --plant-home-taiwan: #5fa7a0; --plant-home-japan: #7389bd;
+
   /* Fonts live in section 1. */
 
 }
@@ -665,6 +674,9 @@
   --tea-leaf: #4a5e4a;
   --tea-error: #732a23;
   --tea-error-rgb: 115 42 35;
+  --plant-home-phoenix: #9a5a1c; --plant-home-wuyi: #94402f; --plant-home-anxi: #4c7139;
+  --plant-home-whites: #7d745f; --plant-home-yunnan: #714f80; --plant-home-india: #93505e;
+  --plant-home-gardens: #77691b; --plant-home-taiwan: #2b716a; --plant-home-japan: #46609b;
 }
 
 /* Force dark tokens on any nested .dark wrapper (e.g. Journal, always dark) */
@@ -695,6 +707,9 @@
   --tea-gold-rgb: 165 142 99;
   --tea-gold-lt: #baa581;
   --tea-gold-lt-rgb: 186 165 129;
+  --plant-home-phoenix: #d0904e; --plant-home-wuyi: #b0604f; --plant-home-anxi: #7ea56c;
+  --plant-home-whites: #cfc7b5; --plant-home-yunnan: #9a7aa8; --plant-home-india: #bd7f8c;
+  --plant-home-gardens: #b3a85a; --plant-home-taiwan: #5fa7a0; --plant-home-japan: #7389bd;
   --tea-readgold: #a58e63;
   --tea-readgold-rgb: 165 142 99;
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);

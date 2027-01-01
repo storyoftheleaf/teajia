@@ -14,6 +14,7 @@
  * imports no data so `App.tsx` can render it in the first frame. This module
  * re-exports the lot, so a page still imports from one place.
  */
+import { ThumbImage } from '../../components/shared/ThumbImage';
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { filterPublicWisdomEntries, type PublicWisdomNodeState } from './publicIndexVisibility';
@@ -684,7 +685,9 @@ export const HoldingRow: React.FC<{
   chineseName?: string;
   cells?: RowCell[];
   note?: string;
-}> = ({ to, name, chineseName, cells = [], note }) => {
+  /** Teas of this record on sale now: quiet words, and one tea's small photo, at the row's right. */
+  shop?: { text: string; photo?: string | null; to: string };
+}> = ({ to, name, chineseName, cells = [], note, shop }) => {
   // A fact that only repeats the name (Guangdong, in Guangdong) says nothing, nor does 7572 beside 7572.
   const runIn = cells.filter(cell => hasContent(cell) && cell !== name);
   return (
@@ -710,7 +713,7 @@ export const HoldingRow: React.FC<{
           </span>
           {note && <span className={`${FACT} ${MEASURE} block mt-1.5`}>{note}</span>}
         </span>
-        {runIn.length > 0 && (
+        {!shop && runIn.length > 0 && (
           /* `lg:row-start-1` lifts the facts onto the name's own baseline once
              there is a second track to put them in. */
           <span
@@ -741,6 +744,18 @@ export const HoldingRow: React.FC<{
               </React.Fragment>
             ))}
           </span>
+        )}
+        {shop && (
+          /* Its own link, above the stretched name link: the name opens the story, these words open the teas. */
+          <Link
+            to={shop.to}
+            data-row-shop
+            className={`${CELL_CLASS} relative tap-target font-serif italic text-tea-gold-lt figures-tab mt-0.5 min-w-0 transition-colors hover:text-tea-gold lg:col-start-2 lg:row-start-1 lg:mt-0 lg:justify-self-end`}
+          >
+            {shop.photo && <ThumbImage src={shop.photo} size={24} className="h-6 w-6 flex-none mr-2 object-cover" />}
+            {shop.text}
+            <span aria-hidden className="pl-1.5">›</span>
+          </Link>
         )}
       </div>
     </li>

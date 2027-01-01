@@ -10,6 +10,7 @@ type PublicProductLinkSource = {
   account_slug?: unknown;
   source_account_slug?: unknown;
   store_slug?: unknown;
+  seller?: unknown;
 };
 
 function cleanSlug(value: unknown): string | null {
@@ -22,6 +23,9 @@ export function resolveInventoryStoreSlug(searchParams: URLSearchParams, persist
 }
 
 function storeSlugFor(source: PublicProductLinkSource, fallbackStoreSlug?: string | null): string | null {
+  // A seller's tea has one address of its own. Naming their store in it would
+  // leave the main shop showing that store to whoever followed the link.
+  if (source.seller) return null;
   return cleanSlug(source.account_slug)
     ?? cleanSlug(source.source_account_slug)
     ?? cleanSlug(source.store_slug)
@@ -54,6 +58,10 @@ export function buildPublicProductHref(source: PublicProductLinkSource, fallback
   if (!segment) return '/shop';
   return addStoreToProductPath(`/shop/product/${encodeURIComponent(segment)}`, storeSlug);
 }
+
+/** The shelf a tea's own page leads back to: its seller's store, or the shop. */
+export const shelfOf = (item: { seller?: { slug: string } }, storeSlug?: string | null): string =>
+  item.seller ? `/store/${encodeURIComponent(item.seller.slug)}` : storeSlug ? `/shop?store=${encodeURIComponent(storeSlug)}` : '/shop';
 
 /** Keep the originating shop when a public catalog opens a product. */
 export function inventoryProductHref(item: PublicProductLinkSource, search: string, persistedSlug: string | null): string {

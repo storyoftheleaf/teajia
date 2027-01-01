@@ -10,7 +10,9 @@ import { PageHeaderTabs } from './shared/PageHeaderTabs';
 import { useShopPrice } from './shop/shopPrice';
 import { ShopBar, ShopBarHeadContext, type ShopBarFilters } from './shop/ShopBar';
 import { InventoryItem } from '../types';
-import { TEA_TYPES as WISDOM_TEA_TYPES, findRegion, normalizeTeaType } from '../wisdom';
+// Named files, not '../wisdom': that one brings every tea variety into the shop's first download.
+import { TEA_TYPES as WISDOM_TEA_TYPES, normalizeTeaType } from '../wisdom/vocabulary';
+import { findRegion } from '../wisdom/regions';
 import { SALE_ITEM_IDS } from '../data/curatedCollections';
 import { useAppStore } from '../lib/store';
 import { useProductModalRoute, PRODUCT_PATH_RE } from '../hooks/useProductModalRoute';
@@ -18,11 +20,10 @@ import { CompareView } from './shop/CompareView';
 import { useTastingCounts } from '../hooks/useTastingCount';
 import type { Product } from '../admin/types';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
-import { TeaFinder } from './shop/TeaFinder';
 import { TeaLedger } from './shop/TeaLedger';
+import { useSellerInOrder } from '../lib/sellerCart';
 import { TeaShopViewRegion, TeaShopViewTabs } from './shop/TeaShopViewTabs';
 import { BODY, LINK } from './shared/typeRoles';
-import { SendAsCollection } from './shop/SendAsCollection';
 import { boughtAmount, boughtTeaHref, boughtTeaItem, useMyBoughtTeas } from '../lib/myBoughtTeas';
 import {
   applyFinderIntent,
@@ -35,6 +36,7 @@ import {
 
 /** Every amount of one tea, opened by a tap, so the shop's first download does not carry it. */
 const TeaQuantityPicker = lazyWithRetry(() => import('./shop/TeaQuantityPicker').then(m => ({ default: m.TeaQuantityPicker })));
+const SendAsCollection = lazyWithRetry(() => import('./shop/SendAsCollection').then(m => ({ default: m.SendAsCollection })));
 
 // Use shared type alias for backward compatibility in this component if needed,
 // or directly use InventoryItem
@@ -131,6 +133,11 @@ function resolvedIncludes(item: TeaItem, categoryId: TastingCategoryId, termId: 
   const common = getCommonTastingForType(item.type);
   return Boolean(common?.[categoryId]?.includes(termId));
 }
+
+/* Shown only after "Find a tea" is pressed. */
+const TeaFinder = lazyWithRetry(() => import('./shop/TeaFinder').then(part => ({ default: part.TeaFinder })));
+/* Its own small file: the shop's first download stays inside its budget (scripts/check-loading-budget.mjs). */
+const StarterTeas = React.lazy(() => import('./shop/StarterTeas').then(part => ({ default: part.StarterTeas })));
 
 export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
   /**
@@ -493,6 +500,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
   const barHead = useContext(ShopBarHeadContext);
   /* What this person's open order already holds of each tea, in grams: the row says so, and its Add reads "Add more". */
   const publicCart = useAppStore(state => state.publicCart);
+  const sellerInOrder = useSellerInOrder();
   const gramsInOrder = useMemo(() => {
     const grams = new Map<string, number>();
     for (const line of publicCart) {
@@ -621,7 +629,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
          {teaView === 'find' ? (
            <div className="pt-6">
              {!showViewTabs && <h2 className="mb-3 font-display text-ui-26 text-tea-text">Find a tea</h2>}
-             <TeaFinder onChoose={handleFinderChoose} />
+             <Suspense fallback={null}><TeaFinder onChoose={handleFinderChoose} /></Suspense>
            </div>
          ) : (
            <>
@@ -831,7 +839,19 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              </div>
            ) : (
              <>
-             {savedOnly && <SendAsCollection productIds={filteredInventory.map(item => item.id)} />}
+             {savedOnly && <Suspense fallback={null}><SendAsCollection productIds={filteredInventory.map(item => item.id)} /></Suspense>}
+             {/* The newcomer's three, only on the whole shelf: any filter, search or shelf of one's own hides them. */}
+             {barHead && !openPreview && !savedOnly && !boughtOnly && activeType === 'All' && specialFilter === 'None' && !searchText && !activeRegion && !activeFeeling && !tastingFilter && activeMoodTags.length === 0 && activeFlavorTags.length === 0 && (
+               <React.Suspense fallback={null}>
+                 <StarterTeas
+                   inventory={filteredInventory}
+                   priceWeight={shopPriceWeight}
+                   formatPrice={shopPrice.symbolTotal}
+                   onOpen={openProduct}
+                   onAdd={onAddToCart ? handleAddWithFeedback : undefined}
+                 />
+               </React.Suspense>
+             )}
              <TeaLedger
                groups={groupedInventory}
                photoLook="leaf"
@@ -849,8 +869,9 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
                onChooseAmount={onAddToCart ? item => setAmountItemId(item.id) : undefined}
                onAddToCart={onAddToCart ? handleAddWithFeedback : undefined}
                shopList={Boolean(barHead) && !openPreview}
-               view={barHead && !openPreview ? { current: shopTeaView, set: setShopTeaView } : undefined}
+               view={openPreview || !barHead ? undefined : { current: shopTeaView, set: setShopTeaView }}
                inOrderFor={onAddToCart && !openPreview ? item => {
+                 if (item.seller) return sellerInOrder(item);
                  const grams = gramsInOrder.get(item.id);
                  return grams ? `In your order · ${grams}g` : null;
                } : undefined}

@@ -354,6 +354,9 @@ interface PublicProduct {
   retail_price_per_gram_usd?: number | null;
   fixed_retail_price_usd?: number | null;
   orders_paused?: boolean;
+  exact_pack_price_usd?: number;
+  /** Set on a tea someone else sells here (worker/src/sellers/). */
+  seller?: { name: string };
 }
 
 /**
@@ -423,7 +426,8 @@ async function productMeta(id: string, workerOrigin: URL, path: string, source?:
     // Tea is priced per gram (50 g reference serving); teaware per unit.
     const price = p.fixed_retail_price_usd != null && p.fixed_retail_price_usd > 0
       ? p.fixed_retail_price_usd
-      : (p.retail_price_per_gram_usd || 0) * 50;
+      // A tea someone else sells comes in their own sizes, never 50 g of it.
+      : p.exact_pack_price_usd ?? (p.retail_price_per_gram_usd || 0) * 50;
 
     const jsonLd = {
       '@context': 'https://schema.org',
@@ -431,7 +435,7 @@ async function productMeta(id: string, workerOrigin: URL, path: string, source?:
       name,
       description,
       ...(photo && { image: photo }),
-      brand: { '@type': 'Brand', name: 'Teajia' },
+      ...(!p.seller && { brand: { '@type': 'Brand', name: 'Teajia' } }),
       category: isTeaware ? 'Teaware' : `${p.type || ''} Tea`.trim(),
       ...(p.origin_country && { countryOfOrigin: { '@type': 'Country', name: p.origin_country } }),
       ...(!p.orders_paused && {
@@ -440,7 +444,7 @@ async function productMeta(id: string, workerOrigin: URL, path: string, source?:
           price: price.toFixed(2),
           priceCurrency: 'USD',
           availability: soldOut ? 'https://schema.org/OutOfStock' : 'https://schema.org/InStock',
-          seller: { '@type': 'Organization', name: 'Teajia' },
+          seller: { '@type': 'Organization', name: p.seller?.name ?? 'Teajia' },
           url: `${SITE}${path}`,
         },
       }),

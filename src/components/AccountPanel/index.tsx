@@ -11,7 +11,7 @@ import { useTheme } from '../../context/ThemeContext';
 import { useScrollLock } from '../../hooks/useScrollLock';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 import { useAuth } from '../../hooks/useAuth';
-import { selectHasBundle, useAppStore } from '../../lib/store';
+import { itemsInCart, selectHasBundle, useAppStore } from '../../lib/store';
 
 import { api, getTokenClaims, hydrateAccountStateFromToken, isTokenScopedToAccount } from '../../lib/api';
 import { authPagePath, authReturnTo } from '../../lib/authNavigation';
@@ -122,7 +122,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
     favoriteTeas,
     currency,
     setCurrency,
-    publicCart,
+
     tastingJournal,
     teaDiscoveryProfile,
     memberships,
@@ -251,7 +251,7 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
 
   // Counts from localStorage
 
-  const cartCount = publicCart.length;
+  const cartCount = useAppStore(itemsInCart);
 
   // Cart "new" indicator: added within last 30 min
   const cartIsNew = cartLastAddedAt != null && (Date.now() - cartLastAddedAt) < 30 * 60 * 1000;

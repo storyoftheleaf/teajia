@@ -1,0 +1,45 @@
+# Two machines for the long test jobs and two for the jobs that take seconds.
+# Each keeps its own disk (a named volume), so port 7777 and node_modules never
+# meet, and none is given Docker, the PC's files or any shop secret.
+# Sized for the PC's Ubuntu, which has six cores and 12 GB and also runs other
+# services. Add a machine by adding a service and a volume.
+name: teajia-tests
+
+x-machine: &machine
+  image: teajia-test-machine
+  init: true
+  restart: unless-stopped
+  shm_size: 1gb
+  security_opt: ["no-new-privileges:true"]
+  logging: { driver: local, options: { max-size: 10m, max-file: "3" } }
+
+x-long: &long
+  <<: *machine
+  cpus: ${LONG_CPUS:-2.5}
+  mem_limit: ${LONG_MEMORY:-4g}
+
+x-small: &small
+  <<: *machine
+  cpus: 0.5
+  mem_limit: 768m
+
+services:
+  long-1:
+    <<: *long
+    build: . # once: the other three run the image it makes
+    environment: { RUNNER_NAME: studio-long-1, RUNNER_LABEL: teajia-pc, REPO_URL: "https://github.com/storyoftheleaf/teajia" }
+    volumes: ["long-1:/home/runner"]
+  long-2:
+    <<: *long
+    environment: { RUNNER_NAME: studio-long-2, RUNNER_LABEL: teajia-pc, REPO_URL: "https://github.com/storyoftheleaf/teajia" }
+    volumes: ["long-2:/home/runner"]
+  small-1:
+    <<: *small
+    environment: { RUNNER_NAME: studio-small-1, RUNNER_LABEL: teajia-pc-small, REPO_URL: "https://github.com/storyoftheleaf/teajia" }
+    volumes: ["small-1:/home/runner"]
+  small-2:
+    <<: *small
+    environment: { RUNNER_NAME: studio-small-2, RUNNER_LABEL: teajia-pc-small, REPO_URL: "https://github.com/storyoftheleaf/teajia" }
+    volumes: ["small-2:/home/runner"]
+
+volumes: { long-1: {}, long-2: {}, small-1: {}, small-2: {} }

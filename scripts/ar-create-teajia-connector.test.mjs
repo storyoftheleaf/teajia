@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import { mkdtemp, readFile, rm, stat, chmod, symlink } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createConnector, createConnectorSafety, main, loadCredentials, saveCredentials, AR_CREATE_ORIGIN, TEAJIA_ORIGIN, BRIDGE_PATH, LIMITS } from './ar-create-teajia-connector.mjs';
+import { createConnector, createConnectorSafety, main, loadCredentials, saveCredentials, AR_CREATE_ORIGIN, TEAJIA_ORIGIN, BRIDGE_PATH, LIMITS, SHAREABLE_ROOT_IDS } from './ar-create-teajia-connector.mjs';
 
 const hash = 'a'.repeat(64);
 const credentials = { deviceId: 'device-1', token: `ar1_${'b'.repeat(64)}`, pairedAt: '2026-10-21T00:00:00.000Z' };
-const source = (id, title = 'A tea note') => ({ id, title, hash, kind: 'note', path: '/private/library/source.md', rootId: 'private-root', rel_path: 'source.md', provenance: { originalPath: '/private/original' } });
+const source = (id, title = 'A tea note') => ({ id, title, hash, kind: 'note', path: '/private/library/source.md', rootId: 'library', rel_path: 'source.md', provenance: { originalPath: '/private/original' } });
 function fixture({ sources = [], read = () => ({ ...source('source-1'), text: 'Exact\r\nbody with tea and unchanged spacing.\n', raw: '---\ntitle: Raw\n---\nExact body' }), jobs = [], extra } = {}) {
   const calls = []; const results = [];
   const fetchImpl = async (url, options) => {
@@ -304,4 +304,22 @@ test('shared allowance pause retains only safe resume metadata and refuses retri
   } });
   await assert.rejects(() => connector.run(credentials), error => error.code === 'shared_allowance_paused' && error.retryAt === Date.parse('2026-10-30T00:00:00Z') && !error.message.includes('do not copy'));
   assert.equal(requests, 1);
+});
+
+test('a source from a root that is not on the shareable list is neither found nor readable', async () => {
+  const outside = { ...source('source-9', 'Tea title outside'), rootId: 'some-newly-connected-root' };
+  let reads = 0;
+  const f = fixture({ sources: [source('source-1', 'Tea title inside'), outside], read: id => { reads++; return { ...source(id), text: 'A literal tea passage.' }; } });
+  const found = await f.connector.search('tea');
+  assert.equal(JSON.stringify(found).includes('source-9'), false);
+  assert.equal(JSON.stringify(found).includes('source-1'), true);
+  const before = reads;
+  await assert.rejects(() => f.connector.readSource('source-9'), /not available/);
+  assert.equal(reads, before, 'the file is never requested');
+  assert.equal(f.calls.some(call => String(call.url).includes('source-9')), false);
+  assert.equal(SHAREABLE_ROOT_IDS.includes('library'), true);
+  for (const missing of [undefined, null, '']) {
+    const g = fixture({ sources: [{ ...source('source-8', 'Tea no root'), rootId: missing }] });
+    assert.equal(JSON.stringify(await g.connector.search('tea')).includes('source-8'), false);
+  }
 });

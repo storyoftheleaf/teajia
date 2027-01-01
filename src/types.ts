@@ -1,6 +1,7 @@
 
 // Tea type vocabulary lives in the shared wisdom base (src/wisdom), re-exported here so
 // existing consumers keep working without importing from ../wisdom. Do not redeclare it.
+import type { SoldBySeller, TeaSeller } from './sellerTypes';
 import { NON_TEA_TYPES, type TeaType } from './wisdom/vocabulary';
 import type { NoteEntry } from './lib/noteEntries';
 import type { PlantFacts } from './lib/plantFacts';
@@ -709,6 +710,8 @@ export interface CartItem {
   image?: string; collectionSlug?: string; linkQuoted?: boolean; // from that collection link; when it quoted a price, that rate on the shop's ladder
 }
 
+export type { TeaSeller, SellerPack, SellerCartLine } from './sellerTypes';
+
 // Unified Inventory Type
 export interface TeawareDetails {
   clay_type?: string;
@@ -732,7 +735,7 @@ export interface TeawareDetails {
   is_yixing?: boolean;
 }
 
-export interface InventoryItem extends PlantFacts {
+export interface InventoryItem extends PlantFacts, SoldBySeller {
   ordersPaused?: boolean;
   teawareDetails?: TeawareDetails;
   id: string;
@@ -818,7 +821,7 @@ export interface InventoryItem extends PlantFacts {
 // Public-safe product type (no cost/vendor fields)
 export type PublicProductType = TeaType | typeof NON_TEA_TYPES[number];
 
-export interface PublicProduct extends PlantFacts {
+export interface PublicProduct extends PlantFacts, SoldBySeller {
   ordersPaused?: boolean;
   teawareDetails?: TeawareDetails;
   id: string;
@@ -1008,6 +1011,8 @@ export interface Account {
    * the public store payload. Each speaks in their own first line.
    */
   people?: PublicPerson[];
+  /** Someone selling their own teas here: their store is the shop's own page with their teas in it. Public store payload only. */
+  seller?: TeaSeller | null;
   /**
    * The house's next coming session, served only on the network directory
    * (GET /api/network/stores). Only a session the house lists publicly, and

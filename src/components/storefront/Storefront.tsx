@@ -5,16 +5,18 @@ import { useQuery } from '@tanstack/react-query';
 import type { Account, InventoryItem } from '../../types';
 import type { TeaEvent } from '../../types/events';
 import { fetchStore, fetchStoreProducts, fetchStoreEvents } from '../../lib/storefrontApi';
+import { Shop } from '../Shop';
 import { TeaInventory } from '../TeaInventory';
 import { TeawareCatalog } from '../TeawareCatalog';
-import { SectionSkeleton } from '../shared/SectionSkeleton';
-import { ShopRowsOutline } from '../shared/sectionOutlines';
+import { ShopOutline, ShopRowsOutline } from '../shared/sectionOutlines';
 import { Icons } from '../Icons';
 import { CONTACT_UNAVAILABLE, resolveContactChannels } from '../../lib/contact';
 import { Cover, Dek, GroupHead, IndexRow, Kicker, SplitName } from '../people/immersive';
 import { ContributorIdentityMark } from '../shared/ContributorIdentityMark';
-import type { PublicPerson } from '../../types';
+import type { PublicPerson, TeaSeller } from '../../types';
 import { TYPOGRAPHY_CLASSES } from '../../designTokens';
+import { QUIET_LINK } from '../../pages/wisdom/frame';
+import { shipsToFew, ShippingWords, ShipToPicker } from '../shop/SellerPanel';
 
 interface StorefrontProps {
   onAddToCart: (item: InventoryItem, qty: number, total: number) => void;
@@ -61,6 +63,7 @@ export const Storefront: React.FC<StorefrontProps> = ({
     data: products = [],
     isLoading: productsLoading,
     isError: productsError,
+    error: productsErrorObj,
     refetch: refetchProducts,
   } = useQuery<InventoryItem[]>({
     queryKey: ['storefront', 'products', slug],
@@ -72,12 +75,15 @@ export const Storefront: React.FC<StorefrontProps> = ({
   const { data: events = [] } = useQuery<TeaEvent[]>({
     queryKey: ['storefront', 'events', slug],
     queryFn: () => fetchStoreEvents(slug),
-    enabled: !!slug && !!store,
+    enabled: !!slug && !!store && !store.seller,
     staleTime: 1000 * 60 * 5,
   });
 
   const teaInventory = useMemo(() => products.filter(p => p.category === 'tea'), [products]);
   const teawareInventory = useMemo(() => products.filter(p => p.category === 'ware'), [products]);
+
+  // Someone selling their own teas has the shop itself, with their teas in it.
+  const seller = store?.seller ?? products.find(product => product.seller)?.seller;
 
   // Page metadata
   useEffect(() => {
@@ -87,11 +93,7 @@ export const Storefront: React.FC<StorefrontProps> = ({
   }, [store?.name]);
 
   if (storeLoading) {
-    return (
-      <div className="w-full">
-        <SectionSkeleton variant="hero" />
-      </div>
-    );
+    return <ShopOutline />;
   }
 
   if (storeError || !store) {
@@ -110,6 +112,16 @@ export const Storefront: React.FC<StorefrontProps> = ({
         >
           See the tea spaces
         </Link>
+      </div>
+    );
+  }
+
+  if (seller) {
+    return (
+      <div className="w-full">
+        <Shop teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={onAddToCart} cartItemCount={cartItemCount} onCartClick={onCartClick}
+          onAccountClick={onAccountClick} isLoading={productsLoading} isError={productsError} error={productsErrorObj} onRetry={() => { void refetchProducts(); }}
+          store={{ slug, name: store.name, top: <SellerTop name={store.name} seller={seller} person={store.people?.find(person => person.slug === seller.personSlug)?.display_name} /> }} />
       </div>
     );
   }
@@ -217,22 +229,19 @@ export const Storefront: React.FC<StorefrontProps> = ({
       </div>
 
       {(store.people?.length ?? 0) > 0 && <StorefrontPeopleSection people={store.people!} />}
-
-      {/* Network footer */}
-      <footer className="border-t border-tea-border mt-8 pt-8 pb-6 text-center">
-        <p className="label-caps text-tea-text-dim mb-2">
-          Teajia
-        </p>
-        <Link
-          to="/tea-houses"
-          className="link-text hover:text-tea-text transition-colors"
-        >
-          See the tea spaces &rarr;
-        </Link>
-      </footer>
     </div>
   );
 };
+
+/** What a seller's store adds to the shop: whose teas these are, and whether they reach the reader. */
+const SellerTop: React.FC<{ name: string; seller: TeaSeller; person?: string }> = ({ name, seller, person }) => (
+  <div className="mx-auto flex w-full max-w-[1400px] flex-wrap items-center gap-x-5 gap-y-1 py-2 md:px-4">
+    <h1 className="font-display text-ui-22 leading-tight text-tea-text">{name}</h1>
+    {seller.personSlug && <Link to={`/people/${encodeURIComponent(seller.personSlug)}`} className={QUIET_LINK}>Meet {person ?? 'who finds these teas'}</Link>}
+    <ShippingWords seller={seller} brief />
+    {!shipsToFew(seller) && <ShipToPicker id="store-ship-to" />}
+  </div>
+);
 
 // ─── The people at this table ──────────────────────────────────────────────
 // The reverse door of the profile's "My table" row (2026-09-21). The host

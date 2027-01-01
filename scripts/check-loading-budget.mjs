@@ -36,8 +36,11 @@ for (const [page, pattern, limit] of [
   const key = Object.keys(manifest).find(k => pattern.test(k));
   if (!key) throw new Error(`Missing ${page} entry in the production manifest`);
   const { bytes, requests } = measure(key);
+  // Only the Pages build has the live settings baked in, which adds a little. Kept free everywhere
+  // else, so a page that just fits here cannot fail the live build after the merge (2026-12-31).
+  const most = (process.env.CF_PAGES === '1' ? limit : limit - 1) * 1024;
   console.log(`${page}: ${Math.ceil(bytes / 1024)} / ${limit} KiB gzip in ${requests} JS files`);
-  if (bytes > limit * 1024) {
+  if (bytes > most) {
     console.error(`${page} exceeds its initial JS budget. Check new static imports and defer unused features.`);
     process.exitCode = 1;
   }

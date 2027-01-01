@@ -4,10 +4,12 @@ import { TYPOGRAPHY_CLASSES as T } from '../../designTokens';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
 import { maximumCartPackGrams, quoteGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { piecePortions } from '../../lib/oldPressedTea';
+import { inOneSize } from '../../lib/sellerShop';
+import { sizesHeld } from '../../lib/sellerCart';
 import { useAppStore } from '../../lib/store';
 import { Modal } from '../shared/Modal';
 import { CustomAmountModal } from './alcove/AlcoveModals';
-import { TeaAmountList } from './alcove/TeaAmountList';
+import { AmountCellList, packCell, TeaAmountList } from './alcove/TeaAmountList';
 import { useShopPrice } from './shopPrice';
 import { useIsWide } from '../../hooks/useIsWide';
 
@@ -31,6 +33,7 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
   // On a phone the list is the tea page's own ledge, rising from behind the bottom bar (Adrian, 2026-12-19).
   const wide = useIsWide(640);
   const cart = useAppStore(state => state.publicCart);
+  const sellerCart = useAppStore(state => state.sellerCart);
   const available = teaPurchaseQuote(item);
   const pricePerGram = Number.parseFloat(item.price_per_gram ?? '');
   const stock = Math.floor(item.stock_g ?? 0);
@@ -73,7 +76,19 @@ export function TeaQuantityPicker({ item, onAddToCart, onClose, onChooseGrams, s
       >
         <div className={wide ? 'px-4 pb-4' : 'pb-nav'}>
           {wide && <p className={`${T.body} py-3 text-tea-text-sec`}>{sentence ?? 'Choose an amount to add to your cart.'}</p>}
-          {available || onChooseGrams ? (
+          {item.packs && !onChooseGrams ? (
+            <AmountCellList
+              countedPieces
+              showCurrency
+              title={wide ? undefined : item.name}
+              cells={item.packs.filter(pack => pack.available).map(pack => packCell(pack, shopPrice, false, () => {
+                onAddToCart?.(inOneSize(item, pack), pack.grams ?? 1, pack.usd);
+                onClose();
+              }))}
+              inOrderLabel={sizesHeld(sellerCart, item) || undefined}
+              variant={wide ? 'picker' : 'docked'}
+            />
+          ) : available || onChooseGrams ? (
             <TeaAmountList
               item={item}
               title={wide ? undefined : item.name}
