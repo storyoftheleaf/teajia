@@ -89,4 +89,3 @@ test.describe('the site panel', () => {
     await expect(menu.getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/privacy');
   });
 });
-// TEMPORARY: run here once, removed with the photo spec

@@ -230,4 +230,3 @@ test('a second shop opening the addresses only sees its own records', async ({ p
   await expect(page.getByRole('button', { name: 'View options', exact: true }).or(page.getByRole('button', { name: 'Open inventory actions', exact: true })).first()).toBeVisible();
   await expect(page.getByRole('dialog', { name: product.product_name, exact: true })).toHaveCount(0);
 });
-// TEMPORARY: run here once, removed with the photo spec
