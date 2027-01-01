@@ -3,6 +3,138 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "single-bush:definition",
+    "pageId": "single-bush",
+    "sectionKey": "definition",
+    "label": "What single bush means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [
+      {
+        "original": "单株",
+        "pinyin": "dānzhū",
+        "gloss": "single plant"
+      },
+      {
+        "original": "单丛",
+        "pinyin": "dāncóng",
+        "gloss": "single bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "What single bush means",
+    "text": "Single bush means the leaf of one bush was picked and made on its own, never mixed with leaf from other bushes. It is where Phoenix Dancong got its name: dancong means single bush. Today a named Dancong is mostly picked from many bushes of one strain, all grown from cuttings, so the name tells the strain. A tea from one bush alone is called dan zhu, single plant.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "single-bush:why-valued",
+    "pageId": "single-bush",
+    "sectionKey": "why-valued",
+    "label": "Why one bush stands apart",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "single-bush"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why one bush stands apart",
+    "text": "One bush has its own age, slope and soil, and nothing evens it out in the making. A lot from it is as large as one picking of one plant, so it is small, and it is not the same from year to year.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:dating-why",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "dating-why",
+    "label": "Why a wrapper cannot date a cake",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "内飞",
+        "pinyin": "nei fei",
+        "gloss": "inner ticket pressed into the cake"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why packaging and codes do not date tea",
+    "text": "A wrapper dates a design, and designs outlived their first years. In factory recipe numbers the first two digits give the year a recipe was begun, not the year a cake was pressed, so a cake whose number begins with 75 could come from 2006. Collectors therefore read several things together: the fibre of the handmade paper, the colour of the ink, the form of the printed characters and the ticket pressed into the leaf. Some call this study wrapperology. Leaf that has come loose is harder still, because very few aged loose teas are pure and most are blends, some made up long after picking.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:definition",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "definition",
+    "label": "What the name means",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "小黄印",
+        "pinyin": "xiao huang yin",
+        "gloss": "small yellow mark"
+      },
+      {
+        "original": "印级茶",
+        "pinyin": "yin ji cha",
+        "gloss": "mark grade tea, the colour named cakes"
+      }
+    ],
+    "rev": 1,
+    "scope": "Meaning of the name",
+    "text": "Small Yellow Mark, xiao huang yin, is a collectors' name for a raw pu'er cake of the state factory years, told apart by a yellow print on the wrapper. The state tea company's emblem is a ring of characters with the character for tea in the middle. On the older mark cakes the colour of that middle character helped tell one family from another: red on the Red Mark, green on the cakes called Blue Mark. Yellow Mark is a wrapper name of the same sort. It does not tell you the mountain, the age of the trees or the grade of the leaf.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29",
+      "global-tea-hut-2018-12-p53"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "small-yellow-mark:faded-ink-story",
+    "pageId": "small-yellow-mark",
+    "sectionKey": "faded-ink-story",
+    "label": "It used to be green",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "small-yellow-mark"
+    },
+    "terms": [
+      {
+        "original": "小黄印",
+        "pinyin": "xiǎo huáng yìn",
+        "gloss": "Small Yellow Mark"
+      }
+    ],
+    "rev": 1,
+    "scope": "One collector’s explanation of the name.",
+    "text": "This is a thick, sweet old tea, with a clear camphor scent when it has been stored well. The yellow it is named after wasn't meant to be there.\n\nWhen these cakes were wrapped in the 1970s, the character for tea in the middle of the mark was printed in green. Over the years the ink reacted with the air and turned yellow. Collectors already named cakes by the colour of that character, so this became a Yellow Mark. It was pressed in a smaller mould than the older cakes, so it became the small one.\n\nNothing on the wrapper says so. It says Yunnan Seven Sons Tea Cake, like many others. That is useful to know, because once the name was famous other people began to print Small Yellow Mark on their own wrappers, in large characters, for buyers who were looking for one.",
+    "sourceIds": [
+      "sina-small-yellow-mark-2013"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "small-yellow-mark:history",
     "pageId": "small-yellow-mark",
     "sectionKey": "history",
@@ -817,144 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Rows of clipped bushes look like the oldest way to grow tea. In Yunnan they are newer than the radio.\n\nIn 1932 the province sent a man called Bai Mengyu to its far south to look after salt and taxes. He looked around and decided that the place should live from tea. He went to Hunan and Hubei to see how it was grown there, then to Japan to study. In 1938 he planted 100,000 tea plants on Nannuo Mountain, most of them in level rows along the slope. The old trees of Nannuo stood scattered in the forest. His are said to be the first tea rows in Yunnan.\n\nThe rows spread twenty years later. In 1958 Mao Zedong visited a commune in Anhui, pointed at the hills and said that more tea should be planted on the slopes. After that it was planted everywhere. At first about a thousand bushes went into one mu, a plot of about 670 square metres. Later it was three to five thousand.\n\nNow some of that is being undone. On Jingmai Mountain, from 2010, farmers cut out every second bush or more, planted shade trees between the rest and let them grow up.",
     "sourceIds": [
       "sohu-terrace-tea-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-county-anhui:houkeng-villages",
-    "pageId": "taiping-county-anhui",
-    "sectionKey": "houkeng-villages",
-    "label": "Houkeng, Hougang and Yanjia",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiping county"
-      ]
-    },
-    "terms": [
-      {
-        "original": "猴坑",
-        "pinyin": "Hou Keng",
-        "gloss": "monkey hollow"
-      },
-      {
-        "original": "猴岗",
-        "pinyin": "Hou Gang",
-        "gloss": "Hougang"
-      },
-      {
-        "original": "颜家",
-        "pinyin": "Yan Jia",
-        "gloss": "Yanjia"
-      },
-      {
-        "original": "新明乡",
-        "pinyin": "Xinming Xiang",
-        "gloss": "Xinming township"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "Taiping Houkui"
-      }
-    ],
-    "rev": 1,
-    "scope": "Core villages of Houkui.",
-    "text": "The county's tea is Taiping Houkui, first made around 1900. Its home ground is a small cluster of villages in Xinming township around Houkeng, the monkey hollow, with Hougang and Yanjia among them. Those names on a packet point to the small core, while Taiping alone speaks for the wider county.",
-    "sourceIds": [
-      "wikipedia-taiping-houkui-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-county-anhui:where-it-is",
-    "pageId": "taiping-county-anhui",
-    "sectionKey": "where-it-is",
-    "label": "A county that changed its name",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "taiping county"
-      ]
-    },
-    "terms": [
-      {
-        "original": "黄山区",
-        "pinyin": "Huangshan Qu",
-        "gloss": "Huangshan District"
-      }
-    ],
-    "rev": 1,
-    "scope": "Administrative history.",
-    "text": "Taiping was a county on the north side of the Huangshan peaks in southern Anhui, founded in the middle of the eighth century under the Tang. In the 1980s it was folded into the new city of Huangshan and became Huangshan District, with its seat at Gantang. Tea still carries the old county name, so Taiping on a label and Huangshan District on a map are the same country.",
-    "sourceIds": [
-      "wiki-huangshan-district-zh"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-houkui:bush",
-    "pageId": "taiping-houkui",
-    "sectionKey": "bush",
-    "label": "The persimmon large bush",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea bush"
-      }
-    ],
-    "rev": 1,
-    "scope": "The Shidacha bush and its selection number 2",
-    "text": "The leaf comes from Shidacha, a local Huangshan bush with large leaves, and a finished shoot can run to 15 centimetres. Clones have been picked out of the local population. A 2024 study worked with one of them, Shidacha number 2, using bushes eight years old in 14 places across the district, so that the plant stayed the same while the ground changed. The scent and the scores still differed from place to place.",
-    "sourceIds": [
-      "taiping-houkui-regions-2024",
-      "wikipedia-taiping-houkui-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "taiping-houkui:common-impressions",
-    "pageId": "taiping-houkui",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "houkui",
-        "kui"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas of this type, no one lot",
-    "text": "People often notice an orchid-like scent, a fresh, mellow cup with a sweet return and little bitterness, and long, flat shoots that stay whole.",
-    "sourceIds": [
-      "houkui-floral-2026",
-      "wikipedia-taiping-houkui-zh"
     ],
     "reviewState": "approved"
   }

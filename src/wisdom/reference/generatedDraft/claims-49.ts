@@ -5,6 +5,196 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "luxi:lost-and-revived",
+    "pageId": "luxi",
+    "sectionKey": "lost-and-revived",
+    "label": "The lost decades and the return",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "江南春",
+        "pinyin": "Jiang Nan Chun",
+        "gloss": "an An Cha works founded in 1992"
+      }
+    ],
+    "rev": 1,
+    "scope": "Revival of An Cha in Luxi",
+    "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-03-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Revival of An Cha in Luxi",
+        "text": "War closed the southern trade, and An Cha making was lost in the 1930s and 1940s. In 1983 a basket of old Sun Yi Shun tea reached Anhui from Hong Kong with a request to make the tea again, and the Qimen tea company began trials in Luxi. Jiangnan Chun, set up in 1992, was Luxi's earliest modern An Cha works. The Sun Yi Shun name was registered again as a company in 1997.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Dates 1983, 1992 and 1997 opened",
+        "evidenceIds": [
+          "EVIDENCE-37E1C72A38F5909D67443A42",
+          "EVIDENCE-3F7AE4C2ED5D68E6AE11E66E",
+          "EVIDENCE-2E28BE862D56D3C3B045C846",
+          "EVIDENCE-785EBDC7EFE021B1E58DCA93"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:river-history",
+    "pageId": "luxi",
+    "sectionKey": "river-history",
+    "label": "A port on the way south",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "孙义顺",
+        "pinyin": "Sun Yi Shun",
+        "gloss": "an old An Cha firm"
+      },
+      {
+        "original": "向阳春",
+        "pinyin": "Xiang Yang Chun",
+        "gloss": "an old An Cha firm"
+      }
+    ],
+    "rev": 1,
+    "scope": "Luxi as a river trading place, Ming and Qing onward",
+    "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Luxi as a river trading place, Ming and Qing onward",
+        "text": "Before road and rail, Qimen's goods left by water, and Luxi was a gate to the south. Tea, timber and the porcelain clay bound for Jingdezhen passed its landings. Merchants who sold An Cha under their own names did business here, among them Sun Yi Shun, Wang Yi Cheng, Xiang Yang Chun, Sheng Chun He and Xin He Shun. When roads and railways took over from boats, the town lost its place as a trading hub.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Goods, firm names and decline opened in the 2017 village account",
+        "evidenceIds": [
+          "EVIDENCE-9BC0D99BB19B3240A9368A70",
+          "EVIDENCE-E4A48352A42A8D23E3CAC66C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:river-why",
+    "pageId": "luxi",
+    "sectionKey": "river-why",
+    "label": "Why a village tea was known far away",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Why the trade from Luxi faced south",
+    "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p15",
+      "global-tea-hut-2017-03-p35"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Why the trade from Luxi faced south",
+        "text": "Luxi's tea makes sense once you follow the water. The river runs from here through Jingdezhen to Poyang Lake, and in its busy years around ten thousand boats and about a hundred docks worked the stretch between Luxi and Jingdezhen. The basket tea that left this way found its drinkers in southern China and Southeast Asia, where people honoured it with the name sacred tea and also added it to medicines. So much of the memory of the tea was kept far from the village. When the making lapsed, it was a tea master in Hong Kong who sent an old basket north, as a sign of how much drinkers there hoped to see it made once more.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Boats, docks, southern drinkers and the basket opened; basket as pattern corrected to basket as request",
+        "evidenceIds": [
+          "EVIDENCE-F8B951AA6859A3B12C9A70B1",
+          "EVIDENCE-CE51BABF0021EE89D3F99085",
+          "EVIDENCE-FB0F83D02D4B6FB04ECE4F1C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "luxi:tea-and-bushes",
+    "pageId": "luxi",
+    "sectionKey": "tea-and-bushes",
+    "label": "One bush, several teas",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "qimen"
+      ],
+      "name_any": [
+        "luxi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "槠叶种",
+        "pinyin": "zhu ye zhong",
+        "gloss": "the local Qimen tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tea made in Luxi",
+    "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p19",
+      "global-tea-hut-2017-03-p3"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tea made in Luxi",
+        "text": "The leaf is the local Zhuye, a small-leaved bush native to Qimen. The same leaf gives green tea, red tea and An Cha, so what makes a basket tea is the work done on it, not a special plant. The spring leaf becomes rough tea, which waits until early autumn for its firing, its night in the dew, its steaming and its basket. From first picking to packed basket takes more than half a year.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Bush, three teas and half year making opened in two articles",
+        "evidenceIds": [
+          "EVIDENCE-2A588CABC43CEEE21E07C90A",
+          "EVIDENCE-16D45652E71C2A00A53DFB2C",
+          "EVIDENCE-90A17C962803596571DC1A34"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "luxi:where-it-is",
     "pageId": "luxi",
     "sectionKey": "where-it-is",
@@ -771,208 +961,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-A3F7299E9399CE865CCF9A5D",
           "EVIDENCE-3D052B7C680B4561B8BEB047"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:burned-garden-story",
-    "pageId": "mansong",
-    "sectionKey": "burned-garden-story",
-    "label": "The village that burned its own tea",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "王子山",
-        "pinyin": "wángzǐ shān",
-        "gloss": "Prince Mountain"
-      }
-    ],
-    "rev": 1,
-    "scope": "The village’s own telling; no Qing record of the burning is cited.",
-    "text": "Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.\n\nThe emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.\n\nSo the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.\n\nThat is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.\n\nSince 2006 the village has been planting again, with cuttings taken from the old trees.",
-    "sourceIds": [
-      "sina-mansong-tears-2017",
-      "sina-mansong-village-2018"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The village’s own telling; no Qing record of the burning is cited.",
-        "text": "Mansong tea is so sweet that people compare it to water with honey in it. That sweetness is the reason there is hardly any left.\n\nThe emperor's share was a hundred loads a year, all of it from a few hills around one village. Officials of every rank wanted some too, and by the end of the Qing they were asking for two hundred loads more. The gardens couldn't give it. The other tea mountains also had to buy Mansong leaf, because the palace wouldn't take theirs.\n\nSo the farmers cut down their tea trees and set fire to them. They reported a natural disaster. Some families ran away and never came back.\n\nThat is how the village tells it. About a hundred old trees were left, deep in the forest where nobody had bothered to look. In the spring of 2009 all the old trees on Wangzi Shan together gave about fifteen kilos. Nobody looks after them, so any villager who finds one can pick it, and people don't tell even their own relatives where they are.\n\nSince 2006 the village has been planting again, with cuttings taken from the old trees.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-2084B8DB571268F622435A37",
-          "EVIDENCE-F32764169A5A7C4F9939DBE0",
-          "EVIDENCE-D60A63B4AF85D414BE65AB8F",
-          "EVIDENCE-9321DB3F52AF2D5ABA1368E1",
-          "EVIDENCE-44D6DF2BFDFEAD43365B7659"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:known-for",
-    "pageId": "mansong",
-    "sectionKey": "known-for",
-    "label": "Gentle, and much imitated",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Character attributed to Mansong and the scarcity of old leaf",
-    "text": "Among pu'er drinkers Mansong stands for a gentle cup: sweet, fragrant, with little bitterness or astringency. That is close to the general character of Yibang's small leaf, which is liked for fragrance, a delicate liquor and a fresh lingering taste. Because old tree leaf is scarce and costly, the name is used very freely. A garden, a harvest and a maker say more than the name on a wrapper.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Character attributed to Mansong and the scarcity of old leaf",
-        "text": "Among pu'er drinkers Mansong stands for a gentle cup: sweet, fragrant, with little bitterness or astringency. That is close to the general character of Yibang's small leaf, which is liked for fragrance, a delicate liquor and a fresh lingering taste. Because old tree leaf is scarce and costly, the name is used very freely. A garden, a harvest and a maker say more than the name on a wrapper.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang character cited; Mansong's in four of six places",
-        "evidenceIds": [
-          "EVIDENCE-FC0F16308EDEC63232F177EF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:small-leaf",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf",
-    "label": "The small leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "小叶种",
-        "pinyin": "xiaoye zhong",
-        "gloss": "small leaf type"
-      }
-    ],
-    "rev": 1,
-    "scope": "Leaf forms on Yibang including Mansong",
-    "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf forms on Yibang including Mansong",
-        "text": "The tea Mansong is known for is a small leaf, unusual in a land of large leaf tea. Yibang as a whole is the mountain known for it, with a cat's ear form, a willow leaf form and large leaf trees all growing there, raised from seed and crossing over centuries. So a garden on Yibang is rarely one uniform plant, and small leaf alone does not show that a tea is from Mansong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Mixed forms and crossing cited",
-        "evidenceIds": [
-          "EVIDENCE-11FAB2C29A3C0C4A10B59B96"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:small-leaf-why",
-    "pageId": "mansong",
-    "sectionKey": "small-leaf-why",
-    "label": "Why a small leaf stays, and why it drifts",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-    "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-    "sourceIds": [
-      "huangshan-landraces-2025",
-      "leaf-size-gwas-2020"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Inheritance of leaf size in tea; no study of Mansong itself",
-        "text": "Leaf size is written in the plant's genes. A 2020 study of 415 tea plants, mostly from Guizhou, found nine single letter DNA markers tied to the size of the leaf. So seed from small leaved parents tends to stay small leaved. Yet tea cannot normally fertilise itself: every seed has two parents, and pollen from a large leaved neighbour can carry other versions of those genes into the next generation. That is why an old seed grown garden shows a spread of leaf shapes, and why cuttings, which copy one bush exactly, do not. No such study has been made of Mansong.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both abstracts opened; limit stated in the text",
-        "evidenceIds": [
-          "EVIDENCE-1AB10C8E2526273419FCDE8E",
-          "EVIDENCE-AE2535F861B396D0F73CCE6E",
-          "EVIDENCE-033730E331E270BABA2E2AD7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mansong:tribute-history",
-    "pageId": "mansong",
-    "sectionKey": "tribute-history",
-    "label": "Tea for the court",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mansong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tribute tea history of Yibang and the claim for Mansong",
-    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tribute tea history of Yibang and the claim for Mansong",
-        "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Yibang tribute and 1735 read in the sources; fires and war line cut",
-        "evidenceIds": [
-          "EVIDENCE-2B4EF46DC595770EB4ED4821",
-          "EVIDENCE-F2F69E0DB3041C2FF4D7CAE4"
         ]
       }
     ],

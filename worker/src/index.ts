@@ -116,6 +116,7 @@ import { PERSONAL_OFFER_TAKEN, personalOfferTaken } from './personalOfferTaken';
 import { baliOrderUpdate, shippingNotificationReadiness, prepareShippingNotificationTarget, buildShippingQuoteNotificationInsert, getShippingQuoteNotificationStatus, processPendingShippingQuoteNotifications, type ShippingNotificationEnv } from './shippingQuoteNotifications';
 import { paypalLiveRoutes, paypalLiveEnabled, verifyPayPalLiveWebhook, paypalUSShipping, type PayPalLiveEnv } from './paypalLive';
 import { formatUsShippingAddress, validateUsShippingAddress } from '../../src/lib/usShippingAddress';
+import { twoPlaceOrderRefusal } from './twoPlaceOrder';
 import { paypalSandboxRoutes, paypalSandboxEnabled, type PayPalSandboxEnv } from './paypalSandbox';
 import { privateSessionReflectionArchive, readPrivateSessionReflection, writePrivateSessionReflection } from './privateSessionReflections';
 import { claimReceivedCard, listReceivedCards } from './memberReceivedCards';
@@ -17318,6 +17319,8 @@ const createInquiry: Handler = async (request, env, _params, ctx) => {
         return json({ error: error instanceof Error ? error.message : 'Could not price this request' }, 400);
       }
       const serverSubtotalUsd = roundUsd(lines.reduce((sum, line) => sum + line.quantity * line.price_at_sale, 0));
+      const twoPlaceRefusal = await twoPlaceOrderRefusal(env.DB, accountId, normalized.value.items as Array<Record<string, unknown>>, Boolean(baliMethod) || pickupRequested);
+      if (twoPlaceRefusal) return restError(400, twoPlaceRefusal, 'two_place_order');
       let bali: BaliOrder | undefined;
       if (baliMethod) {
         if (lines.some(line => !line.product_id || !(line.price_at_sale > 0) ||

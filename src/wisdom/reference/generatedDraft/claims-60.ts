@@ -5,6 +5,238 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "old-tea-stems:stems-why",
+    "pageId": "old-tea-stems",
+    "sectionKey": "stems-why",
+    "label": "The sweet part of the shoot",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "old-tea-stems"
+    },
+    "terms": [
+      {
+        "original": "茶氨酸",
+        "pinyin": "cha an suan",
+        "gloss": "theanine"
+      }
+    ],
+    "rev": 1,
+    "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+    "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "zhang-stems-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Chemistry of stems against leaf, with one storage study of white tea",
+        "text": "Leaf has more of the catechins and caffeine that taste bitter and grip the mouth. In a 2022 study of green tea material by Zhang and colleagues, stems had more free amino acids and soluble sugars, with theanine the most plentiful amino acid. Theanine is made in the roots and travels up through the stem to the leaves. In a yellow tea study the stems had more than twice the theanine of the leaves, and in the roasting it met sugars and gave the nutty compounds called pyrazines. Plants differ, though: in a third study, of two year old cuttings, the stem had the least theanine of all. Years change the picture again. In white tea, amino acids fell in storage and theanine fell most, so an old stem need not taste sweet for the reason a fresh one does.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four studies opened; storage finding folded in from the cut section",
+        "evidenceIds": [
+          "EVIDENCE-474EFA9F5C56667275BE346E",
+          "EVIDENCE-FFC6E1AD29109566FB96C9D9",
+          "EVIDENCE-51230231E2C28BFA7D1C829D",
+          "EVIDENCE-BC678B95E5C66CE4808B7D2C",
+          "EVIDENCE-FB4F8F80AC0F3E89E661ADE1"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:ageing",
+    "pageId": "oolong",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage good oolong is roasted again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Only well-made, well-roasted oolong is kept to age; the families most often aged are Wuyi rock tea, traditional Tieguanyin and roasted Taiwan oolong. Light, green-style oolong is a tea to drink fresh, and kept too long it goes flat or sour. Moisture is the danger: tea that was not dried and roasted enough takes up damp and turns grassy again. The heavier the roast, the more slowly the tea changes. Over years of storage many keepers roast good oolong again at low heat from time to time to drive off the moisture it has taken in, a skilled job that can cost some quality each round. Others never roast it again and rely on a dry, sealed jar. Kept sealed, away from light, smells and damp, a roasted oolong softens with the years: the roast loses its edge, the body grows smoother and thicker, the liquor deepens towards red-brown, and the high floral aroma fades. There are no agreed ages at which oolong counts as aged.",
+        "approvedAt": "2026-12-25",
+        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:brewing",
+    "pageId": "oolong",
+    "sectionKey": "brewing",
+    "label": "Brewing oolong",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is most often brewed gongfu style, in a small gaiwan or clay pot with plenty of leaf and short steeps, and it stands many rounds. A common start is about 4 to 6 grams to 100 ml, with a first steep of roughly 5 to 15 seconds and 5 to 10 seconds more each round. Light, green-style oolong takes water a little off the boil, about 90 to 95°C; heavily oxidised, roasted and aged oolong takes water at a full boil. Many people pour a quick first rinse to wake tightly rolled leaf. In a larger pot, use less leaf and steep for a few minutes.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is brewed gongfu in a small gaiwan or clay pot with plenty of leaf: about 5 to 7 grams to 100 ml. Most oolong takes water at or near the boil, 95 to 100°C, because tightly rolled leaf needs the heat to open; roasted and aged oolong take a full boil. Rinse quickly and pour it away. Start with 10 to 20 seconds and add 5 to 10 seconds each round, for seven to ten infusions. If it turns bitter, pour sooner rather than cooling the water. Aged oolong wants a clay pot that holds its heat.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:common-impressions",
+    "pageId": "oolong",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "In light, green-style oolong: floral and orchid notes, a creamy or buttery feel and a sweet aftertaste that lingers. In roasted and darker oolong: toasted grain and caramel, wood, stone fruit and a mineral, rock-like character.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:definition",
+    "pageId": "oolong",
+    "sectionKey": "definition",
+    "label": "What oolong is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "乌龙茶",
+        "pinyin": "wūlóng chá",
+        "gloss": "oolong tea"
+      },
+      {
+        "original": "青茶",
+        "pinyin": "qīng chá",
+        "gloss": "blue-green tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is the partly oxidised tea, standing between green tea, which is not oxidised, and red tea, which is oxidised all the way. In Chinese it is also called qing cha, blue-green tea. The range inside it is wide: some oolongs sit close to green tea, floral and creamy, and others close to red tea, roasted, woody and dark-fruited. No single percentage describes the type, and the figures sellers give do not agree.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "oolong:families",
+    "pageId": "oolong",
+    "sectionKey": "families",
+    "label": "The four families",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong"
+    },
+    "terms": [
+      {
+        "original": "岩韵",
+        "pinyin": "yán yùn",
+        "gloss": "rock rhyme"
+      }
+    ],
+    "rev": 1,
+    "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+    "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "All oolong; Taiwan oolong where the origin is Taiwan, its four style sections only on teas named for them",
+        "text": "Oolong is made in four main families, each named for where it comes from and how it is made, not for quality. North Fujian makes Wuyi rock tea, strip-rolled, usually the most oxidised and most roasted, prized for a lasting mineral quality the trade calls rock rhyme. South Fujian, led by Anxi and its Tieguanyin, makes ball-rolled tea. The Phoenix mountain area of Chaozhou in Guangdong makes Dan Cong, strip-rolled and mostly named for its aroma, which comes from the bush and not from added flavour. Taiwan, whose tea came from Fujian, makes mostly light to medium oolong, usually ball-rolled, with high mountain tea the most popular style.",
+        "approvedAt": "2026-11-24",
+        "reason": "Approved by Adrian in chat on 2026-11-24 (Approve all 19)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "oolong:families-why",
     "pageId": "oolong",
     "sectionKey": "families-why",
@@ -711,262 +943,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-A78487EE12DA585C632987D8",
           "EVIDENCE-3B88389BBB196BCB53DF6488"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:history",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "history",
-    "label": "A Ming recipe",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "flower scenting in Ming manuals",
-    "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "flower scenting in Ming manuals",
-        "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-04CCBB4DECA7A18F2988A5BE",
-          "EVIDENCE-00DD99A4BF622F6B16210184"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:living-flower-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "living-flower-why",
-    "label": "The flower is still working",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Osmanthus red tea scented at different leaf moisture levels",
-    "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-    "sourceIds": [
-      "osmanthus-moisture-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Osmanthus red tea scented at different leaf moisture levels",
-        "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C6A9EA1F478A062215976EBE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:making",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "making",
-    "label": "Scenting, yin zhi",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [
-      {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting tea with flowers"
-      }
-    ],
-    "rev": 1,
-    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-        "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-D337B8EF549A20842ABFC4E9",
-          "EVIDENCE-87720DC59874A2BC91412C67"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:natural-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "natural-why",
-    "label": "Osmanthus smell without osmanthus",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-    "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-    "sourceIds": [
-      "beta-ionone-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-        "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-C82354D9169CD1108F2989AD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "osmanthus-scented:notice",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of osmanthus scented tea",
-    "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "general impressions of osmanthus scented tea",
-        "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
-        "evidenceIds": [
-          "EVIDENCE-8C68C82575F0590448844B6E",
-          "EVIDENCE-3EDB8DBBC073AA9758C4A878"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pasha:against-neighbours",
-    "pageId": "pasha",
-    "sectionKey": "against-neighbours",
-    "label": "The quieter neighbour",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-    "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Standing and reputation of Pasha among neighbouring mountains.",
-        "text": "Pasha sits among louder names. It was better known than Hekai before the road brought buyers through Hekai toward Banzhang. Raw pu'er from Pasha is commonly described as full and strong, with a sweetness that returns and stays, sitting between the force of Bulang and the gentler style of Nannuo.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Hekai comparison checked; reputation agrees across the note.",
-        "evidenceIds": [
-          "EVIDENCE-531670ED898BA0707ACD8B61"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "pasha:gardens-and-people",
-    "pageId": "pasha",
-    "sectionKey": "gardens-and-people",
-    "label": "Hani gardens around the villages",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "pasha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "僾尼",
-        "pinyin": "Aini",
-        "gloss": "a branch of the Hani people"
-      }
-    ],
-    "rev": 1,
-    "scope": "People, gardens and tree age at Pasha.",
-    "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "People, gardens and tree age at Pasha.",
-        "text": "The people of Pasha are Hani, of the Aini branch, and their old tea grows on the slopes around the villages as trees, taller and wider spaced than terrace bushes. The older trees are commonly put at a few hundred years, by estimate. Younger planted tea grows on the mountain too, so the village name alone says nothing about tree age.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Agreed across the note; tree age kept as an estimate.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

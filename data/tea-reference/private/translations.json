@@ -2615,6 +2615,10 @@
             {
               "page_id": "menghai-tea-factory",
               "section_key": "maker-history"
+            },
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-name"
             }
           ]
         },
@@ -2649,6 +2653,10 @@
             {
               "page_id": "menghai-tea-factory",
               "section_key": "state-era"
+            },
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-name"
             }
           ]
         }
@@ -64410,6 +64418,247 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "longyuanhao-founder",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Long Yuan Tea",
+        "publisher_role_label": "Tea maker",
+        "title": "Li Zhengxing and the making of Long Yuan Hao",
+        "url": "https://www.longyuanhao.com/Star/artInfo/art_id/127"
+      },
+      "original_title": "李正行",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-E2AC1BE71EDE7B148A1B52FF",
+          "locator": {
+            "heading": "State farm",
+            "section": "State farm",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "e2ac1be71ede7b148a1b52ffd40209629e65f14b64e6d7ff2926642bbad786d3",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "maker"
+            },
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "name-line"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-594F2F28F1315D7582219318",
+          "locator": {
+            "heading": "State farm gardens",
+            "section": "State farm gardens",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "594f2f28f1315d7582219318c4f52de382c7985cba79cbb7be8d066929956b69",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "maker"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-7C531782ADDC5494666B151E",
+          "locator": {
+            "heading": "1999",
+            "section": "1999",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7c531782addc5494666b151ec8349082a9dcb6f9eda0756939761a89c932da9e",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "maker"
+            },
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "name-line"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0C4B253A26363F2AB684151E",
+          "locator": {
+            "heading": "State reform",
+            "section": "State reform",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0c4b253a26363f2ab684151e0d8c8b1622a979ed585077555f51bc649d7d2473",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "maker"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-506DF29D6A6E70037CA0FD30",
+          "locator": {
+            "heading": "2003 company",
+            "section": "2003 company",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "506df29d6a6e70037ca0fd3045ec0719371e3231d8b8c6e91a6ed3af7592ad8d",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "maker"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0243731BB5A56F394E160134",
+          "locator": {
+            "heading": "Old trees",
+            "section": "Old trees",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0243731bb5a56f394e160134a790cd050ab585253132e7116e8443da0aa3c14c",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "maker"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-07A8D3214CBBE785BA97D65E",
+          "locator": {
+            "heading": "The younger son",
+            "section": "The younger son",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "07a8d3214cbbe785ba97d65ea65b54c76316d4dc0d197e8817db8712b51a9b4d",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-FE5A1FC3BFBD5156B824F671",
+          "locator": {
+            "heading": "The father",
+            "section": "The father",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "fe5a1fc3bfbd5156b824f671c444bc62a1401f58649badf95ebb63406b2224f4",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-story"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F8114CBBA6B2C5FBEDBA452B",
+          "locator": {
+            "heading": "What it makes",
+            "section": "What it makes",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f8114cbba6b2c5fbedba452bd4216c5ac59e785de24ad3620e8552f72c44e952",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-story"
+            },
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "name-line"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "longyuanhao-history",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Long Yuan Tea",
+        "publisher_role_label": "Tea maker",
+        "title": "Long Yuan Tea, from its first factory on",
+        "url": "https://www.longyuanhao.com/Tea/artInfo/art_id/94"
+      },
+      "original_title": "龙园茶业",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-15FF6CC53732644E753F1C51",
+          "locator": {
+            "heading": "Menghai factory",
+            "section": "Menghai factory",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "15ff6cc53732644e753f1c516ee4989bc718d0ac8cce8781dac2b51e290f3cb6",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-story"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "longyuanhao-company-profile",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Long Yuan Tea",
+        "publisher_role_label": "Tea maker",
+        "title": "Company profile",
+        "url": "https://www.longyuanhao.com/Outfit/artInfo/art_id/69"
+      },
+      "original_title": "企业概况",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-AAC16650E67272FE39665472",
+          "locator": {
+            "heading": "Menghai factory",
+            "section": "Menghai factory",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "aac16650e67272fe39665472da647f41314b9b284503e981faf3444423c55a10",
+          "uses": [
+            {
+              "page_id": "long-yuan-hao",
+              "section_key": "menghai-name"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -82534,6 +82783,193 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-E2AC1BE71EDE7B148A1B52FF",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "State farm",
+        "section": "State farm",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1980年，他作为技术员，被分配到西双版纳大渡岗，从事茶叶的种植、生产和研究工作，这一干就是三十多年。",
+      "english": "In 1980 he was assigned to Dadugang in Xishuangbanna as a technician, to work on growing, making and studying tea, and he did it for more than thirty years.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-594F2F28F1315D7582219318",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "State farm gardens",
+        "section": "State farm gardens",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "这期间，李正行带领职工种植了数万亩茶园，把大渡岗茶场建设成为了国家二级企业，部分产品分别被评为部优、国优产品。",
+      "english": "In those years Li Zhengxing led the workers in planting tens of thousands of mu of tea garden and built the Dadugang tea farm into a national second-grade enterprise; some of its products were named ministry and national quality products.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-7C531782ADDC5494666B151E",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "1999",
+        "section": "1999",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "李正行把握住了这次机遇，创建了“大渡岗龙园生态茶厂”，并注册了“龙园号”商标。",
+      "english": "Li Zhengxing took this chance, founded the Dadugang Longyuan Ecological Tea Factory and registered the Long Yuan Hao trademark.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-0C4B253A26363F2AB684151E",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "State reform",
+        "section": "State reform",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在1999年，国企改革不断深入，大渡岗茶场也在积极开拓第三产业，希望把职工组织起来，开办一些经营实体。",
+      "english": "In 1999, as the reform of state firms went deeper, the Dadugang tea farm was also opening new lines of business, hoping to organise its workers to start some enterprises.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-506DF29D6A6E70037CA0FD30",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "2003 company",
+        "section": "2003 company",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "为了筹建好西双版纳州茶叶集团公司，2003年11月，李正行在大渡岗龙园生态茶厂的基础上，正式组建了云南西双版纳州古茶山茶业有限公司。",
+      "english": "In November 2003, in preparation for a Xishuangbanna tea group, Li Zhengxing formally set up Yunnan Xishuangbanna Ancient Tea Mountain Tea Co., Ltd. on the base of the Dadugang Longyuan factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-0243731BB5A56F394E160134",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "Old trees",
+        "section": "Old trees",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "公司以股份制形式运作，采取公司+基地+农户的模式，实行生产、加工、销售、科研一条龙的新体制，专门开发、研究、加工西双版纳百年以上的古茶树茶叶。",
+      "english": "The company works as a shareholding firm joining company, growing base and farming families, covering making, processing, selling and research, and is devoted to developing, studying and processing leaf from Xishuangbanna’s old tea trees of a hundred years and more.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-07A8D3214CBBE785BA97D65E",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "The younger son",
+        "section": "The younger son",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就在李正行一心扑在古茶山茶业公司建设和发展中的时候，因为受到他的影响，2005年，他的小儿子李朝建，辞去了国家部委公务员的公职，回到勐海，创办勐海龙园茶厂。",
+      "english": "While Li Zhengxing was giving everything to building up the Ancient Tea Mountain company, his younger son Li Chaojian, influenced by him, resigned in 2005 from a civil service post in a national ministry, went back to Menghai and founded the Menghai Longyuan Tea Factory.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-FE5A1FC3BFBD5156B824F671",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "The father",
+        "section": "The father",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "对于儿子的选择，李正行没有太多的干涉，不过他也没有给儿子太多的支持，他希望他们靠自己的能力去创业，去经营。",
+      "english": "Li Zhengxing did not interfere much with his son’s choice, but he did not give much support either; he hoped his sons would start and run businesses by their own ability.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-F8114CBBA6B2C5FBEDBA452B",
+      "source_id": "longyuanhao-founder",
+      "locator": {
+        "heading": "What it makes",
+        "section": "What it makes",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在李正行这样严格的要求下，李朝建迅速成长起来，勐海龙园茶厂制茶技术日趋成熟，产品独树一帜，规模也逐渐扩大，承担起了“龙园号”中高端普洱茶的生产和销售。",
+      "english": "Under such strict demands from Li Zhengxing, Li Chaojian grew quickly; the Menghai Longyuan factory’s tea making matured, its products stood apart, its size grew, and it took on making and selling Long Yuan Hao’s middle and upper range pu’er.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-15FF6CC53732644E753F1C51",
+      "source_id": "longyuanhao-history",
+      "locator": {
+        "heading": "Menghai factory",
+        "section": "Menghai factory",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "2005年1月6日，龙园茶业所属勐海龙园茶厂在勐海正式成立。",
+      "english": "On 6 January 2005 the Menghai Longyuan Tea Factory, part of Long Yuan Tea, was formally established in Menghai.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
+    },
+    {
+      "evidence_id": "EVIDENCE-AAC16650E67272FE39665472",
+      "source_id": "longyuanhao-company-profile",
+      "locator": {
+        "heading": "Menghai factory",
+        "section": "Menghai factory",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "云南西双版纳州古茶山茶业有限公司勐海龙园茶厂位于西双版纳州勐海县勐海镇，创建于2005年，是一家专业生产、销售精品“龙园号”普洱茶的现代茶叶企业。",
+      "english": "The Menghai Longyuan Tea Factory of Yunnan Xishuangbanna Ancient Tea Mountain Tea Co., Ltd. is in Menghai town, Menghai County, Xishuangbanna. Founded in 2005, it is a modern tea firm that makes and sells fine Long Yuan Hao pu’er.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2027-01-02"
     }
   ]
 }

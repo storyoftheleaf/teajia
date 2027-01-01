@@ -5,6 +5,268 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "naka:against-neighbours",
+    "pageId": "naka",
+    "sectionKey": "against-neighbours",
+    "label": "The fragrant one",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Reputation of Naka tea.",
+    "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "global-tea-hut-2018-03-p45"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Reputation of Naka tea.",
+        "text": "Against Bulang's force, Naka is described as refined and sweet, with a bitter note underneath and plenty of energy. For many years it has fetched the highest price among Mengsong's teas. Some call it the rock tea of pu'er, pointing to the stony ground. Neighbouring Da Manlü measures its own tea against Naka's fragrance.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in three Global Tea Hut articles.",
+        "evidenceIds": [
+          "EVIDENCE-67746C330C01A4C5AD1FF734",
+          "EVIDENCE-C20C3132CADAF1101D8F7A32",
+          "EVIDENCE-C105779A3C091DD440D0DE38"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:history",
+    "pageId": "naka",
+    "sectionKey": "history",
+    "label": "Bamboo tubes and tribute",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhutong cha",
+        "gloss": "tea packed and dried in a bamboo tube"
+      }
+    ],
+    "rev": 1,
+    "scope": "Tribute tradition and recent market history.",
+    "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Tribute tradition and recent market history.",
+        "text": "Naka's old name rests on tea packed into bamboo tubes. It is told that this tea went as tribute to the local government of the region, and to the king of Burma too. Young people from the mountain still take tubes of homemade tea down with them to trade for basic supplies. In the pu'er boom Naka's prices rose, and in the crash of 2007 they fell to the bottom before recovering.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Tribute told as told; the buying company is not named or mentioned.",
+        "evidenceIds": [
+          "EVIDENCE-0DAAA33795875C9624189924",
+          "EVIDENCE-A8B92BEC84426FE0305FB338",
+          "EVIDENCE-10BA6727F77A0685922914ED"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:mengsong-mountain",
+    "pageId": "naka",
+    "sectionKey": "mengsong-mountain",
+    "label": "Mengsong, and which Mengsong",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "勐宋",
+        "pinyin": "Mengsong",
+        "gloss": "the Menghai township and its mountain"
+      },
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the smooth bamboo ridge, the high peak"
+      },
+      {
+        "original": "小勐宋",
+        "pinyin": "Xiao Mengsong",
+        "gloss": "Little Mengsong, in Jinghong"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Mengsong mountain and the two places named Mengsong.",
+    "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15",
+      "wang-xishuangbanna-metabolomics-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Mengsong mountain and the two places named Mengsong.",
+        "text": "The mountain behind Naka is Huazhu Liangzi, about 2430 metres and the highest point in Xishuangbanna. Menghai's Mengsong is a township facing Nannuo across the Liusha river. Jinghong has a Mengsong of its own, a village in Damenglong town known as Little Mengsong. They are different places, and a label that says only Mengsong does not tell you which.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Two Mengsongs confirmed in two sources; peak height from Global Tea Hut.",
+        "evidenceIds": [
+          "EVIDENCE-BA4B0FB061D4CEBC059AF5E4",
+          "EVIDENCE-861FEBA1DF248385AC347560",
+          "EVIDENCE-15E8ADB4530F1CDE4484A1B4"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:school-story",
+    "pageId": "naka",
+    "sectionKey": "school-story",
+    "label": "Six hours to school, with tea to trade",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [
+      {
+        "original": "竹筒茶",
+        "pinyin": "zhútǒng chá",
+        "gloss": "bamboo tube tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Naka schoolchildren and their tea, told in 2018.",
+    "text": "Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.\n\nWhen Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.\n\nAt bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.\n\nIn 2003 the tea from their village sold for more than Banzhang's.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Naka schoolchildren and their tea, told in 2018.",
+        "text": "Naka's leaf is small for Yunnan. Its tea is fragrant and sweet, with a bitter note underneath, and the Lahu who live there still pack it into bamboo tubes.\n\nWhen Naka's teenagers went down to middle school, the walk took about six hours. They carried bamboo tubes of tea from home and traded them for what they needed. At the weekend they walked back up, from dawn until dusk.\n\nAt bedtime the teachers often had to go out looking for them. They weren't used to sleeping in concrete rooms. They would be outside somewhere, asleep by a fire under the stars, not bothered by the dark or the mosquitoes.\n\nIn 2003 the tea from their village sold for more than Banzhang's.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-138E197B09036CB2CCD74EE2",
+          "EVIDENCE-7652D57F4CB4567840845D73",
+          "EVIDENCE-A40DC83969CF391703010774"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:seed-why",
+    "pageId": "naka",
+    "sectionKey": "seed-why",
+    "label": "Why no two trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+    "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024",
+      "global-tea-hut-2018-03-p04"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Seed propagation at Naka and DNA of old trees across Xishuangbanna.",
+        "text": "A tea tree grown from a cutting is a copy of its parent. A tree grown from seed is a new mix of two parents, and Naka's old gardens are seed grown, which is why leaf size and bud colour change from tree to tree. DNA work shows how deep the mixing goes in the region. A 2024 study of 469 ancient Assam tea trees in Yunnan found three gene pools, and judged 68 percent of the Xishuangbanna trees to be intermediates between the Puer and Lincang pools. Old gardens like these are crowds of related individuals, not rows of one plant.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Figures checked in the abstract; agrees with the live Yunnan page.",
+        "evidenceIds": [
+          "EVIDENCE-0A414DB7AF07BD58463A227D",
+          "EVIDENCE-1D74390272AE91722281D8A8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "naka:trees",
+    "pageId": "naka",
+    "sectionKey": "trees",
+    "label": "Small leaves on rocky ground",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "naka"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The tea trees of Naka.",
+    "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p04",
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The tea trees of Naka.",
+        "text": "Much of Yunnan's pu'er comes from large-leaf trees. Naka is known for old trees whose leaf is on the smaller side, with other plants living on their bark. They are grown from seed, so leaf size differs from tree to tree and some put out purple buds. On the rocky peaks of Mengsong, old tea trees grow straight out of cracks in the stone.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Larger leaved trees sentence removed: not supported.",
+        "evidenceIds": [
+          "EVIDENCE-E639CFF4711D154288DBD888",
+          "EVIDENCE-E20CF8807E91EED265B65BF3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "naka:where-it-is",
     "pageId": "naka",
     "sectionKey": "where-it-is",
@@ -693,255 +955,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-3EB9D2A81458FB730EF5AD4C"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nanshan-bai-mao:medal",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "medal",
-    "label": "The medal from a fair that wasn’t there",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is the one held in San Francisco in 1915 to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nantou:altitude-bands",
-    "pageId": "nantou",
-    "sectionKey": "altitude-bands",
-    "label": "Low, middle and high Nantou",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
-    "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
-        "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nantou:lugu-dong-ding",
-    "pageId": "nantou",
-    "sectionKey": "lugu-dong-ding",
-    "label": "Lugu and Dong Ding",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu; Dong Ding township"
-      }
-    ],
-    "rev": 2,
-    "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
-    "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
-        "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Taiwan oolong page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "Where Lugu and Dong Ding sit within Nantou; does not define Dong Ding oolong itself.",
-        "text": "Lugu Township, in the south west of Nantou, is where Dong Ding oolong comes from, and it is the best known tea place in the county. Lugu has grown tea for sale since the nineteenth century, and Dong Ding mountain is covered in gardens. For what Dong Ding oolong is and how it is made, see the Dong Ding page. What this page adds is its place: Lugu sits in the middle belt of Nantou, below the high mountain gardens, so it is a county of roasted teas as well as light ones.",
-        "approvedAt": "2026-12-25",
-        "reason": "Corrected after the fact check of older pages under Adrian's written rules, 2026-12-25.",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nantou:ren-ai-and-lishan",
-    "pageId": "nantou",
-    "sectionKey": "ren-ai-and-lishan",
-    "label": "Ren'ai Township and Lishan",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "仁愛",
-        "pinyin": "Rén'ài",
-        "gloss": "Ren'ai Township"
-      }
-    ],
-    "rev": 1,
-    "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
-    "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ren'ai Township's high mountain tea, and that Lishan and Alishan are in other counties; Dayuling's county is disputed.",
-        "text": "Ren'ai Township, in the east of Nantou, grows high mountain tea at roughly 1,100 to 2,000 metres. Lishan is next door but is not in Nantou. Sources place it in Taichung, and sellers sell it as its own name for tea grown above about 1,800 metres. Teas from the high ground between the two, such as Dayuling, are placed in different counties by different sources, so a seller's county for them is not safe to assume. Alishan, often named with these, is in Chiayi County.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nantou:road-story",
-    "pageId": "nantou",
-    "sectionKey": "road-story",
-    "label": "The soldiers who stayed on the mountain",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "荣民",
-        "pinyin": "róngmín",
-        "gloss": "veterans"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Taiwan has a wall of mountains down the middle, and Nantou lies up against it. Once there was no road across. The one they built climbs from the plain to more than three thousand metres, and in some places it’s cut through sheer rock.\n\nTen thousand former soldiers built it. They had come over from China around 1949 with the army that lost the civil war. They thought they’d be home in three years. They waited for forty. They had left mothers there, and wives. Now they were out of the army, and they went up the mountain with pickaxes and dynamite and hardly any machines. Two hundred and twelve of them died on that road.\n\nWhen it was done, some of them stayed up there. They cleared the ground along the road and planted fruit and tea, and lived from it. One of the farms they started is Qingjing, in the hills of Nantou. People go there on holiday now, and many of them don’t know who made it.",
-    "sourceIds": [
-      "peoples-daily-veterans-2013"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Taiwan has a wall of mountains down the middle, and Nantou lies up against it. Once there was no road across. The one they built climbs from the plain to more than three thousand metres, and in some places it’s cut through sheer rock.\n\nTen thousand former soldiers built it. They had come over from China around 1949 with the army that lost the civil war. They thought they’d be home in three years. They waited for forty. They had left mothers there, and wives. Now they were out of the army, and they went up the mountain with pickaxes and dynamite and hardly any machines. Two hundred and twelve of them died on that road.\n\nWhen it was done, some of them stayed up there. They cleared the ground along the road and planted fruit and tea, and lived from it. One of the farms they started is Qingjing, in the hills of Nantou. People go there on holiday now, and many of them don’t know who made it.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-702DB024CC96B147AC916705",
-          "EVIDENCE-E199F13432B4A17C520B8894"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "nantou:shan-lin-xi",
-    "pageId": "nantou",
-    "sectionKey": "shan-lin-xi",
-    "label": "Shan Lin Xi",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "杉林溪",
-        "pinyin": "Shānlínxī",
-        "gloss": "Shan Lin Xi"
-      }
-    ],
-    "rev": 1,
-    "scope": "Shan Lin Xi's county, township and character; altitude stated as disputed.",
-    "text": "Shan Lin Xi is a high mountain tea area in Zhushan Township, in Nantou, and it is described as lying near Dong Ding. Its gardens are among the county's highest and are known for bamboo forest, mist and steep slopes. Places quote its altitude differently, from the low hundreds of metres up to about 1,950 metres in one account and 1,600 to 1,800 metres in another, so no single range is safe to state.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Shan Lin Xi's county, township and character; altitude stated as disputed.",
-        "text": "Shan Lin Xi is a high mountain tea area in Zhushan Township, in Nantou, and it is described as lying near Dong Ding. Its gardens are among the county's highest and are known for bamboo forest, mist and steep slopes. Places quote its altitude differently, from the low hundreds of metres up to about 1,950 metres in one account and 1,600 to 1,800 metres in another, so no single range is safe to state.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

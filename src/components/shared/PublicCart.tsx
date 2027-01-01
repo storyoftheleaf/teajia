@@ -34,6 +34,7 @@ import { checkoutDestination, checkoutDetailsStorageKey, isUsDelivery, readCheck
 import { readRecentOrderRequests, rememberRecentOrderRequest, recentOrderRequestPath, type RecentOrderRequest } from '../../lib/recentOrderRequests';
 import { PhoneNumberInput } from './PhoneNumberInput';
 import { tileFill } from './tileFill';
+import { twoPlaceOrder } from '../../lib/twoPlaceTea';
 
 export interface PublicCartProps {
   storeSlug: string;
@@ -182,12 +183,20 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const detailKey = checkoutDetailsStorageKey(activeUserId);
   const pendingKey = pendingOrderStorageKey(storeSlug, activeUserId);
   const [entered, setDetails] = useState(() => readCheckoutDetails(isBaliStore, activeUserId, currency));
-  const details: CheckoutDetails = !isBaliStore && entered.delivery !== 'international'
+  const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
+  // A tea kept in two places decides where its order can go: a whole cake ships, a part is handed over in Bali.
+  const twoPlace = useMemo(() => twoPlaceOrder(cart.map(item => ({
+    id: item.id, packGrams: item.packGrams ?? item.quantityGrams, packs: item.packs ?? 1, pieceGrams: item.wholePieceGrams,
+    stockG: catalogue?.find(entry => entry.id === item.id)?.stock_g,
+  }))), [cart, catalogue]);
+  const details: CheckoutDetails = entered.delivery !== 'international' && (!isBaliStore || twoPlace.goes === 'ships')
     ? { ...entered, delivery: 'international' }
+    : twoPlace.goes === 'bali' && entered.delivery === 'international' ? { ...entered, delivery: 'bali-pickup' }
     : entered.delivery === 'bali-gosend' && !dryTeaOnly ? { ...entered, delivery: 'bali-pickup' } : entered;
   // Somewhere the shop does not ship to yet: the order goes to the shop as a
   // question on WhatsApp, and nothing is saved until the shop has answered.
-  const [elsewhere, setElsewhere] = useState(false);
+  const [elsewhereChosen, setElsewhere] = useState(false);
+  const elsewhere = elsewhereChosen && twoPlace.goes !== 'bali';
   const [elsewhereCountry, setElsewhereCountry] = useState('');
   const account = useAppStore(state => state.authUser);
   const [replyChoice, setReplyChoice] = useState<'whatsapp' | 'website' | null>(() => (details.contact.includes('@') ? 'website' : null));
@@ -229,7 +238,6 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
 
   // The basket is kept in the browser: price it again from today's catalogue each time it opens.
   const repricePublicCart = useAppStore(s => s.repricePublicCart);
-  const catalogue = useCartCatalogue(storeSlug, isOpen && cart.length > 0);
   const [repricedIds, setRepricedIds] = useState<string[]>([]);
   useEffect(() => {
     // A refresh must not replace the submitted basket while we await the
@@ -252,7 +260,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const channel: ReplyChannel = replyChoice === 'website' || !channels.whatsapp ? 'website' : 'whatsapp';
   const subtotal = useMemo(() => cart.reduce((total, item) => total + item.totalPrice, 0), [cart]);
   const paymentUnavailable = isFixedPackOrder && canBePaid === false;
-  const unavailable = checkoutState !== 'ready' || paymentUnavailable;
+  const unavailable = checkoutState !== 'ready' || paymentUnavailable || Boolean(twoPlace.problem);
   /* The shop keys yuan and Taiwan dollars as 'Yuan' and 'NT'; an order names
      its money by ISO code, which is what the server checks for. Sending the
      shop key refused every order placed in yuan with "Currency must be a
@@ -326,11 +334,13 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
 
   useEffect(() => {
     const { address: _privateAddress, dropoff: _privateDropoff, ...savedDetails } = details;
+    // A choice the cake forced is not the buyer's own, so it is never remembered.
+    if (twoPlace.goes) savedDetails.delivery = entered.delivery;
     try {
       if (Object.entries(savedDetails).some(([key, value]) => key !== 'delivery' && value.trim())) localStorage.setItem(detailKey, JSON.stringify(savedDetails));
       else localStorage.removeItem(detailKey);
     } catch { /* Storage is optional: it must never block an order. */ }
-  }, [details, detailKey]);
+  }, [details, detailKey, twoPlace.goes, entered.delivery]);
 
   useEffect(() => {
     if (!undoItem || undoFocused || isPersisting) return;
@@ -408,7 +418,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
   const submitOrder = async (event: React.FormEvent) => {
     event.preventDefault();
     if (saving.current || placedOrder || elsewhere) return;
-    if (unavailable) { setCheckoutError(paymentUnavailable ? 'This seller cannot accept payment right now.' : 'We could not check the shop. Please retry.'); return; }
+    if (unavailable) { setCheckoutError(twoPlace.problem ?? (paymentUnavailable ? 'This seller cannot accept payment right now.' : 'We could not check the shop. Please retry.')); return; }
     if (baliMethod && !Number.isSafeInteger(baliSubtotal)) {
       const refreshed = await refreshRates();
       setCheckoutError(rateToUsd(refreshed.data ?? [], 'IDR')
@@ -738,7 +748,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 if (focus) focusPack(item, grams, focus);
               }}
             />)}</div>
-            {unavailable && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>
+            {unavailable && !twoPlace.problem && <div role="status" className={`${T.bodyLight} text-tea-text bg-tea-surface p-3`}>
               <p>{paymentUnavailable ? 'This seller cannot accept payment right now.' : checkoutState === 'loading' ? 'Checking the shop’s ordering details…' : 'We could not check the shop. Your basket is safe.'}</p>
               {checkoutState === 'error' && onRetryStore && <button type="button" onClick={onRetryStore} className="checkout-text-action">Retry shop details</button>}
             </div>}
@@ -748,7 +758,8 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 {DELIVERY_TILES.map(([value, main, label]) => {
                   if (value === 'elsewhere' && !askElsewhere) return null;
                   const selected = value === (elsewhere ? 'elsewhere' : details.delivery);
-                  const disabled = value === 'bali-gosend' && !dryTeaOnly;
+                  const inBali = value === 'bali-gosend' || value === 'bali-pickup';
+                  const disabled = (value === 'bali-gosend' && !dryTeaOnly) || (twoPlace.goes === 'ships' && inBali) || (twoPlace.goes === 'bali' && !inBali);
                   return <label key={value} className={deliveryTile(selected)}>
                     <input type="radio" name="delivery" value={value} aria-label={label} disabled={disabled} checked={selected} onChange={() => {
                       setElsewhere(value === 'elsewhere');
@@ -761,12 +772,15 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
                 })}
               </div>}
               {isBaliStore && !dryTeaOnly && <p className={`${T.bodyLight} text-tea-text-sec`}>GoSend is for dry tea only. You can pick up teaware in Ubud.</p>}
+              {(twoPlace.goes || twoPlace.problem) && <p role="status" className={`${T.bodyLight} text-tea-text-sec`}>{twoPlace.problem ?? (twoPlace.goes === 'ships'
+                ? 'Your cake ships on its own from Hong Kong.'
+                : 'Your tea comes from the open cake in Bali, so it stays in Bali.')}</p>}
               {elsewhere ? <div className="space-y-3">
                 <div className="space-y-1">
                   <label className="block font-body text-ui-13 text-tea-text-sec" htmlFor="checkout-elsewhere-country">Where are you?</label>
                   <input id="checkout-elsewhere-country" value={elsewhereCountry} onChange={event => setElsewhereCountry(event.target.value)} autoComplete="country-name" maxLength={80} placeholder="Country" className="checkout-input" />
                 </div>
-                <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">Ask us on WhatsApp if we can send this order to you.</p>
+                <p className="font-body text-ui-13 leading-relaxed text-tea-text-sec">{twoPlace.goes === 'ships' ? 'Ask us on WhatsApp for the shipping cost to you from Hong Kong.' : 'Ask us on WhatsApp if we can send this order to you.'}</p>
               </div> : <>
               {baliMethod === 'gosend' ? <>
                 <div className="space-y-1">
@@ -874,7 +888,7 @@ export const PublicCart: React.FC<PublicCartProps> = ({ storeSlug, storeName, ca
             <span className="num whitespace-nowrap text-ui-26 leading-none text-tea-text"><span className="sr-only">{dryTeaOnly ? 'Tea subtotal' : 'Tea & teaware subtotal'} </span>{cartSubtotal}</span>
             <span className="font-body text-ui-11 leading-none text-tea-text-sec">{elsewhere ? 'We answer on WhatsApp' : quoteBeforePayment ? 'Subtotal · nothing due now' : 'Shipping charged later'}</span>
           </div>
-          {elsewhere && askElsewhere
+          {elsewhere && askElsewhere && !twoPlace.problem
             ? <a className="btn-primary btn-words btn-sm grow shrink-0" href={buildWhatsAppUrl(whatsappNumber!, elsewhereMessage)} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
             : isPersisting
             ? <span role="status" className="font-body text-ui-15 text-tea-text">Saving request…</span>

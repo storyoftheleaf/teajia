@@ -5,6 +5,230 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "tongqinghao:old-and-new",
+    "pageId": "tongqinghao",
+    "sectionKey": "old-and-new",
+    "label": "The old house and the name today",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "end of private house, modern company",
+    "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "end of private house, modern company",
+        "text": "War from 1937 wore down the old shops of Yiwu, and after 1949 private firms passed into joint and then state ownership until none was left. The leaf went to state factories. The name is used again today by a company in Jinghong, recognised as a Yunnan heritage brand in 2011. A cake from that company is a modern tea, and its leaf and year are read from its own wrapper.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and entry opened",
+        "evidenceIds": [
+          "EVIDENCE-4A1DAF12162BF1AE07B59DD0",
+          "EVIDENCE-9CCD5A991250CF9E28BC177B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who",
+    "pageId": "tongqinghao",
+    "sectionKey": "who",
+    "label": "A Yiwu house of the Liu family",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [
+      {
+        "original": "同庆",
+        "pinyin": "tong qing",
+        "gloss": "shared celebration"
+      },
+      {
+        "original": "刘汉成",
+        "pinyin": "Liu Hancheng",
+        "gloss": "Liu forebear who traded tea"
+      },
+      {
+        "original": "石屏",
+        "pinyin": "Shiping",
+        "gloss": "county in southern Yunnan"
+      }
+    ],
+    "rev": 1,
+    "scope": "family, founding, name",
+    "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "family, founding, name",
+        "text": "Tongqinghao, also written Tong Qing Hao, was a family tea firm in Yiwu, in the south of Yunnan. Its owners, the Liu family, came from Hunan by way of Shiping county, whose traders built most of the Yiwu tea shops under the Qing. A Liu forebear was trading tea by 1725, and accounts put the founding of the shop at 1735 or 1736. The name is taken from a phrase meaning that all under heaven celebrate together.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article read in full and encyclopedia entry opened; both founding years confirmed",
+        "evidenceIds": [
+          "EVIDENCE-3AD87BEDB1E56C436DB99E34",
+          "EVIDENCE-227D3244DFCD7A4FC06A76B8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tongqinghao:who-holds-the-name",
+    "pageId": "tongqinghao",
+    "sectionKey": "who-holds-the-name",
+    "label": "When the name is on a label",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "tongqinghao",
+        "tongqing"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "copies and reuse of the name",
+    "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "wikipedia-tongqinghao-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "copies and reuse of the name",
+        "text": "The old labels were copied while the house was still working, which is why it changed its slip, and the name has been taken up again by later makers. So the name on a wrapper does not by itself tell you who pressed a cake or when. The maker's full company name, printed on the wrapping, is what places it.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Copies confirmed in the opened entry; reuse of the name in the article",
+        "evidenceIds": [
+          "EVIDENCE-5AFF157249E7095ED2861D60",
+          "EVIDENCE-B9ED84C4A941DFD11B8A813C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:burden-why",
+    "pageId": "tribute-tea",
+    "sectionKey": "burden-why",
+    "label": "Why an honour was a burden",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "斤",
+        "pinyin": "jin",
+        "gloss": "a Chinese weight unit"
+      }
+    ],
+    "rev": 1,
+    "scope": "the burden of tribute as described in a Ming memorial",
+    "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the burden of tribute as described in a Ming memorial",
+        "text": "Tribute came due at the worst moment. The court wanted the first spring buds, and spring is also when fields are ploughed and sown. A Ming official, Cao Hu, wrote to the throne that men left the plough and women the loom to pick and make it, that the barley and wheat were not yet ripe, that collectors passed only one lot in ten, and that families paid bribes to get through. He also found far more tea collected than ever reached the palace: over a thousand jin gathered, no more than twenty handed in. He wrote this more than a century after the first Ming emperor had tried to ease the load on tea households.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (1 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-2D3826A7FC32A3C87D22DFD3"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "tribute-tea:definition",
+    "pageId": "tribute-tea",
+    "sectionKey": "definition",
+    "label": "Tea sent to the court",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tribute-tea"
+    },
+    "terms": [
+      {
+        "original": "贡茶",
+        "pinyin": "gong cha",
+        "gloss": "tribute tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "the historical institution of tribute tea in China",
+    "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+    "sourceIds": [
+      "global-tea-hut-2017-04-p53",
+      "wikipedia-zh-gongcha"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "the historical institution of tribute tea in China",
+        "text": "Tribute tea, gong cha, was tea sent to the ruler as a due. Under the tribute system a province sent its specialities to the palace as a form of tax, and tea was among them from early times until the end of the Qing. The word names where a tea went and who had to supply it. It does not name a plant, a place or a way of making, so very different teas have carried it: whisked cake, loose bud and compressed pu'er.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Each cited sentence checked against its source (2 opened); wording trimmed to what they say.",
+        "evidenceIds": [
+          "EVIDENCE-7CE77D4DF6E0A0E35D895F45",
+          "EVIDENCE-B6EE514DCDC4BB168E9443FF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "tribute-tea:ming-history",
     "pageId": "tribute-tea",
     "sectionKey": "ming-history",
@@ -693,261 +917,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-158C45BC489ACEAC131108C0",
           "EVIDENCE-7C7B0EE3359A7A1340440559"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:definition",
-    "pageId": "ujihikari",
-    "sectionKey": "definition",
-    "label": "What Ujihikari is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [
-      {
-        "original": "うじひかり",
-        "pinyin": "Ujihikari",
-        "gloss": "cultivar name; can be read as light of Uji"
-      },
-      {
-        "original": "玉露",
-        "pinyin": "gyokuro",
-        "gloss": "shaded, rolled green tea"
-      },
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "leaf grown in shade and dried unrolled, for grinding"
-      },
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Origin, breeder, year, use",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Landrace origin quoted; institute, 1954 list and present use in Kyoto Prefecture papers",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Ujihikari is an Uji tea cultivar for gyokuro and for tencha, the leaf ground into matcha. The Kyoto prefectural tea research institute selected it from the old seed-grown teas of the district, and it was on the list of plants the prefecture recommended to its growers in 1954. With Asahi and Samidori it is one of the plants Kyoto’s tencha is mainly grown from today.\n\nThe name is light of Uji.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "ujihikari:plant",
-    "pageId": "ujihikari",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "ujihikari"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Leaf form, scent, hardiness",
-    "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Leaf form, scent, hardiness",
-        "text": "Its leaf is thin and soft, with a wavy look that sets it apart in the garden, and that softness gives gyokuro and tencha of good shape and colour. Under shade it can take on a fresh scent of the sea. It stands cold less well than its companions, and its resistance to anthracnose is middling.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kyoto institute and two specialist places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:bitaco",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "bitaco",
-    "label": "Bitaco, tea beside a cloud forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Bitaco and its plantation",
-    "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Bitaco and its plantation",
-        "text": "The department's tea is tied to Bitaco, a rural district at the southern end of La Cumbre municipality, in the hills of the Western range. Its Chicoral section, at about 1,900 metres, has a tea plantation, many small farms and much of the Bitaco River Forest Reserve, set up in 1973 to protect cloud forest and the river's headwaters.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both articles opened; plantation name left out",
-        "evidenceIds": [
-          "EVIDENCE-0B8F9C9ACEBA0AF4515764C2",
-          "EVIDENCE-E99B4F649C7080E42F2A09D6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:mountain-setting",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "mountain-setting",
-    "label": "Fog at the pass",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Terrain around the plantation",
-    "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-    "sourceIds": [
-      "wikipedia-chicoral",
-      "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Terrain around the plantation",
-        "text": "The setting is a mountain one. From Bitaco a foggy, forested pass at about 2,100 metres leads over to Dapa and down toward the Cauca Valley, and Chicoral is reached only by unpaved roads. Tea here grows at a tropical latitude, where height supplies the cool.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Pass, fog and roads read in both articles",
-        "evidenceIds": [
-          "EVIDENCE-079874402050A7064DC0C9D6",
-          "EVIDENCE-7FA60CD1A924D993190C4448"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "valle-del-cauca:where-it-is",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "where-it-is",
-    "label": "Where Valle del Cauca is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The department's location and land",
-    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-    "sourceIds": [
-      "wikipedia-valle-del-cauca"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The department's location and land",
-        "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Department article opened",
-        "evidenceIds": [
-          "EVIDENCE-F447D79F4CF50553C200C477"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wakocha:definition",
-    "pageId": "wakocha",
-    "sectionKey": "definition",
-    "label": "Red tea from Japan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "wakocha",
-        "japanese black tea",
-        "japanese red tea"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Wakocha just means Japanese red tea. Many of the bushes were planted for green tea, and the red tea they give is mild and soft. The name is young. It was suggested in 2003, after farmers had begun to make red tea again.",
-    "sourceIds": [
-      "sohu-japanese-red-tea-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Wakocha just means Japanese red tea. Many of the bushes were planted for green tea, and the red tea they give is mild and soft. The name is young. It was suggested in 2003, after farmers had begun to make red tea again.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-4876060FF17DBFBF34014EE2"
         ]
       }
     ],

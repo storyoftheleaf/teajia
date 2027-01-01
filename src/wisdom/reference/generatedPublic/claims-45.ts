@@ -3,6 +3,138 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "se-zhong:in-its-place",
+    "pageId": "se-zhong",
+    "sectionKey": "in-its-place",
+    "label": "Sold under a better name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi",
+        "fujian"
+      ],
+      "name_any": [
+        "se zhong",
+        "sezhong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ben Shan looks so much like Tie Guan Yin that it is hard to tell them apart, and it is often sold as one. So are Mao Xie and Huang Jin Gui. There’s nothing wrong with the tea. It is only the name that isn’t true.",
+    "sourceIds": [
+      "jianshu-se-zhong-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "se-zhong:singapore-story",
+    "pageId": "se-zhong",
+    "sectionKey": "singapore-story",
+    "label": "The tea the overseas Chinese drank",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "anxi",
+        "fujian"
+      ],
+      "name_any": [
+        "se zhong",
+        "sezhong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白新春",
+        "pinyin": "bái xīnchūn",
+        "gloss": "Pek Sin Choon"
+      },
+      {
+        "original": "侨销茶",
+        "pinyin": "qiáo xiāo chá",
+        "gloss": "tea for the Chinese overseas"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The famous name was Tie Guan Yin. What people drank more of was the rest.\n\nIt went from Anxi to Singapore, Malaya and Indonesia, where so many southern Fujianese had gone to work, and Anxi families opened shops there to sell it. A man named Bai Jin’ou came to Singapore with his mother in 1910. He walked the streets every day with a pole of tea across his shoulders, calling out. In 1925 he put down the pole and opened a small shop. Pek Sin Choon, as it is said there, is still in business.\n\nThe shops all sold teas with the same names, so each one drew its own picture on the packet. One had the mad monk Jigong, one a white elephant, one a cock crowing on top of the globe.\n\nIn 1967 the head of the Singapore tea merchants wrote about it in a newspaper. Of the Anxi teas, Tie Guan Yin costs the most, he said, but what sells most is Se Zhong and Oolong.",
+    "sourceIds": [
+      "mindu-overseas-tea-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sencha:definition",
+    "pageId": "sencha",
+    "sectionKey": "definition",
+    "label": "What sencha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "煎茶",
+        "pinyin": "sencha",
+        "gloss": "simmered or infused tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "name, process family, share of production, difference from matcha and gyokuro",
+    "text": "Sencha is Japan's everyday leaf tea and most of what the country makes: a green tea whose fresh leaf is steamed, then kneaded, rolled into thin straight needles and dried. The name is usually read as infused tea and marks it off from matcha, where the powdered leaf is drunk whole. It is grown in the open, or shaded only briefly, which separates it from gyokuro.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-sencha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "sencha:history",
+    "pageId": "sencha",
+    "sectionKey": "history",
+    "label": "A way of rolling from 1738",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "sencha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永谷宗円",
+        "pinyin": "Nagatani Soen",
+        "gloss": "Uji tea maker credited with the method"
+      }
+    ],
+    "rev": 1,
+    "scope": "origin of the rolling method and mechanisation",
+    "text": "Before the 18th century most of the tea made in Japan was tencha, the leaf that is ground for matcha. In 1738 Nagatani Soen, of Ujitawara near Uji, introduced the method of rolling steamed leaf that sencha still follows, so that whole leaf gave its flavour to hot water. Infused tea was then in fashion among people drawn to Chinese letters and arts. Hand rolling split into many schools, and rolling machines, the first of them in 1896, slowly took over the work.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "sencha:making",
     "pageId": "sencha",
     "sectionKey": "making",
@@ -828,126 +960,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Raw pu'er in general",
     "text": "Maocha is pressed into cakes, bricks and tuo, small bowl shapes, either under a stone or by a hydraulic press; a stone-pressed cake is looser than a machine-pressed one. Pressing began so the tea could travel: compact cakes packed well onto pack animals on the old trade routes. It also decides how a tea ages, because a tight, large cake changes slowly and a loose or small one faster.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sheng:processing",
-    "pageId": "sheng",
-    "sectionKey": "processing",
-    "label": "From maocha to finished tea",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sheng Pu’er",
-    "text": "Maocha names an intermediate state in tea production, while sheng describes the tea as it reaches the drinker. Sheng material may be sorted, dried, left loose, or steamed and compressed; the two terms overlap, but they describe the tea from different viewpoints.",
-    "sourceIds": [
-      "teaguardian-raw-cooked-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "sheng:storage",
-    "pageId": "sheng",
-    "sectionKey": "storage",
-    "label": "Storage",
-    "axis": "process",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Sheng"
-    },
-    "terms": [
-      {
-        "original": "干仓",
-        "pinyin": "gān cāng",
-        "gloss": "dry storage"
-      },
-      {
-        "original": "湿仓",
-        "pinyin": "shī cāng",
-        "gloss": "humid storage"
-      }
-    ],
-    "rev": 2,
-    "scope": "Raw pu'er in general",
-    "text": "Raw pu’er ages partly through slow oxidation and partly through the work of microbes, so heat and humidity decide how fast it changes. Humid, warm stores, the traditional storage of Hong Kong and Guangdong, change it quickly; dry, cool stores, with Kunming as the usual example, change it slowly and keep it brighter, and a store that is too dry can leave a tea stalled and green. The trade does not agree whether humid storage is a flaw or a style of its own.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shi-da-cha:aroma-why",
-    "pageId": "shi-da-cha",
-    "sectionKey": "aroma-why",
-    "label": "Where its flower comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas made in one study; aroma compounds and gene activity.",
-    "text": "The 2023 study made green tea from five Shi Da Cha lines and from two other varieties, Fu Zao number 2 and Shu Cha Zao, to see what the bush itself brings. The Shi Da Cha teas came out relatively high in linalool, linalool oxide, geraniol and jasmone, all compounds with a flowery smell. In the leaf, most of the key genes for building linalool, indole and nerolidol were more active too. Catechins and total amino acids hardly differed, apart from Shu Cha Zao. So the plant seems to matter more to the scent of Hou Kui than to its strength.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shi-da-cha:definition",
-    "pageId": "shi-da-cha",
-    "sectionKey": "definition",
-    "label": "What Shi Da Cha is",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [
-      {
-        "original": "柿大茶",
-        "pinyin": "shi da cha",
-        "gloss": "persimmon large tea"
-      },
-      {
-        "original": "太平猴魁",
-        "pinyin": "tai ping hou kui",
-        "gloss": "the green tea made from it"
-      }
-    ],
-    "rev": 1,
-    "scope": "Nature of the plant and its main use.",
-    "text": "Shi Da Cha, persimmon large tea, is the local bush of the old Taiping county in southern Anhui, now Huangshan District. It is a large leaved kind raised from seed and not a single clone, and its young shoots are the main leaf for Tai Ping Hou Kui. That tea is pressed flat with each shoot kept whole, so it depends on a bush that puts out long, sturdy ones.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "shi-da-cha:strains",
-    "pageId": "shi-da-cha",
-    "sectionKey": "strains",
-    "label": "Named strains inside it",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "shi-da-cha"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Five selections compared in one study.",
-    "text": "Because it comes from seed, Shi Da Cha is many kinds of bush, and growers and researchers have drawn lines out of it. A 2023 study compared five: Gao Jia Zao, Huang Zhong, Guang Yang Zao and Shi Da Cha numbers 2 and 6. They are not all close relatives. In the family tree Gao Jia Zao and Huang Zhong sat near two outside varieties used for comparison, while the other three stood well apart.",
-    "sourceIds": [
-      "zhou-2023-shidacha"
-    ],
     "reviewState": "approved"
   }
 ];

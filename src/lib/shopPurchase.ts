@@ -1,5 +1,6 @@
 import type { InventoryItem } from '../types';
 import { openingPart, pieceWeightWords } from './oldPressedTea';
+import { isTwoPlaceTea } from './twoPlaceTea';
 import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf, snapToUnit, TEA_PRICING, wholePieceOf } from './teaPricing';
 
 export const ORDERS_PAUSED_MESSAGE = 'Ordering is paused while we count this tea.';
@@ -7,6 +8,13 @@ export const ORDERS_PAUSED_MESSAGE = 'Ordering is paused while we count this tea
 /** One complete pack quote, shared by the catalogue and product page. */
 export function teaPurchaseQuote(item: InventoryItem, preferredGrams = 50) {
   if (item.ordersPaused) return null;
+  // A tea in two places sells by the whole cake or the part, never by the gram.
+  if (isTwoPlaceTea(item.id)) {
+    const wanted = Number.isFinite(preferredGrams) ? preferredGrams : 0;
+    const part = openingPart(item, item.stock_g, wanted);
+    if (!part) return null;
+    preferredGrams = part.grams;
+  }
   const pricePerGram = Number.parseFloat(item.price_per_gram ?? '');
   const sellUnit = sellUnitOf(item.form, item.pieceWeightG, item.soldInWholeUnits);
   if (item.exactPackPriceUsd != null) {

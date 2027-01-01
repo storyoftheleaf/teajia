@@ -3,6 +3,109 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yi-bang-village-yunnan:known-for",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "known-for",
+    "label": "What Yibang is known for",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "General reputation, not any lot",
+    "text": "Yibang's small leaf tea, above all from around Malishu, is liked for its fragrance, a delicate liquor and a fresh taste that lingers. Among the six mountains it sits at the light end, while Manzhuan and Youle are described as the strong ones. The mountain grows large leaf too, so the name alone does not say which leaf went into a cake.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:leaf",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "leaf",
+    "label": "The small leaf",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猫耳朵",
+        "pinyin": "māo ěrduo",
+        "gloss": "cat’s ear"
+      }
+    ],
+    "rev": 2,
+    "scope": "The kinds of tea tree on Yibang",
+    "text": "Most old tea in southern Yunnan has big leaves. Yibang is known for small ones. The smallest are round and tiny, and people call them cat's ear. The tea is fragrant and light, and it stays in the mouth for a long time.\n\nOld trees of cat’s ear grow around the village of Malishu. A willow leaf form and large leaf trees grow on the same mountain. All of them were raised from seed and have crossed freely for centuries, so one garden can hold several shapes of leaf.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p19",
+      "global-tea-hut-2021-06-p31",
+      "ma-zhefeng-yibang-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:leaf-why",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "leaf-why",
+    "label": "Why no two old trees match",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大理茶",
+        "pinyin": "Dàlǐ chá",
+        "gloss": "Camellia taliensis"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of old Assam type trees in Yunnan, not Yibang alone",
+    "text": "An old garden here is a crowd, not a row of copies. A 2024 study read 16 DNA markers in 381 old trees of Yunnan's Assam type tea, from 26 populations. About 85% of all the genetic variation it found lay inside the populations, between one tree and its neighbours. The trees sorted into three gene pools, Puer, Lincang and Xishuangbanna, yet about 68% of those from Xishuangbanna came out as intermediates between the Puer and Lincang pools. Around one old tree in ten was a hybrid with a wild relative, Camellia taliensis. That is what seed, trade and centuries of open pollination leave behind. The study covered the large leaf Assam type only, so where Yibang's small leaf came from is still open.",
+    "sourceIds": [
+      "assamica-ancient-trees-plant-diversity-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "yi-bang-village-yunnan:story",
+    "pageId": "yi-bang-village-yunnan",
+    "sectionKey": "story",
+    "label": "Where the rules were carved in stone",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yibang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The leaf and the story, legends told as legends.",
+    "text": "Yibang was the town that ran the tea mountains, and most of the emperor's pu'er was its own. In the good years about 90,000 people lived on the mountain. By the start of the twentieth century, fewer than a thousand were left on its main street.\n\nWhat those years were like is written on three stones. A local family, the Xus, gathered them from the ruins of the old government office and guild hall and kept them against a wall in their yard.\n\nThe first is from 1738. Officials and soldiers had been forcing growers to sell cheap, and the stone forbids it. The land is thin and grows no rice, it says. The people are poor, and tea is all they have to live on.\n\nThe second is from 1848. Sickness had come through two years running, and two out of every three pickers were dead. The tribute tea could not be sent on time, so every load sold was charged a little silver to help pay for it.\n\nThe third is from 1888. Fever, wild animals and bandits killed many of the hired men who carried the tea, and families and bosses argued over the money. The stone settles it: a dead man's wages stop on the day the news reaches his family.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31",
+      "peoples-daily-yibang-steles-2022"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yi-bang-village-yunnan:where-it-is",
     "pageId": "yi-bang-village-yunnan",
     "sectionKey": "where-it-is",
@@ -827,133 +930,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
     "sourceIds": [
       "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:hongyi-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "hongyi-story",
-    "label": "The monk who wrote its name",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "弘一法师",
-        "pinyin": "hóngyī fǎshī",
-        "gloss": "Master Hongyi"
-      },
-      {
-        "original": "李叔同",
-        "pinyin": "lǐ shūtóng",
-        "gloss": "Li Shutong"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:temple-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "temple-story",
-    "label": "The monks’ tea and the clan’s book",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "狮峰岩",
-        "pinyin": "shīfēng yán",
-        "gloss": "Lion Peak Rock"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
-    "sourceIds": [
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongchun-fo-shou:tiger-alley-story",
-    "pageId": "yongchun-fo-shou",
-    "sectionKey": "tiger-alley-story",
-    "label": "Tiger Alley",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "origin_includes": [
-        "yongchun",
-        "fujian"
-      ],
-      "name_any": [
-        "yongchun"
-      ]
-    },
-    "terms": [
-      {
-        "original": "虎巷",
-        "pinyin": "hǔ xiàng",
-        "gloss": "Tiger Alley"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Yongchun is a place people leave. Its people and their descendants abroad, in Hong Kong and in Taiwan come to 1.2 million, far more than live in the county, and most of them are in Southeast Asia.\n\nIn 1917, or 1919 by another account, a few of them who lived in Malaya started a tea company back home. Their land was at Huxiang, Tiger Alley, a crack between two rocks as narrow as a lane, where somebody once saw a tiger jump across. An old grower from Anxi gave them fifteen Fo Shou bushes to start with.\n\nThe tea went back out to Southeast Asia and became the taste of home. The gardens were let go in the 1980s and grew wild for twenty years. But old people overseas still ask for it by name, Tiger Alley Fo Shou.\n\nA tea seller from Yongchun with a shop in Kuala Lumpur tells of a customer who moved to Vietnam with his whole family. Once a year he got on a plane to Kuala Lumpur, bought a few pounds of Fo Shou and flew back.",
-    "sourceIds": [
-      "sina-tiger-alley-2009",
-      "sohu-yongchun-foshou-2017"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yongde:genes-why",
-    "pageId": "yongde",
-    "sectionKey": "genes-why",
-    "label": "Why the genes do not stop at the county line",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yongde"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Lincang tea plants sampled in the study, Yongde among them",
-    "text": "For a 2022 study researchers read the genomes of 1,350 tea plants, most of them from the eight tea areas of Lincang and 187 from Yongde. They could sort Lincang tea into three groups, but those groups did not follow the county lines. Plants from the eight areas had crossed so much that the differences between one county and the next were too small to count. Tea sets seed mostly with pollen from another plant, and seed travels with people, so neighbouring gardens keep mixing. Yongde tea is better understood as a place and the hands that make it than as a separate breed of bush.",
-    "sourceIds": [
-      "lincang-resequencing-frontiers-2022"
     ],
     "reviewState": "approved"
   }

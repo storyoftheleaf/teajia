@@ -3,6 +3,88 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mansong:tribute-history",
+    "pageId": "mansong",
+    "sectionKey": "tribute-history",
+    "label": "Tea for the court",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Tribute tea history of Yibang and the claim for Mansong",
+    "text": "Mansong's name rests on tribute. In the early and middle Qing most of the tribute tea of the Six Great Tea Mountains was Yibang tea, and from 1735 an official seated at Yibang, Cao Dangzhai, had charge of gathering it. Mansong is the village most often singled out within Yibang. Some accounts carry its tribute back to the Chenghua reign of the Ming, in the later fifteenth century, but that is local telling with no agreed record.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mansong:where-it-is",
+    "pageId": "mansong",
+    "sectionKey": "where-it-is",
+    "label": "A village on Yibang",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mansong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "王子山",
+        "pinyin": "Wangzi Shan",
+        "gloss": "Prince Mountain"
+      },
+      {
+        "original": "背阴山",
+        "pinyin": "Beiyin Shan",
+        "gloss": "the shaded back mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "Location and old tea ground of Mansong",
+    "text": "Mansong is a village area on Yibang, one of the old tea mountains, in Xiangming township of Mengla County. Its old ground is usually given as two hills, Wangzi Shan, the Prince Mountain, and Beiyin Shan, the shaded back mountain. The old trees there are few, so the name is far larger than the harvest. Leaf from young gardens in the same area carries the name too.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "manzhuan:gardens",
+    "pageId": "manzhuan",
+    "sectionKey": "gardens",
+    "label": "Manlin and the forest trees",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "manzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曼林",
+        "pinyin": "Mànlín",
+        "gloss": "Manlin village"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old gardens of Manzhuan",
+    "text": "Manzhuang, Manlin, Manqian and Bazong were the old tea villages of the mountain, and Manlin still has a long unbroken run of old garden. Elsewhere the trees stand scattered through the forest. At one village near Xiangming, pickers cross ridges and climb ladders to reach them: six people working for a day bring down about 20 kg of fresh leaf, which makes 4 kg of finished tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p35"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "manzhuan:history-history",
     "pageId": "manzhuan",
     "sectionKey": "history-history",
@@ -856,113 +938,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Yield, disease, cold",
     "text": "Growers value Meiryoku for vigorous growth and a heavy yield, and for taking less harm from anthracnose, the fungus that troubles Yabukita. Its weak point is a particular kind of winter damage, the frost that splits the bark at the foot of the bush.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "meitan-cuiya:definition",
-    "pageId": "meitan-cuiya",
-    "sectionKey": "definition",
-    "label": "Like a sunflower seed",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "meitan",
-        "guizhou",
-        "zunyi"
-      ],
-      "name_any": [
-        "meitan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "湄潭翠芽",
-        "pinyin": "méitán cuìyá",
-        "gloss": "Meitan Cuiya"
-      },
-      {
-        "original": "翠芽",
-        "pinyin": "cuì yá",
-        "gloss": "kingfisher green buds"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Each leaf is flat, smooth and full, the size and shape of a sunflower seed. It’s bright green. In hot water it smells of chestnuts and flowers. Cui ya means kingfisher green buds, and Meitan is a county in the north of Guizhou.\n\nIf it makes you think of Longjing, that’s no accident.",
-    "sourceIds": [
-      "paper-guizhou-teas-2019",
-      "sohu-meitan-chen-yingsong-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "meitan-cuiya:university-story",
-    "pageId": "meitan-cuiya",
-    "sectionKey": "university-story",
-    "label": "The university that moved in",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "meitan",
-        "guizhou",
-        "zunyi"
-      ],
-      "name_any": [
-        "meitan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "浙江大學",
-        "pinyin": "zhèjiāng dàxué",
-        "gloss": "Zhejiang University"
-      },
-      {
-        "original": "中央實驗茶場",
-        "pinyin": "zhōngyāng shíyàn cháchǎng",
-        "gloss": "the national experimental tea station"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1937 the war came to Hangzhou, and Zhejiang University had to leave. It packed up and went west, from town to town, for more than two years. The head of Meitan county, Yan Puquan, came from that side of the country himself, and wrote to say they would be welcome.\n\nIn 1939 the government set up a national tea station there too, the first in China. So a small county in the mountains found itself with the country’s tea scientists and a university full of people from Hangzhou.\n\nHangzhou is where Longjing comes from. The tea experts among them showed the makers in Meitan how it’s pressed flat in the pan. The war ended and the university went home. The flat tea stayed.",
-    "sourceIds": [
-      "sohu-meitan-chen-yingsong-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "meitan-cuiya:wooden-story",
-    "pageId": "meitan-cuiya",
-    "sectionKey": "wooden-story",
-    "label": "The factory made of wood",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "meitan",
-        "guizhou",
-        "zunyi"
-      ],
-      "name_any": [
-        "meitan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There’s an old tea factory in Meitan, up in the north of Guizhou, that once sent red tea as far as Brazil and North Africa. You can still walk through it. It looks as though everyone has just gone home.\n\nThe whole long line of machines is made of wood. The sieves are wood, the cutter is wood, the machine that blows out the dust is wood, and so is the one that takes out the stalks. They’re joined up overhead and underfoot, room after room, so that the tea ran from one end to the other without being carried.\n\nIt was very loud and it was always breaking down somewhere. They say more than a hundred carpenters worked there to keep it going. The tea never had to stop.",
-    "sourceIds": [
-      "sohu-meitan-chen-yingsong-2022"
-    ],
     "reviewState": "approved"
   }
 ];

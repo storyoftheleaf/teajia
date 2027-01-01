@@ -2,6 +2,7 @@ import type { InventoryItem, SellerPack } from '../../../types';
 import type { ShopPrice } from '../shopPrice';
 import { fmtShopPrice } from '../../../utils/formatNumber';
 import { piecePortions, pieceWeightWords } from '../../../lib/oldPressedTea';
+import { isTwoPlaceTea } from '../../../lib/twoPlaceTea';
 import { offeredSizes, quoteGrams, sellUnitOf, wholePieceOf } from '../../../lib/teaPricing';
 import { ShopCurrencyPicker } from '../ShopCurrencyPicker';
 
@@ -124,8 +125,9 @@ export function buildTeaAmountCells({
   // An old piece is sold and priced by its parts, in place of the gram sizes. The seller's list keeps both.
   const portions = piecePortions(item, maxGrams);
   const portionLabel = new Map(portions.map(portion => [portion.grams, portion.label]));
+  const portionFrom = new Map(portions.map(portion => [portion.grams, portion.from]));
   // Which sizes this tea shows, and what each costs, both from one place.
-  const byPiece = portions.length > 0 && !seller;
+  const byPiece = !seller && (portions.length > 0 || isTwoPlaceTea(item.id));
   const usualQuotes = byPiece ? [] : offeredSizes(pricePerGram, maxGrams, { wholePieceGrams: wholePiece?.grams, unitGrams: sellUnit?.grams });
   const shopQuotes = [
     ...usualQuotes,
@@ -176,6 +178,8 @@ export function buildTeaAmountCells({
           ? (sellerLabel ? `${q.grams}g, ${sellerCaption}` : sellerCaption)
           : sellUnit
           ? `${q.grams}g${units === 1 ? ', sealed' : ''}`
+          : portionFrom.get(q.grams)
+            ? `${pieceWeightWords(item, q.grams, 'g')}, ${portionFrom.get(q.grams)}`
           : isWhole
             ? `${pieceWeightWords(item, q.grams, 'g')}, unbroken, keeps ageing`
             : portionLabel.has(q.grams)
@@ -192,7 +196,8 @@ export function buildTeaAmountCells({
         onSelect: () => onChoose(q.grams),
       };
     }),
-    {
+    // A tea in two places sells as one whole cake or a part of the open one, nothing between.
+    ...(isTwoPlaceTea(item.id) && !seller ? [] : [{
       key: 'custom',
       label: customActive ? `${grams}g` : 'Other amount',
       sub: customActive ? plainPriceFor(grams!) : '',
@@ -203,7 +208,7 @@ export function buildTeaAmountCells({
       active: customActive,
       ariaLabel: sellUnit ? 'A larger number of units' : 'Custom amount, including sample sizes',
       onSelect: onCustom,
-    },
+    }]),
   ];
 }
 

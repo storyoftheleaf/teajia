@@ -5,6 +5,205 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yixing-red:woodcutter-story",
+    "pageId": "yixing-red",
+    "sectionKey": "woodcutter-story",
+    "label": "The monk and the woodcutter",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "yixing",
+        "jiangsu"
+      ],
+      "name_any": [
+        "yixing",
+        "yangxian"
+      ]
+    },
+    "terms": [
+      {
+        "original": "樵夫",
+        "pinyin": "qiáofū",
+        "gloss": "woodcutter"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
+    "sourceIds": [
+      "sohu-yixing-red-2020"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "There is an old joke about who tea is for.\n\nA monk loved his tea, and gave a cup to a woodcutter who came by every day. What is so good about it, the woodcutter asked. Three things, said the monk. It helps you digest. It keeps you awake. And it takes away desire.\n\nThe woodcutter thought about it. I live on bean porridge, he said, and I’m hardly ever full. Why would I want to digest it faster? I work from light to dark, and sleep is the best thing I have. And my wife puts up with being poor because we share a bed. None of the three is any good to me. I’ll be going.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-D2206F9A2CE6F2F03200C7CF"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yongchun-fo-shou:definition",
+    "pageId": "yongchun-fo-shou",
+    "sectionKey": "definition",
+    "label": "A leaf like a hand",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "yongchun",
+        "fujian"
+      ],
+      "name_any": [
+        "yongchun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "永春佛手",
+        "pinyin": "yǒngchūn fóshǒu",
+        "gloss": "Yongchun Fo Shou"
+      },
+      {
+        "original": "佛手柑",
+        "pinyin": "fóshǒu gān",
+        "gloss": "Buddha’s hand citron"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
+    "sourceIds": [
+      "sohu-yongchun-foshou-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The leaves are as big as a palm, tender and glossy, and they make big, heavy, tightly curled tea. The smell is what it is known for, citron or a ripe snow pear, and it lasts. The first sip has a slight bitterness that turns sweet.\n\nFo shou means Buddha’s hand. It is the name of a citron that grows in fingers, and people in Yongchun say a monk grafted tea onto one.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-3FD7AB8C92F8F5059D752A49"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yongchun-fo-shou:hongyi-story",
+    "pageId": "yongchun-fo-shou",
+    "sectionKey": "hongyi-story",
+    "label": "The monk who wrote its name",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "yongchun",
+        "fujian"
+      ],
+      "name_any": [
+        "yongchun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "弘一法师",
+        "pinyin": "hóngyī fǎshī",
+        "gloss": "Master Hongyi"
+      },
+      {
+        "original": "李叔同",
+        "pinyin": "lǐ shūtóng",
+        "gloss": "Li Shutong"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
+    "sourceIds": [
+      "sohu-yongchun-foshou-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Li Shutong was a man of many gifts. He painted, acted, wrote songs that children still learn, and brought western music into Chinese schools. At thirty eight he gave it all up, left his family and became a monk, named Hongyi.\n\nNear the end of his life he stayed 573 days in a temple in Yongchun. He loved Fo Shou, and gave it to his friends. He was a great calligrapher, and he took up his brush and wrote four characters for it, Yongchun Fo Shou. It was rare for him to do such a thing for a tea.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4A76CE32A5555CD94FEF61FB"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yongchun-fo-shou:temple-story",
+    "pageId": "yongchun-fo-shou",
+    "sectionKey": "temple-story",
+    "label": "The monks’ tea and the clan’s book",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "yongchun",
+        "fujian"
+      ],
+      "name_any": [
+        "yongchun"
+      ]
+    },
+    "terms": [
+      {
+        "original": "狮峰岩",
+        "pinyin": "shīfēng yán",
+        "gloss": "Lion Peak Rock"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
+    "sourceIds": [
+      "sohu-yongchun-foshou-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "The story of the graft can’t be true. Tea won’t grow on a citrus tree. But the temple in it is real, and monks did grow tea there.\n\nIt is called Shifengyan, Lion Peak Rock, after a cliff like an open lion’s mouth. The Li clan of the village below still has its family book, dated 1704. When the temple was first built, it says, the monks planted tea to offer to the Buddha. Then the clan copied them, one after another, until it filled the valleys and covered the hills as far as the eye could see.\n\nThere are eighty nine old bushes by the temple. Experts have put them at more than three hundred years. The monks have gone and the village looks after the place.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E6C5D337AFA22CF02348D03D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yongchun-fo-shou:tiger-alley-story",
     "pageId": "yongchun-fo-shou",
     "sectionKey": "tiger-alley-story",
@@ -769,201 +968,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yuchi:why-red-tea",
-    "pageId": "yuchi",
-    "sectionKey": "why-red-tea",
-    "label": "Why red tea grew here",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yuchi"
-      ]
-    },
-    "terms": [
-      {
-        "original": "紅茶",
-        "pinyin": "hóngchá",
-        "gloss": "red tea (black tea in English)"
-      }
-    ],
-    "rev": 1,
-    "scope": "The land and climate of Yuchi, as the trade compares them to Assam. Does not say any one tea tastes a certain way.",
-    "text": "Taiwan is better known for oolong, so red tea in Yuchi needs a reason, and the reason is the land. The basin is warm and wet, with a lot of mist and cloud, deep reddish soil, and a lake that keeps the weather mild and steady. The trade, and the Japanese tea men who first trialled it, compared this to the Assam country of India, where red tea is made from the large leaf variety. That is why Yuchi became Taiwan's red tea place and not only a place that happens to make some.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The land and climate of Yuchi, as the trade compares them to Assam. Does not say any one tea tastes a certain way.",
-        "text": "Taiwan is better known for oolong, so red tea in Yuchi needs a reason, and the reason is the land. The basin is warm and wet, with a lot of mist and cloud, deep reddish soil, and a lake that keeps the weather mild and steady. The trade, and the Japanese tea men who first trialled it, compared this to the Assam country of India, where red tea is made from the large leaf variety. That is why Yuchi became Taiwan's red tea place and not only a place that happens to make some.",
-        "approvedAt": "2026-11-27",
-        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yuhua:dark-story",
-    "pageId": "yuhua",
-    "sectionKey": "dark-story",
-    "label": "With the lights off",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "nanjing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yuhua",
-        "yu hua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "陳盛峰",
-        "pinyin": "chén shèngfēng",
-        "gloss": "Chen Shengfeng"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Chen Shengfeng read about tea in Nanjing in a book when he was at farm school in the 1990s, and went to work at the tea factory where Yuhua began. Each of the old makers did it a little differently, so he learned from all of them.\n\nFor a while he turned off the lights in the room and made the tea in the dark, to train his body and his mind to work as one. The pan is close to 180 degrees.\n\nOne pan takes more than an hour and gives about 120 grams. His son, Chen Luyu, stands next to him and watches.",
-    "sourceIds": [
-      "peoples-daily-yuhua-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Chen Shengfeng read about tea in Nanjing in a book when he was at farm school in the 1990s, and went to work at the tea factory where Yuhua began. Each of the old makers did it a little differently, so he learned from all of them.\n\nFor a while he turned off the lights in the room and made the tea in the dark, to train his body and his mind to work as one. The pan is close to 180 degrees.\n\nOne pan takes more than an hour and gives about 120 grams. His son, Chen Luyu, stands next to him and watches.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-E467EB8116464CBE3000245B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yuhua:definition",
-    "pageId": "yuhua",
-    "sectionKey": "definition",
-    "label": "A pine needle",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "nanjing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yuhua",
-        "yu hua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雨花茶",
-        "pinyin": "yǔhuā chá",
-        "gloss": "Yuhua tea"
-      },
-      {
-        "original": "松針",
-        "pinyin": "sōngzhēn",
-        "gloss": "pine needle"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "It’s bright green, thin, round and straight, with sharp ends, and it looks like a pine needle. It’s made in and around Nanjing. The leaves are rubbed between the hands and drawn out in the hot pan until they’re as tight as that, so a lot of the leaf comes out into the cup and the taste is full. Half a kilo takes 60,000 to 80,000 buds.",
-    "sourceIds": [
-      "jiangnan-times-yuhua-2022",
-      "peoples-daily-yuhua-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "It’s bright green, thin, round and straight, with sharp ends, and it looks like a pine needle. It’s made in and around Nanjing. The leaves are rubbed between the hands and drawn out in the hot pan until they’re as tight as that, so a lot of the leaf comes out into the cup and the taste is full. Half a kilo takes 60,000 to 80,000 buds.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-BF1779A7A92319FD02E33616",
-          "EVIDENCE-54080993B339E78D40146ACA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "yuhua:needle-story",
-    "pageId": "yuhua",
-    "sectionKey": "needle-story",
-    "label": "A tea in the shape of a hammer and sickle",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "nanjing",
-        "jiangsu"
-      ],
-      "name_any": [
-        "yuhua",
-        "yu hua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "雨花台",
-        "pinyin": "yǔhuā tái",
-        "gloss": "Yuhuatai, the terrace where flowers rained"
-      },
-      {
-        "original": "俞庸器",
-        "pinyin": "yú yōngqì",
-        "gloss": "Yu Yongqi"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Yuhuatai is a hill in the south of Nanjing. The name means the terrace where flowers rained. Before 1949 it was where the Nationalist government shot communists.\n\nIn 1958 the province wanted a new tea to remember them by. It had to be ready for the tenth birthday of the People’s Republic, the next year. Tea experts and makers from all over Jiangsu were called together on the slopes outside the city, and in March 1959 they sat down to decide what the tea should look like.\n\nA hammer and sickle, said some. Flower petals, said others, or beads of jade. They tried. You can’t make a tea leaf into a hammer and sickle.\n\nOne of them remembers what happened next. Yu Yongqi, who was in charge, was cycling home and saw that the rain had knocked a lot of needles off the pine trees. Pine trees stay green all winter. In China they stand for people who don’t give in.\n\nPine needles! he told the others. Everyone agreed at once. That spring they had it, and it was called Yuhua.",
-    "sourceIds": [
-      "sohu-yuhua-sixty-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Yuhuatai is a hill in the south of Nanjing. The name means the terrace where flowers rained. Before 1949 it was where the Nationalist government shot communists.\n\nIn 1958 the province wanted a new tea to remember them by. It had to be ready for the tenth birthday of the People’s Republic, the next year. Tea experts and makers from all over Jiangsu were called together on the slopes outside the city, and in March 1959 they sat down to decide what the tea should look like.\n\nA hammer and sickle, said some. Flower petals, said others, or beads of jade. They tried. You can’t make a tea leaf into a hammer and sickle.\n\nOne of them remembers what happened next. Yu Yongqi, who was in charge, was cycling home and saw that the rain had knocked a lot of needles off the pine trees. Pine trees stay green all winter. In China they stand for people who don’t give in.\n\nPine needles! he told the others. Everyone agreed at once. That spring they had it, and it was called Yuhua.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-6646EDA9EF96D73D632D1DF1",
-          "EVIDENCE-FFF0A9E9E6756C497C7D1070"
-        ]
       }
     ],
     "pageVisibility": "public"

@@ -210,6 +210,12 @@ half, quarter or eighth, by approximate weight and with no price a gram. Add its
 product id to `OLD_PRESSED_TEAS` in `src/lib/oldPressedTea.ts` and enter what one
 piece weighs now, not what it was pressed at, as its piece weight.
 
+**A cake kept unbroken in one place and open in another** (Adrian, 2027-01-02) also
+goes in `TWO_PLACE_TEAS` in `src/lib/twoPlaceTea.ts`: a whole cake ships from Hong
+Kong, one to an order, and parts are handed over in Bali. Count the open cake as what
+it weighs now, always less than a whole, because the page reads the two from one
+stock number.
+
 ## 5. Wisdom before words
 
 Run `node scripts/tea-wisdom-compose/needs.mjs` for the tea: every name word, place

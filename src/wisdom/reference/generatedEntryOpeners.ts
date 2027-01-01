@@ -49,6 +49,7 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "38320d2d-fc42-4b78-a895-5cc156b6fd2e": "Mercy is a raw pu’er from Yunnan, sold loose.",
   "3a059abf-e7fe-4ceb-9e4d-0850f99068bf": "This loose dark tea was made in 1980 from the leaf of wild tea trees in northern Vietnam, on the border with Yunnan.",
   "3a49cede-89ad-45fd-8c7b-afe80c883e98": "Wild tea trees gave the leaf for this one.",
+  "3c4b0a11-12a4-4536-a1e0-9279253e686c": "Long Yuan means dragon garden, and hao is an old ending for the name of a shop or trading house.",
   "3e29dc84-eb0d-4f18-bd71-702b18000b2a": "Rougui, whose name means cassia, is a Wuyi cultivar that dates from the Qing dynasty, and today it is planted widely across Wuyi.",
   "3ea36161-f438-4956-bc50-9d4dfab9f891": "An oolong from Taiwan, dated 1980 and kept as loose leaf for {age 1980} years.",
   "3fcd9f5f-7b1d-415a-9932-91fcc0f23b7b": "Huangye is the word to know here.",

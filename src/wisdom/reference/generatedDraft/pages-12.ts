@@ -5,6 +5,53 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "long-yuan-hao",
+    "slug": "long-yuan-hao",
+    "kind": "named_tea",
+    "label": "Long Yuan Hao",
+    "visibility": "public",
+    "nativeName": "龙园号",
+    "classOf": "any",
+    "sourceIds": [
+      "longyuanhao-company-profile",
+      "longyuanhao-founder",
+      "longyuanhao-history",
+      "menghai-factory-zhwiki"
+    ],
+    "sections": [
+      {
+        "key": "name-line",
+        "label": "Long Yuan Hao, in one line",
+        "sourceIds": [
+          "longyuanhao-founder"
+        ]
+      },
+      {
+        "key": "maker",
+        "label": "From a state farm to a family brand",
+        "sourceIds": [
+          "longyuanhao-founder"
+        ]
+      },
+      {
+        "key": "menghai-story",
+        "label": "The son who came home to Menghai",
+        "sourceIds": [
+          "longyuanhao-founder",
+          "longyuanhao-history"
+        ]
+      },
+      {
+        "key": "menghai-name",
+        "label": "Two factories with Menghai in the name",
+        "sourceIds": [
+          "longyuanhao-company-profile",
+          "menghai-factory-zhwiki"
+        ]
+      }
+    ]
+  },
+  {
     "id": "longji-tea",
     "slug": "longji-tea",
     "kind": "tea_type",
@@ -891,70 +938,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "notice",
         "label": "What people often notice",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mei-zhan",
-    "slug": "mei-zhan",
-    "kind": "cultivar",
-    "label": "Mei Zhan",
-    "visibility": "public",
-    "nativeName": "梅占",
-    "growsIn": "anxi",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "global-tea-hut-2018-08-p4",
-      "he-suitability-2022",
-      "lin-meizhan-2022",
-      "ou-meizhan-2025"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "One bush, many teas",
-        "sourceIds": [
-          "he-suitability-2022"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "A name read off a doorway",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "plant",
-        "label": "Upright, with long joints",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p4"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Where it shows up",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "lin-meizhan-2022"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "A scent that follows the bush",
-        "sourceIds": [
-          "he-suitability-2022",
-          "ou-meizhan-2025"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "ou-meizhan-2025"
-        ]
       }
     ]
   }

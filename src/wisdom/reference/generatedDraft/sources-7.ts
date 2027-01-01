@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sohu-suzhou-rose-2024",
+    "publisher": "Museum of Wu, on Sohu",
+    "publisherRoleLabel": "Local history essay",
+    "title": "Suzhou’s rose story",
+    "author": "Ban Yuan Jun",
+    "publishedDate": "2024-10-14",
+    "url": "https://m.sohu.com/a/816323772_121276577/"
+  },
+  {
+    "sourceId": "sohu-tea-king-trees-2021",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "How Yunnan’s tea king trees were found",
+    "author": "",
+    "publishedDate": "2021-11-18",
+    "url": "https://m.sohu.com/a/501907918_121124792/"
+  },
+  {
+    "sourceId": "sohu-tea-notes-bingdao-2023",
+    "publisher": "Sohu",
+    "publisherRoleLabel": "Tea writer",
+    "title": "Notes on tea, Bingdao",
+    "author": "",
+    "publishedDate": "2023-06-09",
+    "url": "https://www.sohu.com/a/683692175_121123898"
+  },
+  {
     "sourceId": "sohu-tea-terms-2023",
     "publisher": "Sohu",
     "publisherRoleLabel": "Tea reference list",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2026",
     "url": "https://en.wikipedia.org/wiki/Biluochun"
-  },
-  {
-    "sourceId": "wiki-biluochun-zh",
-    "publisher": "Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Biluochun (Chinese Wikipedia)",
-    "author": "",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A2%A7%E8%9E%BA%E6%98%A5"
-  },
-  {
-    "sourceId": "wiki-daping-anxi-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Daping Township, Anxi",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E5%A4%A7%E5%9D%AA%E4%B9%A1_%28%E5%AE%89%E6%BA%AA%E5%8E%BF%29"
-  },
-  {
-    "sourceId": "wiki-fuan-zh",
-    "publisher": "Chinese Wikipedia",
-    "publisherRoleLabel": "Encyclopedia",
-    "title": "Fu'an City",
-    "author": "Wikipedia contributors",
-    "publishedDate": "2026",
-    "url": "https://zh.wikipedia.org/wiki/%E7%A6%8F%E5%AE%89%E5%B8%82"
   }
 ];

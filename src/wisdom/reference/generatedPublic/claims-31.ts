@@ -199,6 +199,115 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "long-yuan-hao:maker",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "maker",
+    "label": "From a state farm to a family brand",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [
+      {
+        "original": "龙园号",
+        "pinyin": "lóng yuán hào",
+        "gloss": "dragon garden house"
+      },
+      {
+        "original": "李正行",
+        "pinyin": "lǐ zhèngxíng",
+        "gloss": "Li Zhengxing"
+      },
+      {
+        "original": "大渡岗",
+        "pinyin": "dàdùgǎng",
+        "gloss": "Dadugang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Long Yuan Hao: who started it and why",
+    "text": "Long Yuan means dragon garden, and hao is an old ending for the name of a shop or trading house. The story starts at the state tea farm in Dadugang, in Xishuangbanna, where Li Zhengxing was sent as a technician in 1980. Over the years that followed he led its workers as they planted thousands of acres of tea. In 1999, when state firms were being reformed, he started a tea factory there, called it Longyuan and registered the Long Yuan Hao name. In 2003 it grew into a company named for the old tea mountains, which says it works with leaf from Xishuangbanna’s tea trees of a hundred years and more.",
+    "sourceIds": [
+      "longyuanhao-founder"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-yuan-hao:menghai-name",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "menghai-name",
+    "label": "Two factories with Menghai in the name",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Which Menghai factory a Long Yuan Hao cake names",
+    "text": "Long Yuan Hao’s own Menghai factory is in Menghai town and was founded in 2005. It is not Menghai Tea Factory, the older works that was founded in 1940 and passed into private hands in 2004.",
+    "sourceIds": [
+      "longyuanhao-company-profile",
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-yuan-hao:menghai-story",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "menghai-story",
+    "label": "The son who came home to Menghai",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [
+      {
+        "original": "李朝建",
+        "pinyin": "lǐ cháojiàn",
+        "gloss": "Li Chaojian"
+      },
+      {
+        "original": "勐海龙园茶厂",
+        "pinyin": "měnghǎi lóngyuán cháchǎng",
+        "gloss": "Menghai Longyuan Tea Factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the Menghai factory began",
+    "text": "In 2005 one of Li Zhengxing’s sons, Li Chaojian, gave up a civil service post in a national ministry, went back to Menghai and started a tea factory. His father did not interfere much, and did not help much either. He wanted his sons to build something by their own ability. The Menghai Longyuan factory was formally set up that January, and it went on to make and sell the middle and upper range of Long Yuan Hao’s pu’er.",
+    "sourceIds": [
+      "longyuanhao-founder",
+      "longyuanhao-history"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "long-yuan-hao:name-line",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "name-line",
+    "label": "Long Yuan Hao, in one line",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Long Yuan Hao: what it is",
+    "text": "Long Yuan Hao is the pu’er brand Li Zhengxing registered in 1999, when he started a tea factory at Dadugang in Xishuangbanna.",
+    "sourceIds": [
+      "longyuanhao-founder"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "longji-tea:definition",
     "pageId": "longji-tea",
     "sectionKey": "definition",
@@ -855,94 +964,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "The locally told account of how Fujian tea bushes reached Lugu; dates and details vary by source",
     "text": "The story told locally is that tea bushes were brought to Lugu from the Wuyi Mountains in Fujian in the middle of the nineteenth century. In the most repeated version, a local man named Lin Fengchi returned from the mainland with a small number of seedlings, said to be 36, and some were planted on the slopes of Dong Ding. Places differ on the year, giving 1851 in some and 1855 in others, and on who planted what, so the details are told, not settled. What is agreed is that the bushes came from Fujian, that tea has been grown here since the nineteenth century, and that it grew into the township's main cash crop.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:known-for",
-    "pageId": "lugu",
-    "sectionKey": "known-for",
-    "label": "Why people value Lugu tea",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂烏龍",
-        "pinyin": "Dòngdǐng wūlóng",
-        "gloss": "Dong Ding oolong"
-      }
-    ],
-    "rev": 2,
-    "scope": "Why Lugu matters to tea buyers: its link to Dong Ding oolong, its mist and mountain setting, and bamboo; place only, not the tea's making",
-    "text": "Lugu is known as the home of Dong Ding oolong, and for most buyers that is the whole reason the name matters. The place is cool and often under cloud and mist, with sunny mornings and foggy afternoons, and the trade ties the character of its tea to that weather and to the mountain setting. Tea shares the township with bamboo, and the bamboo shoots and bamboo goods of Lugu are as well known in Taiwan as its tea. This page covers the place only. For what Dong Ding oolong is and how it is made, see the Dong Ding page.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:on-a-label",
-    "pageId": "lugu",
-    "sectionKey": "on-a-label",
-    "label": "Lugu on a label",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu"
-      },
-      {
-        "original": "凍頂",
-        "pinyin": "Dòngdǐng",
-        "gloss": "Dong Ding; frozen peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the word Lugu on a tea record does and does not establish",
-    "text": "Lugu on a label or a record says the tea was grown in that township. It does not say the tea is Dong Ding oolong, and it does not say how the tea was made, whether roasted or not. Local grade marks that appear on Lugu tea are a separate matter from the place. The name Dong Ding is also used for the style when it is made outside Lugu, so Lugu is the stronger place claim of the two.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lugu:where-it-is",
-    "pageId": "lugu",
-    "sectionKey": "where-it-is",
-    "label": "Where Lugu is",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lugu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "鹿谷",
-        "pinyin": "Lùgǔ",
-        "gloss": "Lugu; literally deer valley"
-      }
-    ],
-    "rev": 1,
-    "scope": "Lugu Township as a place: location in Nantou, setting, and what a record means by it",
-    "text": "Lugu is a mountain township in the south west of Nantou County, in central Taiwan. It sits in the foothills of the Central Mountain Range and is a township of valleys, bamboo forest and tea gardens. Xitou, Shan Lin Xi and Dong Ding mountain are all known place names in or beside it. On a tea record, Lugu names a township, which is a finer place than the county Nantou and a larger one than any single mountain or garden inside it.",
     "sourceIds": [],
     "reviewState": "approved"
   }

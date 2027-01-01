@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "netease-mogan-2024",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What kind of tea is Mogan Huangya?",
+    "author": "",
+    "publishedDate": "2024-06-19",
+    "url": "https://www.163.com/dy/article/J51KFKAP0518HKK2.html"
+  },
+  {
+    "sourceId": "netease-ninghong-2026",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "The legends of Ninghong tea",
+    "author": "",
+    "publishedDate": "2026-05-08",
+    "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
+  },
+  {
+    "sourceId": "netease-old-peel-2024",
+    "publisher": "Xinhui peel research notes, on NetEase",
+    "publisherRoleLabel": "Trade research notes",
+    "title": "Old peel: the story is often better than the peel",
+    "author": "",
+    "publishedDate": "2024-09-15",
+    "url": "https://m.163.com/dy/article/JC4QIS2G0528W24I.html"
+  },
+  {
     "sourceId": "netease-old-rock-tea-2025",
     "publisher": "Shenzhou Chayun, on NetEase",
     "publisherRoleLabel": "Specialist editorial",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2013-04-05",
     "url": "https://blog.sina.com.cn/s/blog_a2b9a1ac010177uz.html"
-  },
-  {
-    "sourceId": "sina-bud-tea-brewing",
-    "publisher": "Sina Blog",
-    "publisherRoleLabel": "Tea collector",
-    "title": "Brewing wild bud tea",
-    "author": "",
-    "publishedDate": "",
-    "url": "https://blog.sina.com.cn/s/blog_51cb6fb10100akli.html"
-  },
-  {
-    "sourceId": "sina-deng-shihai-interview",
-    "publisher": "Pu’er magazine, on Sina Blog",
-    "publisherRoleLabel": "Interview",
-    "title": "Deng Shihai, between science and art",
-    "author": "",
-    "publishedDate": "2015-07-06",
-    "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
-  },
-  {
-    "sourceId": "sina-duyun-tan-xiukai-2017",
-    "publisher": "A photographer’s blog, on Sina",
-    "publisherRoleLabel": "Photo essay",
-    "title": "Duyun Maojian, from one generation to the next",
-    "author": "",
-    "publishedDate": "2017-05-07",
-    "url": "https://blog.sina.com.cn/s/blog_81c892910102wqtr.html"
   }
 ];

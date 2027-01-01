@@ -379,6 +379,7 @@ describe('sellable Tea Reference catalogue', () => {
       'liubao-town',
       'long-jing-43',
       'long-jing-qunti-zhong',
+      'long-yuan-hao',
       'longji-tea',
       'longjing',
       'luan-guapian',

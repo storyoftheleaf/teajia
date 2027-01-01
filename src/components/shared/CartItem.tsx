@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CartItem as PublicCartItemType } from '../../types';
 import { pieceWeightWords, portionsOf } from '../../lib/oldPressedTea';
+import { isTwoPlaceTea } from '../../lib/twoPlaceTea';
 import { maximumCartPackGrams, minimumOrderGrams, offeredSizes, quoteGrams } from '../../lib/teaPricing';
 import { mediaUrl } from '../../lib/mediaUrl';
 import { useShopPrice } from '../shop/shopPrice';
@@ -76,7 +77,9 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
   const inStock = isTea && !fixedPack && stockGrams != null && stockGrams >= minimumOrderGrams(item.unitGrams)
     ? Math.floor(stockGrams / (item.unitGrams ?? 1)) * (item.unitGrams ?? 1) : null;
   const maximumGrams = inStock == null ? packLimit : Math.min(packLimit, inStock);
-  const tooMuch = inStock != null && packGrams * packs > inStock;
+  // A tea in two places has its own rule for what an order can hold, said once under Receiving.
+  const twoPlaces = isTea && isTwoPlaceTea(item.id);
+  const tooMuch = !twoPlaces && inStock != null && packGrams * packs > inStock;
   const lineKey = lineKeyOf(item);
   const photo = photoFailed ? undefined : mediaUrl(item.image);
   const productPath = buildPublicProductHref({ id: item.id }, item.storeSlug === DEFAULT_PUBLIC_STORE_SLUG ? null : item.storeSlug);
@@ -101,18 +104,18 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
    * so the rungs, the whole piece and the minimum-order rule stay in step by
    * construction. The cart knows the pack limit even without a stock count.
    */
-  const portions = useMemo(() => (isTea ? item.unitGrams ? [] : portionsOf(item.id, item.wholePieceGrams, maximumGrams) : []), [isTea, item.id, item.wholePieceGrams, item.unitGrams, maximumGrams]);
+  const portions = useMemo(() => (isTea ? item.unitGrams ? [] : portionsOf(item.id, item.wholePieceGrams, twoPlaces ? stockGrams : maximumGrams) : []), [isTea, item.id, item.wholePieceGrams, item.unitGrams, maximumGrams, twoPlaces, stockGrams]);
   const quotes = useMemo(
     () =>
       portions.length
         ? portions.map(portion => quoteGrams(item.pricePerGram, portion.grams, { wholePieceGrams: item.wholePieceGrams }))
-        : isTea
+        : isTea && !twoPlaces
         ? offeredSizes(item.pricePerGram, maximumGrams, {
             wholePieceGrams: item.wholePieceGrams,
             unitGrams: item.unitGrams,
           })
         : [],
-    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams, maximumGrams, portions],
+    [isTea, item.pricePerGram, item.wholePieceGrams, item.unitGrams, maximumGrams, portions, twoPlaces],
   );
   // An old piece's part goes by its name ("Half"), with no price a gram.
   const shareOf = (grams: number) => portions.find(portion => portion.grams === grams)?.share;
@@ -120,7 +123,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
     ? `${packs > 1 ? `${packs} × ` : ''}${[shareOf(packGrams), pieceWeightWords(item, packGrams)].filter(Boolean).join(', ')}` : weight;
 
   const onPresetList = quotes.some(q => q.grams === packGrams);
-  const otherIsLive = showOther || (isTea && !onPresetList);
+  const otherIsLive = !twoPlaces && (showOther || (isTea && !onPresetList));
 
   const minimumGrams = isTea ? minimumOrderGrams(item.unitGrams) : 1;
   const entered = Number(customGrams);
@@ -206,7 +209,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
               </button>
             );
           })}
-          <button
+          {!twoPlaces && <button
             type="button"
             onClick={() => { setCustomGrams(String(packGrams)); setShowOther(v => !v); }}
             aria-expanded={otherIsLive}
@@ -214,7 +217,7 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             className={`flex grow shrink-0 items-center justify-center min-h-tap min-w-tap whitespace-nowrap px-1 py-2 transition-colors ${tileFill(otherIsLive)}`}
           >
             <span className="font-body text-ui-13 leading-none">Other weight</span>
-          </button>
+          </button>}
         </div>
       )}
 
@@ -283,7 +286,8 @@ export const CartItemRow: React.FC<CartItemProps> = ({ item, onRemove, onUpdateQ
             type="button"
             ref={moreRef}
             onClick={event => (isTea ? setPacks(packs + 1) : setGrams(item.quantityGrams + 1, event.detail === 0 ? 'lastStep' : undefined))}
-            className="w-11 h-11 flex items-center justify-center num text-ui-16 text-tea-text-sec hover:text-tea-text transition-colors"
+            disabled={twoPlaces && packGrams === item.wholePieceGrams}
+            className="w-11 h-11 flex items-center justify-center num text-ui-16 text-tea-text-sec hover:text-tea-text disabled:text-tea-text-dim transition-colors"
             aria-label={isTea ? `One more pack of ${item.name}` : 'Increase quantity'}
           >
             +

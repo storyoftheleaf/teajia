@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "sina-bud-tea-brewing",
+    "publisher": "Sina Blog",
+    "publisherRoleLabel": "Tea collector",
+    "title": "Brewing wild bud tea",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://blog.sina.com.cn/s/blog_51cb6fb10100akli.html"
+  },
+  {
+    "sourceId": "sina-deng-shihai-interview",
+    "publisher": "Pu’er magazine, on Sina Blog",
+    "publisherRoleLabel": "Interview",
+    "title": "Deng Shihai, between science and art",
+    "author": "",
+    "publishedDate": "2015-07-06",
+    "url": "https://blog.sina.com.cn/s/blog_98d238a90102vr0o.html"
+  },
+  {
+    "sourceId": "sina-duyun-tan-xiukai-2017",
+    "publisher": "A photographer’s blog, on Sina",
+    "publisherRoleLabel": "Photo essay",
+    "title": "Duyun Maojian, from one generation to the next",
+    "author": "",
+    "publishedDate": "2017-05-07",
+    "url": "https://blog.sina.com.cn/s/blog_81c892910102wqtr.html"
+  },
+  {
     "sourceId": "sina-flea-market-brick",
     "publisher": "A traveller’s blog, on Sina",
     "publisherRoleLabel": "Personal essay",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-12-08",
     "url": "https://www.sohu.com/a/209016070_100075945"
-  },
-  {
-    "sourceId": "sohu-suzhou-rose-2024",
-    "publisher": "Museum of Wu, on Sohu",
-    "publisherRoleLabel": "Local history essay",
-    "title": "Suzhou’s rose story",
-    "author": "Ban Yuan Jun",
-    "publishedDate": "2024-10-14",
-    "url": "https://m.sohu.com/a/816323772_121276577/"
-  },
-  {
-    "sourceId": "sohu-tea-king-trees-2021",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "How Yunnan’s tea king trees were found",
-    "author": "",
-    "publishedDate": "2021-11-18",
-    "url": "https://m.sohu.com/a/501907918_121124792/"
-  },
-  {
-    "sourceId": "sohu-tea-notes-bingdao-2023",
-    "publisher": "Sohu",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Notes on tea, Bingdao",
-    "author": "",
-    "publishedDate": "2023-06-09",
-    "url": "https://www.sohu.com/a/683692175_121123898"
   }
 ];
