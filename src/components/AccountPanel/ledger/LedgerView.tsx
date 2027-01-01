@@ -43,7 +43,7 @@ import { YourPlace } from './YourPlace';
 import { LedgerCostAsks } from './LedgerCostAsks';
 import { PileDesk, pileCount } from './PileDesk';
 import { PILE_TITLES, WHOLE_DAY, waitingWords, type PileId } from './piles';
-import { QuickStarts, quickStarts } from './QuickStarts';
+import { QuickStarts, quickStarts, workLinks } from './QuickStarts';
 import { SinceYesterday } from './SinceYesterday';
 import { heldUntil, whenWord } from './ledgerTimes';
 import { useOrderMoves } from './useOrderMoves';
@@ -361,6 +361,11 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     ...(mayHost && myTables.length === 0 && !worksHere ? [{ id: 'host', title: 'Host a table', meta: 'A table of your own, in a space you choose.', to: HOST_TABLE_PATH }] : []),
     ...(dispositionName === null && !worksHere ? [{ id: 'discover', title: 'Find your tea', meta: 'A few questions, and a first tea to try', to: '/discover' }] : []),
   ];
+  // The rooms the phone's brown row does not carry already.
+  const onTheRow = new Set(workLinks(manageRooms, () => {}).map(link => link.id));
+  const otherRooms = manageRooms.length > 0
+    ? manageRooms.filter(room => !onTheRow.has(room.id)).map(room => ({ id: room.id, label: room.label, to: room.path, Icon: room.Icon }))
+    : [{ id: 'manage', label: 'Manage', to: manageEntryPath }];
   const doors = (
     <>
       {isOwnerTier && (
@@ -368,11 +373,11 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           <React.Suspense fallback={OPENING}><ShopFolds /></React.Suspense>
         </LedgerBlock>
       )}
-      {/* The laptop's rail carries the Manage rooms already. */}
-      {hasManageRoom && !wide && (
+      {/* The laptop's rail carries the Manage rooms already; on a phone the brown row carries most of them, so only the rest are doors here. */}
+      {hasManageRoom && !wide && otherRooms.length > 0 && (
         <div data-block="manage">
           <LedgerSub>Manage</LedgerSub>
-          <LedgerDoorGrid doors={manageRooms.length > 0 ? manageRooms.map(room => ({ id: room.id, label: room.label, to: room.path, Icon: room.Icon })) : [{ id: 'manage', label: 'Manage', to: manageEntryPath }]} />
+          <LedgerDoorGrid doors={otherRooms} />
         </div>
       )}
       {isPlatformOwner && (
@@ -415,7 +420,8 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
     ...(mayHost ? [{ label: 'A table', to: HOST_TABLE_PATH }] : []),
     ...(!avatarDataUrl ? [{ label: 'Your photo', onClick: onAvatarClick }] : []),
   ];
-  const starts = worksHere ? quickStarts({ sells: hasSell, stocks: hasStock, hosts: mayHost, owns: isOwnerTier, onNote: () => setNoteOpen('1') }) : [];
+  const rowLinks = worksHere && !wide ? workLinks(hasManageRoom ? manageRooms : [], () => setNoteOpen('1')) : [];
+  const starts = worksHere && wide ? quickStarts({ sells: hasSell, stocks: hasStock, hosts: mayHost, owns: isOwnerTier, onNote: () => setNoteOpen('1') }) : [];
 
   // On a phone a pile or a part of the shelf is its own step, with the name
   // and everything of theirs left behind it.
@@ -446,7 +452,7 @@ export const LedgerView: React.FC<LedgerViewProps> = props => {
           {wide && starts.length > 0 && <div className="ml-auto"><QuickStarts starts={starts} storey={false} /></div>}
         </header>
       )}
-      {!wide && starts.length > 0 && picking !== '1' && noteOpen !== '1' && <QuickStarts starts={starts} storey />}
+      {rowLinks.length > 0 && picking !== '1' && noteOpen !== '1' && <QuickStarts starts={rowLinks} storey />}
 
       {!worksHere && !inStep && (
         <nav className="mb-6 border-b border-tea-border" aria-label="Add to your table" data-block="add">

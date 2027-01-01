@@ -1,18 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { barShowsBack } from './barSide';
+import { standsInBack } from './barSide';
 
-describe('barShowsBack', () => {
-  it('shows the back words in every Manage room', () => {
-    expect(barShowsBack('/admin/stock', false)).toBe(true);
-    expect(barShowsBack('/admin', true)).toBe(true);
+describe('standsInBack', () => {
+  it('lights the person in every Manage room', () => {
+    expect(standsInBack('/admin/stock', false)).toBe(true);
+    expect(standsInBack('/admin', true)).toBe(true);
   });
-  it('shows the back words on Your Table only for someone with a Manage room', () => {
-    expect(barShowsBack('/account', true)).toBe(true);
-    expect(barShowsBack('/account', false)).toBe(false);
+  it('lights the person on Your Table only for someone with a Manage room', () => {
+    expect(standsInBack('/account', true)).toBe(true);
+    expect(standsInBack('/account', false)).toBe(false);
   });
-  it('keeps the site words on the personal pages and the site', () => {
-    expect(barShowsBack('/account/cellar', true)).toBe(false);
-    expect(barShowsBack('/shop', true)).toBe(false);
-    expect(barShowsBack('/administer', true)).toBe(false);
+  it('leaves the personal pages and the site to the site words', () => {
+    expect(standsInBack('/account/cellar', true)).toBe(false);
+    expect(standsInBack('/shop', true)).toBe(false);
+    expect(standsInBack('/administer', true)).toBe(false);
   });
 });

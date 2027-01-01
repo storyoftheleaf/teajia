@@ -2,7 +2,7 @@ import { PageTop } from '../../components/shared/PageTop';
 import { CapsTabs } from '../../components/shared/CapsTabs';
 import React, { Suspense } from 'react';
 import { Plus } from 'lucide-react';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useSearchParams } from 'react-router-dom';
 import { useStepParam } from '../../hooks/useStepParam';
 import { CustomersView } from './CustomersView';
 import { SourcesView } from './SourcesView';
@@ -81,8 +81,10 @@ export const PeopleView: React.FC<PeopleViewProps> = ({
           className="!mb-0"
           title="People"
           tabs={<CapsTabs ariaLabel="People" tabs={visibleTabs} active={activeTab} onChange={setActiveTab} />}
-          aside={activeTab === 'hosts' && (
+          aside={activeTab === 'hosts' ? (
             <button type="button" onClick={() => openHost('new')} className="btn-secondary tap-target"><Plus size={13} aria-hidden /> New host</button>
+          ) : activeTab === 'customers' && ownsThisShop && (
+            <Link to="/admin/access?add=1" className="btn-secondary tap-target"><Plus size={13} aria-hidden /> Invite</Link>
           )}
         />
       </div>

@@ -2172,8 +2172,8 @@ export const InventoryView: React.FC<InventoryViewProps> = ({
                         what you reach for every visit. A vendor is still one
                         search away, since search suggests sources as you type. */}
 
-                    {/* Mobile keeps Add in the action sheet so this row retains
-                        six non-overlapping 44px targets at 390px. */}
+                    {/* The phone's list row carries its + too (Adrian, 2027-01-01: Stock holds bringing in a tea). */}
+                    {phoneList && <button type="button" onClick={onAddClick} aria-label="Add new tea" className="tap-target text-tea-gold hover:text-tea-gold-lt"><Plus size={22} /></button>}
                     <button type="button" onClick={onAddClick} aria-label="Add new tea" className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Plus size={18} /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Add</span></button>
                     {!isEditMode && <button type="button" data-testid="stock-quick-sale" onClick={() => setInvoiceFromInventoryOpen(true)} className="tap-target !hidden md:!inline-flex items-center gap-1 text-tea-gold hover:text-tea-gold-lt"><Receipt size={15} aria-hidden="true" /><span className="font-mono text-ui-11 uppercase tracking-[0.08em]">Quick sale</span></button>}
 

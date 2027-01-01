@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildManageItems, type ManageItem } from './manageNav';
-import { ADMIN_BAR_TABS } from './adminBarTabs';
+import { workLinks } from './AccountPanel/ledger/QuickStarts';
 
 /**
  * One word per route. The Manage column once had "Business" and "Activity"
@@ -11,7 +11,7 @@ import { ADMIN_BAR_TABS } from './adminBarTabs';
  *
  * This reads every row the Manage column and the phone's site panel can
  * render (the list with every capability switched on) plus every word on
- * the phone's admin bar, and refuses either kind of disagreement.
+ * the phone's brown row on Your Table, and refuses either kind of disagreement.
  */
 
 type Row = { label: string; path: string; where: string };
@@ -24,9 +24,7 @@ function manageRows(items: ManageItem[]): Row[] {
 }
 
 function barRows(): Row[] {
-  return Object.entries(ADMIN_BAR_TABS).flatMap(([role, [left, right]]) =>
-    [...left, ...right].map(t => ({ label: t.label, path: t.path, where: `phone admin bar (${role}) ${t.label}` })),
-  );
+  return workLinks(EVERYTHING, () => {}).flatMap(link => link.to ? [{ label: link.short, path: link.to, where: `Your Table's brown row ${link.short}` }] : []);
 }
 
 /** Every disagreement in a set of rows, as sentences a person can act on. */
@@ -55,7 +53,11 @@ const EVERYTHING = buildManageItems({
 });
 
 describe('one word per route', () => {
-  it('the Manage list and the phone admin bar agree on every word', () => {
+  it("puts sales, stock, sessions, people and a thought on Your Table's brown row, in that order", () => {
+    expect(workLinks(EVERYTHING, () => {}).map(link => link.short)).toEqual(['Sales', 'Stock', 'Sessions', 'People', 'Thought']);
+  });
+
+  it('the Manage list and the brown row on Your Table agree on every word', () => {
     expect(oneWordViolations([...manageRows(EVERYTHING), ...barRows()])).toEqual([]);
   });
 

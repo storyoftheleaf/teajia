@@ -28,7 +28,7 @@ const standsOnLedge = async (page: Page, testId: string, theme: 'dark' | 'light'
 };
 
 for (const theme of ['dark', 'light'] as const) {
-  test(`the quick starts stand on the tea page's ledge in ${theme}`, async ({ page }) => {
+  test(`the work links stand on the tea page's ledge in ${theme}`, async ({ page }) => {
     await openPhoneShop(page, { theme });
     await page.goto('/account');
     await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${theme}\\b`));
@@ -40,7 +40,7 @@ for (const theme of ['dark', 'light'] as const) {
   });
 }
 
-test('every quick start keeps its word whole and a full tap on narrow phones', async ({ page }) => {
+test('every work link keeps its word whole and a full tap on narrow phones', async ({ page }) => {
   await openPhoneShop(page);
   await page.goto('/account');
   const bar = page.getByTestId('ledger-starts');
@@ -56,7 +56,43 @@ test('every quick start keeps its word whole and a full tap on narrow phones', a
       });
       const faults = cells.filter(({ cell, words }) => cell.width < 44 || cell.height < 44 || words.width > cell.width).map(({ label }) => label);
       return { count: cells.length, faults, wide: document.documentElement.scrollWidth > innerWidth };
-    }), { message: `quick starts at ${width}px` }).toEqual({ count: 6, faults: [], wide: false });
+    }), { message: `work links at ${width}px` }).toEqual({ count: 5, faults: [], wide: false });
+  }
+});
+
+test('the bottom bar keeps the site\'s words on Your Table and in every room, and the brown row opens the rooms', async ({ page }) => {
+  await openPhoneShop(page);
+  await page.goto('/account');
+  const words = page.getByTestId('bottom-tab-bar').locator('.bottom-nav-label');
+  const row = page.getByTestId('ledger-starts');
+  await expect(row.locator('a, button')).toHaveText(['Sales', 'Stock', 'Sessions', 'People', 'Thought']);
+  await expect(words).toHaveCount(4);
+  const site = await words.allTextContents();
+  expect(site).not.toContain('sales');
+  // The rooms on the row are not repeated as doors further down.
+  await expect(page.locator('[data-block="manage"]').getByRole('link', { name: /^(Sales|Stock|Sessions|People)$/ })).toHaveCount(0);
+  await row.getByRole('link', { name: 'Sales', exact: true }).click();
+  await expect(page).toHaveURL(/\/admin\/activity/);
+  await expect(words).toHaveText(site);
+  // Two taps from Your Table to an invoice, whichever tab Sales opens on.
+  await page.getByRole('button', { name: 'Invoice', exact: true }).click();
+  await expect(page.getByTestId('invoice-plate')).toBeVisible();
+  await expect(words).toHaveText(site);
+});
+
+test('each room holds its own start at its top on a phone', async ({ page }) => {
+  await openPhoneShop(page);
+  for (const width of [320, IPHONE.width]) {
+    await page.setViewportSize({ width, height: IPHONE.height });
+    for (const [path, role, name] of [
+      ['/admin/activity', 'button', 'Sale'], ['/admin/activity', 'button', 'Invoice'], ['/admin/stock', 'button', 'Add new tea'],
+      ['/admin/events', 'button', 'New'], ['/admin/people', 'link', 'Invite'],
+    ] as const) {
+      await page.goto(path);
+      const start = page.getByRole(role, { name, exact: true }).first();
+      await expect(start, `${name} at ${width}px`).toBeInViewport({ ratio: 1 });
+      await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth > innerWidth), { message: `${path} at ${width}px` }).toBe(false);
+    }
   }
 });
 

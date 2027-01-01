@@ -274,7 +274,7 @@ test.describe('Account Panel — mobile audit', () => {
     await goto(page, '/');
     await openPanel(page);
 
-    await page.locator('[data-block="manage"]').getByRole('link').first().click();
+    await page.getByTestId('ledger-starts').getByRole('link').first().click();
     await expect(page).toHaveURL(/\/admin\//);
     await expect(page.locator('.fixed.top-0.right-0')).toHaveCount(0);
   });
@@ -285,6 +285,7 @@ test.describe('Account Panel — mobile audit', () => {
     await openPanel(page);
 
     await expect(page.locator('[data-block="manage"]')).toHaveCount(0);
+    await expect(page.getByTestId('ledger-starts').getByRole('link')).toHaveCount(0);
     // The foot keeps only what no block above opens (2026-12-02): orders open from their own heading.
     await page.locator('[data-block="foot"]').getByRole('link', { name: 'Settings', exact: true }).click();
     await expect(page).toHaveURL(/\/account\/settings/);
@@ -329,7 +330,8 @@ test.describe('Account Panel — mobile audit', () => {
     await page.goto('/', { waitUntil: 'commit' });
     await primaryNav(page).getByRole('button', { name: 'Your Table' }).click();
 
-    const manageDoor = page.locator('[data-block="manage"]');
+    // The way into Manage: a room on the brown row, or a door under Manage for a room the row leaves out.
+    const manageDoor = page.locator('[data-testid="ledger-starts"] a[href^="/admin/"], [data-block="manage"] a').first();
     await expect(manageDoor).toBeVisible();
     await page.getByRole('button', { name: /switch table/i }).click();
     try {

@@ -43,3 +43,11 @@ export const InvitationMark = createLucideIcon('InvitationMark', [
   ['path', { d: 'm20 6.5-6.3 5', key: 'flap-b' }],
   ['circle', { cx: '12', cy: '12.75', r: '2', key: 'seal' }],
 ]);
+
+/** The people you know: one person, and another just behind. */
+export const PeopleMark = createLucideIcon('PeopleMark', [
+  ['circle', { cx: '9', cy: '8', r: '3.5', key: 'head' }],
+  ['path', { d: 'M2.75 19.5c0-3.6 2.7-6 6.25-6s6.25 2.4 6.25 6', key: 'shoulders' }],
+  ['path', { d: 'M15.5 4.9a3.5 3.5 0 0 1 0 6.2', key: 'head-behind' }],
+  ['path', { d: 'M17.75 14.1c2.2.8 3.5 2.7 3.5 5.4', key: 'shoulders-behind' }],
+]);

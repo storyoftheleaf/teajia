@@ -41,3 +41,4 @@ for (const { path, endpoint, label, data } of lists) {
     }
   });
 }
+// TEMPORARY: run here once, removed with the photo spec

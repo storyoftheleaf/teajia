@@ -9,8 +9,8 @@ import { homeBarOpen } from '../lib/homeBar';
 // the right end opens Your Table: left door is the site, right door is you,
 // the four words stay between them. It lists what the desktop rail carries
 // beyond the four words (search, sessions, people, places, tea wisdom, cart).
-// The Manage rooms are not here (Adrian, 2026-12-02): the bar carries them on
-// Your Table and in every room, and Your Table lists them as doors.
+// The Manage rooms are not here (Adrian, 2026-12-02): Your Table's brown row
+// carries them (2027-01-01), and Your Table lists the rest as doors.
 //
 // Desktop never mounts it: the rail already holds every one of these.
 
