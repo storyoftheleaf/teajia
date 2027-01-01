@@ -728,6 +728,7 @@ describe('reading how another shop writes', () => {
   it('takes a whole piece’s weight from the words or from the seller', () => {
     expect(grams(['1/4 Cake', 'Whole Cake'], 'Tea', 'Pressed as a 357g cake.')).toEqual([89, 357]);
     expect(grams(['1/4 Cake', 'Whole Cake'], 'Tea', '', 400)).toEqual([100, 400]);
+    expect(grams(['1/4 Cake', '$420'], 'Tea', '', 400)).toEqual([100, 400]);
   });
 
   it.each([

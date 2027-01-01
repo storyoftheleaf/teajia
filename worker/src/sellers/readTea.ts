@@ -150,7 +150,9 @@ export function weighPacks(packs: readonly OutsidePack[], title: string, descrip
       return { pack, part: null, grams: each && said ? each * said : null };
     }
     const grams = gramsIn(total ?? pack.label);
-    return { pack, part: partOf(pack.label), grams: grams && times && !total ? grams * Number(times[1]) : grams };
+    // A size named only by its price, beside "1/4 cake", is the whole one.
+    const whole = !labelOf(pack.label) && packs.some(other => (partOf(other.label) ?? 1) < 1);
+    return { pack, part: whole ? 1 : partOf(pack.label), grams: grams && times && !total ? grams * Number(times[1]) : grams };
   });
   const about = `${title}. ${description}`;
   const pieceInWords = new RegExp(`(\\d+(?:\\.\\d+)?\\s*(?:[-\\u2013]\\s*\\d+\\s*)?(?:g|gr|grams?))\\s*(?:whole |full |tea )?${PIECE.replace('pieces?|', '')}\\b`, 'i').exec(about)?.[1];
