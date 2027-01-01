@@ -4,6 +4,8 @@
   /* Four steps between the hours, the screen itself, and the night's pause. */
   block-size: calc(100vh * (4 * 0.85 + 1 + 1));
   background: var(--tea-bg); color: var(--tea-text);
+  /* It starts under the phone's status strip. Below it, the screen-tall stage ran past the foot and its buttons met the bar. */
+  margin-block-start: calc(-1 * var(--status-strip-h));
 }
 .home-day__stage { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100dvh; overflow: hidden; }
 .home-day__picture {
