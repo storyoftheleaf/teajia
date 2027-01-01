@@ -73,7 +73,7 @@ test('no cut line on Your Table clips its letters, and an ask says itself in two
   expect(await long.evaluate(line => Math.round(line.getBoundingClientRect().height / parseFloat(getComputedStyle(line).lineHeight)))).toBe(2);
 });
 
-test('the invoice opens under the clock and its row stands on the tea page's ledge', async ({ page }) => {
+test('the invoice opens under the clock and its row stands on the same ledge', async ({ page }) => {
   await openPhoneShop(page);
   await page.goto('/admin/activity?tab=orders&qi=1');
   await expect(page.getByTestId('tea-pick-row').first()).toBeVisible();
