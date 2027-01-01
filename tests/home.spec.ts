@@ -60,6 +60,20 @@ test('the opening and every destination fit above the bar on a short landscape p
   }
 });
 
+test('every hour keeps its buttons well clear of the bar under an iPhone status strip', async ({ page }) => {
+  await page.setViewportSize({ width: 393, height: 852 });
+  await open(page, []);
+  await page.evaluate(() => {
+    document.documentElement.style.setProperty('--status-strip-h', '59px');
+    return document.fonts.ready;
+  });
+  const bar = (await page.getByTestId('bottom-tab-bar').boundingBox())!;
+  for (const words of await page.getByTestId('home-day').locator('.home-day__words').all()) {
+    const foot = await words.locator('.home-day__links').evaluate(el => el.getBoundingClientRect().bottom);
+    expect(bar.y - foot, await words.innerText()).toBeGreaterThanOrEqual(32);
+  }
+});
+
 test('home renders clean: no overflow, no crash, no 404, no console errors', async ({ page }) => {
   const consoleErrors: string[] = [];
   await open(page, consoleErrors);
