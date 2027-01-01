@@ -1431,8 +1431,9 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --nav-storey-h: calc(var(--tap-min) + 2 * var(--border-w));
   /* The air between the upper bar and the navigation capsule. */
   --nav-storey-gap: var(--space-2);
-  /* The ledge (.nav-ledge): the air over and under its row of taps. A 36px box
+  /* The ledge (.nav-ledge): its row of taps, and the air over and under it. A 36px box
      in a 44px tap then stands 8px from the hairline and from the navigation. */
+  --nav-ledge-row: 2.75rem;
   --nav-ledge-air: var(--space-1);
   --nav-storey-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap) + var(--order-dock-h, var(--nav-storey-h)));
   /* The site footer's last line ends above the storey. */

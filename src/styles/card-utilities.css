@@ -3734,8 +3734,10 @@ aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: them
   box-shadow: var(--nav-storey-shadow);
 }
 .nav-storey.nav-ledge { inset-inline: 0; bottom: 0; z-index: calc(var(--z-nav, 75) - 1); }
+.nav-ledge > :first-child { min-height: var(--nav-ledge-row); }
+.nav-ledge .alcove-dock-add:last-child { margin-right: 0; }
 /* What clears the upper bar clears this one's row. */
-:root:has(.nav-storey.nav-ledge) { --nav-storey-h: calc(var(--border-w) + var(--tap-min) + 2 * var(--nav-ledge-air) - var(--nav-storey-gap)); }
+:root:has(.nav-storey.nav-ledge) { --nav-storey-h: calc(var(--border-w) + var(--nav-ledge-row) + 2 * var(--nav-ledge-air) - var(--nav-storey-gap)); }
 
 
 /* The strip itself: 58px, its own darker wash over the assembly's ground. */

@@ -1119,7 +1119,7 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
                 </span>
               )}
               <button type="button" className="alcove-dock-amount tap-target" data-testid="invoice-sum" onClick={openReview}>
-                <span className="min-w-0 truncate font-display text-ui-16 leading-normal text-tea-text-sec"><span className={lastItem ? 'text-tea-text' : ''}>{lineCount}</span>{grams > 0 && ` · ${amountWords(grams, 'g')}`}</span>
+                <span className="min-w-0 flex-1 truncate font-display text-ui-16 leading-normal text-tea-text-sec"><span className={lastItem ? 'text-tea-text' : ''}>{lineCount}</span>{grams > 0 && ` · ${amountWords(grams, 'g')}`}</span>
               </button>
               <button type="button" className="alcove-dock-add tap-target inline-flex items-center" data-testid="invoice-review" onClick={openReview}>Review{lastItem && ` · ${formatCurrency(total, currency, rates)}`}</button>
             </div>

@@ -346,7 +346,7 @@ export function PileDesk({ piles, moves, whole, chosen, choosePile, aside, shelf
         {shelf ?? drawPile(pile!)}
         {choosing && (
           <Storey label="Chosen" testId="ledger-choose-bar">
-            <div className="flex min-h-tap items-center gap-3">
+            <div className="flex items-center gap-3">
               <Button variant="quiet" className="-ml-2" disabled={running} onClick={() => setPicking(null)}>Not yet</Button>
               <span className="min-w-0 flex-1 text-right font-sans text-ui-13 leading-tight text-tea-text">{orders.length} chosen{orders.length > 0 && `, ${sumWords(totalUsd(orders))}`}</span>
               <Button loading={running} disabled={orders.length === 0} onClick={() => void goAll()}>{yesWords}</Button>

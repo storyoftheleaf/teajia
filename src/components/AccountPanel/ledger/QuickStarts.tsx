@@ -31,7 +31,7 @@ export function Storey({ label, testId, children }: { label: string; testId: str
 
 export function QuickStarts({ starts, storey }: { starts: QuickStart[]; storey: boolean }) {
   const look = storey
-    ? 'flex min-h-tap min-w-tap flex-col items-center justify-center gap-1 rounded-md font-display text-ui-14 font-normal lowercase leading-none text-tea-text-sec focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tea-gold'
+    ? 'flex min-w-[var(--nav-ledge-row)] flex-col items-center justify-center gap-1 rounded-md font-display text-ui-14 font-normal lowercase leading-none text-tea-text-sec focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tea-gold'
     : 'btn-quiet';
   const draw = (start: QuickStart) => {
     const inside = <><start.Icon size={storey ? 20 : 16} strokeWidth={1.5} className="shrink-0 text-tea-gold" />{storey ? start.short : start.label}</>;
