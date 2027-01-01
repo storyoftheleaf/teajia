@@ -3,6 +3,303 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "pingyang-huang-tang:mistake-story",
+    "pageId": "pingyang-huang-tang",
+    "sectionKey": "mistake-story",
+    "label": "Two stories of a mistake",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "pingyang",
+        "wenzhou"
+      ],
+      "name_any": [
+        "huang tang",
+        "pingyang"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The first story is about yellow tea itself, around the end of the Ming dynasty. A grower heats a batch of green tea, puts it in a corner and forgets about it. When it turns up again it has gone yellow. It ought to be ruined. It’s softer and rounder than the green, and people like it better.\n\nIn the second, the tea is sold in Beijing and Tianjin, far to the north. It rains, the leaf won’t dry, and the buyer is in a hurry. So the family packs it damp and sends it off. By the time it gets there it has yellowed in the bags. In that cold, dry country, people find they like it warmer and gentler than the green.\n\nThey can’t both be how it began, and nobody wrote down which one it was.",
+    "sourceIds": [
+      "netease-pingyang-2022",
+      "sohu-ten-yellow-teas-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pingyang-huang-tang:teacher-story",
+    "pageId": "pingyang-huang-tang",
+    "sectionKey": "teacher-story",
+    "label": "The teacher in the workshop",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "origin_includes": [
+        "pingyang",
+        "wenzhou"
+      ],
+      "name_any": [
+        "huang tang",
+        "pingyang"
+      ]
+    },
+    "terms": [
+      {
+        "original": "盧立浣",
+        "pinyin": "lú lìhuàn",
+        "gloss": "Lu Lihuan"
+      },
+      {
+        "original": "鍾維標",
+        "pinyin": "zhōng wéibiāo",
+        "gloss": "Zhong Weibiao"
+      },
+      {
+        "original": "為人作嫁",
+        "pinyin": "wèi rén zuò jià",
+        "gloss": "to make the wedding dress for somebody else"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "For a long time nobody made it. The county had gone over to green tea and red tea, and the way of doing it was lost.\n\nIn the 1980s three tea people in Pingyang, Lin Ping, Lu Lihuan and Chen Jizhu, worked out enough of it to make samples. Years later visitors asked Lu Lihuan why they had bothered. Our green tea was never going to win, he said. We were only making the wedding dress for somebody else. If you want to get anywhere, you have to fly a flag of your own.\n\nZhong Weibiao was a schoolteacher. In 1992 he gave up teaching and went home to make tea. Old tea makers over the border in Fujian told him what they remembered, how the leaf was warmed a few times and closed up a few times. He shut himself in the workshop and tried it, warming and closing, over and over. In the spring of 2012 it came out smelling of sweet corn.\n\nThe old tools are still about: wooden buckets for closing up the leaf, and in one workshop clay jars, big and small.",
+    "sourceIds": [
+      "sohu-pingyang-visit-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "po-tou:definition",
+    "pageId": "po-tou",
+    "sectionKey": "definition",
+    "label": "Named for its village",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "po-tou"
+    },
+    "terms": [
+      {
+        "original": "陂头",
+        "pinyin": "po tou",
+        "gloss": "a place name"
+      },
+      {
+        "original": "夜来香",
+        "pinyin": "ye lai xiang",
+        "gloss": "fragrance that comes at night"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name and scent family",
+    "text": "Po Tou is a Phoenix Mountain bush named for the place it comes from, as many Dancong strains are. It is the plant most often made into Ye Lai Xiang, the night flower scent, and the two names are usually written together: the place first, then the fragrance. The first character is written in two ways that sound alike.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "po-tou:dna-why",
+    "pageId": "po-tou",
+    "sectionKey": "dna-why",
+    "label": "What the mother line says",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "po-tou"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One sample in one chloroplast study",
+    "text": "Po Tou was one of 30 Dancong kinds whose chloroplast genomes were read in a 2022 study. This DNA follows the seed parent. Its closest partner was Zhu Ye, the bamboo leaf bush, which is usually an orchid tea. Two bushes near each other on the mother's side can thus end up in different scent families. The genomes were very alike across all 30, so the pair is a hint of kinship and no more.",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:definition",
+    "pageId": "pre-qingming",
+    "sectionKey": "definition",
+    "label": "What Pre-Qingming means",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "What Pre-Qingming means: picked before Qingming (about 4 to 5 April); yu qian is the next picking, to about 20 April. Tea generally.",
+    "text": "Pre-Qingming, ming qian in Chinese, means picked before Qingming, the spring festival and solar term that falls around 4 or 5 April. It names a picking time. In the green tea country of the Yangtze valley, where the word comes from, it is the first picking of the year, and the next step is yu qian, before the rains, which runs from Qingming to about 20 April.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:governor-story",
+    "pageId": "pre-qingming",
+    "sectionKey": "governor-story",
+    "label": "The governor who couldn’t enjoy the party",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Pre-Qingming tea is tea picked before Qingming, the festival in early April when families visit their graves. There’s an old reason why that date matters. More than a thousand years ago the emperor of the Tang wanted the first tea of the year on his table in the capital by then. It came from Guzhu in Zhejiang, more than a thousand miles away.\n\nThe poet Li Ying was there to see it. The pickers have been out in the mist and the dew since the gates opened at dawn, and the officials keep putting up red notices telling them to be quicker. They’re hungry. What they pick is hardly a handful, and yet it piles up. It’s steamed and pressed. Then the horses go, with a crack of the whip like lightning, in the middle of the night. Ten days, four thousand li, and it has to be there for the Qingming feast.\n\nThe governor in charge of it all has brought wine for his guests, and singers. But he can’t enjoy it. He tastes the new tea, and he sighs. He walks round the fires, and he sighs again. Whose work was this, he asks, so tender and so green?",
+    "sourceIds": [
+      "thepaper-guzhu-2025",
+      "wikisource-li-ying-tribute-song"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:grade-and-quality",
+    "pageId": "pre-qingming",
+    "sectionKey": "grade-and-quality",
+    "label": "What it does and does not tell you",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Pre-Qingming states a picking time only, not place, type or quality, and the cup cannot confirm it.",
+    "text": "Pre-Qingming tells you when the leaf was picked, not where it grew, which tea it is, or how well it was made. Early leaf is not automatically the better cup: some drinkers find later leaf stronger and longer lasting, and much of the price comes from scarcity. How early the leaf was picked rests on the seller’s word.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:on-puer",
+    "pageId": "pre-qingming",
+    "sectionKey": "on-puer",
+    "label": "On pu’er and ripe pu’er",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "On pu'er the trade speaks of first, main and late spring; no standard defines Pre-Qingming for ripe pu'er, so on a ripe tea it is a seller's word.",
+    "text": "Pu’er writers in Chinese describe Pre-Qingming as a word borrowed from Jiangnan green tea, not a native pu’er term. Yunnan spring leaf is usually divided into first spring, main spring and late spring, and old trees on high ground often bud from late March or later, so leaf picked before Qingming is scarce there and not the norm. On a ripe tea, Pre-Qingming is the seller’s description of when the leaf was picked.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:where-used",
+    "pageId": "pre-qingming",
+    "sectionKey": "where-used",
+    "label": "Where the word belongs",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "The word is a Yangtze-valley green tea term (Longjing, Biluochun), borrowed elsewhere.",
+    "text": "Pre-Qingming is first a green tea word, from the Yangtze valley, and is used most for Longjing and Biluochun. Elsewhere it is borrowed: the south-west, Yunnan among it, warms earlier, so the date does not mark the same point in the year there.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pre-qingming:why-valued",
+    "pageId": "pre-qingming",
+    "sectionKey": "why-valued",
+    "label": "Why the trade values it",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "pre-qingming"
+    },
+    "terms": [
+      {
+        "original": "明前",
+        "pinyin": "míng qián",
+        "gloss": "before Qingming"
+      }
+    ],
+    "rev": 1,
+    "scope": "Why the trade values early spring leaf: slow growth, short window, mostly buds, a price premium. Tea generally.",
+    "text": "In green teas such as Longjing and Biluochun, growth is slow after winter, so the first leaf is small, tender and hard to find in quantity, and the window to pick it lasts only days to a couple of weeks. Most of it is single buds or a bud with one leaf, which takes many buds for a little dry tea. It is described as fresher and less bitter than later leaf, and it sells for well above the later picking, partly for that cup and partly for how little there is.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "pu-er-city-yunnan:caravan-story",
+    "pageId": "pu-er-city-yunnan",
+    "sectionKey": "caravan-story",
+    "label": "168 days to Beijing",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "puer city"
+      ]
+    },
+    "terms": [
+      {
+        "original": "马锅头",
+        "pinyin": "mǎguōtóu",
+        "gloss": "caravan leader"
+      }
+    ],
+    "rev": 1,
+    "scope": "The caravan of 2005; other reports count 120 horses.",
+    "text": "Pu'er was pressed into cakes and bricks because it had so far to go. By horse, the tribute tea took months to reach the emperor.\n\nIn May 2005 people from Pu'er walked it again. They set out for Beijing with 124 horses, forty-three handlers and six caravan leaders. In Yunnan a leader is called maguotou, the head of the horses and the pot. The caravans started from different places and joined up on the old road. It took them 168 days.\n\nOne of the leaders was Yang Dingzhang. To most people the Tea Horse Road is only a name now. He has spent a lot of his time on it with horses, and he remembers it.\n\nTwo years after the caravan left, the city took back the name of the tea.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p25"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "pu-er-city-yunnan:name-history",
     "pageId": "pu-er-city-yunnan",
     "sectionKey": "name-history",
@@ -649,300 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "In red tea from the Qimen bush people often notice fine, dark strips of leaf, a smell of honey or orchids, sometimes a faint smokiness, and a sweet, delicate cup.",
     "sourceIds": [
       "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-men-zhong:origin-history",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "origin-history",
-    "label": "Older than the red tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "安茶",
-        "pinyin": "An cha",
-        "gloss": "the basket tea of Qimen, also sold as Liu An"
-      }
-    ],
-    "rev": 1,
-    "scope": "what the bushes made before and after 1875",
-    "text": "The bush is older than the tea that made it known. Until 1875 Qimen turned its leaf into green tea, and into An tea, the basket tea sold south to Guangdong. When buyers overseas wanted red tea, makers put the same gardens to it. In 1984 the state loosened its control of the tea trade, and many small makers, with no way to export for themselves, went back to green tea for buyers at home. The plant stayed where it was through all of it.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21",
-      "global-tea-hut-2017-06-p37"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-men-zhong:parentage",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "parentage",
-    "label": "What the DNA says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genetic study of Huangshan landraces",
-    "text": "A population grown from seed has many parents, so there is no single cross to name. A 2025 study took 287 local tea plants from six districts and counties around Huangshan, Qimen among them. It found plenty of difference from plant to plant and little distance between one county and the next, which the authors put down to how close together they lie. The same paper warns that these old seed gardens have been shrinking as farmers replant with clones.",
-    "sourceIds": [
-      "huangshan-landraces-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-men-zhong:plant",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "plant",
-    "label": "The leaf",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "leaf form and seed propagation",
-    "text": "The leaf is long, thin and pointed like a spear, tender for its size, and it rolls up very fine. In size it sits on the line between the small-leaf and medium-leaf bushes, which is why some lists call it one and some the other. A garden raised from seed is visibly mixed: leaves differ in size and shape from bush to bush, and a few come up reddish. A garden of cuttings gives an even harvest and loses that spread.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-men-zhong:relatives",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "relatives",
-    "label": "Not the only Keemun bush",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "other material and names used for Keemun",
-    "text": "Keemun is defined by a place and a way of making, so the plant behind it is not always the old seed population; several varieties are used in Qimen. The word Maofeng can mislead as well. On a green tea it names the Huangshan style, while Keemun Maofeng is a red tea, one of three newer ways of making Keemun brought in over the last few decades.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p3",
-      "keemun-process-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-men-zhong:uses",
-    "pageId": "qi-men-zhong",
-    "sectionKey": "uses",
-    "label": "One leaf, three teas",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "qi-men-zhong"
-    },
-    "terms": [
-      {
-        "original": "六安茶",
-        "pinyin": "Liu An cha",
-        "gloss": "basket-aged dark tea of Luxi"
-      }
-    ],
-    "rev": 1,
-    "scope": "teas made from Qimen leaf",
-    "text": "One county makes three kinds of tea from it. The first shoots of March go mostly to green tea in the Maofeng shape. The next growth goes to Keemun red tea, still the largest part of the harvest. Leaf for Liu An, the basket tea of Luxi village, is left until after Grain Rain in late April. The whole season lasts about two months.",
-    "sourceIds": [
-      "global-tea-hut-2017-06-p21"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-zi-bing:auction-story",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "auction-story",
-    "label": "The most expensive pot of pu'er",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "福元昌",
-        "pinyin": "fúyuánchāng",
-        "gloss": "Fuyuanchang"
-      }
-    ],
-    "rev": 1,
-    "scope": "The 2019 auction of a Fuyuanchang bundle, and fakes old and new.",
-    "text": "Seven cakes, wrapped together in bamboo around 1920 and never separated. The leaf is wide, thick and chestnut brown. It came from Fuyuanchang, a tea house in Yiwu run by a man named Yu Fusheng.\n\nOn 27 May 2019 the bundle went up for auction in Hong Kong. It sold for 26.32 million Hong Kong dollars. That is 3.76 million a cake. If you brewed it with 7.5 grams to the pot, each pot would cost about 88,000.\n\nPrices like that bring fakes, and pu'er is easy to fake because so much of it is a name on paper. In the 2010s Lao Banzhang picked perhaps seven tonnes of spring tea a year. In Guangzhou's market, more than three thousand tonnes had its name on the label.\n\nIt isn't new either. A Chinese book from 1765 already warned that tea from Sichuan was being passed off as pu'er. It gave a way to tell: the fakes were not pressed as tight, and not as green.",
-    "sourceIds": [
-      "global-tea-hut-2015-10-p03",
-      "global-tea-hut-2018-12-p19",
-      "sohu-fuyuanchang-auction-2",
-      "sohu-fuyuanchang-auction-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-zi-bing:definition",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "definition",
-    "label": "Seven cakes, one name",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "七子饼",
-        "pinyin": "qi zi bing",
-        "gloss": "seven son cake"
-      },
-      {
-        "original": "圆茶",
-        "pinyin": "yuan cha",
-        "gloss": "round tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cake and its name, any pu'er",
-    "text": "Qi zi bing means seven son cake. It is the round, flat cake of pu'er, raw or ripe, named for the way seven are stacked and wrapped together. Today each cake usually weighs 357 grams. The older everyday word is yuan cha, round tea. Seven is a lucky number in China, and that made the newer name a good one for a gift.",
-    "sourceIds": [
-      "wikipedia-puer",
-      "wikipedia-zh-puer",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-zi-bing:history",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "history",
-    "label": "From round tea to seven sons",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "雍正",
-        "pinyin": "Yongzheng",
-        "gloss": "emperor who reigned 1722 to 1735"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and bundle history; dates as told",
-    "text": "Seven cakes to a bundle is usually traced to the Yongzheng reign of the Qing, when the government set it as a standard for making and moving Yunnan tea. After 1949 the state factories sold their cakes as round tea under the China Tea mark. In 1970 the Yunnan export company changed round to cake and took up the name Seven Son Cake. Tea people often date a Seven Sons era from 1972.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5",
-      "wikipedia-zh-qizi-bing"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-zi-bing:papers",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "papers",
-    "label": "What travels with a cake",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "内飞",
-        "pinyin": "nei fei",
-        "gloss": "trademark ticket pressed into the cake"
-      },
-      {
-        "original": "内票",
-        "pinyin": "nei piao",
-        "gloss": "inner slip"
-      },
-      {
-        "original": "大票",
-        "pinyin": "da piao",
-        "gloss": "case label"
-      }
-    ],
-    "rev": 1,
-    "scope": "Tickets and recipe numbers on factory cakes",
-    "text": "A cake may carry several kinds of paper. The nei fei is a small ticket pressed into the leaf, so it stays with the tea when the wrapper is lost. The nei piao is a loose slip between cake and wrapper. A case once carried a large label, the da piao, naming the batch and recipe. Factory recipe numbers such as 7542 name a blend, and their first two digits give the year the recipe began, not the year a particular cake was made.",
-    "sourceIds": [
-      "global-tea-hut-2020-05-p5"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-zi-bing:tong",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "tong",
-    "label": "The tong and the case",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [
-      {
-        "original": "筒",
-        "pinyin": "tong",
-        "gloss": "a wrapped stack of seven cakes"
-      },
-      {
-        "original": "件",
-        "pinyin": "jian",
-        "gloss": "a case of twelve tong"
-      }
-    ],
-    "rev": 1,
-    "scope": "Wrapping and case units",
-    "text": "The stack of seven is a tong. It is wrapped in the papery sheath that bamboo sheds as it grows, often mistaken for leaves. Twelve tong usually make a jian, the traditional case of 84 cakes, though some factories count differently. The sheath does more than bundle the cakes: it shields them from too much humidity and from mould.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "global-tea-hut-2017-05-p35",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "qi-zi-bing:weight-why",
-    "pageId": "qi-zi-bing",
-    "sectionKey": "weight-why",
-    "label": "Why 357 grams",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "qi-zi-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The arithmetic of the standard weight",
-    "text": "The odd number makes sense as a stack. Seven cakes of 357 grams come to 2.5 kilograms, and twelve such tong give a case of about 30 kilograms, a round load to count, stack and carry. It is easy to suppose that the old Qing standard set this weight, but what it is quoted as fixing is the count of seven to a tong. The metric figure belongs to modern packing. It is a custom and not a rule: cakes are pressed from 100 grams to 5 kilograms and more, and 400 and 500 grams are common too.",
-    "sourceIds": [
-      "global-tea-hut-2017-03-p19",
-      "wikipedia-puer",
-      "wikipedia-zh-qizi-bing"
     ],
     "reviewState": "approved"
   }

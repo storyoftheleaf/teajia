@@ -5,6 +5,154 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "jinuo-mountain:story",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "story",
+    "label": "The people who were left behind",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "攸乐",
+        "pinyin": "yōulè",
+        "gloss": "Youle"
+      },
+      {
+        "original": "操腰",
+        "pinyin": "cāoyāo",
+        "gloss": "Caoyao"
+      }
+    ],
+    "rev": 1,
+    "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+    "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41",
+      "jino-people-zhwiki",
+      "sina-jino-mountain"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The Jino, legend told as legend; Caoyao and the spirit seen through search only",
+        "text": "The people here are the Jino. They say their ancestors marched south with Zhuge Liang, and one day he was gone. They searched for two days and found him, but he told them to stay. He gave them a handful of tea seed to live on. They have called themselves the Lost Ones.\n\nIn 1729 the emperor's men built a brick fort on the mountain and put five hundred soldiers in it. Within about seven years it was abandoned. Fever and rebellion had driven them out. The Jino stayed.\n\nIn 1941, worn down by taxes and forced service, they rose against the local government. A young man named Caoyao led them, and he told people that the spirit of Zhuge Liang had come down to help. Hani, Yao and Han neighbours joined in. It lasted until 1943. The county head lost his post, and for three years nobody collected tax on the mountain.\n\nIn 1979 China recognised the Jino as a people of their own. They were the last to be added.",
+        "approvedAt": "2026-12-29",
+        "reason": "Adrian on 2026-12-29, shown the six stories: Okay, let's ship everything here.",
+        "evidenceIds": [
+          "EVIDENCE-01270B6FA3FF6B6E1833178A",
+          "EVIDENCE-A8FD7122811327628B68341A",
+          "EVIDENCE-625906A4FE1E6FB638F65957",
+          "EVIDENCE-F27E242C161462AE3AF22B4C",
+          "EVIDENCE-66AF31F99A215A0BBD1EDF51"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinuo-mountain:where-it-is",
+    "pageId": "jinuo-mountain",
+    "sectionKey": "where-it-is",
+    "label": "Youle, now Jinuo",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinuo"
+      ]
+    },
+    "terms": [
+      {
+        "original": "基诺山",
+        "pinyin": "Jīnuò shān",
+        "gloss": "Jinuo Mountain"
+      },
+      {
+        "original": "攸乐山",
+        "pinyin": "Yōulè shān",
+        "gloss": "Youle Mountain"
+      }
+    ],
+    "rev": 1,
+    "scope": "The mountain and its two names",
+    "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+    "sourceIds": [
+      "global-tea-hut-2018-06-p43",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p41"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The mountain and its two names",
+        "text": "Jinuo Mountain is the tea mountain that old books call Youle, one of the Six Great Tea Mountains. It lies in Jinuo township, part of Jinghong city, while the other five are all in Mengla County. Its present name is that of the Jino people who live there. Legend says Zhuge Liang left a copper gong on the mountain, and that gave it the older name.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four opened articles agree on place and names",
+        "evidenceIds": [
+          "EVIDENCE-401B5D3E58159FD025637BEB",
+          "EVIDENCE-396B2E836B74DF69CB27EF84",
+          "EVIDENCE-4F3320A8A8DD3F188B9CC9A7"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "jinzhai-county-lu-an:guapian-ground",
+    "pageId": "jinzhai-county-lu-an",
+    "sectionKey": "guapian-ground",
+    "label": "Core ground of Guapian",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "jinzhai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "六安瓜片",
+        "pinyin": "Lu'an Guapian",
+        "gloss": "Lu'an melon seed slices"
+      }
+    ],
+    "rev": 1,
+    "scope": "Place of Jinzhai in Guapian production.",
+    "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+    "sourceIds": [
+      "guapian-germplasm-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Place of Jinzhai in Guapian production.",
+        "text": "Jinzhai is one of the three neighbouring areas, with Huoshan and Yu'an, long regarded as the producing ground of Lu'an Guapian, the green tea made from single leaves with neither bud nor stem. On a packet Jinzhai therefore narrows Lu'an to one county of it, though it names no garden or village.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Paper opened; the three areas are named in it",
+        "evidenceIds": [
+          "EVIDENCE-033575E16C44B371CCCE2E03",
+          "EVIDENCE-0C4C7493E66F54771B288604"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "jinzhai-county-lu-an:local-bushes-why",
     "pageId": "jinzhai-county-lu-an",
     "sectionKey": "local-bushes-why",
@@ -824,108 +972,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-8107203531A1522EEB4E4FDE",
           "EVIDENCE-AF54AE7BD12FA5823B1D99ED"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kagoshima-prefecture:where-it-is",
-    "pageId": "kagoshima-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Kagoshima is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "kagoshima"
-      ]
-    },
-    "terms": [
-      {
-        "original": "碾茶",
-        "pinyin": "tencha",
-        "gloss": "shaded leaf dried flat, ground into matcha"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kagoshima Prefecture",
-    "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
-    "sourceIds": [
-      "wikipedia-en-kagoshima-prefecture-2026",
-      "wikipedia-en-tea-in-japan-2026",
-      "wikipedia-tencha-en"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Kagoshima Prefecture",
-        "text": "Kagoshima is the southern end of Kyushu, the southernmost of Japan's four main islands. It is volcanic country, with Sakurajima smoking over its bay. Only Shizuoka has more tea ground, and in 2024 Kagoshima passed it for the first time in the weight of tea made, and stayed ahead in 2025. It has also become the largest grower of tencha, the shaded leaf that matcha is ground from.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; 2024 and 2025 lead added from an opened entry",
-        "evidenceIds": [
-          "EVIDENCE-6AA17F998F212F8BC6889162",
-          "EVIDENCE-3103E46DF544A6C98C6F6773",
-          "EVIDENCE-CE097FBDA5886CCE0C8F1D27"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "kaihua-longding:definition",
-    "pageId": "kaihua-longding",
-    "sectionKey": "definition",
-    "label": "A forest in a glass",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "kaihua",
-        "quzhou",
-        "zhejiang"
-      ],
-      "name_any": [
-        "longding",
-        "kaihua"
-      ]
-    },
-    "terms": [
-      {
-        "original": "開化龍頂",
-        "pinyin": "kāihuà lóngdǐng",
-        "gloss": "Kaihua Longding"
-      },
-      {
-        "original": "杯中森林",
-        "pinyin": "bēi zhōng sēnlín",
-        "gloss": "a forest in a cup"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
-    "sourceIds": [
-      "paper-longding-2024",
-      "sohu-longding-craft-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The leaves are straight and tight with silver down on them. In a glass they open, stand on end and hang there in the water, and people call it a forest in a cup. Dry leaf, cup and wet leaf are all green. The taste is fresh and sweet.\n\nLongding means dragon’s top. It’s named for Dalong, the big dragon mountain in Kaihua, in the west of Zhejiang where the Qiantang river begins.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-A8B654E985CF1070A12BCF4D",
-          "EVIDENCE-6C99C5F102AF35B24C1535BB"
         ]
       }
     ],

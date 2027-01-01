@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "netease-old-rock-tea-2025",
+    "publisher": "Shenzhou Chayun, on NetEase",
+    "publisherRoleLabel": "Specialist editorial",
+    "title": "What is aged rock tea, and what is good about it?",
+    "author": "",
+    "publishedDate": "2025-10-10",
+    "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
+  },
+  {
+    "sourceId": "netease-peel-boom-2025",
+    "publisher": "Xinhui peel research notes, on NetEase",
+    "publisherRoleLabel": "Trade research notes",
+    "title": "Those who put their money into peel, have they made any?",
+    "author": "",
+    "publishedDate": "2025-01-12",
+    "url": "https://m.163.com/dy/article/JLN8TKF30528W24I.html"
+  },
+  {
     "sourceId": "netease-pingyang-2022",
     "publisher": "Mingbian, on NetEase",
     "publisherRoleLabel": "News feature",
@@ -536,6 +554,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://m.ipucha.com/show-24-7921.html"
   },
   {
+    "sourceId": "puer-magazine-lao-tong-zhi-2024",
+    "publisher": "Pu’er Magazine",
+    "publisherRoleLabel": "Tea magazine",
+    "title": "The friendly “old comrade,” the 97 ripe brick",
+    "author": "",
+    "publishedDate": "2024-08-21",
+    "url": "https://k.sina.cn/article_1835329250_6d64e6e2019015bh4.html"
+  },
+  {
     "sourceId": "puer-mountain-aroma-2024",
     "publisher": "PubMed Central",
     "publisherRoleLabel": "Original research",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2017-05-07",
     "url": "https://blog.sina.com.cn/s/blog_81c892910102wqtr.html"
-  },
-  {
-    "sourceId": "sina-flea-market-brick",
-    "publisher": "A traveller’s blog, on Sina",
-    "publisherRoleLabel": "Personal essay",
-    "title": "Zhaoliqiao brick tea",
-    "author": "",
-    "publishedDate": "2019-04-14",
-    "url": "https://blog.sina.com.cn/s/blog_40d0bd8d0102zmvf.html"
-  },
-  {
-    "sourceId": "sina-ganpu-doubts-2022",
-    "publisher": "Sina News",
-    "publisherRoleLabel": "Tea writer",
-    "title": "Ganpu, small green mandarin and Xinhui peel",
-    "author": "",
-    "publishedDate": "2022-02-14",
-    "url": "https://k.sina.cn/article_7459244585_1bc9b0a2900100vnjj.html"
-  },
-  {
-    "sourceId": "sina-girls-tea-2020",
-    "publisher": "People’s Daily Online, on Sina News",
-    "publisherRoleLabel": "News report",
-    "title": "The girls’ tea of Guangnan",
-    "author": "",
-    "publishedDate": "2020-05-18",
-    "url": "https://k.sina.cn/article_6456450127_180d59c4f020010yvs.html"
   }
 ];

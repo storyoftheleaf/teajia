@@ -5,6 +5,244 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "taiping-houkui:common-impressions",
+    "pageId": "taiping-houkui",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "houkui",
+        "kui"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas of this type, no one lot",
+    "text": "People often notice an orchid-like scent, a fresh, mellow cup with a sweet return and little bitterness, and long, flat shoots that stay whole.",
+    "sourceIds": [
+      "houkui-floral-2026",
+      "wikipedia-taiping-houkui-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Teas of this type, no one lot",
+        "text": "People often notice an orchid-like scent, a fresh, mellow cup with a sweet return and little bitterness, and long, flat shoots that stay whole.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia taste and study panel agree",
+        "evidenceIds": [
+          "EVIDENCE-26FC413B33EC87B152C47682",
+          "EVIDENCE-628C45D895FA0F42E81641AA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiping-houkui:definition",
+    "pageId": "taiping-houkui",
+    "sectionKey": "definition",
+    "label": "What Taiping Houkui is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "houkui",
+        "kui"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "尖茶",
+        "pinyin": "jian cha",
+        "gloss": "pointed tea"
+      },
+      {
+        "original": "太平",
+        "pinyin": "Tai Ping",
+        "gloss": "the old county name"
+      }
+    ],
+    "rev": 1,
+    "scope": "The tea as a type",
+    "text": "Taiping Houkui is a green tea from the old Taiping county, now the Huangshan District of Anhui. Whole shoots are made long, flat and straight, with two leaves lying along the bud. Chinese writers class it as a pointed tea, a leaf that stays straight and tapers at both ends without curling.",
+    "sourceIds": [
+      "taiping-houkui-regions-2024",
+      "wikipedia-taiping-houkui-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The tea as a type",
+        "text": "Taiping Houkui is a green tea from the old Taiping county, now the Huangshan District of Anhui. Whole shoots are made long, flat and straight, with two leaves lying along the bud. Chinese writers class it as a pointed tea, a leaf that stays straight and tapers at both ends without curling.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Place, class and shape read in both sources; superlative removed",
+        "evidenceIds": [
+          "EVIDENCE-88B323B9702059E0E5263D1C",
+          "EVIDENCE-B0C9923986FE5CEE288E708E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiping-houkui:history",
+    "pageId": "taiping-houkui",
+    "sectionKey": "history",
+    "label": "From 1900, and a tale of monkeys",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "houkui",
+        "kui"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猴坑",
+        "pinyin": "Hou Keng",
+        "gloss": "monkey hollow"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin date and the legend of the name",
+    "text": "The tea is dated to about 1900 and centred on the village of Houkeng, whose name means monkey hollow. A legend says wild bushes grew on cliffs nobody could climb, and hill people trained monkeys to bring the leaf down. What is firmer is the ground: Houkeng, Hougang and Yanjiachun are still named as the heart of the tea.",
+    "sourceIds": [
+      "wikipedia-taiping-houkui-en",
+      "wikipedia-taiping-houkui-zh"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin date and the legend of the name",
+        "text": "The tea is dated to about 1900 and centred on the village of Houkeng, whose name means monkey hollow. A legend says wild bushes grew on cliffs nobody could climb, and hill people trained monkeys to bring the leaf down. What is firmer is the ground: Houkeng, Hougang and Yanjiachun are still named as the heart of the tea.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Date in both entries; legend marked once as a legend",
+        "evidenceIds": [
+          "EVIDENCE-84AA06670E406A620E6F1572",
+          "EVIDENCE-714896B541E06BB633643DBD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiping-houkui:making",
+    "pageId": "taiping-houkui",
+    "sectionKey": "making",
+    "label": "Pressed, never rolled",
+    "axis": "process",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "houkui",
+        "kui"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "捏尖",
+        "pinyin": "nie jian",
+        "gloss": "pinching the tips straight"
+      }
+    ],
+    "rev": 1,
+    "scope": "The general method; hand and machine versions differ in detail",
+    "text": "Most green tea that is not all bud gets rolled. Houkui does not. After the leaf is fixed with heat, each shoot is drawn straight by hand, laid out in rows, pressed flat between two screens of mesh or cloth and baked gently until dry. That is why the shoot stays whole and often shows the crossed print of the net. Some is now shaped and pressed by machine.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The general method; hand and machine versions differ in detail",
+        "text": "Most green tea that is not all bud gets rolled. Houkui does not. After the leaf is fixed with heat, each shoot is drawn straight by hand, laid out in rows, pressed flat between two screens of mesh or cloth and baked gently until dry. That is why the shoot stays whole and often shows the crossed print of the net. Some is now shaped and pressed by machine.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common knowledge in 4 trade places; doubtful machine claim cut",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "taiping-houkui:orchid-why",
+    "pageId": "taiping-houkui",
+    "sectionKey": "orchid-why",
+    "label": "Where the orchid comes from",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "name_any": [
+        "houkui",
+        "kui"
+      ],
+      "origin_includes": [
+        "anhui"
+      ]
+    },
+    "terms": [
+      {
+        "original": "兰花香",
+        "pinyin": "lan hua xiang",
+        "gloss": "orchid fragrance"
+      }
+    ],
+    "rev": 1,
+    "scope": "Aroma compounds in study samples",
+    "text": "Houkui is known for a smell like orchid. A 2026 study set it beside two other Anhui greens, Shucheng Xiaolanhua and Lu'an Guapian, and picked out five odorants that separate their floral styles: linalool, geraniol, jasmone, methyl epijasmonate and a lactone. Methyl epijasmonate, a relative of the jasmine scent, is closely tied to an orchid smell, and the authors use it to explain why Houkui smelt the most strongly of orchid of the three. The 2024 study of one Houkui clone found linalool and geraniol still shifting with the plot it grew on, so the place has a hand in it too.",
+    "sourceIds": [
+      "houkui-floral-2026",
+      "taiping-houkui-regions-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Aroma compounds in study samples",
+        "text": "Houkui is known for a smell like orchid. A 2026 study set it beside two other Anhui greens, Shucheng Xiaolanhua and Lu'an Guapian, and picked out five odorants that separate their floral styles: linalool, geraniol, jasmone, methyl epijasmonate and a lactone. Methyl epijasmonate, a relative of the jasmine scent, is closely tied to an orchid smell, and the authors use it to explain why Houkui smelt the most strongly of orchid of the three. The 2024 study of one Houkui clone found linalool and geraniol still shifting with the plot it grew on, so the place has a hand in it too.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five odorants and both findings read in the studies; banned word removed",
+        "evidenceIds": [
+          "EVIDENCE-FE55ABE404E9D8F7E815C6A1",
+          "EVIDENCE-63B556C66BE451C72C0C6126"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "taiwan-oolong:ageing",
     "pageId": "taiwan-oolong",
     "sectionKey": "ageing",
@@ -735,213 +973,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-11-27",
         "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:definition",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "definition",
-    "label": "Taiwan's own mountain tea",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "台湾山茶",
-        "pinyin": "Taiwan shancha",
-        "gloss": "Taiwan mountain tea"
-      },
-      {
-        "original": "山茶",
-        "pinyin": "shancha",
-        "gloss": "mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "identity and range of the native wild tea",
-    "text": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
-    "sourceIds": [
-      "hu-tea-germplasm-2014",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "identity and range of the native wild tea",
-        "text": "Taiwanese wild tea, called mountain tea on the island, is a tea tree that was growing in Taiwan's hills before anyone brought bushes over from China. It lives mainly in the low and middle mountains of the centre, south and east, and the local strains differ a little from place to place. Many botanists now name it Camellia formosensis, a species of its own and a relative of the plant behind almost all other tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Range and name read in the 2014 study and encyclopedia",
-        "evidenceIds": [
-          "EVIDENCE-D347C19F8B0BCC40C0DC8DBD",
-          "EVIDENCE-11BA92D9FC9C3D134530D036"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:dna-why",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "dna-why",
-    "label": "Why DNA set it apart",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "genetic evidence for and against a separate species",
-    "text": "For much of the twentieth century this tree was filed as a variety of the tea plant or of Assam tea. DNA work in 2009 named it a species of its own. A Taiwanese study of 55 plants, published in 2014, found the eight wild ones forming their own group. On its scale of genetic distance, Chinese and Assam types stood 0.28 apart, while the wild tea stood 0.45 and 0.47 from them. A wider survey in 2025 also called it a distinct species, from only two samples. The argument is not quite closed, because some botanists fold it back into the tea plant. A 2024 study placed it in the same branch as the tea plant's own varieties, yet its samples still grouped together there.",
-    "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "hu-tea-germplasm-2014",
-      "super-barcodes-thea-2024",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "genetic evidence for and against a separate species",
-        "text": "For much of the twentieth century this tree was filed as a variety of the tea plant or of Assam tea. DNA work in 2009 named it a species of its own. A Taiwanese study of 55 plants, published in 2014, found the eight wild ones forming their own group. On its scale of genetic distance, Chinese and Assam types stood 0.28 apart, while the wild tea stood 0.45 and 0.47 from them. A wider survey in 2025 also called it a distinct species, from only two samples. The argument is not quite closed, because some botanists fold it back into the tea plant. A 2024 study placed it in the same branch as the tea plant's own varieties, yet its samples still grouped together there.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: All three studies opened; sample sizes and the species dispute stated fairly; broken excerpt replaced",
-        "evidenceIds": [
-          "EVIDENCE-AAD1084CAC498B0A14B4D2A9",
-          "EVIDENCE-3696196AB6701719CDD13638",
-          "EVIDENCE-80758C4D96B3794FE0CF723C",
-          "EVIDENCE-2758711DB188593BBCA65483"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:history",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "history",
-    "label": "Picked before there were gardens",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "水沙连",
-        "pinyin": "Shuishalian",
-        "gloss": "old name for the hill district around Sun Moon Lake"
-      }
-    ],
-    "rev": 1,
-    "scope": "Qing-era records of wild tea at Shuishalian",
-    "text": "Written records put people drinking this leaf early. Han settlers were going into the Shuishalian hills, around today's Lugu, Yuchi and Puli, to make tea from wild trees before 1697, and the tea took the district's name. A county history of 1717 describes a great quantity of tea on those inner mountains, green in colour and grown in steep, cold ravines. The wild tree of those records is not the same as the bushes farmed in Nantou since, which came from elsewhere.",
-    "sourceIds": [
-      "global-tea-hut-2022-12-p23",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Qing-era records of wild tea at Shuishalian",
-        "text": "Written records put people drinking this leaf early. Han settlers were going into the Shuishalian hills, around today's Lugu, Yuchi and Puli, to make tea from wild trees before 1697, and the tea took the district's name. A county history of 1717 describes a great quantity of tea on those inner mountains, green in colour and grown in steep, cold ravines. The wild tree of those records is not the same as the bushes farmed in Nantou since, which came from elsewhere.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 1697 and 1717 records read",
-        "evidenceIds": [
-          "EVIDENCE-62F3286D3D4935E5CAE55447",
-          "EVIDENCE-A2FF4856E33C7FA7CC4B6F87"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:made-into",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "made-into",
-    "label": "Red tea, and Ruby",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [
-      {
-        "original": "红玉",
-        "pinyin": "Hong Yu",
-        "gloss": "Ruby"
-      }
-    ],
-    "rev": 1,
-    "scope": "uses of the leaf and breeding",
-    "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "uses of the leaf and breeding",
-        "text": "Some growers make the wild leaf into red tea from forest trees, and the oldest trees can pass ten metres in height. Its wider mark is through breeding. The Yuchi station crossed Taiwan's mountain tea with a large-leaf tea from Burma and released the result as TTES 18, known as Hong Yu or Ruby.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Burma cross and tree height read; heading made plainer",
-        "evidenceIds": [
-          "EVIDENCE-FB457F5D7C8AEBEA7D11960A",
-          "EVIDENCE-BEA23C826CBAC669C70CAF5A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "taiwanese-wild-tea:notice",
-    "pageId": "taiwanese-wild-tea",
-    "sectionKey": "notice",
-    "label": "What to notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "taiwanese-wild-tea"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "recognition",
-    "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
-    "sourceIds": [
-      "global-tea-hut-2020-06-p3",
-      "wikipedia-zh-formosensis"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "recognition",
-        "text": "Look for the words mountain tea or wild tea beside Taiwan, a large leaf with a ridged midrib, and a smooth, hairless tip bud where one survives. The leaf is often made as red tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Trimmed to features read in the sources",
-        "evidenceIds": [
-          "EVIDENCE-FBF7C62B6828C56064CA21D3",
-          "EVIDENCE-D3BD1FFCC9CEC7619C5C4A75"
-        ]
       }
     ],
     "pageVisibility": "public"

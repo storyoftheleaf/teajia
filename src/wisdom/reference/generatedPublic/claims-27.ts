@@ -3,6 +3,83 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "komakage:name-history",
+    "pageId": "komakage",
+    "sectionKey": "name-history",
+    "label": "Tea seeds in a horse’s hoofprints",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "komakage"
+    },
+    "terms": [
+      {
+        "original": "明恵",
+        "pinyin": "Myoe",
+        "gloss": "the monk"
+      },
+      {
+        "original": "駒の蹄影",
+        "pinyin": "Koma no Ashikage",
+        "gloss": "the marks of the horse’s feet"
+      },
+      {
+        "original": "栂尾",
+        "pinyin": "Toganoo",
+        "gloss": "hills northwest of Kyoto"
+      }
+    ],
+    "rev": 2,
+    "scope": "public Tea Wisdom page",
+    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "korean-coin-tea:definition",
+    "pageId": "korean-coin-tea",
+    "sectionKey": "definition",
+    "label": "Tea you can string like coins",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "korea",
+        "south korea"
+      ],
+      "name_any": [
+        "doncha",
+        "cheongtaejeon",
+        "tteokcha",
+        "coin tea",
+        "ddokcha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "靑苔錢",
+        "pinyin": "cheongtaejeon",
+        "gloss": "green moss coin"
+      },
+      {
+        "original": "錢茶",
+        "pinyin": "jeoncha",
+        "gloss": "money tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p27",
+      "wikipedia-korean-tea"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "korean-coin-tea:wages-story",
     "pageId": "korean-coin-tea",
     "sectionKey": "wages-story",
@@ -879,83 +956,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The province grows more than one sort of bush. Around Da Lat, a small-leaf midland variety is made into green tea, while Taiwanese varieties are grown in Lam Ha and Da Lat for oolong. A 2023 study of Vietnamese teas measured both and found less total polyphenol in the oolongs than in the green teas. It also found no clear split between oolongs from its two sites, although they differed in height and farming.",
     "sourceIds": [
       "vietnam-wild-ancient-teas-molecules-2023"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lam-dong-province:where-it-is",
-    "pageId": "lam-dong-province",
-    "sectionKey": "where-it-is",
-    "label": "Where Lam Dong is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lam dong"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Location, 2025 merger and the tea plateaus",
-    "text": "Lam Dong is a highland province in the south of Vietnam's Central Highlands, with Da Lat as its main upland city. The provincial mergers of 2025 widened it, so it now reaches the sea. Its tea country is the older upland core, on the Lam Vien, Di Linh and Bao Loc plateaus.",
-    "sourceIds": [
-      "wikipedia-lam-dong"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:against-neighbours",
-    "pageId": "lao-man-e",
-    "sectionKey": "against-neighbours",
-    "label": "Beside Banzhang",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Comparison with Lao Banzhang.",
-    "text": "Lao Man'e and Lao Banzhang are read as one family of tea, grown from the same kind of tree a short way apart. Set side by side, Lao Man'e is the stronger of the two, and slightly more bitter and astringent. That is why the smaller name is the one people use when they talk about bitterness on Bulang.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "lao-man-e:bitter-and-sweet",
-    "pageId": "lao-man-e",
-    "sectionKey": "bitter-and-sweet",
-    "label": "Bitter tea and sweet tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "lao mane"
-      ]
-    },
-    "terms": [
-      {
-        "original": "苦茶",
-        "pinyin": "ku cha",
-        "gloss": "bitter tea"
-      },
-      {
-        "original": "甜茶",
-        "pinyin": "tian cha",
-        "gloss": "sweet tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "The two local categories of old garden tea.",
-    "text": "The old gardens give two kinds of tea, which villagers keep apart. One is the bitter tea the village is known for. The rest is called sweet tea, and the word is relative: beside the other it is sweet, but a visitor may still find it firmly bitter. The bitter leaf is often used in blends, where it gives a cake its foundation.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p27"
     ],
     "reviewState": "approved"
   }

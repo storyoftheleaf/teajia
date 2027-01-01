@@ -42,6 +42,9 @@ const confirmedLots = new Map<string, ReviewedNamedTeaLot>([
       processingNotes: "Ripe puerh, called shou, is Yunnan's dark, wet-piled style. The wo dui method was developed in Yunnan in the early 1970s: damp leaf is heaped so heat and microbes ferment it, turning the tea dark and ready to drink young. A brick is a mould-pressed dense block, one of the old compressed-tea formats alongside the round cake. Dense pressing means the form holds and the leaf ages slowly. This brick was pressed in 2009, making it more than fifteen years old. A ripe puerh of this age class pours a dark liquor and drinks full-bodied and smooth, its earthy pile character settled by time.",
     },
   }],
+  ['holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09', {
+    namedTeaId: 'lao-tong-zhi',
+  }],
   ['cb7efd7b-9da6-4dc8-be76-3c7e69bdb02e', {
     namedTeaId: 'y562',
     // Suppress only the reviewed version. Edited Stock copy passes through.

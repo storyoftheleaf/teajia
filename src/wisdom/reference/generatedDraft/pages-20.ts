@@ -5,6 +5,254 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "tribute-tea",
+    "slug": "tribute-tea",
+    "kind": "leaf_grade",
+    "label": "Tribute tea",
+    "visibility": "public",
+    "nativeName": "贡茶",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2017-03-p35",
+      "global-tea-hut-2017-04-p21",
+      "global-tea-hut-2017-04-p53",
+      "global-tea-hut-2018-12-p19",
+      "global-tea-hut-2021-06-p25",
+      "global-tea-hut-2021-06-p31",
+      "sina-palace-puer",
+      "wikipedia-zh-gongcha"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea sent to the court",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wikipedia-zh-gongcha"
+        ]
+      },
+      {
+        "key": "song-history",
+        "label": "The cakes of Beiyuan",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p21",
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "ming-history",
+        "label": "The order to stop the cakes",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53",
+          "wikipedia-zh-gongcha"
+        ]
+      },
+      {
+        "key": "puer-history",
+        "label": "Pu'er on the road to Beijing",
+        "sourceIds": [
+          "global-tea-hut-2018-12-p19",
+          "global-tea-hut-2021-06-p25",
+          "global-tea-hut-2021-06-p31"
+        ]
+      },
+      {
+        "key": "palace-story",
+        "label": "The emperor's leftover tea",
+        "sourceIds": [
+          "sina-palace-puer"
+        ]
+      },
+      {
+        "key": "burden-why",
+        "label": "Why an honour was a burden",
+        "sourceIds": [
+          "global-tea-hut-2017-04-p53"
+        ]
+      },
+      {
+        "key": "on-a-label",
+        "label": "What the word on a label means now",
+        "sourceIds": [
+          "global-tea-hut-2017-03-p35"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuo-cha",
+    "slug": "tuo-cha",
+    "kind": "leaf_grade",
+    "label": "Tuo cha",
+    "visibility": "public",
+    "nativeName": "沱茶",
+    "classOf": "any",
+    "leaf": "sheng",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "liu-2019",
+      "luo-2025",
+      "sina-tuo-origins-2017",
+      "sohu-tuo-caravan-2020",
+      "wikipedia-compressed-tea-2026",
+      "wikipedia-puer",
+      "wikipedia-zh-tuocha",
+      "wikipedia-zh-xiaguan-tuocha-2026",
+      "xia-aroma-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What a tuo cha is",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "liu-2019",
+          "luo-2025",
+          "wikipedia-compressed-tea-2026"
+        ]
+      },
+      {
+        "key": "sorting-story",
+        "label": "A thousand people picking over leaves",
+        "sourceIds": [
+          "sina-tuo-origins-2017",
+          "sohu-tuo-caravan-2020"
+        ]
+      },
+      {
+        "key": "xiaguan-history",
+        "label": "A Xiaguan shape",
+        "sourceIds": [
+          "wikipedia-puer",
+          "wikipedia-zh-tuocha",
+          "wikipedia-zh-xiaguan-tuocha-2026"
+        ]
+      },
+      {
+        "key": "ageing",
+        "label": "How the dome ages",
+        "sourceIds": [
+          "global-tea-hut-2014-09-p15",
+          "wikipedia-puer",
+          "xia-aroma-2026"
+        ]
+      },
+      {
+        "key": "drying-why",
+        "label": "Why the order of drying matters",
+        "sourceIds": [
+          "luo-2025"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tuo-fu-hou",
+    "slug": "tuo-fu-hou",
+    "kind": "cultivar",
+    "label": "Tuo Fu Hou",
+    "visibility": "public",
+    "nativeName": "托富后",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "liu-2022-oolong-chloroplast",
+      "liu-isotope-2025"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The bush behind the hollow",
+        "sourceIds": [
+          "liu-isotope-2025"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "uji",
+    "slug": "uji",
+    "kind": "tea_area",
+    "label": "Uji",
+    "visibility": "public",
+    "nativeName": "宇治",
+    "parentId": "japan",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-green-tea-compounds-2026",
+      "wikipedia-en-tea-in-japan-2026",
+      "wikipedia-en-uji-tea-2026",
+      "wikipedia-zh-uji-tea-2026"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Uji is",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-zh-uji-tea-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How Uji became the true tea",
+        "sourceIds": [
+          "wikipedia-en-tea-in-japan-2026",
+          "wikipedia-en-uji-tea-2026"
+        ]
+      },
+      {
+        "key": "shade-and-sencha",
+        "label": "Shade and the rolled leaf",
+        "sourceIds": [
+          "wikipedia-en-uji-tea-2026"
+        ]
+      },
+      {
+        "key": "shade-why",
+        "label": "Why shade sweetens the leaf",
+        "sourceIds": [
+          "japan-green-tea-compounds-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ujihikari",
+    "slug": "ujihikari",
+    "kind": "cultivar",
+    "label": "Ujihikari",
+    "visibility": "public",
+    "nativeName": "うじひかり",
+    "growsIn": "uji",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Ujihikari is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The leaf",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "valle-del-cauca",
     "slug": "valle-del-cauca",
     "kind": "major_region",
@@ -682,258 +930,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "dancong-gardens-2025",
           "wang-lingtou-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuliang-mountain",
-    "slug": "wuliang-mountain",
-    "kind": "tea_area",
-    "label": "Wuliang Mountain",
-    "visibility": "public",
-    "nativeName": "无量山",
-    "parentId": "yunnan",
-    "leaf": "sheng",
-    "sourceIds": [
-      "sohu-wuliang-2016",
-      "thepaper-tea-mountains-2022"
-    ],
-    "sections": [
-      {
-        "key": "where",
-        "label": "Where Wuliang Mountain is",
-        "sourceIds": []
-      },
-      {
-        "key": "land-and-climate",
-        "label": "A wet, forested mountain",
-        "sourceIds": []
-      },
-      {
-        "key": "trees",
-        "label": "Old trees, wild and planted",
-        "sourceIds": []
-      },
-      {
-        "key": "pepper-tea-story",
-        "label": "Boiled with pepper and ginger",
-        "sourceIds": [
-          "sohu-wuliang-2016",
-          "thepaper-tea-mountains-2022"
-        ]
-      },
-      {
-        "key": "name",
-        "label": "What the name means",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuliang on a label",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "wuyi-cai-cha",
-    "slug": "wuyi-cai-cha",
-    "kind": "cultivar",
-    "label": "Wuyi Cai Cha",
-    "visibility": "public",
-    "nativeName": "武夷菜茶",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2019-09-p29",
-      "global-tea-hut-2019-09-p45",
-      "global-tea-hut-2019-09-p55",
-      "japan-ssr-parentage-2021",
-      "jiang-2024-fujian-snp",
-      "lapsang-longan-2026",
-      "liu-2022-wuyi-snp",
-      "tea-self-incompatibility-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The old seed-grown bushes of Wuyi",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29",
-          "lapsang-longan-2026"
-        ]
-      },
-      {
-        "key": "origin-history",
-        "label": "Where the named bushes came from",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p29",
-          "jiang-2024-fujian-snp"
-        ]
-      },
-      {
-        "key": "seed-why",
-        "label": "Why every seedling differs",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p45",
-          "japan-ssr-parentage-2021",
-          "tea-self-incompatibility-2016"
-        ]
-      },
-      {
-        "key": "parentage",
-        "label": "What the DNA says",
-        "sourceIds": [
-          "liu-2022-wuyi-snp"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2019-09-p55",
-          "lapsang-longan-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuyi-mountains",
-    "slug": "wuyi-mountains",
-    "kind": "major_region",
-    "label": "Wuyi Mountains",
-    "visibility": "public",
-    "nativeName": "武夷山",
-    "parentId": "fujian",
-    "photo": "/photos/wisdom/wuyi-mountains.webp",
-    "sourceIds": [
-      "rougui-origin-2023"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where the Wuyi Mountains are",
-        "sourceIds": []
-      },
-      {
-        "key": "nature",
-        "label": "Why tea grows well here",
-        "sourceIds": []
-      },
-      {
-        "key": "zones",
-        "label": "The core, the edge and the river banks",
-        "sourceIds": []
-      },
-      {
-        "key": "two-teas",
-        "label": "Two kinds of tea, two parts of the mountain",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuyi on a label",
-        "sourceIds": [
-          "rougui-origin-2023"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "wuzhou",
-    "slug": "wuzhou",
-    "kind": "major_region",
-    "label": "Wuzhou",
-    "visibility": "public",
-    "nativeName": "梧州",
-    "parentId": "guangxi",
-    "leaf": "dark",
-    "sourceIds": [
-      "wikipedia-wuzhou-2026"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Wuzhou is",
-        "sourceIds": [
-          "wikipedia-wuzhou-2026"
-        ]
-      },
-      {
-        "key": "river-port",
-        "label": "The river port",
-        "sourceIds": []
-      },
-      {
-        "key": "liu-bao-trade",
-        "label": "Wuzhou and Liu Bao",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How the trade fell and came back",
-        "sourceIds": []
-      },
-      {
-        "key": "on-a-label",
-        "label": "Wuzhou on a label",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "wuzhou-tea-factory",
-    "slug": "wuzhou-tea-factory",
-    "kind": "producer",
-    "label": "Wuzhou Tea Factory",
-    "visibility": "public",
-    "nativeName": "梧州茶厂",
-    "leaf": "dark",
-    "sourceIds": [
-      "global-tea-hut-2016-12-p21",
-      "global-tea-hut-2016-12-p43",
-      "global-tea-hut-2017-12-p41"
-    ],
-    "sections": [
-      {
-        "key": "who",
-        "label": "Who the maker is",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p21",
-          "global-tea-hut-2016-12-p43"
-        ]
-      },
-      {
-        "key": "state-era",
-        "label": "The finishing house of the planned years",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p43"
-        ]
-      },
-      {
-        "key": "piling-history",
-        "label": "Building a better heap",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p41"
-        ]
-      },
-      {
-        "key": "piling-why",
-        "label": "Why half a metre mattered",
-        "sourceIds": [
-          "global-tea-hut-2017-12-p41"
-        ]
-      },
-      {
-        "key": "on-a-label",
-        "label": "Reading it on a label",
-        "sourceIds": [
-          "global-tea-hut-2016-12-p21"
         ]
       }
     ]

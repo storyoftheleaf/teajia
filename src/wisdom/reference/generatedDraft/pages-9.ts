@@ -5,6 +5,46 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "inzatsu-131",
+    "slug": "inzatsu-131",
+    "kind": "cultivar",
+    "label": "Inzatsu 131",
+    "visibility": "public",
+    "nativeName": "印雑131",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021",
+      "japan-volatiles-2026",
+      "seimei-genome-2024",
+      "tea-ssr-map-2014"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Inzatsu 131 is",
+        "sourceIds": [
+          "japan-ssr-parentage-2021",
+          "seimei-genome-2024"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "The grape note",
+        "sourceIds": [
+          "japan-volatiles-2026"
+        ]
+      },
+      {
+        "key": "mapping",
+        "label": "A parent of the first tea gene map",
+        "sourceIds": [
+          "tea-ssr-map-2014"
+        ]
+      }
+    ]
+  },
+  {
     "id": "ishizuchi-kurocha",
     "slug": "ishizuchi-kurocha",
     "kind": "tea_type",
@@ -931,43 +971,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why orchids grow on old tea trees",
         "sourceIds": [
           "wu-tea-garden-orchids-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "jinzhai-county-lu-an",
-    "slug": "jinzhai-county-lu-an",
-    "kind": "tea_area",
-    "label": "Jinzhai",
-    "visibility": "public",
-    "nativeName": "金寨县",
-    "parentId": "anhui",
-    "leaf": "green",
-    "sourceIds": [
-      "guapian-germplasm-2025",
-      "wiki-jinzhai-zh"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "The Dabie mountains corner of Anhui",
-        "sourceIds": [
-          "wiki-jinzhai-zh"
-        ]
-      },
-      {
-        "key": "guapian-ground",
-        "label": "Core ground of Guapian",
-        "sourceIds": [
-          "guapian-germplasm-2025"
-        ]
-      },
-      {
-        "key": "local-bushes-why",
-        "label": "Why the local bushes matter",
-        "sourceIds": [
-          "guapian-germplasm-2025"
         ]
       }
     ]

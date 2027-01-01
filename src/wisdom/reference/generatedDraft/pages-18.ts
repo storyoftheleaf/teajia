@@ -5,6 +5,253 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "shou",
+    "slug": "shou",
+    "kind": "tea_type",
+    "label": "Shou (ripe pu’er)",
+    "visibility": "public",
+    "nativeName": "熟普洱",
+    "parentId": "puer",
+    "sourceIds": [
+      "flagstaff-puer-hong-kong-2022",
+      "ifeng-guangdong-puer-2015",
+      "mofcom-menghai-dayi-history",
+      "pu-erh-microbiome-metabolites-2016",
+      "pu-erh-pile-microbiome-2025",
+      "pu-erh-pile-multiomics-2025",
+      "two-ap-foods-review-2017",
+      "white2tea-ripe-puer",
+      "wikipedia-puer",
+      "yee-on-tea-company-history"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What ripe pu’er is",
+        "sourceIds": []
+      },
+      {
+        "key": "wet-piling",
+        "label": "Wet piling",
+        "sourceIds": [
+          "white2tea-ripe-puer"
+        ]
+      },
+      {
+        "key": "wet-piling-why",
+        "label": "What happens in the pile",
+        "sourceIds": [
+          "pu-erh-microbiome-metabolites-2016",
+          "pu-erh-pile-multiomics-2025"
+        ]
+      },
+      {
+        "key": "piling-history",
+        "label": "The first attempts at piling",
+        "sourceIds": []
+      },
+      {
+        "key": "fair-hall-story",
+        "label": "The tea that dried in the trade fair hall",
+        "sourceIds": [
+          "ifeng-guangdong-puer-2015"
+        ]
+      },
+      {
+        "key": "piling-1973",
+        "label": "Yunnan learns the pile",
+        "sourceIds": []
+      },
+      {
+        "key": "piling-today",
+        "label": "Piling today",
+        "sourceIds": []
+      },
+      {
+        "key": "age-young",
+        "label": "Young ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "age-settling",
+        "label": "Five to ten years",
+        "sourceIds": []
+      },
+      {
+        "key": "age-aged",
+        "label": "Ten years and more",
+        "sourceIds": []
+      },
+      {
+        "key": "rice-scent",
+        "label": "A sticky rice scent",
+        "sourceIds": [
+          "pu-erh-pile-microbiome-2025",
+          "wikipedia-puer"
+        ]
+      },
+      {
+        "key": "rice-scent-why",
+        "label": "Why it smells of sticky rice",
+        "sourceIds": [
+          "pu-erh-pile-microbiome-2025",
+          "two-ap-foods-review-2017"
+        ]
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing-pressed",
+        "label": "Breaking a pressed tea",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged ripe pu’er",
+        "sourceIds": []
+      },
+      {
+        "key": "hong-kong-cellars-history",
+        "label": "Hong Kong tea houses and cellars",
+        "sourceIds": [
+          "flagstaff-puer-hong-kong-2022",
+          "yee-on-tea-company-history"
+        ]
+      },
+      {
+        "key": "menghai-factory-timeline-history",
+        "label": "Menghai’s factory timeline",
+        "sourceIds": [
+          "mofcom-menghai-dayi-history"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "shou-mei",
+    "slug": "shou-mei",
+    "kind": "tea_type",
+    "label": "Shou Mei",
+    "visibility": "public",
+    "nativeName": "寿眉",
+    "parentId": "white",
+    "madeIn": [
+      "fuding",
+      "zhenghe",
+      "jianyang"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "fuding-white-infusions-2018",
+      "fujian-white-cultivars-2026",
+      "hangzhou-gongmei-2025",
+      "shoumei-microbes-2026",
+      "shoumei-storage-2026",
+      "wikipedia-en-shoumei-2026"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The leafy white",
+        "sourceIds": [
+          "wikipedia-en-shoumei-2026"
+        ]
+      },
+      {
+        "key": "gong-mei",
+        "label": "Gong Mei, the sibling",
+        "sourceIds": [
+          "hangzhou-gongmei-2025"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "Why mature leaf is not weak leaf",
+        "sourceIds": [
+          "fuding-white-infusions-2018",
+          "fujian-white-cultivars-2026"
+        ]
+      },
+      {
+        "key": "ageing-why",
+        "label": "What the years change",
+        "sourceIds": [
+          "shoumei-microbes-2026",
+          "shoumei-storage-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "shui-jin-gui",
+    "slug": "shui-jin-gui",
+    "kind": "cultivar",
+    "label": "Shui Jin Gui",
+    "visibility": "public",
+    "nativeName": "水金龟",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chen-2018-wuyi-metabolites",
+      "global-tea-hut-2019-09-p45",
+      "jiang-2024-fujian-snp",
+      "liu-2022-oolong-chloroplast",
+      "wikipedia-zh-shuijingui"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The Golden Water Turtle",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45",
+          "wikipedia-zh-shuijingui"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "What the DNA says about its family",
+        "sourceIds": [
+          "jiang-2024-fujian-snp",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "The bush and where it grows",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      },
+      {
+        "key": "leaf-why",
+        "label": "A lively leaf on paper",
+        "sourceIds": [
+          "chen-2018-wuyi-metabolites"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "global-tea-hut-2019-09-p45"
+        ]
+      }
+    ]
+  },
+  {
     "id": "shui-xian",
     "slug": "shui-xian",
     "kind": "cultivar",
@@ -725,236 +972,6 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "on-a-label",
         "label": "Taiwan on a label",
         "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwan-oolong",
-    "slug": "taiwan-oolong",
-    "kind": "tea_type",
-    "label": "Taiwan oolong",
-    "visibility": "public",
-    "nativeName": "台灣烏龍茶",
-    "parentId": "oolong",
-    "madeIn": [
-      "taiwan"
-    ],
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "wikipedia-zh-john-dodd"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Taiwan oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "dodd-story",
-        "label": "The man they called Three Legs",
-        "sourceIds": [
-          "wikipedia-zh-john-dodd"
-        ]
-      },
-      {
-        "key": "high-mountain",
-        "label": "High mountain tea",
-        "sourceIds": []
-      },
-      {
-        "key": "dong-ding",
-        "label": "Dong Ding",
-        "sourceIds": []
-      },
-      {
-        "key": "baozhong",
-        "label": "Baozhong",
-        "sourceIds": []
-      },
-      {
-        "key": "oriental-beauty",
-        "label": "Oriental Beauty",
-        "sourceIds": []
-      },
-      {
-        "key": "muzha",
-        "label": "Muzha Tieguanyin",
-        "sourceIds": []
-      },
-      {
-        "key": "history",
-        "label": "How Taiwan oolong grew",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing Taiwan oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged Taiwan oolong",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "taiwanese-wild-tea",
-    "slug": "taiwanese-wild-tea",
-    "kind": "cultivar",
-    "label": "Taiwanese wild tea",
-    "visibility": "public",
-    "nativeName": "台湾山茶",
-    "growsIn": "taiwan",
-    "leaf": "red-dark",
-    "sourceIds": [
-      "genomic-barcodes-thea-2025",
-      "global-tea-hut-2020-06-p3",
-      "global-tea-hut-2022-12-p23",
-      "hu-tea-germplasm-2014",
-      "super-barcodes-thea-2024",
-      "wikipedia-zh-formosensis"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Taiwan's own mountain tea",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "dna-why",
-        "label": "Why DNA set it apart",
-        "sourceIds": [
-          "genomic-barcodes-thea-2025",
-          "hu-tea-germplasm-2014",
-          "super-barcodes-thea-2024",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "tell-apart",
-        "label": "Bare buds",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Picked before there were gardens",
-        "sourceIds": [
-          "global-tea-hut-2022-12-p23",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "taitung",
-        "label": "A Taitung branch",
-        "sourceIds": [
-          "hu-tea-germplasm-2014",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "made-into",
-        "label": "Red tea, and Ruby",
-        "sourceIds": [
-          "global-tea-hut-2020-06-p3",
-          "wikipedia-zh-formosensis"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "global-tea-hut-2020-06-p3",
-          "wikipedia-zh-formosensis"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "takachiho",
-    "slug": "takachiho",
-    "kind": "cultivar",
-    "label": "Takachiho",
-    "visibility": "public",
-    "nativeName": "高千穂",
-    "growsIn": "miyazaki-prefecture",
-    "leaf": "green",
-    "sourceIds": [
-      "global-tea-hut-2020-07-p29"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Takachiho is",
-        "sourceIds": [
-          "global-tea-hut-2020-07-p29"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "A parent of Unkai",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "tangerine-peel",
-    "slug": "tangerine-peel",
-    "kind": "leaf_grade",
-    "label": "Tangerine peel",
-    "visibility": "public",
-    "nativeName": "陳皮",
-    "classOf": "any",
-    "sourceIds": [
-      "netease-old-peel-2024",
-      "netease-peel-boom-2025",
-      "paper-pan-huajin-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "The fruit is what they throw away",
-        "sourceIds": [
-          "netease-old-peel-2024",
-          "paper-pan-huajin-2021"
-        ]
-      },
-      {
-        "key": "collapse-story",
-        "label": "From 136,000 to 700",
-        "sourceIds": [
-          "paper-pan-huajin-2021"
-        ]
-      },
-      {
-        "key": "house-story",
-        "label": "The house full of peel",
-        "sourceIds": [
-          "netease-peel-boom-2025"
-        ]
-      },
-      {
-        "key": "emperor-story",
-        "label": "Peel from the emperor’s day",
-        "sourceIds": [
-          "netease-old-peel-2024"
-        ]
       }
     ]
   }

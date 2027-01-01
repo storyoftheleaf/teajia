@@ -37461,6 +37461,14 @@
             {
               "page_id": "kunming-tea-factory",
               "section_key": "ripe-pu-er"
+            },
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "maker"
+            },
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "maker-history"
             }
           ]
         },
@@ -64009,6 +64017,399 @@
           ]
         }
       ]
+    },
+    {
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Pu’er Magazine",
+        "publisher_role_label": "Tea magazine",
+        "title": "The friendly “old comrade,” the 97 ripe brick",
+        "url": "https://k.sina.cn/article_1835329250_6d64e6e2019015bh4.html",
+        "published_date": "2024-08-21"
+      },
+      "original_title": "亲切的“老同志” 97熟砖",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-9274A2D6F31D8A16346276B1",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "9274a2d6f31d8a16346276b15a5ef7cf9fdc5f39b4d095649da17be33d8fa9bc",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-D3FE519038B6B6365DC3A054",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "d3fe519038b6b6365dc3a054e6bc187915d398e07903e3c4bed8b3f562adc415",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name"
+            },
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name-line"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-023B1BD9E577B162CCC893E9",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "023b1bd9e577b162ccc893e9ddf114abf9657fcd5b5cde09e61d558c5fb4b573",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-6DC78025AB19676957FA6113",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "6dc78025ab19676957fa6113e180519e45df5625a6d82fa0d278613848ceed81",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-DA29078A025D3146F2452BC5",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "da29078a025d3146f2452bc5a5a4e52673b05854b4cc648f26aa8bb4ab068e5a",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-1DA9FE0D8340F33CBEB0A7AF",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "1da9fe0d8340f33cbeb0a7af1d990b3bba05a2ebcf9e8d9a747a26ec9404704b",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "bamboo-slip"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-4117BF3637079518B8737E8E",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "4117bf3637079518b8737e8ed67a89e9611c98190327baf0690203452bcddfb6",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "bamboo-slip"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-0312DEE1CFF9BAFE7F9CE142",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "0312dee1cff9bafe7f9ce1426d7bccb06cc4ee34371d6d1a30a0416e32bfae85",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "bamboo-slip"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3119DB84E4C54546FADE84AE",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3119db84e4c54546fade84aea4077852465d3b248613c8797c90bab1481b485b",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "bamboo-slip"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-95B34C115EBCA15FDDCBB57D",
+          "locator": {
+            "heading": "97 ripe brick",
+            "section": "97 ripe brick",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "95b34c115ebca15fddcbb57d217430f623b263558cf43002c2252102d37ef382",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "bamboo-slip"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-EED4C387DBAA681D7F8FB887",
+          "locator": {
+            "heading": "Zou Bingliang",
+            "section": "Zou Bingliang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "eed4c387dbaa681d7f8fb88703e6d91ecb33011432a1ff82734140b45c23c23f",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "maker"
+            },
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-3C09B02A83299B05F72D9B74",
+          "locator": {
+            "heading": "Haiwan names",
+            "section": "Haiwan names",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "3c09b02a83299b05f72d9b74e63d6baca95e68108fbc8a27c418736b24b124c0",
+          "uses": [
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "maker-history"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-F0A837706C27E3D8F9B95BEB",
+          "locator": {
+            "heading": "Haiwan names",
+            "section": "Haiwan names",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "f0a837706c27e3d8f9b95beb150aaf54dbc4f689f7750579cdf3be51d2e758be",
+          "uses": [
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "brand-names"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-8508C97AE3D618D36DE98A71",
+          "locator": {
+            "heading": "Haiwan names",
+            "section": "Haiwan names",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "8508c97ae3d618d36de98a718561877181a020c64e271dab56729c03d7ff8ac0",
+          "uses": [
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "brand-names"
+            },
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-AB55F654626FE0A02C0BBE7A",
+          "locator": {
+            "heading": "Zou Bingliang",
+            "section": "Zou Bingliang",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "ab55f654626fe0a02c0bbe7a6ea2bd963b7db3f875cd86e836a453f6ffca8f0f",
+          "uses": [
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "recipe-numbers"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "haiwan-name-story-2024",
+      "source_language": "zh",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Haiwan Tea",
+        "publisher_role_label": "Tea producer",
+        "title": "How much do you know about the story of the Lao Tong Zhi brand?",
+        "url": "https://m.ipucha.com/show-163-8467.html",
+        "published_date": "2024-10-15"
+      },
+      "original_title": "老同志的品牌故事，你知道多少？",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-7C9C2EA42277F2AC30D762F5",
+          "locator": {
+            "heading": "Old comrade",
+            "section": "Old comrade",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "7c9c2ea42277f2ac30d762f537558bddda3c03ae62e06d08d3ad80c1527f7db1",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name-why"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-998F92A8AC1DDEDB63B41E96",
+          "locator": {
+            "heading": "Old comrade",
+            "section": "Old comrade",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "998f92a8ac1ddedb63b41e9688bb919811f78a9fffb6236ff0895eac84c4bfba",
+          "uses": [
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "name-why"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source_id": "hello-tea-cup-haiwan-2017",
+      "source_language": "en",
+      "content_shape": "reference",
+      "public": {
+        "publisher": "Hello Tea Cup",
+        "publisher_role_label": "Tea writer",
+        "title": "History of Haiwan Tea Industry",
+        "author": "Sonia",
+        "url": "https://helloteacup.com/2017/10/04/history-of-haiwan-tea-industry/",
+        "published_date": "2017-10-04"
+      },
+      "original_title": "History of Haiwan Tea Industry",
+      "evidence": [
+        {
+          "evidence_id": "EVIDENCE-C8A730EDC5787FB4A2527E09",
+          "locator": {
+            "heading": "Founders",
+            "section": "Founders",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "c8a730edc5787fb4a2527e093f79e70a3be35b408569cd5626e83bdae138d03e",
+          "uses": [
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "maker-history"
+            },
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "maker-history-line"
+            }
+          ]
+        },
+        {
+          "evidence_id": "EVIDENCE-30C67912350C8519A7B00C8F",
+          "locator": {
+            "heading": "Founding",
+            "section": "Founding",
+            "page": null,
+            "start": null,
+            "end": null
+          },
+          "excerpt_sha256": "30c67912350c8519a7b00c8f0a3997377285c3d34be8d8c707c3f0b21c13e5a0",
+          "uses": [
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "maker-history"
+            },
+            {
+              "page_id": "haiwan-tea",
+              "section_key": "maker-history-line"
+            },
+            {
+              "page_id": "lao-tong-zhi",
+              "section_key": "maker"
+            }
+          ]
+        }
+      ]
     }
   ],
   "translations": [
@@ -81844,6 +82245,295 @@
       "translator": "Teajia research",
       "version": "1",
       "translated_date": "2026-12-30"
+    },
+    {
+      "evidence_id": "EVIDENCE-9274A2D6F31D8A16346276B1",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "1997年，一位杨姓的茶商慕名来到昆明，找到了当时在云南省茶叶公司做顾问的邹老，想请他为其生产一批熟茶砖带回台湾经营销售。",
+      "english": "In 1997 a tea merchant named Yang came to Kunming, found Zou, then an adviser to the Yunnan tea company, and asked for a batch of ripe bricks to sell in Taiwan.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-D3FE519038B6B6365DC3A054",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "正是这位杨先生称呼邹老先生为“老同志”，从而使这批茶砖得名。",
+      "english": "It was this Mr Yang who called Zou “old comrade,” which gave the bricks their name.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-023B1BD9E577B162CCC893E9",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "在旁边静静地听女儿介绍茶品时候，邹炳良先生突然很认真地插了一句。“当时老同志就是指我，我就是他眼中的老同志。”",
+      "english": "Listening quietly to the daughter, Zou suddenly broke in: “Back then the old comrade meant me. In his eyes I was the old comrade.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-6DC78025AB19676957FA6113",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "说到这里，邹晓兰接过话继续说，“那个年代的人，不论是台湾人，香港人，他们都对大陆非常有情怀，见面就喜欢叫同志，非常喜欢同志这个称呼",
+      "english": "Zou Xiaolan went on: “People then, from Taiwan or Hong Kong, had real feeling for the mainland. They liked to say comrade when they met and loved that form of address.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-DA29078A025D3146F2452BC5",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "从1959年到1999年，耕耘茶事不知不觉已经40年",
+      "english": "From 1959 to 1999, forty years of work in tea had gone by.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-1DA9FE0D8340F33CBEB0A7AF",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“当时还没有三通，所有简体字不允许打在包装上，为了能够留下关于产品的信息内容，就想了办法，用竹片代替纸制内飞。”",
+      "english": "“There were no direct links yet, and no simplified characters were allowed on the packing. To keep the product’s details we used a slip of bamboo in place of a paper ticket.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-4117BF3637079518B8737E8E",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当时竹片上印的是“老同志茶砖”字样",
+      "english": "The slips read “Lao Tong Zhi tea brick.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-0312DEE1CFF9BAFE7F9CE142",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "用金属模具烧了以后，将字体烙入竹片后再压在茶砖里",
+      "english": "A metal stamp was heated, the words were burned into the bamboo, and the slip was pressed into the brick.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-3119DB84E4C54546FADE84AE",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "当时这批茶砖4片放入一个牛皮纸袋里，经越南走水路出去。",
+      "english": "These bricks went four to a brown paper bag and out by water through Vietnam.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-95B34C115EBCA15FDDCBB57D",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "97 ripe brick",
+        "section": "97 ripe brick",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "打听到我父亲在安宁这里办了茶厂，2000年左右，就有台湾商人拿着竹片来找我们了，广东也是如此，他们都会找来这里想请我父亲继续生产这个老同志茶砖",
+      "english": "They heard my father had opened a factory here in Anning, and around 2000 a Taiwanese merchant came to us holding the bamboo slip. It was the same with Guangdong. They all found their way here to ask my father to go on making this brick.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-EED4C387DBAA681D7F8FB887",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "Zou Bingliang",
+        "section": "Zou Bingliang",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "是原勐海茶厂任期时间最久的厂长（1984年到1997年）",
+      "english": "The longest serving director of the former Menghai Tea Factory (1984 to 1997).",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-3C09B02A83299B05F72D9B74",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "Haiwan names",
+        "section": "Haiwan names",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "就像我们海湾茶业，就因为当时建厂时，这里是海湾村，我们就叫做海湾茶业。",
+      "english": "Take our Haiwan Tea: when we built the factory this was Haiwan village, so we called it Haiwan Tea.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-F0A837706C27E3D8F9B95BEB",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "Haiwan names",
+        "section": "Haiwan names",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "老同志商标注册之前，我们一直用的商标是‘加嘉’。由于我爸爸当年在勐海茶厂创立的品牌是大益，出来以后，老一辈人想法也很简单，希望能够好上加好，就叫做‘加嘉’。",
+      "english": "Before Lao Tong Zhi was registered our brand was Jia Jia. My father had created Dayi at Menghai. After leaving, that generation simply hoped for better still, so it was called Jia Jia.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-8508C97AE3D618D36DE98A71",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "Haiwan names",
+        "section": "Haiwan names",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "到了2002年，印有三朵向日葵，象征着丰收、勤奋、积极向上等意义的“老同志”图形标志的茶品，正式出现茶友们面前。2003年，正式向商标局注册了“老同志”的普洱茶品牌。",
+      "english": "In 2002 teas with the Lao Tong Zhi mark of three sunflowers appeared, and in 2003 Lao Tong Zhi was registered as a pu’er brand.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-AB55F654626FE0A02C0BBE7A",
+      "source_id": "puer-magazine-lao-tong-zhi-2024",
+      "locator": {
+        "heading": "Zou Bingliang",
+        "section": "Zou Bingliang",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“我是1999年创立公司，所有茶都是99开头，比如我们的9978，7是原料级别，8代表我们海湾茶厂，就和当年的7542、7572一样，是以唛号来规则来取名的。”",
+      "english": "“I founded the company in 1999, so the teas begin with 99. In our 9978, 7 is the leaf grade and 8 stands for Haiwan, named by mark number as 7542 and 7572 were.”",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-7C9C2EA42277F2AC30D762F5",
+      "source_id": "haiwan-name-story-2024",
+      "locator": {
+        "heading": "Old comrade",
+        "section": "Old comrade",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "而“老同志”，则是新中国成立后，对德高望重的前辈或在某个领域作出突出贡献的杰出人物的尊称。",
+      "english": "After 1949 “old comrade” was a respectful name for esteemed elders and people who had done outstanding work in a field.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
+    },
+    {
+      "evidence_id": "EVIDENCE-998F92A8AC1DDEDB63B41E96",
+      "source_id": "haiwan-name-story-2024",
+      "locator": {
+        "heading": "Old comrade",
+        "section": "Old comrade",
+        "page": null,
+        "start": null,
+        "end": null
+      },
+      "original": "“同德则同心，同心则同志。”是春秋战国时期，左丘明的《国语·晋语四》典籍中对“同志”的诠释。",
+      "english": "“Shared virtue makes shared hearts, shared hearts make comrades”: the old book Guoyu on the word comrade.",
+      "method": "direct translation",
+      "translator": "Teajia research",
+      "version": "1",
+      "translated_date": "2026-12-31"
     }
   ]
 }

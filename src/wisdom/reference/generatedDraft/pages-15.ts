@@ -5,6 +5,200 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "okuhikari",
+    "slug": "okuhikari",
+    "kind": "cultivar",
+    "label": "Okuhikari",
+    "visibility": "public",
+    "nativeName": "おくひかり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Okuhikari is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "A Japanese mother, a Chinese father",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "In the garden",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "okumidori",
+    "slug": "okumidori",
+    "kind": "cultivar",
+    "label": "Okumidori",
+    "visibility": "public",
+    "nativeName": "おくみどり",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "japan-breeding-review-2026",
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Okumidori is",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father on paper",
+        "sourceIds": [
+          "japan-breeding-review-2026",
+          "japan-ssr-parentage-2021"
+        ]
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33",
+          "japan-breeding-review-2026"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "old-tea-stems",
+    "slug": "old-tea-stems",
+    "kind": "leaf_grade",
+    "label": "Old tea stems",
+    "visibility": "public",
+    "nativeName": "老茶梗",
+    "classOf": "any",
+    "leaf": "dark",
+    "sourceIds": [
+      "fan-white-storage-2024",
+      "huang-stems-2024",
+      "liu-theanine-2017",
+      "wikipedia-kukicha",
+      "zhang-stems-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Stems as a tea of their own",
+        "sourceIds": [
+          "wikipedia-kukicha"
+        ]
+      },
+      {
+        "key": "sorting",
+        "label": "Where they come from",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "stems-why",
+        "label": "The sweet part of the shoot",
+        "sourceIds": [
+          "fan-white-storage-2024",
+          "huang-stems-2024",
+          "liu-theanine-2017",
+          "zhang-stems-2022"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "huang-stems-2024",
+          "zhang-stems-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oolong",
+    "slug": "oolong",
+    "kind": "tea_family",
+    "label": "Oolong (wulong)",
+    "visibility": "public",
+    "nativeName": "乌龙茶",
+    "sourceIds": [
+      "oolong-shaking-2016",
+      "oolong-yunnan-fujian-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What oolong is",
+        "sourceIds": []
+      },
+      {
+        "key": "making",
+        "label": "How oolong is made",
+        "sourceIds": []
+      },
+      {
+        "key": "making-why",
+        "label": "What shaking does",
+        "sourceIds": [
+          "oolong-shaking-2016"
+        ]
+      },
+      {
+        "key": "oxidation-and-roast",
+        "label": "Oxidation and roast",
+        "sourceIds": []
+      },
+      {
+        "key": "families",
+        "label": "The four families",
+        "sourceIds": []
+      },
+      {
+        "key": "families-why",
+        "label": "Same making, different leaf",
+        "sourceIds": [
+          "oolong-yunnan-fujian-2016"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "How oolong began",
+        "sourceIds": []
+      },
+      {
+        "key": "ageing",
+        "label": "Keeping and ageing oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "brewing",
+        "label": "Brewing oolong",
+        "sourceIds": []
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      },
+      {
+        "key": "notice-aged",
+        "label": "What people often notice in aged oolong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "organic",
     "slug": "organic",
     "kind": "leaf_grade",
@@ -765,164 +959,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "The modern family",
         "sourceIds": [
           "ctma-puer-history-2021"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "purple-bud",
-    "slug": "purple-bud",
-    "kind": "leaf_grade",
-    "label": "Purple bud (zi ya)",
-    "visibility": "public",
-    "nativeName": "紫芽",
-    "classOf": "any",
-    "leaf": "sheng",
-    "sourceIds": [
-      "csan1-zijuan-scirep-2016",
-      "global-tea-hut-2017-08-p15",
-      "global-tea-hut-2017-08-p3",
-      "purple-leaf-multiomics-2024",
-      "zisun-zhwiki",
-      "ziyan-uv-2020"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What purple bud means",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "picking",
-        "label": "A few shoots to a tree",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15"
-        ]
-      },
-      {
-        "key": "colour-why",
-        "label": "Sunscreen in the leaf",
-        "sourceIds": [
-          "csan1-zijuan-scirep-2016",
-          "global-tea-hut-2017-08-p3",
-          "purple-leaf-multiomics-2024",
-          "ziyan-uv-2020"
-        ]
-      },
-      {
-        "key": "relatives",
-        "label": "Three purples",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "global-tea-hut-2017-08-p3"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "From nuisance to name",
-        "sourceIds": [
-          "global-tea-hut-2017-08-p15",
-          "zisun-zhwiki"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "qi-dan",
-    "slug": "qi-dan",
-    "kind": "cultivar",
-    "label": "Qi Dan",
-    "visibility": "public",
-    "nativeName": "奇丹",
-    "growsIn": "wuyi-mountains",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "yue-2023-wuyi-aroma"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A bush that comes up red",
-        "sourceIds": []
-      },
-      {
-        "key": "story",
-        "label": "The stand-in for Da Hong Pao",
-        "sourceIds": []
-      },
-      {
-        "key": "aroma",
-        "label": "Flowers and fruit in the roast",
-        "sourceIds": [
-          "yue-2023-wuyi-aroma"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "qi-lan",
-    "slug": "qi-lan",
-    "kind": "cultivar",
-    "label": "Qi Lan",
-    "visibility": "public",
-    "nativeName": "奇兰",
-    "growsIn": "fujian",
-    "leaf": "oolong-rolled",
-    "sourceIds": [
-      "baiyaqilan-grades-2026",
-      "global-tea-hut-2018-08-p23",
-      "minnan-varieties-2026",
-      "plants-altitude-2025",
-      "qilan-wuyi-hainan-2026",
-      "wikipedia-qilan",
-      "wikipedia-zh-pinghe"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "A southern Fujian orchid",
-        "sourceIds": [
-          "global-tea-hut-2018-08-p23",
-          "wikipedia-zh-pinghe"
-        ]
-      },
-      {
-        "key": "white-bud",
-        "label": "The white-budded Pinghe one",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "minnan-varieties-2026"
-        ]
-      },
-      {
-        "key": "travels",
-        "label": "Up into Wuyi and south to Hainan",
-        "sourceIds": [
-          "qilan-wuyi-hainan-2026",
-          "wikipedia-qilan"
-        ]
-      },
-      {
-        "key": "place-why",
-        "label": "The same bush, higher up",
-        "sourceIds": [
-          "plants-altitude-2025",
-          "qilan-wuyi-hainan-2026"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What to notice",
-        "sourceIds": [
-          "baiyaqilan-grades-2026",
-          "wikipedia-qilan"
         ]
       }
     ]
