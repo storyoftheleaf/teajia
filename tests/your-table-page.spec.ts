@@ -219,7 +219,12 @@ test.describe('Your Table as a page, open', () => {
       await page.setViewportSize({ width: size.width, height: size.height });
       await page.evaluate(() => document.fonts.ready);
       const avatar = (await ledger.getByRole('button', { name: 'Edit your photo' }).boundingBox())!;
-      const label = (await ledger.getByText(name).boundingBox())!;
+      // The letters' own line: the name carries room under it for its tails (`.cut-line`), which its box counts.
+      const label = await ledger.getByText(name).evaluate(el => {
+        const box = el.getBoundingClientRect();
+        const { paddingTop, paddingBottom } = getComputedStyle(el);
+        return { x: box.x, y: box.y + parseFloat(paddingTop), height: box.height - parseFloat(paddingTop) - parseFloat(paddingBottom) };
+      });
       expect(avatar.x + avatar.width).toBeLessThan(label.x);
       expect(Math.abs(avatar.y + avatar.height / 2 - label.y - label.height / 2)).toBeLessThan(1);
       const tops = await doors.evaluateAll(nodes => nodes.map(node => Math.round(node.getBoundingClientRect().top)));
