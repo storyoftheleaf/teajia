@@ -23,9 +23,10 @@ vi.mock('./AnchoredMenu', () => ({ AnchoredMenu: ({ trigger }: { trigger: (props
 const { useAppStore, itemsInCart } = await import('../../lib/store');
 const { publicProductToInventoryItem, normalizeProduct } = await import('../../lib/adapters');
 const { sellerLine, sellerMoney, sellerOrders, sellerShipsTo } = await import('../../lib/sellerShop');
-const { buildPublicProductHref, shelfOf } = await import('../../lib/publicProductNavigation');
+const { buildPublicProductHref } = await import('../../lib/publicProductNavigation');
+const { shelfOf } = await import('../../lib/storeHost');
 const { SellerOrder } = await import('./SellerOrder');
-const { SellerPanel } = await import('../shop/SellerPanel');
+const { ShippingWords } = await import('../shop/SellerPanel');
 const { Storefront } = await import('../storefront/Storefront');
 const { Shop } = await import('../Shop');
 const { default: SellPage } = await import('../../pages/SellPage');
@@ -105,16 +106,14 @@ describe('a seller’s store', () => {
     client.setQueryData(['storefront', 'products', 'leafroom'], teas);
     return client;
   };
-  /** Everything from the bar down, without what a page numbers for itself. */
-  const fromTheBar = (page: string) => page.slice(page.indexOf('data-testid="shop-bar"')).replace(/_R_\w+_/g, '').replace(/(<\/div>)+$/, '');
+  /** Everything on the page. Its name in the browser's tab is the one word that is theirs. */
+  const whole = (page: string) => page.replace(/_R_\w+_/g, '').replace(/<title>.*?<\/title>|<meta [^>]*>/g, '');
 
   it('is the shop’s own page with their teas in it, so a change to the shop reaches it too', () => {
     const theirs = draw(<Storefront slug="leafroom" onAddToCart={() => {}} onCartClick={() => {}} />, store());
     const shop = draw(<Shop teaInventory={teas} teawareInventory={[]} onAddToCart={() => {}} onCartClick={() => {}} />, store());
-    expect(theirs).toContain('Leafroom</h1>');
-    expect(theirs).toContain('Ships only to the United States.');
-    expect(fromTheBar(theirs)).toContain('Low Cloud');
-    expect(fromTheBar(theirs)).toBe(fromTheBar(shop));
+    expect(theirs).toContain('Low Cloud');
+    expect(whole(theirs)).toBe(whole(`<div class="w-full">${shop}</div>`));
   });
 
   it('prices the size nearest the weight the shop is set to, to the cent, and shows their photograph', () => {
@@ -134,18 +133,16 @@ describe('a seller’s tea', () => {
   it('has its own page, with no store of the house in the address', () => {
     expect(buildPublicProductHref(tea('Leafroom', 'one'))).toBe('/shop/product/one');
   });
-  it('says who sells it and whether it reaches the buyer, before anything is added', () => {
+  it('says whether an order reaches the buyer', () => {
     useAppStore.setState({ shipCountry: 'CA' });
-    const page = draw(<SellerPanel item={tea('Leafroom', 'one')} />);
-    expect(page).toContain('href="/store/leafroom"');
-    expect(page).toContain('Ships to Canada from the United States.');
+    expect(draw(<ShippingWords seller={tea('Leafroom', 'one').seller!} />)).toContain('Ships to Canada from the United States.');
   });
   it('says it plainly when a seller sends to few places', () => {
     useAppStore.setState({ shipCountry: 'ID' });
     const only = tea('Leafroom', 'one', { seller: { slug: 'leafroom', name: 'Leafroom', ships_to: ['US'], ships_from: 'US' } });
-    expect(draw(<SellerPanel item={only} />)).toContain('Leafroom ships only to the United States.');
+    expect(draw(<ShippingWords seller={only.seller!} />)).toContain('Leafroom ships only to the United States.');
     useAppStore.setState({ shipCountry: 'US' });
-    expect(draw(<SellerPanel item={only} />)).toContain('Ships to the United States.');
+    expect(draw(<ShippingWords seller={only.seller!} />)).toContain('Ships to the United States.');
   });
   it('leaves a shop that names no country to its own checkout', () => {
     expect(sellerShipsTo({ shipsTo: [] }, 'ID')).toBe(true);
@@ -157,7 +154,6 @@ describe('a seller’s tea', () => {
   it('is nobody’s but the house’s when it names no seller', () => {
     const own = publicProductToInventoryItem(normalizeProduct({ id: 'h', type: 'Red', form: 'Loose', product_name: 'House red', status: 'Active' }));
     expect(own.seller).toBeUndefined();
-    expect(draw(<SellerPanel item={own} />)).toBe('');
   });
 });
 

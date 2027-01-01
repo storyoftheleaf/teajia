@@ -11,7 +11,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { teawareOrderSizes, teawareRemaining, teawareUnitPrice } from '../../lib/teawareOrder';
 import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { inOneSize } from '../../lib/sellerShop';
-import { SellerPanel } from './SellerPanel';
 import { useSellerSizes } from './useSellerSizes';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { useAppStore } from '../../lib/store';
@@ -110,7 +109,6 @@ export function TeawareProductContent({
       factsTitle="The Piece"
       order={publicHref === null || (privatePreview && !privatePreview.countKnown) ? undefined : order}
       privatePreview={Boolean(privatePreview)}
-      seller={publicHref !== null && item.seller && <SellerPanel item={item} />}
       reading={reading}
       teaOrder={ledge}
       soldOut={!units && (!privatePreview || privatePreview.countKnown)}

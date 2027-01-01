@@ -18,6 +18,7 @@ import { mediaUrl } from '../lib/mediaUrl';
 import { changeSellerPage, giveSellerFile, readSellerPage, type SellerPageChange, type SellerPageData, type SellerPageTea } from '../lib/sellerPageApi';
 import { sellerMoney } from '../lib/sellerShop';
 import { TEA_TYPES } from '../wisdom/vocabulary';
+import { QUIET_LINK } from './wisdom/frame';
 
 const NOTE = 'font-body text-ui-14 leading-relaxed text-tea-text-sec';
 const LABEL = 'block font-body text-ui-14 text-tea-text-sec';
@@ -80,6 +81,7 @@ function Steps(props: StepProps) {
       <Band kicker={stage === 'open' ? 'Your sales through Teajia' : 'Your teas on Teajia'} heading={page.shop?.name ?? page.name}>
         <BandLine>{opening}</BandLine>
         {page.shop && page.web_address && <p className={`${NOTE} mt-3`}>Your own address here {stage === 'open' ? 'is' : 'will be'} <span className="text-tea-text">{page.web_address}</span></p>}
+        {page.view_link && <a href={page.view_link} className={`${QUIET_LINK} tap-target mt-3 inline-flex items-center`}>See your store as buyers will</a>}
       </Band>
       {stage === 'open' && <Sales page={page} />}
       <Shop {...props} />
