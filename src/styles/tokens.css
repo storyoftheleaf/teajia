@@ -1431,6 +1431,9 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --nav-storey-h: calc(var(--tap-min) + 2 * var(--border-w));
   /* The air between the upper bar and the navigation capsule. */
   --nav-storey-gap: var(--space-2);
+  /* The square plate on the navigation (.nav-plate): its height and its sides. */
+  --nav-plate-h: 3.5rem;
+  --nav-plate-side: min(var(--space-2), var(--bottom-nav-side));
   --nav-storey-top: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap) + var(--order-dock-h, var(--nav-storey-h)));
   /* The site footer's last line ends above the storey. */
   --nav-storey-footer-pad: calc(clamp(28px, 4vw, 40px) + var(--nav-storey-top));

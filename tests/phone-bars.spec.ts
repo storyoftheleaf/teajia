@@ -3,27 +3,35 @@ import { primaryNav } from './helpers/navigation';
 import { IPHONE, openPhoneShop } from './helpers/phoneShop';
 
 // The bars and the clock on a shop owner's iPhone (Adrian, 2026-12-30): the
-// bar over the navigation is made of the navigation, a full-screen sheet
-// starts under the clock, and no letter loses its tail to an ellipsis box.
+// bar over the navigation is a square brown plate just above it, a full-screen
+// sheet starts under the clock, and no letter loses its tail to an ellipsis box.
 
 const material = (page: Page, testId: string) => page.getByTestId(testId).evaluate(el => {
   const { left, right, top, bottom, height } = el.getBoundingClientRect();
-  const { backgroundColor, borderTopColor, borderTopLeftRadius } = getComputedStyle(el);
-  return { left, right, top, bottom, height, look: { backgroundColor, borderTopColor, borderTopLeftRadius: Math.min(parseFloat(borderTopLeftRadius), height / 2) } };
+  const { backgroundColor, borderTopLeftRadius } = getComputedStyle(el);
+  return { left, right, top, bottom, height, look: { backgroundColor, borderTopLeftRadius } };
 });
+/** The square plate: warm brown in the dark, warm cream in the light, one small gap above the navigation. */
+const PLATE = {
+  dark: { backgroundColor: 'rgb(50, 46, 41)', borderTopLeftRadius: '12px' },
+  light: { backgroundColor: 'rgb(228, 221, 211)', borderTopLeftRadius: '12px' },
+};
+const standsOnNav = async (page: Page, testId: string, theme: 'dark' | 'light') => {
+  const [bar, nav] = [await material(page, testId), await material(page, 'bottom-tab-bar')];
+  expect(bar.look).toEqual(PLATE[theme]);
+  expect([bar.left, page.viewportSize()!.width - bar.right, bar.height]).toEqual([8, 8, 56]);
+  expect(nav.top - bar.bottom).toBeCloseTo(8, 0);
+};
 
 for (const theme of ['dark', 'light'] as const) {
-  test(`the quick starts are the navigation's own capsule in ${theme}`, async ({ page }) => {
+  test(`the quick starts are a square plate just above the navigation in ${theme}`, async ({ page }) => {
     await openPhoneShop(page, { theme });
     await page.goto('/account');
     await expect(page.locator('html')).toHaveClass(new RegExp(`\\b${theme}\\b`));
     await expect(page.getByTestId('ledger-starts')).toBeVisible();
     // The navigation slides up as the page opens: measure it once it rests.
     await expect(async () => {
-      const [bar, nav] = [await material(page, 'ledger-starts'), await material(page, 'bottom-tab-bar')];
-      expect(bar.look).toEqual(nav.look);
-      expect([bar.left, bar.right, bar.height]).toEqual([nav.left, nav.right, nav.height]);
-      expect(nav.top - bar.bottom).toBeCloseTo(8, 0);
+      await standsOnNav(page, 'ledger-starts', theme);
     }).toPass({ timeout: 10_000 });
   });
 }
@@ -70,10 +78,7 @@ test('the invoice opens under the clock and its bar stands just above the naviga
     for (const control of [page.getByRole('button', { name: 'Close', exact: true }), page.getByTestId('invoice-number'), page.getByRole('textbox', { name: 'Customer name' })]) {
       expect((await control.boundingBox())!.y).toBeGreaterThanOrEqual(IPHONE.top);
     }
-    const [plate, nav] = [await material(page, 'invoice-plate'), await material(page, 'bottom-tab-bar')];
-    expect(plate.look).toEqual(nav.look);
-    expect([plate.left, plate.right]).toEqual([nav.left, nav.right]);
-    expect(nav.top - plate.bottom).toBeCloseTo(8, 0);
+    await standsOnNav(page, 'invoice-plate', 'dark');
   }).toPass({ timeout: 10_000 });
   // Teas on it: the tiles overlap by an edge, never across the mark in the middle, and Review stays whole.
   for (const row of [0, 1, 2]) await page.getByTestId('tea-pick-row').nth(row).getByRole('button', { name: /add/i }).first().click();

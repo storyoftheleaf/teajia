@@ -1108,10 +1108,10 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
         {/* On a phone: what is on it, the total, and the way to the invoice */}
         {!reviewing && (
-          <div className="shrink-0 px-[var(--bottom-nav-side)] pb-nav-dock pt-2 lg:hidden">
-            <div className="nav-capsule paper-surface flex items-center gap-3 px-4" data-testid="invoice-plate">
+          <div className="shrink-0 px-[var(--nav-plate-side)] pb-nav-dock pt-2 lg:hidden">
+            <div className="nav-plate flex items-center gap-3 pl-2.5 pr-2" data-testid="invoice-plate">
               {lineItems.length > 0 && (
-                <span className="flex shrink-0 [&>*+*]:-ml-2 [&>*+*]:ring-2 [&>*+*]:ring-tea-bg [&>.tea-pick-photo]:h-9 [&>.tea-pick-photo]:w-9" aria-hidden>
+                <span className="flex shrink-0 [&>*+*]:-ml-2 [&>*+*]:ring-2 [&>*+*]:ring-tea-surface [&>.tea-pick-photo]:h-10 [&>.tea-pick-photo]:w-10" aria-hidden>
                   {lineItems.slice(-2).map(item => {
                     const product = productById.get(item.productId ?? '');
                     return <PickPhoto key={item.localId} tea={{ photo: product?.imageUrl, chineseName: product?.chineseName, unit: item.unit }} />;

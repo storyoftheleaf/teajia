@@ -3719,23 +3719,22 @@ aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: them
 
 /* A bar that stands on the navigation and is not a shop page's order: Your
    Table's quick starts and its choosing bar (Storey), the invoice's Review
-   bar. It is the navigation's own capsule again: the same ground, paper,
-   keyline, height and round ends, in both themes (Adrian, 2026-12-30: the
-   price list's near-black "does not match anything here"). The paper comes
-   from .paper-surface. */
-.nav-capsule {
-  isolation: isolate;
-  height: var(--bottom-nav-h);
+   bar. It is its own square plate, not a second capsule, in the warm brown one
+   step up from the page (Adrian, 2027-01-01: "I still liked the square bar
+   above it instead of the round", "I like the look of the individuality";
+   2026-12-30, of the price list's near-black: it "does not match anything
+   here"). One small gap above the navigation, and never narrower than it. */
+.nav-plate {
+  height: var(--nav-plate-h);
   overflow: hidden;
-  border: var(--border-w) solid var(--tea-keyline);
-  border-radius: var(--bottom-nav-cap-r);
-  background: rgb(var(--tea-bg-rgb) / 0.92);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  box-shadow: var(--nav-storey-shadow), inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
+  border: var(--border-w) solid var(--tea-border);
+  border-radius: var(--radius-xl);
+  background: var(--tea-surface);
+  box-shadow: var(--nav-storey-shadow);
 }
+.nav-storey.nav-plate { left: var(--nav-plate-side); right: var(--nav-plate-side); }
 /* What clears the upper bar clears this one's full height. */
-:root:has(.nav-storey.nav-capsule) { --nav-storey-h: var(--bottom-nav-h); }
+:root:has(.nav-storey.nav-plate) { --nav-storey-h: var(--nav-plate-h); }
 
 
 /* The strip itself: 58px, its own darker wash over the assembly's ground. */

@@ -23,10 +23,10 @@ export function quickStarts({ sells, stocks, hosts, owns, onNote }: { sells: boo
   ];
 }
 
-/** One storey above the phone's bottom bar, in the navigation's own ground, paper and keyline (.nav-capsule), so it
-    follows the theme with it. Drawn on the page itself, so the fade behind the bars stays under it. */
+/** One storey above the phone's bottom bar: a square plate in the page's warm brown (.nav-plate), its own look beside
+    the navigation's capsule. Drawn on the page itself, so the fade behind the bars stays under it. */
 export function Storey({ label, testId, children }: { label: string; testId: string; children: React.ReactNode }) {
-  return createPortal(<nav aria-label={label} data-testid={testId} className="nav-storey nav-capsule paper-surface z-nav">{children}</nav>, document.body);
+  return createPortal(<nav aria-label={label} data-testid={testId} className="nav-storey nav-plate z-nav">{children}</nav>, document.body);
 }
 
 export function QuickStarts({ starts, storey }: { starts: QuickStart[]; storey: boolean }) {
