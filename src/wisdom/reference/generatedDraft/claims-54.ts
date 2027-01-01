@@ -5,6 +5,307 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "mengsong:three-sides",
+    "pageId": "mengsong",
+    "sectionKey": "three-sides",
+    "label": "Three sides of one mountain",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [
+      {
+        "original": "滑竹梁子",
+        "pinyin": "Huazhu Liangzi",
+        "gloss": "the peak above Mengsong, named for a smooth bamboo"
+      },
+      {
+        "original": "保塘",
+        "pinyin": "Baotang",
+        "gloss": "a village on the southern slope"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+    "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p15"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old tea villages of the Menghai township only, not the Jinghong village of the same name",
+        "text": "Menghai's Mengsong wraps the slopes of Huazhu Liangzi, and its old tea falls into three groups. To the south east, facing Nannuo, lie Sanmai, Nanben and Da'an. To the south west are old and new Baotang and Bameng. Da Manlu and Naka lie to the north. A Mengsong tea can come from any of these, and each village is described with its own character, so a village name on a wrapper says far more than the township's. A village in Jinghong, further south, is also called Mengsong and is a different place.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three groups read in the source; the namesake is in the 2026 study's sample list",
+        "evidenceIds": [
+          "EVIDENCE-F5E2C1B6E8FA6F6D9E0115C8"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mengsong:tree-picker-story",
+    "pageId": "mengsong",
+    "sectionKey": "tree-picker-story",
+    "label": "The old man in the tea tree",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "mengsong"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Old Baotang as visitors saw it in 2009.",
+    "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+    "sourceIds": [
+      "global-tea-hut-2018-03-p25"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old Baotang as visitors saw it in 2009.",
+        "text": "Tea from Old Baotang smells of nectar before you even drink it. It has a light bitterness that turns sweet and stays. The trees are tall, and the Lahu who pick them climb up with no ladder and drop the leaves to the ground.\n\nIn 2009 some visitors walking there saw something move in a tree. It was an old man, picking. He took no notice of them. After a while he slid down and stirred a small pile of ashes with a twig until a flame came up. Then he burst out laughing, clapped his hands and lit his silver pipe. He kept the ashes going so that he never had to make a new fire for his smoke.\n\nThe government had given the village a row of concrete houses. Nobody moved in. The bamboo houses they had built themselves were cooler. It had also given every home a television. The visitors were shown one, sitting on a cabinet in an empty concrete house. Nobody had ever watched it, and they weren't sure the village had electricity.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: put them all in, get those from Menghai, from Yiwu, from all these different places.",
+        "evidenceIds": [
+          "EVIDENCE-52692EF5E65E3707686E9308",
+          "EVIDENCE-013E0057DCD271E13D247A5D",
+          "EVIDENCE-41CC2BB3B025295A6B1CAC30",
+          "EVIDENCE-1009864EE9E881629FFEE55D"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-brick:definition",
+    "pageId": "mi-brick",
+    "sectionKey": "definition",
+    "label": "A brick with a picture on it",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "米磚",
+        "pinyin": "mǐ zhuān",
+        "gloss": "rice brick"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+    "sourceIds": [
+      "sohu-mi-brick-2021"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Mi zhuan means rice brick. There is no rice in it. It is red tea, the fine dust and broken bits left when leaf tea is sifted, and the grains are about the size of rice. Steam it, press it hard, and it comes out black, shiny and as sharp at the edges as a bar of chocolate.\n\nBecause the grains are so fine, the press can leave a picture on it, an archway for example. Some people in the West have framed it and put it on the wall. If you break off a piece and brew it, the cup is deep red and mild.\n\nIt comes from the south of Hubei, from the same place as the green brick, Qing zhuan. That one is dark tea. This one is red all the way through.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-96D45E4647DBCD5617E3CB8F",
+          "EVIDENCE-267995EEE7DCDAFC83ECA640"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-brick:flea-market-story",
+    "pageId": "mi-brick",
+    "sectionKey": "flea-market-story",
+    "label": "Twenty pounds",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "趙李橋",
+        "pinyin": "zhàolǐqiáo",
+        "gloss": "Zhaoliqiao, the town of the brick factory"
+      },
+      {
+        "original": "牌坊",
+        "pinyin": "páifāng",
+        "gloss": "a memorial archway"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
+    "sourceIds": [
+      "sina-flea-market-brick"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "A Chinese traveller was going round a flea market in England, where hardly anything had Chinese writing on it. Almost at the last table there was a flat brown thing like a wooden mold, the size of a book. It had stars on it, an archway, and a line of old characters: China Tea Company, Zhaoliqiao Brick Tea Factory.\n\nThe traveller couldn’t work out what it was. If it was a mold, the writing should be backwards. How much? Twenty pounds. Five, maybe, said the traveller, and nobody answered.\n\nSo the traveller took a photograph, went home and looked it up. It was tea. One just like it had sold at an auction in China for more than 1,700 yuan. Then again, some time after 1992 the factory had made another batch with the same mold.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4E244C77ACE79C649BDB06C9",
+          "EVIDENCE-24D9A92972B62A7543E4623B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-brick:hankou-story",
+    "pageId": "mi-brick",
+    "sectionKey": "hankou-story",
+    "label": "The Russians on the river",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [
+      {
+        "original": "羊樓洞",
+        "pinyin": "yánglóudòng",
+        "gloss": "Yangloudong"
+      },
+      {
+        "original": "新泰磚茶廠",
+        "pinyin": "xīntài zhuānchá chǎng",
+        "gloss": "the Xintai brick tea factory"
+      },
+      {
+        "original": "梁理臣",
+        "pinyin": "liáng lǐchén",
+        "gloss": "Liang Lichen"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "These bricks were first made in the hill town of Yangloudong, pressed by hand with a wooden lever. The best customers were a long way off, in Mongolia and Siberia. In the 1860s Russian merchants came to the town and set up brick works of their own.\n\nAbout 1874 three of the works moved down to the port of Hankou on the Yangtze and put in steam engines and presses. At one of these, Xintai, the people who pressed the bricks worked in three shifts, day and night. On paper it was Russian. The one who actually ran it was a Chinese manager, Liang Lichen, and if anything went wrong the manager paid.\n\nIn April 1891 Xintai gave a party for its twenty-fifth year. The guest was the crown prince of Russia, twenty-two years old, who was on a long trip round the East. He was the one who became Nicholas II, the last tsar.\n\nIn 1917 there was a revolution in Russia, and the brick factories closed one after another. An English firm took over Xintai. Only its water tower is left, in the middle of a housing estate.",
+    "sourceIds": [
+      "sohu-hankou-tea-port-2026",
+      "wikipedia-zh-xintai-factory"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "These bricks were first made in the hill town of Yangloudong, pressed by hand with a wooden lever. The best customers were a long way off, in Mongolia and Siberia. In the 1860s Russian merchants came to the town and set up brick works of their own.\n\nAbout 1874 three of the works moved down to the port of Hankou on the Yangtze and put in steam engines and presses. At one of these, Xintai, the people who pressed the bricks worked in three shifts, day and night. On paper it was Russian. The one who actually ran it was a Chinese manager, Liang Lichen, and if anything went wrong the manager paid.\n\nIn April 1891 Xintai gave a party for its twenty-fifth year. The guest was the crown prince of Russia, twenty-two years old, who was on a long trip round the East. He was the one who became Nicholas II, the last tsar.\n\nIn 1917 there was a revolution in Russia, and the brick factories closed one after another. An English firm took over Xintai. Only its water tower is left, in the middle of a housing estate.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-3AF49024B15D02998B06BA38",
+          "EVIDENCE-90F583B5CCBDDDF738497D97",
+          "EVIDENCE-68EA4F3A2EEF7CE384C3B7A0",
+          "EVIDENCE-B9DAE635CFF470E58161F181"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mi-brick:money-story",
+    "pageId": "mi-brick",
+    "sectionKey": "money-story",
+    "label": "Better than money",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "hubei",
+        "chibi",
+        "zhaoliqiao"
+      ],
+      "name_any": [
+        "mi brick",
+        "mi zhuan",
+        "rice brick"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Beyond Lake Baikal, one old account says, people would rather be paid in brick tea than in cash, because they knew that anyone, anywhere, would take it from them. They drank it with bread in the morning and didn’t go to work without it. Some had it five times a day, and some people got through ten or fifteen cups.\n\nFurther south it was the same. In Mongolia a brick could buy a sheep.",
+    "sourceIds": [
+      "national-humanity-history-yangloudong-2023"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Beyond Lake Baikal, one old account says, people would rather be paid in brick tea than in cash, because they knew that anyone, anywhere, would take it from them. They drank it with bread in the morning and didn’t go to work without it. Some had it five times a day, and some people got through ten or fifteen cups.\n\nFurther south it was the same. In Mongolia a brick could buy a sheep.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-4885C246C5EADF044CE4677E"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mi-lan-xiang:definition",
     "pageId": "mi-lan-xiang",
     "sectionKey": "definition",
@@ -651,310 +952,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
         "evidenceIds": [
           "EVIDENCE-423D720A75FCF66570C1EAFA"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mingjian-township-nantou:songbai-history",
-    "pageId": "mingjian-township-nantou",
-    "sectionKey": "songbai-history",
-    "label": "Older than the high mountains",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mingjian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "松柏坑",
-        "pinyin": "Songbai Keng",
-        "gloss": "pine and cypress hollow"
-      },
-      {
-        "original": "埔中茶",
-        "pinyin": "Puzhong cha",
-        "gloss": "Puzhong tea"
-      },
-      {
-        "original": "松柏長青茶",
-        "pinyin": "Songbai Changqing cha",
-        "gloss": "evergreen pine and cypress tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Mingjian oolong history",
-    "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mingjian oolong history",
-        "text": "Mingjian has its own old name in oolong. Its Songbai Keng tea, also called Puzhong tea, followed the southern Fujian way of the Tieguanyin makers, kneaded in cloth and roasted slowly. The cloth rolling brought from Anxi in 1939 reached Mingjian, and moved on to Dong Ding after 1941. In 1984 a Mingjian man built a machine to tie the cloth bundles. In 1975 Chiang Ching-kuo gave the local tea the name Songbai Changqing, evergreen pine and cypress.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; dates match live Dong Ding page; 1975 naming in 3 places",
-        "evidenceIds": [
-          "EVIDENCE-1F57A2367D5D295438A795B6"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mingjian-township-nantou:summer-leaf-why",
-    "pageId": "mingjian-township-nantou",
-    "sectionKey": "summer-leaf-why",
-    "label": "Why low summer leaf turns red and honeyed",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mingjian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Si Ji Chun and bitten summer leaf in Mingjian",
-    "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
-    "sourceIds": [
-      "global-tea-hut-2016-11-p03"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Si Ji Chun and bitten summer leaf in Mingjian",
-        "text": "Two things happen to leaf in these low, open gardens. Strong sun on the young shoots makes Si Ji Chun flush reddish purple, because the leaf builds anthocyanins, the same group of pigments that colours red cabbage, in answer to ultraviolet light. And in summer the tea green leafhopper reaches its peak. It bites the tender leaf, and oxidation begins while the leaf is still on the bush. A maker who then oxidizes and roasts that leaf further can bring out a scent of honey. The idea began with Oriental Beauty in the north and spread to Nantou later, helped by growers who had stopped spraying and had to find a use for bitten leaf.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Article opened; anthocyanin, leafhopper peak and spread from Beipu all in it",
-        "evidenceIds": [
-          "EVIDENCE-541073D6A2265D87745B46EF",
-          "EVIDENCE-19A8A12CCD687D980535F1A8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mingjian-township-nantou:where-it-is",
-    "pageId": "mingjian-township-nantou",
-    "sectionKey": "where-it-is",
-    "label": "Where Mingjian is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mingjian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "名間",
-        "pinyin": "Mingjian",
-        "gloss": "the township"
-      },
-      {
-        "original": "松柏嶺",
-        "pinyin": "Songboling",
-        "gloss": "pine and cypress ridge"
-      }
-    ],
-    "rev": 1,
-    "scope": "township location",
-    "text": "Mingjian is a township in the west of Nantou County, on the north bank of the Zhuoshui River. Its western edge is the scarp of the Bagua tableland, looking down on the plain of Changhua. The name to know inside it is Songboling, pine and cypress ridge, which often stands for the township's tea. It is low country, and tea is the main crop of its dry fields.",
-    "sourceIds": [
-      "wikipedia-zh-mingjian-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "township location",
-        "text": "Mingjian is a township in the west of Nantou County, on the north bank of the Zhuoshui River. Its western edge is the scarp of the Bagua tableland, looking down on the plain of Changhua. The name to know inside it is Songboling, pine and cypress ridge, which often stands for the township's tea. It is low country, and tea is the main crop of its dry fields.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Encyclopedia opened; river, scarp and tea as main dry crop match",
-        "evidenceIds": [
-          "EVIDENCE-9E364505466162F8F4A2EC38",
-          "EVIDENCE-320C9298902A2F4B627486CE"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mingjian-township-nantou:working-tea-country",
-    "pageId": "mingjian-township-nantou",
-    "sectionKey": "working-tea-country",
-    "label": "Taiwan's working tea country",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "mingjian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Mingjian today",
-    "text": "Low, sunny ground lets the bushes flush often, up to six times a year. As high mountain oolong took the top of the market, Mingjian prospered by growing at scale, for lower-priced export and for bottled tea. Almost all of the picking is done by machine. Small family makers work here too, and a group of them have turned their gardens organic, so the township name does not fix the quality of a tea.",
-    "sourceIds": [
-      "global-tea-hut-2016-11-p03",
-      "global-tea-hut-2017-04-p03",
-      "global-tea-hut-2018-09-p61"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Mingjian today",
-        "text": "Low, sunny ground lets the bushes flush often, up to six times a year. As high mountain oolong took the top of the market, Mingjian prospered by growing at scale, for lower-priced export and for bottled tea. Almost all of the picking is done by machine. Small family makers work here too, and a group of them have turned their gardens organic, so the township name does not fix the quality of a tea.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three articles opened; machine picking added; uncited bush list cut",
-        "evidenceIds": [
-          "EVIDENCE-4D15D7DE7560AC46803A29DC",
-          "EVIDENCE-BAEEF361787D66C6EAB53691",
-          "EVIDENCE-27142C0EA8A83D9C58DC4628"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miyazaki-prefecture:cultivars",
-    "pageId": "miyazaki-prefecture",
-    "sectionKey": "cultivars",
-    "label": "A southern cultivar",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miyazaki"
-      ]
-    },
-    "terms": [
-      {
-        "original": "ゆたかみどり",
-        "pinyin": "Yutakamidori",
-        "gloss": "abundant green"
-      }
-    ],
-    "rev": 1,
-    "scope": "Yutakamidori in Miyazaki",
-    "text": "With Kagoshima, Miyazaki is a chief home of Yutakamidori, the second most planted cultivar in Japan after Yabukita, though a long way behind at 6 percent of the tea ground. It was selected from a seedling of Asatsuyu and buds earlier than Yabukita, which suits a southern spring.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Yutakamidori in Miyazaki",
-        "text": "With Kagoshima, Miyazaki is a chief home of Yutakamidori, the second most planted cultivar in Japan after Yabukita, though a long way behind at 6 percent of the tea ground. It was selected from a seedling of Asatsuyu and buds earlier than Yabukita, which suits a southern spring.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-F0F8651CCF78DB619364421A",
-          "EVIDENCE-23B8FE23A282226533821B67"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miyazaki-prefecture:kamairicha",
-    "pageId": "miyazaki-prefecture",
-    "sectionKey": "kamairicha",
-    "label": "Pan-fired tea",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miyazaki"
-      ]
-    },
-    "terms": [
-      {
-        "original": "釜炒り茶",
-        "pinyin": "kamairicha",
-        "gloss": "pan-fired tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Kamairicha as made in Miyazaki and Kyushu",
-    "text": "Most Japanese green tea is steamed. Kamairicha is heated in a hot iron pan, a way that came from China and stayed on in Kyushu, Miyazaki included. The leaf is rolled but not drawn into straight needles, so it dries curled like a comma, and the flavour leans to gentle roast and sweetness with little bite.",
-    "sourceIds": [
-      "wikipedia-en-kamairicha-2026",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Kamairicha as made in Miyazaki and Kyushu",
-        "text": "Most Japanese green tea is steamed. Kamairicha is heated in a hot iron pan, a way that came from China and stayed on in Kyushu, Miyazaki included. The leaf is rolled but not drawn into straight needles, so it dries curled like a comma, and the flavour leans to gentle roast and sweetness with little bite.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-F5945F9EFC0870CE832076D4",
-          "EVIDENCE-71C385FDD88ED099F3F4CBDB",
-          "EVIDENCE-F094D7435B82D622DEFAD437"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "miyazaki-prefecture:where-it-is",
-    "pageId": "miyazaki-prefecture",
-    "sectionKey": "where-it-is",
-    "label": "Where Miyazaki is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miyazaki"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Miyazaki Prefecture",
-    "text": "Miyazaki is on the Pacific side of southern Kyushu, next to Kagoshima, mild near the sea and mountainous inland. It is one of the Kyushu prefectures where tea matters, growing steamed green tea and also keeping up the older pan-fired kind.",
-    "sourceIds": [
-      "wikipedia-en-kamairicha-2026",
-      "wikipedia-en-tea-in-japan-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Miyazaki Prefecture",
-        "text": "Miyazaki is on the Pacific side of southern Kyushu, next to Kagoshima, mild near the sea and mountainous inland. It is one of the Kyushu prefectures where tea matters, growing steamed green tea and also keeping up the older pan-fired kind.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
-        "evidenceIds": [
-          "EVIDENCE-95D016506A6CE139583E9990",
-          "EVIDENCE-23C9F091FBCFB5C947D2D43A"
         ]
       }
     ],

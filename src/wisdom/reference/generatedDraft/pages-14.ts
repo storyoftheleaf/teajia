@@ -5,6 +5,187 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "moc-chau-son-la",
+    "slug": "moc-chau-son-la",
+    "kind": "tea_area",
+    "label": "Moc Chau",
+    "visibility": "public",
+    "nativeName": "木州",
+    "parentId": "northern-vietnam-highlands",
+    "leaf": "green",
+    "sourceIds": [
+      "wikipedia-moc-chau",
+      "wikipedia-son-la"
+    ],
+    "sections": [
+      {
+        "key": "where-it-is",
+        "label": "Where Moc Chau is",
+        "sourceIds": [
+          "wikipedia-moc-chau",
+          "wikipedia-son-la"
+        ]
+      },
+      {
+        "key": "plateau",
+        "label": "A cool plateau between two rivers",
+        "sourceIds": [
+          "wikipedia-moc-chau"
+        ]
+      },
+      {
+        "key": "tea-and-people",
+        "label": "Green hills and their people",
+        "sourceIds": [
+          "wikipedia-moc-chau"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mogan-huangya",
+    "slug": "mogan-huangya",
+    "kind": "tea_type",
+    "label": "Mogan Huangya",
+    "visibility": "public",
+    "nativeName": "莫干黃芽",
+    "parentId": "yellow",
+    "madeIn": [
+      "zhejiang"
+    ],
+    "leaf": "yellow",
+    "sourceIds": [
+      "huzhou-mogan-shen-2022",
+      "netease-mogan-2024",
+      "tea-museum-mogan-2020",
+      "wikipedia-en-gan-jiang",
+      "wikipedia-zh-gan-jiang"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Two teas with one name",
+        "sourceIds": [
+          "tea-museum-mogan-2020"
+        ]
+      },
+      {
+        "key": "swords-story",
+        "label": "The mountain of two swords",
+        "sourceIds": [
+          "wikipedia-en-gan-jiang",
+          "wikipedia-zh-gan-jiang"
+        ]
+      },
+      {
+        "key": "seller-story",
+        "label": "Who was the seller?",
+        "sourceIds": [
+          "netease-mogan-2024",
+          "tea-museum-mogan-2020"
+        ]
+      },
+      {
+        "key": "cloth-story",
+        "label": "Five hours over the fire",
+        "sourceIds": [
+          "huzhou-mogan-shen-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "moonlight-white",
+    "slug": "moonlight-white",
+    "kind": "tea_type",
+    "label": "Moonlight White",
+    "visibility": "public",
+    "nativeName": "月光白",
+    "parentId": "white",
+    "madeIn": [
+      "jinggu"
+    ],
+    "leaf": "white",
+    "sourceIds": [
+      "global-tea-hut-2016-04-p03",
+      "sina-moonlight-white-2019",
+      "sohu-moonlight-white-2016"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Black on one side, white on the other",
+        "sourceIds": [
+          "sina-moonlight-white-2019",
+          "sohu-moonlight-white-2016"
+        ]
+      },
+      {
+        "key": "name-story",
+        "label": "The basket somebody forgot",
+        "sourceIds": [
+          "sohu-moonlight-white-2016"
+        ]
+      },
+      {
+        "key": "pu-er-years",
+        "label": "The years it was sold as pu’er",
+        "sourceIds": [
+          "sina-moonlight-white-2019"
+        ]
+      },
+      {
+        "key": "darker-cup",
+        "label": "Why some of it pours almost red",
+        "sourceIds": [
+          "global-tea-hut-2016-04-p03"
+        ]
+      },
+      {
+        "key": "common-impressions",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mother-tree",
+    "slug": "mother-tree",
+    "kind": "leaf_grade",
+    "label": "Mother tree",
+    "visibility": "public",
+    "nativeName": "母树",
+    "classOf": "any",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "chinanews-last-mother-tree-2007"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What mother tree means",
+        "sourceIds": []
+      },
+      {
+        "key": "museum-story",
+        "label": "The last twenty grams",
+        "sourceIds": [
+          "chinanews-last-mother-tree-2007"
+        ]
+      },
+      {
+        "key": "where",
+        "label": "Where the word is used",
+        "sourceIds": []
+      },
+      {
+        "key": "why-valued",
+        "label": "Why it is prized",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "mushroom-tuo",
     "slug": "mushroom-tuo",
     "kind": "leaf_grade",
@@ -780,200 +961,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2016-05-p33"
         ]
-      }
-    ]
-  },
-  {
-    "id": "okuhikari",
-    "slug": "okuhikari",
-    "kind": "cultivar",
-    "label": "Okuhikari",
-    "visibility": "public",
-    "nativeName": "おくひかり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Okuhikari is",
-        "sourceIds": []
-      },
-      {
-        "key": "parentage",
-        "label": "A Japanese mother, a Chinese father",
-        "sourceIds": []
-      },
-      {
-        "key": "plant",
-        "label": "In the garden",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "okumidori",
-    "slug": "okumidori",
-    "kind": "cultivar",
-    "label": "Okumidori",
-    "visibility": "public",
-    "nativeName": "おくみどり",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-breeding-review-2026",
-      "japan-ssr-parentage-2021"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Okumidori is",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      },
-      {
-        "key": "parentage-why",
-        "label": "A father on paper",
-        "sourceIds": [
-          "japan-breeding-review-2026",
-          "japan-ssr-parentage-2021"
-        ]
-      },
-      {
-        "key": "uses",
-        "label": "What it is made into",
-        "sourceIds": [
-          "global-tea-hut-2016-05-p33",
-          "japan-breeding-review-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "old-tea-stems",
-    "slug": "old-tea-stems",
-    "kind": "leaf_grade",
-    "label": "Old tea stems",
-    "visibility": "public",
-    "nativeName": "老茶梗",
-    "classOf": "any",
-    "leaf": "dark",
-    "sourceIds": [
-      "fan-white-storage-2024",
-      "huang-stems-2024",
-      "liu-theanine-2017",
-      "wikipedia-kukicha",
-      "zhang-stems-2022"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Stems as a tea of their own",
-        "sourceIds": [
-          "wikipedia-kukicha"
-        ]
-      },
-      {
-        "key": "sorting",
-        "label": "Where they come from",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "stems-why",
-        "label": "The sweet part of the shoot",
-        "sourceIds": [
-          "fan-white-storage-2024",
-          "huang-stems-2024",
-          "liu-theanine-2017",
-          "zhang-stems-2022"
-        ]
-      },
-      {
-        "key": "notice",
-        "label": "What people often notice",
-        "sourceIds": [
-          "huang-stems-2024",
-          "zhang-stems-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "oolong",
-    "slug": "oolong",
-    "kind": "tea_family",
-    "label": "Oolong (wulong)",
-    "visibility": "public",
-    "nativeName": "乌龙茶",
-    "sourceIds": [
-      "oolong-shaking-2016",
-      "oolong-yunnan-fujian-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What oolong is",
-        "sourceIds": []
-      },
-      {
-        "key": "making",
-        "label": "How oolong is made",
-        "sourceIds": []
-      },
-      {
-        "key": "making-why",
-        "label": "What shaking does",
-        "sourceIds": [
-          "oolong-shaking-2016"
-        ]
-      },
-      {
-        "key": "oxidation-and-roast",
-        "label": "Oxidation and roast",
-        "sourceIds": []
-      },
-      {
-        "key": "families",
-        "label": "The four families",
-        "sourceIds": []
-      },
-      {
-        "key": "families-why",
-        "label": "Same making, different leaf",
-        "sourceIds": [
-          "oolong-yunnan-fujian-2016"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "How oolong began",
-        "sourceIds": []
-      },
-      {
-        "key": "ageing",
-        "label": "Keeping and ageing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "brewing",
-        "label": "Brewing oolong",
-        "sourceIds": []
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      },
-      {
-        "key": "notice-aged",
-        "label": "What people often notice in aged oolong",
-        "sourceIds": []
       }
     ]
   }

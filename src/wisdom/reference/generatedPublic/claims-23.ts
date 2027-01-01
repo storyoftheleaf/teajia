@@ -3,6 +3,97 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "ishizuchi-kurocha:definition",
+    "pageId": "ishizuchi-kurocha",
+    "sectionKey": "definition",
+    "label": "Mould first, then the tub",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "ishizuchi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "石鎚黒茶",
+        "pinyin": "ishizuchi kurocha",
+        "gloss": "Ishizuchi black tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "This black tea is fermented twice. The leaf is steamed and left in a box for a few days to a week, where mould grows on it. Then it is rubbed and packed tightly in a tub for a couple of weeks more, shut away from the air, where it turns sour, and is dried in the sun. It ends up as dark, crinkled leaves with a sharp smell, and a yellow, sour, fruity cup.\n\nIt is made at the foot of Mount Ishizuchi in Saijo, on Shikoku.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ishizuchi-kurocha:last-maker-story",
+    "pageId": "ishizuchi-kurocha",
+    "sectionKey": "last-maker-story",
+    "label": "The last man in Ishizuchi village",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "ishizuchi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "曽我部正喜",
+        "pinyin": "sogabe masaki",
+        "gloss": "Sogabe Masaki"
+      },
+      {
+        "original": "さつき会",
+        "pinyin": "satsuki-kai",
+        "gloss": "Satsuki-kai"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Ishizuchi village lay high on the mountain, and making this tea was part of summer there. Then people took to green tea, and the young left. By 2004 there were four houses and six people.\n\nBy 1996 only one of them still made the tea, Sogabe Masaki, and he made it for himself.\n\nDown in the town there was a women’s group called Satsuki-kai, formed in 1975 to work on local food and ways of living. They thought the tea shouldn’t end with him, so in 1997 they asked him to teach them, and he did.\n\nIn 2023 Japan put the making of the tea on its national list of living heritage. Another group that learned from him goes up to the empty village to look after the path to his old house.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "ishizuchi-kurocha:sour-why",
+    "pageId": "ishizuchi-kurocha",
+    "sectionKey": "sour-why",
+    "label": "What can live in the tub",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "name_any": [
+        "ishizuchi"
+      ],
+      "origin_includes": [
+        "japan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Tea protects itself. Its catechins stop many bacteria from growing. In a 2026 laboratory test they stopped a common one that makes people ill, and hardly bothered the two kinds that sour this tea. Those two even seemed to change the catechins.\n\nAs they work they make the tub more and more acid, until they can hardly grow in it either.",
+    "sourceIds": [
+      "japan-dark-tea-bacteria-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "japan:history",
     "pageId": "japan",
     "sectionKey": "history",
@@ -872,88 +963,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The name describes the plant, not the taste: the old tree is said to have the rounded shape of a farmyard chicken coop. That is a common habit on the mountain, where growers told one tree from the next by what it looked like. A Phoenix Mountain scholar counts fifteen strains named after things their trees resemble, among them Mother’s Umbrella, Golden Lion and Rocky Cave, apart from the ones named for a leaf or a flower.",
     "sourceIds": [
       "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jilong-kan:relatives-why",
-    "pageId": "jilong-kan",
-    "sectionKey": "relatives-why",
-    "label": "Its nearest match on paper",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "jilong-kan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Chloroplast placement only",
-    "text": "A 2022 study read the chloroplast genome of 30 kinds of Dancong. This is a small loop of DNA in the leaf that passes down from the mother plant. Jilong Kan came out on the same small branch as Lan Ren Xiang, and not beside Ba Xian, which shares its orchid scent. That should not be read as parentage. The genomes differed very little across all 30, the method cannot see the pollen parent, and the authors say that nuclear DNA is needed to settle how these bushes are related. For now the parents of Jilong Kan are unknown. What the study does suggest is that two bushes can share a scent without being each other’s closest kin.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:aroma-why",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "aroma-why",
-    "label": "What the buds smell of",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample of each of three red teas",
-    "text": "A 2022 study compared one Jin Jun Mei from the Wuyi reserve with one Keemun and one Yunnan red, by nose, instrument and tasting panel. The panel scored Jin Jun Mei highest for floral smell, and linalool, a citrus and flower scent, stood furthest above the level a nose can detect. Keemun led on a green note from hexanal, and the Yunnan red on a roasted, caramel note from furfuryl alcohol. With one sample of each, this shows a tendency and not a rule.",
-    "sourceIds": [
-      "niu-three-black-teas-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "jin-jun-mei:buds",
-    "pageId": "jin-jun-mei",
-    "sectionKey": "buds",
-    "label": "One bud at a time",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "fujian"
-      ],
-      "name_any": [
-        "jinjunmei",
-        "jun",
-        "junmei"
-      ]
-    },
-    "terms": [
-      {
-        "original": "银骏眉",
-        "pinyin": "yin jun mei",
-        "gloss": "silver steed eyebrow, a bud with one leaf"
-      }
-    ],
-    "rev": 1,
-    "scope": "Picking standard and making",
-    "text": "The picking takes the single bud before any leaf opens, in early spring, from the small leaved bushes of the Tongmu mountains. It takes tens of thousands of buds, each nipped by hand, to make 500 grams of finished tea, which explains much of the price. The buds are withered, rolled gently enough to stay whole, oxidised and dried at modest heat. The related Yin Jun Mei, silver steed eyebrow, takes a bud with one leaf.",
-    "sourceIds": [
-      "wiki-jinjunmei-zh"
     ],
     "reviewState": "approved"
   }

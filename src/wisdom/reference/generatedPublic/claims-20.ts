@@ -3,6 +3,116 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "high-mountain:taiwan-line",
+    "pageId": "high-mountain",
+    "sectionKey": "taiwan-line",
+    "label": "Taiwan's thousand metres",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "high-mountain"
+    },
+    "terms": [
+      {
+        "original": "平地茶",
+        "pinyin": "ping di cha",
+        "gloss": "flatland tea"
+      },
+      {
+        "original": "阿里山",
+        "pinyin": "Alishan",
+        "gloss": "a tea area in Chiayi"
+      },
+      {
+        "original": "杉林溪",
+        "pinyin": "Shanlinxi",
+        "gloss": "a tea area in Nantou"
+      },
+      {
+        "original": "梨山",
+        "pinyin": "Lishan",
+        "gloss": "a tea area in Taichung"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taiwan usage of the term",
+    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
+    "sourceIds": [
+      "wikipedia-zh-gaoshan"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hojicha:definition",
+    "pageId": "hojicha",
+    "sectionKey": "definition",
+    "label": "What hojicha is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "焙じ茶",
+        "pinyin": "hojicha",
+        "gloss": "roasted tea"
+      },
+      {
+        "original": "番茶",
+        "pinyin": "bancha",
+        "gloss": "later-picked, coarser tea"
+      },
+      {
+        "original": "茎茶",
+        "pinyin": "kukicha",
+        "gloss": "stem tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "definition and base leaf",
+    "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33",
+      "wikipedia-hojicha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "hojicha:history",
+    "pageId": "hojicha",
+    "sectionKey": "history",
+    "label": "A Kyoto answer to leftover leaf",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "hojicha"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "origin story, told as an account",
+    "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
+    "sourceIds": [
+      "wikipedia-hojicha-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hojicha:notice",
     "pageId": "hojicha",
     "sectionKey": "notice",
@@ -855,101 +965,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "The rough tea is commonly rested two years or more before it is pressed. Then it is picked clean of stems, steamed soft and tamped hot into the basket, over a lining of bamboo leaves and smartweed leaves. A team presses the bundle with a long pole, twists the bamboo tighter with short ones and treads it round after round, singing to keep the pressure in time. The finished logs stand upright under an open canopy, dried by the sun and dampened again by the night dew, for a month to seven weeks.",
     "sourceIds": [
       "global-tea-hut-2019-04-p4"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hua-juan:notice",
-    "pageId": "hua-juan",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions, not a promise for any lot.",
-    "text": "People often notice bamboo and leaf from the wrapping and a trace of pine from the fire that dried the rough tea, with older rolls turning woody and herbal.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p4",
-      "xia-aroma-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hua-juan:palace-tea",
-    "pageId": "hua-juan",
-    "sectionKey": "palace-tea",
-    "label": "The emperor’s tea with the wrong label",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [
-      {
-        "original": "树形普洱",
-        "pinyin": "shù xíng pǔ’ěr",
-        "gloss": "tree-shaped pu’er"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1983 people sorting the belongings of the Jiaqing emperor in the Forbidden City found a stump of old dark tea, about as tall as a forearm and thick as a small tree. Jiaqing died in 1820. They took it for pu’er, and that is what the label said: tree shaped pu’er, two pieces, ten jin each.\n\nIt had grooves all the way round. Years later researchers saw what they were. They were the marks of bamboo hoops, pulled tight. It was a piece of a log from Anhua, and in 2010 it was named the oldest one left. It is older than either of the dates people give for the first thousand tael roll. In 2021 it went back to Anhua to be shown, about two hundred years after it left.",
-    "sourceIds": [
-      "xinhua-palace-tea-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hua-juan:rolls-history",
-    "pageId": "hua-juan",
-    "sectionKey": "rolls-history",
-    "label": "Stopped and recovered",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [
-      {
-        "original": "白沙溪",
-        "pinyin": "Baishaxi",
-        "gloss": "White Sand Creek, the factory"
-      }
-    ],
-    "rev": 1,
-    "scope": "Two published histories; the founding date is disputed.",
-    "text": "Two dates are told for the first thousand tael roll, both crediting merchants from Shanxi: one account has it built up from the smaller hundred tael tea in 1829, another gives it to three brothers named Liu in the Tongzhi reign, 1862 to 1874. In 1952 the state factory at Baishaxi took on the brothers' descendants. In 1958 it went over to bricks and the rolls stopped. When a team tried to bring them back in 1983 they could work out the treading, but nobody knew how to weave the basket, until two craftsmen in their eighties were found who still remembered.",
-    "sourceIds": [
-      "global-tea-hut-2019-04-p33",
-      "global-tea-hut-2019-04-p51"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hua-juan:storage-why",
-    "pageId": "hua-juan",
-    "sectionKey": "storage-why",
-    "label": "Why a log changes over the years",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "hua-juan"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Two 2026 studies of stored Qian Liang.",
-    "text": "The log is a small closed world. Tight leaf, a leaf lining and a bamboo basket slow the passage of moisture and air, and moulds that like dry places, such as Eurotium and Aspergillus, go on working inside. A 2026 study of Qian Liang followed the smell through storage: green and fresh in young tea, then woody, aged and herbal. The aged side was tied to methoxybenzenes, to oxygenated terpenes and to fragments of carotenoids, the leaf's own orange pigments. A second study took nine logs from one maker, 2 to 25 years old. Polyphenols, free amino acids and most catechins fell with the years, while caffeine and its relatives stayed fairly steady.",
-    "sourceIds": [
-      "xia-aroma-2026",
-      "xia-taste-2026"
     ],
     "reviewState": "approved"
   }

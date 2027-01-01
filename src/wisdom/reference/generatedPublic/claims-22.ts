@@ -3,6 +3,117 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "huangshan-qunti-zhong:place-why",
+    "pageId": "huangshan-qunti-zhong",
+    "sectionKey": "place-why",
+    "label": "The same plant moved north",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "huangshan-qunti-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "One comparison of two sites.",
+    "text": "A 2025 study compared green tea from the Huangshan variety grown at home with tea from the same variety moved to Rizhao in Shandong, far to the north. The home leaf was richer in theanine, GABA and lysine. The northern leaf had more asparagine, glutamate and arginine, and more of the galloylated catechins, the more astringent group. Caffeine and total polyphenols showed no difference between the two. The plant was the same kind in both places, so what moved the balance was the ground, the climate and the way it was grown.",
+    "sourceIds": [
+      "huangshanzhong-translocation-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:houkui",
+    "pageId": "huangshan",
+    "sectionKey": "houkui",
+    "label": "Houkui, from the Taiping side",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "猴坑",
+        "pinyin": "Houkeng",
+        "gloss": "monkey hollow"
+      },
+      {
+        "original": "柿大茶",
+        "pinyin": "shidacha",
+        "gloss": "persimmon large tea, a local landrace"
+      }
+    ],
+    "rev": 1,
+    "scope": "Taiping Houkui places within the Huangshan area",
+    "text": "North of the peaks, the old Taiping county makes a very different green. Taiping Houkui is long, straight and flat, two leaves folded round a bud, and comes from Shidacha, a large leaved local bush. Its core villages are Houkeng, the monkey hollow, with Hougang and Yanjiachun, and tea from the country around sells under the same name for much less. It has been a commercial tea since about 1900.",
+    "sourceIds": [
+      "taiping-houkui-regions-2024",
+      "wikipedia-taiping-houkui-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:land",
+    "pageId": "huangshan",
+    "sectionKey": "land",
+    "label": "Cloud, pine and granite",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Climate and landform of the range",
+    "text": "Peaks above 1,800 metres stand over a sea of clouds that covers much of the park on most days, and pines grow straight out of the rock. The same broken country runs down into the tea valleys, where the light is often soft and the nights are cool. That setting, more than any one village, is what people mean when they say a green tea tastes of Huangshan.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p17",
+      "wikipedia-huangshan-en"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "huangshan:maofeng",
+    "pageId": "huangshan",
+    "sectionKey": "maofeng",
+    "label": "Maofeng, the downy peak",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "huangshan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "毛峰",
+        "pinyin": "maofeng",
+        "gloss": "fur peak"
+      },
+      {
+        "original": "谢正安",
+        "pinyin": "Xie Zhengan",
+        "gloss": "a Huizhou tea merchant"
+      }
+    ],
+    "rev": 1,
+    "scope": "Huangshan Maofeng and its history",
+    "text": "Huangshan Maofeng is picked in early spring as a bud with its first leaf or two, and keeps a thick coat of pale down. The name reads as fur and peak, for the down and the pointed shape. One of its origin accounts is precise: a Huizhou merchant, Xie Zhengan, developed it in 1875 at Fuxi in She County, and it sold in Shanghai. Tea was grown in these hills long before that, so the date is the start of a named tea, not of tea here.",
+    "sourceIds": [
+      "global-tea-hut-2017-07-p3",
+      "wikipedia-huangshan-maofeng-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "huangshan:seed-why",
     "pageId": "huangshan",
     "sectionKey": "seed-why",
@@ -856,97 +967,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "public Tea Wisdom page",
     "text": "People often notice a bright sourness like citrus or green apple, a smell of pickles that fades in the cup, and a light body.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ishizuchi-kurocha:definition",
-    "pageId": "ishizuchi-kurocha",
-    "sectionKey": "definition",
-    "label": "Mould first, then the tub",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "ishizuchi"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "石鎚黒茶",
-        "pinyin": "ishizuchi kurocha",
-        "gloss": "Ishizuchi black tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "This black tea is fermented twice. The leaf is steamed and left in a box for a few days to a week, where mould grows on it. Then it is rubbed and packed tightly in a tub for a couple of weeks more, shut away from the air, where it turns sour, and is dried in the sun. It ends up as dark, crinkled leaves with a sharp smell, and a yellow, sour, fruity cup.\n\nIt is made at the foot of Mount Ishizuchi in Saijo, on Shikoku.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ishizuchi-kurocha:last-maker-story",
-    "pageId": "ishizuchi-kurocha",
-    "sectionKey": "last-maker-story",
-    "label": "The last man in Ishizuchi village",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "ishizuchi"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曽我部正喜",
-        "pinyin": "sogabe masaki",
-        "gloss": "Sogabe Masaki"
-      },
-      {
-        "original": "さつき会",
-        "pinyin": "satsuki-kai",
-        "gloss": "Satsuki-kai"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Ishizuchi village lay high on the mountain, and making this tea was part of summer there. Then people took to green tea, and the young left. By 2004 there were four houses and six people.\n\nBy 1996 only one of them still made the tea, Sogabe Masaki, and he made it for himself.\n\nDown in the town there was a women’s group called Satsuki-kai, formed in 1975 to work on local food and ways of living. They thought the tea shouldn’t end with him, so in 1997 they asked him to teach them, and he did.\n\nIn 2023 Japan put the making of the tea on its national list of living heritage. Another group that learned from him goes up to the empty village to look after the path to his old house.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "ishizuchi-kurocha:sour-why",
-    "pageId": "ishizuchi-kurocha",
-    "sectionKey": "sour-why",
-    "label": "What can live in the tub",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Dark",
-      "name_any": [
-        "ishizuchi"
-      ],
-      "origin_includes": [
-        "japan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Tea protects itself. Its catechins stop many bacteria from growing. In a 2026 laboratory test they stopped a common one that makes people ill, and hardly bothered the two kinds that sour this tea. Those two even seemed to change the catechins.\n\nAs they work they make the tub more and more acid, until they can hardly grow in it either.",
-    "sourceIds": [
-      "japan-dark-tea-bacteria-2026"
-    ],
     "reviewState": "approved"
   }
 ];

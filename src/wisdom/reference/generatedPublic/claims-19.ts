@@ -337,6 +337,125 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "haiwan-tea:brand-names",
+    "pageId": "haiwan-tea",
+    "sectionKey": "brand-names",
+    "label": "Jia Jia, then Lao Tong Zhi",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "加嘉",
+        "pinyin": "jiā jiā",
+        "gloss": "add good; Haiwan’s first brand"
+      },
+      {
+        "original": "好上加好",
+        "pinyin": "hǎo shàng jiā hǎo",
+        "gloss": "better still"
+      }
+    ],
+    "rev": 1,
+    "scope": "Haiwan Tea: its brand names",
+    "text": "Haiwan’s first brand was Jia Jia. At Menghai, Zou had launched the Dayi brand. After Zou left, the hope was simply to do better still, so the new brand was called Jia Jia, from jia, “add,” and jia, “good.” Lao Tong Zhi, “old comrade,” was already the name of a brick Zou had made in 1997. In 2002 teas came out under its mark of three sunflowers, which stand for harvest, hard work and a hopeful outlook, and in 2003 Haiwan registered Lao Tong Zhi as a brand.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "haiwan-tea:maker-history",
+    "pageId": "haiwan-tea",
+    "sectionKey": "maker-history",
+    "label": "A second start after Menghai",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "海湾",
+        "pinyin": "hǎiwān",
+        "gloss": "bay; the village the works stood in"
+      }
+    ],
+    "rev": 1,
+    "scope": "Haiwan Tea: how it began",
+    "text": "Zou Bingliang and Lu Guoling had been in Yunnan’s tea trade since the 1950s and had both led Menghai Tea Factory. They retired from it in 1997. Two years later they started again, in Anning, a small city beside Kunming and a long way north of Menghai’s tea mountains. Zou was one of the two people Menghai had sent to Guangdong to learn wet piling, the method behind ripe pu’er. Haiwan, which means “bay,” was the name of the village where they built the works.",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017",
+      "puer-magazine-lao-tong-zhi-2024",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "haiwan-tea:maker-history-line",
+    "pageId": "haiwan-tea",
+    "sectionKey": "maker-history-line",
+    "label": "Haiwan in one line",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Haiwan Tea: who started it",
+    "text": "Haiwan is the tea company Zou Bingliang and Lu Guoling started near Kunming after their years at Menghai Tea Factory.",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "haiwan-tea:recipe-numbers",
+    "pageId": "haiwan-tea",
+    "sectionKey": "recipe-numbers",
+    "label": "The number that ends in 8",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Haiwan Tea: how its numbers read",
+    "text": "Many pu’er teas carry a four digit number, a habit from the state factories, and Haiwan’s follow the same pattern. Take 9978. The 99 is for 1999, the year the company began. The 7 is the grade of the leaf. The 8 is Haiwan, in the place where 7542 and 7572 have a 2 for Menghai. That is how Zou explained it to Pu’er Magazine.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "hanoi-lotus-tea:definition",
     "pageId": "hanoi-lotus-tea",
     "sectionKey": "definition",
@@ -849,116 +968,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "It is often said that mountain leaf is richer in theanine, the sweet and savoury amino acid. It is not always so. In the Phoenix Mountains study, theanine was lowest in the highest of three gardens, and the authors point to soil as well as height. Soil, cultivar, picking season and making all change along with altitude, so the metres alone cannot tell you how a tea will drink.",
     "sourceIds": [
       "ren-altitude-2025"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "high-mountain:taiwan-line",
-    "pageId": "high-mountain",
-    "sectionKey": "taiwan-line",
-    "label": "Taiwan's thousand metres",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "high-mountain"
-    },
-    "terms": [
-      {
-        "original": "平地茶",
-        "pinyin": "ping di cha",
-        "gloss": "flatland tea"
-      },
-      {
-        "original": "阿里山",
-        "pinyin": "Alishan",
-        "gloss": "a tea area in Chiayi"
-      },
-      {
-        "original": "杉林溪",
-        "pinyin": "Shanlinxi",
-        "gloss": "a tea area in Nantou"
-      },
-      {
-        "original": "梨山",
-        "pinyin": "Lishan",
-        "gloss": "a tea area in Taichung"
-      }
-    ],
-    "rev": 1,
-    "scope": "Taiwan usage of the term",
-    "text": "In Taiwan, high mountain tea means tea from gardens at 1,000 metres and higher. It is not the tea of one place but a class set against flatland tea, and most of it is oolong. Alishan, Shanlinxi and Lishan are the areas usually named first. The line is one of height only, so it says nothing about how the garden was tended, the season or the roast.",
-    "sourceIds": [
-      "wikipedia-zh-gaoshan"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:definition",
-    "pageId": "hojicha",
-    "sectionKey": "definition",
-    "label": "What hojicha is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "焙じ茶",
-        "pinyin": "hojicha",
-        "gloss": "roasted tea"
-      },
-      {
-        "original": "番茶",
-        "pinyin": "bancha",
-        "gloss": "later-picked, coarser tea"
-      },
-      {
-        "original": "茎茶",
-        "pinyin": "kukicha",
-        "gloss": "stem tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "definition and base leaf",
-    "text": "Hojicha is finished Japanese green tea roasted brown over strong heat. The base is most often bancha, the coarser leaf of later pickings, but sencha and the stems sold as kukicha are roasted too, so the raw material varies a great deal from one hojicha to another. The roast moves it far from its starting point: the green, grassy side gives way to toast, nut and caramel, and the liquor turns reddish brown.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "wikipedia-hojicha-en"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "hojicha:history",
-    "pageId": "hojicha",
-    "sectionKey": "history",
-    "label": "A Kyoto answer to leftover leaf",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "hojicha"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "origin story, told as an account",
-    "text": "The usual account places the beginning in Kyoto around 1920, when a merchant roasted bancha that would not sell and found he had something new. That makes it a young tea by Japanese standards, two centuries younger than sencha.",
-    "sourceIds": [
-      "wikipedia-hojicha-en"
     ],
     "reviewState": "approved"
   }

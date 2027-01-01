@@ -5,6 +5,229 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "sichuan-dark:kangzhuan-jinjian",
+    "pageId": "sichuan-dark",
+    "sectionKey": "kangzhuan-jinjian",
+    "label": "Kangzhuan and Jinjian",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "康砖",
+        "pinyin": "kāng zhuān",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "金尖",
+        "pinyin": "jīn jiān",
+        "gloss": "Jinjian"
+      },
+      {
+        "original": "康尖",
+        "pinyin": "kāng jiān",
+        "gloss": "Kangjian"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hóng tái",
+        "gloss": "red moss"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "Kangzhuan and Jinjian are the two bricks sold today, and some Chinese pages list a third, Kangjian. Both use mature leaf and red moss, and the usual way to tell them apart is the blend. Kangzhuan carries more leaf, and Jinjian carries more red moss and stem. The two names are for the blend, so they say nothing by themselves about where a brick was made or how old it is.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "Kangzhuan and Jinjian are the two bricks sold today, and some Chinese pages list a third, Kangjian. Both use mature leaf and red moss, and the usual way to tell them apart is the blend. Kangzhuan carries more leaf, and Jinjian carries more red moss and stem. The two names are for the blend, so they say nothing by themselves about where a brick was made or how old it is.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:making",
+    "pageId": "sichuan-dark",
+    "sectionKey": "making",
+    "label": "How Sichuan border tea is made",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "渥堆",
+        "pinyin": "wò duī",
+        "gloss": "wet piling"
+      },
+      {
+        "original": "拼配",
+        "pinyin": "pīn pèi",
+        "gloss": "blending"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "The making has two stages. First comes rough tea. The mature leaf is heated to stop its own enzymes, then steamed, rolled and piled in repeated rounds, so that warmth, moisture and microbes darken and mellow it. Accounts count the steps differently, from about 18 to more than 30. Then comes the brick. The rough tea is sorted and blended for the style, steamed, pressed and dried, and rested in a pile so that it keeps changing around the pressing. Accounts differ on whether the rest comes before or after the press. The steam softens the coarse leaf so that it holds together as a brick, and the blend is how the maker sets how much leaf and how much red moss go in.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "The making has two stages. First comes rough tea. The mature leaf is heated to stop its own enzymes, then steamed, rolled and piled in repeated rounds, so that warmth, moisture and microbes darken and mellow it. Accounts count the steps differently, from about 18 to more than 30. Then comes the brick. The rough tea is sorted and blended for the style, steamed, pressed and dried, and rested in a pile so that it keeps changing around the pressing. Accounts differ on whether the rest comes before or after the press. The steam softens the coarse leaf so that it holds together as a brick, and the blend is how the maker sets how much leaf and how much red moss go in.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:notice-aged",
+    "pageId": "sichuan-dark",
+    "sectionKey": "notice-aged",
+    "label": "What people often notice in Sichuan border tea kept for years",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "A redder, browner liquor, a rounder body and a medicinal edge, often with wood and a dark sweetness.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:packing",
+    "pageId": "sichuan-dark",
+    "sectionKey": "packing",
+    "label": "Strip packs and yak hide",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "条包",
+        "pinyin": "tiáo bāo",
+        "gloss": "strip pack"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "The bricks did not travel loose. They were bound into long packs of woven bamboo strips, called strip packs, and several were tied together for the road. At Kangding, tea going far into Tibet was sewn into yak hide. The hide was soaked, sewn around the load and hardened as it dried, which kept the tea dry and tight on a long journey.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "The bricks did not travel loose. They were bound into long packs of woven bamboo strips, called strip packs, and several were tied together for the road. At Kangding, tea going far into Tibet was sewn into yak hide. The hide was soaked, sewn around the load and hardened as it dried, which kept the tea dry and tight on a long journey.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:porter-story",
+    "pageId": "sichuan-dark",
+    "sectionKey": "porter-story",
+    "label": "Tea on a man’s back",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "背夫",
+        "pinyin": "bēifū",
+        "gloss": "tea porter"
+      },
+      {
+        "original": "拐子窝",
+        "pinyin": "guǎizi wō",
+        "gloss": "the holes left by the sticks"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Much of Tibet’s tea was made in Sichuan, and it left on people’s backs. The path to Kangding was too narrow and too steep for a loaded horse.\n\nLi Panxiang was born in 1932 in Ganxipo, a village on that path. His father had carried tea, and so had his grandfather. At sixteen or so he started too.\n\nOne pack of tea weighed about nine kilos. A strong man took fourteen or fifteen of them, well over a hundred kilos. Li was still a boy, and he managed seven or eight. From the tea shop to Kangding was 180 kilometres, and with a full load it could take twenty days.\n\nOnce the load was up you didn’t take it off until night. So everyone carried a short stick shaped like a T, with an iron tip. When you had to rest you stood it under the load and leaned back. A few women carried as well. They couldn’t put it down either, so each brought a curved piece of bamboo husk, to pee standing up.\n\nWhen there was a snowstorm in the mountains their braids froze to the pillow at night. Some men fell, and some were washed away in the rivers.\n\nIn Kangding they handed over the tea and turned straight round. They never got to drink butter tea there. They couldn’t afford it.\n\nThen the road was built, and it was over. The iron tips had worn small round holes in the stones of the path. You can still see them in Ganxipo.",
+    "sourceIds": [
+      "thepaper-ganxipo-porter-2024",
+      "xinhua-tianquan-porters-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Much of Tibet’s tea was made in Sichuan, and it left on people’s backs. The path to Kangding was too narrow and too steep for a loaded horse.\n\nLi Panxiang was born in 1932 in Ganxipo, a village on that path. His father had carried tea, and so had his grandfather. At sixteen or so he started too.\n\nOne pack of tea weighed about nine kilos. A strong man took fourteen or fifteen of them, well over a hundred kilos. Li was still a boy, and he managed seven or eight. From the tea shop to Kangding was 180 kilometres, and with a full load it could take twenty days.\n\nOnce the load was up you didn’t take it off until night. So everyone carried a short stick shaped like a T, with an iron tip. When you had to rest you stood it under the load and leaned back. A few women carried as well. They couldn’t put it down either, so each brought a curved piece of bamboo husk, to pee standing up.\n\nWhen there was a snowstorm in the mountains their braids froze to the pillow at night. Some men fell, and some were washed away in the rivers.\n\nIn Kangding they handed over the tea and turned straight round. They never got to drink butter tea there. They couldn’t afford it.\n\nThen the road was built, and it was over. The iron tips had worn small round holes in the stones of the path. You can still see them in Ganxipo.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-F73CEBE42EA17B17720F0032",
+          "EVIDENCE-16A09F6D391AA7539315834C",
+          "EVIDENCE-AD2807E252249B2BF3401BA9",
+          "EVIDENCE-4CB592170670D266EA0A0803",
+          "EVIDENCE-88C76084647DFDD0B949D40F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "sichuan-dark:tea-horse-road",
     "pageId": "sichuan-dark",
     "sectionKey": "tea-horse-road",
@@ -727,240 +950,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-C03E6AA82953E9A12D0A09FB",
           "EVIDENCE-421658FE3FACB4D0F370C1B6"
         ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "songluo:definition",
-    "pageId": "songluo",
-    "sectionKey": "definition",
-    "label": "Too much of everything",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "xiuning",
-        "songluo",
-        "huizhou",
-        "anhui",
-        "huangshan"
-      ],
-      "name_any": [
-        "songluo",
-        "song luo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "松蘿",
-        "pinyin": "sōngluó",
-        "gloss": "Songluo"
-      },
-      {
-        "original": "有性而無韻",
-        "pinyin": "yǒu xìng ér wú yùn",
-        "gloss": "it has force and no grace"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Songluo is a green tea from Xiuning in the south of Anhui. It smells strong and it tastes strong. People in the Ming dynasty agreed about that. They didn’t agree on whether it was a good thing.\n\nOne of them wrote that it does smell strong for a moment, just when the water goes in, but that isn’t what’s good about tea. It has force and no grace. It isn’t fit to be a slave to Tianchi, a tea from Suzhou that he thought much finer.\n\nPlenty of people drank it anyway. It was easy to brew and it smelled strong.",
-    "sourceIds": [
-      "sohu-songluo-history-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Songluo is a green tea from Xiuning in the south of Anhui. It smells strong and it tastes strong. People in the Ming dynasty agreed about that. They didn’t agree on whether it was a good thing.\n\nOne of them wrote that it does smell strong for a moment, just when the water goes in, but that isn’t what’s good about tea. It has force and no grace. It isn’t fit to be a slave to Tianchi, a tea from Suzhou that he thought much finer.\n\nPlenty of people drank it anyway. It was easy to brew and it smelled strong.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-23ED57740E8453EC7B7D479B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "songluo:fan-story",
-    "pageId": "songluo",
-    "sectionKey": "fan-story",
-    "label": "One to stir and one to fan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "xiuning",
-        "songluo",
-        "huizhou",
-        "anhui",
-        "huangshan"
-      ],
-      "name_any": [
-        "songluo",
-        "song luo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "松蘿法",
-        "pinyin": "sōngluó fǎ",
-        "gloss": "the Songluo way"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "You need two people. One stirs the leaf in the hot pan with a bare hand, fast, over a fire of pine twigs. The other stands beside the pan with a fan and drives the steam away.\n\nWen Long, who lived then, tried it both ways to see if it mattered. With the fan the tea came out green. Without the fan it came out yellow.\n\nIt’s close to how most green tea in China is made today: hot pan, cool it, roll it, dry it. People often call Songluo the first. It probably wasn’t. Longjing and the tea of Tiger Hill were already made in a pan.",
-    "sourceIds": [
-      "sohu-songluo-history-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "You need two people. One stirs the leaf in the hot pan with a bare hand, fast, over a fire of pine twigs. The other stands beside the pan with a fan and drives the steam away.\n\nWen Long, who lived then, tried it both ways to see if it mattered. With the fan the tea came out green. Without the fan it came out yellow.\n\nIt’s close to how most green tea in China is made today: hot pan, cool it, roll it, dry it. People often call Songluo the first. It probably wasn’t. Longjing and the tea of Tiger Hill were already made in a pan.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-8A07AD250422777432324356"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "songluo:monk-story",
-    "pageId": "songluo",
-    "sectionKey": "monk-story",
-    "label": "The mountain with no tea on it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "xiuning",
-        "songluo",
-        "huizhou",
-        "anhui",
-        "huangshan"
-      ],
-      "name_any": [
-        "songluo",
-        "song luo"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大方",
-        "pinyin": "dàfāng",
-        "gloss": "Dafang"
-      },
-      {
-        "original": "虎丘",
-        "pinyin": "hǔqiū",
-        "gloss": "Tiger Hill in Suzhou"
-      },
-      {
-        "original": "琅源",
-        "pinyin": "lángyuán",
-        "gloss": "Langyuan, the hill at its foot where tea did grow"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "There was a monk called Dafang who had lived a long time at Tiger Hill in Suzhou, and learned there how the famous tea of that hill was made. In about 1570 he moved to Songluo, a mountain in Xiuning covered in pine trees, and built himself a hut.\n\nNo tea grew on it. So he gathered leaf from the hills round about and made it in his hut. People came from near and far and fought over it, and the price shot up. They called it Songluo, after the mountain, though none of it came from there.\n\nThen the monk stopped being a monk and went back to ordinary life. The customers kept coming. They wanted Songluo tea from Songluo mountain, and there wasn’t any. The local officials had nothing to give them, so more often than not they were sold something else.\n\nTea was planted up there in the end. A hundred years later a writer from Xiuning said that one patch on the top was truly sweet and fragrant, and that all the rest was other people’s tea using the name. West of the ruins of the temple there are still eight old bushes.",
-    "sourceIds": [
-      "sohu-songluo-history-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "There was a monk called Dafang who had lived a long time at Tiger Hill in Suzhou, and learned there how the famous tea of that hill was made. In about 1570 he moved to Songluo, a mountain in Xiuning covered in pine trees, and built himself a hut.\n\nNo tea grew on it. So he gathered leaf from the hills round about and made it in his hut. People came from near and far and fought over it, and the price shot up. They called it Songluo, after the mountain, though none of it came from there.\n\nThen the monk stopped being a monk and went back to ordinary life. The customers kept coming. They wanted Songluo tea from Songluo mountain, and there wasn’t any. The local officials had nothing to give them, so more often than not they were sold something else.\n\nTea was planted up there in the end. A hundred years later a writer from Xiuning said that one patch on the top was truly sweet and fragrant, and that all the rest was other people’s tea using the name. West of the ruins of the temple there are still eight old bushes.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-CF149F0850803D420070A320",
-          "EVIDENCE-4D8E55B7E9A6B34CF957B1B7"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sticky-rice:beside-the-house-story",
-    "pageId": "sticky-rice",
-    "sectionKey": "beside-the-house-story",
-    "label": "Growing beside the house",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The Dai use of the herb.",
-    "text": "The smell of fresh cooked rice in this tea comes from a small plant that likes deep shade and puts out only a few leaves.\n\nIn Xishuangbanna the Dai used to pick it in the forest. They dried the leaves, stored them at home and dropped a few into the tea bowl. They liked it so much that they planted it around their bamboo houses, so that they only had to step outside.\n\nIt doesn't need rolling or firing. The leaves are dried in the shade and mixed in, one part to ten parts of tea, and everything is shut up together until the tea smells of rice.",
-    "sourceIds": [
-      "sohu-sticky-rice-herb-2017"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The Dai use of the herb.",
-        "text": "The smell of fresh cooked rice in this tea comes from a small plant that likes deep shade and puts out only a few leaves.\n\nIn Xishuangbanna the Dai used to pick it in the forest. They dried the leaves, stored them at home and dropped a few into the tea bowl. They liked it so much that they planted it around their bamboo houses, so that they only had to step outside.\n\nIt doesn't need rolling or firing. The leaves are dried in the shade and mixed in, one part to ten parts of tea, and everything is shut up together until the tea smells of rice.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
-        "evidenceIds": [
-          "EVIDENCE-BAC79EA106261CBD93BFF1DA",
-          "EVIDENCE-828D8D4D4E0DC76B4C7B0140"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sticky-rice:common-impressions",
-    "pageId": "sticky-rice",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "sticky-rice"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Sticky rice",
-    "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Sticky rice",
-        "text": "In sticky rice ripe pu’er, almost everyone names the smell of cooked sticky rice first, and many find the cup soft and sweet, sometimes creamy, with a note people liken to coconut milk, pandan or vanilla. Opinion is split on how long the rice lasts: some find the scent holds through many pours, others that the scent fades early or covers the tea.",
-        "approvedAt": "2026-12-03",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-03: Each claim matches the research note's drinking list: the cooked sticky rice smell (8 of 8), soft and sweet (5 of 8), creamy with coconut milk, pandan or vanilla (4 of 8), and the split on staying power (4 for, 3 against, 3 that it covers the tea). The wording says how many people notice each one without overclaiming. It talks only about ripe pu'er, so it gives no ripe taste to the green or raw teas the research says also carry the herb. It has no em dashes or superlatives and follows the house voice.",
-        "evidenceIds": []
       }
     ],
     "pageVisibility": "public"

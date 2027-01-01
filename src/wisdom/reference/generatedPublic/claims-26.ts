@@ -3,6 +3,66 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "junshan-yinzhen:notice",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Appearance in the glass",
+    "text": "In Junshan Yinzhen people often notice the buds first, standing upright in the glass and drifting up and down, then a yellow liquor. The buds are tender enough to eat afterwards.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "junshan-yinzhen:picking",
+    "pageId": "junshan-yinzhen",
+    "sectionKey": "picking",
+    "label": "Nine reasons to leave a bud",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Yellow",
+      "name_any": [
+        "junshan",
+        "yinzhen"
+      ],
+      "origin_includes": [
+        "hunan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "九不采",
+        "pinyin": "jiu bu cai",
+        "gloss": "the nine things not picked"
+      }
+    ],
+    "rev": 1,
+    "scope": "Picking standard",
+    "text": "The buds are taken around Qingming in early April, and the picking rule is known as the nine refusals. Two are about the weather: no picking in rain, and none in wind or frost. The other seven are about the bud, which is left if it is open, purple, hollow, bent, bitten by insects, thin, or the wrong size. Half a kilogram of finished tea takes about 40000 sound buds.",
+    "sourceIds": [
+      "wiki-junshan-zh"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "junshan-yinzhen:tribute-history",
     "pageId": "junshan-yinzhen",
     "sectionKey": "tribute-history",
@@ -879,83 +939,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The 1954 recommended list and what followed",
     "text": "In 1954 Kyoto Prefecture drew up a list of the tea plants it recommended to its growers, most of them bred at home. Komakage was on it, beside Goko, Asahi, Samidori and Ujihikari. The others have worn better: the tencha gardens of Kyoto are now planted mainly with Asahi, Samidori and Ujihikari, and Komakage is seldom met by name.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "komakage:name-history",
-    "pageId": "komakage",
-    "sectionKey": "name-history",
-    "label": "Tea seeds in a horse’s hoofprints",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "komakage"
-    },
-    "terms": [
-      {
-        "original": "明恵",
-        "pinyin": "Myoe",
-        "gloss": "the monk"
-      },
-      {
-        "original": "駒の蹄影",
-        "pinyin": "Koma no Ashikage",
-        "gloss": "the marks of the horse’s feet"
-      },
-      {
-        "original": "栂尾",
-        "pinyin": "Toganoo",
-        "gloss": "hills northwest of Kyoto"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "An Uji farmer, Hirano Jinnojo, chose the first bush. The name is said to come from the garden he found it in, close to a stone in Uji that marks an old story about a horse.\n\nThe story goes that in the 1200s the monk Myoe came down from his temple in the hills at Toganoo, and found people in Uji who did not know how far apart to plant tea. He rode his horse across the field and told them to put the seeds in the hoofprints. The garden was called Koma no Ashikage, the marks of the horse’s feet.\n\nThere is a plainer reading of the plant’s name too: small shoots, and shade.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "korean-coin-tea:definition",
-    "pageId": "korean-coin-tea",
-    "sectionKey": "definition",
-    "label": "Tea you can string like coins",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "korea",
-        "south korea"
-      ],
-      "name_any": [
-        "doncha",
-        "cheongtaejeon",
-        "tteokcha",
-        "coin tea",
-        "ddokcha"
-      ]
-    },
-    "terms": [
-      {
-        "original": "靑苔錢",
-        "pinyin": "cheongtaejeon",
-        "gloss": "green moss coin"
-      },
-      {
-        "original": "錢茶",
-        "pinyin": "jeoncha",
-        "gloss": "money tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "The leaf is steamed, pounded soft and shaped into little cakes, some of them no bigger than a coin. Each has a hole through the middle, so that they can be threaded on a cord to dry. They look like the old Korean coins, which had a hole as well.\n\nOne name for it is doncha, money tea. Another is cheongtaejeon, green moss coin. It goes on changing as it ages.\n\nSmall pressed cakes went out of fashion in China in the 1300s. Korea went on making them until the 1800s.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p27",
-      "wikipedia-korean-tea"
-    ],
     "reviewState": "approved"
   }
 ];

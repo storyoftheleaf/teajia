@@ -596,6 +596,52 @@ export const PART: readonly DraftReferencePage[] = [
     ]
   },
   {
+    "id": "haiwan-tea",
+    "slug": "haiwan-tea",
+    "kind": "producer",
+    "label": "Haiwan Tea",
+    "visibility": "public",
+    "nativeName": "海湾茶业",
+    "leaf": "shou",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017",
+      "puer-magazine-lao-tong-zhi-2024",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "sections": [
+      {
+        "key": "maker-history-line",
+        "label": "Haiwan in one line",
+        "sourceIds": [
+          "hello-tea-cup-haiwan-2017"
+        ]
+      },
+      {
+        "key": "maker-history",
+        "label": "A second start after Menghai",
+        "sourceIds": [
+          "hello-tea-cup-haiwan-2017",
+          "puer-magazine-lao-tong-zhi-2024",
+          "wikipedia-zh-kunming-factory-2026"
+        ]
+      },
+      {
+        "key": "brand-names",
+        "label": "Jia Jia, then Lao Tong Zhi",
+        "sourceIds": [
+          "puer-magazine-lao-tong-zhi-2024"
+        ]
+      },
+      {
+        "key": "recipe-numbers",
+        "label": "The number that ends in 8",
+        "sourceIds": [
+          "puer-magazine-lao-tong-zhi-2024"
+        ]
+      }
+    ]
+  },
+  {
     "id": "hanoi-lotus-tea",
     "slug": "hanoi-lotus-tea",
     "kind": "tea_type",
@@ -933,46 +979,6 @@ export const PART: readonly DraftReferencePage[] = [
           "cicada-black-2026",
           "li-beauty-2023"
         ]
-      }
-    ]
-  },
-  {
-    "id": "hong-shui",
-    "slug": "hong-shui",
-    "kind": "tea_type",
-    "label": "Hong Shui",
-    "visibility": "public",
-    "nativeName": "紅水烏龍",
-    "parentId": "oolong",
-    "madeIn": [
-      "lugu"
-    ],
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "global-tea-hut-2016-01-p11",
-      "wikipedia-zh-hongshui"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Red water",
-        "sourceIds": [
-          "global-tea-hut-2016-01-p11",
-          "wikipedia-zh-hongshui"
-        ]
-      },
-      {
-        "key": "poet-story",
-        "label": "A poet and the wrong word",
-        "sourceIds": [
-          "global-tea-hut-2016-01-p11",
-          "wikipedia-zh-hongshui"
-        ]
-      },
-      {
-        "key": "not-red-oolong",
-        "label": "Not red oolong",
-        "sourceIds": []
       }
     ]
   }

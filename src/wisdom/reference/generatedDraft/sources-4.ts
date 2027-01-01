@@ -5,6 +5,24 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "jingdong-market-plants-2025",
+    "publisher": "Journal of Ethnobiology and Ethnomedicine",
+    "publisherRoleLabel": "Original research",
+    "title": "Wisdom in periodic markets and traditionally used edible and medicinal plants in Jingdong intermontane region, Southwest China",
+    "author": "Ziyuan Li, Qing Zhang and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12673743/"
+  },
+  {
+    "sourceId": "jinggu-white-aroma-2024",
+    "publisher": "Food Chemistry: X",
+    "publisherRoleLabel": "Original research",
+    "title": "Sensory-directed flavor analysis of Jinggu white tea",
+    "author": "Huang et al.",
+    "publishedDate": "2024",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11626070/"
+  },
+  {
     "sourceId": "jingmai-ancient-teagardens-jee-2023",
     "publisher": "Journal of Ethnobiology and Ethnomedicine",
     "publisherRoleLabel": "Peer-reviewed study",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2024-09-15",
     "url": "https://m.163.com/dy/article/JC4QIS2G0528W24I.html"
-  },
-  {
-    "sourceId": "netease-old-rock-tea-2025",
-    "publisher": "Shenzhou Chayun, on NetEase",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "What is aged rock tea, and what is good about it?",
-    "author": "",
-    "publishedDate": "2025-10-10",
-    "url": "https://www.163.com/dy/article/KBGE9G7C0518HKK2.html"
-  },
-  {
-    "sourceId": "netease-peel-boom-2025",
-    "publisher": "Xinhui peel research notes, on NetEase",
-    "publisherRoleLabel": "Trade research notes",
-    "title": "Those who put their money into peel, have they made any?",
-    "author": "",
-    "publishedDate": "2025-01-12",
-    "url": "https://m.163.com/dy/article/JLN8TKF30528W24I.html"
   }
 ];

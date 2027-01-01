@@ -5,6 +5,186 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "meiryoku",
+    "slug": "meiryoku",
+    "kind": "cultivar",
+    "label": "Meiryoku",
+    "visibility": "public",
+    "nativeName": "めいりょく",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "japan-ssr-parentage-2021"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Meiryoku is",
+        "sourceIds": []
+      },
+      {
+        "key": "plant",
+        "label": "What growers see in it",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage-why",
+        "label": "A father who may not be the one on record",
+        "sourceIds": [
+          "japan-ssr-parentage-2021"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "meitan-cuiya",
+    "slug": "meitan-cuiya",
+    "kind": "tea_type",
+    "label": "Meitan Cuiya",
+    "visibility": "public",
+    "nativeName": "湄潭翠芽",
+    "parentId": "green",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "paper-guizhou-teas-2019",
+      "sohu-meitan-chen-yingsong-2022"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Like a sunflower seed",
+        "sourceIds": [
+          "paper-guizhou-teas-2019",
+          "sohu-meitan-chen-yingsong-2022"
+        ]
+      },
+      {
+        "key": "university-story",
+        "label": "The university that moved in",
+        "sourceIds": [
+          "sohu-meitan-chen-yingsong-2022"
+        ]
+      },
+      {
+        "key": "wooden-story",
+        "label": "The factory made of wood",
+        "sourceIds": [
+          "sohu-meitan-chen-yingsong-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mengding-ganlu-green",
+    "slug": "mengding-ganlu-green",
+    "kind": "tea_type",
+    "label": "Mengding Ganlu",
+    "visibility": "public",
+    "nativeName": "蒙顶甘露",
+    "parentId": "green",
+    "madeIn": [
+      "mengding-mountain-ya-an"
+    ],
+    "leaf": "green",
+    "sourceIds": [
+      "mengding-green-aroma-2025",
+      "mengshan-ganlu-aroma-2014",
+      "wikipedia-mengding-ganlu-en"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The sweet dew of Meng Mountain",
+        "sourceIds": [
+          "wikipedia-mengding-ganlu-en"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Three pannings, three rollings",
+        "sourceIds": []
+      },
+      {
+        "key": "history",
+        "label": "An old name on a remade tea",
+        "sourceIds": []
+      },
+      {
+        "key": "aroma-why",
+        "label": "What a sweet dew smells of",
+        "sourceIds": [
+          "mengding-green-aroma-2025",
+          "mengshan-ganlu-aroma-2014"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
+    "id": "mengding-huangya",
+    "slug": "mengding-huangya",
+    "kind": "tea_type",
+    "label": "Mengding Huangya",
+    "visibility": "public",
+    "nativeName": "蒙顶黄芽",
+    "parentId": "yellow",
+    "madeIn": [
+      "mengding-mountain-ya-an"
+    ],
+    "leaf": "yellow",
+    "sourceIds": [
+      "mengding-bud-yellow-aroma-2026",
+      "mengding-bud-yellow-taste-2026",
+      "wiki-mengding-huangya-zh"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The yellow bud of Mengding",
+        "sourceIds": [
+          "mengding-bud-yellow-taste-2026",
+          "wiki-mengding-huangya-zh"
+        ]
+      },
+      {
+        "key": "making",
+        "label": "Three yellowings, three fryings",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026",
+          "mengding-bud-yellow-taste-2026"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From tribute to the Republic",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026",
+          "mengding-bud-yellow-taste-2026",
+          "wiki-mengding-huangya-zh"
+        ]
+      },
+      {
+        "key": "sweetness-why",
+        "label": "Which round does the work",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026",
+          "mengding-bud-yellow-taste-2026"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "mengding-bud-yellow-aroma-2026"
+        ]
+      }
+    ]
+  },
+  {
     "id": "mengding-mountain-ya-an",
     "slug": "mengding-mountain-ya-an",
     "kind": "tea_area",
@@ -775,187 +955,6 @@ export const PART: readonly DraftReferencePage[] = [
         "sourceIds": [
           "global-tea-hut-2022-06-p23"
         ]
-      }
-    ]
-  },
-  {
-    "id": "moc-chau-son-la",
-    "slug": "moc-chau-son-la",
-    "kind": "tea_area",
-    "label": "Moc Chau",
-    "visibility": "public",
-    "nativeName": "木州",
-    "parentId": "northern-vietnam-highlands",
-    "leaf": "green",
-    "sourceIds": [
-      "wikipedia-moc-chau",
-      "wikipedia-son-la"
-    ],
-    "sections": [
-      {
-        "key": "where-it-is",
-        "label": "Where Moc Chau is",
-        "sourceIds": [
-          "wikipedia-moc-chau",
-          "wikipedia-son-la"
-        ]
-      },
-      {
-        "key": "plateau",
-        "label": "A cool plateau between two rivers",
-        "sourceIds": [
-          "wikipedia-moc-chau"
-        ]
-      },
-      {
-        "key": "tea-and-people",
-        "label": "Green hills and their people",
-        "sourceIds": [
-          "wikipedia-moc-chau"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "mogan-huangya",
-    "slug": "mogan-huangya",
-    "kind": "tea_type",
-    "label": "Mogan Huangya",
-    "visibility": "public",
-    "nativeName": "莫干黃芽",
-    "parentId": "yellow",
-    "madeIn": [
-      "zhejiang"
-    ],
-    "leaf": "yellow",
-    "sourceIds": [
-      "huzhou-mogan-shen-2022",
-      "netease-mogan-2024",
-      "tea-museum-mogan-2020",
-      "wikipedia-en-gan-jiang",
-      "wikipedia-zh-gan-jiang"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Two teas with one name",
-        "sourceIds": [
-          "tea-museum-mogan-2020"
-        ]
-      },
-      {
-        "key": "swords-story",
-        "label": "The mountain of two swords",
-        "sourceIds": [
-          "wikipedia-en-gan-jiang",
-          "wikipedia-zh-gan-jiang"
-        ]
-      },
-      {
-        "key": "seller-story",
-        "label": "Who was the seller?",
-        "sourceIds": [
-          "netease-mogan-2024",
-          "tea-museum-mogan-2020"
-        ]
-      },
-      {
-        "key": "cloth-story",
-        "label": "Five hours over the fire",
-        "sourceIds": [
-          "huzhou-mogan-shen-2022"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "moonlight-white",
-    "slug": "moonlight-white",
-    "kind": "tea_type",
-    "label": "Moonlight White",
-    "visibility": "public",
-    "nativeName": "月光白",
-    "parentId": "white",
-    "madeIn": [
-      "jinggu"
-    ],
-    "leaf": "white",
-    "sourceIds": [
-      "global-tea-hut-2016-04-p03",
-      "sina-moonlight-white-2019",
-      "sohu-moonlight-white-2016"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "Black on one side, white on the other",
-        "sourceIds": [
-          "sina-moonlight-white-2019",
-          "sohu-moonlight-white-2016"
-        ]
-      },
-      {
-        "key": "name-story",
-        "label": "The basket somebody forgot",
-        "sourceIds": [
-          "sohu-moonlight-white-2016"
-        ]
-      },
-      {
-        "key": "pu-er-years",
-        "label": "The years it was sold as pu’er",
-        "sourceIds": [
-          "sina-moonlight-white-2019"
-        ]
-      },
-      {
-        "key": "darker-cup",
-        "label": "Why some of it pours almost red",
-        "sourceIds": [
-          "global-tea-hut-2016-04-p03"
-        ]
-      },
-      {
-        "key": "common-impressions",
-        "label": "What people often notice",
-        "sourceIds": []
-      }
-    ]
-  },
-  {
-    "id": "mother-tree",
-    "slug": "mother-tree",
-    "kind": "leaf_grade",
-    "label": "Mother tree",
-    "visibility": "public",
-    "nativeName": "母树",
-    "classOf": "any",
-    "leaf": "oolong-dark",
-    "sourceIds": [
-      "chinanews-last-mother-tree-2007"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What mother tree means",
-        "sourceIds": []
-      },
-      {
-        "key": "museum-story",
-        "label": "The last twenty grams",
-        "sourceIds": [
-          "chinanews-last-mother-tree-2007"
-        ]
-      },
-      {
-        "key": "where",
-        "label": "Where the word is used",
-        "sourceIds": []
-      },
-      {
-        "key": "why-valued",
-        "label": "Why it is prized",
-        "sourceIds": []
       }
     ]
   }

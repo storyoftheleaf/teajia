@@ -509,6 +509,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10888334/"
   },
   {
+    "sourceId": "haiwan-name-story-2024",
+    "publisher": "Haiwan Tea",
+    "publisherRoleLabel": "Tea producer",
+    "title": "How much do you know about the story of the Lao Tong Zhi brand?",
+    "author": "",
+    "publishedDate": "2024-10-15",
+    "url": "https://m.ipucha.com/show-163-8467.html"
+  },
+  {
     "sourceId": "hangzhou-gongmei-2025",
     "publisher": "Foods",
     "publisherRoleLabel": "Original research",
@@ -534,6 +543,15 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "He Chang et al.",
     "publishedDate": "2022",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9498329/"
+  },
+  {
+    "sourceId": "hello-tea-cup-haiwan-2017",
+    "publisher": "Hello Tea Cup",
+    "publisherRoleLabel": "Tea writer",
+    "title": "History of Haiwan Tea Industry",
+    "author": "Sonia",
+    "publishedDate": "2017-10-04",
+    "url": "https://helloteacup.com/2017/10/04/history-of-haiwan-tea-industry/"
   },
   {
     "sourceId": "hengzhou-zhwiki",
@@ -885,23 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "",
     "url": "https://www.jiemian.com/article/1803139.html"
-  },
-  {
-    "sourceId": "jingdong-market-plants-2025",
-    "publisher": "Journal of Ethnobiology and Ethnomedicine",
-    "publisherRoleLabel": "Original research",
-    "title": "Wisdom in periodic markets and traditionally used edible and medicinal plants in Jingdong intermontane region, Southwest China",
-    "author": "Ziyuan Li, Qing Zhang and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12673743/"
-  },
-  {
-    "sourceId": "jinggu-white-aroma-2024",
-    "publisher": "Food Chemistry: X",
-    "publisherRoleLabel": "Original research",
-    "title": "Sensory-directed flavor analysis of Jinggu white tea",
-    "author": "Huang et al.",
-    "publishedDate": "2024",
-    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11626070/"
   }
 ];

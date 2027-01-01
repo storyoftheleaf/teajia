@@ -5,6 +5,46 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "hong-shui",
+    "slug": "hong-shui",
+    "kind": "tea_type",
+    "label": "Hong Shui",
+    "visibility": "public",
+    "nativeName": "紅水烏龍",
+    "parentId": "oolong",
+    "madeIn": [
+      "lugu"
+    ],
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2016-01-p11",
+      "wikipedia-zh-hongshui"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Red water",
+        "sourceIds": [
+          "global-tea-hut-2016-01-p11",
+          "wikipedia-zh-hongshui"
+        ]
+      },
+      {
+        "key": "poet-story",
+        "label": "A poet and the wrong word",
+        "sourceIds": [
+          "global-tea-hut-2016-01-p11",
+          "wikipedia-zh-hongshui"
+        ]
+      },
+      {
+        "key": "not-red-oolong",
+        "label": "Not red oolong",
+        "sourceIds": []
+      }
+    ]
+  },
+  {
     "id": "hong-yu",
     "slug": "hong-yu",
     "kind": "cultivar",
@@ -919,46 +959,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Fifty days of eating",
         "sourceIds": [
           "insect-tea-hawk-tea-2026"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "inzatsu-131",
-    "slug": "inzatsu-131",
-    "kind": "cultivar",
-    "label": "Inzatsu 131",
-    "visibility": "public",
-    "nativeName": "印雑131",
-    "growsIn": "shizuoka",
-    "leaf": "green-needle",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024",
-      "tea-ssr-map-2014"
-    ],
-    "sections": [
-      {
-        "key": "definition",
-        "label": "What Inzatsu 131 is",
-        "sourceIds": [
-          "japan-ssr-parentage-2021",
-          "seimei-genome-2024"
-        ]
-      },
-      {
-        "key": "aroma-why",
-        "label": "The grape note",
-        "sourceIds": [
-          "japan-volatiles-2026"
-        ]
-      },
-      {
-        "key": "mapping",
-        "label": "A parent of the first tea gene map",
-        "sourceIds": [
-          "tea-ssr-map-2014"
         ]
       }
     ]

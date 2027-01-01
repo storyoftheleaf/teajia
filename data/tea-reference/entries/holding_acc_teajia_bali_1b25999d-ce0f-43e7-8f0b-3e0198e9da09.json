@@ -1,0 +1,92 @@
+{
+  "status": "approved",
+  "composedAt": "2026-12-31T10:29:20.045Z",
+  "writer": "claude opus",
+  "checker": "claude opus",
+  "record": {
+    "id": "holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09",
+    "name": "2006 Haiwan Lao Tong Zhi Ripe Brick",
+    "chineseName": "老同志茶砖",
+    "type": "Shou",
+    "form": "Brick",
+    "year": 2006,
+    "origin": "Yunnan, China",
+    "stockGrams": 3500,
+    "pricePerGramUsd": 0.18,
+    "tags": []
+  },
+  "entry": {
+    "productId": "holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09",
+    "paragraphs": [
+      {
+        "layer": "named",
+        "label": "The strain",
+        "text": "[Lao Tong Zhi](lao-tong-zhi:name) means “old comrade,” and the comrade is the tea maker Zou Bingliang. In 1997 a merchant from Taiwan came to Kunming and asked Zou for a batch of ripe bricks to sell at home. The merchant called Zou “old comrade,” and the bricks took the name. Nothing in the mainland’s simplified characters was allowed on the packing, so the tea’s name was burned into [slips of bamboo](lao-tong-zhi:bamboo-slip) instead, and one was pressed into each of those 1997 bricks. Around 2000 a merchant from Taiwan came to Zou’s new factory with one of the slips in hand and asked for the brick to be made again."
+      },
+      {
+        "layer": "lot",
+        "label": "The place",
+        "text": "The leaf is from Yunnan. The brick was pressed in Anning, near Kunming, by [Haiwan Tea](lao-tong-zhi:maker), with Zou supervising. Zou and Lu Guoling started Haiwan there in 1999, two years after Zou stepped down as director of Menghai Tea Factory."
+      },
+      {
+        "layer": "type",
+        "label": "The making",
+        "text": "This is a [ripe pu’er](shou:definition). In [wet piling](shou:wet-piling) the microbes make the heat themselves, so the pile is covered to hold it in and turned about once a week to let air through. Yunnan’s factories learned the method in [Guangdong](shou:piling-1973) in 1973, and Zou was one of the two people Menghai sent. The pile gives in weeks what drinkers in Hong Kong had waited years for."
+      },
+      {
+        "layer": "age",
+        "label": "The years",
+        "text": "It was pressed in August 2006, which gives it {age 2006} years. The trade counts a ripe pu’er as [aged](shou:age-aged) from about ten. The leaf keeps changing slowly with the air and moisture around it, so where a brick has been kept matters as much as how long."
+      }
+    ],
+    "notice": {
+      "layer": "notice",
+      "styleName": "aged ripe pu’er",
+      "text": "A smooth, deep cup with woody, date-like or medicinal notes, which the trade calls aged aroma."
+    },
+    "missing": [
+      "A Wisdom entry for its place, or a more specific origin",
+      "The plant it came from (mother tree, single bush, old tree, wild or garden) and its age",
+      "The mountain or area it grew on, picked from Wisdom",
+      "A voice note from you on this lot",
+      "Photos"
+    ]
+  },
+  "claimUses": [
+    {
+      "claimId": "lao-tong-zhi:name",
+      "rev": 1
+    },
+    {
+      "claimId": "lao-tong-zhi:bamboo-slip",
+      "rev": 1
+    },
+    {
+      "claimId": "lao-tong-zhi:maker",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:definition",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:wet-piling",
+      "rev": 2
+    },
+    {
+      "claimId": "shou:piling-1973",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:age-aged",
+      "rev": 1
+    },
+    {
+      "claimId": "shou:notice-aged",
+      "rev": 1
+    }
+  ],
+  "problems": [],
+  "unsupported": [],
+  "approvedAt": "2026-12-31T10:29:29.766Z"
+}

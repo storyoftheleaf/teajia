@@ -441,6 +441,186 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "haiwan-tea:brand-names",
+    "pageId": "haiwan-tea",
+    "sectionKey": "brand-names",
+    "label": "Jia Jia, then Lao Tong Zhi",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "加嘉",
+        "pinyin": "jiā jiā",
+        "gloss": "add good; Haiwan’s first brand"
+      },
+      {
+        "original": "好上加好",
+        "pinyin": "hǎo shàng jiā hǎo",
+        "gloss": "better still"
+      }
+    ],
+    "rev": 1,
+    "scope": "Haiwan Tea: its brand names",
+    "text": "Haiwan’s first brand was Jia Jia. At Menghai, Zou had launched the Dayi brand. After Zou left, the hope was simply to do better still, so the new brand was called Jia Jia, from jia, “add,” and jia, “good.” Lao Tong Zhi, “old comrade,” was already the name of a brick Zou had made in 1997. In 2002 teas came out under its mark of three sunflowers, which stand for harvest, hard work and a hopeful outlook, and in 2003 Haiwan registered Lao Tong Zhi as a brand.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Haiwan Tea: its brand names",
+        "text": "Haiwan’s first brand was Jia Jia. At Menghai, Zou had launched the Dayi brand. After Zou left, the hope was simply to do better still, so the new brand was called Jia Jia, from jia, “add,” and jia, “good.” Lao Tong Zhi, “old comrade,” was already the name of a brick Zou had made in 1997. In 2002 teas came out under its mark of three sunflowers, which stand for harvest, hard work and a hopeful outlook, and in 2003 Haiwan registered Lao Tong Zhi as a brand.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-F0A837706C27E3D8F9B95BEB",
+          "EVIDENCE-8508C97AE3D618D36DE98A71"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "haiwan-tea:maker-history",
+    "pageId": "haiwan-tea",
+    "sectionKey": "maker-history",
+    "label": "A second start after Menghai",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "海湾",
+        "pinyin": "hǎiwān",
+        "gloss": "bay; the village the works stood in"
+      }
+    ],
+    "rev": 1,
+    "scope": "Haiwan Tea: how it began",
+    "text": "Zou Bingliang and Lu Guoling had been in Yunnan’s tea trade since the 1950s and had both led Menghai Tea Factory. They retired from it in 1997. Two years later they started again, in Anning, a small city beside Kunming and a long way north of Menghai’s tea mountains. Zou was one of the two people Menghai had sent to Guangdong to learn wet piling, the method behind ripe pu’er. Haiwan, which means “bay,” was the name of the village where they built the works.",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017",
+      "puer-magazine-lao-tong-zhi-2024",
+      "wikipedia-zh-kunming-factory-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Haiwan Tea: how it began",
+        "text": "Zou Bingliang and Lu Guoling had been in Yunnan’s tea trade since the 1950s and had both led Menghai Tea Factory. They retired from it in 1997. Two years later they started again, in Anning, a small city beside Kunming and a long way north of Menghai’s tea mountains. Zou was one of the two people Menghai had sent to Guangdong to learn wet piling, the method behind ripe pu’er. Haiwan, which means “bay,” was the name of the village where they built the works.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-24998C6AC93CA53FF39F4DD8",
+          "EVIDENCE-3C09B02A83299B05F72D9B74",
+          "EVIDENCE-C8A730EDC5787FB4A2527E09",
+          "EVIDENCE-30C67912350C8519A7B00C8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "haiwan-tea:maker-history-line",
+    "pageId": "haiwan-tea",
+    "sectionKey": "maker-history-line",
+    "label": "Haiwan in one line",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Haiwan Tea: who started it",
+    "text": "Haiwan is the tea company Zou Bingliang and Lu Guoling started near Kunming after their years at Menghai Tea Factory.",
+    "sourceIds": [
+      "hello-tea-cup-haiwan-2017"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Haiwan Tea: who started it",
+        "text": "Haiwan is the tea company Zou Bingliang and Lu Guoling started near Kunming after their years at Menghai Tea Factory.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-C8A730EDC5787FB4A2527E09",
+          "EVIDENCE-30C67912350C8519A7B00C8F"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "haiwan-tea:recipe-numbers",
+    "pageId": "haiwan-tea",
+    "sectionKey": "recipe-numbers",
+    "label": "The number that ends in 8",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "haiwan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Haiwan Tea: how its numbers read",
+    "text": "Many pu’er teas carry a four digit number, a habit from the state factories, and Haiwan’s follow the same pattern. Take 9978. The 99 is for 1999, the year the company began. The 7 is the grade of the leaf. The 8 is Haiwan, in the place where 7542 and 7572 have a 2 for Menghai. That is how Zou explained it to Pu’er Magazine.",
+    "sourceIds": [
+      "puer-magazine-lao-tong-zhi-2024"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Haiwan Tea: how its numbers read",
+        "text": "Many pu’er teas carry a four digit number, a habit from the state factories, and Haiwan’s follow the same pattern. Take 9978. The 99 is for 1999, the year the company began. The 7 is the grade of the leaf. The 8 is Haiwan, in the place where 7542 and 7572 have a 2 for Menghai. That is how Zou explained it to Pu’er Magazine.",
+        "approvedAt": "2026-12-31",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-31: each sentence checked against its kept source excerpts, reworked twice",
+        "evidenceIds": [
+          "EVIDENCE-AB55F654626FE0A02C0BBE7A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "hanoi-lotus-tea:definition",
     "pageId": "hanoi-lotus-tea",
     "sectionKey": "definition",
@@ -777,175 +957,6 @@ export const PART: readonly DraftClaim[] = [
           "EVIDENCE-D3B63D2483F03274AB10FE99",
           "EVIDENCE-D620AD9AAB518C5DA1640ACC",
           "EVIDENCE-A4EE04AB2EDFB20D8F80EB0C"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens",
-    "label": "A forest you can walk into",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼弄",
-        "pinyin": "Manlong",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼迈",
-        "pinyin": "Manmai",
-        "gloss": "a Lahu settlement with old gardens"
-      },
-      {
-        "original": "曼囡",
-        "pinyin": "Mannan",
-        "gloss": "a Lahu settlement with old gardens"
-      }
-    ],
-    "rev": 1,
-    "scope": "The old tea area and its villages.",
-    "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The old tea area and its villages.",
-        "text": "Hekai has one of the large unbroken stretches of old tea garden in Xishuangbanna, more than 500 hectares of it, under tall forest trees above the Menghun valley. The old trees cluster around the Lahu settlements of New and Old Manlong, Manmai, Mannan, and New and Old Banpen. Those are the names to look for when a label says more than Hekai.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Area and settlements checked in Global Tea Hut.",
-        "evidenceIds": [
-          "EVIDENCE-BD75E28AFF74045AB60E8B4A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:old-gardens-why",
-    "pageId": "hekai",
-    "sectionKey": "old-gardens-why",
-    "label": "What separates old garden leaf from terrace leaf",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Ancient garden against terrace samples, Yunnan wide.",
-    "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-    "sourceIds": [
-      "zhang-puerh-raw-material-2022"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Ancient garden against terrace samples, Yunnan wide.",
-        "text": "A 2022 study measured 80 raw pu'er samples from Yunnan: 30 from five ancient gardens, Hekai and Banpen among them, and 50 from terrace plantations. The old garden tea gave more dissolved solids, the part that makes a liquor feel full. It had more theanine, the amino acid behind a brothy sweetness, up to 12.0 against 7.96 milligrams per gram. It also had more theacrine, a bitter cousin of caffeine. Six measurements together were enough to tell the two groups apart. The two groups came from different places as well as different gardens, so the age of the trees is only part of the story.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Sample counts and theanine figures checked in the open paper.",
-        "evidenceIds": [
-          "EVIDENCE-C7783FA49FB190B61EA03BBF",
-          "EVIDENCE-30DDA06E28729E8104F63EAB"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:people",
-    "pageId": "hekai",
-    "sectionKey": "people",
-    "label": "The Lahu and an older planting",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [
-      {
-        "original": "拉祜",
-        "pinyin": "Lahu",
-        "gloss": "a mountain people of southwest Yunnan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Planting history and Lahu tea.",
-    "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p39",
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Planting history and Lahu tea.",
-        "text": "The old tea land at Hekai is said to have been planted by the Bulang. When the Lahu moved here they built on that forest, kept planting, and even carried seed back from Nannuo, so the old garden is the work of more than one people. Many people say that tea made by the Lahu is especially fragrant, and Hekai and Naka are the places they mean.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both sources read and the wording follows them.",
-        "evidenceIds": [
-          "EVIDENCE-1A74A89C13C7856054872C33",
-          "EVIDENCE-B7A9B52EBDD2552F242420C8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "hekai:umbrella-trees",
-    "pageId": "hekai",
-    "sectionKey": "umbrella-trees",
-    "label": "Trees shaped by their pickers",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "hekai"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The form of Hekai's old trees.",
-    "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-    "sourceIds": [
-      "global-tea-hut-2021-07-p41"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The form of Hekai's old trees.",
-        "text": "Many of Hekai's old trees are only about as tall as a person, with branches spread like an open umbrella. The likely explanation is the picking. The gardens lie close to the Menghun valley and were harvested long before terrace tea was planted there, by people who climbed up and bent the branches down. Generations of that weight pressed the trees into shape.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Checked in Global Tea Hut, which gives the picking as the likely cause.",
-        "evidenceIds": [
-          "EVIDENCE-7A244E736BB93994C21395D2"
         ]
       }
     ],
