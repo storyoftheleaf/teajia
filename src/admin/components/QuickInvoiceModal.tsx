@@ -1027,6 +1027,9 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
   };
   const grams = lineItems.reduce((sum, item) => item.unit === 'g' ? sum + item.quantity : sum, 0);
   const onlyTea = lineItems.every(item => item.unit === 'g');
+  const lastItem = lineItems[lineItems.length - 1];
+  const lastProduct = productById.get(lastItem?.productId ?? '');
+  const openReview = () => setPage('review', { state: { invoiceFromTeas: true } });
   const lineCount = lineItems.length === 0 ? 'Nothing on it yet'
     : `${lineItems.length} ${onlyTea ? (lineItems.length === 1 ? 'tea' : 'teas') : lineItems.length === 1 ? 'line' : 'lines'}`;
 
@@ -1108,20 +1111,17 @@ export const QuickInvoiceModal: React.FC<QuickInvoiceModalProps> = ({
 
         {/* On a phone: what is on it, the total, and the way to the invoice */}
         {!reviewing && (
-          <div className="shrink-0 px-[var(--nav-plate-side)] pb-nav-dock pt-2 lg:hidden">
-            <div className="nav-plate flex items-center gap-3 pl-2.5 pr-2" data-testid="invoice-plate">
-              {lineItems.length > 0 && (
-                <span className="flex shrink-0 [&>*+*]:-ml-2 [&>*+*]:ring-2 [&>*+*]:ring-tea-surface [&>.tea-pick-photo]:h-10 [&>.tea-pick-photo]:w-10" aria-hidden>
-                  {lineItems.slice(-2).map(item => {
-                    const product = productById.get(item.productId ?? '');
-                    return <PickPhoto key={item.localId} tea={{ photo: product?.imageUrl, chineseName: product?.chineseName, unit: item.unit }} />;
-                  })}
+          <div className="nav-ledge shrink-0 lg:hidden">
+            <div className="flex items-center gap-2" data-testid="invoice-plate">
+              {lastItem && (
+                <span className="shrink-0 max-[359px]:hidden [&>.tea-pick-photo]:h-9 [&>.tea-pick-photo]:w-9 [&>.tea-pick-photo]:rounded-none" aria-hidden>
+                  <PickPhoto key={lastItem.localId} tea={{ photo: lastProduct?.imageUrl, chineseName: lastProduct?.chineseName, unit: lastItem.unit }} />
                 </span>
               )}
-              <p className="min-w-0 flex-1 truncate text-ui-13 text-tea-text-sec"><span className={lineItems.length ? 'text-tea-text' : ''}>{lineCount}</span>{grams > 0 && ` · ${amountWords(grams, 'g')}`}</p>
-              {lineItems.length > 0 && <strong className="shrink-0 font-body text-ui-18 font-medium text-tea-gold-lt">{formatCurrency(total, currency, rates)}</strong>}
-              <Button variant="secondary" size="lg" className="tap-target shrink-0" data-testid="invoice-review"
-                onClick={() => setPage('review', { state: { invoiceFromTeas: true } })}>Review</Button>
+              <button type="button" className="alcove-dock-amount tap-target" data-testid="invoice-sum" onClick={openReview}>
+                <span className="min-w-0 truncate font-display text-ui-16 leading-normal text-tea-text-sec"><span className={lastItem ? 'text-tea-text' : ''}>{lineCount}</span>{grams > 0 && ` · ${amountWords(grams, 'g')}`}</span>
+              </button>
+              <button type="button" className="alcove-dock-add tap-target inline-flex items-center" data-testid="invoice-review" onClick={openReview}>Review{lastItem && ` · ${formatCurrency(total, currency, rates)}`}</button>
             </div>
           </div>
         )}

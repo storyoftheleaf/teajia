@@ -23,15 +23,15 @@ export function quickStarts({ sells, stocks, hosts, owns, onNote }: { sells: boo
   ];
 }
 
-/** One storey above the phone's bottom bar: a square plate in the page's warm brown (.nav-plate), its own look beside
-    the navigation's capsule. Drawn on the page itself, so the fade behind the bars stays under it. */
+/** One storey above the phone's bottom bar, on the tea page's brown ledge: edge to edge, the navigation inside it
+    (.nav-ledge). Drawn on the page itself, so the fade behind the bars stays under it. */
 export function Storey({ label, testId, children }: { label: string; testId: string; children: React.ReactNode }) {
-  return createPortal(<nav aria-label={label} data-testid={testId} className="nav-storey nav-plate z-nav">{children}</nav>, document.body);
+  return createPortal(<nav aria-label={label} data-testid={testId} className="nav-storey nav-ledge">{children}</nav>, document.body);
 }
 
 export function QuickStarts({ starts, storey }: { starts: QuickStart[]; storey: boolean }) {
   const look = storey
-    ? 'flex min-h-tap min-w-0 flex-col items-center justify-center gap-1 rounded-md font-display text-ui-14 font-normal lowercase leading-none text-tea-text-sec focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tea-gold'
+    ? 'flex min-h-tap min-w-tap flex-col items-center justify-center gap-1 rounded-md font-display text-ui-14 font-normal lowercase leading-none text-tea-text-sec focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-tea-gold'
     : 'btn-quiet';
   const draw = (start: QuickStart) => {
     const inside = <><start.Icon size={storey ? 20 : 16} strokeWidth={1.5} className="shrink-0 text-tea-gold" />{storey ? start.short : start.label}</>;
@@ -40,6 +40,6 @@ export function QuickStarts({ starts, storey }: { starts: QuickStart[]; storey: 
       : <button key={start.id} type="button" onClick={start.onClick} className={look} aria-label={storey ? start.label : undefined}>{inside}</button>;
   };
   return storey
-    ? <Storey label="Start" testId="ledger-starts"><div className="grid h-full auto-cols-fr grid-flow-col px-2">{starts.map(draw)}</div></Storey>
+    ? <Storey label="Start" testId="ledger-starts"><div className="flex justify-between">{starts.map(draw)}</div></Storey>
     : <nav aria-label="Start" data-testid="ledger-starts" className="-mr-2 flex flex-wrap justify-end">{starts.map(draw)}</nav>;
 }
