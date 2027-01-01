@@ -23,7 +23,7 @@ import { productMirrorRows } from '../productMirror';
 import { lookupRateToUsd } from '../productPricing';
 import { encryptSecret, type SealEnv } from '../secretSeal';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from '../sessionHost';
-import { formOf, kindOf, labelOf, nameOf, placeOf, setHealthAside, weighPacks, type ShelfKind } from './readTea';
+import { formOf, kindOf, labelOf, nameOf, pieceKindOf, placeOf, setHealthAside, weighPacks, WILD, type ShelfKind } from './readTea';
 import { createCart, isOwnCheckout, readShop, readTeas, SellerShopError, shopHost, type OutsidePack, type OutsideTea } from './shopify';
 
 export interface SellerEnv extends SealEnv { DB: D1Database }
@@ -48,7 +48,7 @@ export class SellerInputError extends Error {
 
 /** One word before teajia.com, and the ones Teajia keeps for itself. */
 const ADDRESS = /^[a-z0-9][a-z0-9-]{1,40}[a-z0-9]$/;
-const NOT_A_SELLER = new Set(['www', 'api', 'media', 'mail', 'app', 'admin', 'shop', 'mcp', 'cdn', 'static', 'staging', 'dev', 'test',
+export const NOT_A_SELLER = new Set(['www', 'api', 'media', 'mail', 'app', 'admin', 'shop', 'mcp', 'cdn', 'static', 'staging', 'dev', 'test',
   'au', 'bali', 'blog', 'help', 'status', 'auth', 'login', 'pay', 'email', 'smtp', 'imap', 'ftp', 'teajia',
   'send', 'resend', 'mx', 'pop', 'webmail', 'autodiscover', 'autoconfig', 'links', 'click', 'track', 'ns1', 'ns2', 'docs', 'support', 'beta', 'preview', 'store', 'account', 'id', 'files', 'images', 'photos']);
 
@@ -219,7 +219,7 @@ function addRows(db: D1Database, table: string, rows: Array<Record<string, unkno
 }
 
 type Row = Record<string, unknown>;
-interface KnownTea { outside_id: string; product_id: string; type: string; placed: number; gap: string | null; whole_grams: number | null; packs: string }
+interface KnownTea { outside_id: string; product_id: string; type: string; placed: number; shelved: number; gap: string | null; whole_grams: number | null; packs: string }
 
 const packRow = (pack: OutsidePack) =>
   [pack.outsideId, pack.label, pack.grams, pack.priceAmount, pack.priceCurrency, pack.available ? 1 : 0] as const;
@@ -243,7 +243,7 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   }
 
   const known = new Map((await db.prepare(
-    `SELECT t.outside_id, t.product_id, p.type, t.gap, t.whole_grams, COALESCE(p.origin_region, p.origin_country, '') <> '' AS placed,
+    `SELECT t.outside_id, t.product_id, p.type, t.gap, t.whole_grams, COALESCE(p.origin_region, p.origin_country, '') <> '' AS placed, COALESCE(p.teaware_category, '') <> '' AS shelved,
             (SELECT json_group_array(json_array(k.outside_id, k.label, k.grams, k.price_amount, k.price_currency, k.available))
                FROM (SELECT * FROM seller_packs WHERE product_id = t.product_id ORDER BY position) k) AS packs
        FROM seller_teas t JOIN products p ON p.id = t.product_id WHERE t.account_id = ?`,
@@ -254,6 +254,8 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   const changed: Array<{ id: string; gap: string | null; stock: number | null; pieces: number | null; packs: OutsidePack[] }> = [];
   const here = new Set<string>();
   const places: Record<string, { region: string | null; country: string }> = {};
+  // What came in before its shelf was read, or was read as sheng from "ye sheng".
+  const shelves: Record<string, { type?: string; piece?: string }> = {};
   const fits = (rows: number) => { const fit = room > 0; if (fit) room -= rows; return fit; };
   const packRows = (productId: string, packs: OutsidePack[]) => packs.map((pack, position) => {
     const [outside_id, label, grams, price_amount, price_currency, available] = packRow(pack);
@@ -273,6 +275,10 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
     here.add(tea.outsideId);
     const place = before.placed || before.type === 'Teaware' ? null : placeOf(tea.name);
     if (place && fits(3)) places[before.product_id] = place;
+    const kind = before.type === inventoryTeaType('Sheng') && tea.name.search(WILD) >= 0 ? kindOf(tea) : null;
+    const shelf = before.type === 'Teaware' ? before.shelved ? null : { piece: pieceKindOf(tea.name) }
+      : kind && inventoryTeaType(kind) !== before.type ? { type: inventoryTeaType(kind) } : null;
+    if (shelf && fits(3)) shelves[before.product_id] = shelf;
     const gap = gapIn(before.type, packs);
     // Read back through JSON, since the database writes $30 as 30.0.
     if (gap === before.gap && JSON.stringify(JSON.parse(before.packs)) === JSON.stringify(packs.map(packRow))) continue;
@@ -294,6 +300,7 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
     const row = nameProductColumns<Row>({
       id: productId, account_id: accountId, type: inventoryTeaType(kind), form: kind === 'Teaware' ? null : formOf(tea.name), given_name: name.given, product_name: name.product, year: name.year,
       origin_region: place?.region ?? null, origin_country: place?.country ?? null,
+      teaware_category: kind === 'Teaware' ? pieceKindOf(tea.name) : null,
       description: setHealthAside(tea.description).words || null, image_url: null, additional_images: '[]', slug,
       // Credited to the person who found it. Their own source is theirs and is never read.
       sourced_by: seller.person_id,
@@ -335,6 +342,11 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
     ...(Object.keys(places).length ? [['products', ''], ['tea_profiles', 'prof_']].map(([table, mark]) =>
       db.prepare(`UPDATE ${table} SET origin_region = json_extract(?1, '$."' || substr(id, ?2) || '".region'), origin_country = json_extract(?1, '$."' || substr(id, ?2) || '".country')
         WHERE id IN (SELECT ?3 || key FROM json_each(?1)) AND COALESCE(origin_region, origin_country, '') = ''`).bind(JSON.stringify(places), mark.length + 1, mark)) : []),
+    ...(Object.keys(shelves).length ? [
+      db.prepare(`UPDATE products SET type = COALESCE(json_extract(?1, '$."' || id || '".type'), type), teaware_category = COALESCE(json_extract(?1, '$."' || id || '".piece'), teaware_category)
+        WHERE id IN (SELECT key FROM json_each(?1))`).bind(JSON.stringify(shelves)),
+      db.prepare(`UPDATE tea_profiles SET type = COALESCE(json_extract(?1, '$."' || substr(id, 6) || '".type'), type) WHERE id IN (SELECT 'prof_' || key FROM json_each(?1))`).bind(JSON.stringify(shelves)),
+    ] : []),
     ...(gone.length ? [
       db.prepare(`UPDATE products SET stock_grams = 0, quantity_units = CASE WHEN type = 'Teaware' THEN 0 END, updated_at = datetime('now') WHERE account_id = ? AND id IN ${ID_LIST}`).bind(accountId, idList(gone)),
       db.prepare(`UPDATE seller_teas SET gap = 'gone' WHERE product_id IN ${ID_LIST}`).bind(idList(gone)),
@@ -569,26 +581,11 @@ export async function withSellerPacks(
   });
 }
 
-/**
- * Where a seller's own word before teajia.com leads: their store once they are
- * open, and Teajia until then. It forwards rather than serving a second copy,
- * because a sign-in, a cart and a Tea Chest belong to one address, and search
- * engines should find one page. Null for an address that is not a seller's.
- */
-export async function sellerAddress(db: D1Database, hostname: string): Promise<string | null> {
-  const word = /^([a-z0-9-]+)\.teajia\.com$/.exec(hostname.toLowerCase())?.[1];
-  if (!word || NOT_A_SELLER.has(word)) return null;
-  const found = await db.prepare(`SELECT a.slug FROM seller_addresses w
-      JOIN accounts a ON a.id = w.account_id AND a.public_enabled = 1 AND a.status = 'active' WHERE w.word = ?`).bind(word).first<{ slug: string }>();
-  return `https://www.teajia.com/${found ? `store/${encodeURIComponent(found.slug)}` : ''}`;
-}
-
-
-/** The open seller a tea belongs to, by its id or its readable address. */
-export async function sellerOfTea(db: D1Database, key: string): Promise<string | null> {
+/** The open seller a tea belongs to, by its id or its readable address. `shownTo` is a store this request was let into before it opens (address.ts). */
+export async function sellerOfTea(db: D1Database, key: string, shownTo: string | null = null): Promise<string | null> {
   return (await db.prepare(`SELECT p.account_id FROM products p JOIN sellers s ON s.account_id = p.account_id
-    JOIN accounts a ON a.id = p.account_id AND a.public_enabled = 1 AND a.status = 'active' WHERE p.id = ?1 OR p.slug = ?1 LIMIT 1`)
-    .bind(key).first<{ account_id: string }>())?.account_id ?? null;
+    JOIN accounts a ON a.id = p.account_id AND (a.public_enabled = 1 OR a.id = ?2) AND a.status = 'active' WHERE p.id = ?1 OR p.slug = ?1 LIMIT 1`)
+    .bind(key, shownTo).first<{ account_id: string }>())?.account_id ?? null;
 }
 
 /** Who else here has the same tea, when one of the two is a seller. */

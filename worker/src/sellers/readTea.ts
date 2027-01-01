@@ -30,17 +30,27 @@ function readWord<T>(lines: readonly string[], read: (word: string) => T | null)
 // A colour alone is no kind of tea: "Red Mark" and "White Lotus" are names. It
 // counts beside the word tea, or where a shop files the tea under it.
 const COLOURS = /^(green|white|yellow|red|black|dark|raw|leaf|flower|floral|hei)$/i;
-const kindInName = (word: string) => COLOURS.test(word) ? null : normalizeTeaType(word.replace(/(?<=^(?:green|white|yellow|red|black|dark))tea$/i, ''));
+const kindInName = (word: string): TeaType | null => COLOURS.test(word) ? null : /^(dianhong|hongcha)$/i.test(word) ? 'Red' : normalizeTeaType(word.replace(/(?<=^(?:green|white|yellow|red|black|dark))tea$/i, ''));
 
 export type ShelfKind = TeaType | 'Teaware';
 const NO_TEA = /\b(gift\s*cards?|mentorship|sessions?|class(es)?|workshops?|coffee|cacao|chocolate bars?|incense sticks?|books?|t-?shirts?)\b/i;
 const TEAWARE = /\b(tea\s*pots?|gaiwans?|(tea\s*)?(cups?|bowls?|trays?|scoops?|pitchers?|strainers?|runners?|cloths?|caddy|caddies)|kettles?|(flat top|side handle) pots?|pots?)\b/i;
 
+/** "Ye sheng" is a wild tree, which makes red tea as well as sheng. */
+export const WILD = /\bye[\s-]?sheng\b/gi;
+
+const PIECES: ReadonlyArray<[kind: string, words: RegExp]> = [
+  ['pot', /^(tea)?pots?$|^kettles?$/i], ['cup', /^(tea)?(cups?|bowls?)$|^gaiwans?$/i], ['tray', /^(tea)?(trays?|runners?|cloths?|mats?)$/i], ['storage', /^cadd(y|ies)$|^jars?$/i],
+];
+/** Which of the shop's teaware shelves a piece goes on. The last such word says what it is: a "teapot tray" is a tray. */
+export const pieceKindOf = (name: string): string =>
+  wordsOf(name).reduce((kind, word) => PIECES.find(([, words]) => words.test(word))?.[0] ?? kind, 'accessory');
+
 /** Where it belongs on the shelf, from its name first and then from where the shop files it. Null is for a person to say. */
 export function kindOf(tea: Pick<OutsideTea, 'name' | 'filedUnder'>): ShelfKind | null {
   if (NO_TEA.test(tea.name)) return null;
   if (TEAWARE.test(tea.name)) return 'Teaware';
-  const named = readWord([tea.name.replace(/\b(green|white|yellow|red|black|dark)\s+tea\b/gi, '$1tea')], word =>
+  const named = readWord([tea.name.replace(WILD, 'wild').replace(/\b(green|white|yellow|red|black|dark)\s+tea\b/gi, '$1tea')], word =>
     /^(green|white|yellow|red|black|dark)tea$/i.test(word) ? normalizeTeaType(word.slice(0, -3)) : kindInName(word));
   const kind = named ?? readWord(tea.filedUnder, word => normalizeTeaType(word.replace(/tea$/i, '') || word));
   return kind === 'unsure' ? null : kind;
@@ -140,7 +150,9 @@ export function weighPacks(packs: readonly OutsidePack[], title: string, descrip
       return { pack, part: null, grams: each && said ? each * said : null };
     }
     const grams = gramsIn(total ?? pack.label);
-    return { pack, part: partOf(pack.label), grams: grams && times && !total ? grams * Number(times[1]) : grams };
+    // A size named only by its price, beside "1/4 cake", is the whole one.
+    const whole = !labelOf(pack.label) && packs.some(other => (partOf(other.label) ?? 1) < 1);
+    return { pack, part: whole ? 1 : partOf(pack.label), grams: grams && times && !total ? grams * Number(times[1]) : grams };
   });
   const about = `${title}. ${description}`;
   const pieceInWords = new RegExp(`(\\d+(?:\\.\\d+)?\\s*(?:[-\\u2013]\\s*\\d+\\s*)?(?:g|gr|grams?))\\s*(?:whole |full |tea )?${PIECE.replace('pieces?|', '')}\\b`, 'i').exec(about)?.[1];

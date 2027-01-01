@@ -118,10 +118,10 @@ export interface AlcoveCommerceFooterProps {
   onSwapAmount?: (fromGrams: number, toGrams: number) => void;
   /**
    * The sizes a seller's own shop has, in place of the shop's ladder: which one
-   * is chosen, what it costs in the seller's own money, and why it cannot be
-   * added when it does not ship to this person.
+   * is chosen and what it costs in the seller's own money. The order says where
+   * it ships.
    */
-  sellerSizes?: { cells: TeaAmountCell[]; label: string; total: string; inOrder?: string; refused?: string };
+  sellerSizes?: { cells: TeaAmountCell[]; label: string; total: string; inOrder?: string };
   /** Said in place of the amount and Add when every piece in stock is already in the order. */
   allOrderedNote?: string;
   /**
@@ -484,8 +484,8 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             </button>
           </div>
           {!isSoldOut && (
-            <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={solePackInOrder || !!sellerSizes?.refused} data-state={orderState}>
-              {sellerSizes?.refused ?? (solePackInOrder ? 'In your order' : added ? 'Added ✓' : 'Add to order')}
+            <button type="button" className="btn-primary btn-lg order-ledger__add" onClick={handleAdd} disabled={solePackInOrder} data-state={orderState}>
+              {solePackInOrder ? 'In your order' : added ? 'Added ✓' : 'Add to order'}
             </button>
           )}
         </>
@@ -567,10 +567,10 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
                 onAdd?.(grams, addTotalUsd);
                 if (onSwapAmount && isTea && !fixedPack && packsHeld() > before) { setSwapFrom(grams); setAmountsOpen(true); }
               }}
-              disabled={solePackInOrder || !!sellerSizes?.refused}
+              disabled={solePackInOrder}
               className="alcove-dock-add tap-target inline-flex items-center"
               data-state={justAdded || solePackInOrder ? 'added' : 'default'}
-              aria-label={sellerSizes?.refused ?? (solePackInOrder ? 'In your order' : justAdded ? undefined : 'Add to order')}
+              aria-label={solePackInOrder ? 'In your order' : justAdded ? undefined : 'Add to order'}
             >
               {/* On a phone's tea ledge the total rides in the button: Add · $14 (Adrian, 2026-12-21). */}
               {justAdded || solePackInOrder ? 'Added' : 'Add'}<span aria-hidden="true" className="alcove-dock-add-total">{'\u00a0·\u00a0'}{sellerSizes?.total ?? resolvedTotal(addTotalUsd)}</span>
@@ -678,7 +678,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
           type="button"
           className={`alcove-order-btn${isRail ? ' alcove-order-btn--rail' : ''}`}
           onClick={handleAdd}
-          disabled={isSoldOut || solePackInOrder || !!sellerSizes?.refused}
+          disabled={isSoldOut || solePackInOrder}
           data-state={orderState}
         >
           {isSoldOut ? (
@@ -687,7 +687,7 @@ export const AlcoveCommerceFooter: React.FC<AlcoveCommerceFooterProps> = ({
             <span className="alcove-order-verb">Added ✓</span>
           ) : (
             <>
-              <span className="alcove-order-verb">{sellerSizes?.refused ?? (solePackInOrder ? 'In your order' : isRail ? 'Add' : 'Add to order')}</span>
+              <span className="alcove-order-verb">{solePackInOrder ? 'In your order' : isRail ? 'Add' : 'Add to order'}</span>
               {/* The total is what the reader is deciding about; the rate is a
                   footnote to it, not its equal. */}
               <span className="alcove-order-amt">

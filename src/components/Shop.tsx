@@ -63,9 +63,10 @@ interface ShopProps {
   /**
    * The store of someone who sells their own teas here. It is this page, with
    * their teas in it, so whatever changes in the shop changes there too
-   * (Adrian, 2026-12-31). Only their name and where they ship are added, on top.
+   * (Adrian, 2026-12-31). Nothing is added for them: the address and the teas
+   * are all that differ (Adrian, 2027-01-01).
    */
-  store?: { slug: string; name: string; top: React.ReactNode };
+  store?: { slug: string; name: string };
 }
 
 // Text only. Four glyphs above four words said nothing the words did not, and
@@ -510,7 +511,7 @@ export const Shop: React.FC<ShopProps> = ({
         <title>{`${store?.name ?? 'Shop'} · Teajia`}</title>
         {!store && <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />}
       </Helmet>
-      {store ? store.top : <h1 className="sr-only">Shop</h1>}
+      <h1 className="sr-only">Shop</h1>
 
       {/* Content */}
       {/*

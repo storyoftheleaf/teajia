@@ -65,7 +65,8 @@ import { readProposalByLink } from './clientProposals';
 import { bringPhotos } from './sellers/photos';
 import { closeSellerMonths } from './sellers/sales';
 import { changeSellerPage, handOver, hearShopAlert, ownerChanges, ownerInvites, ownerSellers, sellerNotFound, sellerPage } from './sellers/routes';
-import { fillShelf, isSellerAccount, keepSellerFile, listSellers, pageIsOpen, publicSeller, sameTeaElsewhere, sellerAddress, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
+import { atSellerAddress, viewing } from './sellers/address';
+import { fillShelf, isSellerAccount, keepSellerFile, listSellers, pageIsOpen, publicSeller, sameTeaElsewhere, sellerByLink, sellerOfTea, syncEverySeller, withSellerPacks } from './sellers/sellers';
 import { isSiteOwn, readShownSpace, readSpacePage, readSpacePageInput, saveSpacePage, spacePhotoKey, SPACE_PHOTOS_MAX } from './teaSpacePages';
 import { favouritesOpen } from '../../src/lib/favouritesOpen';
 import { setTeaTableRecap, teaTableRoutes } from './teaTable';
@@ -906,12 +907,12 @@ function publicProductLink(row: Record<string, any>): { productId: string | null
   };
 }
 
-async function getPublicStoreIdentity(env: Env, slug: string) {
+async function getPublicStoreIdentity(env: Env, slug: string, shownTo: string | null = null) {
   try {
     return await env.DB.prepare(`
       SELECT a.id, a.personal_inventory_user_id FROM accounts a
-      WHERE a.slug = ? AND ${publicStoreIdentitySql('a')}
-    `).bind(slug).first<{ id: string; personal_inventory_user_id: string | null }>();
+      WHERE a.slug = ?1 AND (${publicStoreIdentitySql('a')} OR (a.id = ?2 AND a.status = 'active'))
+    `).bind(slug, shownTo).first<{ id: string; personal_inventory_user_id: string | null }>();
   } catch {
     return null;
   }
@@ -3109,6 +3110,9 @@ const handleGetPublicProducts: Handler = async (request, env) => {
     cachedJson(await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID), 60));
 };
 
+/** Shown before it is open, so no cache anywhere keeps a copy. */
+const unkept = (data: unknown) => Response.json(data, { headers: { 'Cache-Control': 'private, no-store' } });
+
 /** An old readable address can hold a "#" ("jade-square-antique-style-#15"), which arrives percent-encoded. */
 function productKeyFromPath(segment: string): string {
   try { return decodeURIComponent(segment); } catch { return segment; }
@@ -3117,13 +3121,14 @@ function productKeyFromPath(segment: string): string {
 // GET /api/products/public/:id — a single public product (PUBLIC_FIELDS only).
 // Used by the Pages crawler middleware to inject og:* meta + Product JSON-LD
 // on /shop/product/:id without pulling the whole catalog.
-const handleGetPublicProduct: Handler = async (_request, env, params) => {
+const handleGetPublicProduct: Handler = async (request, env, params) => {
   const key = productKeyFromPath(params.id);
   let products = await fetchPublicProductsForAccount(env, BALI_ACCOUNT_ID, key);
   // A tea someone else sells here opens at the same kind of address as the shop's own.
   if (products.length === 0) {
-    const seller = await sellerOfTea(env.DB, key);
-    if (seller) products = await fetchPublicProductsForAccount(env, seller, key);
+    const seller = await sellerOfTea(env.DB, key, viewing(request));
+    if (seller) products = await fetchPublicProductsForAccount(env, seller, key, viewing(request));
+    if (products.length && viewing(request)) return unkept(products[0]);
   }
   if (products.length === 0) return json({ error: 'Product not found' }, 404);
   return cachedJson(products[0], 60);
@@ -26739,13 +26744,13 @@ const handleGetNetworkStores: Handler = async (_request, env) => {
 };
 
 // GET /api/s/:slug — PUBLIC account profile
-const handleGetPublicAccount: Handler = async (_request, env, params) => {
+const handleGetPublicAccount: Handler = async (request, env, params) => {
   const acc = await env.DB.prepare(
     `SELECT id, slug, name, tagline, description, logo_url, cover_image_url,
             location_city, location_country, whatsapp_number, contact_email, currency_default
      FROM accounts
-     WHERE slug = ? AND public_enabled = 1 AND status = 'active'`
-  ).bind(params.slug).first();
+     WHERE slug = ?1 AND (public_enabled = 1 OR id = ?2) AND status = 'active'`
+  ).bind(params.slug, viewing(request)).first();
   if (!acc) return json({ error: 'Store not found' }, 404);
   // The backstop behind the gate on opening a store. That gate refuses to make a
   // store public until it can be paid, but a store already open can lose its
@@ -26767,7 +26772,8 @@ const handleGetPublicAccount: Handler = async (_request, env, params) => {
       ORDER BY ca.is_host DESC, ca.display_order ASC, c.display_name ASC`
   ).bind(acc.id).all<Record<string, any>>();
   const people = (peopleRows.results ?? []).map(projectPublicPerson);
-  return cachedJson({ ...acc, can_be_paid: gap === null, people, seller: await publicSeller(env.DB, String(acc.id)) }, 300);
+  const store = { ...acc, can_be_paid: gap === null, people, seller: await publicSeller(env.DB, String(acc.id)) };
+  return viewing(request) ? unkept(store) : cachedJson(store, 300);
 };
 
 /** A person on somebody else's page: slug, name, one line in their words. Nothing private. */
@@ -26788,7 +26794,9 @@ function projectPublicPerson(row: Record<string, any>) {
 async function fetchPublicProductsForAccount(
   env: Env,
   accountId: string,
-  productId?: string
+  productId?: string,
+  /** A store this request was let into before it opens (sellers/address.ts). */
+  shownTo: string | null = null,
 ): Promise<Record<string, unknown>[]> {
   // Accepts either the readable slug or the legacy UUID, so every link ever
   // shared keeps resolving. Callers pass whatever was in the URL.
@@ -26837,7 +26845,7 @@ async function fetchPublicProductsForAccount(
                   AND cp.target_type = 'shop'
                   AND cp.unpublished_at IS NULL) AS featured_position
        FROM products p
-       JOIN accounts account ON account.id = p.account_id AND account.status = 'active' AND account.public_enabled = 1
+       JOIN accounts account ON account.id = p.account_id AND account.status = 'active' AND ${shownTo === accountId ? '1' : 'account.public_enabled'} = 1
          AND ${personalSellerApprovedSql('account')}
        LEFT JOIN tea_profiles tp ON tp.id = 'prof_' || p.id
        WHERE ${PUBLIC_PRODUCT_BASE_SQL} AND ${visibilityFilter} AND p.account_id = ?1${productFilter}
@@ -26975,8 +26983,10 @@ function sessionTeaReader(env: Env): PublicProductReader {
 const handleGetPublicAccountProducts: Handler = async (request, env, params) => {
   // Recheck the store on every request, including edge-cache hits, so closing
   // a store cannot leave a cached catalogue available for its remaining TTL.
-  const account = await getPublicStoreIdentity(env, params.slug);
+  const shownTo = viewing(request);
+  const account = await getPublicStoreIdentity(env, params.slug, shownTo);
   if (!account) return json({ error: 'Store not found' }, 404);
+  if (shownTo === account.id) return unkept(await fetchPublicProductsForAccount(env, account.id, undefined, shownTo));
   if (account.personal_inventory_user_id) {
     return Response.json(await fetchPublicProductsForAccount(env, account.id), { headers: { 'Cache-Control': 'no-store' } });
   }
@@ -26985,12 +26995,13 @@ const handleGetPublicAccountProducts: Handler = async (request, env, params) => 
   });
 };
 
-const handleGetPublicAccountProduct: Handler = async (_request, env, params) => {
-  const account = await getPublicStoreIdentity(env, params.slug);
+const handleGetPublicAccountProduct: Handler = async (request, env, params) => {
+  const shownTo = viewing(request);
+  const account = await getPublicStoreIdentity(env, params.slug, shownTo);
   if (!account) return json({ error: 'Store not found' }, 404);
-  const [product] = await fetchPublicProductsForAccount(env, account.id, productKeyFromPath(params.id));
+  const [product] = await fetchPublicProductsForAccount(env, account.id, productKeyFromPath(params.id), shownTo);
   if (!product) return json({ error: 'Product not found' }, 404);
-  return account.personal_inventory_user_id
+  return account.personal_inventory_user_id || shownTo === account.id
     ? Response.json(product, { headers: { 'Cache-Control': 'no-store' } })
     : cachedJson(product, 10);
 };
@@ -37436,8 +37447,8 @@ async function reportStaleExchangeRates(env: Env, lastRefresh?: RateRefreshResul
 const requestHandler = {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    const seller = await sellerAddress(env.DB, url.hostname);
-    if (seller) return Response.redirect(seller, 302);
+    const atSellers = await atSellerAddress(env.DB, request);
+    if (atSellers) return atSellers;
     const origin = request.headers.get('Origin') || '';
     // Localhost CORS is granted only to this narrowly scoped API, never the normal app API.
     const corsOrigin = url.pathname.startsWith('/api/dev/library-preview/') && origin === LIBRARY_PREVIEW_ORIGIN

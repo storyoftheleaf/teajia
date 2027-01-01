@@ -1,4 +1,5 @@
 import type { InventoryItem } from '../../types';
+import { normalizeTeaType } from '../../wisdom/vocabulary';
 
 /**
  * The three teas the shop offers a newcomer, with the plain words that say what
@@ -13,11 +14,32 @@ export const STARTER_TEAS: ReadonlyArray<{ id: string; kind: string }> = [
   { id: '6876236c-bcc5-49d8-b918-5c5db02ca2a5', kind: 'a rich, chocolatey pu’er' },
 ];
 
-export function starterTeasFrom<T extends Pick<InventoryItem, 'id'>>(inventory: readonly T[]): Array<{ item: T; kind: string }> {
+/**
+ * In a seller's store nobody has picked three, so the same three doors open on
+ * what they have: a light tea, an oolong, a dark one, each the least to try.
+ */
+const DOORS: ReadonlyArray<ReadonlyArray<{ type: string; kind: string }>> = [
+  [{ type: 'White', kind: 'a gentler white' }, { type: 'Green', kind: 'a fresh green' }, { type: 'Yellow', kind: 'a soft yellow' }, { type: 'Red', kind: 'a warm red' }],
+  [{ type: 'Oolong', kind: 'a fragrant oolong' }, { type: 'Sheng', kind: 'a lively raw pu\u2019er' }],
+  [{ type: 'Shou', kind: 'a rich, dark pu\u2019er' }, { type: 'Dark', kind: 'a smooth dark tea' }],
+];
+
+type Starter = Pick<InventoryItem, 'id'> & Partial<Pick<InventoryItem, 'seller' | 'packs' | 'type' | 'image'>>;
+const leastToTry = (item: Starter) => Math.min(...(item.packs ?? []).filter(pack => pack.available).map(pack => pack.usd));
+
+export function starterTeasFrom<T extends Starter>(inventory: readonly T[]): Array<{ item: T; kind: string }> {
   const byId = new Map(inventory.map(item => [item.id, item]));
-  const found = STARTER_TEAS.flatMap(({ id, kind }) => {
-    const item = byId.get(id);
-    return item ? [{ item, kind }] : [];
-  });
+  const found = inventory.some(item => item.seller)
+    ? DOORS.flatMap(door => {
+      for (const { type, kind } of door) {
+        const teas = inventory.filter(item => (normalizeTeaType(item.type ?? '') ?? item.type) === type && item.image && Number.isFinite(leastToTry(item)));
+        if (teas.length) return [{ item: teas.reduce((least, item) => leastToTry(item) < leastToTry(least) ? item : least), kind }];
+      }
+      return [];
+    })
+    : STARTER_TEAS.flatMap(({ id, kind }) => {
+      const item = byId.get(id);
+      return item ? [{ item, kind }] : [];
+    });
   return found.length >= 2 ? found : [];
 }
