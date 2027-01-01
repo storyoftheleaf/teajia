@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import worker from '../src/index';
 import { bringPhotos } from '../src/sellers/photos';
-import { kindOf, labelOf, nameOf, placeOf, plainText, setHealthAside, weighPacks } from '../src/sellers/readTea';
+import { kindOf, labelOf, nameOf, pieceKindOf, placeOf, plainText, setHealthAside, weighPacks } from '../src/sellers/readTea';
 import { SqliteD1, seedIdentity, signedToken } from './helpers/sqliteD1';
 
 /*
@@ -281,6 +281,18 @@ describe('on the shelf', () => {
     await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
     expect((await inTheirStore(db)).find((tea: any) => tea.given_name === 'Night Rain')).toMatchObject({ origin_region: 'Lincang, Yunnan', origin_country: 'China' });
     expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM tea_profiles WHERE origin_region = 'Lincang, Yunnan'").get()).toMatchObject({ n: 1 });
+  });
+
+  it('moves what came in before its shelf was read, and what was read wrong', async () => {
+    const db = await makeDb();
+    shop.products.push(product(8, 'Ye Sheng Dian Hong', [size(81, '50g', '20')]), product(9, 'Handmade Tea Bowl', [size(91, 'Default Title', '45')]));
+    await opened(db);
+    const shelf = () => db.sqlite.prepare("SELECT type, teaware_category AS piece FROM products WHERE product_name IN ('Ye Sheng Dian Hong', 'Handmade Tea Bowl') ORDER BY product_name").all();
+    const right = shelf();
+    expect(right).toMatchObject([{ type: 'Teaware', piece: 'cup' }, { type: 'Red', piece: null }]);
+    db.sqlite.exec("UPDATE products SET type = 'Sheng Puer' WHERE product_name = 'Ye Sheng Dian Hong'; UPDATE products SET teaware_category = NULL");
+    await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    expect(shelf()).toEqual(right);
   });
 
   it('brings a whole large shop in, and follows it, inside the shared allowance', async () => {
@@ -710,6 +722,9 @@ describe('reading how another shop writes', () => {
     [['1/4 Cake', 'Whole Cake', '25g each'], [null, null, null]],
   ])('weighs %j', (labels, weights) => { expect(grams(labels)).toEqual(weights); });
 
+  it.each([['Zisha Teapot 90ml', 'pot'], ['Old pot flat top', 'pot'], ['Handmade Tea Bowl', 'cup'], ['Antique Tea Runners', 'tray'], ['Teapot Tray', 'tray'], ['Bamboo Scoop', 'accessory']])(
+    'puts %s with the %ss', (name, kind) => { expect(pieceKindOf(name)).toBe(kind); });
+
   it('takes a whole piece’s weight from the words or from the seller', () => {
     expect(grams(['1/4 Cake', 'Whole Cake'], 'Tea', 'Pressed as a 357g cake.')).toEqual([89, 357]);
     expect(grams(['1/4 Cake', 'Whole Cake'], 'Tea', '', 400)).toEqual([100, 400]);
@@ -718,6 +733,7 @@ describe('reading how another shop writes', () => {
   it.each([
     ['The Rain - 1990s Loose Leaf Shu Puerh', [], 'Shou'], ['2021 Wild Tree Red Tea', [], 'Red'], ['Red Mark 2005 Shu Puerh', [], 'Shou'],
     ['1960s Liu An', ['Dark tea'], 'Dark'], ['1990s Yixing Teapot', ['All Shu'], 'Teaware'], ['Shu/Sheng Blend', ['All Sheng'], null], ['Single Estate Coffee', [], null],
+    ['Wild Tree Ye Sheng Dian Hong', [], 'Red'], ['1990s Sheng, Ye Sheng Cake', [], 'Sheng'],
   ])('sorts %s', (name, filedUnder, kind) => { expect(kindOf({ name, filedUnder })).toBe(kind); });
 
   it.each([
