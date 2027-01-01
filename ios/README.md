@@ -25,6 +25,17 @@ The preview uses private Tailscale Serve. Keep it on Serve, since the developmen
 
 Open `ios/TeajiaPreview.xcodeproj`, select the `TeajiaPreview` scheme, and run on an iPhone simulator. A physical iPhone requires a development signing team and a profile for the app's bundle ID. The app uses the live website and its real accounts. Website changes reach TestFlight once they are deployed to teajia.com. Changes to the native app still require a new build.
 
+## Opening without a connection
+
+The app never shows an error screen. It opens to a saved copy of the home page while the live page loads underneath, and swaps to the live page once that page has words and pictures on it. If the live page fails, the app tries again after 1, 2, 4, 8 and then every 15 seconds, and at once when the signal or the app comes back. A weak connection is left to finish: only 15 seconds with nothing arriving starts the page again.
+
+- The home copy is kept on the phone, out of its backups. Any other page is kept in memory only, because it can hold a customer's details.
+- A saved copy scrolls but its scripts are off. A tap on it shows "Reconnecting" for a moment.
+- iPhone clearing the page from memory reopens the same page. It is not a connection problem.
+- The app reads three marks from the site to know a page is not ready: `#app-loading`, `[data-page-outline]` and `[data-testid="page-load-error"]`. Keep them when those parts of the site change.
+
+The code is in `TeajiaPreview/SavedPages.swift` and `TeajiaPreview/TeajiaPreviewApp.swift`. To test, run a local CONNECT proxy that can slow, stall or drop traffic, and launch a Debug build with `-TeajiaTestProxy <port>`.
+
 ## Push notifications
 
 The website asks for the phone's token once someone is signed in, by posting `{ask: 'token'}` to the `teajiaPush` message handler. The app then asks iPhone for permission and answers with a `teajia-push-token` window event carrying `token` and `environment` (`sandbox` in Debug, `production` in Release). Only teajia.com pages are answered. Tapping a notification opens its top-level `path` on www.teajia.com, or `/account` without one. The code is in `TeajiaPreview/PushNotifications.swift`.

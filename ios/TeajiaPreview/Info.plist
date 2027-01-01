@@ -10,6 +10,11 @@
 	<string>Take photos for your notes and records in Teajia.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Record voice notes in Teajia.</string>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>UISupportedInterfaceOrientations</key>
