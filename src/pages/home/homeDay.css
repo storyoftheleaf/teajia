@@ -4,6 +4,8 @@
   /* Four steps between the hours, the screen itself, and the night's pause. */
   block-size: calc(100vh * (4 * 0.85 + 1 + 1));
   background: var(--tea-bg); color: var(--tea-text);
+  /* It starts under the phone's status strip. Below it, the screen-tall stage ran past the foot and its buttons met the bar. */
+  margin-block-start: calc(-1 * var(--status-strip-h));
 }
 .home-day__stage { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100dvh; overflow: hidden; }
 .home-day__picture {
@@ -38,8 +40,8 @@
   .home-day__title { font-size: var(--fs-ui-48); }
 }
 
-/* While the owner changes a picture it sits whole above the words, so its buttons show and can be reached. */
-.home-day__picture[data-editing] { inset-block-start: calc(var(--room) * 0.5); inline-size: min(100vw, var(--room) * 0.96); mask-image: none; }
+/* While the owner changes a picture it sits whole between the status strip and the words, so its buttons show and can be reached. */
+.home-day__picture[data-editing] { inset-block-start: calc((var(--room) + var(--status-strip-h)) * 0.5); inline-size: min(100vw, (var(--room) - var(--status-strip-h)) * 0.96); mask-image: none; }
 
 /* Short phones have room beside the words, even when no picture fits above.
    Keep every hour's links on the usable part of the screen above the bar. */
