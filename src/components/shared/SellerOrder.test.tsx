@@ -184,7 +184,7 @@ describe('a seller’s private page', () => {
     expect(drawn).toContain('Teajia has not set the share yet.');
     expect(drawn).not.toMatch(/Agree to/);
     expect(drawn).toContain('Your own address here will be');
-    expect(drawn).toContain('You can skip this and still sell.');
+    expect(drawn).toContain('You can skip it and still sell');
     expect(drawn).toContain('12 of your photographs are still on their way in, a few at a time while this page is open.');
     expect(drawn).toContain('Through Teajia your teas go only to the United States for now.');
   });

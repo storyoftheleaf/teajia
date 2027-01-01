@@ -26969,7 +26969,7 @@ const handleSellerCheckout: Handler = async (request, env, params) => {
   return handOver(env, params.slug, request, (await optionalAuthenticatedUser(request, env))?.userId ?? null);
 };
 
-const handleSellerShopAlert: Handler = (request, env, params) => hearShopAlert(env, params.key, request);
+const handleSellerShopAlert: Handler = (request, env, params, ctx) => hearShopAlert(env, params.key, request, work => ctx?.waitUntil(work));
 
 /** A poured tea's public listing, read through the shop's own catalogue rule. */
 function sessionTeaReader(env: Env): PublicProductReader {

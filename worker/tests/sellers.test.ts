@@ -65,6 +65,7 @@ beforeEach(() => {
     const { query, variables } = JSON.parse(init.body);
     if (query.includes('TeajiaShop')) return Response.json({ data: { shop: {
       name: 'Leafroom', shipsToCountries: shop.ships, primaryDomain: { host: HOST }, paymentSettings: { currencyCode: 'USD' }, shippingPolicy: null } } });
+    if (query.includes('TeajiaOneTea')) return Response.json({ data: { product: shop.products.find(p => p.id === variables.id) ?? null } });
     if (query.includes('TeajiaTeas')) return Response.json({ data: { products: { pageInfo: { hasNextPage: false, endCursor: null }, nodes: shop.products } } });
     const { input } = variables;
     shop.carts.push(input);
@@ -144,6 +145,11 @@ async function opened(db: SqliteD1) {
 const inTheirStore = async (db: SqliteD1) => {
   const response = await send(db, '/api/s/leafroom/products');
   return response.status === 404 ? [] : await response.json() as any[];
+};
+/** A day after the shop was last read, the hourly tick comes by. */
+const nextDay = async (db: SqliteD1) => {
+  db.sqlite.exec("UPDATE sellers SET last_synced_at = datetime('now', '-1 day') WHERE last_synced_at IS NOT NULL");
+  await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
 };
 const pack = (id: number) => `gid://shopify/ProductVariant/${id}`;
 const buy = (db: SqliteD1, body: Record<string, unknown>, headers = {}) => post(db, '/api/sellers/leafroom/checkout', body, headers);
@@ -268,17 +274,59 @@ describe('on the shelf', () => {
     shop.products[0].variants.nodes[1].availableForSale = false;
     (shop.products[0] as any).descriptionHtml = '<p>Changed there.</p>';
     shop.products.splice(1, 1);
-    await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    await nextDay(db);
     const teas = await inTheirStore(db);
     expect(teas).toHaveLength(1);
     expect(teas[0]).toMatchObject({ description: 'Our own words.', origin_region: 'Our own hill', exact_pack_price_usd: 35, packs: [{ available: true }, { available: false }] });
   });
 
+  it('is read once a day, not at every tick, and not again at once when the shop is down', async () => {
+    const db = await makeDb();
+    await opened(db);
+    const tick = () => worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    const price = async () => (await inTheirStore(db)).find((tea: any) => tea.given_name === 'Night Rain').packs[0].price_amount;
+    shop.products[0].variants.nodes[0].price.amount = '35.0';
+    db.sqlite.exec("UPDATE sellers SET last_synced_at = datetime('now', '-22 hours')");
+    await tick();
+    expect(await price()).toBe(30);
+    shop.down = true;
+    await nextDay(db);
+    shop.down = false;
+    await tick();
+    expect(await price()).toBe(30);
+    db.sqlite.exec("UPDATE sellers SET updated_at = datetime('now', '-7 hours')");
+    await tick();
+    expect(await price()).toBe(35);
+  });
+
+  it('follows one tea the moment the shop says it changed, and only that one', async () => {
+    const db = await makeDb();
+    const seller = await opened(db);
+    await post(db, seller.link, { webhook_secret: KEY });
+    const night = async () => (await inTheirStore(db)).find((tea: any) => tea.given_name === 'Night Rain');
+    for (const each of shop.products) for (const size of each.variants.nodes) size.availableForSale = false;
+    expect(await tell(db, seller.link, 'products/update', { id: 1 }, 'another-key-another-key')).toBe(401);
+    expect((await night()).packs[0].available).toBe(true);
+    expect(await tell(db, seller.link, 'products/update', { id: 1, title: 'Not what the shop says' })).toBe(200);
+    // Sold out, so it is off the shelf, and the others are as they were.
+    expect(await night()).toBeUndefined();
+    expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM seller_packs WHERE available = 1").get()).toMatchObject({ n: 2 });
+    shop.products[0].variants.nodes[0].availableForSale = true;
+    expect(await tell(db, seller.link, 'products/update', { id: 1 })).toBe(200);
+    expect((await night()).packs).toMatchObject([{ available: true }, { available: false }]);
+    // Taken out of the shop altogether.
+    shop.products.splice(0, 1);
+    await tell(db, seller.link, 'products/delete', { id: 1 });
+    expect(await night()).toBeUndefined();
+    // The shop's own name, and when all of it was last read, are for the daily reading.
+    expect((await read(db, seller.link)).shop).toMatchObject({ name: 'Leafroom', trouble: null });
+  }, 20_000);
+
   it('gives a tea that came in before places were read the one its name says', async () => {
     const db = await makeDb();
     await opened(db);
     db.sqlite.exec('UPDATE products SET origin_region = NULL, origin_country = NULL; UPDATE tea_profiles SET origin_region = NULL, origin_country = NULL');
-    await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    await nextDay(db);
     expect((await inTheirStore(db)).find((tea: any) => tea.given_name === 'Night Rain')).toMatchObject({ origin_region: 'Lincang, Yunnan', origin_country: 'China' });
     expect(db.sqlite.prepare("SELECT COUNT(*) AS n FROM tea_profiles WHERE origin_region = 'Lincang, Yunnan'").get()).toMatchObject({ n: 1 });
   });
@@ -291,7 +339,7 @@ describe('on the shelf', () => {
     const right = shelf();
     expect(right).toMatchObject([{ type: 'Teaware', piece: 'cup' }, { type: 'Red', piece: null }]);
     db.sqlite.exec("UPDATE products SET type = 'Sheng Puer' WHERE product_name = 'Ye Sheng Dian Hong'; UPDATE products SET teaware_category = NULL");
-    await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    await nextDay(db);
     expect(shelf()).toEqual(right);
   });
 
@@ -343,6 +391,7 @@ describe('on the shelf', () => {
     for (const each of shop.products) for (const pack of each.variants.nodes) pack.price.amount = '7.0';
     const changed = () => Number((db.sqlite.prepare('SELECT COUNT(*) AS n FROM seller_packs WHERE price_amount = 7').get() as { n: number }).n);
     settled.length = 0;
+    db.sqlite.exec("UPDATE sellers SET last_synced_at = datetime('now', '-1 day')");
     const tick = async (cron: string) => { await worker.scheduled({ cron, scheduledTime: Date.now() } as any, { ...env(db), ...guarded }, ctx); while (later.length) await Promise.allSettled(later.splice(0)); };
     await tick('0 * * * *');
     const first = changed();
@@ -371,7 +420,7 @@ describe('on the shelf', () => {
     const db = await makeDb();
     const seller = await opened(db);
     shop.down = true;
-    await worker.scheduled({ cron: '0 * * * *', scheduledTime: Date.now() } as any, env(db), ctx);
+    await nextDay(db);
     expect(await inTheirStore(db)).toHaveLength(2);
     expect((await read(db, seller.link)).shop.trouble).toContain('did not answer');
   });

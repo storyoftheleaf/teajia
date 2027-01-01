@@ -267,6 +267,7 @@ A sixth shape: a person who already sells from their own Shopify shop, and sells
 
 - **One account, one store.** Each has an account of kind `seller`, a page at `/people/:slug` and a store at `/store/:slug`. Nothing of theirs is in `/shop`, and nothing of the house is in theirs.
 - **Their shop stays the record.** Name, sizes, prices, stock and where they ship are read from it (`worker/src/sellers/shopify.ts`). Teajia keeps its own wording of each tea beside the seller's, which is never changed.
+- **The shop says when stock moves.** With the seller's Product update alert on, one tea is read again a moment after it sells or changes there. Without it, and as the backstop, each shop is read once a day. The cart is always checked with the shop before anyone pays.
 - **Their photographs lead.** They are copied here, never linked, and their store opens on squares; the list is one press away.
 - **One checkout per seller.** The cart holds one order per seller beside the house order, each paid at its own checkout (`SellerOrder.tsx`).
 - **The share is counted, not collected.** Paid orders and refunds reach Teajia signed by the seller's shop, without the buyer, and one draft invoice a month holds what is owed.
