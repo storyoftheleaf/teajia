@@ -120,9 +120,6 @@ const TeaCreditSectionOpen: React.FC<TeaCreditProps> = ({ id, onCount }) => {
     onError: (err, invoiceId) => setNotice({ id: invoiceId, text: err instanceof Error ? err.message : 'That did not go through. Please try again.' }),
   });
 
-  // A 403 or 404 means this person or this shop has no credit to manage: stay quiet.
-  if (isError && error instanceof ApiError && (error.status === 403 || error.status === 404)) return null;
-
   const held = (data?.spend_requests ?? []).filter(request => request.status === 'held');
   const secondLook = data?.second_look ?? [];
   const shortfalls = data?.shortfalls ?? [];
@@ -132,6 +129,10 @@ const TeaCreditSectionOpen: React.FC<TeaCreditProps> = ({ id, onCount }) => {
 
   const waiting = held.length + secondLook.length;
   React.useEffect(() => { onCount?.(data ? waiting : null); }, [data, waiting, onCount]);
+
+  // A 403 or 404 means this person or this shop has no credit to manage: stay quiet.
+  // Below every hook: an early return above one breaks the whole page when the answer lands.
+  if (isError && error instanceof ApiError && (error.status === 403 || error.status === 404)) return null;
 
   return (
     <li className="border-b border-tea-border">

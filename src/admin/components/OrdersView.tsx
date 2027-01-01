@@ -1010,7 +1010,7 @@ export const OrdersView: React.FC<{ headSlot?: HTMLElement | null }> = ({ headSl
       <ActionWord aria-label="Search orders" aria-pressed={searchOpen} className="min-w-tap justify-center" onClick={() => { if (searchOpen) setSearch(''); setSearchOpen(!searchOpen); }}>
         {searchOpen ? <X size={16} /> : <Search size={16} />}
       </ActionWord>
-      {newInvoice}
+      {!headSlot && newInvoice}
     </span>
   );
 

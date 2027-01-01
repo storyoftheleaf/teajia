@@ -94,6 +94,8 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
   // Each tab is a step in history (CLAUDE.md, "Back and forward").
   const [, stepTab] = useStepParam('tab', activeTab);
   const setActiveTab = (tab: ActivityTab) => stepTab(tab, { only: true });
+  const navigate = useNavigate();
+  const start = (what: 'invoice' | 'sale') => navigate(`/admin/activity?tab=orders&qi=1${what === 'sale' ? '&sale=1' : ''}`);
   const pendingCount = usePendingCount();
   const [headSlot, setHeadSlot] = React.useState<HTMLElement | null>(null);
   const activeAccountId = useAppStore(state => state.activeAccountId);
@@ -154,7 +156,12 @@ export const ActivityView: React.FC<ActivityViewProps> = ({ products, canManageI
           <header className="flex min-w-0 flex-wrap items-center gap-x-2 max-[360px]:-mx-2 max-[360px]:gap-x-1 pb-1 pt-4 sm:gap-x-4 lg:items-baseline lg:pt-6">
             <h1 className="h2">Sales</h1>
             {/* On a phone the open tab's few actions sit here, beside the title. */}
-            <div ref={setHeadSlot} className="ml-auto flex max-w-full lg:hidden" />
+            <div ref={setHeadSlot} className={`ml-auto flex max-w-full ${activeTab === 'orders' ? 'max-[374px]:order-last max-[374px]:basis-full' : ''} lg:hidden`} />
+            {/* The two things a person starts here (Adrian, 2027-01-01: Sales holds invoice and sale). Collections puts its own + beside the title. */}
+            {(activeTab === 'waiting' || activeTab === 'orders') && <div className="flex gap-2 max-[374px]:ml-auto lg:hidden" role="group" aria-label="Start">
+              <BoxAction className="tap-target max-sm:!px-2" onClick={() => start('sale')}>Sale</BoxAction>
+              <BoxAction className="tap-target max-sm:!px-2" onClick={() => start('invoice')}>Invoice</BoxAction>
+            </div>}
             <p className={`${NOTE} hidden text-ui-13 lg:block`}>Orders, payments, and customer inquiries</p>
           </header>
           <div className={`flex items-center border-b border-tea-border sm:gap-x-2 [&>[role=group]]:gap-y-1 max-[360px]:[&>[role=group]>button]:tracking-normal ${tabSpace}`}>

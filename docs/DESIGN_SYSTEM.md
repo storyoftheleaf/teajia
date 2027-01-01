@@ -243,14 +243,19 @@ The mobile bottom tab bar (52px + safe-area-inset-bottom) overlaps page content 
 | `pb-nav` | Flush clearance |
 | `pb-nav-gap` | 1rem gap above nav |
 | `pb-nav-gap-lg` | 2rem gap above nav |
+| `pb-nav-dock` | The foot of a full-screen sheet with its own bar or buttons: 8px above nav |
 | `bottom-nav` | Fixed/absolute element 0 above nav |
 | `bottom-nav-gap` | Fixed/absolute element 1rem above nav |
 
 On `lg+`, all of these reset to 0/standard — no `lg:` override needed.
 
+A line cut with an ellipsis (`truncate`) in a close leading takes `cut-line` too: the box is shorter than the letters, and without it the tails of g, p and y are clipped.
+
 Behind the bars on a phone, one fixed layer (`.edge-fade`, in `App.tsx`) brings the page's own ground up from the screen's foot to 24px above the highest bar, so text scrolling under the capsule (and the bar's upper storey, where there is one) stops reading through. Never add a second fade or a backdrop of your own to a bottom bar.
 
-The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), nothing else (the shop list's search and filters are in its top bar only; Adrian 2026-12-15 took the duplicate off the bottom). It is a second capsule of the navigation's exact shape (Adrian 2026-12-08: "they need to have the same shape as the other bars"), 8px above it, in the price list's dark ground; the navigation capsule is never reshaped. Every other page has the capsule alone, unchanged. Anything new for that place goes into the one storey; never a second bar above the capsule.
+The bar's upper storey (`.nav-storey`, Adrian 2026-12-07, "Dark upper storey"): on a tea page the order line (keep, share, amount, total, Add as a gold field in the storey's right end), nothing else (the shop list's search and filters are in its top bar only; Adrian 2026-12-15 took the duplicate off the bottom). It is a second capsule of the navigation's exact shape (Adrian 2026-12-08: "they need to have the same shape as the other bars"), 8px above it, in the price list's dark ground; the navigation capsule is never reshaped. Every other page has the capsule alone, unchanged, but for Your Table on a phone and a new invoice. Anything new for that place goes into the one storey; never a second bar above the capsule.
+
+A bar on the navigation that is **not** a shop page's order (Your Table's brown row of work links and its choosing bar, the invoice's Review bar) is built as the tea page's order ledge is: `.nav-ledge`, one panel in the ledger's brown (`--tea-ledger-rgb`) from edge to edge and down to the foot of the screen, square, one gold hairline along its top, a single row on the page's own margins, and the navigation standing whole inside it, in both themes. Boxes in the row are the order's own (`.alcove-dock-amount`, `.alcove-dock-add`). Never a floating card or a second capsule: Adrian, 2027-01-01, of the tea page's foot, "not exactly like this but same structure and format". Never the price list's near-black: Adrian, 2026-12-30, "It does not match anything here. Completely out of place and not classy enough." Its words are the navigation's lowercase Lora, its marks one fine-pen family (`StartMarks.tsx`). In a full-screen sheet the ledge closes the sheet's own column, and `.pt-status` starts the sheet under the clock.
 
 ---
 

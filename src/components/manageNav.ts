@@ -24,7 +24,7 @@ import { ADMIN_CONNECTION_ROUTES, getVisibleAdminItemIds } from './navigationCon
 // vs Tea Masters). Visibility is decided by `getVisibleAdminItemIds`, one rule
 // per entry, matching the gate on the route it leads to. One word per route:
 // no two rows share a destination and no word leads to two places, which
-// manageNav.oneWord.test.ts holds for this list and the phone's admin bar.
+// manageNav.oneWord.test.ts holds for this list and Your Table's brown row.
 
 export interface ManageChild {
   id: string;

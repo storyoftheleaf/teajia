@@ -6,16 +6,15 @@ import { AccountMark } from './AccountMark';
 import { Section } from '../types';
 
 import { useNavigate, useLocation } from 'react-router-dom';
-import { useAppStore, selectHasBundle, selectIsOwnerTier } from '../lib/store';
+import { useAppStore } from '../lib/store';
 import { useAuth } from '../hooks/useAuth';
 import { useNeedsYouWaiting } from '../hooks/useNeedsYouWaiting';
 import { useSiteProblemCount } from '../lib/useSiteIncidents';
-import { ADMIN_BAR_TABS, type AdminTab } from './adminBarTabs';
 import { barSections, barSectionActive, type BarSection } from './navSections';
 import { homeBarOpen } from '../lib/homeBar';
 import { barTapScrollsOnly, reopenFront } from '../lib/barFront';
 import { useManageNav } from './manageNav';
-import { barShowsBack } from './barSide';
+import { standsInBack } from './barSide';
 import { useBottomBarLift } from '../lib/useKeyboardInset';
 
 
@@ -80,77 +79,24 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
   // the bar").
   const shouldHide = hidden;
 
-  const { activeAccount, upcomingEventsCount } = useAppStore();
+  const { upcomingEventsCount } = useAppStore();
   const auth = useAuth();
   // Owner only: the person glyph turns terracotta while something needs fixing.
   const siteProblems = useSiteProblemCount(auth.isAdmin);
   // Something waits on the person: a seat offered, an ask at their table (Your Table's Needs you).
   const needsYou = useNeedsYouWaiting();
-  const isAdmin = auth.isAdmin;
-  // Which set of tabs someone gets is a question about what they may do here,
-  // not about the global account type. Every invited shop owner carries the
-  // ordinary type, so asking the type handed them the visitor's tabs and took
-  // away stock, sales and people on the one device they run the shop from.
-  const hasStockBundle = useAppStore(s => selectHasBundle(s, 'stock'));
-  const hasSellBundle = useAppStore(s => selectHasBundle(s, 'sell'));
-  const isOwnerTier = useAppStore(selectIsOwnerTier);
-  const isStaff = hasSellBundle
-    || auth.user?.role === 'staff' || auth.user?.role === 'admin' || auth.user?.role === 'owner';
-  const runsAShop = isAdmin || (isOwnerTier && (hasStockBundle || hasSellBundle));
-  const locationAbbr = activeAccount?.location_country?.slice(0, 2).toUpperCase()
-    ?? activeAccount?.location_city?.slice(0, 2).toUpperCase()
-    ?? null;
 
-  // Which side of the bar shows is read from the address, never remembered
-  // (barSide.ts): the back words on Manage and on Your Table for anyone with a
-  // Manage room, the site's words everywhere else.
+  // The words never change (Adrian, 2027-01-01: "Keep bottom static"). On Your
+  // Table and in a Manage room none of them is where the person stands, so the
+  // person glyph is lit instead (barSide.ts). The way into the rooms is the
+  // brown row on Your Table (QuickStarts.tsx).
   const manageNav = useManageNav();
-  const inBack = barShowsBack(location.pathname, manageNav.hasManageRoom);
-
-  // Admin tab definitions (path-based routing), one set per role.
-  const [adminLeftTabs, adminRightTabs] = ADMIN_BAR_TABS[runsAShop ? 'shop' : isStaff ? 'staff' : 'member'];
-
-  const renderAdminTabButton = (tab: AdminTab, index: number) => {
-    const isActive = location.pathname === tab.path || location.pathname.startsWith(tab.path + '/');
-    return (
-      <motion.button
-        key={tab.id}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: index * 0.05, duration: 0.25, ease: 'easeOut' }}
-        onClick={() => {
-          if ('vibrate' in navigator) { navigator.vibrate?.(10); }
-          onMenuClose?.();
-          onAccountClose?.();
-          navigate(tab.path);
-        }}
-        className="bottom-nav-word flex-none h-full flex items-center justify-center relative z-[1] transition-all duration-200 group focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-tea-gold/50 focus-visible:outline-none select-none"
-        style={{ WebkitTouchCallout: 'none', WebkitUserSelect: 'none', touchAction: 'manipulation' }}
-        title={tab.label}
-        data-preload={tab.path}
-        aria-current={isActive ? 'page' : undefined}
-        aria-label={tab.label}
-      >
-        <motion.span
-          className="bottom-nav-label tracking-normal lowercase font-medium pointer-events-none select-none whitespace-nowrap"
-          style={{ fontFamily: 'var(--font-body)', WebkitUserSelect: 'none', userSelect: 'none' }}
-          animate={
-            isActive
-              ? { color: 'var(--tea-readgold)', fontWeight: 600, filter: 'drop-shadow(0 0 8px rgb(var(--tea-gold-rgb) / 0.75)) drop-shadow(0 0 18px rgb(var(--tea-gold-rgb) / 0.32))' }
-              : { color: 'var(--tea-text-sec)', fontWeight: 400, filter: 'drop-shadow(0 0 0px transparent)' }
-          }
-          transition={{ duration: 0.45, ease: 'easeOut' }}
-        >
-          {tab.label.toLowerCase()}
-        </motion.span>
-      </motion.button>
-    );
-  };
+  const inBack = standsInBack(location.pathname, manageNav.hasManageRoom);
 
   // The logo is always the site: one tap goes home, from the front and from
   // the back alike, so it is the one way out of the back (Adrian,
   // 2026-12-02). The old hold that swapped to a hidden second bar is gone:
-  // the person glyph opens Your Table, and the back words show there.
+  // the person glyph opens Your Table, and the work links show there.
   const goHome = () => {
     if ('vibrate' in navigator) { navigator.vibrate?.(10); }
     onMenuClose?.();
@@ -297,9 +243,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
 
           {/* Equal spacers keep the rhythm of the words on each side. */}
           <div className="bottom-nav-wing flex flex-1 basis-0 min-w-0 h-full">
-          {spaced(inBack
-            ? adminLeftTabs.map((tab, index) => renderAdminTabButton(tab, index))
-            : leftSections.map((section, index) => renderTabButton(section, index)), 'left')}
+          {spaced(leftSections.map((section, index) => renderTabButton(section, index)), 'left')}
           </div>
 
           {/* Center: HOME / ADMIN HOME. The logo is always the center
@@ -331,9 +275,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           </motion.button>
 
           <div className="bottom-nav-wing flex flex-1 basis-0 min-w-0 h-full">
-          {spaced(inBack
-            ? adminRightTabs.map((tab, index) => renderAdminTabButton(tab, index + adminLeftTabs.length + 1))
-            : rightSections.map((section, index) => renderTabButton(section, index + leftSections.length + 1)), 'right')}
+          {spaced(rightSections.map((section, index) => renderTabButton(section, index + leftSections.length + 1)), 'right')}
           </div>
 
           {/* Far right: Your Table (clean icon, sits inside the floating capsule) */}

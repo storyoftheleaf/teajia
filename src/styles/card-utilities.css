@@ -3420,6 +3420,23 @@ input[type="number"]::-webkit-outer-spin-button {
 .pb-nav-gap-lg { padding-bottom: calc(2rem + 80px + env(safe-area-inset-bottom, 0px)); }
 @media (min-width: 1024px) { .pb-nav-gap-lg { padding-bottom: 2rem; } }
 
+/* The foot of a full-screen sheet, when what stands there is a bar or buttons
+   of its own rather than the end of a page: one small gap above the
+   navigation, where a tea page's order bar stands. */
+.pb-nav-dock { padding-bottom: calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-storey-gap)); }
+@media (min-width: 1024px) { .pb-nav-dock { padding-bottom: 1rem; } }
+
+/* The top of a full-screen sheet on a phone starts under the clock. From
+   640px such a sheet is a centred card, clear of it. */
+@media (width < 640px) {
+  .pt-status { padding-top: calc(var(--status-strip-h) + var(--space-1)); }
+}
+
+/* A line cut with an ellipsis is clipped at its own box, and close leading
+   makes that box shorter than the letters: the tails of g, p and y went. This
+   gives them their room without moving what stands below. */
+.cut-line { padding-bottom: 0.2em; margin-bottom: -0.2em; }
+
 /* Tab can land on a control that the browser considers visible behind the bar.
    Public pages scroll the document. Manage scrolls its own page container. */
 @media (width < 1024px) {
@@ -3435,7 +3452,7 @@ input[type="number"]::-webkit-outer-spin-button {
   html:has(.commerce-dock[data-page-order]) {
     scroll-padding-bottom: calc(var(--nav-storey-top) + var(--edge-fade-reach));
   }
-  html:has(.commerce-dock[data-tea-product-order]) {
+  html:has(:is(.commerce-dock[data-tea-product-order], .nav-storey.nav-ledge)) {
     scroll-padding-bottom: calc(var(--nav-storey-top) + var(--edge-fade-reach-long));
   }
   /* Keep the label above an account field in view. The clearance must stay
@@ -3699,6 +3716,28 @@ aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: them
      round corners. */
   .commerce-dock[data-page-order]:not([data-tea-product-order]) { padding: var(--space-2) var(--space-3); }
 }
+
+/* The foot of a phone screen that is not a shop page's order: Your Table's
+   quick starts and its choosing bar (Storey), a new invoice's Review row. It
+   is built as the tea page's order ledge is (Adrian, 2027-01-01, of that page:
+   "same structure and format"): one brown panel from edge to edge and down to
+   the foot of the screen, one gold hairline along its top, a single row on the
+   page's own margins, and the navigation standing whole inside the panel. Its
+   boxes are the order's own, .alcove-dock-amount and .alcove-dock-add. Never a
+   card or a capsule of its own. */
+.nav-ledge {
+  padding: var(--nav-ledge-air) var(--space-4) calc(var(--bottom-nav-floor) + var(--bottom-nav-h) + var(--nav-ledge-air));
+  border: 0;
+  border-block-start: var(--border-w) solid rgb(var(--tea-gold-rgb) / 0.45);
+  border-radius: 0;
+  background: rgb(var(--tea-ledger-rgb));
+  box-shadow: var(--nav-storey-shadow);
+}
+.nav-storey.nav-ledge { inset-inline: 0; bottom: 0; z-index: calc(var(--z-nav, 75) - 1); }
+.nav-ledge > :first-child { min-height: var(--nav-ledge-row); }
+.nav-ledge .alcove-dock-add:last-child { margin-right: 0; }
+/* What clears the upper bar clears this one's row. */
+:root:has(.nav-storey.nav-ledge) { --nav-storey-h: calc(var(--border-w) + var(--nav-ledge-row) + 2 * var(--nav-ledge-air) - var(--nav-storey-gap)); }
 
 
 /* The strip itself: 58px, its own darker wash over the assembly's ground. */
@@ -7101,7 +7140,7 @@ body:has(.nav-storey) .edge-fade {
 }
 /* Over the tea page's order ledge the words fade out a long way up, so no
    line ends half cut (Adrian, 2026-12-21). */
-body:has(.commerce-dock[data-tea-product-order]) .edge-fade {
+body:has(:is(.commerce-dock[data-tea-product-order], .nav-storey.nav-ledge)) .edge-fade {
   --edge-fade-reach: var(--edge-fade-reach-long);
   background: linear-gradient(to bottom,
     rgb(var(--edge-fade-rgb) / 0) 0,

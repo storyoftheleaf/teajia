@@ -20,7 +20,7 @@ The Manage rooms come from one list, `src/components/manageNav.ts`, read by the 
 | Members | `/admin/access` | members, or owner tier | |
 | Settings | `/admin/settings` | owner tier | |
 
-The phone's admin bar carries four of these words per role (`src/components/adminBarTabs.ts`): curate, stock, orders, events for someone who runs a shop; curate, orders, events, people for staff; curate, samples, capture, events otherwise.
+The phone's bottom bar carries the site's words everywhere, Manage included (Adrian, 2027-01-01: "Keep bottom static"). On Your Table a brown row over it opens the rooms a person may use: sales, stock, sessions, people, then a thought (`workLinks` in `src/components/AccountPanel/ledger/QuickStarts.tsx`).
 
 ---
 
