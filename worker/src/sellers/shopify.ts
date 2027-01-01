@@ -104,19 +104,22 @@ export async function readShop(host: string, fetcher: Fetcher = fetch): Promise<
 // cart itself says when there are fewer than were wanted. Neither is who the
 // shop buys from, which it may well file under "vendor": a tea's source stays
 // with the person who found it.
-const PRODUCTS_QUERY = `query TeajiaTeas($first: Int!, $after: String) {
-  products(first: $first, after: $after, sortKey: ID) {
-    pageInfo { hasNextPage endCursor }
-    nodes {
+const PRODUCT_FIELDS = `
       id title descriptionHtml productType
       collections(first: 3) { nodes { title } }
       images(first: 8) { nodes { url } }
       variants(first: 10) { nodes {
         id title availableForSale price { amount currencyCode }
-      } }
+      } }`;
+const PRODUCTS_QUERY = `query TeajiaTeas($first: Int!, $after: String) {
+  products(first: $first, after: $after, sortKey: ID) {
+    pageInfo { hasNextPage endCursor }
+    nodes {${PRODUCT_FIELDS}
     }
   }
 }`;
+const PRODUCT_QUERY = `query TeajiaOneTea($id: ID!) { product(id: $id) {${PRODUCT_FIELDS}
+} }`;
 
 interface ProductNode {
   id: string; title: string; descriptionHtml: string; productType: string;
@@ -156,6 +159,12 @@ export async function readTeas(host: string, fetcher: Fetcher = fetch): Promise<
     after = page.products.pageInfo.endCursor;
   }
   return { teas, complete: false };
+}
+
+/** One tea as the shop has it now. Nothing when the shop no longer shows it. */
+export async function readTea(host: string, outsideId: string, fetcher: Fetcher = fetch): Promise<{ teas: OutsideTea[]; complete: boolean }> {
+  const { product } = await ask<{ product: ProductNode | null }>(host, PRODUCT_QUERY, { id: outsideId }, fetcher);
+  return { teas: product ? [outsideTea(product)] : [], complete: true };
 }
 
 /** The words an order carries back, shown to the seller on the order itself. */
@@ -239,6 +248,12 @@ export async function signedByShop(body: string, signature: string | null, secre
   const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
   // verify compares in constant time.
   return crypto.subtle.verify('HMAC', key, given, new TextEncoder().encode(body));
+}
+
+/** Which tea an alert about a product is about, as the Storefront API names it. */
+export function productOf(body: unknown): string | null {
+  const id = String((body as { id?: unknown } | null)?.id ?? '');
+  return /^\d{1,20}$/.test(id) ? `gid://shopify/Product/${id}` : null;
 }
 
 export interface PaidOrder {

@@ -24,7 +24,7 @@ import { lookupRateToUsd } from '../productPricing';
 import { encryptSecret, type SealEnv } from '../secretSeal';
 import { CONTRIBUTOR_EFFECTIVELY_PUBLISHED_SQL } from '../sessionHost';
 import { formOf, kindOf, labelOf, nameOf, pieceKindOf, placeOf, setHealthAside, weighPacks, WILD, type ShelfKind } from './readTea';
-import { createCart, isOwnCheckout, readShop, readTeas, SellerShopError, shopHost, type OutsidePack, type OutsideTea } from './shopify';
+import { createCart, isOwnCheckout, readShop, readTea, readTeas, SellerShopError, shopHost, type OutsidePack, type OutsideTea } from './shopify';
 
 export interface SellerEnv extends SealEnv { DB: D1Database }
 export type Fetcher = typeof fetch;
@@ -227,17 +227,19 @@ const packRow = (pack: OutsidePack) =>
 /**
  * Read a seller's shop and bring Teajia's side up to it. `kinds` names teas the
  * shop's own words did not. `room` is about how many rows this may write: what
- * does not fit is still different at the next reading, and goes in then.
+ * does not fit is still different at the next reading, and goes in then: the
+ * shop does not count as read until all of it fitted. `only` reads one tea, by
+ * the shop's own id for it, and leaves what is known of the shop itself alone.
  */
-export async function syncSeller(env: SellerEnv, accountId: string, kinds: Record<string, ShelfKind> = {}, room = Infinity, fetcher: Fetcher = fetch): Promise<void> {
+export async function syncSeller(env: SellerEnv, accountId: string, kinds: Record<string, ShelfKind> = {}, room = Infinity, fetcher: Fetcher = fetch, only: string | null = null): Promise<void> {
   const { DB: db } = env;
   const seller = await sellerById(db, accountId);
   if (!seller?.shop_host) throw new SellerInputError('no_shop', 'This seller has not given a shop yet.');
   let shop, read;
   try {
-    [shop, read] = await Promise.all([readShop(seller.shop_host, fetcher), readTeas(seller.shop_host, fetcher)]);
+    [shop, read] = await Promise.all([only ? null : readShop(seller.shop_host, fetcher), only ? readTea(seller.shop_host, only, fetcher) : readTeas(seller.shop_host, fetcher)]);
   } catch (error) {
-    await db.prepare(`UPDATE sellers SET last_sync_error = ?, updated_at = datetime('now') WHERE account_id = ?`)
+    if (!only) await db.prepare(`UPDATE sellers SET last_sync_error = ?, updated_at = datetime('now') WHERE account_id = ?`)
       .bind(error instanceof SellerShopError ? error.message : 'The shop could not be read.', accountId).run();
     throw error;
   }
@@ -246,8 +248,8 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
     `SELECT t.outside_id, t.product_id, p.type, t.gap, t.whole_grams, COALESCE(p.origin_region, p.origin_country, '') <> '' AS placed, COALESCE(p.teaware_category, '') <> '' AS shelved,
             (SELECT json_group_array(json_array(k.outside_id, k.label, k.grams, k.price_amount, k.price_currency, k.available))
                FROM (SELECT * FROM seller_packs WHERE product_id = t.product_id ORDER BY position) k) AS packs
-       FROM seller_teas t JOIN products p ON p.id = t.product_id WHERE t.account_id = ?`,
-  ).bind(accountId).all<KnownTea>()).results.map(row => [row.outside_id, row]));
+       FROM seller_teas t JOIN products p ON p.id = t.product_id WHERE t.account_id = ?1 AND (?2 IS NULL OR t.outside_id = ?2)`,
+  ).bind(accountId, only).all<KnownTea>()).results.map(row => [row.outside_id, row]));
 
   const leftOut: Array<{ id: string; name: string }> = [];
   const arrivals: Array<{ tea: OutsideTea; kind: ShelfKind; packs: OutsidePack[] }> = [];
@@ -256,7 +258,8 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
   const places: Record<string, { region: string | null; country: string }> = {};
   // What came in before its shelf was read, or was read as sheng from "ye sheng".
   const shelves: Record<string, { type?: string; piece?: string }> = {};
-  const fits = (rows: number) => { const fit = room > 0; if (fit) room -= rows; return fit; };
+  let whole = true;
+  const fits = (rows: number) => { const fit = room > 0; if (fit) room -= rows; else whole = false; return fit; };
   const packRows = (productId: string, packs: OutsidePack[]) => packs.map((pack, position) => {
     const [outside_id, label, grams, price_amount, price_currency, available] = packRow(pack);
     return { outside_id, label, grams, price_amount, price_currency, available, account_id: accountId, product_id: productId, position };
@@ -353,25 +356,32 @@ export async function syncSeller(env: SellerEnv, accountId: string, kinds: Recor
       db.prepare(`UPDATE seller_packs SET available = 0 WHERE account_id = ? AND product_id IN ${ID_LIST} AND available = 1`).bind(accountId, idList(gone)),
     ] : []),
   ];
-  await db.batch([
-    ...writes,
-    ...(writes.length ? settleShelf(db, accountId) : []),
+  const marks = shop ? [
     db.prepare('UPDATE accounts SET name = ?1 WHERE id = ?2 AND name <> ?1').bind(shop.name, accountId),
     db.prepare(`UPDATE sellers SET shop_name = ?, checkout_host = ?, currency = ?, ships_to = ?, shipping_policy_url = ?, left_out = ?,
-      last_synced_at = datetime('now'), updated_at = datetime('now'), last_sync_error = NULL WHERE account_id = ?`)
-      .bind(shop.name, shop.checkoutHost, shop.currency, JSON.stringify(shop.shipsTo), shop.shippingPolicyUrl, JSON.stringify(leftOut.slice(0, 200)), accountId),
-  ]);
+      last_synced_at = CASE WHEN ? THEN datetime('now') ELSE last_synced_at END, updated_at = datetime('now'), last_sync_error = NULL WHERE account_id = ?`)
+      .bind(shop.name, shop.checkoutHost, shop.currency, JSON.stringify(shop.shipsTo), shop.shippingPolicyUrl, JSON.stringify(leftOut.slice(0, 200)), whole ? 1 : 0, accountId),
+  ] : [];
+  const all = [...writes, ...(writes.length ? settleShelf(db, accountId) : []), ...marks];
+  if (all.length) await db.batch(all);
 }
 
 /**
- * Every connected shop read again on the hourly tick, the longest untried
- * first. The tick's jobs share one small allowance, and going over it pauses
- * all of them, so this takes a few shops and a few changes each hour. A shop
- * not read yet is never read whole here (fillShelf does that). One shop that
- * is down does not hold up the rest.
+ * Every connected shop read again once a day. In between, a shop that has the
+ * alert for it says itself which tea changed (sales.ts), and every cart is
+ * checked with the shop before anyone pays.
+ *
+ * The tick is hourly and its jobs share one small allowance, and going over it
+ * pauses all of them, so each takes a few shops, the longest untried first, and
+ * a few changes. What did not fit goes in on the next tick. A shop that did not
+ * answer is tried again after six hours. Twenty-three hours, not twenty-four,
+ * so the daily reading does not walk forward an hour each day. A shop not read
+ * yet is never read whole here (fillShelf does that), and one that is down does
+ * not hold up the rest.
  */
 export async function syncEverySeller(env: SellerEnv, fetcher: Fetcher = fetch): Promise<void> {
-  const { results } = await env.DB.prepare('SELECT account_id FROM sellers WHERE shop_host IS NOT NULL AND last_synced_at IS NOT NULL ORDER BY updated_at LIMIT 3').all<{ account_id: string }>();
+  const { results } = await env.DB.prepare(`SELECT account_id FROM sellers WHERE shop_host IS NOT NULL AND last_synced_at < datetime('now', '-23 hours')
+      AND (last_sync_error IS NULL OR updated_at < datetime('now', '-6 hours')) ORDER BY updated_at LIMIT 3`).all<{ account_id: string }>();
   for (const { account_id } of results) {
     try { await syncSeller(env, account_id, {}, Math.floor(60 / results.length), fetcher); }
     catch (error) { console.error('A seller shop could not be read', { accountId: account_id, code: error instanceof SellerShopError ? error.code : 'failed' }); }

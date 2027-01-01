@@ -3,7 +3,7 @@
 // read without them.
 
 import { viewLink } from './address';
-import { hearShop, salesOf } from './sales';
+import { hearShop, rereadTea, salesOf } from './sales';
 import {
   changeByLink, connectShop, decideSeller, handOverCart, inviteSeller, listSellers, reachOf, readHandoff, SellerInputError, sellerByLink, sellerBySlug, sellerPerson, sellerSummary, sellerTeas, sellerWords, stageOf,
   type SellerChange, type SellerEnv, type SellerRow,
@@ -118,10 +118,11 @@ export async function handOver(env: SellerEnv, slug: string, request: Request, u
 
 const LARGEST_ALERT = 1024 * 1024;
 
-export async function hearShopAlert(env: SellerEnv, key: string, request: Request): Promise<Response> {
+export async function hearShopAlert(env: SellerEnv, key: string, request: Request, after: (work: Promise<unknown>) => void = () => {}): Promise<Response> {
   if (Number(request.headers.get('Content-Length') ?? 0) > LARGEST_ALERT) return answer({ error: 'Too large' }, 413);
   const body = await request.text();
   if (body.length > LARGEST_ALERT) return answer({ error: 'Too large' }, 413);
-  const status = await hearShop(env, { key, topic: request.headers.get('X-Shopify-Topic'), signature: request.headers.get('X-Shopify-Hmac-Sha256'), body });
+  const { status, tea } = await hearShop(env, { key, topic: request.headers.get('X-Shopify-Topic'), signature: request.headers.get('X-Shopify-Hmac-Sha256'), body });
+  if (tea) after(rereadTea(env, tea));
   return answer({ ok: status === 200 }, status);
 }

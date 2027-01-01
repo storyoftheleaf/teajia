@@ -1,8 +1,8 @@
 // What sold through Teajia, and the share of it the seller owes.
 //
-// The seller's shop tells us itself, once they add two alerts in it: an order
-// was paid, an order was refunded. Each is signed with a key only that shop
-// has. An order that did not come from here is not kept, and who bought is
+// The seller's shop tells us itself, once they add three alerts in it: a tea
+// changed or sold, an order was paid, an order was refunded. Each is signed
+// with a key only that shop has. An order that did not come from here is not kept, and who bought is
 // never read. Without the alerts the seller's own orders still say "Sold
 // through: Teajia", so the two can count by eye.
 
@@ -10,8 +10,8 @@ import { ID_LIST, idList } from '../idList';
 import { formatInvoiceNumber } from '../invoiceDomain';
 import { lookupRateToUsd } from '../productPricing';
 import { decryptSecret } from '../secretSeal';
-import { shopCurrency, type SellerEnv, type SellerRow } from './sellers';
-import { paidOrder, refundOf, signedByShop, type PaidOrder, type ShopRefund } from './shopify';
+import { shopCurrency, syncSeller, type SellerEnv, type SellerRow } from './sellers';
+import { paidOrder, productOf, refundOf, SellerShopError, signedByShop, type PaidOrder, type ShopRefund } from './shopify';
 
 const cents = (value: number) => Math.round((value + Number.EPSILON) * 100) / 100;
 /** Months close by the owner's own calendar, Bali's. */
@@ -26,21 +26,35 @@ const owedUpTo = (month: string | null) => {
         - COALESCE((SELECT SUM(m.owed) FROM seller_months m JOIN invoices i ON i.id = m.invoice_id AND i.status <> 'Void' WHERE m.account_id = s.account_id), 0)`;
 };
 
-/** One alert from a seller's shop. Answers the status to give back; anything but 200 makes the shop send it again. */
-export async function hearShop(env: SellerEnv, input: { key: string; topic: string | null; signature: string | null; body: string }): Promise<200 | 401 | 404> {
-  const seller = await env.DB.prepare('SELECT account_id, webhook_secret_encrypted, rate_agreed FROM sellers WHERE webhook_key = ?').bind(input.key)
-    .first<Pick<SellerRow, 'account_id' | 'webhook_secret_encrypted' | 'rate_agreed'>>();
-  if (!seller) return 404;
+/**
+ * One alert from a seller's shop. Answers the status to give back; anything but
+ * 200 makes the shop send it again. `tea` is one whose sizes, prices or stock
+ * moved there. The alert only says which: its own numbers are not used, so a
+ * late or repeated one can never put back an old price (rereadTea).
+ */
+export async function hearShop(env: SellerEnv, input: { key: string; topic: string | null; signature: string | null; body: string }): Promise<{ status: 200 | 401 | 404; tea?: { accountId: string; outsideId: string } }> {
+  const seller = await env.DB.prepare('SELECT account_id, webhook_secret_encrypted, rate_agreed, last_synced_at FROM sellers WHERE webhook_key = ?').bind(input.key)
+    .first<Pick<SellerRow, 'account_id' | 'webhook_secret_encrypted' | 'rate_agreed' | 'last_synced_at'>>();
+  if (!seller) return { status: 404 };
   if (!seller.webhook_secret_encrypted
-    || !await signedByShop(input.body, input.signature, await decryptSecret(seller.webhook_secret_encrypted, env))) return 401;
+    || !await signedByShop(input.body, input.signature, await decryptSecret(seller.webhook_secret_encrypted, env))) return { status: 401 };
   let message: unknown = null;
   try { message = JSON.parse(input.body); } catch { /* A signed message that says nothing is heard and dropped. */ }
   const order = input.topic === 'orders/paid' ? paidOrder(message) : null;
   const refund = input.topic === 'refunds/create' ? refundOf(message) : null;
   if (order) await recordSale(env.DB, seller.account_id, seller.rate_agreed ?? 0, order);
   if (refund) await recordRefund(env.DB, seller.account_id, refund);
-  await env.DB.prepare(`UPDATE sellers SET last_heard_at = datetime('now') WHERE account_id = ?`).bind(seller.account_id).run();
-  return 200;
+  const outsideId = input.topic?.startsWith('products/') && seller.last_synced_at ? productOf(message) : null;
+  // One change to a whole shop is an alert for every tea in it, so the hour is enough here.
+  await env.DB.prepare(`UPDATE sellers SET last_heard_at = datetime('now') WHERE account_id = ? AND (last_heard_at IS NULL OR last_heard_at < datetime('now', '-1 hour'))`).bind(seller.account_id).run();
+  return { status: 200, ...(outsideId ? { tea: { accountId: seller.account_id, outsideId } } : {}) };
+}
+
+/** The tea an alert named, read again from the shop's public side, which can be a moment behind the alert. A reading that fails is made up for by the daily one. */
+export async function rereadTea(env: SellerEnv, tea: { accountId: string; outsideId: string }): Promise<void> {
+  await new Promise(done => setTimeout(done, 2000));
+  try { await syncSeller(env, tea.accountId, {}, Infinity, fetch, tea.outsideId); }
+  catch (error) { console.error('A tea could not be read again', { accountId: tea.accountId, code: error instanceof SellerShopError ? error.code : 'failed' }); }
 }
 
 async function recordSale(db: D1Database, accountId: string, rate: number, order: PaidOrder): Promise<void> {

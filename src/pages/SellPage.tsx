@@ -347,13 +347,13 @@ function Counting({ page, save }: StepProps) {
   const step = useStep();
   const { address, key_saved, last_heard } = page.alerts;
   return (
-    <Step title="Count sales by themselves" done={last_heard ? `Working. Your shop last wrote on ${day(last_heard)}` : key_saved ? 'Set up. The first order will show here' : undefined}>
+    <Step title="Keep stock and sales in step" done={last_heard ? `Working. Your shop last wrote on ${day(last_heard)}` : key_saved ? 'Set up. It shows here once your shop writes' : undefined}>
       {!key_saved && <>
-        <p className={NOTE}>You can skip this and still sell. Without it, sales are counted by hand from the orders in your shop marked Teajia.</p>
+        <p className={NOTE}>With this, a tea that sells out in your shop is sold out here a moment later, and sales count themselves. You can skip it and still sell: Teajia then looks at your shop once a day, and sales are counted by hand from the orders marked Teajia.</p>
         <ol className={`${NOTE} mt-2 list-decimal space-y-2 pl-5`}>
           <li>Open Settings, then Notifications, then Webhooks.</li>
           <li>
-            Create two, both in JSON: one for <span className="text-tea-text">Order payment</span> and one for <span className="text-tea-text">Refund create</span>. Give each this address:
+            Create three, all in JSON: one for <span className="text-tea-text">Product update</span>, one for <span className="text-tea-text">Order payment</span> and one for <span className="text-tea-text">Refund create</span>. Give each this address:
             <span className="mt-1 flex flex-wrap items-center gap-3">
               <code className="min-w-0 break-all text-ui-13 text-tea-text">{address}</code>
               <Button variant="quiet" size="sm" type="button" onClick={() => { void navigator.clipboard?.writeText(address).then(() => setCopied(true)); }}>{copied ? 'Copied' : 'Copy'}</Button>
