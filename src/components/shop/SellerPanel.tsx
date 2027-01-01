@@ -1,6 +1,6 @@
-// Who sells a tea that is not the shop's own, said the same way in their
-// store, on the tea's page and in the order: their name, where it ships from,
-// and whether it reaches the person looking.
+// Where a seller's teas go, said in the order and on the seller's own page,
+// and who else here has the same tea. Their store and their teas' pages are the
+// shop's own and carry none of this (Adrian, 2027-01-01).
 
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
@@ -9,7 +9,6 @@ import { buildPublicProductHref } from '../../lib/publicProductNavigation';
 import { fetchAlsoFrom } from '../../lib/sellerAsks';
 import { packMoney, sellerShipsTo } from '../../lib/sellerShop';
 import type { InventoryItem, TeaSeller } from '../../types';
-import { QUIET_LINK } from '../../pages/wisdom/frame';
 import { GroupHead } from '../people/immersive';
 import { useShopPrice } from './shopPrice';
 
@@ -28,44 +27,21 @@ export function ShipToPicker({ id }: { id: string }) {
 }
 
 /** So few countries that naming them says it all, wherever the reader is. */
-export const shipsToFew = (seller: TeaSeller) => seller.shipsTo.length > 0 && seller.shipsTo.length <= 3;
+const shipsToFew = (seller: TeaSeller) => seller.shipsTo.length > 0 && seller.shipsTo.length <= 3;
 
-/** One sentence on whether it reaches them. `brief` stands under the seller's own name and always says where they ship. */
-export function ShippingWords({ seller, brief }: { seller: TeaSeller; brief?: boolean }) {
+/** One sentence on whether it reaches them. */
+export function ShippingWords({ seller }: { seller: TeaSeller }) {
   const [country] = useShipCountry();
   const reaches = sellerShipsTo(seller, country);
   const few = shipsToFew(seller);
   return (
     <p role="status" className={`font-body text-ui-14 ${reaches ? 'text-tea-text-sec' : 'text-tea-text'}`} data-testid="seller-shipping">
-      {few && brief ? `Ships ${goesOnlyTo(seller.shipsTo)}.`
-        : few && !(country && reaches) ? `${seller.name} ships ${goesOnlyTo(seller.shipsTo)}.`
+      {few && !(country && reaches) ? `${seller.name} ships ${goesOnlyTo(seller.shipsTo)}.`
         : !country ? 'Choose your country to see if it reaches you.'
         : !reaches ? `${seller.name} does not ship to ${theCountry(country)}.`
         : seller.shipsTo.length ? `Ships to ${theCountry(country)}${seller.shipsFrom && seller.shipsFrom !== country ? ` from ${theCountry(seller.shipsFrom)}` : ''}.`
         : `${seller.name} confirms shipping to ${theCountry(country)} at checkout.`}
     </p>
-  );
-}
-
-/** On the tea's page, before anyone adds it: whose it is, who found it, and whether it reaches them. */
-export function SellerPanel({ item }: { item: InventoryItem }) {
-  const { seller, foundBy } = item;
-  if (!seller) return null;
-
-  return (
-    <section aria-label={`Sold by ${seller.name}`} className="mx-5 mt-6 space-y-2 border-y border-tea-border py-4 lg:mx-0" data-testid="seller-panel">
-      <p className="font-display text-ui-20 leading-tight text-tea-text">Sold and shipped by <Link to={`/store/${encodeURIComponent(seller.slug)}`} className={QUIET_LINK}>{seller.name}</Link></p>
-      {foundBy && (
-        <p className="font-body text-ui-14 text-tea-text-sec">
-          Found by <Link to={`/people/${encodeURIComponent(foundBy.slug)}`} className={QUIET_LINK}>{foundBy.name}</Link>
-        </p>
-      )}
-
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
-        <ShippingWords seller={seller} />
-        <ShipToPicker id={`ship-to-${item.id}`} />
-      </div>
-    </section>
   );
 }
 

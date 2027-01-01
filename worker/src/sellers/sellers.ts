@@ -48,7 +48,7 @@ export class SellerInputError extends Error {
 
 /** One word before teajia.com, and the ones Teajia keeps for itself. */
 const ADDRESS = /^[a-z0-9][a-z0-9-]{1,40}[a-z0-9]$/;
-const NOT_A_SELLER = new Set(['www', 'api', 'media', 'mail', 'app', 'admin', 'shop', 'mcp', 'cdn', 'static', 'staging', 'dev', 'test',
+export const NOT_A_SELLER = new Set(['www', 'api', 'media', 'mail', 'app', 'admin', 'shop', 'mcp', 'cdn', 'static', 'staging', 'dev', 'test',
   'au', 'bali', 'blog', 'help', 'status', 'auth', 'login', 'pay', 'email', 'smtp', 'imap', 'ftp', 'teajia',
   'send', 'resend', 'mx', 'pop', 'webmail', 'autodiscover', 'autoconfig', 'links', 'click', 'track', 'ns1', 'ns2', 'docs', 'support', 'beta', 'preview', 'store', 'account', 'id', 'files', 'images', 'photos']);
 
@@ -569,26 +569,11 @@ export async function withSellerPacks(
   });
 }
 
-/**
- * Where a seller's own word before teajia.com leads: their store once they are
- * open, and Teajia until then. It forwards rather than serving a second copy,
- * because a sign-in, a cart and a Tea Chest belong to one address, and search
- * engines should find one page. Null for an address that is not a seller's.
- */
-export async function sellerAddress(db: D1Database, hostname: string): Promise<string | null> {
-  const word = /^([a-z0-9-]+)\.teajia\.com$/.exec(hostname.toLowerCase())?.[1];
-  if (!word || NOT_A_SELLER.has(word)) return null;
-  const found = await db.prepare(`SELECT a.slug FROM seller_addresses w
-      JOIN accounts a ON a.id = w.account_id AND a.public_enabled = 1 AND a.status = 'active' WHERE w.word = ?`).bind(word).first<{ slug: string }>();
-  return `https://www.teajia.com/${found ? `store/${encodeURIComponent(found.slug)}` : ''}`;
-}
-
-
-/** The open seller a tea belongs to, by its id or its readable address. */
-export async function sellerOfTea(db: D1Database, key: string): Promise<string | null> {
+/** The open seller a tea belongs to, by its id or its readable address. `shownTo` is a store this request was let into before it opens (address.ts). */
+export async function sellerOfTea(db: D1Database, key: string, shownTo: string | null = null): Promise<string | null> {
   return (await db.prepare(`SELECT p.account_id FROM products p JOIN sellers s ON s.account_id = p.account_id
-    JOIN accounts a ON a.id = p.account_id AND a.public_enabled = 1 AND a.status = 'active' WHERE p.id = ?1 OR p.slug = ?1 LIMIT 1`)
-    .bind(key).first<{ account_id: string }>())?.account_id ?? null;
+    JOIN accounts a ON a.id = p.account_id AND (a.public_enabled = 1 OR a.id = ?2) AND a.status = 'active' WHERE p.id = ?1 OR p.slug = ?1 LIMIT 1`)
+    .bind(key, shownTo).first<{ account_id: string }>())?.account_id ?? null;
 }
 
 /** Who else here has the same tea, when one of the two is a seller. */

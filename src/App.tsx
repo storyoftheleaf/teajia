@@ -5,7 +5,7 @@ import { LessonsOutline, OfferingsOutline, ReadStoriesOutline, ShopOutline, TeaT
 import { lazyPreload, lazyWithRetry } from './lib/lazyWithRetry';
 import { installIntentPreload, registerRoutePreloads } from './lib/routePreload';
 import { teaTableOpen } from './lib/teaTable'; import { favouritesOpen } from './lib/favouritesOpen';
-import { Routes, Route, Navigate, useLocation, useNavigate, type Location } from 'react-router-dom';
+import { Routes, Route, Navigate, useNavigate, type Location } from 'react-router-dom';
 import { useRouteScroll } from './hooks/useRouteScroll';
 import { useFrontKey } from './lib/barFront';
 import { FollowRenamedPerson } from './pages/renamedPeople';
@@ -193,7 +193,7 @@ import { addToSellerOrder } from './lib/sellerCart';
 import { api } from './lib/api';
 import { authPagePath } from './lib/authNavigation';
 import { classifyIncident } from './lib/incidents';
-import { currentHostStoreSlug } from './lib/storeHost';
+import { currentHostStoreSlug, sellerAtThisAddress, useLocationHere } from './lib/storeHost';
 import {
   canAddToStoreCart,
   resolveCartContactStoreSlug,
@@ -296,7 +296,7 @@ const AppContent = () => {
     return () => window.removeEventListener('pointerdown', handler as EventListener);
   }, []);
 
-  const location = useLocation();
+  const location = useLocationHere();
   const restoreReadingOffset = /^\/(?:article|read)\//.test(location.pathname)
     && articleReturnLink(location.key)?.scrollY !== undefined;
   // Grid taps keep Shop mounted behind AlcoveModal, preserving scroll and
@@ -1133,9 +1133,9 @@ const AppContent = () => {
                 <Route path="/shop" element={
                   <ErrorBoundary>
                     <Suspense fallback={<ShopOutline />}>
-                      <div className="w-full">
+                      {sellerAtThisAddress() ? <Storefront key={shopOpening} slug={sellerAtThisAddress()!} onAddToCart={handleAddToCart} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cartCount} /> : <div className="w-full">
                         <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cartCount} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
-                      </div>
+                      </div>}
                     </Suspense>
                   </ErrorBoundary>
                 } />

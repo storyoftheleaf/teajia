@@ -59,6 +59,7 @@ beforeEach(() => {
       photosAsked.push(String(url));
       return String(url).includes('broken') ? new Response('gone', { status: 404 }) : new Response(JPEG, { headers: { 'Content-Type': 'image/jpeg' } });
     }
+    if (String(url).startsWith('https://www.teajia.com/')) return new Response('<!doctype html><html><head><title>Teajia</title></head></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8', ETag: '"x"' } });
     if (!String(url).startsWith(`https://${HOST}/api/`)) throw new Error(`No door to ${url}`);
     if (shop.down) return new Response('busy', { status: 503 });
     const { query, variables } = JSON.parse(init.body);
@@ -440,16 +441,54 @@ describe('on the shelf', () => {
     expect(await post(db, link, { story: 'Something else' })).toMatchObject({ status: 400, code: 'page_open' });
   });
 
-  it('forwards a seller’s own address to their store only once they are open', async () => {
+  it('serves the shop at a seller’s own address, to anyone once open and until then only to who came by its view link', async () => {
     const db = await makeDb();
-    await invited(db);
-    await confirmed(db, 'change_seller', { seller: 'leafroom', addresses: ['leafroom.teajia.com', 'leaf-room'] });
-    const where = async (host: string) => (await send(db, '/', {}, host)).headers.get('Location');
-    expect(await where('leafroom.teajia.com')).toBe('https://www.teajia.com/');
+    const { link } = await invited(db);
+    const { teas } = await read(db, link);
+    const ids = teas.map((tea: any) => tea.id);
+    await post(db, link, { pick: ids, ships_from: 'US' });
+    await confirmed(db, 'change_seller', { seller: 'leafroom', approve: ids, addresses: ['leafroom.teajia.com', 'leaf-room'] });
+    const at = (path: string, cookie = '', host = 'leafroom.teajia.com') => send(db, path, cookie ? { headers: { Cookie: cookie } } : {}, host);
+    const where = async (path: string, cookie = '', host?: string) => (await at(path, cookie, host)).headers.get('Location');
+
+    // Nobody who only found the address sees anything, by any door.
+    for (const path of ['/', '/shop', '/api/s/leafroom', '/api/s/leafroom/products', '/?view=guess', '/shop?view=']) expect(await where(path), path).toBe('https://www.teajia.com/');
+
+    const { view_link } = await read(db, link);
+    expect(view_link).toMatch(/^https:\/\/leafroom\.teajia\.com\/\?view=[0-9a-f]{32}$/);
+    expect(link).not.toContain(new URL(view_link).searchParams.get('view')!);
+    const shown = await at(new URL(view_link).pathname + new URL(view_link).search);
+    expect([shown.status, shown.headers.get('Location')]).toEqual([302, '/shop']);
+    const cookie = shown.headers.get('Set-Cookie')!;
+    expect(cookie).toMatch(/HttpOnly; SameSite=Lax; Secure$/);
+    const key = cookie.split(';')[0];
+
+    const shop = await at('/shop', key);
+    expect(await shop.text()).toContain('<head><meta name="teajia-store" content="leafroom">');
+    expect([shop.headers.get('X-Robots-Tag'), shop.headers.get('Cache-Control')]).toEqual(['noindex, nofollow', 'no-store']);
+    expect(await (await at('/api/s/leafroom', key)).json()).toMatchObject({ slug: 'leafroom', seller: { slug: 'leafroom' } });
+    const list = await at('/api/s/leafroom/products', key);
+    expect(list.headers.get('Cache-Control')).toBe('private, no-store');
+    const [first] = await list.json() as any[];
+    expect(await (await at(`/api/products/public/${first.slug}`, key)).json()).toMatchObject({ id: first.id, seller: { slug: 'leafroom' } });
+    expect(await (await at(`/api/s/leafroom/products/${first.slug}`, key)).json()).toMatchObject({ id: first.id });
+
+    // The key opens this one address and no other, and never the site's own.
+    expect((await send(db, '/api/s/leafroom/products', { headers: { Cookie: key } })).status).toBe(404);
+    expect((await send(db, `/api/products/public/${first.slug}`, { headers: { Cookie: key } })).status).toBe(404);
+
     db.sqlite.exec("UPDATE accounts SET public_enabled = 1 WHERE slug = 'leafroom'");
-    expect(await where('leafroom.teajia.com')).toBe('https://www.teajia.com/store/leafroom');
-    expect(await where('leaf-room.teajia.com')).toBe('https://www.teajia.com/store/leafroom');
+    expect(await where('/')).toBe('/shop');
+    expect(await where('/', '', 'leaf-room.teajia.com')).toBe('/shop');
+    expect((await at('/shop')).headers.get('X-Robots-Tag')).toBeNull();
+    expect((await read(db, link)).view_link).toBeNull();
     expect(await confirmed(db, 'change_seller', { seller: 'leafroom', addresses: ['www'] })).toMatchObject({ error: 'address' });
+  });
+
+  it('gives no view link before the share is set, since the address does not exist yet', async () => {
+    const db = await makeDb();
+    const { link } = await invited(db, { ...INVITE, share_percent: undefined });
+    expect(await read(db, link)).toMatchObject({ web_address: 'leafroom.teajia.com', view_link: null });
   });
 });
 

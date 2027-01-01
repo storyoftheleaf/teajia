@@ -23,6 +23,8 @@ export interface SellerPageTea {
 export interface SellerPageData {
   name: string;
   web_address: string | null;
+  /** Opens their store as buyers will see it, before it is open. Null until the share is set, and once anyone can. */
+  view_link?: string | null;
   stage: 'invited' | 'choosing' | 'agreed' | 'open';
   paused: boolean;
   shop: { address: string; name: string; currency: string; last_read: string | null; trouble: string | null } | null;

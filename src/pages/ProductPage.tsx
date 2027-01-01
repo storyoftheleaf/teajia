@@ -18,7 +18,8 @@ import type { InventoryItem } from '../types';
 import type { Product } from '../admin/types';
 import { useAppStore } from '../lib/store';
 import { tastingReturnPath } from '../lib/authNavigation';
-import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam, shelfOf } from '../lib/publicProductNavigation';
+import { buildPublicProductHref, DEFAULT_PUBLIC_STORE_SLUG, findProductByRouteParam } from '../lib/publicProductNavigation';
+import { shelfOf } from '../lib/storeHost';
 import { fetchStore, fetchStoreProduct } from '../lib/storefrontApi';
 import { resolveContactChannels } from '../lib/contact';
 import { teawareUnitPrice } from '../lib/teawareOrder';
@@ -554,8 +555,8 @@ export const ProductPage: React.FC<ProductPageProps> = ({ onAddToCart, onCartCli
       </Helmet>}
 
       <ProductDetailPageContext.Provider value={{
-        shopHref: sellerStore ? `/store/${encodeURIComponent(sellerStore.slug)}` : shopHref,
-        shopName: sellerStore?.name, crumbType: sellerStore && !item.seller ? null : crumbType, selectedBy, onCartClick, cartItemCount,
+        shopHref: item.seller ? shelfOf(item) : sellerStore ? `/store/${encodeURIComponent(sellerStore.slug)}` : shopHref,
+        shopName: item.seller ? undefined : sellerStore?.name, crumbType: sellerStore && !item.seller ? null : crumbType, selectedBy, onCartClick, cartItemCount,
         onBack: link?.onBack ?? (backText ? () => navigate(-1) : undefined),
         backText,
         underNav: yoursLine

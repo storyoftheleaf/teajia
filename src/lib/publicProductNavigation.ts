@@ -59,10 +59,6 @@ export function buildPublicProductHref(source: PublicProductLinkSource, fallback
   return addStoreToProductPath(`/shop/product/${encodeURIComponent(segment)}`, storeSlug);
 }
 
-/** The shelf a tea's own page leads back to: its seller's store, or the shop. */
-export const shelfOf = (item: { seller?: { slug: string } }, storeSlug?: string | null): string =>
-  item.seller ? `/store/${encodeURIComponent(item.seller.slug)}` : storeSlug ? `/shop?store=${encodeURIComponent(storeSlug)}` : '/shop';
-
 /** Keep the originating shop when a public catalog opens a product. */
 export function inventoryProductHref(item: PublicProductLinkSource, search: string, persistedSlug: string | null): string {
   const store = cleanSlug(new URLSearchParams(search).get('store')) ?? cleanSlug(persistedSlug);

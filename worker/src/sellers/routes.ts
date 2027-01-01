@@ -2,6 +2,7 @@
 // own small piece of the worker, so the rules in sellers.ts and sales.ts can be
 // read without them.
 
+import { viewLink } from './address';
 import { hearShop, salesOf } from './sales';
 import {
   changeByLink, connectShop, decideSeller, handOverCart, inviteSeller, listSellers, reachOf, readHandoff, SellerInputError, sellerByLink, sellerBySlug, sellerPerson, sellerSummary, sellerTeas, sellerWords, stageOf,
@@ -16,13 +17,15 @@ export const sellerNotFound = () => answer({ error: 'This link is not open.', co
 
 /** Everything the seller's own page shows. The link is theirs and the owner's, so nothing here is for buyers. */
 export async function sellerPage(env: SellerEnv, seller: SellerRow, apiOrigin: string): Promise<Response> {
-  const [teas, person, sales, own, photos] = await Promise.all([
+  const [teas, person, sales, own, photos, view] = await Promise.all([
     sellerTeas(env.DB, seller.account_id), sellerPerson(env.DB, seller.person_id), salesOf(env.DB, seller),
     sellerWords(env.DB, seller.account_id),
     env.DB.prepare(`SELECT COALESCE(SUM(json_array_length(photos_waiting)), 0) AS waiting FROM seller_teas WHERE account_id = ? AND photos_waiting <> '[]'`).bind(seller.account_id).first<{ waiting: number }>(),
+    // The address exists once the owner has set the share (deploy-worker.yml).
+    seller.public_enabled || seller.rate_offered === null ? null : viewLink(env.DB, seller),
   ]);
   return answer({
-    name: seller.name, web_address: own.length ? `${own[0]}.teajia.com` : null, stage: stageOf(seller), paused: seller.paused === 1,
+    name: seller.name, web_address: own.length ? `${own[0]}.teajia.com` : null, view_link: view, stage: stageOf(seller), paused: seller.paused === 1,
     shop: seller.shop_host && { address: seller.shop_host, name: seller.shop_name, currency: seller.currency, last_read: seller.last_synced_at, trouble: seller.last_sync_error },
     ships_from: seller.ships_from, ships_to: reachOf(seller), ships_limited: seller.ships_only_to !== null, photos_coming: photos!.waiting, not_teas: JSON.parse(seller.left_out),
     teas, person: person && { slug: person.id, name: person.display_name, story: person.story, portrait_url: person.portrait_url, voice_clip_url: person.voice_clip_url },

@@ -37,9 +37,11 @@ import { FavouriteButton } from './FavouriteButton';
 import { Heart, Share } from 'lucide-react';
 import { Button } from '../shared/Button';
 import { resolveProductResearch } from '../../wisdom/productResearch';
-import { buildPublicProductHref, shelfOf } from '../../lib/publicProductNavigation';
+import { buildPublicProductHref } from '../../lib/publicProductNavigation';
+import { shelfOf } from '../../lib/storeHost';
 import { inOneSize } from '../../lib/sellerShop';
-import { AlsoFrom, SellerPanel } from './SellerPanel';
+import { entryFromWords } from './entryFromWords';
+import { AlsoFrom } from './SellerPanel';
 import { useSellerSizes } from './useSellerSizes';
 import { siteUrl, useCardShare } from '../shared/CardShare';
 import { maximumCartPackGrams, minimumOrderGrams, quoteGrams, sellUnitOf } from '../../lib/teaPricing';
@@ -543,13 +545,13 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
   const approvedForPage = entryCarriesNamedHistory
     ? (publicFacts.namedTeaId ? approvedEntry : undefined)
     : (publicFacts.namedTeaId ? undefined : approvedEntry);
-  const composed = layout === 'page' && item.category === 'tea'
-    ? wisdomListing.composed ?? approvedForPage
-    : undefined;
+  const teaPage = layout === 'page' && item.category === 'tea';
+  const written = teaPage ? wisdomListing.composed ?? approvedForPage : undefined;
   const entryClaims = wisdomListing.composed ? wisdomListing.claims : GENERATED_CLAIMS;
-  const wisdomPassages = layout === 'page' && item.category === 'tea' && !composed
+  const wisdomPassages = teaPage && !written
     ? resolveListingPassages(publicFacts, wisdomListing.claims, wisdomListing.publicPages)
     : EMPTY_LISTING_PASSAGES;
+  const composed = written ?? (teaPage ? entryFromWords(item, wisdomPassages.passages.map(passage => passage.claim.claimId)) : undefined);
 
   // 4. Character: exact product tasting and cited shared potential remain separate.
   const characterBand = (
@@ -662,7 +664,6 @@ export const AlcoveCard: React.FC<AlcoveCardProps> = ({ item, onAddToCart, onClo
           : linkFooter !== undefined ? linkFooter ?? undefined
           : wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('docked')}
         ledger={privatePreview || linkFooter !== undefined || wisdomPilot?.externalReference || item.ordersPaused ? undefined : commerceFooter('ledger')}
-        seller={linkFooter === undefined && item.seller && <SellerPanel item={item} />}
         privatePreview={Boolean(privatePreview)}
         teaOrder
         tasting={characterBand}

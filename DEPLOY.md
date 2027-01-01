@@ -29,8 +29,8 @@ True local deploys (requires Cloudflare auth):
 
 ```bash
 # Worker — migrations first, then code, same order as CI.
-# This takes down open sellers' own addresses (<shop>.teajia.com), which only the
-# deploy-worker workflow names; run it afterwards when any seller is open.
+# This takes down sellers' own addresses (<shop>.teajia.com), which only the
+# deploy-worker workflow names; run it afterwards when any seller has one.
 cd worker
 npx wrangler d1 migrations apply teajia-db --remote
 npx wrangler deploy
