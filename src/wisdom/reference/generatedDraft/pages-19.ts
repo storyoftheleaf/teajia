@@ -456,6 +456,11 @@ export const PART: readonly DraftReferencePage[] = [
         "key": "reading-the-label",
         "label": "What the mark tells a buyer, and what it does not",
         "sourceIds": []
+      },
+      {
+        "key": "basket-number",
+        "label": "Reading the number on a basket",
+        "sourceIds": []
       }
     ]
   },

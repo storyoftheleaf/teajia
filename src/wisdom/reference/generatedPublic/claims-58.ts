@@ -3,6 +3,42 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "yancha:ageing",
+    "pageId": "yancha",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Wuyi rock tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "wuyi mountains"
+      ],
+      "type": "Oolong",
+      "name_any": [
+        "yancha",
+        "rock",
+        "rougui",
+        "meizhan",
+        "pao",
+        "xian",
+        "zhuangyuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "返青",
+        "pinyin": "fǎn qīng",
+        "gloss": "going green again"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oolong from the Wuyi mountains; Da Hong Pao, Rougui, Shui Xian and Meizhan only on teas named for them",
+    "text": "Well-made medium to full roast Wuyi tea is the kind kept for years; light roast is for early drinking and is the most likely to go green again, a raw, sour or muddy taste that comes from damp or under-dried tea and is the main fault of stored rock tea. The heavier the roast, the longer the tea is said to stay good. With age the sharp roast softens, the liquor grows thicker and smoother and the high aroma fades. A tea that has gone green can be roasted again at low heat to drive out the moisture, a skilled job that costs some quality each time. Keep it sealed, dry, cool and away from strong smells, and look at it now and then.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "yancha:brewing",
     "pageId": "yancha",
     "sectionKey": "brewing",
@@ -897,73 +933,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "an-yellowing-time-2019",
       "fan-yellowing-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yi-bang-village-yunnan:forest-gardens",
-    "pageId": "yi-bang-village-yunnan",
-    "sectionKey": "forest-gardens",
-    "label": "Gardens in the forest",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yibang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曼松",
-        "pinyin": "Mànsōng",
-        "gloss": "a village of Yibang"
-      },
-      {
-        "original": "曼拱",
-        "pinyin": "Màngǒng",
-        "gloss": "a village of Yibang"
-      },
-      {
-        "original": "大黑林",
-        "pinyin": "Dàhēi lín",
-        "gloss": "big dark forest"
-      }
-    ],
-    "rev": 1,
-    "scope": "Old gardens and villages of Yibang",
-    "text": "Most of the old tea that is left stands around the villages of Malishu, Yibang and Mangong. About 4 km from Mangong, tea trees grow inside the Dahei Forest, the big dark forest, among tall old growth and close to a stretch of the old tea horse road. Mansong, another village on this mountain, has a name of its own as a source of Qing tribute tea, and its tea is often sold as Mansong with no mention of Yibang.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p31"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "yi-bang-village-yunnan:history-history",
-    "pageId": "yi-bang-village-yunnan",
-    "sectionKey": "history-history",
-    "label": "The capital of the tea mountains",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "yibang"
-      ]
-    },
-    "terms": [
-      {
-        "original": "曹当斋",
-        "pinyin": "Cáo Dāngzhāi",
-        "gloss": "Cao Dangzhai, Qing local chief of Yibang"
-      }
-    ],
-    "rev": 2,
-    "scope": "Qing rise and later decline of Yibang",
-    "text": "In 1735 Cao Dangzhai was put in charge of the Six Great Tea Mountains, with his seat at Yibang, and his family looked after them for nearly two hundred years. Traders from Sichuan, Jiangxi and Shiping poured in, and by 1755 the town had temples and guild halls. War, disease and closed trade routes then emptied it.",
-    "sourceIds": [
-      "global-tea-hut-2021-06-p25",
-      "global-tea-hut-2021-06-p31"
     ],
     "reviewState": "approved"
   }

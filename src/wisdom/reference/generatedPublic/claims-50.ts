@@ -706,6 +706,35 @@ export const PART: readonly PublicClaim[] = [
     "reviewState": "approved"
   },
   {
+    "claimId": "three-cranes:basket-number",
+    "pageId": "three-cranes",
+    "sectionKey": "basket-number",
+    "label": "Reading the number on a basket",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "three-cranes"
+    },
+    "terms": [
+      {
+        "original": "小箩茶",
+        "pinyin": "xiǎo luó chá",
+        "gloss": "small basket tea"
+      },
+      {
+        "original": "大箩茶",
+        "pinyin": "dà luó chá",
+        "gloss": "large basket tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "How Wuzhou Tea Factory numbers its small and large Three Cranes baskets; not other makers' numbers.",
+    "text": "On Three Cranes tea, the small baskets usually carry four digits. The first is the grade of the leaf, with 0 for special grade and 1 for first. The second is the last digit of the year the tea was put away to age, and the last two are the batch. So a basket marked 2506, sold as tea from 2015, is second grade, batch 06. One digit for the year leaves a question open: a 5 can mean 2005 or 2015, and the rest of the label has to settle it.\n\nThe big baskets usually carry five digits and put the year first. A 5 follows for the Wuzhou factory, then the grade and the batch. So 85109 is first grade from 2008. Newer numbers give the year two digits, and 21001 is special grade from 2021.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "three-cranes:definition",
     "pageId": "three-cranes",
     "sectionKey": "definition",
@@ -761,9 +790,9 @@ export const PART: readonly PublicClaim[] = [
       "grade": "three-cranes"
     },
     "terms": [],
-    "rev": 1,
-    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label; the meaning of the numeric codes is not covered.",
-    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description.",
+    "rev": 2,
+    "scope": "What a buyer can and cannot learn from the Three Cranes name on a Liu Bao label, and that the number holds grade, year and batch.",
+    "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade such as third grade. Many labels also carry a number of four or five digits after the brand name. It holds the grade, the year the tea was put away to age and the batch.",
     "sourceIds": [],
     "reviewState": "approved"
   },
@@ -916,45 +945,6 @@ export const PART: readonly PublicClaim[] = [
       "global-tea-hut-2014-09-p15",
       "wikipedia-puer"
     ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-bing:making",
-    "pageId": "tie-bing",
-    "sectionKey": "making",
-    "label": "Metal in place of cloth",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Pressing method compared with stone and cloth",
-    "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
-    "sourceIds": [
-      "global-tea-hut-2014-09-p15",
-      "wikipedia-puer"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-bing:notice",
-    "pageId": "tie-bing",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "tie-bing"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Physical and sensory notes, raw iron cakes",
-    "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
-    "sourceIds": [],
     "reviewState": "approved"
   }
 ];

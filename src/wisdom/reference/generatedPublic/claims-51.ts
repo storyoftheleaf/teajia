@@ -3,6 +3,45 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tie-bing:making",
+    "pageId": "tie-bing",
+    "sectionKey": "making",
+    "label": "Metal in place of cloth",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pressing method compared with stone and cloth",
+    "text": "Most cakes are steamed, gathered into a cloth bag, twisted shut and pressed under a stone block, traditionally with someone standing on it. The knot of cloth leaves a hollow in the back. An iron cake skips the bag, so steamed leaf meets metal and there is no knot to leave its mark. The back comes out flat, and the edge stands squarer than the soft, rounded rim of a cake shaped in cloth.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "wikipedia-puer"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tie-bing:notice",
+    "pageId": "tie-bing",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tie-bing"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Physical and sensory notes, raw iron cakes",
+    "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tie-guan-yin:clone-why",
     "pageId": "tie-guan-yin",
     "sectionKey": "clone-why",
@@ -907,49 +946,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "The name story, told as a story",
     "text": "In some accounts this tea is also called Jiang Mu Xiang, ginger root, for a light ginger warmth in the cup. The grander name comes with a story: when the tea was being made, its scent rose so strongly that it seemed to go on up to the sky. The two names are not always given to the same bush.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tongmu-village-wuyi:bushes-why",
-    "pageId": "tongmu-village-wuyi",
-    "sectionKey": "bushes-why",
-    "label": "What the DNA of the old bushes shows",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "tongmu"
-      ]
-    },
-    "terms": [
-      {
-        "original": "菜茶",
-        "pinyin": "càichá",
-        "gloss": "Cai Cha, vegetable tea"
-      },
-      {
-        "original": "星村",
-        "pinyin": "Xīngcūn",
-        "gloss": "Xingcun, a town on the rock tea side"
-      },
-      {
-        "original": "桐木关",
-        "pinyin": "Tóngmù Guān",
-        "gloss": "Tongmu pass"
-      },
-      {
-        "original": "建阳",
-        "pinyin": "Jiànyáng",
-        "gloss": "Jianyang, a district of northern Fujian"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
-    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
-    "sourceIds": [
-      "liu-2022-wuyi-snp"
-    ],
     "reviewState": "approved"
   }
 ];

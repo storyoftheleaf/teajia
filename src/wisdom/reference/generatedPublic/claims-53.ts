@@ -3,6 +3,56 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "valle-del-cauca:where-it-is",
+    "pageId": "valle-del-cauca",
+    "sectionKey": "where-it-is",
+    "label": "Where Valle del Cauca is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "valle del cauca"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "The department's location and land",
+    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
+    "sourceIds": [
+      "wikipedia-valle-del-cauca"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "wakocha:definition",
+    "pageId": "wakocha",
+    "sectionKey": "definition",
+    "label": "Red tea from Japan",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Red",
+      "origin_includes": [
+        "japan"
+      ],
+      "name_any": [
+        "wakocha",
+        "japanese black tea",
+        "japanese red tea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Wakocha just means Japanese red tea. Many of the bushes were planted for green tea, and the red tea they give is mild and soft. The name is young. It was suggested in 2003, after farmers had begun to make red tea again.",
+    "sourceIds": [
+      "sohu-japanese-red-tea-2017"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "wakocha:snow-story",
     "pageId": "wakocha",
     "sectionKey": "snow-story",
@@ -900,58 +950,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Sensory and visual signs",
     "text": "People often notice a white bloom on the surface, darker and looser leaf, a red to deep brown cup from a fairly young tea, a smell of cellar or earth that fades with airing, and a thick, smooth taste with little astringency.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wet-stored:water-why",
-    "pageId": "wet-stored",
-    "sectionKey": "water-why",
-    "label": "What the water switches on",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Measured effects of humidity on raw pu'er",
-    "text": "The measure that matters is water activity, the share of water in the leaf that is free for life and chemistry to use. A 2026 study of stored raw pu'er found microbes more active above 0.60. It judged 0.60 to 0.70 the best range, and saw unwanted smells forming above 0.70. A comparison of teas kept 13 years in different places linked wet, hot stores with a mellower taste, and dry, cold ones with more savour and astringency. So damp does two things at once: it brings the tea on, and past a point it spoils the smell.",
-    "sourceIds": [
-      "aw-puerh-storage-2026",
-      "zhang-storage-environments-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wet-stored:year-unknown-story",
-    "pageId": "wet-stored",
-    "sectionKey": "year-unknown-story",
-    "label": "A tea called Year Unknown",
-    "axis": "maker_history",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "wet-stored"
-    },
-    "terms": [
-      {
-        "original": "不知年",
-        "pinyin": "bù zhī nián",
-        "gloss": "Year Unknown"
-      },
-      {
-        "original": "珍藏",
-        "pinyin": "zhēncáng",
-        "gloss": "Collector’s Treasure"
-      }
-    ],
-    "rev": 1,
-    "scope": "Small Hong Kong tea shops since the 1970s.",
-    "text": "Loose tea straight from a damp cellar smells of the cellar. Give it a few years somewhere drier and it turns rich and smooth.\n\nSmall shops in Hong Kong found that out through saving money. In the 1970s a shopkeeper noticed that the same batch of pu'er cost more two years later. So he bought ten sacks at a time, sold five and put five away for the next year, and thought of the difference as interest. The five that waited in his own dry store also tasted better.\n\nShops didn't sell pu'er by its factory number. They made up names, and the grandest names went to the oldest tea. One was Collector's Treasure. Another was Year Unknown, which is at least honest.\n\nOne cake from 1988 was made partly with raw leaf and was no pleasure to drink when it was new. Its owner put it in a damp store to hurry it along. It stayed there much longer than he had planned. By the time it came out it was very good.",
-    "sourceIds": [
-      "global-tea-hut-2017-11-p49"
-    ],
     "reviewState": "approved"
   }
 ];

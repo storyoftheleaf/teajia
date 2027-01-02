@@ -3,6 +3,24 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "zi-juan:notice",
+    "pageId": "zi-juan",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "zi-juan"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Commonly repeated impressions of Zi Juan teas",
+    "text": "In teas made from Zi Juan, a dark purple-black leaf, a purplish or dusky liquor, and a bitterness and astringency that show early.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "zi-juan:origin",
     "pageId": "zi-juan",
     "sectionKey": "origin",
