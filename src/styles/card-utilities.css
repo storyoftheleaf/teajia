@@ -4415,6 +4415,8 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
 /* A tea opened from a link sits under the laptop header, never over it. */
 @media (min-width: 1024px) {
   .link-tea-page { top: var(--bar-top); }
+  /* Its own scroller already starts under the header. */
+  .link-tea-page .tea-product-reading[data-ledger] > .tea-product-ledger { inset-block-start: var(--space-8); }
   /* The tea page's paper is laid over the whole window; here it stops at the
      header too, or it greys the header out. */
   .link-tea-page .paper-ground::before { top: var(--bar-top); }
@@ -6641,8 +6643,8 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   .tea-product-reading[data-ledger] > * { grid-column: 1; min-inline-size: 0; }
   .tea-product-reading[data-ledger] > .tea-product-ledger {
     display: block; grid-column: 2; grid-row: 1 / span 40;
-    position: sticky; inset-block-start: var(--space-8); margin-block-start: var(--space-8);
-    max-block-size: calc(100vh - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
+    position: sticky; inset-block-start: calc(var(--bar-top) + var(--space-8)); margin-block-start: var(--space-8);
+    max-block-size: calc(100vh - var(--site-header-h) - var(--space-12)); overflow-y: auto; overscroll-behavior: contain;
   }
 }
 .order-ledger {

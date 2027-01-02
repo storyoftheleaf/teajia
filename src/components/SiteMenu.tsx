@@ -7,12 +7,12 @@ import { homeBarOpen } from '../lib/homeBar';
 // The phone's second door. The bottom bar has seven slots and the site has
 // more than seven places, so the left end of the bar opens this panel the way
 // the right end opens Your Table: left door is the site, right door is you,
-// the four words stay between them. It lists what the desktop rail carries
+// the four words stay between them. It lists what the laptop header carries
 // beyond the four words (search, sessions, people, places, tea wisdom, cart).
 // The Manage rooms are not here (Adrian, 2026-12-02): Your Table's brown row
 // carries them (2027-01-01), and Your Table lists the rest as doors.
 //
-// Desktop never mounts it: the rail already holds every one of these.
+// Desktop never mounts it: the header and footer hold these.
 
 interface SiteMenuProps {
   isOpen: boolean;

@@ -161,7 +161,7 @@ export default function AtlasTopicPage() {
                 >
                   <h2
                     id={`year-${year}-label`}
-                    className="font-display text-ui-20 leading-none text-tea-text-sec tabular-nums md:pt-3 md:sticky md:top-6 md:self-start"
+                    className="font-display text-ui-20 leading-none text-tea-text-sec tabular-nums md:pt-3 md:sticky md:top-6 lg:top-[calc(var(--bar-top)+1.5rem)] md:self-start"
                   >
                     {year}
                   </h2>

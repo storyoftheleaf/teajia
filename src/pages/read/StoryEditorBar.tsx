@@ -47,7 +47,7 @@ const barWrap = (editing: boolean): React.CSSProperties => {
   return {
     position: 'fixed',
     right: 'clamp(10px,2.5vw,20px)',
-    top: 'clamp(64px,9vh,84px)',
+    top: 'calc(var(--site-header-h) + clamp(64px,9vh,84px))',
     zIndex: 200,
     display: 'flex',
     flexDirection: 'column',

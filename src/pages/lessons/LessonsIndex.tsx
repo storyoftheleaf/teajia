@@ -480,7 +480,7 @@ const LessonsIndex: React.FC = () => {
           </section>
 
           {/* RIGHT: COVER RAIL (sticky) */}
-          <section aria-label={ROOM.rail} className="tj-craft-rail" style={{ position: 'sticky', top: 88, display: railCovers.length > 0 ? 'block' : 'none' }}>
+          <section aria-label={ROOM.rail} className="tj-craft-rail" style={{ position: 'sticky', top: 'max(88px, calc(var(--bar-top) + var(--space-6)))', display: railCovers.length > 0 ? 'block' : 'none' }}>
             <div style={{ ...READ_ROOM_LABEL, marginBottom: 18 }}>
               {ROOM.rail}
             </div>

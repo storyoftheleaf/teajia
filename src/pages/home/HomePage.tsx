@@ -59,8 +59,8 @@ function OwnerEditorBar() {
  *   reader comes to them, each with its meaning; the scroll ends in the motto,
  *   the invitation and the ways on (src/pages/home/HangingScroll.tsx).
  *
- * Every line of text starts at the same left edge, four rems past the
- * sidebar. Three sizes of type: display for titles, body for sentences and
+ * Every line of text starts at the same left edge, four rems in from the
+ * window's edge. Three sizes of type: display for titles, body for sentences and
  * for the grounding lines (which keep the live page's face exactly), meta
  * for the facts under them. The opener alone is bigger.
  *

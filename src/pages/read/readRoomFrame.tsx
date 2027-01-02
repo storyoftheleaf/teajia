@@ -196,7 +196,6 @@ export const readRoomCollapse = (room: string, rail: string) => `
     .${room} { grid-template-columns: minmax(0,1fr) !important; gap: 48px !important; }
     .${rail} { position: static !important; order: -1; }
   }
-  @media (min-width: 1024px) { .${rail} { top: calc(var(--bar-top) + var(--space-8)) !important; } }
 `;
 
 /** The two columns of a Read room front: contents, then the cover rail. */

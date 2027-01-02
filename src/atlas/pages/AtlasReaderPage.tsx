@@ -182,7 +182,7 @@ export default function AtlasReaderPage() {
           // Beside the text on a wide screen, so the issue stays in reach
           // through a long read; after the article on anything narrower.
           <aside className="mt-16 xl:mt-0" aria-labelledby="in-this-issue">
-            <div className="xl:sticky xl:top-8 xl:max-h-[calc(100vh-4rem)] xl:overflow-y-auto xl:pr-2">
+            <div className="xl:sticky xl:top-[calc(var(--bar-top)+2rem)] xl:max-h-[calc(100vh-4rem-var(--site-header-h))] xl:overflow-y-auto xl:pr-2">
               <h2 id="in-this-issue" className="font-display text-ui-20 text-tea-text mb-1">
                 <Link to={`${ATLAS_ROOT}/issue/${a.issue}`} className="hover:text-tea-gold-lt transition-colors">
                   In this issue

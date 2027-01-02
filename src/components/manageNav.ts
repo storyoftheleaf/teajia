@@ -17,7 +17,7 @@ import { ADMIN_CONNECTION_ROUTES, getVisibleAdminItemIds } from './navigationCon
 // what the shop puts out, running the shop), with the screens that job uses
 // under it. The plan and the reasoning: todo/plans/archive/manage-regroup.md.
 //
-// The desktop column beside the rail and the phone's site panel both read
+// The laptop header's second row and the phone's site panel both read
 // this list, so a room added here appears on
 // both, with the same word, and neither can drift from the other the way the
 // tool registry and the sidebar once did (Customers vs People, Contributors
@@ -59,7 +59,7 @@ export interface ManageNav {
   canCreateCollections: boolean;
   /**
    * The rooms the ACTIVE TABLE grants, with the legacy platform-staff escape
-   * hatch switched off. The rail may show a platform account every room at
+   * hatch switched off. The header may show a platform account every room at
    * every table; a door that opens onto a shop has to follow the table's own
    * grant, or a global owner sitting at a table as a member is handed a door
    * that refuses them on the other side.
