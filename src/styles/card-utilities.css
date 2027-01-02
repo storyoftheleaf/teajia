@@ -3687,7 +3687,7 @@ aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: them
 /* The bottom bar's upper bar on a phone (Adrian, 2026-12-07: "Dark upper
    storey", with "the add to order of eight"; 2026-12-08: "they need to have
    the same shape as the other bars"). Its own capsule, the navigation's
-   shape to the value: the same width, the same round ends, the same keyline,
+   shape: the same width and the same round ends,
    a small gap above the navigation, which stays whole. It is the price
    list's dark ground. A shop page's order bar is the one (ProductDetailLayout);
    the shop list has none, its search and filters live in its top bar
@@ -4032,8 +4032,7 @@ body:has(.commerce-dock) .site-footer {
 .cart-toast-band {
   color-scheme: dark;
   overflow: hidden;
-  /* The same keyline the navigation and the order bar draw, so the three
-     objects that share this corner of the phone share an edge. */
+  /* The order bar's keyline. */
   border: 1px solid var(--tea-keyline);
   border-radius: 26px;
   background: rgb(var(--tea-ledger-rgb) / 0.97);
@@ -4074,16 +4073,7 @@ body:has(.save-sheet) .cart-toast { visibility: hidden; }
   body:has(.save-sheet) :is(.commerce-dock, .bottom-nav-bar) { visibility: hidden; }
 }
 
-/* The navigation's own shadow. It lived in an inline style, which no rule can
-   override, so the docked case below could never take effect. */
-.bottom-nav-bar {
-  box-shadow:
-    0 10px 32px rgb(0 0 0 / 0.45),
-    0 2px 8px rgb(0 0 0 / 0.25),
-    inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
-}
-
-
+/* The supplier order sheet: the navigation drops its shadow. */
 body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   box-shadow: none;
 }

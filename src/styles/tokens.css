@@ -610,9 +610,8 @@
   /* Derived from --tea-gold-rgb at canonical alpha, keeps border/glow in sync with accent */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
-  /* The keyline the floating bottom assembly draws around itself: the
-     navigation capsule, the order bar docked on top of it, and the
-     add-to-cart confirmation above that. Stronger on dark, where a near-black
+  /* The keyline of what stands over the navigation: the order bar and the
+     add-to-cart confirmation (the navigation itself is a .capsule). Stronger on dark, where a near-black
      bar sits on a dark page and the edge is the only thing separating them;
      on light the bar is already at full contrast against pale paper and the
      same weight would read as an outline drawn around it. */
@@ -1391,7 +1390,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 }
 @media (pointer: coarse) and (max-width: 389px) {
   /* Borrow the inset beside the capsule, leaving the icons inside it. */
-  .bottom-nav-bar { --nav-hit-edge: min(calc(var(--bottom-nav-side) + var(--border-w)), var(--space-2)); }
+  .bottom-nav-bar { --nav-hit-edge: min(var(--bottom-nav-side), var(--space-2)); }
   .bottom-nav-center svg { max-block-size: var(--fs-ui-16); }
 }
 @media (pointer: coarse) and (max-width: 360px) {
@@ -1557,7 +1556,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 }
 /* Links inside one: a single word, or several sharing the capsule with a hairline between. */
 .capsule-link {
-  display: flex; align-items: center; justify-content: center; block-size: 46px; padding-inline: 18px;
+  display: flex; align-items: center; justify-content: center; block-size: 46px; min-inline-size: var(--tap-min); padding-inline: 18px;
   font-family: var(--font-body); font-weight: var(--fw-medium); font-size: 16px; white-space: nowrap; color: var(--tea-text);
   transition: color 200ms ease, background-color 200ms ease;
 }
