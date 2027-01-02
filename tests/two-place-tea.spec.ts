@@ -38,6 +38,9 @@ async function order(page: Page, part: RegExp, phone: boolean) {
   await expect(amounts).toContainText('ships from Hong Kong');
   await amounts.getByRole('button', { name: part }).click();
   await page.getByRole('button', { name: /^Add to order/ }).filter({ visible: true }).first().click();
+  // A phone's tea page shows the order in a passing note, so the walk opens it from the shop.
+  await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem('teajia-storage') ?? '{}').state?.publicCart?.length ?? 0)).toBe(1);
+  if (phone) await page.goto('/shop');
   await page.locator('button[aria-label="Open shopping cart"]:visible, button[aria-label="Cart"]:visible, button[aria-label^="Cart,"]:visible').first().click();
   await expect(page.getByRole('button', { name: 'Close cart', exact: true })).toBeVisible();
 }
