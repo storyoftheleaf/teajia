@@ -36,6 +36,7 @@ describe('teaTags', () => {
       { name: 'Aged Liu Bao', variant: 'Aged Liu Bao Tea' },
       { name: 'Malaysian Returned', variant: 'Malaysian Returned Liu Bao' },
       { name: '1111 Liu Bao Tea', chineseName: '1111 六堡茶' },
+      { name: '0211 Liubao' },
       // Its name says neither: Adrian did.
       { id: '7400ece7-a8ed-4328-b462-ac18178b9dfa', name: 'Bamboo Leaf Old Tea', variant: 'Bamboo Leaf Old Tea', chineseName: '1990年竹叶老茶' },
     ];

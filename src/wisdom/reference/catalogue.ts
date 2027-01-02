@@ -21,7 +21,7 @@ import {
 import { GENERATED_CLAIMS } from './wisdomData';
 import { listingFacts } from './listingFacts';
 import { appliesTo } from './listingPassages';
-import { styleOfLot } from '../../../shared/teaStyle';
+import { styleOfLot } from '../../../shared/styleOfLot';
 
 /**
  * A style page that is not itself a tea type (Liu Bao inside Dark) carries

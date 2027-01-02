@@ -299,7 +299,6 @@ const AppContent = () => {
   }, []);
 
   const location = useLocationHere();
-  usePageAddress(location);
   const restoreReadingOffset = /^\/(?:article|read)\//.test(location.pathname)
     && articleReturnLink(location.key)?.scrollY !== undefined;
   // Grid taps keep Shop mounted behind AlcoveModal, preserving scroll and
@@ -320,6 +319,7 @@ const AppContent = () => {
     shopStoreSlug,
   } = useAppStore();
   const cartCount = useAppStore(itemsInCart);
+  usePageAddress(location, shopStoreSlug);
   const { isAdmin, isAuthenticated, isSessionReady, completeSignIn } = useAuth();
   const syncEnabled = isAuthenticated && isSessionReady;
   // Start a download on intent. An idle main thread can still have a busy

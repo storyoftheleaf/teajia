@@ -783,7 +783,7 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   }
 
   if (address) {
-    const shelf = tag ? await tagMeta(tag, crawler ? worker : null, request.headers.get('X-Teajia-Store')) : DOOR_META['/shop'];
+    const shelf = tag ? await tagMeta(tag, crawler ? worker : null, request.headers.get('X-Teajia-Store') ?? url.searchParams.get('store')) : DOOR_META['/shop'];
     meta = { ...shelf, canonicalPath: address };
   }
 

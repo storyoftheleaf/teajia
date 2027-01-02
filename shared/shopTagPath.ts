@@ -3,9 +3,9 @@
 // "We should have tags, and I can share any"). The tags are the Wisdom Base's tea
 // families and styles; which teas carry one is teaTags (shared/teaStyle.ts).
 // This half holds only the addresses, so every page can ask for it cheaply.
-import tagIds from './shopTagIds.json';
+import { SHOP_TAG_IDS } from './shopTagIds';
 
-const TAGS = new Set<string>(tagIds);
+const TAGS = new Set(SHOP_TAG_IDS);
 
 /** The family a recorded type sits in, by the type's own words. */
 export const FAMILY: Record<string, string> = {
@@ -33,19 +33,23 @@ export function shopTagOfType(type: string): string | null {
 export const isShopPath = (pathname: string): boolean =>
   pathname === '/shop' || pathname.startsWith('/shop/') || shopTagAt(pathname) !== null;
 
-/** What an address says about one visit, and not about the page: how someone got here, and the owner's own view. */
-const OF_THE_VISIT = /^(utm_.+|fbclid|gclid|view|visibility|draft)$/i;
+/** What an address says about one visit, and not about the page: how someone got here, and in the shop the owner's own view. */
+const OF_THE_VISIT = /^(utm_.+|fbclid|gclid)$/i;
+const OF_THE_OWNER = /^(view|visibility|draft)$/;
 
 /**
  * The address a page is shared by, from the root. A phone's own Share sends the
  * page's canonical link, so a shelf narrowed in the shop keeps what narrows it;
  * it used to say /shop for every one of them, and the friend got the whole shop.
+ * `store` is another Teajia shop picked in the shop's own menu, which the address
+ * bar does not say.
  */
-export function pageAddress(pathname: string, search = ''): string {
+export function pageAddress(pathname: string, search = '', store?: string | null): string {
   const here = shopTagAt(pathname);
   const path = here ? `/${here}` : pathname.replace(/\/+$/, '') || '/';
   const kept = new URLSearchParams(search);
-  for (const key of [...kept.keys()]) if (OF_THE_VISIT.test(key)) kept.delete(key);
+  for (const key of [...kept.keys()]) if (OF_THE_VISIT.test(key) || (OF_THE_OWNER.test(key) && isShopPath(path))) kept.delete(key);
+  if (store && isShopPath(path) && !kept.has('store')) kept.set('store', store);
   const type = kept.get('type');
   if (path === '/shop' && type && !type.includes(',') && [...kept.keys()].length === 1) {
     const tag = shopTagOfType(type);

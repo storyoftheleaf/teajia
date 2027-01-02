@@ -1,6 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import tagIds from './shopTagIds.json';
+import { SHOP_TAG_IDS as tagIds } from './shopTagIds';
 import { SEARCH_ROUTES } from '../src/search/searchPages';
 import { isShopPath, pageAddress, shopTagAt } from './shopTagPath';
 import { shopTagName } from './teaStyle';
@@ -54,5 +54,12 @@ describe('the address a page is shared by', () => {
     expect(pageAddress('/shop', '?visibility=unpublished&draft=x')).toBe('/shop');
     expect(pageAddress('/')).toBe('/');
     expect(pageAddress('/read/lessons', '?v=course')).toBe('/read/lessons?v=course');
+    expect(pageAddress('/wisdom/map', '?view=named')).toBe('/wisdom/map?view=named');
+  });
+
+  it('names another Teajia shop when that is the one on the shelf', () => {
+    expect(pageAddress('/liu-bao', '', 'teajia-australia')).toBe('/liu-bao?store=teajia-australia');
+    expect(pageAddress('/shop/product/x', '?store=a', 'b')).toBe('/shop/product/x?store=a');
+    expect(pageAddress('/read', '', 'teajia-australia')).toBe('/read');
   });
 });

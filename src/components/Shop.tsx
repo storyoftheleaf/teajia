@@ -131,13 +131,16 @@ export const Shop: React.FC<ShopProps> = ({
   // then offset itself by the header's height INSIDE that div, never stuck,
   // and sat permanently 50px down over the first type heading ("Red"), at
   // every width. Restoring on the window is also the only mode that restored.
-  useScrollRestoration(store ? `scroll-${store.slug}` : 'scroll-shop', { useWindow: true });
+  // Each tag keeps a place of its own, so picking one in the middle of the shop opens at its top.
+  const scopedLocation = useLocation();
+  // URL param support: ?store=slug overrides persisted selection
+  const [searchParams, setSearchParams] = useSearchParams();
+  // A tag's own address (/liu-bao). A store read under /store/… has no addresses of its own, so there the tag is a word in the address.
+  const tag = shopTagAt(scopedLocation.pathname) ?? shopTagAt(`/${searchParams.get('tag') ?? ''}`);
+  useScrollRestoration(['scroll', store?.slug ?? 'shop', tag].filter(Boolean).join('-'), { useWindow: true });
 
   const shopStoreSlug = useAppStore(state => state.shopStoreSlug);
   const setShopStoreSlug = useAppStore(state => state.setShopStoreSlug);
-
-  // URL param support: ?store=slug overrides persisted selection
-  const [searchParams, setSearchParams] = useSearchParams();
 
   const setActiveTab = useCallback((tab: ShopTab) => {
     setActiveTabState(tab);
@@ -179,9 +182,6 @@ export const Shop: React.FC<ShopProps> = ({
   const threadTypes = threadType ? threadType.split(',').map(t => t.trim().toLowerCase()).filter(Boolean) : [];
   const threadFlavor = searchParams.get('flavor');
   const threadFeel = searchParams.get('feel');
-  // A tag's own address (/liu-bao). A store read under /store/… has no addresses of its own, so there the tag is a word in the address.
-  const scopedLocation = useLocation();
-  const tag = shopTagAt(scopedLocation.pathname) ?? shopTagAt(`/${searchParams.get('tag') ?? ''}`);
   const thread = tag ?? threadOrigin ?? threadType ?? threadFlavor ?? threadFeel;
 
   const threadLabel = tag
@@ -496,12 +496,14 @@ export const Shop: React.FC<ShopProps> = ({
   const shelfTags = useMemo(() => [...new Set(browseTea.flatMap(teaTags))]
     .map(id => ({ id, label: shopTagName(id) })).sort((a, b) => a.label.localeCompare(b.label)), [browseTea]);
   const openTag = (id: string) => {
-    if (!id) navigate(withoutThread);
-    else if (store && !sellerAtThisAddress()) navigate({ pathname: withoutThread.pathname, search: `?tag=${id}` });
-    else navigate(`/${id}`);
+    if (!id) { navigate(withoutThread); return; }
+    const inStore = store && !sellerAtThisAddress();
+    // The owner looking through what is not published yet stays there.
+    const search = new URLSearchParams({ ...(inStore && { tag: id }), ...(showUnpublished && { visibility: 'unpublished' }) }).toString();
+    navigate({ pathname: inStore ? withoutThread.pathname : `/${id}`, search: search && `?${search}` });
   };
   const { share, copied, manualUrl, sheet: shareSheet } = useCardShare();
-  const shelfUrl = siteUrl(pageAddress(scopedLocation.pathname, scopedLocation.search));
+  const shelfUrl = siteUrl(pageAddress(scopedLocation.pathname, scopedLocation.search, store ? null : shopStoreSlug));
 
   const barHead: ShopBarHead | null = selectedDraft ? null : {
     tag: shelfTags.length > 0 || tag ? {

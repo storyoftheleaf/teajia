@@ -7,8 +7,8 @@ import { pageAddress } from '../../shared/shopTagPath';
  * it for the whole visit: a shelf of Liu Bao was shared as the whole shop, and a
  * page opened from Home as Home (Adrian, 2027-01-02).
  */
-export function usePageAddress({ pathname, search }: { pathname: string; search: string }): void {
-  const address = pageAddress(pathname, search);
+export function usePageAddress({ pathname, search }: { pathname: string; search: string }, store: string | null): void {
+  const address = pageAddress(pathname, search, store);
   useEffect(() => {
     // teajia.com and www are one site, and links carry www.
     const origin = window.location.hostname === 'teajia.com' ? 'https://www.teajia.com' : window.location.origin;

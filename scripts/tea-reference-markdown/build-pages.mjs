@@ -115,7 +115,7 @@ const outputs = [
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomEntryIds.json'), JSON.stringify(Object.keys(entries).sort(), null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomWrittenOn.json'), JSON.stringify(writtenOn, null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/teaStyles.json'), JSON.stringify(teaStyles, null, 2) + '\n'],
-  [path.join(REPO_ROOT, 'shared/shopTagIds.json'), JSON.stringify(shopTagIds) + '\n'],
+  [path.join(REPO_ROOT, 'shared/shopTagIds.ts'), `// Written by npm run tea-reference:pages. Do not edit.\nexport const SHOP_TAG_IDS: readonly string[] = ${JSON.stringify(shopTagIds)};\n`],
 ];
 
 for (const [fileName, output] of outputs) {
