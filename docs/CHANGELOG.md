@@ -1,3 +1,7 @@
+## 2027-01-02: Every tea tag has its own address to share
+
+Adrian shared his shelf of Liu Bao and the link opened the whole shop, "so it defeats the purpose. We should have tags, and I can share any." A phone's Share sends the address the page gives as its own, and the shop gave `/shop` whatever was narrowing it. Each family and style of tea now has a short address, such as `teajia.com/liu-bao`, that opens on just those teas, with Share beside its name and a Tag choice in the shop's filters. Any page now names the address it is really at. It works the same in a seller's store, with their teas. Bamboo Leaf Old Tea counts as a Liu Bao on the shelf and in Wisdom, as Adrian said it is.
+
 ## 2027-01-02: The laptop's navigation is a header, not a sidebar
 
 Adrian was "not loving the left sidebar" and picked the fourth of ten looks: one line across the top with teajiā in the middle, and a second row under it for a section's pages, "similar to the top, but just slightly darker. So they obviously are connected but different." His Manage buttons stand in that second row. The sidebar, its Manage drawer and the list that opened beside each word are gone; the phone is unchanged. See [layout](claude/layout.md#desktop--mobile-layout-principles). Check: `src/components/navSections.test.tsx`.

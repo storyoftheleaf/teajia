@@ -55,6 +55,7 @@ The phone's bottom bar carries the site's words everywhere, Manage included (Adr
 | `/craft`, `/craft?v=...`, `/craft/*` | CraftMoved | redirect: glossary to `/wisdom/glossary`, any other view to `/read/lessons?v=` the same, landing to `/read/lessons` |
 | `/learn` |  | redirect to `/read/lessons` |
 | `/shop` | Shop |  |
+| `/liu-bao`, `/dark` and every other tag (`shared/shopTagIds.json`) | Shop | the shop on that tag's teas alone; the address people share. At a seller's own address, their teas |
 | `/shop/product/:id` | ProductPage |  |
 | `/advise` | AdvisePage |  |
 | `/consult` |  | redirect to `/advise` |

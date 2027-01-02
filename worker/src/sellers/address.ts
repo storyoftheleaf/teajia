@@ -64,6 +64,8 @@ async function page(request: Request, url: URL, seller: { slug: string; public_e
   if (request.method !== 'GET' && request.method !== 'HEAD') return new Response(null, { status: 405 });
   const headers = new Headers();
   for (const name of ['Accept', 'Accept-Language', 'Range', 'User-Agent']) { const value = request.headers.get(name); if (value) headers.set(name, value); }
+  // Whose shelf a link's preview is drawn from (functions/_middleware.ts, tagMeta).
+  headers.set('X-Teajia-Store', seller.slug);
   const answer = await fetcher(`${SITE}${url.pathname}${url.search}`, { method: request.method, headers, redirect: 'manual' });
   const said = new Headers(answer.headers);
   if (!seller.public_enabled) said.set('X-Robots-Tag', 'noindex, nofollow');
@@ -71,5 +73,8 @@ async function page(request: Request, url: URL, seller: { slug: string; public_e
   for (const name of ['Content-Length', 'Content-Encoding', 'ETag', 'Last-Modified']) said.delete(name);
   said.set('Cache-Control', 'no-store');
   // A slug is small letters, numbers and hyphens, so it stands in an attribute as it is.
-  return new Response((await answer.text()).replace('<head>', `<head><meta name="teajia-store" content="${seller.slug}">`), { status: answer.status, headers: said });
+  // The page says its own address here too, which is the one a phone's Share sends.
+  const html = (await answer.text()).replace('<head>', `<head><meta name="teajia-store" content="${seller.slug}">`)
+    .replace(/(<link rel="canonical" href="|<meta property="og:url" content=")https:\/\/(?:www\.)?teajia\.com/g, `$1${url.origin}`);
+  return new Response(html, { status: answer.status, headers: said });
 }

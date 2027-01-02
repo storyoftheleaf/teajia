@@ -74,6 +74,8 @@ export interface ShopBarHead {
   tabs: Option[];
   activeTab: string;
   onTab: (id: string) => void;
+  /** A tag to open (Liu Bao, Dancong): each has its own address, which is what gets shared. Shown with the tea shelf's filters. */
+  tag?: ShopBarChoice;
   /** The owner's Published / Unpublished view. Absent for everyone else. */
   review?: { unpublished: boolean; set: (unpublished: boolean) => void };
   cart?: { count: number; open: () => void };
@@ -216,7 +218,7 @@ export const ShopBar: React.FC<{
   }, [drawer]);
 
   const review = head?.review;
-  const choices = [filters?.type, filters?.place, filters?.feeling, filters?.sort, filters?.view, ware?.category, ware?.sort, ware?.view]
+  const choices = [filters?.type, filters && head?.tag, filters?.place, filters?.feeling, filters?.sort, filters?.view, ware?.category, ware?.sort, ware?.view]
     .filter((choice): choice is ShopBarChoice => Boolean(choice));
   const narrowed = choices.filter(choice => choice.changed).length
     + (filters?.saved?.on ? 1 : 0) + (filters?.bought?.on ? 1 : 0) + (review?.unpublished ? 1 : 0);

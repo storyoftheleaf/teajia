@@ -1,4 +1,5 @@
 import { Section } from '../types';
+import { shopTagAt } from '../../shared/shopTagPath';
 
 /** The Offerings section front: what Teajia offers and every way to take part (Adrian, 2026-12-07). */
 export const OFFERINGS_PATH = '/offerings';
@@ -22,8 +23,8 @@ export const PATH_TO_SECTION: Record<string, Section> = Object.fromEntries(
 ) as Record<string, Section>;
 
 export function pathToSection(pathname: string): Section {
-  // A collection link is a page of the shop, and so is a store.
-  if (pathname.startsWith('/c/') || pathname.startsWith('/store/')) return 'SHOP';
+  // A collection link is a page of the shop, and so are a store and a tag's shelf.
+  if (pathname.startsWith('/c/') || pathname.startsWith('/store/') || shopTagAt(pathname)) return 'SHOP';
   // Exact match first
   if (PATH_TO_SECTION[pathname]) return PATH_TO_SECTION[pathname];
   // Nested route match (e.g. /shop/product/xxx -> SHOP)

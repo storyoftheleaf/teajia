@@ -53,6 +53,12 @@ describe('ShopBar', () => {
     expect(html).toMatch(/aria-label="Filters".*?>2<\/span>/s);
   });
 
+  it('offers the tags beside the tea shelf\u2019s filters, and not over teaware', () => {
+    const tagged = head({ tag: { ...choice('Tag', 'Liu Bao'), changed: true } });
+    expect(renderToStaticMarkup(<ShopBar head={tagged} filters={filters()} />)).toContain('aria-label="Tag: Liu Bao"');
+    expect(renderToStaticMarkup(<ShopBar head={tagged} />)).not.toContain('Tag: Liu Bao');
+  });
+
   it('offers the owner the unpublished view and nobody else', () => {
     const owner = renderToStaticMarkup(<ShopBar head={head({ review: { unpublished: false, set: noop } })} filters={filters()} />);
     expect(owner).toContain('aria-label="Show unpublished"');

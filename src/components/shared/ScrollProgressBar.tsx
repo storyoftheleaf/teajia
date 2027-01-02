@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import { shopTagAt } from '../../../shared/shopTagPath';
 
 /** Reading pages carry their own; the shop is a list, and its bar already has one gold line (Adrian, 2026-12-23).
  *  Manage scrolls inside its own panes, so the line would stand full there and mean nothing. */
 export const shouldShowGlobalScrollProgress = (pathname: string) =>
-  !pathname.startsWith('/admin') && pathname !== '/shop' && !pathname.startsWith('/store/') && pathname !== '/read' && !pathname.startsWith('/read/');
+  !pathname.startsWith('/admin') && pathname !== '/shop' && !shopTagAt(pathname) && !pathname.startsWith('/store/') && pathname !== '/read' && !pathname.startsWith('/read/');
 
 /** Thin gold progress bar fixed at the top of the viewport. */
 export const ScrollProgressBar: React.FC = () => {

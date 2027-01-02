@@ -12,6 +12,13 @@ import { CollectionTab } from './shop/CollectionTab';
 import { ShopBar, ShopBarHeadContext, type ShopBarHead } from './shop/ShopBar';
 import { TeaInventory } from './TeaInventory';
 import { Icons } from './Icons';
+import { Share2 } from 'lucide-react';
+import { Button } from './shared/Button';
+import { ManualCopyLink } from './shared/ManualCopyLink';
+import { siteUrl, useCardShare } from './shared/CardShare';
+import { pageAddress, shopTagAt } from '../../shared/shopTagPath';
+import { shopTagName, teaTags } from '../../shared/teaStyle';
+import { sellerAtThisAddress } from '../lib/storeHost';
 import { STARTER_TEA_SETS, STARTER_TEAWARE_SETS } from '../constants';
 import { ShopRowsOutline } from './shared/sectionOutlines';
 import { lazyWithRetry } from '../lib/lazyWithRetry';
@@ -172,9 +179,14 @@ export const Shop: React.FC<ShopProps> = ({
   const threadTypes = threadType ? threadType.split(',').map(t => t.trim().toLowerCase()).filter(Boolean) : [];
   const threadFlavor = searchParams.get('flavor');
   const threadFeel = searchParams.get('feel');
-  const thread = threadOrigin ?? threadType ?? threadFlavor ?? threadFeel;
+  // A tag's own address (/liu-bao). A store read under /store/… has no addresses of its own, so there the tag is a word in the address.
+  const scopedLocation = useLocation();
+  const tag = shopTagAt(scopedLocation.pathname) ?? shopTagAt(`/${searchParams.get('tag') ?? ''}`);
+  const thread = tag ?? threadOrigin ?? threadType ?? threadFlavor ?? threadFeel;
 
-  const threadLabel = threadOrigin
+  const threadLabel = tag
+    ? shopTagName(tag)
+    : threadOrigin
     ? `From ${threadOrigin}`
     : threadType
       ? `${threadType.split(',').map(t => t.trim()).filter(Boolean).join(' or ')} tea`
@@ -186,13 +198,13 @@ export const Shop: React.FC<ShopProps> = ({
 
   const withoutThread = (() => {
     const next = new URLSearchParams(searchParams);
-    for (const key of ['origin', 'type', 'flavor', 'feel']) next.delete(key);
+    for (const key of ['tag', 'origin', 'type', 'flavor', 'feel']) next.delete(key);
     const rest = next.toString();
-    return rest ? `?${rest}` : '';
+    return { pathname: shopTagAt(scopedLocation.pathname) ? '/shop' : scopedLocation.pathname, search: rest ? `?${rest}` : '' };
   })();
   const navigate = useNavigate();
   // A tea page's "Follow the thread" link says which tea it came from and the words it showed.
-  const threadState = (useLocation().state ?? null) as { threadFrom?: { id?: string; name: string }; threadLabel?: string } | null;
+  const threadState = (scopedLocation.state ?? null) as { threadFrom?: { id?: string; name: string }; threadLabel?: string } | null;
   const threadFrom = threadState?.threadFrom;
   const threadHeading = threadState?.threadLabel ?? threadLabel;
 
@@ -202,7 +214,6 @@ export const Shop: React.FC<ShopProps> = ({
   // anymore. One reload edge remains: history state survives a reload, so this
   // component can mount while a product modal route is active. Make sure the
   // tab that owns the product is the one mounted, or the modal cannot open.
-  const scopedLocation = useLocation();
   const pathname = modalLocation?.pathname ?? scopedLocation.pathname;
   useEffect(() => {
     const match = PRODUCT_PATH_RE.exec(pathname);
@@ -312,6 +323,7 @@ export const Shop: React.FC<ShopProps> = ({
     return browseTea.filter(item => {
       // "Other shou puer" means the others: the tea the reader came from is not among them.
       if (threadFrom?.id && item.id === threadFrom.id) return false;
+      if (tag && !teaTags(item).includes(tag)) return false;
       if (threadOrigin && !(item.origin ?? '').toLowerCase().includes(threadOrigin.toLowerCase())) return false;
       // Compare the named kinds, so "Shou Puer" and "Shou" are the same thread (the shelf's own
       // type filter rewrites ?type= to the shorter name, which left one tea of sixteen).
@@ -320,7 +332,7 @@ export const Shop: React.FC<ShopProps> = ({
       if (threadFeel && !(item.tasting?.feeling ?? []).includes(threadFeel)) return false;
       return true;
     });
-  }, [browseTea, thread, threadOrigin, threadType, threadFlavor, threadFeel, threadFrom?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [browseTea, thread, tag, threadOrigin, threadType, threadFlavor, threadFeel, threadFrom?.id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const browseScroll = useRef<number | null>(null);
   useEffect(() => {
@@ -480,7 +492,26 @@ export const Shop: React.FC<ShopProps> = ({
     () => favoriteTeas.filter(id => teaInventory.some(item => item.id === id)),
     [favoriteTeas, teaInventory],
   );
+  // Every tag the shelf has a tea for, each opening at its own address.
+  const shelfTags = useMemo(() => [...new Set(browseTea.flatMap(teaTags))]
+    .map(id => ({ id, label: shopTagName(id) })).sort((a, b) => a.label.localeCompare(b.label)), [browseTea]);
+  const openTag = (id: string) => {
+    if (!id) navigate(withoutThread);
+    else if (store && !sellerAtThisAddress()) navigate({ pathname: withoutThread.pathname, search: `?tag=${id}` });
+    else navigate(`/${id}`);
+  };
+  const { share, copied, manualUrl, sheet: shareSheet } = useCardShare();
+  const shelfUrl = siteUrl(pageAddress(scopedLocation.pathname, scopedLocation.search));
+
   const barHead: ShopBarHead | null = selectedDraft ? null : {
+    tag: shelfTags.length > 0 || tag ? {
+      name: 'Tag',
+      current: tag ?? '',
+      currentLabel: tag ? shopTagName(tag) : 'All',
+      changed: Boolean(tag),
+      options: [{ id: '', label: 'All' }, ...shelfTags],
+      pick: openTag,
+    } : undefined,
     tabs,
     activeTab: browseTab,
     onTab: tabId => setActiveTab(tabId as ShopTab),
@@ -508,7 +539,7 @@ export const Shop: React.FC<ShopProps> = ({
     <ShopBarHeadContext.Provider value={barHead}>
     <div className="flex flex-col flex-1">
       <Helmet>
-        <title>{`${store?.name ?? 'Shop'} · Teajia`}</title>
+        <title>{`${[tag && shopTagName(tag), store?.name].filter(Boolean).join(' · ') || 'Shop'} · Teajia`}</title>
         {!store && <meta name="description" content="Browse curated fine teas and teaware. Oolongs, pu-erh, greens, whites, and handmade vessels, sourced directly from farmers and artisans." />}
       </Helmet>
       <h1 className="sr-only">Shop</h1>
@@ -585,23 +616,33 @@ export const Shop: React.FC<ShopProps> = ({
             )}
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-b border-tea-border pb-3">
               <div className="grid gap-1">
-                <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>Following the thread</span>
+                <span className={`${TYPOGRAPHY_CLASSES.label} text-tea-gold`}>{tag ? 'In the shop' : 'Following the thread'}</span>
                 <h2 className="m-0 font-display text-ui-28 font-normal leading-tight text-tea-text">{threadHeading}</h2>
                 <span className="font-sans text-ui-13 tabular-nums text-tea-text-sec">
                   {threadedTea.length} {threadedTea.length === 1 ? 'tea' : 'teas'}
                 </span>
               </div>
-              <Link to={{ search: withoutThread }} className="btn-secondary btn-sm" aria-label={`Stop following ${threadHeading} and show every tea`}>
-                Show every tea
-              </Link>
+              <div className="flex flex-wrap items-center gap-2">
+                <Button variant="secondary" size="sm" aria-label={`Share ${threadHeading}`}
+                  onClick={() => void share({ url: shelfUrl, card: { title: threadHeading, kicker: 'Teajia · Shop', image: threadedTea.find(item => item.image)?.image } })}>
+                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  {copied ? 'Link copied' : 'Share'}
+                </Button>
+                <Link to={withoutThread} className="btn-secondary btn-sm" aria-label={`Stop following ${threadHeading} and show every tea`}>
+                  Show every tea
+                </Link>
+              </div>
             </div>
+            {manualUrl && <ManualCopyLink url={manualUrl} />}
+            {shareSheet}
           </section>
         )}
 
         {teaShelfShown && (
           <TeaInventory
             // Leaving a thread starts the shelf's own filters afresh from the address.
-            key={thread ? 'thread' : 'all'}
+            key={tag ?? (thread ? 'thread' : 'all')}
+            narrowed={Boolean(thread)}
             inventory={threadedTea}
             onAddToCart={showUnpublished ? undefined : onAddToCart}
             openPreview={openPreview}

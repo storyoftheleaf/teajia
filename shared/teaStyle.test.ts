@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { teaStyleWord } from './teaStyle';
+import { teaStyleWord, teaTags } from './teaStyle';
 
 describe('teaStyleWord (Adrian, 2026-12-19: "oolong is actually yancha")', () => {
   it('places a named rock tea under Yancha', () => {
@@ -26,5 +26,27 @@ describe('teaStyleWord (Adrian, 2026-12-19: "oolong is actually yancha")', () =>
     expect(teaStyleWord({ name: 'Dragon Shou', type: 'Shou Puer' })).toBeNull();
     expect(teaStyleWord({ name: 'Liu Bao', type: 'Oolong' })).toBeNull();
     expect(teaStyleWord({ name: 'Naka Gushu', type: 'Shou Puer' })).toBeNull();
+  });
+});
+
+describe('teaTags', () => {
+  it('puts every Liu Bao on its shelf, whatever name it goes by', () => {
+    const teas = [
+      { name: 'Inward', variant: 'Liu Bao', chineseName: '六堡茶' },
+      { name: 'Aged Liu Bao', variant: 'Aged Liu Bao Tea' },
+      { name: 'Malaysian Returned', variant: 'Malaysian Returned Liu Bao' },
+      { name: '1111 Liu Bao Tea', chineseName: '1111 六堡茶' },
+      // Its name says neither: Adrian did.
+      { id: '7400ece7-a8ed-4328-b462-ac18178b9dfa', name: 'Bamboo Leaf Old Tea', variant: 'Bamboo Leaf Old Tea', chineseName: '1990年竹叶老茶' },
+    ];
+    for (const tea of teas) expect(teaTags({ ...tea, type: 'Dark' }), tea.name).toEqual(['dark', 'liu-bao']);
+    expect(teaTags({ name: 'Fu Brick', type: 'Dark' })).not.toContain('liu-bao');
+  });
+
+  it('gives a pu’er its family and its type, and teaware none', () => {
+    expect(teaTags({ name: 'Small Tuo', type: 'Shou Puer' })).toEqual(['puer', 'shou']);
+    expect(teaTags({ name: 'Yiwu', type: 'Sheng' })).toEqual(['puer', 'sheng']);
+    expect(teaTags({ name: 'Lotus Rougui', type: 'Oolong' })).toEqual(['oolong', 'yancha']);
+    expect(teaTags({ name: 'Liu Bao jar', type: 'Teaware' })).toEqual([]);
   });
 });

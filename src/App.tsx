@@ -194,6 +194,8 @@ import { api } from './lib/api';
 import { authPagePath } from './lib/authNavigation';
 import { classifyIncident } from './lib/incidents';
 import { currentHostStoreSlug, sellerAtThisAddress, useLocationHere } from './lib/storeHost';
+import { isShopPath, shopTagAt } from '../shared/shopTagPath';
+import { usePageAddress } from './hooks/usePageAddress';
 import {
   canAddToStoreCart,
   resolveCartContactStoreSlug,
@@ -297,6 +299,7 @@ const AppContent = () => {
   }, []);
 
   const location = useLocationHere();
+  usePageAddress(location);
   const restoreReadingOffset = /^\/(?:article|read)\//.test(location.pathname)
     && articleReturnLink(location.key)?.scrollY !== undefined;
   // Grid taps keep Shop mounted behind AlcoveModal, preserving scroll and
@@ -305,7 +308,7 @@ const AppContent = () => {
   const displayLocation = backgroundLocation ?? location;
 
   const { stories } = useStories();
-  const { inventory, isLoading: inventoryLoading, isError: inventoryError, error: inventoryErrorObj, refetch: refetchInventory } = useInventory(/^\/shop\/*$/i.test(displayLocation.pathname));
+  const { inventory, isLoading: inventoryLoading, isError: inventoryError, error: inventoryErrorObj, refetch: refetchInventory } = useInventory(/^\/shop\/*$/i.test(displayLocation.pathname) || shopTagAt(displayLocation.pathname) !== null);
   const {
     publicCart: cart,
     isPublicCartOpen: isCartOpen,
@@ -369,7 +372,7 @@ const AppContent = () => {
     return m ? decodeURIComponent(m[1]) : null;
   }, [location.pathname]);
 
-  const isShopRoute = location.pathname === '/shop' || location.pathname.startsWith('/shop/');
+  const isShopRoute = isShopPath(location.pathname);
   const querySelectedStoreSlug = useMemo(() => {
     if (!isShopRoute) return null;
     return new URLSearchParams(location.search).get('store')?.trim() || null;
@@ -698,8 +701,7 @@ const AppContent = () => {
    * session leaves one record per failure wherever the reader happened to be:
    * it is the interruption that was misplaced, not the diagnosis.
    */
-  const isProductSurface = location.pathname === '/shop'
-    || location.pathname.startsWith('/shop/')
+  const isProductSurface = isShopPath(location.pathname)
     || location.pathname === '/collection';
 
   // Classify the actual failure rather than describing every HTTP/API error as
@@ -922,6 +924,17 @@ const AppContent = () => {
   // controls, so there's nothing for the bar to overlap.)
   const isImmersiveRead = isImmersiveReadRoute;
 
+  // The shop, at its own address and at a tag's (/liu-bao), where Shop.tsx shows just those teas.
+  const shopFront = (
+    <ErrorBoundary>
+      <Suspense fallback={<ShopOutline />}>
+        {sellerAtThisAddress() ? <Storefront key={shopOpening} slug={sellerAtThisAddress()!} onAddToCart={handleAddToCart} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cartCount} /> : <div className="w-full">
+          <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cartCount} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
+        </div>}
+      </Suspense>
+    </ErrorBoundary>
+  );
+
   // The product page owns its own gutter, so the shell must not add a second
   // one. Its reading used to sit 40px in from the edge of a phone, the
   // shell's 16px plus the alcove's own 24px, which is nine per cent of the
@@ -1112,15 +1125,7 @@ const AppContent = () => {
                 <Route path="/craft" element={<Suspense fallback={<PageOutline />}><CraftMoved /></Suspense>} />
                 <Route path="/craft/*" element={<Navigate to="/read/lessons" replace />} />
                 <Route path="/learn" element={<Navigate to="/read/lessons" replace />} />
-                <Route path="/shop" element={
-                  <ErrorBoundary>
-                    <Suspense fallback={<ShopOutline />}>
-                      {sellerAtThisAddress() ? <Storefront key={shopOpening} slug={sellerAtThisAddress()!} onAddToCart={handleAddToCart} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} cartItemCount={cartCount} /> : <div className="w-full">
-                        <Shop key={shopOpening} teaInventory={teaInventory} teawareInventory={teawareInventory} onAddToCart={handleAddToCart} cartItemCount={cartCount} onCartClick={handleOpenCart} onAccountClick={handleOpenAccount} isLoading={inventoryLoading} isError={inventoryError} error={inventoryErrorObj} onRetry={refetchInventory} modalLocation={location} />
-                      </div>}
-                    </Suspense>
-                  </ErrorBoundary>
-                } />
+                <Route path="/shop" element={shopFront} />
                 {/* Cold loads only. Grid taps carry a background location, so
                     this route stays on the shop and the modal opens instead. */}
                 <Route path="/shop/product/:id" element={
@@ -1362,7 +1367,7 @@ const AppContent = () => {
                 <Route path="/atlas/*" element={<AtlasGate />} />
                 <Route path="/tea-atlas/*" element={<OldAtlasRedirect />} />
                 {/* 404 Page */}
-                <Route path="*" element={<SiteNotFound onReturnHome={() => setActiveSection('HOME')} />} />
+                <Route path="*" element={shopTagAt(displayLocation.pathname) ? shopFront : <SiteNotFound onReturnHome={() => setActiveSection('HOME')} />} />
               </Routes>
             </AnimatedRoutes>
           )}

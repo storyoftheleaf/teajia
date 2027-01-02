@@ -9,6 +9,7 @@
 
 import { useLayoutEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { isShopPath } from '../../shared/shopTagPath';
 
 const HOST_TO_SLUG: Record<string, string> = {
   'au.teajia.com': 'teajia-australia',
@@ -43,7 +44,7 @@ export function currentHostStoreSlug(): string | null {
  * signing in are Teajia's own.
  */
 export const teajiaPageFor = ({ pathname, search, hash }: { pathname: string; search: string; hash: string }, seller = sellerAtThisAddress()): string | null =>
-  !seller || /^\/(shop|store)(\/|$)/.test(pathname) ? null : `https://www.teajia.com${pathname}${search}${hash}`;
+  !seller || isShopPath(pathname) || /^\/store(\/|$)/.test(pathname) ? null : `https://www.teajia.com${pathname}${search}${hash}`;
 
 /** The page being read. On a seller's own address, one it does not hold opens at Teajia's instead. */
 export function useLocationHere() {
