@@ -327,7 +327,8 @@ Modifiers: `btn-sm`, `btn-lg`; `btn-words` for a label that is a name or a figur
 - **A chosen word** (Reject, Want, Have, a filter, an amount) is a quiet fill, `--wash-chosen`, with no underline and no brighter frame. Say it with `aria-pressed`, `aria-selected` or `is-active`.
 - **No slabs.** A full-width button stops at 22rem, except inside a dialog or sheet.
 - **Icons** sit left of the label at the size the class sets. Loading is `<Button loading>`.
-- **Never on a button:** `rounded-*`, `border-*`, `bg-*`, `shadow-*`, a hand-written height, or a pill. The phone's bottom bar keeps its own pill.
+- **Never on a button:** `rounded-*`, `border-*`, `bg-*`, `shadow-*`, a hand-written height, or a pill. The phone's bottom bar keeps its own pill, and the home opening's links share its material (`.capsule`, below).
+- **Soft graphite, the one capsule** (Adrian chose it with Lora, 2027-01-02): `.capsule` in `tokens.css` is the phone's bottom bar, the tasting bar and the home opening's links: a smooth lit ground, an edge that catches light along the top, no texture picture. `.capsule-link` is a word inside one; two or three share a capsule with a hairline between. Nothing else takes it until Adrian says so.
 
 ---
 

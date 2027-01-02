@@ -31,7 +31,7 @@
 .home-day__title a { transition: color 300ms ease; }
 .home-day__title a:hover { color: var(--tea-gold-lt); }
 .home-day__line { margin-block-start: var(--space-2); font-family: var(--font-body); font-size: var(--fs-ui-16); line-height: 1.55; color: var(--tea-text-sec); max-inline-size: 25em; text-wrap: balance; }
-.home-day__links { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-block-start: var(--space-6); }
+.home-day__links { position: relative; display: flex; margin-block-start: calc(var(--space-6) + var(--space-2)); }
 
 @media (min-width: 1024px) {
   .home-day__picture { inset-inline-start: calc(50% + var(--teajia-sidebar-w) / 2); inline-size: min(62vw, var(--room) * 1.22); }
@@ -63,5 +63,5 @@
   .home-day__han { margin-block-end: var(--space-1); }
   .home-day__say { font-size: var(--fs-ui-22); }
   .home-day__title { font-size: var(--fs-ui-32); }
-  .home-day__links { margin-block-start: var(--space-3); gap: var(--space-2); }
+  .home-day__links { margin-block-start: var(--space-3); }
 }

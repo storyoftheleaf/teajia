@@ -74,8 +74,7 @@ export const HomeDay: React.FC = () => {
         <div className="home-day__words" onFocus={bringHour(0)}>
           <span className="home-day__han" lang="zh-Hant" aria-hidden="true">{HOURS[0].han}</span>
           <h1 className="home-day__say">Tea deepens with what you bring to the table and what you leave behind.</h1>
-          <p className="home-day__line">New to Teajia?</p>
-          <div className="home-day__links"><Link to={OFFERINGS_PATH} className="btn-primary">Get Started</Link></div>
+          <div className="home-day__links capsule"><Link to={OFFERINGS_PATH} className="capsule-link">Get started</Link></div>
         </div>
         <nav aria-label="Homepage destinations" data-testid="home-four-doors">
           {doors.map((door, index) => (
@@ -83,8 +82,8 @@ export const HomeDay: React.FC = () => {
               <span className="home-day__han" lang="zh-Hant" aria-hidden="true">{HOURS[index + 1].han}</span>
               <h2 className="home-day__title"><Link to={door.to} data-glide><span data-glide="title">{door.accent}</span></Link></h2>
               <p className="home-day__line">{door.words}</p>
-              <div className="home-day__links">
-                {door.links.map(link => <Link key={link.to} to={link.to} className="btn-primary">{link.label}</Link>)}
+              <div className="home-day__links capsule">
+                {door.links.map(link => <Link key={link.to} to={link.to} className="capsule-link">{link.label}</Link>)}
               </div>
             </div>
           ))}

@@ -16,9 +16,9 @@ export function TastingNavigation({ activeSection, onSelect, onClose }: Props) {
     </button>
   ));
   return <nav aria-label="Tasting sections" className="tasting-capsule lg:hidden">
-    <span aria-hidden="true" className="tasting-capsule-surface bottom-nav-bar" />
+    <span aria-hidden="true" className="tasting-capsule-surface capsule" />
     <div className="tasting-capsule-wing">{choices(0)}</div>
-    <button type="button" className="tasting-capsule-seal paper-surface" aria-label="Leave tasting" onClick={onClose}>
+    <button type="button" className="tasting-capsule-seal capsule" aria-label="Leave tasting" onClick={onClose}>
       <LogoEmblem size={42} color="var(--tea-text)" />
     </button>
     <div className="tasting-capsule-wing">{choices(2)}</div>

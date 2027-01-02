@@ -166,7 +166,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           animate={
             isActive
               ? { color: 'var(--tea-readgold)', fontWeight: 600, filter: 'drop-shadow(0 0 8px rgb(var(--tea-gold-rgb) / 0.75)) drop-shadow(0 0 18px rgb(var(--tea-gold-rgb) / 0.32))' }
-              : { color: 'var(--tea-text-sec)', fontWeight: 400, filter: 'drop-shadow(0 0 0px transparent)' }
+              : { color: 'var(--tea-text-sec)', fontWeight: 500, filter: 'drop-shadow(0 0 0px transparent)' }
           }
           transition={{ duration: 0.45, ease: 'easeOut' }}
         >
@@ -182,7 +182,7 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
         data-testid="bottom-tab-bar"
         data-bar-words={barOpen ? 'launch-4' : undefined}
         onContextMenu={(e) => e.preventDefault()}
-        className={`bottom-nav-bar ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none animate-[slideUp_0.4s_ease-out] lg:hidden ${
+        className={`bottom-nav-bar capsule ${returningFromTasting ? 'tasting-site-reopen' : ''} fixed z-nav flex rounded-full transition-transform duration-200 select-none animate-[slideUp_0.4s_ease-out] lg:hidden ${
           isOnAdmin ? 'lg:hidden' : ''
         } ${shouldHide ? 'translate-y-[calc(100%+24px)]' : 'translate-y-0'}`}
         style={{
@@ -191,16 +191,6 @@ export const BottomTabBar: React.FC<BottomTabBarProps> = ({
           left: 'var(--bottom-nav-side)',
           right: 'var(--bottom-nav-side)',
           height: '52px',
-          background: 'rgb(var(--tea-bg-rgb) / 0.92)',
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          /* The assembly's keyline, the same one the order bar that docks on
-             top of this draws, defined per theme in tailwind.css. It used to
-             read `rgb(var(--tea-border-rgb) / 0.6)`, and `--tea-border-rgb`
-             is defined nowhere in the app, so the whole declaration was
-             invalid: `border-style` stayed `none` and the capsule never
-             actually drew the edge described here. */
-          border: '1px solid var(--tea-keyline)',
           WebkitTapHighlightColor: 'transparent',
           WebkitTouchCallout: 'none',
           WebkitUserSelect: 'none',
