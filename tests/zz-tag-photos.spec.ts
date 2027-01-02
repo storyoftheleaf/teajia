@@ -13,13 +13,13 @@ for (const scheme of ['dark', 'light'] as const) test(`photo ${scheme}`, async (
     return route.fulfill({ json: url.includes('/api/network/stores') ? { stores: [] } : url.includes('/api/rates') ? [{ currency: 'USD', rate_to_usd: 1, last_updated: new Date().toISOString() }] : [] });
   });
   await page.emulateMedia({ colorScheme: scheme });
+  await page.addInitScript(s => localStorage.setItem('teajia_theme', s), scheme);
   const shot = async (name: string) => {
     const b = (await page.screenshot({ type: 'jpeg', quality: 55 })).toString('base64');
     const n = Math.ceil(b.length / 3000);
     for (let i = 0; i < n; i++) console.log(`SHOT|${name}-${scheme}|${i}|${n}|${b.slice(i * 3000, (i + 1) * 3000)}`);
   };
   await page.goto('/liu-bao');
-  await page.evaluate(s => { document.documentElement.dataset.theme = s; document.documentElement.classList.toggle('dark', s === 'dark'); }, scheme);
   await expect(page.getByRole('heading', { name: 'Liu Bao', exact: true, level: 2 })).toBeVisible();
   await page.waitForTimeout(800);
   await shot('shelf');

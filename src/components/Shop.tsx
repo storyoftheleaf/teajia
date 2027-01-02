@@ -625,9 +625,8 @@ export const Shop: React.FC<ShopProps> = ({
                 </span>
               </div>
               <div className="flex flex-wrap items-center gap-2">
-                <Button variant="secondary" size="sm" aria-label={`Share ${threadHeading}`}
+                <Button variant="secondary" size="sm" icon={<Share2 className="h-3.5 w-3.5" aria-hidden="true" />} aria-label={`Share ${threadHeading}`}
                   onClick={() => void share({ url: shelfUrl, card: { title: threadHeading, kicker: 'Teajia · Shop', image: threadedTea.find(item => item.image)?.image } })}>
-                  <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
                   {copied ? 'Link copied' : 'Share'}
                 </Button>
                 <Link to={withoutThread} className="btn-secondary btn-sm" aria-label={`Stop following ${threadHeading} and show every tea`}>
