@@ -59,8 +59,8 @@ function OwnerEditorBar() {
  *   reader comes to them, each with its meaning; the scroll ends in the motto,
  *   the invitation and the ways on (src/pages/home/HangingScroll.tsx).
  *
- * Every line of text starts at the same left edge, four rems past the
- * sidebar. Three sizes of type: display for titles, body for sentences and
+ * Every line of text starts at the same left edge, four rems in from the
+ * window's edge. Three sizes of type: display for titles, body for sentences and
  * for the grounding lines (which keep the live page's face exactly), meta
  * for the facts under them. The opener alone is bigger.
  *
@@ -104,10 +104,8 @@ const TEMPLATE = {
 /** The home page's own slug in the story-content store, for the frames it carries. */
 const HOME_SLUG = 'home';
 
-/** The left edge every line of text on the page starts from, on desktop, and
- *  the same four rems kept clear on the right, so the column sits evenly
- *  between the rail and the window's edge (Adrian, 2026-11-29). */
-const EDGE = 'lg:pl-[calc(var(--teajia-sidebar-w)+4rem)] lg:pr-16';
+/** The edge every line of text on the page keeps on a laptop, the same on both sides (Adrian, 2026-11-29). */
+const EDGE = 'lg:pl-16 lg:pr-16';
 
 /** The sizes. */
 /** A plate's title: one step up from display, since a plate is a cover. */
@@ -186,14 +184,10 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
   const portrait: PhotoVal = pieceContent?.photos?.portrait ?? PIECE_PORTRAIT;
 
 
-  // The page breaks out of the main column's gutter, and on desktop out of the
-  // column itself, so the photographs run from the left edge of the window,
-  // behind the floating sidebar, to the right edge. The text pads itself back
-  // past the sidebar so nothing readable sits under it. --teajia-sidebar-w is
-  // what the sidebar sets as it expands and collapses, so the page follows it.
+  // The page breaks out of the main column's gutter, so the photographs run from one edge of the window to the other.
   return (
     <StoryEditProvider slug={HOME_SLUG}>
-    <div className="-mx-4 md:-mx-6 lg:-mr-10 lg:ml-[calc(-2.5rem-var(--teajia-sidebar-w))] lg:-mb-8 text-tea-text">
+    <div className="-mx-4 md:-mx-6 lg:-mx-10 lg:-mb-8 text-tea-text">
       <Helmet>
         <title>{SITE_TITLE}</title>
         <meta name="description" content={SITE_DESCRIPTION} />
@@ -208,8 +202,8 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
       {/* The opening: one quiet day of tea, a door at each hour. Until the new bar is open, the statement beside the
           photograph of the table: the Read pages' own frame, so the owner can change the photograph in place. */}
       {launchFour ? <HomeDay /> : <>
-      <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[var(--teajia-sidebar-w)_minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
-        <div className={`lg:col-start-2 px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 pt-14 sm:pt-20 lg:pt-0 pb-10 lg:pb-0 relative flex flex-col justify-center`}>
+      <section aria-label="Teajia" className="grid grid-cols-1 lg:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] lg:min-h-[88vh]">
+        <div className={`px-6 sm:px-10 lg:pl-[4rem] lg:pr-16 pt-14 sm:pt-20 lg:pt-0 pb-10 lg:pb-0 relative flex flex-col justify-center`}>
           {/* Three lines at every width (Adrian, 2026-11-29: never so big it runs to six). */}
           <h1
             className={`font-display font-light text-tea-text max-w-[26ch] text-[clamp(38px,3.9vw,66px)] leading-[1.1] tracking-[0.005em]`}
@@ -243,7 +237,7 @@ const HomePage: React.FC<{ onAddToCart?: AddToOrder }> = ({ onAddToCart }) => {
             </Link>
           </p>
         </div>
-        <div className={`relative lg:col-start-3 min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
+        <div className={`relative min-h-[88vw] sm:min-h-[60vh] lg:min-h-0 overflow-hidden bg-tea-surface ${PHOTO}`}>
           <EditablePhoto
             slot="table"
             alt="At the table"

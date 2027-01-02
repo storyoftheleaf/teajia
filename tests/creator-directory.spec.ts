@@ -15,8 +15,12 @@ test.describe('the people directory', () => {
     await expect(page.getByRole('heading', { level: 1 }).locator('.italic')).toHaveText('of Tea');
     await expect(page.getByText(/A room of tea masters/)).toHaveCount(0);
     await expect(page.getByText('Each page is theirs, in their own words.')).toBeVisible();
-    const eyebrow = page.getByRole('navigation', { name: 'Site' }).locator('span.uppercase').last();
-    await expect(eyebrow).toHaveText(/^people$/i);
+    // The page's own bar names it on a phone, the header's second row on a laptop.
+    const wide = (page.viewportSize()?.width ?? 0) >= 1024;
+    const here = wide
+      ? page.getByTestId('site-header-pages').locator('[aria-current="page"]')
+      : page.getByRole('navigation', { name: 'Site' }).locator('span.uppercase').last();
+    await expect(here).toHaveText(/^people$/i);
 
     const cards = page.getByTestId('people-card');
     await expect(cards).toHaveCount(3);

@@ -12,7 +12,7 @@ import type { YoursStripNav } from './YoursStrip';
  * Back closes it. A collection brings its own order footer at its own price;
  * an invoice's tea keeps the shop's own, to get more of it. A private tea the
  * shop does not list opens from what the link carries, with no footer.
- * On a desktop it opens beside the left sidebar, which stays (Adrian, 2026-11-27).
+ * On a desktop it opens under the site header, which stays (Adrian, 2026-11-27).
  */
 export function LinkTeaPage({ item, onClose, footer, top, yoursLine, yoursNote, yoursNav, onAddToCart, onOpenCart, cartItemCount, sellerSlug }: {
   item: InventoryItem;

@@ -417,7 +417,7 @@ test.describe('Curate Import panel', () => {
     await expect(shell).toBeVisible();
     await expect(shell).toHaveClass(/fixed/);
     await expect(shell).toHaveClass(/inset-0/);
-    await expect(shell).toHaveClass(/sidebar-inset/);
+    await expect(shell).toHaveClass(/header-inset/);
     await expect(shell).toHaveClass(/z-modal/);
     await expect(shell).toHaveClass(/bg-tea-bg/);
     await expect(shell).not.toHaveClass(/max-w-2xl|ml-auto|border-l/);

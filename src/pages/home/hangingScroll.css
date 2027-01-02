@@ -66,15 +66,15 @@
 .hs-zi .hs-glow { mix-blend-mode: screen; filter: blur(calc(var(--hs-w) * .012)); }
 
 .hs-track { position: relative; }
-.hs-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow-x: clip; overflow-y: visible; }
+.hs-stage { position: sticky; top: var(--site-header-h); height: calc(100vh - var(--site-header-h)); height: calc(100svh - var(--site-header-h)); overflow-x: clip; overflow-y: visible; }
 
 /* ══ Desktop ══ the scroll in the middle of the page, the house in the left column, the meanings in the right.
    The house stays upper left; the scroll is drawn slowly up past the window and every meaning rides with it, level
    with its own character. --hs-x is the scroll's left edge, --hs-tail the wall kept under its roller. */
-.hs-desk { --hs-L: calc(var(--teajia-sidebar-w, 0px) + 4rem); --hs-w: min(31vw, 54vh, 540px); --hs-ratio: 2.5985;
+.hs-desk { --hs-L: 4rem; --hs-w: min(31vw, 54vh, 540px); --hs-ratio: 2.5985;
   --hs-x: calc((100% + var(--hs-L) - 4rem) / 2 - var(--hs-w) / 2); --hs-tail: calc(var(--hs-l) * 3);
   --hs-gap: clamp(48px, 5.4vw, 84px); --hs-house-w: min(21vw, 300px); --hs-col: min(22vw, 310px);
-  --hs-y0: calc(5vh + var(--hs-top)); --hs-y1: calc(100vh - var(--hs-tail) - var(--hs-bot) - var(--hs-h));
+  --hs-y0: calc(5vh + var(--hs-top)); --hs-y1: calc(100vh - var(--site-header-h) - var(--hs-tail) - var(--hs-bot) - var(--hs-h));
   --hs-spot-size: 110% 27%; --hs-pool-size: 80% 17%; }
 .hs-desk .hs-track { height: 440vh; }
 .hs-desk .hs-scroll { position: absolute; top: 0; left: var(--hs-x); will-change: transform;
@@ -94,7 +94,7 @@
 .hs-rail .hs-mean[data-now='true'] .hs-title, .hs-rail .hs-mean[data-now='true'] p { color: var(--tea-text); }
 .hs-rail .hs-mean[data-now='true'] .hs-say { color: var(--tea-gold-lt); }
 /* The ending is on the same wall, on the scroll's own axis, one line under its roller. */
-.hs-desk .hs-end { position: relative; z-index: 5; margin-top: calc(var(--hs-l) - var(--hs-tail)); padding: 0 0 calc(var(--hs-l) * 3) var(--teajia-sidebar-w, 0px); }
+.hs-desk .hs-end { position: relative; z-index: 5; margin-top: calc(var(--hs-l) - var(--hs-tail)); padding: 0 0 calc(var(--hs-l) * 3); }
 
 /* ══ Phone ══ one long scroll, held in the window and drawn up one character at a time. At the start the first
    character sits a third of the way down the window with room for its words; at the end the bottom roller rests

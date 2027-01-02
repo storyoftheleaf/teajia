@@ -360,7 +360,8 @@ const AdviseIndex: React.FC = () => {
 
       <style>{ADVISE_ROW_STYLE}</style>
 
-      <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
+      {/* On a laptop the site header's second row names Offerings' pages. */}
+      <nav className="flex lg:hidden" style={{ position: 'sticky', top: 'var(--bar-top)', zIndex: 20, alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,44px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
         {/* The page belongs to Offerings (Adrian, 2026-12-07): the bar's word leads back to the section's front. */}
         <Link to={OFFERINGS_PATH} className="tap-target" style={{ fontFamily: F.mono, fontSize: 11, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim, whiteSpace: 'nowrap' }}>{BAR_WORDS.offerings}</Link>

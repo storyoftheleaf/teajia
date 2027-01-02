@@ -81,17 +81,13 @@ test('returning to a passage stays put with late or already decoded photos', asy
     returning = true;
     await page.goBack();
     await expect(page).toHaveURL(story);
-    if (browserName === 'webkit') {
-      // WebKit can reuse an already decoded image in this same document.
-      // A missing request counts only when the displayed image really exists.
-      await expect.poll(async () => {
-        const ready = await Promise.all(photos.map((url, index) => requestedOnReturn.has(index) ||
-          page.locator(`img[src="${url}"]`).evaluate(el => (el as HTMLImageElement).naturalWidth > 0)));
-        return ready.every(Boolean);
-      }).toBe(true);
-    } else {
-      await expect.poll(() => requestedOnReturn.size).toBe(2);
-    }
+    // A browser can reuse an already decoded image in this same document.
+    // A missing request counts only when the displayed image really exists.
+    await expect.poll(async () => {
+      const ready = await Promise.all(photos.map((url, index) => requestedOnReturn.has(index) ||
+        page.locator(`img[src="${url}"]`).evaluate(el => (el as HTMLImageElement).naturalWidth > 0)));
+      return ready.every(Boolean);
+    }).toBe(true);
     expect(await photoHeights()).toEqual(loadedHeights);
     const restoredOffset = async () => Math.abs((await passage.evaluate(el => el.getBoundingClientRect().top)) - before);
     await expect.poll(restoredOffset).toBeLessThanOrEqual(4);

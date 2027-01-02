@@ -312,7 +312,7 @@ for (const size of SIZES) {
         await check(host, 'Your Table tile to Host a table', `1-${tag}`, async () => {
           await host.page.goto('/');
           const wide = size.width >= 1024;
-          const nav = host.page.getByTestId(wide ? 'left-sidebar' : 'bottom-tab-bar');
+          const nav = host.page.getByTestId(wide ? 'site-header' : 'bottom-tab-bar');
           await nav.locator('button[title="Your Table"], button[aria-label="Your Table"]').first().click();
           const tile = host.page.getByRole('main').getByRole('link', { name: /^Host a table/ }).filter({ hasText: 'A table of your own' });
           await expect(tile).toBeVisible();

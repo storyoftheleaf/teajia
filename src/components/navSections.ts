@@ -6,8 +6,8 @@ import { OFFERINGS_PATH } from '../lib/routes';
 import { PUBLIC_REFERENCE_ROUTES } from './navigationConnections';
 
 /**
- * The site's four sections, read by the phone bar (BottomTabBar), the desktop
- * rail (LeftSidebar), keys 1 to 5 (useSectionKeys) and Home. The rail and the
+ * The site's four sections, read by the phone bar (BottomTabBar), the laptop
+ * header (DesktopHeader), keys 1 to 5 (useSectionKeys) and Home. The header and the
  * bar both draw from here, so they cannot fall out of step. Manage's rooms are
  * not here: they come from manageNav.ts only.
  *
@@ -17,7 +17,7 @@ import { PUBLIC_REFERENCE_ROUTES } from './navigationConnections';
  */
 
 /**
- * The four words with the new bar on. Change a word here, on this one line, and the bar, the rail and Home follow.
+ * The four words with the new bar on. Change a word here, on this one line, and the bar, the header and Home follow.
  * Offerings took the place of Tea spaces (Adrian, 2026-12-07): the rooms where tables happen moved under Tea
  * table, and Offerings holds what Teajia offers and every way to take part ("how people can engage with the site").
  */
@@ -92,8 +92,8 @@ export interface SectionMapEntry { id: BarSectionId; name: string; to: string; l
 
 /**
  * The four sections with the pages inside each, in bar order (docs/SECTIONS.md).
- * One list for the footer's columns and the leaf that opens beside a rail word
- * (Adrian, 2026-12-30: a rail word says what is behind it), so they cannot differ.
+ * One list for the footer's columns and the laptop header's second row
+ * (headerRow.ts), so they cannot differ.
  */
 export function sectionMap(): SectionMapEntry[] {
   return [

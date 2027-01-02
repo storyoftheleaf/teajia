@@ -282,7 +282,7 @@ const CollectionShelf: React.FC<{ data: PublicCollectionResponse } & CartHooks> 
   return (
     <div className="text-tea-text">
       {headGone && (
-        <div className="sticky top-0 z-30 border-b border-tea-border bg-tea-bg" data-testid="collection-strip">
+        <div className="sticky top-0 lg:top-[var(--bar-top)] z-30 border-b border-tea-border bg-tea-bg" data-testid="collection-strip">
           <div className="max-w-6xl mx-auto px-4 md:px-6 lg:px-10 py-2.5 flex items-center justify-between gap-3">
             <p className="min-w-0 truncate font-sans text-ui-12 text-tea-text-sec">
               <span className="text-tea-gold">Made for you</span>

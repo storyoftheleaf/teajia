@@ -329,14 +329,15 @@ export const ShopBar: React.FC<{
     <div
       ref={bar}
       data-testid="shop-bar"
-      className={`sticky ${head ? 'z-sticky' : 'z-dropdown'} shop-bar-bleed border-b border-tea-border bg-tea-bg`}
+      className={`sticky ${head ? 'z-sticky' : 'z-dropdown'} shop-bar-bleed border-b border-tea-border bg-tea-bg ${head ? 'shop-bar-row' : ''}`}
       style={{ top: 'calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px))' }}
     >
-      <div className="flex min-h-12 flex-wrap items-center gap-x-1">
+      <div className={`flex min-h-12 flex-wrap items-center gap-x-1 ${head ? 'lg:grid lg:grid-cols-[1fr_auto_1fr]' : ''}`}>
         {head && (
           /* Plain words with a gold line under the open shelf, not a boxed button group (Adrian, 2026-12-19).
-             The first word stands on the list's own left edge (2026-12-23); each tab's tap reaches past its word. */
-          <div role="tablist" aria-label="Shop shelves" className="-ml-1.5 flex h-11 shrink-0 gap-2 pl-1.5 min-[390px]:gap-3 sm:gap-7 md:ml-0 md:pl-4 lg:gap-9">
+             The first word stands on the list's own left edge (2026-12-23); each tab's tap reaches past its word.
+             On a laptop this row is the site header's second row, its words centred and set as every section's are. */
+          <div role="tablist" aria-label="Shop shelves" className="shop-shelves -ml-1.5 flex h-11 shrink-0 gap-2 pl-1.5 min-[390px]:gap-3 sm:gap-7 md:ml-0 md:pl-4 lg:col-start-2 lg:pl-0">
             {head.tabs.map(tab => {
               const on = tab.id === head.activeTab;
               return (
@@ -356,7 +357,7 @@ export const ShopBar: React.FC<{
             })}
           </div>
         )}
-        <div className="ml-auto flex shrink-0 items-center min-[420px]:gap-x-1">
+        <div className="ml-auto flex shrink-0 items-center min-[420px]:gap-x-1 lg:col-start-3">
           {search && (
             <DrawerMark label={searchWords} closeLabel={ware ? 'Close teaware search' : 'Close tea search'} open={drawer === 'search'} lit={searchText !== ''} onClick={() => (drawer === 'search' ? closeSearch() : toggle('search'))}>
               <Icons.Search className="h-4 w-4" aria-hidden="true" />
@@ -400,7 +401,7 @@ export const ShopBar: React.FC<{
         data-testid="shop-bar-drawer"
         data-open={drawer !== null}
         inert={drawer === null}
-        className={`${saved ? '-mx-4 md:-mx-6 lg:-mx-4' : 'absolute inset-x-0 top-full'} grid overflow-hidden bg-tea-bg px-4 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none md:px-6 lg:px-4 ${
+        className={`${saved ? '-mx-4 md:-mx-6 lg:-mx-4' : 'absolute inset-x-0 top-full'} ${head ? 'shop-bar-row' : ''} grid overflow-hidden bg-tea-bg px-4 transition-[grid-template-rows,opacity] duration-200 ease-out motion-reduce:transition-none md:px-6 lg:px-4 ${
           drawer ? 'grid-rows-[1fr] border-b border-t border-tea-border opacity-100 shadow-lg' : 'pointer-events-none grid-rows-[0fr] opacity-0'
         }`}
       >

@@ -322,7 +322,7 @@ const RitualSevenSteeps: React.FC = () => {
           style={{ position: 'relative', maxWidth: 1180, margin: '0 auto', padding: 'clamp(20px,4vw,40px) clamp(20px,5vw,40px) clamp(40px,7vw,80px)', display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(min(100%,320px),1fr))', gap: 'clamp(20px,5vw,64px)', alignItems: 'start' }}
         >
           {/* pinned visual */}
-          <div style={{ position: 'sticky', top: 64, alignSelf: 'start', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 'min(72vh,580px)', padding: '10px 0' }}>
+          <div style={{ position: 'sticky', top: 'calc(var(--site-header-h) + 64px)', alignSelf: 'start', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', minHeight: 'min(72vh,580px)', padding: '10px 0' }}>
             <div style={{ position: 'relative', width: 'min(78vw,320px)', aspectRatio: '1/1' }}>
               <canvas ref={canvasRef} style={{ position: 'absolute', left: '50%', top: '-6%', transform: 'translateX(-50%)', width: '62%', height: '54%', pointerEvents: 'none' }} />
               <svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid meet" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>

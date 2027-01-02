@@ -848,7 +848,7 @@ export const Reader: React.FC<ReaderProps> = ({ story, onBack, onNavigate, isSav
   // --- MAIN RENDER ---
   return (
     <div
-      className={`fixed inset-0 sidebar-inset bg-tea-bg flex flex-col overflow-hidden ${customZIndex || 'z-modal'}`}
+      className={`fixed inset-0 header-inset bg-tea-bg flex flex-col overflow-hidden ${customZIndex || 'z-modal'}`}
       style={{
         height: '100dvh',
         ...(timeFilter ? { filter: timeFilter } : {}),

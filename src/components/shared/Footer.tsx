@@ -11,7 +11,7 @@ import { INSTAGRAM_URL } from '../../lib/siteMeta';
  * The foot of every page but Home: a photograph, Teajia's line and one way to
  * the tea table (Adrian, 2026-12-07; 2026-12-15). On a phone the bar with the four sections sits
  * right under it, so the sections are not repeated there; on the desk the
- * pages the rail does not show stand beside the photograph in four columns.
+ * sections' pages stand beside the photograph in four columns.
  */
 
 type FooterLinkItem = { label: string; to?: string; href?: string };

@@ -34,7 +34,7 @@ const PostEventView: React.FC<PostEventViewProps> = ({
   // Full-screen tasting form - shown first before the post-event summary
   if (showTasting && canLeaveNotes) {
     return (
-      <div className="fixed inset-0 sidebar-inset z-50 bg-tea-bg overflow-y-auto animate-[fadeIn_0.4s_ease-out]">
+      <div className="fixed inset-0 header-inset z-50 bg-tea-bg overflow-y-auto animate-[fadeIn_0.4s_ease-out]">
         <div className="max-w-xl mx-auto px-4 pt-5 pb-nav-gap-lg">
           <div className="mb-4">
             <p className={`mb-1 ${TYPOGRAPHY_CLASSES.accountMeta}`}>

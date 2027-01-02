@@ -363,7 +363,7 @@ export const ImportPanel: React.FC<ImportPanelProps> = ({ initialDetail, onDetai
   };
 
   return (
-    <div ref={overlayRef} data-testid="import-folio-shell" className="fixed inset-0 sidebar-inset z-modal bg-tea-bg text-tea-text" role="presentation">
+    <div ref={overlayRef} data-testid="import-folio-shell" className="fixed inset-0 header-inset z-modal bg-tea-bg text-tea-text" role="presentation">
       <div ref={panelRef} role="dialog" aria-modal="true" aria-label="Import into Curate" className="flex h-full min-h-0 w-full flex-col overflow-hidden bg-tea-bg">
         <ImportFolioHeader phase={currentFolioPhase} context={folioContext} busy={Boolean(busyId)} closeRef={closeRef} onClose={requestClose} />
         <div className="min-h-0 flex-1 overflow-y-auto" aria-live="polite">

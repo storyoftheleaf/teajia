@@ -9,7 +9,7 @@ vi.mock('../lib/homeBar', () => ({ homeBarOpen: () => flags.bar, HOME_BAR_OPEN: 
 vi.mock('../lib/teaTable', () => ({ teaTableOpen: () => flags.table }));
 vi.mock('../lib/teaHouses', () => ({ teaHousesOpen: () => flags.houses }));
 
-const storeState = { activeAccount: null, upcomingEventsCount: 0, sidebarRoom: 'browse', setSidebarRoom: () => {}, sidebarCollapsed: false, toggleSidebarCollapsed: () => {} };
+const storeState = { activeAccount: null, upcomingEventsCount: 0 };
 vi.mock('../lib/store', () => ({
   useAppStore: (select?: (state: typeof storeState) => unknown) => (select ? select(storeState) : storeState),
   selectHasBundle: () => false,
@@ -27,7 +27,8 @@ vi.mock('./manageNav', () => ({
 }));
 
 import { BottomTabBar } from './BottomTabBar';
-import { LeftSidebar } from './LeftSidebar';
+import { DesktopHeader } from './DesktopHeader';
+import { headerRowFor } from './headerRow';
 import { SiteMenu } from './SiteMenu';
 import { BAR_WORDS, barSectionActive, barSections, sectionKeyPaths, sectionMap } from './navSections';
 
@@ -39,10 +40,10 @@ function bar(path = '/', section: Section = 'HOME') {
   );
 }
 
-function rail(path = '/', section: Section = 'HOME') {
+function header(path = '/', section: Section = 'HOME') {
   return renderToStaticMarkup(
     <MemoryRouter initialEntries={[path]}>
-      <LeftSidebar activeSection={section} onNavigate={() => {}} />
+      <DesktopHeader activeSection={section} onNavigate={() => {}} />
     </MemoryRouter>,
   );
 }
@@ -52,15 +53,18 @@ function barWords(html: string): string[] {
   return [...html.matchAll(/<span class="bottom-nav-label[^"]*"[^>]*>([^<]+)<\/span>/g)].map(m => m[1]);
 }
 
-/** The four words on the rail, in order. */
-function railWords(html: string): string[] {
-  const browse = html.slice(html.indexOf('aria-label="Browse"'), html.indexOf('</nav>', html.indexOf('aria-label="Browse"')));
-  return [...browse.matchAll(/class="nav-rail-word[^"]*"[^>]*>([^<]+)</g)].map(m => m[1]);
+/** The four words on the laptop header, in order. */
+function headerWords(html: string): string[] {
+  return [...html.matchAll(/class="site-header__word"[^>]*>([^<]+)</g)].map(m => m[1]);
 }
 
-/** The rail without the leaves beside its words: the four words and the foot alone. */
-function railItself(html: string): string {
-  return html.replace(/<div class="rail-leaf"[\s\S]*?<\/div>/g, '');
+/** The header's second row: its links in order, and the one marked as where you are. */
+function pagesRow(html: string) {
+  const row = html.match(/<nav[^>]*data-testid="site-header-pages"[\s\S]*?<\/nav>/)?.[0] ?? '';
+  return {
+    links: [...row.matchAll(/href="([^"]+)"/g)].map(m => m[1]),
+    current: row.match(/aria-current="page"[^>]*>([^<]+)</)?.[1] ?? null,
+  };
 }
 
 /** The words lit on the bar. */
@@ -85,13 +89,10 @@ describe('with the new bar off, today less Craft', () => {
     expect(html).toContain('aria-label="Shop"');
   });
 
-  it('the rail carries Read, Advise, Shop, and People and Places in its foot', () => {
-    const html = rail();
-    expect(railWords(html)).toEqual(['Read', 'Advise', 'Shop']);
+  it('the laptop header carries Read, Advise, Shop, with no Craft', () => {
+    const html = header();
+    expect(headerWords(html)).toEqual(['Read', 'Advise', 'Shop']);
     expect(html).not.toContain('href="/craft"');
-    expect(html).toContain('href="/read"');
-    expect(html).toContain('href="/people"');
-    expect(html).toContain('href="/tea-houses"');
   });
 
   it('lights the same words for the same places as before', () => {
@@ -121,20 +122,39 @@ describe('with the new bar off, today less Craft', () => {
 describe('with the new bar on', () => {
   beforeEach(() => { flags.bar = true; });
 
-  it('the phone bar and the rail carry the same four words, from one place', () => {
+  it('the phone bar and the laptop header carry the same four words, from one place', () => {
     const words = [BAR_WORDS.read, BAR_WORDS.table, BAR_WORDS.offerings, BAR_WORDS.shop];
     expect(barWords(bar())).toEqual(words.map(w => w.toLowerCase()));
-    expect(railWords(rail())).toEqual(words);
+    expect(headerWords(header())).toEqual(words);
     expect(words).toEqual(['Read', 'Tea table', 'Offerings', 'Shop']);
   });
 
-  it('each rail word carries a leaf of the pages behind it, the footer\'s own list', () => {
-    const html = rail();
-    for (const section of sectionMap()) {
-      const leaf = html.match(new RegExp(`data-rail-leaf="${section.id}"[^>]*>([\\s\\S]*?)</div>`))?.[1] ?? '';
-      expect(section.links.length).toBeGreaterThan(0);
-      for (const link of section.links) expect(leaf).toContain(`href="${link.to}"`);
-    }
+  it('the second row lists the section\'s pages, the footer\'s own list, with the closest one lit', () => {
+    flags.table = true;
+    flags.houses = true;
+    const at = (path: string, section: Section = 'HOME') => pagesRow(header(path, section));
+    for (const section of sectionMap().filter(s => s.id !== 'shop')) expect(at(section.to).links).toEqual(section.links.map(l => l.to));
+    expect(at('/read').current).toBe('Stories');
+    expect(at('/read/lessons').current).toBe('Lessons');
+    expect(at('/wisdom/types').current).toBe('Wisdom');
+    expect(at('/events').current).toBe('Tables');
+    expect(at('/tea-table').current).toBeNull();
+    // Host a table lives under Your Table's address but belongs to Tea table.
+    expect(at('/account/host').current).toBe('Host a table');
+    // Home has no pages of its own; the shop's shelves are the shop's own bar.
+    expect(at('/').links).toEqual([]);
+    expect(at('/shop', 'SHOP').links).toEqual([]);
+    // Your Table gives a visitor no second row.
+    expect(at('/account', 'YOUR_TABLE').links).toEqual([]);
+  });
+
+  it('on Your Table and in Manage the second row is the person\'s rooms', () => {
+    const rooms = [{ id: 'inventory', label: 'Stock', path: '/admin/stock', Icon: () => null }];
+    const at = (pathname: string) => headerRowFor({ lit: undefined, rooms, pathname, search: '' })?.links.map(l => l.label);
+    expect(at('/account')).toEqual(['Your Table', 'Stock']);
+    expect(at('/admin/stock')).toEqual(['Your Table', 'Stock']);
+    expect(at('/')).toBeUndefined();
+    expect(headerRowFor({ lit: undefined, rooms: [], pathname: '/admin/stock', search: '' })).toBeNull();
   });
 
   it('marks the bar so its words go one size smaller under 340px', () => {
@@ -142,17 +162,17 @@ describe('with the new bar on', () => {
   });
 
   it('every word leads to a page that exists, with or without the Tea Table and the portfolio', () => {
-    const html = rail();
+    const html = header();
     expect(html).toContain('href="/read"');
     expect(html).toContain('href="/events"');
     expect(html).toContain('href="/offerings"');
     flags.table = true;
     flags.houses = true;
-    const open = rail();
+    const open = header('/shop', 'SHOP');
     expect(open).toContain('href="/tea-table"');
     expect(open).toContain('href="/offerings"');
-    // Tea spaces left the bar (Adrian, 2026-12-07): its page is reached from Tea table, whose leaf lists it.
-    expect(railItself(open)).not.toContain('href="/tea-houses"');
+    // Tea spaces left the bar (Adrian, 2026-12-07): its page is reached from Tea table's second row.
+    expect(open).not.toContain('href="/tea-houses"');
   });
 
   it('read lights on all three shelves; table on sessions, people and the tea spaces; offerings on its front and its pages', () => {
@@ -163,14 +183,8 @@ describe('with the new bar on', () => {
     expect(litBar(bar('/shop', 'SHOP'))).toEqual(['Shop']);
   });
 
-  it('the rail foot is the three glyphs: People and Places live under the words', () => {
-    const html = railItself(rail());
-    expect(html).not.toContain('href="/people"');
-    expect(html).not.toContain('href="/spaces"');
-  });
-
-  it('the person is the last thing on the rail, and there is no separate manage word (Adrian, 2026-12-19)', () => {
-    const html = rail();
+  it('the person is the last thing in the header, and there is no separate manage word (Adrian, 2026-12-19)', () => {
+    const html = header();
     const buttons = html.match(/<button[^>]*aria-label="[^"]*"/g) ?? [];
     expect(buttons.at(-1)).toContain('aria-label="Your Table"');
     expect(html).not.toMatch(/>Manage</);

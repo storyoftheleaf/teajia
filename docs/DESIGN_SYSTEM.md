@@ -139,7 +139,7 @@ The split exists so structural accent can shift toward aged brass (or another to
 | Role | Font | Weights | Use |
 |---|---|---|---|
 | Display | Cormorant Garamond | 400/500/600, roman only | Names, titles and headlines from 20px up |
-| Small display | Lora | 500, at `--display-small-scale` (0.88) of the size | Any display line set under 20px: tabs, rail and bar words, small headings |
+| Small display | Lora | 500, at `--display-small-scale` (0.88) of the size | Any display line set under 20px: tabs and bar words, small headings |
 | Italic | Lora italic (drawn for every italic that names Cormorant, at 88%) | 400 | Every italic below a headline. Cormorant's own italic (`--font-display-italic`, `.font-display-italic`) is for italic headlines of 36px and up |
 | Masthead | EB Garamond | 500 | TEAJIA on a story's top bar (`--font-masthead`) |
 | Body | Lora | 400/500 + italic | Article prose, descriptions, subtitles |
@@ -578,27 +578,13 @@ These are not negotiable. They apply across the entire app.
 
 ## 16. Navigation
 
-### Desktop left sidebar — canonical active state
+### Laptop header
 
-```
-   ●  Inventory     ← 2px gold left bar, gold label
-      Collections
-      Magazine
-   ────────────────  ← border-tea-border divider
-      Activity
-      People
-```
-
-- Item: `flex items-center gap-3 px-4 py-2.5 min-h-[44px] text-tea-text-sec hover:text-tea-text hover:bg-tea-gold/6 transition-colors`
-- Label font: `navSidebar` (Cormorant Garamond 500, 15px, tracking 0.04em)
-- Active: `text-tea-gold` + 2px gold left-bar absolutely positioned (shared layoutId for smooth motion between items)
-- **No background fill on active.** The gold bar + colored text is enough.
-- Child items: `ml-3.5 border-l border-tea-border pl-2.5 min-h-[34px] hover:bg-tea-gold/5`
-- Section dividers: thin border-top, **no label** — spacing carries the grouping.
+One line with the name in the middle and, where the section has pages, a second row one small step darker. Gold word for where you are; no underline, no glow, no fill. Sizes, grounds and behaviour: [layout](claude/layout.md#desktop--mobile-layout-principles).
 
 ### Mobile bottom tab bar
 
-- Four tabs only: Read, Learn, Consult, Shop (keep in sync with sidebar).
+- Four tabs only: Read, Learn, Consult, Shop (keep in sync with the laptop header).
 - 52px capsule plus safe-area inset.
 - Active tab: gold text + gold drop-shadow glow (the lone "glowy" treatment in the system).
 - No labels on inactive icons unless space allows.

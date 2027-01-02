@@ -76,6 +76,8 @@ import { isArticleVisible, useIsReadOwner, useReadPublishState } from './publish
 import type { ReadPublishOverrides } from './articleLive';
 import PublishControl from './PublishControl';
 import { usePublicationChecking } from './PublicationCheck';
+import { BAR_WORDS } from '../../components/navSections';
+import { usePageBar } from '../../lib/pageBar';
 import { useCardShare } from '../../components/shared/CardShare';
 import { C, F, S, ImmersiveRoot, ProgressTrack, ReadRoomBar, ReadRoomMasthead, ROOM_WIDTH } from './readRoomFrame';
 // The frame of a Read page lives in readRoomFrame.tsx so a page's loading outline can draw it without this file.
@@ -354,15 +356,18 @@ export const ImmersiveNav: React.FC<{
   share?: boolean;
   /** Words that sit in the bar just before Share, in the same type: the owner's Edit. */
   actions?: React.ReactNode;
-}> = ({ eyebrow, current, progress, backTo = '/read', share = true, actions }) => (
+}> = ({ eyebrow, current, progress, backTo = '/read', share = true, actions }) => {
+  usePageBar();
+  return (
   // A solid ground in the reader's own tone. It was a frosted-glass blur,
   // which smeared every photograph passing under it (2026-09-29).
   <nav
     aria-label="Article"
+    className="page-bar"
     style={{
       position: 'sticky',
       // Below the clock on an iPhone, where the status strip sits (App.tsx).
-      top: 'env(safe-area-inset-top, 0px)',
+      top: 'var(--bar-top)',
       zIndex: 20,
       display: 'flex',
       alignItems: 'center',
@@ -377,9 +382,11 @@ export const ImmersiveNav: React.FC<{
       <svg width="15" height="15" viewBox="0 0 15 15" fill="none">
         <path d="M9.5 3.5L5 7.5l4.5 4" stroke={C.gold} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>
+      <span className="lg:hidden" style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>
         Teajia
       </span>
+      {/* The header above says the name on a laptop; here the way back says where it goes. */}
+      <span className="hidden lg:inline"><span className="header-page-word">{backTo === '/read/lessons' ? 'Lessons' : BAR_WORDS.read}</span></span>
     </Link>}
     <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(14px,2.4vw,26px)', minWidth: 0 }}>
       {current ? (
@@ -396,7 +403,8 @@ export const ImmersiveNav: React.FC<{
     </div>
     <ProgressTrack progress={progress} />
   </nav>
-);
+  );
+};
 
 
 // ─── Chapter head ────────────────────────────────────────────────────────────

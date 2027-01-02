@@ -23,7 +23,7 @@ const SEEN_KEY = 'teajia.page-titles';
 const SEEN_MAX = 150;
 const TITLE_MAX = 80;
 
-/** The section words, the same words the bar, the rail and Manage carry. */
+/** The section words, the same words the bar, the header and Manage carry. */
 function routeWords(): Array<[string, string]> {
   const words: Array<[string, string]> = [
     ['/shop', BAR_WORDS.shop],

@@ -126,7 +126,7 @@ const ReelLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => void
 
   if (isMobile) {
     return (
-      <div className="fixed inset-0 sidebar-inset bg-black z-modal">
+      <div className="fixed inset-0 header-inset bg-black z-modal">
         {/* Video Background */}
         <div className="absolute inset-0 bg-tea-bg">
            {renderPlayer()}
@@ -166,7 +166,7 @@ const ReelLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => void
 
   // Desktop: Sidebar + Centered Vertical Player
   return (
-    <div className="fixed inset-0 sidebar-inset z-modal bg-tea-bg flex">
+    <div className="fixed inset-0 header-inset z-modal bg-tea-bg flex">
       <DesktopSidebar story={story} onBack={onBack} onShare={onShare} isSaved={isSaved} onToggleSave={onToggleSave} />
       
       <main className="flex-1 relative flex items-center justify-center p-12" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")` }}>
@@ -261,7 +261,7 @@ const FilmLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => void
 
   if (isMobile) {
     return (
-      <div className="fixed inset-0 sidebar-inset bg-tea-bg z-modal flex flex-col overflow-y-auto">
+      <div className="fixed inset-0 header-inset bg-tea-bg z-modal flex flex-col overflow-y-auto">
          <MobileHeader title={story.title} onBack={onBack} />
 
          {/* Player */}
@@ -292,7 +292,7 @@ const FilmLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => void
   }
 
   return (
-    <div className="fixed inset-0 sidebar-inset z-modal bg-tea-bg flex">
+    <div className="fixed inset-0 header-inset z-modal bg-tea-bg flex">
        <DesktopSidebar story={story} onBack={onBack} onShare={onShare} isSaved={isSaved} onToggleSave={onToggleSave} />
        
        <main className="flex-1 flex flex-col items-center overflow-y-auto">
@@ -331,7 +331,7 @@ const AudioLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => voi
 
   if (isMobile) {
     return (
-      <div className="fixed inset-0 sidebar-inset bg-tea-bg z-modal flex flex-col">
+      <div className="fixed inset-0 header-inset bg-tea-bg z-modal flex flex-col">
          <MobileHeader title="Now Playing" onBack={onBack} transparent />
          
          {/* Main Art Area */}
@@ -391,7 +391,7 @@ const AudioLayout: React.FC<{ story: Story; isMobile: boolean; onBack: () => voi
 
   // Desktop Audio
   return (
-    <div className="fixed inset-0 sidebar-inset z-modal bg-tea-bg flex">
+    <div className="fixed inset-0 header-inset z-modal bg-tea-bg flex">
       <DesktopSidebar story={story} onBack={onBack} onShare={onShare} isSaved={isSaved} onToggleSave={onToggleSave} />
       
       <main className="flex-1 flex flex-col items-center justify-center relative overflow-hidden" style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E")` }}>

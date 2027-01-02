@@ -118,10 +118,11 @@ const ROOM_GUTTER = 'clamp(24px,5vw,56px)';
  * The top bar of Read's rooms: the Teajia word on the left, the three shelves
  * on the right with this one lit, the reading progress along the foot. One
  * bar, so the three shelves wear the same header (Adrian, 2026-12-02), and
- * the shelves stand in it instead of on a row of their own (2026-12-23).
+ * the shelves stand in it instead of on a row of their own (2026-12-23). On a
+ * laptop the site header's second row carries the shelves, so it is not drawn.
  */
 export const ReadRoomBar: React.FC<{ here: ReadShelfId; progress: number }> = ({ here, progress }) => (
-  <header style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: `0 ${ROOM_GUTTER}`, background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
+  <header className="flex lg:hidden" style={{ position: 'sticky', top: 'var(--bar-top)', zIndex: 20, alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: `0 ${ROOM_GUTTER}`, background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
     <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
     <ReadShelves here={here} />
     <ProgressTrack progress={progress} />

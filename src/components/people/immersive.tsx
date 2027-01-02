@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { Link, useNavigate, type LinkProps } from 'react-router-dom';
 import { historyIndex } from '../../admin/components/adminHistory';
+import { usePageBar } from '../../lib/pageBar';
 import { ProgressTrack } from '../../pages/read/immersive';
 
 // The Read section's design and interaction, for the people pages.
@@ -53,11 +54,13 @@ export function StickyChrome({ children }: { children: ReactNode }) {
 /** The nav: back chevron and wordmark on the left, the eyebrow on the right, the gold progress line under it. */
 export function PeopleNav({ eyebrow, progress, backTo, chevron = true, eyebrowTone = 'dim', backLabel, returns }: { eyebrow: string; progress: number; backTo: string; chevron?: boolean; /** 'sec' when the eyebrow is a person's name (canvas version 28). */ eyebrowTone?: 'dim' | 'sec'; /** Names where the chevron goes back to (a sit recap: the host), in place of the wordmark. */ backLabel?: string; /** The chevron goes back to where the reader came from (a story, a tea, a table); `backTo` is for someone who arrived cold. */ returns?: boolean }) {
   const navigate = useNavigate();
+  // With a way back it is the laptop header's second row; the front of People leaves that row to the header.
+  usePageBar(chevron);
   const cameFromThisSite = Boolean(returns) && historyIndex() > 0;
   return (
     <nav
       aria-label="Site"
-      className="relative flex h-12 items-center justify-between gap-4 border-b border-tea-border px-5"
+      className={`relative flex h-12 items-center justify-between gap-4 border-b border-tea-border px-5 ${chevron ? 'page-bar' : 'lg:hidden'}`}
       style={WASH}
     >
       <Link to={backTo} className="flex h-full min-w-tap items-center gap-2 text-tea-text"
@@ -75,7 +78,11 @@ export function PeopleNav({ eyebrow, progress, backTo, chevron = true, eyebrowTo
         )}
         {backLabel
           ? <span className="font-sans text-ui-11 uppercase tracking-[0.16em]">{backLabel}</span>
-          : <span className="font-display text-ui-17 font-semibold uppercase tracking-[0.14em]">Teajia</span>}
+          : <>
+            <span className="font-display text-ui-17 font-semibold uppercase tracking-[0.14em] lg:hidden">Teajia</span>
+            {/* The header above says the name on a laptop; here the way back says where it goes. */}
+            <span className="hidden lg:inline"><span className="header-page-word">People</span></span>
+          </>}
       </Link>
       <span className={`whitespace-nowrap font-sans text-ui-11 uppercase tracking-[0.2em] ${eyebrowTone === 'sec' ? 'text-tea-text-sec' : 'text-tea-text-dim'}`}>{eyebrow}</span>
       <ProgressTrack progress={progress} />

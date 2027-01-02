@@ -25,7 +25,7 @@ export default function AtlasIssuePage() {
                   alt={`Cover of ${source.name}, ${issue.label}`}
                   eager
                   fit="cover"
-                  className="w-28 md:w-full shrink-0 md:sticky md:top-8"
+                  className="w-28 md:w-full shrink-0 md:sticky md:top-8 lg:top-[calc(var(--bar-top)+2rem)]"
                 />
               )}
               <div className="md:hidden">

@@ -160,7 +160,7 @@ export const InventoryActionRail: React.FC<InventoryActionRailProps> = ({
   // otherwise become the containing block and clip the rail off-screen.
   return createPortal(
     <div
-      className={`fixed top-0 bottom-nav pb-3 z-drawer flex flex-col items-center overflow-y-auto bg-tea-bg transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
+      className={`fixed top-0 lg:top-[var(--bar-top)] bottom-nav pb-3 z-drawer flex flex-col items-center overflow-y-auto bg-tea-bg transition-transform duration-200 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
       style={{
         right: rightOffset,
         width: RAIL_WIDTH,

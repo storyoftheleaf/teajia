@@ -27,7 +27,7 @@ const barWrap = (editing: boolean): React.CSSProperties => {
       position: 'fixed',
       left: editing ? 8 : 'auto',
       right: 8,
-      top: 'calc(env(safe-area-inset-top, 0px) + 52px)',
+      top: 'calc(var(--bar-top) + 52px)',
       zIndex: 200,
       display: 'flex',
       flexDirection: 'column',
@@ -47,7 +47,7 @@ const barWrap = (editing: boolean): React.CSSProperties => {
   return {
     position: 'fixed',
     right: 'clamp(10px,2.5vw,20px)',
-    top: 'clamp(64px,9vh,84px)',
+    top: 'calc(var(--site-header-h) + clamp(64px,9vh,84px))',
     zIndex: 200,
     display: 'flex',
     flexDirection: 'column',

@@ -1,14 +1,14 @@
 // tests/read-bottom-bar.spec.ts
 // Navigation must stay reachable on the Read section, on the index and on the
 // hand-built long-reads. Which navigation depends on the width: the floating
-// bar is the phone's, and above 1024px the sidebar is the desk's. The bar used
+// bar is the phone's, and from 1024px the header is the laptop's. The bar used
 // to carry both, which put navigation along the bottom edge of a desk screen.
 import { test, expect, type Page } from './fixtures';
 
 async function expectNavigation(page: Page) {
   const wide = (page.viewportSize()?.width ?? 0) >= 1024;
-  await expect(page.getByTestId(wide ? 'left-sidebar' : 'bottom-tab-bar')).toBeVisible();
-  await expect(page.getByTestId(wide ? 'bottom-tab-bar' : 'left-sidebar')).toBeHidden();
+  await expect(page.getByTestId(wide ? 'site-header' : 'bottom-tab-bar')).toBeVisible();
+  await expect(page.getByTestId(wide ? 'bottom-tab-bar' : 'site-header')).toBeHidden();
 }
 
 test('navigation is present on the Read index', async ({ page }) => {

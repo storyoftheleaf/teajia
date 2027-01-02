@@ -726,21 +726,21 @@ export const AccountPanel: React.FC<AccountPanelProps> = ({ onClose, initialView
     <>
       {/* Backdrop */}
       {!asPage && <div
-        className={`fixed inset-0 sidebar-inset z-panel-backdrop bg-black/80 backdrop-blur-sm ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+        className={`fixed inset-0 header-inset z-panel-backdrop bg-black/80 backdrop-blur-sm ${isVisible ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
         style={{ transition: isVisible ? 'opacity 300ms ease' : 'opacity 150ms ease' }}
         onClick={onClose}
       />}
 
       {/* Panel, full-screen at all sizes (launchpad, not side drawer).
           Was md:w-[400px] right-anchored drawer; now fills the viewport so
-          the tile grid has stage. It stops at the desktop sidebar
-          (sidebar-inset) so the rail stays usable, and the phone's bottom bar
+          the tile grid has stage. It stops under the laptop header
+          (header-inset) so the header stays usable, and the phone's bottom bar
           sits above it (z-nav). X (top-left), Escape, and backdrop-click all close. */}
       <div
         ref={focusTrapRef}
         className={asPage
           ? 'page-bleed flex flex-col min-h-full'
-          : 'fixed inset-0 sidebar-inset bg-tea-bg z-panel-modal flex flex-col'}
+          : 'fixed inset-0 header-inset bg-tea-bg z-panel-modal flex flex-col'}
         data-testid={asPage ? 'your-table-page' : undefined}
         style={asPage ? undefined : {
           opacity: isVisible ? 1 : 0,
