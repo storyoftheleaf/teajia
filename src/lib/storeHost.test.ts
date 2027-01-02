@@ -9,7 +9,7 @@ describe('a store\u2019s own address', () => {
   });
 
   it('holds a seller\u2019s shop and teas, and opens everything else at Teajia', () => {
-    for (const path of ['/shop', '/shop/product/night-rain', '/store/leafroom']) expect(teajiaPageFor(at(path), 'leafroom')).toBeNull();
+    for (const path of ['/shop', '/shop/product/night-rain', '/store/leafroom', '/liu-bao']) expect(teajiaPageFor(at(path), 'leafroom')).toBeNull();
     expect(teajiaPageFor(at('/'), 'leafroom')).toBe('https://www.teajia.com/');
     expect(teajiaPageFor(at('/signin', '?next=/shop'), 'leafroom')).toBe('https://www.teajia.com/signin?next=/shop');
     expect(teajiaPageFor(at('/shopping'), 'leafroom')).toBe('https://www.teajia.com/shopping');

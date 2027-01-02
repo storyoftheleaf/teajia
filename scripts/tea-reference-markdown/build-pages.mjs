@@ -101,6 +101,9 @@ const teaStyles = built.registry.pages
   })
   .sort((left, right) => left.id.localeCompare(right.id));
 
+// The tags with an address of their own in the shop (shared/shopTagPath.ts): every family and style.
+const shopTagIds = built.registry.pages.filter(page => page.kind === 'tea_family' || page.kind === 'tea_type').map(page => page.id).sort();
+
 const outputs = [
   ['generatedPages.ts', renderGeneratedRegistry(built.registry)],
   ...renderGeneratedClaims(built.claims),
@@ -111,7 +114,8 @@ const outputs = [
   [path.join(REPO_ROOT, 'worker/src/wisdomWordingEntries.json'), JSON.stringify(reviewedWording, null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomEntryIds.json'), JSON.stringify(Object.keys(entries).sort(), null, 2) + '\n'],
   [path.join(REPO_ROOT, 'shared/needsYou/wisdomWrittenOn.json'), JSON.stringify(writtenOn, null, 2) + '\n'],
-  [path.join(REPO_ROOT, 'shared/teaStyles.json'), JSON.stringify(teaStyles, null, 2) + '\n'],
+  [path.join(REPO_ROOT, 'shared/teaStyles.ts'), `// Written by npm run tea-reference:pages. Do not edit.\nimport type { TeaStyle } from './teaStyle';\n\nexport const TEA_STYLES: readonly TeaStyle[] = ${JSON.stringify(teaStyles, null, 2)};\n`],
+  [path.join(REPO_ROOT, 'shared/shopTagIds.ts'), `// Written by npm run tea-reference:pages. Do not edit.\nexport const SHOP_TAG_IDS: readonly string[] = ${JSON.stringify(shopTagIds)};\n`],
 ];
 
 for (const [fileName, output] of outputs) {

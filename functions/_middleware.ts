@@ -33,6 +33,8 @@
 import { hasOwnGivenName } from '../shared/catalog/teaIdentity';
 import { withAges } from '../shared/teaAge';
 import { writtenProse } from '../shared/writtenProse';
+import { pageAddress, shopTagAt } from '../shared/shopTagPath';
+import { shopTagName, teaTags } from '../shared/teaStyle';
 import { teaCardInputs, teaCardKey } from './teaShareCard';
 import { reviewedLotProse } from '../src/wisdom/reference/namedTeaLots';
 import { GENERATED_ENTRY_OPENERS } from '../src/wisdom/reference/generatedEntryOpeners';
@@ -52,7 +54,8 @@ interface Meta {
   jsonLd?: string;
   /**
    * Where the canonical link and og:url should point, when that is not the URL
-   * being requested. Only a draft sets it: see NOT_FOUND_META.
+   * being requested: a draft's (see NOT_FOUND_META), and a shelf of the shop's,
+   * whose filters are part of what it shows.
    */
   canonicalPath?: string;
   /** The page's own words for a crawler, only while SEARCH_OPEN is on. */
@@ -535,6 +538,34 @@ export async function collectionMeta(slug: string, workerOrigin: URL): Promise<M
   }
 }
 
+/**
+ * A tag's shelf (/liu-bao): its name, the teas on it and a picture of one. The
+ * teas are read for crawlers only; anyone else gets the name at once. At a
+ * seller's own address the worker says whose shelf it is, so their link never
+ * shows the main shop's teas (worker/src/sellers/address.ts).
+ */
+export async function tagMeta(tag: string, workerOrigin: URL | null, store?: string | null): Promise<Meta> {
+  const named: Meta = { title: `${shopTagName(tag)} · Teajia`, description: SITE_DESCRIPTION };
+  if (!workerOrigin) return named;
+  try {
+    const list = store ? `/api/s/${encodeURIComponent(store)}/products` : '/api/products/public';
+    const res = await fetch(new URL(list, workerOrigin), { signal: AbortSignal.timeout(SHARED_LINK_LOOKUP_MS) });
+    if (!res.ok) return named;
+    const body = (await res.json()) as PublicProduct[] | { products?: PublicProduct[] };
+    const rows = (Array.isArray(body) ? body : body.products ?? [])
+      .filter(p => teaTags({ id: p.id, type: p.type, name: p.given_name, variant: p.product_name, chineseName: p.chinese_name }).includes(tag));
+    if (rows.length === 0) return named;
+    const names = rows.slice(0, 3).map(p => p.given_name || p.product_name).filter(Boolean).join(', ');
+    return {
+      ...named,
+      description: `${rows.length} ${rows.length === 1 ? 'tea' : 'teas'} in the shop: ${names}${rows.length > 3 ? ' and more' : ''}.`,
+      image: absoluteMediaUrl(rows.find(p => p.image_url)?.image_url),
+    };
+  } catch {
+    return named;
+  }
+}
+
 /** A session's own page: its title, its first lines and its flyer. Never the place. */
 export async function eventMeta(slug: string, workerOrigin: URL): Promise<Meta | null> {
   try {
@@ -738,6 +769,10 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return new Response(body, { status: file.status, headers: readAssetHeaders(file.headers) });
   }
 
+  // The shop keeps what narrows it: a shelf shared from a phone is sent by this address.
+  const address = path === '/shop' || shopTagAt(path) ? pageAddress(path, url.search) : null;
+  const tag = address && shopTagAt(address.split('?')[0]);
+
   const editionPath = /^\/article\/[^/]+$/.test(path);
   let withdrawn = false;
   let meta: Meta | null = mcpPage ? MCP_PAGE_META : DOOR_META[path] ?? resolveStaticReadMeta(path);
@@ -745,6 +780,11 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     const decision = await readPathAccessStatus(path, context.env.WORKER_ORIGIN, null);
     withdrawn = decision !== 204;
     meta = withdrawn ? NOT_FOUND_META : resolveStaticReadMeta(path, { [path]: 'live' });
+  }
+
+  if (address) {
+    const shelf = tag ? await tagMeta(tag, crawler ? worker : null, request.headers.get('X-Teajia-Store') ?? url.searchParams.get('store')) : DOOR_META['/shop'];
+    meta = { ...shelf, canonicalPath: address };
   }
 
   // Dynamic DB-backed article — only pay the API call for crawlers.

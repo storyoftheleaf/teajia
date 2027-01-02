@@ -56,6 +56,8 @@ interface TeaInventoryProps {
   onAdminEdit?: (itemId: string) => void;
   modalLocation?: Location;
   openPreview?: (item: InventoryItem) => void;
+  /** The page already shows only some of its teas (a tag, a thread), so nothing for the whole shelf is offered over them. */
+  narrowed?: boolean;
 }
 
 // Preferred display order for tea types, any types not listed here appear at the end.
@@ -139,7 +141,7 @@ const TeaFinder = lazyWithRetry(() => import('./shop/TeaFinder').then(part => ({
 /* Its own small file: the shop's first download stays inside its budget (scripts/check-loading-budget.mjs). */
 const StarterTeas = React.lazy(() => import('./shop/StarterTeas').then(part => ({ default: part.StarterTeas })));
 
-export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview }) => {
+export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCart, onCartClick, onAccountClick, cartItemCount = 0, hideHeader = false, showViewTabs = true, showShopRecommendations = false, isAdmin = false, adminProductMap, onAdminEdit, modalLocation, openPreview, narrowed = false }) => {
   /**
    * The grid price, in the currency the reader chose.
    *
@@ -841,7 +843,7 @@ export const TeaInventory: React.FC<TeaInventoryProps> = ({ inventory, onAddToCa
              <>
              {savedOnly && <Suspense fallback={null}><SendAsCollection productIds={filteredInventory.map(item => item.id)} /></Suspense>}
              {/* The newcomer's three, only on the whole shelf: any filter, search or shelf of one's own hides them. */}
-             {barHead && !openPreview && !savedOnly && !boughtOnly && activeType === 'All' && specialFilter === 'None' && !searchText && !activeRegion && !activeFeeling && !tastingFilter && activeMoodTags.length === 0 && activeFlavorTags.length === 0 && (
+             {barHead && !narrowed && !openPreview && !savedOnly && !boughtOnly && activeType === 'All' && specialFilter === 'None' && !searchText && !activeRegion && !activeFeeling && !tastingFilter && activeMoodTags.length === 0 && activeFlavorTags.length === 0 && (
                <React.Suspense fallback={null}>
                  <StarterTeas
                    inventory={filteredInventory}

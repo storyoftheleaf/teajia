@@ -21,6 +21,7 @@ import {
 import { GENERATED_CLAIMS } from './wisdomData';
 import { listingFacts } from './listingFacts';
 import { appliesTo } from './listingPassages';
+import { styleOfLot } from '../../../shared/styleOfLot';
 
 /**
  * A style page that is not itself a tea type (Liu Bao inside Dark) carries
@@ -28,9 +29,11 @@ import { appliesTo } from './listingPassages';
  * the shop and the composer use (`appliesTo`): a recorded type, recorded
  * origin parts and, for a style, a word the tea is sold under. A place never
  * names a style (Adrian, 2026-11-29), so a red tea from Yunnan is not listed
- * under Dian Hong unless its name says so.
+ * under Dian Hong unless its name says so. A tea Adrian himself placed in a
+ * style is in it whatever its name says (Bamboo Leaf Old Tea, a Liu Bao).
  */
 function matchesStylePage(product: PublicProduct, pageId: string): boolean {
+  if (styleOfLot(product.id) === pageId) return true;
   const facts = listingFacts({
     type: product.type,
     originRegion: [product.originRegion, product.originCountry].filter(Boolean).join(','),

@@ -607,6 +607,65 @@ describe('a public door previews as itself, not as Home', () => {
   });
 });
 
+describe('a shelf of the shop is shared as itself', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const TEAS = [
+    { id: 'a', type: 'Dark', given_name: 'Inward', product_name: 'Liu Bao', image_url: null },
+    { id: 'b', type: 'Dark', given_name: null, product_name: 'Aged Liu Bao', image_url: '/photos/b.webp' },
+    { id: 'c', type: 'Red', given_name: 'Mahei', product_name: 'Mahei', image_url: '/photos/c.webp' },
+  ];
+
+  async function headOf(path: string, headers: Record<string, string> = { 'user-agent': 'WhatsApp/2.23' }) {
+    const seen: Record<string, string> = {};
+    const asked = vi.fn(async (_url: URL) => Response.json(TEAS));
+    vi.stubGlobal('fetch', asked);
+    vi.stubGlobal('HTMLRewriter', class {
+      private handlers: Array<{ element: (el: unknown) => void }> = [];
+      on(_selector: string, handler: { element: (el: unknown) => void }) { this.handlers.push(handler); return this; }
+      transform(response: Response) {
+        for (const tag of [{ tagName: 'title' }, { tagName: 'link', rel: 'canonical' }, { tagName: 'meta', property: 'og:url' }, { tagName: 'meta', property: 'og:image' }, { tagName: 'meta', name: 'description' }] as Array<Record<string, string>>) {
+          const el = {
+            tagName: tag.tagName,
+            getAttribute: (k: string) => tag[k] ?? null,
+            setAttribute: (_k: string, v: string) => { seen[tag.property || tag.name || tag.rel || tag.tagName] = v; },
+            setInnerContent: (v: string) => { seen.title = v; },
+          };
+          for (const h of this.handlers) h.element(el);
+        }
+        return response;
+      }
+    });
+    const next = vi.fn(async () => new Response('<head></head>', { headers: { 'Content-Type': 'text/html' } }));
+    await onRequest({ request: new Request(`https://www.teajia.com${path}`, { headers }), env: { WORKER_ORIGIN: 'https://worker.example' }, next } as any);
+    return { seen, asked: asked.mock.calls.map(([url]) => String(url)) };
+  }
+
+  it('names a tag, its teas and a picture of one of them', async () => {
+    const { seen } = await headOf('/liu-bao');
+    expect(seen).toMatchObject({
+      title: 'Liu Bao · Teajia',
+      description: '2 teas in the shop: Inward, Aged Liu Bao.',
+      'og:url': 'https://www.teajia.com/liu-bao',
+      canonical: 'https://www.teajia.com/liu-bao',
+      'og:image': 'https://www.teajia.com/photos/b.webp',
+    });
+  });
+
+  it('keeps a narrowed shop in its address, for a person too, and asks for no teas then', async () => {
+    const person = { 'user-agent': 'Mozilla/5.0 (iPhone)' };
+    const dark = await headOf('/shop?type=Dark', person);
+    expect([dark.seen.canonical, dark.seen.title, dark.asked]).toEqual(['https://www.teajia.com/dark', 'Dark tea · Teajia', []]);
+    expect((await headOf('/shop?origin=Cangwu', person)).seen.canonical).toBe('https://www.teajia.com/shop?origin=Cangwu');
+    expect((await headOf('/shop', person)).seen.canonical).toBe('https://www.teajia.com/shop');
+  });
+
+  it('reads a seller\u2019s own teas at their address, never the main shop\u2019s', async () => {
+    const { asked } = await headOf('/liu-bao', { 'user-agent': 'WhatsApp/2.23', 'X-Teajia-Store': 'leafroom' });
+    expect(asked).toEqual(['https://worker.example/api/s/leafroom/products']);
+  });
+});
+
 describe('the picture a chat app is pointed at', () => {
   it('is a whole address, even when the tea stores a path on this site', () => {
     expect(absoluteMediaUrl('/photos/shop-teas/wild-bulang-1990-bowl.webp')).toBe('https://www.teajia.com/photos/shop-teas/wild-bulang-1990-bowl.webp');

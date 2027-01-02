@@ -59,7 +59,7 @@ beforeEach(() => {
       photosAsked.push(String(url));
       return String(url).includes('broken') ? new Response('gone', { status: 404 }) : new Response(JPEG, { headers: { 'Content-Type': 'image/jpeg' } });
     }
-    if (String(url).startsWith('https://www.teajia.com/')) return new Response('<!doctype html><html><head><title>Teajia</title></head></html>', { headers: { 'Content-Type': 'text/html; charset=utf-8', ETag: '"x"' } });
+    if (String(url).startsWith('https://www.teajia.com/')) return new Response(`<!doctype html><html><head><title>Teajia</title><link rel="canonical" href="https://www.teajia.com${new URL(url).pathname}" /><meta property="og:url" content="https://www.teajia.com/shop" /></head><body>${new Headers(init?.headers).get('X-Teajia-Store')}</body></html>`, { headers: { 'Content-Type': 'text/html; charset=utf-8', ETag: '"x"' } });
     if (!String(url).startsWith(`https://${HOST}/api/`)) throw new Error(`No door to ${url}`);
     if (shop.down) return new Response('busy', { status: 503 });
     const { query, variables } = JSON.parse(init.body);
@@ -525,7 +525,12 @@ describe('on the shelf', () => {
     const key = cookie.split(';')[0];
 
     const shop = await at('/shop', key);
-    expect(await shop.text()).toContain('<head><meta name="teajia-store" content="leafroom">');
+    const html = await shop.text();
+    expect(html).toContain('<head><meta name="teajia-store" content="leafroom">');
+    // A phone's Share sends the canonical link, so here it is this address, and a preview is drawn from their teas.
+    expect(html).toContain('<link rel="canonical" href="https://leafroom.teajia.com/shop" />');
+    expect(html).toContain('<meta property="og:url" content="https://leafroom.teajia.com/shop" />');
+    expect(html).toContain('<body>leafroom</body>');
     expect([shop.headers.get('X-Robots-Tag'), shop.headers.get('Cache-Control')]).toEqual(['noindex, nofollow', 'no-store']);
     expect(await (await at('/api/s/leafroom', key)).json()).toMatchObject({ slug: 'leafroom', seller: { slug: 'leafroom' } });
     const list = await at('/api/s/leafroom/products', key);

@@ -1,4 +1,7 @@
-[
+// Written by npm run tea-reference:pages. Do not edit.
+import type { TeaStyle } from './teaStyle';
+
+export const TEA_STYLES: readonly TeaStyle[] = [
   {
     "id": "aged-oolong",
     "parent": "oolong",
@@ -1097,4 +1100,4 @@
     ],
     "nativeName": "竹葉青"
   }
-]
+];
