@@ -5,6 +5,238 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "miaoli-county:tea-townships",
+    "pageId": "miaoli-county",
+    "sectionKey": "tea-townships",
+    "label": "The white tip townships",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [
+      {
+        "original": "白毫烏龍",
+        "pinyin": "bai hao wu long",
+        "gloss": "white tip oolong"
+      },
+      {
+        "original": "頭份",
+        "pinyin": "tou fen",
+        "gloss": "Toufen"
+      },
+      {
+        "original": "頭屋",
+        "pinyin": "tou wu",
+        "gloss": "Touwu"
+      },
+      {
+        "original": "老田寮",
+        "pinyin": "lao tian liao",
+        "gloss": "Laotianliao"
+      },
+      {
+        "original": "三灣",
+        "pinyin": "san wan",
+        "gloss": "Sanwan"
+      },
+      {
+        "original": "南庄",
+        "pinyin": "nan zhuang",
+        "gloss": "Nanzhuang"
+      },
+      {
+        "original": "獅潭",
+        "pinyin": "shi tan",
+        "gloss": "Shitan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Oriental Beauty townships in Miaoli",
+    "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
+    "sourceIds": [
+      "global-tea-hut-2016-09-p17",
+      "wikipedia-zh-taiwan-tea"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Oriental Beauty townships in Miaoli",
+        "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Magazine page and Taiwan tea article opened; township list matches",
+        "evidenceIds": [
+          "EVIDENCE-2479484F9C0A89C94D46DF08",
+          "EVIDENCE-D81EB26EB629719CBAC10D30"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "miaoli-county:where-it-is",
+    "pageId": "miaoli-county",
+    "sectionKey": "where-it-is",
+    "label": "Hills between range and strait",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "miaoli"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Miaoli County geography",
+    "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+    "sourceIds": [
+      "wikipedia-zh-miaoli"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Miaoli County geography",
+        "text": "Miaoli is the county south of Hsinchu, running from the Xueshan Range in the east to the Taiwan Strait in the west. It has little flat ground. Rivers off the mountains have cut the old alluvial fans into the hills and terraces that make up most of the county. Tea here is a foothill crop, on the same broken country that carries across the county line into the Hakka tea lands of Hsinchu.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Terrain quote opened on the county page",
+        "evidenceIds": [
+          "EVIDENCE-42D376AE6169C4E2C04F3298"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:kabusecha",
+    "pageId": "mie-prefecture",
+    "sectionKey": "kabusecha",
+    "label": "Covered tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "かぶせ茶",
+        "pinyin": "kabusecha",
+        "gloss": "covered tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Kabusecha as made in Mie",
+    "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Kabusecha as made in Mie",
+        "text": "Mie, with Fukuoka, is one of the main homes of kabusecha. The name means covered tea: the bushes are shaded for one to three weeks before picking, blocking roughly half to four fifths of the light. That is lighter than the shading for gyokuro, and the tea lands between gyokuro and sencha, with some of the sweetness of the one and the freshness of the other.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there; decorative second cite removed",
+        "evidenceIds": [
+          "EVIDENCE-B96FD59251B21A1BBD79883A"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:old-name-and-uji",
+    "pageId": "mie-prefecture",
+    "sectionKey": "old-name-and-uji",
+    "label": "An old name, and a place inside Uji tea",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "History and the Uji link",
+    "text": "Tea from this coast was named early: a text from the 14th century lists Kawai in Ise among the good tea places of Japan. Much later Mie has a second, quieter role. It is one of the four prefectures whose leaf may be finished in Kyoto and sold as Uji tea, so some Mie leaf travels under another name.",
+    "sourceIds": [
+      "wikipedia-en-sayama-tea-2026",
+      "wikipedia-zh-uji-tea-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "History and the Uji link",
+        "text": "Tea from this coast was named early: a text from the 14th century lists Kawai in Ise among the good tea places of Japan. Much later Mie has a second, quieter role. It is one of the four prefectures whose leaf may be finished in Kyoto and sold as Uji tea, so some Mie leaf travels under another name.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-1CBFE315417148A09D47BA24",
+          "EVIDENCE-7C7B0EE3359A7A1340440559"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "mie-prefecture:where-it-is",
+    "pageId": "mie-prefecture",
+    "sectionKey": "where-it-is",
+    "label": "Where Mie is",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "mie"
+      ]
+    },
+    "terms": [
+      {
+        "original": "伊勢茶",
+        "pinyin": "Ise-cha",
+        "gloss": "Ise tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Mie Prefecture",
+    "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+    "sourceIds": [
+      "wikipedia-en-tea-in-japan-2026"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Mie Prefecture",
+        "text": "Mie runs down the eastern side of the Kii peninsula, south of Nagoya and east of Kyoto and Nara. It is third in Japan for tea ground, after Shizuoka and Kagoshima, though its name is heard far less than theirs or Uji's. Its tea is often called Ise tea, after the old province.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Cited sources opened and each fact found there",
+        "evidenceIds": [
+          "EVIDENCE-423D720A75FCF66570C1EAFA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "mingjian-township-nantou:songbai-history",
     "pageId": "mingjian-township-nantou",
     "sectionKey": "songbai-history",
@@ -740,232 +972,6 @@ export const PART: readonly DraftClaim[] = [
         "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
         "evidenceIds": [
           "EVIDENCE-000947B5328221D0015C071A"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "moonlight-white:definition",
-    "pageId": "moonlight-white",
-    "sectionKey": "definition",
-    "label": "Black on one side, white on the other",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "moonlight"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "月光白",
-        "pinyin": "yuèguāng bái",
-        "gloss": "moonlight white"
-      },
-      {
-        "original": "景谷大白茶",
-        "pinyin": "jǐnggǔ dà báichá",
-        "gloss": "Jinggu big white tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Turn over a leaf of Moonlight White and it changes colour. The face is nearly black and the back is covered in silver down.\n\nIt comes from Yunnan, first of all from Jinggu and its big white tea trees. The leaf is laid out indoors, in the shade, and left until it is dry. It is never fired and never rolled. The cup is golden and sweet, with honey, flowers and ripe fruit.",
-    "sourceIds": [
-      "sina-moonlight-white-2019",
-      "sohu-moonlight-white-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "Turn over a leaf of Moonlight White and it changes colour. The face is nearly black and the back is covered in silver down.\n\nIt comes from Yunnan, first of all from Jinggu and its big white tea trees. The leaf is laid out indoors, in the shade, and left until it is dry. It is never fired and never rolled. The cup is golden and sweet, with honey, flowers and ripe fruit.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-977C5D9053A2A67F626B1767",
-          "EVIDENCE-B8488221FC3B14590F550994"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "moonlight-white:name-story",
-    "pageId": "moonlight-white",
-    "sectionKey": "name-story",
-    "label": "The basket somebody forgot",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "moonlight"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "月光美人",
-        "pinyin": "yuèguāng měirén",
-        "gloss": "Moonlight Beauty"
-      },
-      {
-        "original": "白龙茶厂",
-        "pinyin": "báilóng cháchǎng",
-        "gloss": "White Dragon tea factory"
-      }
-    ],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "The best loved story has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty.\n\nAnother story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.\n\nNeither story can be checked. The second at least explains how the tea is made, which is by leaving it alone.",
-    "sourceIds": [
-      "sohu-moonlight-white-2016"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The story sellers like best has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty.\n\nAnother story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.\n\nNeither story can be checked. The second at least explains how the tea is made, which is by leaving it alone.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-08A5E6F97F83AE89E9490AFD"
-        ]
-      },
-      {
-        "rev": 2,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "The best loved story has girls picking by the light of the moon and drying the leaf before the sun can touch it. From that comes its other name, Moonlight Beauty.\n\nAnother story has no girls in it. In the 1990s a worker for the White Dragon tea factory left a basket of fresh leaf at home and forgot about it. Days later it had dried by itself, black on one side and white on the other. The factory’s manager looked at it and saw a new tea.\n\nNeither story can be checked. The second at least explains how the tea is made, which is by leaving it alone.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-08A5E6F97F83AE89E9490AFD"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "moonlight-white:pu-er-years",
-    "pageId": "moonlight-white",
-    "sectionKey": "pu-er-years",
-    "label": "The years it was sold as pu’er",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "White",
-      "name_any": [
-        "moonlight"
-      ],
-      "origin_includes": [
-        "yunnan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "From about 2000 to 2008 anything from Yunnan sold if it was called pu’er, and hardly anyone was asking for white tea. So Moonlight White went out as raw pu’er. That is why people still argue about which one it is. It has the leaf of a pu’er and the making of a white tea.",
-    "sourceIds": [
-      "sina-moonlight-white-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "From about 2000 to 2008 anything from Yunnan sold if it was called pu’er, and hardly anyone was asking for white tea. So Moonlight White went out as raw pu’er. That is why people still argue about which one it is. It has the leaf of a pu’er and the making of a white tea.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-A4DFFB9A59A124D089818177"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mother-tree:definition",
-    "pageId": "mother-tree",
-    "sectionKey": "definition",
-    "label": "What mother tree means",
-    "axis": "grade",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "mother-tree"
-    },
-    "terms": [
-      {
-        "original": "母树",
-        "pinyin": "mǔshù",
-        "gloss": "mother tree"
-      }
-    ],
-    "rev": 1,
-    "scope": "What mother tree means",
-    "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What mother tree means",
-        "text": "Mother tree, mu shu, is the first plant a line of tea was taken from. Many named teas are no longer grown from seed but from cuttings or grafts of one chosen plant, so a whole slope can share one mother. On a tea, the words say the leaf was picked from that first plant itself, not from its younger offspring.",
-        "approvedAt": "2026-12-16",
-        "reason": "Adrian asked for every plant kind to have its own permanent Wisdom page, 2026-12-16 (thread: Create a tea writing schema)",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "mother-tree:museum-story",
-    "pageId": "mother-tree",
-    "sectionKey": "museum-story",
-    "label": "The last twenty grams",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "mother-tree"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "A mother tree is the first bush, the one all the others were taken from. The most famous ones grow on a ledge in a cliff in the Wuyi mountains. There are six of them, more than 350 years old, and they are the bushes the name Da Hong Pao comes from.\n\nOn 3 May 2005 they were picked for the last time. In May 2006 the city of Wuyishan decided to leave them alone. No more tea would be made from those six.\n\nTwenty grams of that last tea went to Beijing in October 2007. There was a ceremony for it by the old palace, and the National Museum took it in. It already had some old pu’er cakes from the palace, but this was the first tea of our own time it had ever kept.",
-    "sourceIds": [
-      "chinanews-last-mother-tree-2007"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "A mother tree is the first bush, the one all the others were taken from. The most famous ones grow on a ledge in a cliff in the Wuyi mountains. There are six of them, more than 350 years old, and they are the bushes the name Da Hong Pao comes from.\n\nOn 3 May 2005 they were picked for the last time. In May 2006 the city of Wuyishan decided to leave them alone. No more tea would be made from those six.\n\nTwenty grams of that last tea went to Beijing in October 2007. There was a ceremony for it by the old palace, and the National Museum took it in. It already had some old pu’er cakes from the palace, but this was the first tea of our own time it had ever kept.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-B54C76409116ED20492565BF",
-          "EVIDENCE-5E97AE50FD92170002742254"
         ]
       }
     ],

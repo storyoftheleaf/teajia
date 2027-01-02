@@ -3,6 +3,139 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "oil-tea:one-chopstick",
+    "pageId": "oil-tea",
+    "sectionKey": "one-chopstick",
+    "label": "One chopstick",
+    "axis": "grade",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "一空二圆三方四甜",
+        "pinyin": "yī kōng èr yuán sān fāng sì tián",
+        "gloss": "one empty, two round, three square, four sweet"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "In a Dong house in Sanjiang you can’t have just one bowl. One is an insult. Three is the least a guest can drink.\n\nThe hostess fills the bowls and passes them round, and as soon as yours is empty it is filled again. To say you have had enough, you lay your chopstick across the top. Leave it anywhere else and another bowl is coming.\n\nIt really is one chopstick. In the old days a guest was given just one, to say that everyone at the fire was of one heart.\n\nAt New Year there are four bowls, and they have names. The first is empty, just the broth with its puffed rice. The second is round, with little rice balls in it. The third is square, with pieces of rice cake. The fourth is sweet.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oil-tea:other-oil-tea",
+    "pageId": "oil-tea",
+    "sectionKey": "other-oil-tea",
+    "label": "The other oil tea",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "oil-tea"
+    },
+    "terms": [
+      {
+        "original": "油茶",
+        "pinyin": "yóuchá",
+        "gloss": "oil tea, and also the oil camellia"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "The same two characters also name a tree. It is a camellia, a cousin of the tea bush, grown for its big oily seeds. Sanjiang has more than 41,000 hectares of it, far more than it has tea. So a bottle marked oil tea is cooking oil, and it is often what the leaves for the bowl are fried in.",
+    "sourceIds": [
+      "economic-daily-sanjiang-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oku-yutaka:definition",
+    "pageId": "oku-yutaka",
+    "sectionKey": "definition",
+    "label": "What Oku Yutaka is",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [
+      {
+        "original": "おくゆたか",
+        "pinyin": "Oku Yutaka",
+        "gloss": "cultivar name; oku marks a late plant"
+      },
+      {
+        "original": "やぶきた",
+        "pinyin": "Yabukita",
+        "gloss": "cultivar name; north of the bamboo grove"
+      },
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, season, station, year, share",
+    "text": "Oku Yutaka is a Japanese green tea cultivar that comes into bud later than Yabukita, so it is picked some days after the main spring crop. Oku, at the front of a cultivar name, marks a late plant, and yutaka is taken from its parent Yutakamidori. It was bred at the Kanaya tea research station in Shizuoka and registered in 1983. It is a small planting, under 1% of the tea ground in Japan.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oku-yutaka:parentage",
+    "pageId": "oku-yutaka",
+    "sectionKey": "parentage",
+    "label": "An early mother, a late child",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [
+      {
+        "original": "ゆたかみどり",
+        "pinyin": "Yutakamidori",
+        "gloss": "cultivar name"
+      },
+      {
+        "original": "あさつゆ",
+        "pinyin": "Asatsuyu",
+        "gloss": "morning dew"
+      }
+    ],
+    "rev": 1,
+    "scope": "The recorded cross",
+    "text": "Its mother is Yutakamidori, the early cultivar widely grown in Kagoshima, and its father a breeding line known by the number F1NN8. So one of Japan's early budding plants is the mother of a late one. Through Yutakamidori it is a grandchild of Asatsuyu, the cultivar known for a sweet, savoury cup close to gyokuro.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "oku-yutaka:uses",
+    "pageId": "oku-yutaka",
+    "sectionKey": "uses",
+    "label": "What it is made into",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "oku-yutaka"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Teas made from it",
+    "text": "Oku Yutaka goes mostly into sencha, and also into matcha. People speak of a sweet aroma and a deep, rich taste. Because it is ready after Yabukita, it lets a grower carry the good spring picking on for longer.",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "okuhikari:definition",
     "pageId": "okuhikari",
     "sectionKey": "definition",
@@ -807,142 +940,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-dongfang-meiren-2026",
       "wikipedia-zh-oriental-beauty-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:definition",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "definition",
-    "label": "Flowers lending their scent",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [
-      {
-        "original": "桂花",
-        "pinyin": "gui hua",
-        "gloss": "sweet osmanthus"
-      }
-    ],
-    "rev": 1,
-    "scope": "tea scented with Osmanthus fragrans",
-    "text": "Osmanthus tea is finished tea that has taken up the smell of fresh sweet osmanthus, gui hua, a small flower with a strong sweet scent. Tea leaf readily absorbs odours, and scenting puts that habit to work: tea and fresh flowers are shut in together, and the spent flowers are then sifted out. It is a second making, done on a tea that was already complete.",
-    "sourceIds": [
-      "osmanthus-longjing-2024",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:history",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "history",
-    "label": "A Ming recipe",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "flower scenting in Ming manuals",
-    "text": "A sixteenth century tea manual already explains it. Osmanthus blossoms were stripped of stems and sepals and laid in a ceramic jar in turns with tea, three parts tea to one of flower. The jar was sealed with paper and bamboo leaves and heated in a pot of water, and the tea was then cooled and roasted dry. Before that the picture is less clear. The Song perfumed some fine teas with camphor, musk and other aromatics, but may not have had flower tea as such.",
-    "sourceIds": [
-      "global-tea-hut-2017-04-p21",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:living-flower-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "living-flower-why",
-    "label": "The flower is still working",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Osmanthus red tea scented at different leaf moisture levels",
-    "text": "A picked blossom is not a sachet of fixed perfume. It is alive for a while, and it goes on giving off scent as long as its cells stay sound. A 2026 study asked what the tea does to it. Very dry tea, at 5 to 10 percent moisture, pulled water from the flowers, so their cells shrank and their pores closed. Very wet tea, at 45 percent, burst cells and clogged the leaf's own pores. At 25 percent the flowers stayed sound longer and kept giving off scent, and the finished tea smelled stronger and kept its scent longer, with more beta ionone, one of the main molecules in osmanthus. Good scenting is a balance between two plants, and not only a matter of the leaf soaking up whatever is near.",
-    "sourceIds": [
-      "osmanthus-moisture-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:making",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "making",
-    "label": "Scenting, yin zhi",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [
-      {
-        "original": "窨制",
-        "pinyin": "yin zhi",
-        "gloss": "scenting tea with flowers"
-      }
-    ],
-    "rev": 1,
-    "scope": "The scenting process, with one 2026 study of osmanthus red tea",
-    "text": "The Chinese word for scenting is yin zhi. The base may be green, red, white or oolong tea. In one recent account of osmanthus red tea, the tea was dried again, mixed with blossom, aired partway through and left to go on scenting, then dried and the flowers taken out. The round can be repeated. That 2026 study scored its tea highest with two rounds, about five parts tea to one of flowers, and roughly 17 hours of contact.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "wikipedia-zh-huacha"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:natural-why",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "natural-why",
-    "label": "Osmanthus smell without osmanthus",
-    "axis": "grade",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "beta ionone in osmanthus and in tea; natural aroma against scenting",
-    "text": "A tea can smell of osmanthus without having met the flower. Part of the reason is a shared molecule. Beta ionone forms when an enzyme splits beta carotene, an orange plant pigment, and it is a main part of the scent of sweet osmanthus. The same compound plays an essential part in the aroma of green and black teas, because a nose catches it at very low levels. A tea described as osmanthus like may therefore owe the note to its own leaf, while an osmanthus tea has rested with blossom. The words on a label do not always make clear which is meant.",
-    "sourceIds": [
-      "beta-ionone-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "osmanthus-scented:notice",
-    "pageId": "osmanthus-scented",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "grade": "osmanthus-scented"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "general impressions of osmanthus scented tea",
-    "text": "People often notice floral and fruity notes on top of the tea, with a sweetness that leans towards honey. In scented red tea, bitterness can soften as the rounds are repeated. A few tiny yellow flowers are sometimes left among the leaves.",
-    "sourceIds": [
-      "osmanthus-black-2026",
-      "osmanthus-longjing-2024"
     ],
     "reviewState": "approved"
   }

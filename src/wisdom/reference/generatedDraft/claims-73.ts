@@ -5,6 +5,283 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "si-ji-chun:notice",
+    "pageId": "si-ji-chun",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of light Si Ji Chun oolong",
+    "text": "Light Si Ji Chun oolong is noted for a strong, immediate flower scent, often likened to gardenia, a golden liquor, and a tangy edge at the finish.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of light Si Ji Chun oolong",
+        "text": "Light Si Ji Chun oolong is noted for a strong, immediate flower scent, often likened to gardenia, a golden liquor, and a tangy edge at the finish.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: General impressions agreed in three or more places in the note",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "si-ji-chun:plant",
+    "pageId": "si-ji-chun",
+    "sectionKey": "plant",
+    "label": "The bush",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "si-ji-chun"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Habit and why it is grown",
+    "text": "The leaves are rounder than Qing Xin's and a light green, with side veins at a slant, and the young buds often come up reddish. Si Ji Chun is hardier than the bred cultivars. In warm, low gardens it flushes many times a year, and that steady supply is why much everyday oolong is made from it.",
+    "sourceIds": [
+      "global-tea-hut-2013-06-p2",
+      "global-tea-hut-2016-09-p29"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Habit and why it is grown",
+        "text": "The leaves are rounder than Qing Xin's and a light green, with side veins at a slant, and the young buds often come up reddish. Si Ji Chun is hardier than the bred cultivars. In warm, low gardens it flushes many times a year, and that steady supply is why much everyday oolong is made from it.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Buds and many flushes quoted from two articles",
+        "evidenceIds": [
+          "EVIDENCE-6423216D06F7D32936D5FF50",
+          "EVIDENCE-E3CAC8184AC1D7797C6DB299"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:ageing",
+    "pageId": "sichuan-dark",
+    "sectionKey": "ageing",
+    "label": "Keeping and ageing Sichuan border tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "Sichuan border tea is kept for years, and the trade values older bricks more. With age the liquor turns redder and the cup grows milder and rounder, and a medicinal edge often appears, which sellers read as a sign of good storage. Keep the brick dry, clean and away from strong smells and direct sun. Do not drink a brick that smells musty or shows mould. How fast it changes depends on storage, and the trade does not agree on one best way to keep it.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "Sichuan border tea is kept for years, and the trade values older bricks more. With age the liquor turns redder and the cup grows milder and rounder, and a medicinal edge often appears, which sellers read as a sign of good storage. Keep the brick dry, clean and away from strong smells and direct sun. Do not drink a brick that smells musty or shows mould. How fast it changes depends on storage, and the trade does not agree on one best way to keep it.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:brewing",
+    "pageId": "sichuan-dark",
+    "sectionKey": "brewing",
+    "label": "Brewing Sichuan border tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 2,
+    "scope": "Sichuan border tea style kit",
+    "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water and plenty of leaf. The leaf is coarse and gives up its flavour slowly, so people brew it two ways. Some steep it in short gongfu pours, a little longer each time. Others use long steeps while the pot is still hot, or simmer the leaf for several minutes in a pot, which is the traditional way on the plateau.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      },
+      {
+        "rev": 2,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "Break a few pieces from the edge of the brick, rinse them with boiling water and pour that off at once. Then use boiling water, plenty of leaf, about 5 to 7 grams to 100 ml, and a clay pot that holds the heat, because the coarse leaf gives up its flavour slowly. Steep in short pours, starting around 15 to 30 seconds and a little longer each time; late steeps can run well over a minute. It gives many infusions; if a cup runs heavy, pour sooner or use less leaf.",
+        "approvedAt": "2026-11-29",
+        "reason": "Opus judge for Adrian, 2026-11-29: gongfu-only brewing rewrite, judge reworks applied; sources in gongfu-brewing/research/_sources-read.md",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:butter-tea",
+    "pageId": "sichuan-dark",
+    "sectionKey": "butter-tea",
+    "label": "Butter tea",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "酥油茶",
+        "pinyin": "sū yóu chá",
+        "gloss": "butter tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "In Tibet the brick is broken up and boiled for a long time, often for hours, until the liquor is very dark. The tea is strained and kept as a concentrate. A little is poured into a tall wooden churn with yak butter and salt and churned until the three are blended. It is served hot, in many bowls a day, and offered to every guest. Sichuan border tea has long been sent to Tibet for this.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "In Tibet the brick is broken up and boiled for a long time, often for hours, until the liquor is very dark. The tea is strained and kept as a concentrate. A little is poured into a tall wooden churn with yak butter and salt and churned until the three are blended. It is served hot, in many bowls a day, and offered to every guest. Sichuan border tea has long been sent to Tibet for this.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:common-impressions",
+    "pageId": "sichuan-dark",
+    "sectionKey": "common-impressions",
+    "label": "What people often notice",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "A smooth, mellow cup with a red to dark brown liquor and a gentle sweetness, often with wood or earth.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "A smooth, mellow cup with a red to dark brown liquor and a gentle sweetness, often with wood or earth.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "sichuan-dark:definition",
+    "pageId": "sichuan-dark",
+    "sectionKey": "definition",
+    "label": "What Sichuan border tea is",
+    "axis": "type",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "sichuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "南路边茶",
+        "pinyin": "nán lù biān chá",
+        "gloss": "southern-route border tea"
+      },
+      {
+        "original": "藏茶",
+        "pinyin": "zàng chá",
+        "gloss": "Tibetan tea"
+      },
+      {
+        "original": "边销茶",
+        "pinyin": "biān xiāo chá",
+        "gloss": "border-sale tea"
+      },
+      {
+        "original": "红苔",
+        "pinyin": "hóng tái",
+        "gloss": "red moss, reddish stem and shoot pieces"
+      },
+      {
+        "original": "康砖",
+        "pinyin": "kāng zhuān",
+        "gloss": "Kang brick"
+      },
+      {
+        "original": "金尖",
+        "pinyin": "jīn jiān",
+        "gloss": "Jinjian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Sichuan border tea style kit",
+    "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Sichuan border tea style kit",
+        "text": "Sichuan border tea is a dark tea made around Ya'an in western Sichuan and pressed into dense bricks for the Tibetan highlands. The trade has called it southern-route border tea, border-sale tea and, today, Ya'an Tibetan tea. It is made from mature leaf and red moss, the reddish stem and shoot pieces that come with the leaf, not from young buds. Coarse leaf was the choice for a tea that had to survive months on the road and then be boiled for hours. Two brick styles are sold today, Kangzhuan and Jinjian.",
+        "approvedAt": "2026-11-25",
+        "reason": "Adrian approved the Sichuan border tea kit 2026-11-25",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "sichuan-dark:kangzhuan-jinjian",
     "pageId": "sichuan-dark",
     "sectionKey": "kangzhuan-jinjian",
@@ -683,273 +960,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-30",
         "reason": "Adrian, 2026-12-30: asked if the Japanese plant stories can go on the site, answered 'Yes. Keep on going.' Corrected by a second reader.",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "sofu:parentage-why",
-    "pageId": "sofu",
-    "sectionKey": "parentage-why",
-    "label": "An Assam grandparent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "sofu"
-    },
-    "terms": [
-      {
-        "original": "印雑",
-        "pinyin": "inzatsu",
-        "gloss": "Indian hybrid"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Parentage and test",
-    "text": "Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "japan-volatiles-2026",
-      "seimei-genome-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Parentage and test",
-        "text": "Sofu is Yabukita crossed with Shizu Inzatsu 131. The father’s name tells its history: inzatsu means Indian hybrid, and the plant was selected in Shizuoka from the seedlings of a tea brought from India. A 2021 DNA study confirmed both parents of Sofu, and its chloroplast DNA, which follows the mother alone, matched Yabukita. So a quarter or so of its inheritance reaches back to the large leaf teas of northeast India, in a country whose green tea plants are otherwise close kin to one another.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both parents and maternity confirmed in opened text; genome grouping opened",
-        "evidenceIds": [
-          "EVIDENCE-7B1747E2C1E4F5FAA93CC45D",
-          "EVIDENCE-4DE37D4AA3DD351BD97D8FCB",
-          "EVIDENCE-CD8E7DCDA5BAA76B774518C0",
-          "EVIDENCE-430E2412FB683530B5A88C88"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:definition",
-    "pageId": "song-zhong",
-    "sectionKey": "definition",
-    "label": "The Song variety",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [
-      {
-        "original": "宋种",
-        "pinyin": "song zhong",
-        "gloss": "Song variety"
-      },
-      {
-        "original": "宋茶",
-        "pinyin": "song cha",
-        "gloss": "Song tea"
-      },
-      {
-        "original": "黄枝香",
-        "pinyin": "huang zhi xiang",
-        "gloss": "yellow sprig aroma"
-      }
-    ],
-    "rev": 1,
-    "scope": "What the name covers",
-    "text": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p2"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "What the name covers",
-        "text": "Song Zhong, Song variety, is the name on Phoenix Mountain for its oldest line of tea trees and for the bushes grown from them. It covers a lineage rather than one registered plant: several old trees carry it, each with its own character, and many belong to the scent group Huang Zhi Xiang. Some of the trees are claimed to be nearly a thousand years old, though none of those ages has been proven. Most tea sold as Song Zhong comes from later grafts and cuttings, so the name speaks of descent and not of the age of the bush.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; age kept as a claim, as on the live Phoenix Mountain page",
-        "evidenceIds": [
-          "EVIDENCE-7F4E64F2B8794E9BDE37642D",
-          "EVIDENCE-408DE7A73664CCDAFC77193F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:huang-zhi-xiang",
-    "pageId": "song-zhong",
-    "sectionKey": "huang-zhi-xiang",
-    "label": "Huang Zhi Xiang, the gardenia scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [
-      {
-        "original": "黄枝香",
-        "pinyin": "huang zhi xiang",
-        "gloss": "yellow sprig aroma"
-      },
-      {
-        "original": "黄栀",
-        "pinyin": "huang zhi",
-        "gloss": "gardenia"
-      },
-      {
-        "original": "东方红",
-        "pinyin": "dong fang hong",
-        "gloss": "the East is Red"
-      }
-    ],
-    "rev": 1,
-    "scope": "The scent name and its tie to Song Zhong",
-    "text": "Huang Zhi Xiang is usually written as yellow sprig. Said aloud it is the same as the scent of huang zhi, the gardenia, and that is how a scholar of the mountain writes it. It is a scent group with many strains: one 2025 study files seven under it, Song Zhong, Dong Fang Hong and Ya Shi among them. So a tea marked Huang Zhi Xiang without the words Song Zhong claims the scent, and says nothing about an old tree or its line.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p23",
-      "liu-isotope-2025"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The scent name and its tie to Song Zhong",
-        "text": "Huang Zhi Xiang is usually written as yellow sprig. Said aloud it is the same as the scent of huang zhi, the gardenia, and that is how a scholar of the mountain writes it. It is a scent group with many strains: one 2025 study files seven under it, Song Zhong, Dong Fang Hong and Ya Shi among them. So a tea marked Huang Zhi Xiang without the words Song Zhong claims the scent, and says nothing about an old tree or its line.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Gardenia spelling read in the article; seven strains counted in the study",
-        "evidenceIds": [
-          "EVIDENCE-B06F278B9D1DA8419F7AE477",
-          "EVIDENCE-34A25F731315C9439E096B1E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:notice",
-    "pageId": "song-zhong",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Common impressions of Song Zhong and Huang Zhi Xiang, not of one lot",
-    "text": "Gardenia with ripe stone fruit, honey, sometimes baked sweet potato, a smooth and rich liquor, and a sweetness that lingers.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Common impressions of Song Zhong and Huang Zhi Xiang, not of one lot",
-        "text": "Gardenia with ripe stone fruit, honey, sometimes baked sweet potato, a smooth and rich liquor, and a sweetness that lingers.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Three of five places agree",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:old-trees-why",
-    "pageId": "song-zhong",
-    "sectionKey": "old-trees-why",
-    "label": "What great age does to the scent",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Tree age in Dancong generally",
-    "text": "People on the mountain value these trees for depth, and there is now a measurement behind the word. A 2026 study compared Dancong from trees in five age bands, from 10 to 400 years, and across eleven scent types. The older the tree, the more aroma compounds the tea had, in amount and in variety. Trees of 200 years and more were richer in sesquiterpenes, which are large, slow, woody molecules, and in relatives of indole, a compound found in jasmine. The authors describe the result as a deep woody and floral base under the lighter notes. Age does not replace the plant, though. Each strain kept a few marker compounds of its own.",
-    "sourceIds": [
-      "wang-tree-age-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Tree age in Dancong generally",
-        "text": "People on the mountain value these trees for depth, and there is now a measurement behind the word. A 2026 study compared Dancong from trees in five age bands, from 10 to 400 years, and across eleven scent types. The older the tree, the more aroma compounds the tea had, in amount and in variety. Trees of 200 years and more were richer in sesquiterpenes, which are large, slow, woody molecules, and in relatives of indole, a compound found in jasmine. The authors describe the result as a deep woody and floral base under the lighter notes. Age does not replace the plant, though. Each strain kept a few marker compounds of its own.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Abstract opened on DOAJ, quote matched; address changed from the closed one",
-        "evidenceIds": [
-          "EVIDENCE-50E37329CBABFEC8553FC0EC",
-          "EVIDENCE-3A5E818AF1C02079738631E1"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "song-zhong:origin",
-    "pageId": "song-zhong",
-    "sectionKey": "origin",
-    "label": "Brought down, or born here",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "song-zhong"
-    },
-    "terms": [
-      {
-        "original": "红茵",
-        "pinyin": "hong yin",
-        "gloss": "an early tea of the mountain"
-      },
-      {
-        "original": "鸟嘴茶",
-        "pinyin": "niao zui cha",
-        "gloss": "bird beak tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "Competing accounts of origin",
-    "text": "Where these trees first came from is not settled. Some historians say the first tea was carried south from Wuyi in Fujian, others that wild trees were found on the mountain itself. The local scholar Huang Bai Zi takes the second side: he derives the mountain’s Shuixian from an older local tea called Hongyin, by way of the leaf once known as Bird Beak. DNA leaves both doors open. In a 2022 study the chloroplast genomes of Dancong and Fujian oolong plants lay very close together, which fits a shared past but does not show which way the trees travelled.",
-    "sourceIds": [
-      "global-tea-hut-2018-07-p4",
-      "global-tea-hut-2022-06-p23",
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Competing accounts of origin",
-        "text": "Where these trees first came from is not settled. Some historians say the first tea was carried south from Wuyi in Fujian, others that wild trees were found on the mountain itself. The local scholar Huang Bai Zi takes the second side: he derives the mountain’s Shuixian from an older local tea called Hongyin, by way of the leaf once known as Bird Beak. DNA leaves both doors open. In a 2022 study the chloroplast genomes of Dancong and Fujian oolong plants lay very close together, which fits a shared past but does not show which way the trees travelled.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Both accounts read in full; chloroplast finding opened",
-        "evidenceIds": [
-          "EVIDENCE-614E5B0E39809ADB1303F01D",
-          "EVIDENCE-C03E6AA82953E9A12D0A09FB",
-          "EVIDENCE-421658FE3FACB4D0F370C1B6"
-        ]
       }
     ],
     "pageVisibility": "public"

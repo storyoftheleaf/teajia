@@ -5,6 +5,281 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "xiao-ye-zhong:notice",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "notice",
+    "label": "What to notice",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Pu'er made from Yibang small leaf",
+    "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Pu'er made from Yibang small leaf",
+        "text": "Look for small, fine, dark strips beside the big leaf of most Yunnan tea, a high fragrance, a delicate liquor with less weight, and a fresh sweetness that lingers.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Common description, agrees with GTH on Yibang",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:origin-history",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "origin-history",
+    "label": "Did it come from Sichuan?",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "四川",
+        "pinyin": "si chuan",
+        "gloss": "Sichuan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Origin of Yibang small leaf tea",
+    "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Origin of Yibang small leaf tea",
+        "text": "A much repeated account says that traders or settlers from Sichuan brought small leaf seed to Yibang around the change from the Ming to the Qing. The town did draw many people from Sichuan in the Qing. Others on the mountain hold that the trees were there before them, and at least one Yunnan tea scholar treats them as a small leaved form within the local large leaf population. Where they came from is still an open question.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Kept as a told account; Sichuan settlers read in GTH; origin left open as on the Yibang page",
+        "evidenceIds": [
+          "EVIDENCE-5C6B50C54F23458CB659200C"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:parentage-why",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "parentage-why",
+    "label": "A switch near a leaf size gene",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "佛手",
+        "pinyin": "fo shou",
+        "gloss": "Buddha's hand, a large leaved cultivar"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
+    "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
+    "sourceIds": [
+      "an-2022-ovate"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Genetics of leaf size in tea; not tested on Yibang trees",
+        "text": "A 2022 study looked for genes behind leaf size and found a stretch of 184 letters of DNA just beside one gene of the OVATE family, a group that helps shape leaves and fruit. It checked 133 tea varieties. The large leaf Assam types carried the longer version, and the small leaf China types carried two copies of the shorter one. The exception was Fo Shou, a China type with a huge leaf, which had the long version too. The authors propose a link with leaf size rather than proving it, and the study does not say that any tree came from Yibang.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 184 letters, 133 varieties and Fo Shou matched",
+        "evidenceIds": [
+          "EVIDENCE-F6BE843394DC5C40D72BA3B4",
+          "EVIDENCE-C826472B6B3D04654CE516CA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:plant",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "plant",
+    "label": "Cat's ear and its neighbours",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "猫耳朵",
+        "pinyin": "mao er duo",
+        "gloss": "cat's ear"
+      },
+      {
+        "original": "柳叶形",
+        "pinyin": "liu ye xing",
+        "gloss": "willow leaf shape"
+      }
+    ],
+    "rev": 1,
+    "scope": "Old seed grown gardens of Yibang",
+    "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
+    "sourceIds": [
+      "global-tea-hut-2021-06-p31"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Old seed grown gardens of Yibang",
+        "text": "The smallest and roundest of these leaves is nicknamed cat's ear, mao er duo, for its short upright look. It is a form that turns up among seed grown trees around Yibang, not a registered variety. Seed grown gardens there hold cat's ear beside willow shaped leaf and large leaf, all crossing with one another. So two neighbouring trees can differ a great deal, and a batch sorted as small leaf is chosen tree by tree or leaf by leaf.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Leaf shapes and crossing read in GTH",
+        "evidenceIds": [
+          "EVIDENCE-9B02AA48EA9C1E262A6513A5"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:relatives-why",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "relatives-why",
+    "label": "How different is it really?",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
+    "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
+    "sourceIds": [
+      "chen-2005-yunnan"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Yunnan cultivated tea and wild relatives in the 2005 study",
+        "text": "Small leaf is easy to hear as a different kind of tea plant. A 2005 study of 87 Yunnan accessions, ten of them the China type and 64 large leaf Assam type, compared form, chemistry and enzyme markers across tea and its wild relatives. Flowers and leaves varied widely. Yet only 4.6% of the variation in the enzyme markers separated one kind from another, with the rest found within each kind. Those markers are an older and coarser tool than DNA sequencing. They do suggest that two Yunnan trees can look quite unlike and still be close relations.",
+        "approvedAt": "2026-12-25",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: 87, 10, 64 and 4.6 percent matched; closing inference softened",
+        "evidenceIds": [
+          "EVIDENCE-405BCFCE9E80C5BBFEC9C093"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiao-ye-zhong:standing-bud-story",
+    "pageId": "xiao-ye-zhong",
+    "sectionKey": "standing-bud-story",
+    "label": "The bud that stood up in the jug",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "xiao-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "站茶",
+        "pinyin": "zhàn chá",
+        "gloss": "standing tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "One tea man’s account.",
+    "text": "Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.\n\nOne day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.\n\nEveryone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.\n\nIt isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look.",
+    "sourceIds": [
+      "sohu-standing-tea-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "One tea man’s account.",
+        "text": "Small leaf tea is sweet and soft, with little of the bitterness people expect from Yunnan.\n\nOne day a tea man was brewing old tree Mansong, and a single bud slipped into the serving jug. Leaves in a pot lie down as they open. This one stood upright in the tea, and it went on standing there.\n\nEveryone at the table was amazed. The farmer told them it was standing tea, the tea that used to go to the emperor, and that only real Mansong could do it.\n\nIt isn't only Mansong, he writes. Some of the small leaf from Yibang's old trees stands up too, and he thinks that is why people used to say: for Yibang, look.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: keep on going, fully research all these tea things and source them.",
+        "evidenceIds": [
+          "EVIDENCE-C77A8E4D0276B98C1767A4EE",
+          "EVIDENCE-D5EEBBA4CCE0DA27DDEBF61F",
+          "EVIDENCE-A731257AD9CE737D12ABDF79"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "xiaohusai:han-arrive",
+    "pageId": "xiaohusai",
+    "sectionKey": "han-arrive",
+    "label": "Rice and liquor for a hillside",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "xiaohusai"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陈忠德",
+        "pinyin": "chén zhōngdé",
+        "gloss": "Chen Zhongde"
+      }
+    ],
+    "rev": 1,
+    "scope": "Xiaohusai: Rice and liquor for a hillside",
+    "text": "For a long time everyone here was Lahu. Then, somewhere between 1821 and 1850, a Han man called Chen Zhongde came over from the village across the river with his family and put up a bamboo hut about a kilometre away. Others followed.\n\nThey had no tea. They worked in the Lahu fields and helped build the Lahu houses, and the two got on well. When they wanted gardens of their own, they carried rice and liquor to the Lahu headmen, and were given the right to clear a slope. They burned it off and planted it.",
+    "sourceIds": [
+      "sohu-xiaohusai-2022"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Xiaohusai: Rice and liquor for a hillside",
+        "text": "For a long time everyone here was Lahu. Then, somewhere between 1821 and 1850, a Han man called Chen Zhongde came over from the village across the river with his family and put up a bamboo hut about a kilometre away. Others followed.\n\nThey had no tea. They worked in the Lahu fields and helped build the Lahu houses, and the two got on well. When they wanted gardens of their own, they carried rice and liquor to the Lahu headmen, and were given the right to clear a slope. They burned it off and planted it.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian on 2026-12-30: yes, go through, do a list, everything you recommend (the list of teas worth adding).",
+        "evidenceIds": [
+          "EVIDENCE-C4284B5A06659CEBEFBCD040",
+          "EVIDENCE-F6B5B15A16521DA044FCCDAD"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "xiaohusai:rivers-story",
     "pageId": "xiaohusai",
     "sectionKey": "rivers-story",
@@ -698,249 +973,5 @@ export const PART: readonly DraftClaim[] = [
     "pendingText": "Xinghai Tea Factory is a pu’er maker in the Menghai area of Xishuangbanna, Yunnan. It is not one of the big named state factories, so little is written about it, and what is written comes mostly from sellers and from the company itself. Sellers describe it as a ripe pu’er maker that took up wet piling early among the smaller Menghai factories. That is the reason its ripe bricks and cakes, including aged ones, turn up with collectors. The factory’s start date is not settled. The company’s own page says 2002, while one seller calls it an early private factory of the 1990s and sells a Xinghai brick dated 1997. Until that is cleared up, treat the name as a maker’s name only, and do not read a date or a style from it.",
     "previousRevisions": [],
     "pageVisibility": "draft"
-  },
-  {
-    "claimId": "xinyang-maojian:bushes",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "bushes",
-    "label": "A mixed family of bushes",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "信阳10号",
-        "pinyin": "xin yang shi hao",
-        "gloss": "a registered Xinyang cultivar"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic relations among the plants sampled",
-    "text": "No single plant stands behind the name. A 2023 study read the active genes of 59 tea plants from around Xinyang and found their sources wide and tangled. The authors suggest that Shihe and Gushi were the two earliest tea areas there. The cultivar Xinyang Number 10 grouped with plants from neighbouring Anhui.",
-    "sourceIds": [
-      "xinyang-population-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic relations among the plants sampled",
-        "text": "No single plant stands behind the name. A 2023 study read the active genes of 59 tea plants from around Xinyang and found their sources wide and tangled. The authors suggest that Shihe and Gushi were the two earliest tea areas there. The cultivar Xinyang Number 10 grouped with plants from neighbouring Anhui.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Sample count, areas and clustering read in the study; earliest areas kept as a suggestion",
-        "evidenceIds": [
-          "EVIDENCE-C1F443A621D709C4BB89F9A9",
-          "EVIDENCE-007F10C3F9869A09F4FCFB18"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:common-impressions",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Teas of this type, no one lot",
-    "text": "People often notice a smell of cooked chestnut, a full, fresh taste with a sweet return, a bright yellow green liquor, and small, even, tender leaf left in the cup.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang",
-      "xinyang-compare-2026",
-      "xinyang-shaping-2026"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Teas of this type, no one lot",
-        "text": "People often notice a smell of cooked chestnut, a full, fresh taste with a sweet return, a bright yellow green liquor, and small, even, tender leaf left in the cup.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Entry and two studies agree on chestnut, fullness and sweetness",
-        "evidenceIds": [
-          "EVIDENCE-532294D18A3D473081DD6424",
-          "EVIDENCE-76CAE9D0AC40CD9BF99A3D64",
-          "EVIDENCE-0A6A043740AF540451809462"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:definition",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "definition",
-    "label": "What Xinyang Maojian is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "车云山",
-        "pinyin": "Che Yun Shan",
-        "gloss": "Cart Cloud Mountain"
-      },
-      {
-        "original": "黑龙潭",
-        "pinyin": "Hei Long Tan",
-        "gloss": "Black Dragon Pool"
-      }
-    ],
-    "rev": 1,
-    "scope": "The tea and its core hills",
-    "text": "Xinyang Maojian is a green tea from Xinyang in the south of Henan, made into thin, tight, round, straight strips with plenty of white down. The hills usually named for it lie to the south west of the city, among them Cheyun, Jiyun and Yunwu mountains and the Black and White Dragon pools. Since the 1990s the name has covered tea made to the same method across all of Xinyang's counties.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The tea and its core hills",
-        "text": "Xinyang Maojian is a green tea from Xinyang in the south of Henan, made into thin, tight, round, straight strips with plenty of white down. The hills usually named for it lie to the south west of the city, among them Cheyun, Jiyun and Yunwu mountains and the Black and White Dragon pools. Since the 1990s the name has covered tea made to the same method across all of Xinyang's counties.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Core hills, shape and the 1994 widening read in the entry",
-        "evidenceIds": [
-          "EVIDENCE-F3ED2C32A3A43C4726CC215B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:land",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "land",
-    "label": "Tea north of the Yangtze",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大别山",
-        "pinyin": "Da Bie Shan",
-        "gloss": "Dabie Mountains"
-      }
-    ],
-    "rev": 1,
-    "scope": "The setting of the growing area",
-    "text": "Xinyang is a main tea area north of the Yangtze, set between the Huai River and the Tongbai and Dabie mountains, where the subtropics give way to the temperate north. The land falls from mountains in the south to plain in the north. Gardens near the city stand on low hills at about 150 to 300 metres, while those in Shangcheng and Gushi counties grow on mountain ground at about 550.",
-    "sourceIds": [
-      "xinyang-population-2023"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The setting of the growing area",
-        "text": "Xinyang is a main tea area north of the Yangtze, set between the Huai River and the Tongbai and Dabie mountains, where the subtropics give way to the temperate north. The land falls from mountains in the south to plain in the north. Gardens near the city stand on low hills at about 150 to 300 metres, while those in Shangcheng and Gushi counties grow on mountain ground at about 550.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Setting and heights quoted from the 2023 study",
-        "evidenceIds": [
-          "EVIDENCE-A99E3D96812627ED43D87DCF"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "xinyang-maojian:making",
-    "pageId": "xinyang-maojian",
-    "sectionKey": "making",
-    "label": "Two pans and two bakes",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "xinyang"
-      ],
-      "origin_includes": [
-        "henan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "生锅",
-        "pinyin": "sheng guo",
-        "gloss": "raw pan"
-      },
-      {
-        "original": "熟锅",
-        "pinyin": "shu guo",
-        "gloss": "ripe pan"
-      },
-      {
-        "original": "理条",
-        "pinyin": "li tiao",
-        "gloss": "setting the strips straight"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional hand method; much is now made by machine",
-    "text": "By hand, the tea is made in two tilted iron pans set side by side. In the first, hot one, a broom of fine bamboo twigs tosses the leaf to fix it and begins to gather it into strips. In the second, cooler pan the strips are chased straight and then worked by hand, grasped and flung, until thin and glossy. Two slow bakes over covered charcoal finish it, with a rest between.",
-    "sourceIds": [
-      "wikipedia-zh-xinyang"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional hand method; much is now made by machine",
-        "text": "By hand, the tea is made in two tilted iron pans set side by side. In the first, hot one, a broom of fine bamboo twigs tosses the leaf to fix it and begins to gather it into strips. In the second, cooler pan the strips are chased straight and then worked by hand, grasped and flung, until thin and glossy. Two slow bakes over covered charcoal finish it, with a rest between.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Hand process read step by step in the opened entry",
-        "evidenceIds": [
-          "EVIDENCE-CA5AE42D899BD0098CDAAFC8"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
   }
 ];

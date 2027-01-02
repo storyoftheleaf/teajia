@@ -3,6 +3,124 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "menghai-tea-factory:reading-the-name",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "reading-the-name",
+    "label": "Menghai the factory, Menghai the place",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "label reading",
+    "text": "Menghai is both a county and this factory. A tea from Menghai County may come from any of a great many makers. A tea from the factory carries its brand or one of its recipe numbers, and the leaf is usually a blend. A four digit number ending in 2 is the factory's code, but other makers have copied the old recipes, number and all, so the digits alone do not prove who pressed the cake.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "menghai-tea-factory:ripe-pu-er",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "ripe-pu-er",
+    "label": "Ripe pu'er at Menghai",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "渥堆",
+        "pinyin": "wo dui",
+        "gloss": "wet piling"
+      }
+    ],
+    "rev": 1,
+    "scope": "ripe tea at Menghai to 1975",
+    "text": "Menghai was working on ripe tea before anyone went to Guangdong. The Chinese encyclopedia dates its tests from 1964. A former plant manager spoke of trials from 1969, meant for Tibet and given up when the tea did not come right. The method that lasted was wet piling, which Yunnan's state factories learned in Guangdong, by the usual account in 1973. Menghai used it to improve the process it already had and did not copy it whole. By 1975 its standard recipes were set, 7572 among them.",
+    "sourceIds": [
+      "global-tea-hut-2017-11-p23",
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "menghai-tea-factory:state-era",
+    "pageId": "menghai-tea-factory",
+    "sectionKey": "state-era",
+    "label": "The Dayi name and private hands",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "origin_includes": [
+        "yunnan"
+      ],
+      "name_any": [
+        "dayi",
+        "taetea"
+      ]
+    },
+    "terms": [
+      {
+        "original": "大益",
+        "pinyin": "da yi",
+        "gloss": "great benefit, the factory brand"
+      }
+    ],
+    "rev": 1,
+    "scope": "brand and ownership",
+    "text": "The factory's own brand, Dayi, sold abroad as Taetea, came into use at the end of the 1980s, while the state system was loosening. The factory became a company in 1996 and passed into private hands in 2004. So an older Menghai cake usually carries the state company's Zhong Cha mark, and a recent one carries the factory's own.",
+    "sourceIds": [
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mengku-da-ye-zhong:carrying-pole-story",
+    "pageId": "mengku-da-ye-zhong",
+    "sectionKey": "carrying-pole-story",
+    "label": "Seeds inside a carrying pole",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "mengku-da-ye-zhong"
+    },
+    "terms": [
+      {
+        "original": "李三",
+        "pinyin": "lǐ sān",
+        "gloss": "Li San"
+      }
+    ],
+    "rev": 1,
+    "scope": "The local telling of how the seed came to Bingdao and went on to Fengqing.",
+    "text": "The leaf is long, thick and very large, and the tea is strong. The story says that it was smuggled in.\n\nA trader called Li San lived at Bingdao in the 1480s. He had been in the south, where he saw people growing tea, and as he crossed the famous tea mountains he picked up some seeds. At the river crossing on the way home the guards searched him and took them.\n\nThe Dai chief at Mengmeng heard about it. In 1485 he sent Li San back with four other men, Yan Xin, Yan Zhuang, San Pa and Ni Bo. This time they brought their loads home on bamboo carrying poles. They had knocked through the joints inside the bamboo, and the poles were full of seeds.\n\nThere were a little over 200. At Bingdao about 150 of them grew.\n\nThe seeds travelled again in 1761, and nobody had to hide them. A later chief's daughter married the chief at Fengqing, and her dowry included several hundred pounds of tea seed. The large leaf tea of Fengqing is said to come from it.",
+    "sourceIds": [
+      "sina-bingdao-origins",
+      "sohu-tea-notes-bingdao-2023"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "mengku-da-ye-zhong:definition",
     "pageId": "mengku-da-ye-zhong",
     "sectionKey": "definition",
@@ -833,122 +951,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Mae Kampong is a village of about four hundred people in the mountains near Chiang Mai, in the north of Thailand. The first families came more than a hundred years ago, looking for a good place to grow tea. They chew it. It’s called miang.\n\nWhen researchers asked people there, more than nine people in ten said they had some every day. Most of them were old. One woman remembered that her parents kept it in their mouths while they smoked, “just like a lollipop”. A man said that sour miang and a cigarette belonged together. He’d given up smoking, and after that he didn’t chew nearly as much.\n\nThe big leaves go into pillows. If you’re tired, a woman explained, you just sleep on it.\n\nNow tourists come to the village. One day a woman had gone out to pick tea, and around noon the village chief called her. Somebody wanted a room. She had to run home and clean it.\n\nShe liked the money. But tourists come and go, she said, and miang is always there. You put it away for a year, and when you sell it, you have savings.\n\nFewer people want it than before. One of the farmers knows that, and he still won’t clear his field. “Miang is my backup plan,” he said.",
     "sourceIds": [
       "miang-mae-kampong-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "miang:definition",
-    "pageId": "miang",
-    "sectionKey": "definition",
-    "label": "The tea you chew",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Dark",
-      "origin_includes": [
-        "thailand",
-        "northern thailand"
-      ],
-      "name_any": [
-        "miang",
-        "mieng",
-        "meang"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Miang is tea that people in northern Thailand chew instead of drinking. The leaves are the big ones of the Assam kind. They grow in the mountain forest, in among the other trees.\n\nThe leaves are tied into small bundles with a strip of bamboo and steamed for an hour or two. Then they’re packed away to ferment, for five days or for years. The longer they’re left, the sourer they get.\n\nOver the border in Myanmar people eat their tea as well. There it’s called lahpet.",
-    "sourceIds": [
-      "miang-mae-kampong-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "miaoli-county:history",
-    "pageId": "miaoli-county",
-    "sectionKey": "history",
-    "label": "One tea district with Taipei",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [
-      {
-        "original": "膨風茶",
-        "pinyin": "peng feng cha",
-        "gloss": "bragger's tea, a name for Oriental Beauty"
-      }
-    ],
-    "rev": 1,
-    "scope": "Northern tea district history including Miaoli",
-    "text": "Under Qing and Japanese rule, the government treated Taipei, Taoyuan, Hsinchu, Miaoli and Yilan as a single tea district, with the same making methods and bushes of Wuyi descent. Its gardens sat in low hills, and what set them apart was craft. Out of this district's striped oolong came the heavily oxidised Peng Feng tea that Toufen and the neighbouring Hsinchu townships are now known for.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p49"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "miaoli-county:tea-townships",
-    "pageId": "miaoli-county",
-    "sectionKey": "tea-townships",
-    "label": "The white tip townships",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "miaoli"
-      ]
-    },
-    "terms": [
-      {
-        "original": "白毫烏龍",
-        "pinyin": "bai hao wu long",
-        "gloss": "white tip oolong"
-      },
-      {
-        "original": "頭份",
-        "pinyin": "tou fen",
-        "gloss": "Toufen"
-      },
-      {
-        "original": "頭屋",
-        "pinyin": "tou wu",
-        "gloss": "Touwu"
-      },
-      {
-        "original": "老田寮",
-        "pinyin": "lao tian liao",
-        "gloss": "Laotianliao"
-      },
-      {
-        "original": "三灣",
-        "pinyin": "san wan",
-        "gloss": "Sanwan"
-      },
-      {
-        "original": "南庄",
-        "pinyin": "nan zhuang",
-        "gloss": "Nanzhuang"
-      },
-      {
-        "original": "獅潭",
-        "pinyin": "shi tan",
-        "gloss": "Shitan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Oriental Beauty townships in Miaoli",
-    "text": "Miaoli is one of the two home counties of bai hao oolong, the leafhopper bitten tea also called Oriental Beauty, which is picked in summer. The townships named for it are Toufen, Touwu with its Laotianliao area, Sanwan, Nanzhuang and Shitan.",
-    "sourceIds": [
-      "global-tea-hut-2016-09-p17",
-      "wikipedia-zh-taiwan-tea"
     ],
     "reviewState": "approved"
   }

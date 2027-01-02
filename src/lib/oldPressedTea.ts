@@ -1,5 +1,6 @@
 import type { InventoryItem } from '../types';
 import { TEA_PRICING, wholePieceOf } from './teaPricing';
+import { isTwoPlaceTea, PART_FROM, twoPlaceStock, WHOLE_FROM } from './twoPlaceTea';
 
 /**
  * Really old pressed tea sells as part of its piece: whole, half, quarter or
@@ -40,9 +41,10 @@ export const OLD_PRESSED_TEAS: ReadonlySet<string> = new Set([
   '4643e7ef-c25c-4941-aea4-a85ef4e66c44', // 1960 Liu Bao Tuan Cha
   'c015f973-1e2e-4bef-bd04-85093fa7bfd5', // Menghai, 1996
   'e6bc9c2f-d8e1-4082-bc00-e46ac347fd3c', // Menghai Gaoshan, 1998
+  '3c4b0a11-12a4-4536-a1e0-9279253e686c', // Nannuo Mountain Ripe Cake, 2005 (whole from Hong Kong, parts in Bali: twoPlaceTea.ts)
 ]);
 
-type PressedTea = Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG' | 'soldInWholeUnits' | 'stockUnknown'>;
+type PressedTea = Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG' | 'soldInWholeUnits' | 'stockUnknown'> & { stock_g?: number };
 
 export const isOldPressedTea = (item: Pick<InventoryItem, 'id'>): boolean => OLD_PRESSED_TEAS.has(item.id);
 
@@ -52,6 +54,8 @@ export interface PiecePortion {
   /** "Half brick". */
   label: string;
   grams: number;
+  /** Where this part comes from, for a tea kept in two places. */
+  from?: string;
 }
 
 const SHARES = [['Eighth', 8], ['Quarter', 4], ['Half', 2], ['Whole', 1]] as const;
@@ -60,8 +64,12 @@ const SHARES = [['Eighth', 8], ['Quarter', 4], ['Half', 2], ['Whole', 1]] as con
 export function portionsOf(id: string, pieceGrams: number | undefined, stockG = Infinity, noun = 'piece'): PiecePortion[] {
   if (!OLD_PRESSED_TEAS.has(id) || !pieceGrams) return [];
   const smallest = Math.min(...TEA_PRICING.sizesG);
-  return SHARES.map(([share, parts]) => ({ share, label: `${share} ${noun}`, grams: Math.floor(pieceGrams / parts) }))
+  const portions = SHARES.map(([share, parts]) => ({ share, label: `${share} ${noun}`, grams: Math.floor(pieceGrams / parts) }))
     .filter(({ grams }) => grams >= smallest && grams <= stockG);
+  if (!isTwoPlaceTea(id)) return portions;
+  const { whole, openG } = twoPlaceStock(pieceGrams, stockG);
+  return portions.filter(({ share, grams }) => share === 'Whole' ? whole >= 1 : grams <= openG)
+    .map(portion => ({ ...portion, from: portion.share === 'Whole' ? WHOLE_FROM : PART_FROM }));
 }
 
 /**
@@ -73,7 +81,9 @@ export function portionsOf(id: string, pieceGrams: number | undefined, stockG = 
 export function piecePortions(item: PressedTea, stockG?: number): PiecePortion[] {
   const piece = wholePieceOf(item.form, item.pieceWeightG);
   if (!piece || item.soldInWholeUnits) return [];
-  const portions = portionsOf(item.id, piece.grams, stockG, piece.label.toLowerCase());
+  // A tea in two places is read from all it has; the callers' limit is one cart pack's.
+  const stock = isTwoPlaceTea(item.id) ? item.stock_g ?? stockG : stockG;
+  const portions = portionsOf(item.id, piece.grams, stock, piece.label.toLowerCase());
   // A shared link does not know how much is left, so it never promises an unbroken piece.
   return item.stockUnknown ? portions.filter(({ grams }) => grams < piece.grams) : portions;
 }

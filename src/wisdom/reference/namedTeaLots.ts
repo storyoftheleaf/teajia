@@ -45,6 +45,9 @@ const confirmedLots = new Map<string, ReviewedNamedTeaLot>([
   ['holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09', {
     namedTeaId: 'lao-tong-zhi',
   }],
+  ['3c4b0a11-12a4-4536-a1e0-9279253e686c', {
+    namedTeaId: 'long-yuan-hao',
+  }],
   ['cb7efd7b-9da6-4dc8-be76-3c7e69bdb02e', {
     namedTeaId: 'y562',
     // Suppress only the reviewed version. Edited Stock copy passes through.

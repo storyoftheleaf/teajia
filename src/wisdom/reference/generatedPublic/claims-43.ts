@@ -3,6 +3,133 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "qing-xin:relatives",
+    "pageId": "qing-xin",
+    "sectionKey": "relatives",
+    "label": "Names that look alike",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "qing-xin"
+    },
+    "terms": [
+      {
+        "original": "青心大冇",
+        "pinyin": "qing xin da mao",
+        "gloss": "the Oriental Beauty bush"
+      },
+      {
+        "original": "青心柑仔",
+        "pinyin": "qing xin gan zi",
+        "gloss": "the Sanxia green tea bush"
+      }
+    ],
+    "rev": 1,
+    "scope": "Lookalike names and relatives",
+    "text": "Three Taiwan bushes begin with the words Qing Xin and are different plants: this one, Qing Xin Da Mao of Oriental Beauty, and Qing Xin Gan Zi of Sanxia green tea. A closer relative goes by another name. In DNA tests Si Ji Chun sits much nearer to Qing Xin than Taiwan's teas usually sit to each other. Qing Xin is also the father of TTES 19 and TTES 20, two oolong cultivars released in 2004.",
+    "sourceIds": [
+      "hu-tea-germplasm-2014",
+      "hung-taiwan-native-teas-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-zhuan:definition",
+    "pageId": "qing-zhuan",
+    "sectionKey": "definition",
+    "label": "What Qing zhuan is",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "青砖",
+        "pinyin": "qing zhuan",
+        "gloss": "green brick"
+      },
+      {
+        "original": "赤壁",
+        "pinyin": "Chibi",
+        "gloss": "county-level city in Hubei"
+      }
+    ],
+    "rev": 1,
+    "scope": "the style",
+    "text": "Qing zhuan, green brick, is the pressed dark tea of Hubei, and Chibi, in the south of the province, is its old centre. The green in the name should not mislead: the leaf is pile fermented before it is pressed, so it belongs with the dark teas. It has long been a daily drink in Mongolia, Xinjiang, Qinghai and Gansu.",
+    "sourceIds": [
+      "feng-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-zhuan:history",
+    "pageId": "qing-zhuan",
+    "sectionKey": "history",
+    "label": "Yangloudong and the road north",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [
+      {
+        "original": "羊楼洞",
+        "pinyin": "Yang Lou Dong",
+        "gloss": "old tea town in Chibi"
+      }
+    ],
+    "rev": 1,
+    "scope": "the town's role in the brick trade",
+    "text": "The old name to know is Yangloudong, a town in the south west of Chibi, near the Hunan border. Through the Ming, Qing and Republican years it was Hubei's most famous gathering point for brick tea, and Shanxi and Russian merchants shipped large amounts from it to Russia. At its height it had 40,000 people, more than the county seat, and was nicknamed Little Hankou. Its stone paved street from those centuries still stands.",
+    "sourceIds": [
+      "zh-wikipedia-yangloudong-2026"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "qing-zhuan:making",
+    "pageId": "qing-zhuan",
+    "sectionKey": "making",
+    "label": "How the brick is made",
+    "axis": "process",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Dark",
+      "origin_includes": [
+        "hubei"
+      ],
+      "name_any": [
+        "qingzhuan"
+      ]
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "process as described at a Chibi factory",
+    "text": "The leaf is mature: one study describes a bud with five leaves. It is fixed at high heat, rolled and dried in the sun, which gives a rough raw tea. That is wetted and heaped in a large pile, turned three times, and then left to rest for some months. Only after this is it steamed, pressed into bricks and dried.",
+    "sourceIds": [
+      "feng-2020"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "qing-zhuan:pile-why",
     "pageId": "qing-zhuan",
     "sectionKey": "pile-why",
@@ -827,141 +954,6 @@ export const PART: readonly PublicClaim[] = [
     "text": "Rou Gui Xiang is the cinnamon scent of Phoenix Dancong, one of the ten the trade counts. The spice meant is the bark of Chinese cinnamon, cassia. It is not the Rou Gui of the Wuyi cliffs, which is a separate plant from Fujian with the same word in its name. On Phoenix Mountain it is one of the smaller families, named for a scent and not for one bush.",
     "sourceIds": [
       "global-tea-hut-2022-06-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui-xiang:dna-why",
-    "pageId": "rou-gui-xiang",
-    "sectionKey": "dna-why",
-    "label": "What the mother line says",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui-xiang"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "One sample in one chloroplast study",
-    "text": "A 2022 study read the chloroplast genome of 30 Dancong kinds and set seven Fujian oolongs beside them, Wuyi Rou Gui among them. Chloroplast DNA comes down from the seed parent alone. The Phoenix cinnamon tea paired with Lao Xian Weng, another Phoenix bush. Wuyi Rou Gui had a different neighbour, the Phoenix plant called Bai Yin. The two cinnamons, then, do not share a near mother line, at least in the samples that were read. The chloroplast genomes of all these teas are very alike, and the pollen parent stays unseen, so this is a hint about descent and not a family tree.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:aroma-why",
-    "pageId": "rou-gui",
-    "sectionKey": "aroma-why",
-    "label": "Where the cinnamon comes from",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Aroma chemistry of the cultivar",
-    "text": "A 2026 study took real cinnamon as its reference and rebuilt Rou Gui's note from single compounds. Of the seven they tried, two did most of the work: benzenepropanal and alpha-terpineol. Linalool, a floral compound common in tea, worked against them. Added to the pair, it cut the rated cinnamon intensity from 5.83 to 2.00. How clearly a Rou Gui smells of spice therefore depends on balance: a strongly floral tea can mask its own cinnamon. A 2024 study of how the tea is made pointed to other contributors, dehydrocinnamyl alcohol among them, so the list is not closed.",
-    "sourceIds": [
-      "deng-rougui-2026",
-      "wu-rougui-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:definition",
-    "pageId": "rou-gui",
-    "sectionKey": "definition",
-    "label": "A Wuyi bush named for a spice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "肉桂",
-        "pinyin": "ròu guì",
-        "gloss": "Rou Gui, cassia bark"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Name and place among Wuyi teas",
-    "text": "Rou Gui is a Wuyi cultivar named with the Chinese word for cassia bark, the warm spice sold as Chinese cinnamon. The name points at a scent in the finished tea. Nothing is added: the note comes out of the leaf and its making. Once one named bush among hundreds on the mountain, it is now, with Shui Xian, one of the two that stand for Wuyi rock tea.",
-    "sourceIds": [
-      "zhang-wuyi-2024"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:history",
-    "pageId": "rou-gui",
-    "sectionKey": "history",
-    "label": "From one rock to the whole mountain",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "慧苑",
-        "pinyin": "Huìyuàn",
-        "gloss": "Huiyuan, a rock and temple site"
-      },
-      {
-        "original": "马枕峰",
-        "pinyin": "Mǎzhěn Fēng",
-        "gloss": "Mazhen Peak"
-      }
-    ],
-    "rev": 1,
-    "scope": "Origin and spread",
-    "text": "Rou Gui is one of the older named bushes of Wuyi, traced back to the Qing dynasty. Accounts do not agree on which rock it came from: Huiyuan and Mazhen Peak are the two named most often. For a long time it was one bush among many, and it was planted widely only from the 1960s on.",
-    "sourceIds": [
-      "global-tea-hut-2013-09-p3"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "rou-gui:lookalikes",
-    "pageId": "rou-gui",
-    "sectionKey": "lookalikes",
-    "label": "Not to be confused with",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "rou-gui"
-    },
-    "terms": [
-      {
-        "original": "肉桂香",
-        "pinyin": "ròu guì xiāng",
-        "gloss": "cinnamon fragrance, a Dancong"
-      },
-      {
-        "original": "水仙",
-        "pinyin": "shuǐ xiān",
-        "gloss": "Shui Xian, water immortal; also the narcissus"
-      }
-    ],
-    "rev": 1,
-    "scope": "Confusable names",
-    "text": "Rou Gui Xiang, cinnamon fragrance, shares the spice in its name but is a Phoenix Dancong from Guangdong, a different strain. In Wuyi the usual companion is Shui Xian, and scent tells the two apart. Tasted side by side in a 2024 study, Rou Gui was plainly fruity with little wood in it, while Shui Xian was plainly woody with almost no fruit.",
-    "sourceIds": [
-      "liu-2022-oolong-chloroplast",
-      "zhang-wuyi-2024"
     ],
     "reviewState": "approved"
   }

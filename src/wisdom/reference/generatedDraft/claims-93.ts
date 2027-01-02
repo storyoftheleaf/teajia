@@ -5,6 +5,201 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "yuchi:why-red-tea",
+    "pageId": "yuchi",
+    "sectionKey": "why-red-tea",
+    "label": "Why red tea grew here",
+    "axis": "place",
+    "basis": "trade_knowledge",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "yuchi"
+      ]
+    },
+    "terms": [
+      {
+        "original": "紅茶",
+        "pinyin": "hóngchá",
+        "gloss": "red tea (black tea in English)"
+      }
+    ],
+    "rev": 1,
+    "scope": "The land and climate of Yuchi, as the trade compares them to Assam. Does not say any one tea tastes a certain way.",
+    "text": "Taiwan is better known for oolong, so red tea in Yuchi needs a reason, and the reason is the land. The basin is warm and wet, with a lot of mist and cloud, deep reddish soil, and a lake that keeps the weather mild and steady. The trade, and the Japanese tea men who first trialled it, compared this to the Assam country of India, where red tea is made from the large leaf variety. That is why Yuchi became Taiwan's red tea place and not only a place that happens to make some.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The land and climate of Yuchi, as the trade compares them to Assam. Does not say any one tea tastes a certain way.",
+        "text": "Taiwan is better known for oolong, so red tea in Yuchi needs a reason, and the reason is the land. The basin is warm and wet, with a lot of mist and cloud, deep reddish soil, and a lake that keeps the weather mild and steady. The trade, and the Japanese tea men who first trialled it, compared this to the Assam country of India, where red tea is made from the large leaf variety. That is why Yuchi became Taiwan's red tea place and not only a place that happens to make some.",
+        "approvedAt": "2026-11-27",
+        "reason": "Approved by Claude on the Wisdom review page for Adrian, who asked Claude to decide (2026-11-27)",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yuhua:dark-story",
+    "pageId": "yuhua",
+    "sectionKey": "dark-story",
+    "label": "With the lights off",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "nanjing",
+        "jiangsu"
+      ],
+      "name_any": [
+        "yuhua",
+        "yu hua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "陳盛峰",
+        "pinyin": "chén shèngfēng",
+        "gloss": "Chen Shengfeng"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen Shengfeng read about tea in Nanjing in a book when he was at farm school in the 1990s, and went to work at the tea factory where Yuhua began. Each of the old makers did it a little differently, so he learned from all of them.\n\nFor a while he turned off the lights in the room and made the tea in the dark, to train his body and his mind to work as one. The pan is close to 180 degrees.\n\nOne pan takes more than an hour and gives about 120 grams. His son, Chen Luyu, stands next to him and watches.",
+    "sourceIds": [
+      "peoples-daily-yuhua-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Chen Shengfeng read about tea in Nanjing in a book when he was at farm school in the 1990s, and went to work at the tea factory where Yuhua began. Each of the old makers did it a little differently, so he learned from all of them.\n\nFor a while he turned off the lights in the room and made the tea in the dark, to train his body and his mind to work as one. The pan is close to 180 degrees.\n\nOne pan takes more than an hour and gives about 120 grams. His son, Chen Luyu, stands next to him and watches.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-E467EB8116464CBE3000245B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yuhua:definition",
+    "pageId": "yuhua",
+    "sectionKey": "definition",
+    "label": "A pine needle",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "nanjing",
+        "jiangsu"
+      ],
+      "name_any": [
+        "yuhua",
+        "yu hua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雨花茶",
+        "pinyin": "yǔhuā chá",
+        "gloss": "Yuhua tea"
+      },
+      {
+        "original": "松針",
+        "pinyin": "sōngzhēn",
+        "gloss": "pine needle"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "It’s bright green, thin, round and straight, with sharp ends, and it looks like a pine needle. It’s made in and around Nanjing. The leaves are rubbed between the hands and drawn out in the hot pan until they’re as tight as that, so a lot of the leaf comes out into the cup and the taste is full. Half a kilo takes 60,000 to 80,000 buds.",
+    "sourceIds": [
+      "jiangnan-times-yuhua-2022",
+      "peoples-daily-yuhua-2025"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "It’s bright green, thin, round and straight, with sharp ends, and it looks like a pine needle. It’s made in and around Nanjing. The leaves are rubbed between the hands and drawn out in the hot pan until they’re as tight as that, so a lot of the leaf comes out into the cup and the taste is full. Half a kilo takes 60,000 to 80,000 buds.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-BF1779A7A92319FD02E33616",
+          "EVIDENCE-54080993B339E78D40146ACA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "yuhua:needle-story",
+    "pageId": "yuhua",
+    "sectionKey": "needle-story",
+    "label": "A tea in the shape of a hammer and sickle",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Green",
+      "origin_includes": [
+        "nanjing",
+        "jiangsu"
+      ],
+      "name_any": [
+        "yuhua",
+        "yu hua"
+      ]
+    },
+    "terms": [
+      {
+        "original": "雨花台",
+        "pinyin": "yǔhuā tái",
+        "gloss": "Yuhuatai, the terrace where flowers rained"
+      },
+      {
+        "original": "俞庸器",
+        "pinyin": "yú yōngqì",
+        "gloss": "Yu Yongqi"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Yuhuatai is a hill in the south of Nanjing. The name means the terrace where flowers rained. Before 1949 it was where the Nationalist government shot communists.\n\nIn 1958 the province wanted a new tea to remember them by. It had to be ready for the tenth birthday of the People’s Republic, the next year. Tea experts and makers from all over Jiangsu were called together on the slopes outside the city, and in March 1959 they sat down to decide what the tea should look like.\n\nA hammer and sickle, said some. Flower petals, said others, or beads of jade. They tried. You can’t make a tea leaf into a hammer and sickle.\n\nOne of them remembers what happened next. Yu Yongqi, who was in charge, was cycling home and saw that the rain had knocked a lot of needles off the pine trees. Pine trees stay green all winter. In China they stand for people who don’t give in.\n\nPine needles! he told the others. Everyone agreed at once. That spring they had it, and it was called Yuhua.",
+    "sourceIds": [
+      "sohu-yuhua-sixty-2019"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "public Tea Wisdom page",
+        "text": "Yuhuatai is a hill in the south of Nanjing. The name means the terrace where flowers rained. Before 1949 it was where the Nationalist government shot communists.\n\nIn 1958 the province wanted a new tea to remember them by. It had to be ready for the tenth birthday of the People’s Republic, the next year. Tea experts and makers from all over Jiangsu were called together on the slopes outside the city, and in March 1959 they sat down to decide what the tea should look like.\n\nA hammer and sickle, said some. Flower petals, said others, or beads of jade. They tried. You can’t make a tea leaf into a hammer and sickle.\n\nOne of them remembers what happened next. Yu Yongqi, who was in charge, was cycling home and saw that the rain had knocked a lot of needles off the pine trees. Pine trees stay green all winter. In China they stand for people who don’t give in.\n\nPine needles! he told the others. Everyone agreed at once. That spring they had it, and it was called Yuhua.",
+        "approvedAt": "2026-12-30",
+        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
+        "evidenceIds": [
+          "EVIDENCE-6646EDA9EF96D73D632D1DF1",
+          "EVIDENCE-FFF0A9E9E6756C497C7D1070"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "yunnan-green:definition",
     "pageId": "yunnan-green",
     "sectionKey": "definition",
@@ -751,229 +946,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-38CAAA579AFD2C913C8B3DCD",
           "EVIDENCE-611766A5BF4DFD9C0DDF48C4"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zairai:genetics-why",
-    "pageId": "zairai",
-    "sectionKey": "genetics-why",
-    "label": "Uji and Shizuoka seed teas differ",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [
-      {
-        "original": "あさひ",
-        "pinyin": "Asahi",
-        "gloss": "morning sun"
-      },
-      {
-        "original": "さみどり",
-        "pinyin": "Samidori",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "ごこう",
-        "pinyin": "Goko",
-        "gloss": "cultivar name"
-      },
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Genetic structure of landraces",
-    "text": "Seed tea is not one stock. A 2019 study read thousands of single-letter DNA differences in 96 Japanese tea plants, old seed-grown lines among them. The seed teas of Uji, the oldest tea district, fell into their own group, and those of Shizuoka formed two more. So zairai from one region carries a different inheritance from zairai elsewhere. These old gardens are also what the first cultivars were picked out of: Asahi, Samidori and Goko from Uji seed, Yabukita from a Shizuoka garden, though its genes look unlike its neighbours’.",
-    "sourceIds": [
-      "japan-ssr-parentage-2021",
-      "yabukita-snp-2019"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Genetic structure of landraces",
-        "text": "Seed tea is not one stock. A 2019 study read thousands of single-letter DNA differences in 96 Japanese tea plants, old seed-grown lines among them. The seed teas of Uji, the oldest tea district, fell into their own group, and those of Shizuoka formed two more. So zairai from one region carries a different inheritance from zairai elsewhere. These old gardens are also what the first cultivars were picked out of: Asahi, Samidori and Goko from Uji seed, Yabukita from a Shizuoka garden, though its genes look unlike its neighbours’.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Four subgroups quoted from the abstract; Yabukita line agrees with its live page",
-        "evidenceIds": [
-          "EVIDENCE-DB1157711512F4CDD607829C",
-          "EVIDENCE-B6773B78206E1AE2D060AE13"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zairai:history",
-    "pageId": "zairai",
-    "sectionKey": "history",
-    "label": "How cuttings took over",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [
-      {
-        "original": "やぶきた",
-        "pinyin": "Yabukita",
-        "gloss": "cultivar name; north of the bamboo grove"
-      }
-    ],
-    "rev": 1,
-    "scope": "Replacement by clones",
-    "text": "Japan began registering cultivars in 1953, and by the 1970s most new and replanted gardens were set with cuttings. Shizuoka made the largest change, moving from seed-grown bushes to Yabukita mainly between 1975 and 1980, and the rest of the country followed. The seed gardens that remain are few.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "global-tea-hut-2020-07-p13"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Replacement by clones",
-        "text": "Japan began registering cultivars in 1953, and by the 1970s most new and replanted gardens were set with cuttings. Shizuoka made the largest change, moving from seed-grown bushes to Yabukita mainly between 1975 and 1980, and the rest of the country followed. The seed gardens that remain are few.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Dates read in both Global Tea Hut articles; same years as the Yabukita page",
-        "evidenceIds": [
-          "EVIDENCE-869D709D9E6B9B18DD509AE6",
-          "EVIDENCE-8593468A9FEFEA3B40D8E44E"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zairai:seed-why",
-    "pageId": "zairai",
-    "sectionKey": "seed-why",
-    "label": "Why no two bushes match",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "zairai"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Outcrossing",
-    "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
-    "sourceIds": [
-      "global-tea-hut-2016-05-p33",
-      "japan-ssr-parentage-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Outcrossing",
-        "text": "A tea bush usually cannot set seed with its own pollen, so every seed has two different parents and draws its own mix from them. Sisters from one bush differ from each other and from their mother. That is the charm and the trouble of a seed garden: its yield shifts from year to year, and its taste is hard to keep to a standard. A grower who wants more of one good bush cannot sow it. The only way to keep it as it is, is to take cuttings, and that is how a zairai garden gives birth to a cultivar.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Self-incompatibility quoted from the study; yield and taste from Global Tea Hut",
-        "evidenceIds": [
-          "EVIDENCE-6F1CB8DF67BA832C21AF32D5",
-          "EVIDENCE-75C1708B5258BD3F0362F65B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhangping-shui-xian:common-impressions",
-    "pageId": "zhangping-shui-xian",
-    "sectionKey": "common-impressions",
-    "label": "What people often notice",
-    "axis": "sensory_observation",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "zhangping"
-      ],
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
-    "sourceIds": [],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "People often notice orchid and osmanthus, a little honey, and a smooth, light, sweet cup. Squares roasted longer turn warmer, with toast and caramel.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "zhangping-shui-xian:definition",
-    "pageId": "zhangping-shui-xian",
-    "sectionKey": "definition",
-    "label": "The oolong in a paper packet",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Oolong",
-      "name_any": [
-        "zhangping"
-      ],
-      "origin_includes": [
-        "fujian"
-      ]
-    },
-    "terms": [
-      {
-        "original": "漳平水仙",
-        "pinyin": "zhāngpíng shuǐxiān",
-        "gloss": "Zhangping Shui Xian"
-      },
-      {
-        "original": "纸包茶",
-        "pinyin": "zhǐ bāo chá",
-        "gloss": "paper-wrapped tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
-    "sourceIds": [
-      "fujian-daily-zhangping-2021"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "public Tea Wisdom page",
-        "text": "This oolong comes as a small square, about as wide as a matchbox is long, folded in white paper. While the leaf is still damp it goes into a wooden mould and is pounded flat with a mallet. Then it is wrapped, and it dries slowly over charcoal in its paper.\n\nIt is made in Zhangping, in the hills of south west Fujian, from the Shui Xian bush. In the pot the square opens into big whole leaves, green in the middle with red edges, and the cup smells of orchids.",
-        "approvedAt": "2026-12-30",
-        "reason": "Adrian, 2026-12-30: 'Keep on going. ... The goal is to fully research all these tea things, source them together, interconnect them.'",
-        "evidenceIds": [
-          "EVIDENCE-EE61C192C954D013C942D74A",
-          "EVIDENCE-CAD0EE2D9E5DA82489A362E6"
         ]
       }
     ],

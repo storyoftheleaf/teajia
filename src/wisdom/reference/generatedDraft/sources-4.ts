@@ -482,6 +482,33 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "url": "https://europepmc.org/article/MED/39798359"
   },
   {
+    "sourceId": "longyuanhao-company-profile",
+    "publisher": "Long Yuan Tea",
+    "publisherRoleLabel": "Tea maker",
+    "title": "Company profile",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.longyuanhao.com/Outfit/artInfo/art_id/69"
+  },
+  {
+    "sourceId": "longyuanhao-founder",
+    "publisher": "Long Yuan Tea",
+    "publisherRoleLabel": "Tea maker",
+    "title": "Li Zhengxing and the making of Long Yuan Hao",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.longyuanhao.com/Star/artInfo/art_id/127"
+  },
+  {
+    "sourceId": "longyuanhao-history",
+    "publisher": "Long Yuan Tea",
+    "publisherRoleLabel": "Tea maker",
+    "title": "Long Yuan Tea, from its first factory on",
+    "author": "",
+    "publishedDate": "",
+    "url": "https://www.longyuanhao.com/Tea/artInfo/art_id/94"
+  },
+  {
     "sourceId": "luo-2025",
     "publisher": "Food Chemistry",
     "publisherRoleLabel": "Original research",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "",
     "publishedDate": "2021-09-24",
     "url": "https://www.163.com/dy/article/GKM4MM1O0552ADXL.html"
-  },
-  {
-    "sourceId": "netease-mogan-2024",
-    "publisher": "Shenzhou Chayun, on NetEase",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "What kind of tea is Mogan Huangya?",
-    "author": "",
-    "publishedDate": "2024-06-19",
-    "url": "https://www.163.com/dy/article/J51KFKAP0518HKK2.html"
-  },
-  {
-    "sourceId": "netease-ninghong-2026",
-    "publisher": "Shenzhou Chayun, on NetEase",
-    "publisherRoleLabel": "Specialist editorial",
-    "title": "The legends of Ninghong tea",
-    "author": "",
-    "publishedDate": "2026-05-08",
-    "url": "https://www.163.com/dy/article/KSD6N31J0518HKK2.html"
-  },
-  {
-    "sourceId": "netease-old-peel-2024",
-    "publisher": "Xinhui peel research notes, on NetEase",
-    "publisherRoleLabel": "Trade research notes",
-    "title": "Old peel: the story is often better than the peel",
-    "author": "",
-    "publishedDate": "2024-09-15",
-    "url": "https://m.163.com/dy/article/JC4QIS2G0528W24I.html"
   }
 ];

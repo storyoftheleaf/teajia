@@ -1781,6 +1781,16 @@
       "growsIn": "west-lake-hangzhou"
     },
     {
+      "id": "long-yuan-hao",
+      "label": "Long Yuan Hao",
+      "kind": "named_tea",
+      "cn": "龙园号",
+      "open": "any",
+      "foundOn": [
+        "shou"
+      ]
+    },
+    {
       "id": "longji-tea",
       "label": "Longji tea",
       "kind": "tea_type",
@@ -4037,6 +4047,15 @@
         "white",
         "wild",
         "yunnan-white"
+      ]
+    },
+    {
+      "id": "3c4b0a11-12a4-4536-a1e0-9279253e686c",
+      "pages": [
+        "long-yuan-hao",
+        "nannuo-mountain",
+        "qi-zi-bing",
+        "shou"
       ]
     },
     {

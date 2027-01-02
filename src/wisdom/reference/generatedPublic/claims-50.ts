@@ -3,6 +3,155 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "takachiho:definition",
+    "pageId": "takachiho",
+    "sectionKey": "definition",
+    "label": "What Takachiho is",
+    "axis": "plant",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "takachiho"
+    },
+    "terms": [
+      {
+        "original": "高千穂",
+        "pinyin": "Takachiho",
+        "gloss": "cultivar name, from a town in Miyazaki"
+      },
+      {
+        "original": "釜炒り茶",
+        "pinyin": "kamairicha",
+        "gloss": "green tea fired in a hot pan"
+      }
+    ],
+    "rev": 1,
+    "scope": "Name, home, use",
+    "text": "Takachiho is a tea cultivar from Miyazaki in Kyushu, named for the mountain town of Takachiho and chosen from the local seed-grown tea for kamairicha, the Japanese green tea whose leaf is fixed in a hot pan where most is steamed. Pan firing is a small craft in Japan, and Kyushu is its home.",
+    "sourceIds": [
+      "global-tea-hut-2020-07-p29"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "takachiho:relatives",
+    "pageId": "takachiho",
+    "sectionKey": "relatives",
+    "label": "A parent of Unkai",
+    "axis": "plant",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "cultivar": "takachiho"
+    },
+    "terms": [
+      {
+        "original": "うんかい",
+        "pinyin": "Unkai",
+        "gloss": "cultivar name"
+      }
+    ],
+    "rev": 1,
+    "scope": "Offspring and name confusion",
+    "text": "Its child of note is Unkai, released in 1970, another Miyazaki cultivar bred for pan-fired tea. Unkai has Takachiho on one side and a hybrid with Assam blood on the other. The name of the town and the name of the plant are separate things: tea from Takachiho can come from any cultivar.",
+    "sourceIds": [],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tangerine-peel:collapse-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "collapse-story",
+    "label": "From 136,000 to 700",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "潘華金",
+        "pinyin": "pān huájīn",
+        "gloss": "Pan Huajin"
+      },
+      {
+        "original": "支農柑",
+        "pinyin": "zhī nóng gān",
+        "gloss": "mandarins bought to help the farmers"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Xinhui in Guangdong grows the mandarin whose dried peel goes into tea. In 1988 Pan Huajin finished agricultural college and went home there to work with the trees. He walked into a disaster. Nobody was buying the fruit. Everyone who worked for the government was buying some, to help the farmers. And a disease had got into the orchards and was turning the trees yellow. Xinhui had had 136,000 mu of mandarins, more than 20,000 acres. It came down to 700, a bit over a hundred acres.\n\nHe spent twelve years out in the orchards, growing young trees that didn’t have the disease and learning how to graft them. Local people didn’t think much of him to begin with. Then a man pumped too much river mud on his field and drowned his trees. Pan showed him how to open up the soil and bring them round, and they fruited that same year.\n\nIt was the peel that brought the trees back. In 2002 he and the farmers set up an association, and a few years later it decided to sell peel, and peel with pu’er. By 2020 there were 100,000 mu again, about 16,000 acres.",
+    "sourceIds": [
+      "paper-pan-huajin-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tangerine-peel:definition",
+    "pageId": "tangerine-peel",
+    "sectionKey": "definition",
+    "label": "The fruit is what they throw away",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "陳皮",
+        "pinyin": "chén pí",
+        "gloss": "old peel"
+      },
+      {
+        "original": "新會",
+        "pinyin": "xīnhuì",
+        "gloss": "Xinhui"
+      },
+      {
+        "original": "茶枝柑",
+        "pinyin": "cházhī gān",
+        "gloss": "the chazhi mandarin"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Chen pi means old peel. The kind that tea people talk about comes from Xinhui in Guangdong, from one local mandarin, the chazhi. The peel is opened in three petals, dried in the sun and put away. At three years it may be called chen pi, and people keep it for ten or twenty. A young one smells sharp, like lemon and sweet orange. That goes, and an old, deeper smell comes up, sometimes with a cool edge like mint.\n\nTea people often drink it with ripe pu’er, broken up and mixed in with the leaf. When a small green mandarin is stuffed with the tea whole, that’s xiao qing gan.",
+    "sourceIds": [
+      "netease-old-peel-2024",
+      "paper-pan-huajin-2021"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "tangerine-peel:emperor-story",
+    "pageId": "tangerine-peel",
+    "sectionKey": "emperor-story",
+    "label": "Peel from the emperor’s day",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "tangerine-peel"
+    },
+    "terms": [
+      {
+        "original": "陳李濟",
+        "pinyin": "chén lǐ jì",
+        "gloss": "Chen Li Ji, an old medicine firm in Guangzhou"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "A man who writes about the peel trade was sent a picture of some peel said to be from 1753, the time of the Qianlong emperor. The owner wanted to know if it was real. For a joke, he passed it on to somebody who was always asking him for old peel. Back came the answer: how much? I’ll pay well.\n\nLeft to itself, he says, a fruit skin doesn’t last a hundred years. And there can’t be much from the 1990s either, because for years after the trees died there was hardly any fruit. What was kept is in small lots in people’s houses.\n\nThe old medicine firm Chen Li Ji does have a peel said to be a hundred years old. That one was treated with honey and smoke. The story is that it was stored upstairs, over a room where pots of honey were kept boiling day and night. The steam came up through the slatted floor for years and years, and soaked in.",
+    "sourceIds": [
+      "netease-old-peel-2024"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tangerine-peel:house-story",
     "pageId": "tangerine-peel",
     "sectionKey": "house-story",
@@ -806,157 +955,6 @@ export const PART: readonly PublicClaim[] = [
     "scope": "Physical and sensory notes, raw iron cakes",
     "text": "People often notice a hard disc that resists the pick, a flat back with no hollow, leaf that opens slowly over several infusions, and a young raw cake that stays green, firm and bitter for longer than a loosely pressed one.",
     "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:clone-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "clone-why",
-    "label": "Why every bush is a cutting",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Genome structure and clonal propagation",
-    "text": "A tea flower generally cannot set seed with its own pollen, so each seedling mixes two parents and comes out as a new plant. Tie Guan Yin is especially mixed inside: when its genome was read in 2021, the two copies it carries differed at 2.31% of positions. A seed from it would not be Tie Guan Yin, so growers copy the bush by cuttings. The authors date its selection to the reign of the Yongzheng emperor, 1723 to 1735. In about 300 years of copying, small mutations have piled up, enough to help researchers tell its two sets of chromosomes apart.",
-    "sourceIds": [
-      "zhang-tieguanyin-genome-2021"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:definition",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "definition",
-    "label": "The bush behind the name",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "铁观音",
-        "pinyin": "tie guan yin",
-        "gloss": "iron Guanyin, the bodhisattva of mercy"
-      },
-      {
-        "original": "红心歪尾桃",
-        "pinyin": "hong xin wai wei tao",
-        "gloss": "red heart, crooked tail peach, a growers' nickname"
-      }
-    ],
-    "rev": 1,
-    "scope": "The cultivar, its home and its habit",
-    "text": "Tie Guan Yin, Iron Guanyin, is a tea cultivar from Xiping in Anxi County, southern Fujian, and the name of the oolong made from it. As a plant it is a shrub with medium sized leaves, late to sprout in spring, with a purple flush on its young buds. The bush also has a popular nickname, hong xin wai wei tao, red heart, crooked tail peach, after its reddish shoot, its off centre leaf tip and its peach shaped leaf.",
-    "sourceIds": [
-      "guo-tieguanyin-benshan-2019",
-      "wikipedia-zh-tieguanyin-2026"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:lookalikes",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "lookalikes",
-    "label": "Its stand-ins",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Substitution among Anxi cultivars",
-    "text": "Three other Anxi bushes make finished tea that looks much like Tie Guan Yin and is often sold in its place: Ben Shan, Mao Xie and Huang Jin Gui. Ben Shan is the hardest to tell apart. In a 2022 laboratory test that sorted oolongs by the light they give off, the first statistical pass could not separate it well from Tie Guan Yin.",
-    "sourceIds": [
-      "hu-oolong-spectra-2022"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:notice",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "notice",
-    "label": "What people often notice",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "观音韵",
-        "pinyin": "Guanyin yun",
-        "gloss": "Guanyin rhyme"
-      }
-    ],
-    "rev": 1,
-    "scope": "Commonly noticed traits of the cultivar and its tea",
-    "text": "The bush is known by thick leaves and purple tinged shoots. Tie Guan Yin oolong is known for heavy, tight balls, a fragrance recalling orchid or osmanthus, and a lingering character that Anxi calls Guanyin rhyme.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:origin",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "origin",
-    "label": "Two first bushes",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [
-      {
-        "original": "魏说",
-        "pinyin": "Wei shuo",
-        "gloss": "the Wei account"
-      },
-      {
-        "original": "王说",
-        "pinyin": "Wang shuo",
-        "gloss": "the Wang account"
-      }
-    ],
-    "rev": 2,
-    "scope": "The two claimed mother bushes",
-    "text": "Anxi tells two legends of the first bush. In one, a farmer named Wei Yin finds it growing from a crack in the rocks while he is out cutting firewood. In the other, a scholar named Wang Shirang sees it among rocks near a pavilion and moves it to his garden. Each story has a plant to go with it. A 2019 study compared the two original bushes, the Wei and the Wang, and found both to be late sprouting shrubs with purple buds and much the same amount of purple pigment.",
-    "sourceIds": [
-      "global-tea-hut-2018-08-p23",
-      "guo-tieguanyin-benshan-2019"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "tie-guan-yin:parentage-why",
-    "pageId": "tie-guan-yin",
-    "sectionKey": "parentage-why",
-    "label": "Known children, unknown parents",
-    "axis": "plant",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "cultivar": "tie-guan-yin"
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "Recorded and DNA supported offspring",
-    "text": "Nobody knows the parents of Tie Guan Yin, because it was found and not bred. Its children are easier to trace. A child takes half its DNA from each parent, so a true parent and child agree at every marker tested. A 2022 study compared 117 Chinese cultivars at 45 single letter markers and found Tie Guan Yin matching two others, Ben Shan and Xingren Cha, as their parent. It also confirmed a cross on record, with Tie Guan Yin as mother and Huang Dan as father, which gave the bred cultivar Jin Guan Yin. The same pair gave Jin Mu Dan.",
-    "sourceIds": [
-      "kong-jinguanyin-2025",
-      "wang-snp-pedigree-2022"
-    ],
     "reviewState": "approved"
   }
 ];

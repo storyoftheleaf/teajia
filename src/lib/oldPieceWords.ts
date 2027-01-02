@@ -1,12 +1,22 @@
 import type { InventoryItem } from '../types';
 import { isOldPressedTea } from './oldPressedTea';
 import { wholePieceOf } from './teaPricing';
+import { isTwoPlaceTea, twoPlaceStock } from './twoPlaceTea';
 
 /** The line an old pressed tea's page carries about its weight, or null for every other tea. */
-export function oldPieceLine(item: Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG'>): string | null {
+export function oldPieceLine(item: Pick<InventoryItem, 'id' | 'form' | 'pieceWeightG'> & { stock_g?: number }): string | null {
   if (!isOldPressedTea(item)) return null;
   const piece = wholePieceOf(item.form, item.pieceWeightG);
   if (!piece) return 'Old pressed tea gets a little lighter with age, so its weights are approximate.';
+  if (isTwoPlaceTea(item.id)) {
+    const noun = piece.label.toLowerCase();
+    const { whole, openG } = twoPlaceStock(piece.grams, item.stock_g ?? NaN);
+    const open = openG >= Math.floor(piece.grams / 8);
+    return [
+      whole >= 1 ? `A whole ${noun} is about ${piece.grams} grams and ships from Hong Kong, one to an order.` : `A whole ${noun} is about ${piece.grams} grams.`,
+      open ? `${whole >= 1 ? 'One more' : 'One'} is open in Bali, where you can have part of it in person.` : '',
+    ].filter(Boolean).join(' ');
+  }
   return `A whole ${piece.label.toLowerCase()} is about ${piece.grams} grams, and a half is about ${Math.floor(piece.grams / 2)}.`;
 }
 

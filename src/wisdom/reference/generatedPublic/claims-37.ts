@@ -3,6 +3,134 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "mushroom-tuo:panchen-story",
+    "pageId": "mushroom-tuo",
+    "sectionKey": "panchen-story",
+    "label": "The Panchen Lama's tea",
+    "axis": "maker_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "mushroom-tuo"
+    },
+    "terms": [
+      {
+        "original": "宝焰",
+        "pinyin": "bǎoyàn",
+        "gloss": "precious flame"
+      },
+      {
+        "original": "班禅紧茶",
+        "pinyin": "bānchán jǐnchá",
+        "gloss": "Panchen jincha"
+      }
+    ],
+    "rev": 1,
+    "scope": "The heart-shaped tea of Xiaguan and the visits of 1986 and 2006.",
+    "text": "This is tea pressed into the shape of a heart, with a stem to hold. It was made for Tibet, where it is boiled hard and churned with butter and salt.\n\nThe shape came from Menghai to the town of Xiaguan in the 1920s, and its brand was Baoyan, the precious flame. Then it stopped. For almost twenty years no hearts were pressed.\n\nIn 1986 the tenth Panchen Lama came to Xiaguan and visited the factory. After his visit the hearts were made again. Tea people still call them Panchen tea.\n\nTwenty years later the eleventh Panchen Lama came to the same factory and wrote a line for them: tea ties for generations, Tibetans and Han in shared joy.",
+    "sourceIds": [
+      "wang-xin-panchen-2016"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "mushroom-tuo:tibet",
+    "pageId": "mushroom-tuo",
+    "sectionKey": "tibet",
+    "label": "Made for Tibet",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "mushroom-tuo"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Market and use",
+    "text": "This was a border tea. Yunnan pressed it for Tibetan drinkers, who boil their tea and churn it with butter and salt, and most of it was exported that way. One telling adds that the Chinese name sounds like the word for heart to Tibetan ears, and that drinkers there saw a heart in the shape as well. The shape is plain to see, but that story about the sound is not established.",
+    "sourceIds": [
+      "global-tea-hut-2014-09-p15",
+      "global-tea-hut-2020-05-p5"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha-tie-guan-yin:definition",
+    "pageId": "muzha-tie-guan-yin",
+    "sectionKey": "definition",
+    "label": "The dark one",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha",
+        "taipei"
+      ],
+      "name_any": [
+        "muzha",
+        "mu zha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "木柵鐵觀音",
+        "pinyin": "mùzhà tiěguānyīn",
+        "gloss": "Muzha Tie Guan Yin"
+      },
+      {
+        "original": "紅心歪尾桃",
+        "pinyin": "hóng xīn wāi wěi táo",
+        "gloss": "red heart, crooked tail peach"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "If the Tie Guan Yin you know is green and smells of flowers, this will surprise you. Muzha’s is brown, heavy and roasted, with a cup the color of amber. It tastes of ripe fruit and fire, with a little sourness that turns sweet.\n\nThe leaf is wrapped in a square of cloth and squeezed into a ball. The ball is rolled by hand and then put over a slow fire, still in its cloth. Then it is opened and wrapped again. This goes on over and over while the leaves curl up tight, and today few people still do all of it.\n\nThe bush has a nickname, red heart, crooked tail peach, for its purple red buds and the leaf tip that bends to one side.",
+    "sourceIds": [
+      "ncmb-muzha-1997",
+      "ncmb-muzha-zhengcong"
+    ],
+    "reviewState": "approved"
+  },
+  {
+    "claimId": "muzha-tie-guan-yin:mayor-story",
+    "pageId": "muzha-tie-guan-yin",
+    "sectionKey": "mayor-story",
+    "label": "The mayor opens the hills",
+    "axis": "type",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "type": "Oolong",
+      "origin_includes": [
+        "taiwan",
+        "muzha",
+        "taipei"
+      ],
+      "name_any": [
+        "muzha",
+        "mu zha"
+      ]
+    },
+    "terms": [
+      {
+        "original": "貓空",
+        "pinyin": "māokōng",
+        "gloss": "Maokong, the best known tea hill of Muzha"
+      }
+    ],
+    "rev": 1,
+    "scope": "public Tea Wisdom page",
+    "text": "Muzha is part of Taipei, and the city wanted its people to come up and drink the tea where it grows. In 1980 the mayor opened the first gardens to visitors, with fifty three families. Now there is a cable car, and people go up at night to drink tea and look down at the lights.\n\nThe mayor was Lee Teng-hui. Eight years later he was president of Taiwan.",
+    "sourceIds": [
+      "taiwan-tea-news-tieguanyin-2025"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "muzha-tie-guan-yin:twelve-bushes-story",
     "pageId": "muzha-tie-guan-yin",
     "sectionKey": "twelve-bushes-story",
@@ -821,133 +949,6 @@ export const PART: readonly PublicClaim[] = [
     "rev": 1,
     "scope": "public Tea Wisdom page",
     "text": "People often notice lotus or a light flower scent, a fresh green taste and a clean, cool finish.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:definition",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "definition",
-    "label": "White hair tea from the jasmine town",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "南山白毛茶",
-        "pinyin": "nánshān bái máo chá",
-        "gloss": "South Hill white hair tea"
-      },
-      {
-        "original": "横州",
-        "pinyin": "héngzhōu",
-        "gloss": "Hengzhou"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Hengzhou, in the south of Guangxi, is where China grows most of its jasmine. It has an older tea of its own, and this is it. The leaf is small and curled, with white down on the back, and people find lotus in its scent.\n\nIt grows on Nanshan, South Hill, around a temple.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:emperor-story",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "emperor-story",
-    "label": "The emperor who may have got away",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [
-      {
-        "original": "建文",
-        "pinyin": "jiànwén",
-        "gloss": "the emperor Jianwen"
-      },
-      {
-        "original": "应天寺",
-        "pinyin": "yìngtiān sì",
-        "gloss": "Yingtian Temple"
-      },
-      {
-        "original": "圣种",
-        "pinyin": "shèng zhǒng",
-        "gloss": "sacred seed"
-      }
-    ],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "In 1402 the Ming emperor Jianwen lost his throne to his uncle. The uncle’s army came into Nanjing and the palace burned down. Three bodies were found, and people were told they were the emperor, his wife and their son. But the rumours began at once, and for centuries there were stories that he had slipped out, dressed as a monk, and was living quietly somewhere far away.\n\nHengzhou says it was here. The story goes that he lived fifteen years in the temple on Nanshan and planted seven tea bushes he had carried with him. The temple is named Yingtian, answering heaven, and the tea is still called the sacred seed.\n\nEarly this century there were six or seven old trees beside the temple, with trunks as thick as a bowl. Nobody seems to have tested how old they were. In 2003 the county’s farm office sawed the trunks down, hoping that new shoots would give it young plants to grow.",
-    "sourceIds": [
-      "wikipedia-jianwen"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nanshan-bai-mao:medal",
-    "pageId": "nanshan-bai-mao",
-    "sectionKey": "medal",
-    "label": "The medal from a fair that wasn’t there",
-    "axis": "type",
-    "basis": "trade_knowledge",
-    "listingEligible": false,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "guangxi"
-      ],
-      "name_any": [
-        "nanshan"
-      ]
-    },
-    "terms": [],
-    "rev": 2,
-    "scope": "public Tea Wisdom page",
-    "text": "Almost every account of this tea says it won a silver medal in Panama in 1822. No trace turns up of a fair in Panama that year, and the canal was nearly a century away. The fair everyone knows is San Francisco’s in 1915, to celebrate the new canal, and the tea is said to have won there too. It looks as if one story has been told twice.",
-    "sourceIds": [],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "nantou:altitude-bands",
-    "pageId": "nantou",
-    "sectionKey": "altitude-bands",
-    "label": "Low, middle and high Nantou",
-    "axis": "place",
-    "basis": "trade_knowledge",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "nantou"
-      ]
-    },
-    "terms": [
-      {
-        "original": "高山茶",
-        "pinyin": "gāoshān chá",
-        "gloss": "high mountain tea"
-      }
-    ],
-    "rev": 1,
-    "scope": "How the trade divides Nantou tea country by height; general, not exact ranges.",
-    "text": "The trade splits Nantou's tea country by height. Low hills such as Mingjian grow tea for volume. The middle belt, around Zhushan, Sun Moon Lake and Dong Ding, is where roasted oolong is at home. Above about a thousand metres, around Shan Lin Xi and the high ground of Ren'ai Township, the gardens are cool and misty and make the light, sweet high mountain style. Which style a Nantou oolong follows depends on where in the county it grew, so the county name alone does not tell you whether it will be roasted or green and floral.",
     "sourceIds": [],
     "reviewState": "approved"
   }

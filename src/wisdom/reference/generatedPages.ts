@@ -11108,6 +11108,56 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       ]
     },
     {
+      "id": "long-yuan-hao",
+      "slug": "long-yuan-hao",
+      "kind": "named_tea",
+      "label": "Long Yuan Hao",
+      "nativeName": "龙园号",
+      "classOf": "any",
+      "sourceIds": [
+        "longyuanhao-company-profile",
+        "longyuanhao-founder",
+        "longyuanhao-history",
+        "menghai-factory-zhwiki"
+      ],
+      "sections": [
+        {
+          "key": "name-line",
+          "label": "Long Yuan Hao, in one line",
+          "text": "Long Yuan Hao is the pu’er brand Li Zhengxing registered in 1999, when he started a tea factory at Dadugang in Xishuangbanna.",
+          "sourceIds": [
+            "longyuanhao-founder"
+          ]
+        },
+        {
+          "key": "maker",
+          "label": "From a state farm to a family brand",
+          "text": "Long Yuan means dragon garden, and hao is an old ending for the name of a shop or trading house. The story starts at the state tea farm in Dadugang, in Xishuangbanna, where Li Zhengxing was sent as a technician in 1980. Over the years that followed he led its workers as they planted thousands of acres of tea. In 1999, when state firms were being reformed, he started a tea factory there, called it Longyuan and registered the Long Yuan Hao name. In 2003 it grew into a company named for the old tea mountains, which says it works with leaf from Xishuangbanna’s tea trees of a hundred years and more.",
+          "sourceIds": [
+            "longyuanhao-founder"
+          ]
+        },
+        {
+          "key": "menghai-story",
+          "label": "The son who came home to Menghai",
+          "text": "In 2005 one of Li Zhengxing’s sons, Li Chaojian, gave up a civil service post in a national ministry, went back to Menghai and started a tea factory. His father did not interfere much, and did not help much either. He wanted his sons to build something by their own ability. The Menghai Longyuan factory was formally set up that January, and it went on to make and sell the middle and upper range of Long Yuan Hao’s pu’er.",
+          "sourceIds": [
+            "longyuanhao-founder",
+            "longyuanhao-history"
+          ]
+        },
+        {
+          "key": "menghai-name",
+          "label": "Two factories with Menghai in the name",
+          "text": "Long Yuan Hao’s own Menghai factory is in Menghai town and was founded in 2005. It is not Menghai Tea Factory, the older works that was founded in 1940 and passed into private hands in 2004.",
+          "sourceIds": [
+            "longyuanhao-company-profile",
+            "menghai-factory-zhwiki"
+          ]
+        }
+      ]
+    },
+    {
       "id": "longji-tea",
       "slug": "longji-tea",
       "kind": "tea_type",
@@ -26301,6 +26351,33 @@ export const GENERATED_TEA_REFERENCE_REGISTRY = {
       "author": "",
       "publishedDate": "2025",
       "url": "https://europepmc.org/article/MED/39798359"
+    },
+    {
+      "sourceId": "longyuanhao-company-profile",
+      "publisher": "Long Yuan Tea",
+      "publisherRoleLabel": "Tea maker",
+      "title": "Company profile",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.longyuanhao.com/Outfit/artInfo/art_id/69"
+    },
+    {
+      "sourceId": "longyuanhao-founder",
+      "publisher": "Long Yuan Tea",
+      "publisherRoleLabel": "Tea maker",
+      "title": "Li Zhengxing and the making of Long Yuan Hao",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.longyuanhao.com/Star/artInfo/art_id/127"
+    },
+    {
+      "sourceId": "longyuanhao-history",
+      "publisher": "Long Yuan Tea",
+      "publisherRoleLabel": "Tea maker",
+      "title": "Long Yuan Tea, from its first factory on",
+      "author": "",
+      "publishedDate": "",
+      "url": "https://www.longyuanhao.com/Tea/artInfo/art_id/94"
     },
     {
       "sourceId": "luo-2025",

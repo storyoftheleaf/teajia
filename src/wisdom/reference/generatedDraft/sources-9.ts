@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wikipedia-mengding-ganlu-en",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mengding Ganlu tea",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/Mengding_Ganlu_tea"
+  },
+  {
+    "sourceId": "wikipedia-mengding-shan-zh",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mengding Mountain",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://zh.wikipedia.org/zh-cn/%E8%92%99%E9%A1%B6%E5%B1%B1"
+  },
+  {
+    "sourceId": "wikipedia-moc-chau",
+    "publisher": "Wikipedia",
+    "publisherRoleLabel": "Encyclopedia",
+    "title": "Mộc Châu district",
+    "author": "",
+    "publishedDate": "2026",
+    "url": "https://en.wikipedia.org/wiki/M%E1%BB%99c_Ch%C3%A2u_district"
+  },
+  {
     "sourceId": "wikipedia-naduvattam",
     "publisher": "Wikipedia",
     "publisherRoleLabel": "Encyclopedia",
@@ -876,32 +903,5 @@ export const PART: readonly PublicTeaReferenceSource[] = [
     "author": "Quanjin Wu et al.",
     "publishedDate": "2016-03",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4801010/"
-  },
-  {
-    "sourceId": "wu-altitude-2025",
-    "publisher": "PubMed Central",
-    "publisherRoleLabel": "Original research",
-    "title": "Identification and quality evaluation of Fuyun 6 and Zhongcha 108 tea fresh leaves at different altitudes",
-    "author": "Wu Liangji and colleagues",
-    "publishedDate": "2025",
-    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648093/"
-  },
-  {
-    "sourceId": "wu-rougui-2024",
-    "publisher": "Journal of Tea Science",
-    "publisherRoleLabel": "Original research",
-    "title": "Study on the Glycosidically Bound Volatiles and Aroma Constituents in the Processing of Wuyi Rougui",
-    "author": "Wu Zongjie et al.",
-    "publishedDate": "2024-02",
-    "url": "https://doaj.org/article/e834277c667d4e439e9df7b8e64ffcd5"
-  },
-  {
-    "sourceId": "wu-tea-garden-orchids-2024",
-    "publisher": "Global Ecology and Conservation",
-    "publisherRoleLabel": "Original research",
-    "title": "Ancient tea gardens play important role on in situ conservation of epiphytic orchids in southwest Yunnan, China",
-    "author": "Shi-Mao Wu and colleagues",
-    "publishedDate": "2024-01",
-    "url": "https://doaj.org/article/15045bcf06104c0394181c04c47974b6"
   }
 ];

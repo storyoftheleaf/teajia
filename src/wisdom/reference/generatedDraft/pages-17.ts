@@ -5,6 +5,117 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "rou-gui",
+    "slug": "rou-gui",
+    "kind": "cultivar",
+    "label": "Rou Gui",
+    "visibility": "public",
+    "nativeName": "肉桂",
+    "growsIn": "wuyi-mountains",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "deng-rougui-2026",
+      "fan-wuyi-cp-2022",
+      "global-tea-hut-2013-09-p3",
+      "liu-2022-oolong-chloroplast",
+      "wu-rougui-2024",
+      "xu-rougui-2022",
+      "zhang-wuyi-2024"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "A Wuyi bush named for a spice",
+        "sourceIds": [
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "history",
+        "label": "From one rock to the whole mountain",
+        "sourceIds": [
+          "global-tea-hut-2013-09-p3"
+        ]
+      },
+      {
+        "key": "parentage",
+        "label": "Parents unknown",
+        "sourceIds": [
+          "fan-wuyi-cp-2022",
+          "liu-2022-oolong-chloroplast"
+        ]
+      },
+      {
+        "key": "plant",
+        "label": "A late shrub",
+        "sourceIds": [
+          "xu-rougui-2022"
+        ]
+      },
+      {
+        "key": "aroma-why",
+        "label": "Where the cinnamon comes from",
+        "sourceIds": [
+          "deng-rougui-2026",
+          "wu-rougui-2024"
+        ]
+      },
+      {
+        "key": "place-why",
+        "label": "The same bush on different ground",
+        "sourceIds": [
+          "xu-rougui-2022",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "lookalikes",
+        "label": "Not to be confused with",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast",
+          "zhang-wuyi-2024"
+        ]
+      },
+      {
+        "key": "notice",
+        "label": "What people often notice",
+        "sourceIds": [
+          "xu-rougui-2022"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rou-gui-xiang",
+    "slug": "rou-gui-xiang",
+    "kind": "cultivar",
+    "label": "Rou Gui Xiang",
+    "visibility": "public",
+    "nativeName": "肉桂香",
+    "growsIn": "phoenix-mountain",
+    "leaf": "oolong-dark",
+    "sourceIds": [
+      "global-tea-hut-2022-06-p23",
+      "liu-2022-oolong-chloroplast"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "The cinnamon scent",
+        "sourceIds": [
+          "global-tea-hut-2022-06-p23"
+        ]
+      },
+      {
+        "key": "dna-why",
+        "label": "What the mother line says",
+        "sourceIds": [
+          "liu-2022-oolong-chloroplast"
+        ]
+      }
+    ]
+  },
+  {
     "id": "rui-xiang",
     "slug": "rui-xiang",
     "kind": "cultivar",

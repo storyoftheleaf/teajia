@@ -5,6 +5,33 @@ import type { PublicTeaReferenceSource } from '../claims';
 
 export const PART: readonly PublicTeaReferenceSource[] = [
   {
+    "sourceId": "wu-altitude-2025",
+    "publisher": "PubMed Central",
+    "publisherRoleLabel": "Original research",
+    "title": "Identification and quality evaluation of Fuyun 6 and Zhongcha 108 tea fresh leaves at different altitudes",
+    "author": "Wu Liangji and colleagues",
+    "publishedDate": "2025",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12648093/"
+  },
+  {
+    "sourceId": "wu-rougui-2024",
+    "publisher": "Journal of Tea Science",
+    "publisherRoleLabel": "Original research",
+    "title": "Study on the Glycosidically Bound Volatiles and Aroma Constituents in the Processing of Wuyi Rougui",
+    "author": "Wu Zongjie et al.",
+    "publishedDate": "2024-02",
+    "url": "https://doaj.org/article/e834277c667d4e439e9df7b8e64ffcd5"
+  },
+  {
+    "sourceId": "wu-tea-garden-orchids-2024",
+    "publisher": "Global Ecology and Conservation",
+    "publisherRoleLabel": "Original research",
+    "title": "Ancient tea gardens play important role on in situ conservation of epiphytic orchids in southwest Yunnan, China",
+    "author": "Shi-Mao Wu and colleagues",
+    "publishedDate": "2024-01",
+    "url": "https://doaj.org/article/15045bcf06104c0394181c04c47974b6"
+  },
+  {
     "sourceId": "wuyi-roast-levels-2021",
     "publisher": "RSC Advances",
     "publisherRoleLabel": "Peer-reviewed study",

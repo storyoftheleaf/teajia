@@ -5,6 +5,75 @@ import type { DraftReferencePage } from '../claims';
 
 export const PART: readonly DraftReferencePage[] = [
   {
+    "id": "oil-tea",
+    "slug": "oil-tea",
+    "kind": "leaf_grade",
+    "label": "Oil tea",
+    "visibility": "public",
+    "nativeName": "油茶",
+    "classOf": "own",
+    "leaf": "green",
+    "sourceIds": [
+      "economic-daily-sanjiang-2020"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "Tea you eat",
+        "sourceIds": []
+      },
+      {
+        "key": "one-chopstick",
+        "label": "One chopstick",
+        "sourceIds": []
+      },
+      {
+        "key": "gongcheng",
+        "label": "The hammer in the pan",
+        "sourceIds": []
+      },
+      {
+        "key": "other-oil-tea",
+        "label": "The other oil tea",
+        "sourceIds": [
+          "economic-daily-sanjiang-2020"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "oku-yutaka",
+    "slug": "oku-yutaka",
+    "kind": "cultivar",
+    "label": "Oku Yutaka",
+    "visibility": "public",
+    "nativeName": "おくゆたか",
+    "growsIn": "shizuoka",
+    "leaf": "green-needle",
+    "sourceIds": [
+      "global-tea-hut-2016-05-p33"
+    ],
+    "sections": [
+      {
+        "key": "definition",
+        "label": "What Oku Yutaka is",
+        "sourceIds": []
+      },
+      {
+        "key": "parentage",
+        "label": "An early mother, a late child",
+        "sourceIds": []
+      },
+      {
+        "key": "uses",
+        "label": "What it is made into",
+        "sourceIds": [
+          "global-tea-hut-2016-05-p33"
+        ]
+      }
+    ]
+  },
+  {
     "id": "okuhikari",
     "slug": "okuhikari",
     "kind": "cultivar",
@@ -907,58 +976,6 @@ export const PART: readonly DraftReferencePage[] = [
         "label": "Why its old trees matter to geneticists",
         "sourceIds": [
           "li-ancient-tea-trees-2024"
-        ]
-      }
-    ]
-  },
-  {
-    "id": "puer",
-    "slug": "puer",
-    "kind": "tea_family",
-    "label": "Pu’er",
-    "visibility": "public",
-    "nativeName": "普洱茶",
-    "sourceIds": [
-      "china-news-puer-2010",
-      "china-securities-puer-2007",
-      "ctma-puer-history-2021",
-      "global-tea-hut-2017-11-p49"
-    ],
-    "sections": [
-      {
-        "key": "identity",
-        "label": "A tea rooted in Yunnan",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "history",
-        "label": "Trade and continuity",
-        "sourceIds": [
-          "ctma-puer-history-2021"
-        ]
-      },
-      {
-        "key": "hong-kong-story",
-        "label": "How Hong Kong made aged pu'er by accident",
-        "sourceIds": [
-          "global-tea-hut-2017-11-p49"
-        ]
-      },
-      {
-        "key": "crash-story",
-        "label": "2007, the year pu'er crashed",
-        "sourceIds": [
-          "china-news-puer-2010",
-          "china-securities-puer-2007"
-        ]
-      },
-      {
-        "key": "modern-family",
-        "label": "The modern family",
-        "sourceIds": [
-          "ctma-puer-history-2021"
         ]
       }
     ]

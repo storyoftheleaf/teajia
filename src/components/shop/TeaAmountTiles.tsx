@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { InventoryItem } from '../../types';
 import { teaPurchaseQuote } from '../../lib/shopPurchase';
+import { isTwoPlaceTea } from '../../lib/twoPlaceTea';
 import { maximumCartPackGrams, sellUnitOf, wholePieceOf } from '../../lib/teaPricing';
 import { Button } from '../shared/Button';
 import { CustomAmountModal } from './alcove/AlcoveModals';
@@ -42,7 +43,7 @@ export function TeaAmountTiles({ item, grams, onChange }: { item: InventoryItem;
             <span>{option.label ?? `${option.grams}g`}</span><span className={price}>{shopPrice.total(option.totalUsd)}</span>
           </Button>
         ))}
-        {item.exactPackPriceUsd == null && (
+        {item.exactPackPriceUsd == null && !isTwoPlaceTea(item.id) && (
           <Button variant="plain" type="button" aria-pressed={Boolean(own)} aria-haspopup="dialog" className={look(Boolean(own))} onClick={() => setCustom(true)}>
             {own ? <><span>{own.grams}g</span><span className={price}>{shopPrice.total(own.totalUsd)}</span></> : <><span>Any</span><span className={price}>amount</span></>}
           </Button>

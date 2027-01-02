@@ -449,6 +449,183 @@ export const PART: readonly DraftClaim[] = [
     "pageVisibility": "public"
   },
   {
+    "claimId": "long-yuan-hao:maker",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "maker",
+    "label": "From a state farm to a family brand",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [
+      {
+        "original": "龙园号",
+        "pinyin": "lóng yuán hào",
+        "gloss": "dragon garden house"
+      },
+      {
+        "original": "李正行",
+        "pinyin": "lǐ zhèngxíng",
+        "gloss": "Li Zhengxing"
+      },
+      {
+        "original": "大渡岗",
+        "pinyin": "dàdùgǎng",
+        "gloss": "Dadugang"
+      }
+    ],
+    "rev": 1,
+    "scope": "Long Yuan Hao: who started it and why",
+    "text": "Long Yuan means dragon garden, and hao is an old ending for the name of a shop or trading house. The story starts at the state tea farm in Dadugang, in Xishuangbanna, where Li Zhengxing was sent as a technician in 1980. Over the years that followed he led its workers as they planted thousands of acres of tea. In 1999, when state firms were being reformed, he started a tea factory there, called it Longyuan and registered the Long Yuan Hao name. In 2003 it grew into a company named for the old tea mountains, which says it works with leaf from Xishuangbanna’s tea trees of a hundred years and more.",
+    "sourceIds": [
+      "longyuanhao-founder"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Long Yuan Hao: who started it and why",
+        "text": "Long Yuan means dragon garden, and hao is an old ending for the name of a shop or trading house. The story starts at the state tea farm in Dadugang, in Xishuangbanna, where Li Zhengxing was sent as a technician in 1980. Over the years that followed he led its workers as they planted thousands of acres of tea. In 1999, when state firms were being reformed, he started a tea factory there, called it Longyuan and registered the Long Yuan Hao name. In 2003 it grew into a company named for the old tea mountains, which says it works with leaf from Xishuangbanna’s tea trees of a hundred years and more.",
+        "approvedAt": "2027-01-01",
+        "reason": "Each statement read against the company’s own pages and checked twice for the 2005 cake.",
+        "evidenceIds": [
+          "EVIDENCE-E2AC1BE71EDE7B148A1B52FF",
+          "EVIDENCE-594F2F28F1315D7582219318",
+          "EVIDENCE-7C531782ADDC5494666B151E",
+          "EVIDENCE-0C4B253A26363F2AB684151E",
+          "EVIDENCE-506DF29D6A6E70037CA0FD30",
+          "EVIDENCE-0243731BB5A56F394E160134"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "long-yuan-hao:menghai-name",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "menghai-name",
+    "label": "Two factories with Menghai in the name",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Which Menghai factory a Long Yuan Hao cake names",
+    "text": "Long Yuan Hao’s own Menghai factory is in Menghai town and was founded in 2005. It is not Menghai Tea Factory, the older works that was founded in 1940 and passed into private hands in 2004.",
+    "sourceIds": [
+      "longyuanhao-company-profile",
+      "menghai-factory-zhwiki"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Which Menghai factory a Long Yuan Hao cake names",
+        "text": "Long Yuan Hao’s own Menghai factory is in Menghai town and was founded in 2005. It is not Menghai Tea Factory, the older works that was founded in 1940 and passed into private hands in 2004.",
+        "approvedAt": "2027-01-01",
+        "reason": "Each statement read against the company’s own pages and checked twice for the 2005 cake.",
+        "evidenceIds": [
+          "EVIDENCE-AAC16650E67272FE39665472",
+          "EVIDENCE-503E1D7D855B907E18C912A1",
+          "EVIDENCE-6AFB95BFD6F96FE9174270DA"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "long-yuan-hao:menghai-story",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "menghai-story",
+    "label": "The son who came home to Menghai",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [
+      {
+        "original": "李朝建",
+        "pinyin": "lǐ cháojiàn",
+        "gloss": "Li Chaojian"
+      },
+      {
+        "original": "勐海龙园茶厂",
+        "pinyin": "měnghǎi lóngyuán cháchǎng",
+        "gloss": "Menghai Longyuan Tea Factory"
+      }
+    ],
+    "rev": 1,
+    "scope": "How the Menghai factory began",
+    "text": "In 2005 one of Li Zhengxing’s sons, Li Chaojian, gave up a civil service post in a national ministry, went back to Menghai and started a tea factory. His father did not interfere much, and did not help much either. He wanted his sons to build something by their own ability. The Menghai Longyuan factory was formally set up that January, and it went on to make and sell the middle and upper range of Long Yuan Hao’s pu’er.",
+    "sourceIds": [
+      "longyuanhao-founder",
+      "longyuanhao-history"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "How the Menghai factory began",
+        "text": "In 2005 one of Li Zhengxing’s sons, Li Chaojian, gave up a civil service post in a national ministry, went back to Menghai and started a tea factory. His father did not interfere much, and did not help much either. He wanted his sons to build something by their own ability. The Menghai Longyuan factory was formally set up that January, and it went on to make and sell the middle and upper range of Long Yuan Hao’s pu’er.",
+        "approvedAt": "2027-01-01",
+        "reason": "Each statement read against the company’s own pages and checked twice for the 2005 cake.",
+        "evidenceIds": [
+          "EVIDENCE-07A8D3214CBBE785BA97D65E",
+          "EVIDENCE-FE5A1FC3BFBD5156B824F671",
+          "EVIDENCE-F8114CBBA6B2C5FBEDBA452B",
+          "EVIDENCE-15FF6CC53732644E753F1C51"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "long-yuan-hao:name-line",
+    "pageId": "long-yuan-hao",
+    "sectionKey": "name-line",
+    "label": "Long Yuan Hao, in one line",
+    "axis": "named_tea_history",
+    "basis": "sourced",
+    "listingEligible": false,
+    "appliesWhen": {
+      "named_tea": "long-yuan-hao"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Long Yuan Hao: what it is",
+    "text": "Long Yuan Hao is the pu’er brand Li Zhengxing registered in 1999, when he started a tea factory at Dadugang in Xishuangbanna.",
+    "sourceIds": [
+      "longyuanhao-founder"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Long Yuan Hao: what it is",
+        "text": "Long Yuan Hao is the pu’er brand Li Zhengxing registered in 1999, when he started a tea factory at Dadugang in Xishuangbanna.",
+        "approvedAt": "2027-01-01",
+        "reason": "Each statement read against the company’s own pages and checked twice for the 2005 cake.",
+        "evidenceIds": [
+          "EVIDENCE-E2AC1BE71EDE7B148A1B52FF",
+          "EVIDENCE-7C531782ADDC5494666B151E",
+          "EVIDENCE-F8114CBBA6B2C5FBEDBA452B"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "longji-tea:definition",
     "pageId": "longji-tea",
     "sectionKey": "definition",
@@ -750,216 +927,6 @@ export const PART: readonly DraftClaim[] = [
         "approvedAt": "2026-12-25",
         "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Five of six places in the note",
         "evidenceIds": []
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "longjing:definition",
-    "pageId": "longjing",
-    "sectionKey": "definition",
-    "label": "What Longjing is",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "zhejiang"
-      ],
-      "name_any": [
-        "longjing",
-        "long",
-        "lung",
-        "dragon",
-        "dragonwell"
-      ]
-    },
-    "terms": [
-      {
-        "original": "龙井",
-        "pinyin": "long jing",
-        "gloss": "dragon well"
-      },
-      {
-        "original": "西湖龙井",
-        "pinyin": "Xihu Longjing",
-        "gloss": "West Lake Longjing"
-      }
-    ],
-    "rev": 1,
-    "scope": "The type and the reach of its name",
-    "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
-    "sourceIds": [
-      "wiki-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "The type and the reach of its name",
-        "text": "Longjing is a pan fired green tea pressed flat, from the hills round West Lake at Hangzhou in Zhejiang. The name means Dragon Well, after a spring and village there. The leaf gives it away: straight, smooth, flat blades, yellow green more than deep green. The word now covers more ground than the lake. Three parts of Zhejiang may use the name, West Lake, Qiantang and Yuezhou, with West Lake Longjing the narrower name, and flat tea in the same manner is made in other provinces too.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three areas checked on the Chinese page",
-        "evidenceIds": [
-          "EVIDENCE-E250514E0F1BFC4541AE577B"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "longjing:history",
-    "pageId": "longjing",
-    "sectionKey": "history",
-    "label": "Temple tea to tribute",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "zhejiang"
-      ],
-      "name_any": [
-        "longjing",
-        "long",
-        "lung",
-        "dragon",
-        "dragonwell"
-      ]
-    },
-    "terms": [
-      {
-        "original": "十八棵御茶",
-        "pinyin": "shiba ke yu cha",
-        "gloss": "the eighteen imperial bushes"
-      }
-    ],
-    "rev": 1,
-    "scope": "History of the name; the 18 bushes as legend",
-    "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
-    "sourceIds": [
-      "global-tea-hut-2019-07-p49",
-      "wiki-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "History of the name; the 18 bushes as legend",
-        "text": "Tea grew by the Longjing spring and its temple by the Song dynasty, and by the Ming writers were praising the tea of Longjing above its Hangzhou neighbours. The Qing court raised it further. The story everyone tells is that the Qianlong emperor picked or tasted tea there and set apart 18 bushes before a temple for the throne. Eighteen bushes are still shown to visitors, though some tea people judge the present plants to be only about eighty to a hundred years old.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Both sources opened; bush age now given as the source gives it",
-        "evidenceIds": [
-          "EVIDENCE-8CDF1D8D21471C46FAFCC2ED",
-          "EVIDENCE-1F50892872E61ECA97B41995"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "longjing:making",
-    "pageId": "longjing",
-    "sectionKey": "making",
-    "label": "One pan, no rolling",
-    "axis": "process",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "origin_includes": [
-        "zhejiang"
-      ],
-      "name_any": [
-        "longjing",
-        "long",
-        "lung",
-        "dragon",
-        "dragonwell"
-      ]
-    },
-    "terms": [
-      {
-        "original": "青锅",
-        "pinyin": "qing guo",
-        "gloss": "the first, fixing pan"
-      },
-      {
-        "original": "辉锅",
-        "pinyin": "hui guo",
-        "gloss": "the finishing pan"
-      }
-    ],
-    "rev": 1,
-    "scope": "Traditional and machine pan shaping",
-    "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
-    "sourceIds": [
-      "wiki-xihu-longjing-zh"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Traditional and machine pan shaping",
-        "text": "Picked leaf is first spread to lose some water. Then it goes into a hot, smooth pan and is worked by hand or machine in two firings, with a rest between to let the moisture even out. The first, the green pan, fixes the leaf and starts the shape. The second, hui guo, presses it flat, smooths it and dries it. The hand work has names for its movements, shaking, pressing and rubbing among them. There is no separate rolling, which is why the leaf lies flat and whole.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Now cited to the page that describes the three stages",
-        "evidenceIds": [
-          "EVIDENCE-465F371A41B8622236064D54"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "luan-guapian:bushes",
-    "pageId": "luan-guapian",
-    "sectionKey": "bushes",
-    "label": "The bushes behind it",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Green",
-      "name_any": [
-        "guapian",
-        "gua",
-        "melon"
-      ],
-      "origin_includes": [
-        "anhui"
-      ]
-    },
-    "terms": [
-      {
-        "original": "群体种",
-        "pinyin": "qun ti zhong",
-        "gloss": "seed grown local population"
-      }
-    ],
-    "rev": 1,
-    "scope": "Three kinds of bush compared in one study",
-    "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
-    "sourceIds": [
-      "guapian-varieties-2024"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Three kinds of bush compared in one study",
-        "text": "The name does not fix the plant. A 2024 study made Guapian from three widely grown kinds: the old local seed population, a selection called Anhui 1 and another called Shuchazao. The seed population gave a clear roasted smell and a mellow taste, Anhui 1 a strong flowery smell and the most savour, and Shuchazao a cooked corn smell with the most bitterness.",
-        "approvedAt": "2026-12-25",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-25: Three varieties and their notes quoted from the abstract",
-        "evidenceIds": [
-          "EVIDENCE-FF506E29DAA0548E255DC328"
-        ]
       }
     ],
     "pageVisibility": "public"
