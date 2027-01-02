@@ -3498,13 +3498,8 @@ input[type="number"]::-webkit-outer-spin-button {
    other way to order this, and it would have quietly broken any child that
    needed to be absolutely placed. */
 .paper-surface { position: relative; }
-/* The navigation is the bar's other half, so it is made of the same sheet.
-   Applied here rather than as a class on the component, which owns the site's
-   navigation and should not be edited for a finish. */
 .paper-surface::before,
-.paper-surface::after,
-.bottom-nav-bar::before,
-.bottom-nav-bar::after {
+.paper-surface::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -3519,15 +3514,13 @@ input[type="number"]::-webkit-outer-spin-button {
    that weight overlay stops reading as paper under the surface and starts
    reading as haze over it. Same sheet means same numbers; the bar is
    translucent now, so the paper has the page showing through it to work with. */
-.paper-surface::before,
-.bottom-nav-bar::before {
+.paper-surface::before {
   background-image: url('/textures/label-paper.jpg');
   background-size: 400px 400px;
   filter: grayscale(1);
   opacity: 0.22;
 }
-.paper-surface::after,
-.bottom-nav-bar::after {
+.paper-surface::after {
   background-image: var(--alcove-grain);
   background-size: 200px 200px;
   opacity: 0.28;
@@ -3694,7 +3687,7 @@ aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: them
 /* The bottom bar's upper bar on a phone (Adrian, 2026-12-07: "Dark upper
    storey", with "the add to order of eight"; 2026-12-08: "they need to have
    the same shape as the other bars"). Its own capsule, the navigation's
-   shape to the value: the same width, the same round ends, the same keyline,
+   shape: the same width and the same round ends,
    a small gap above the navigation, which stays whole. It is the price
    list's dark ground. A shop page's order bar is the one (ProductDetailLayout);
    the shop list has none, its search and filters live in its top bar
@@ -4039,8 +4032,7 @@ body:has(.commerce-dock) .site-footer {
 .cart-toast-band {
   color-scheme: dark;
   overflow: hidden;
-  /* The same keyline the navigation and the order bar draw, so the three
-     objects that share this corner of the phone share an edge. */
+  /* The order bar's keyline. */
   border: 1px solid var(--tea-keyline);
   border-radius: 26px;
   background: rgb(var(--tea-ledger-rgb) / 0.97);
@@ -4081,16 +4073,7 @@ body:has(.save-sheet) .cart-toast { visibility: hidden; }
   body:has(.save-sheet) :is(.commerce-dock, .bottom-nav-bar) { visibility: hidden; }
 }
 
-/* The navigation's own shadow. It lived in an inline style, which no rule can
-   override, so the docked case below could never take effect. */
-.bottom-nav-bar {
-  box-shadow:
-    0 10px 32px rgb(0 0 0 / 0.45),
-    0 2px 8px rgb(0 0 0 / 0.25),
-    inset 0 1px 0 rgb(var(--tea-gold-rgb) / 0.06);
-}
-
-
+/* The supplier order sheet: the navigation drops its shadow. */
 body:has([data-supplier-order-sheet]) .bottom-nav-bar {
   box-shadow: none;
 }
@@ -5594,11 +5577,11 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
 
 /* Tasting keeps the site's floating capsule proportions and an overlapping seal. */
 .tasting-capsule { position:relative;flex-shrink:0;height:52px;display:flex;align-items:center;isolation:isolate;z-index:2;padding-inline:var(--space-1);margin:var(--space-2) var(--space-3) calc(var(--space-3) + env(safe-area-inset-bottom, 0px)); }
-.tasting-capsule-surface { pointer-events:none;position:absolute;inset:0;z-index:-1;border-radius:9999px;border:1px solid var(--tea-keyline);background:rgb(var(--tea-bg-rgb) / .92);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);clip-path:inset(-40px round 26px); }
+.tasting-capsule-surface { pointer-events:none;position:absolute;inset:0;z-index:-1; }
 .tasting-capsule-wing { flex:1;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(44px,1fr)); }
 .tasting-capsule-choice { height:48px;min-width:var(--tap-min);white-space:nowrap;font-family:var(--font-display);font-size:clamp(12.5px,4vw,15px);font-weight:400;text-transform:lowercase;color:var(--tea-text-sec);background:transparent;transition:color .45s,font-weight .45s,filter .45s; }
 .tasting-capsule-choice[aria-pressed=true] { color:var(--tea-gold);font-weight:600;filter:drop-shadow(0 0 8px rgb(var(--tea-gold-rgb) / .75)) drop-shadow(0 0 18px rgb(var(--tea-gold-rgb) / .32)); }
-.tasting-capsule-seal { flex:0 0 56px;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--tea-keyline);background:rgb(var(--tea-bg-rgb) / .92);backdrop-filter:blur(20px) saturate(180%);color:var(--tea-text-sec);isolation:isolate; }
+.tasting-capsule-seal { flex:0 0 56px;width:56px;height:56px;display:grid;place-items:center;position:relative;color:var(--tea-text-sec); }
 .tasting-capsule-seal svg { display:block;width:42px;height:42px;shape-rendering:geometricPrecision; }
 .tasting-capsule-seal svg path { stroke:var(--tea-text);stroke-width:11;stroke-linejoin:round; }
 .tasting-capsule button:focus-visible { outline:2px solid var(--tea-gold);outline-offset:2px; }

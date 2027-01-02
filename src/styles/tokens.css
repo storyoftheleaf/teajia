@@ -610,9 +610,8 @@
   /* Derived from --tea-gold-rgb at canonical alpha, keeps border/glow in sync with accent */
   --tea-border: rgb(var(--tea-gold-rgb) / 0.14);
   --tea-accent-sub: rgb(var(--tea-gold-rgb) / 0.16);
-  /* The keyline the floating bottom assembly draws around itself: the
-     navigation capsule, the order bar docked on top of it, and the
-     add-to-cart confirmation above that. Stronger on dark, where a near-black
+  /* The keyline of what stands over the navigation: the order bar and the
+     add-to-cart confirmation (the navigation itself is a .capsule). Stronger on dark, where a near-black
      bar sits on a dark page and the edge is the only thing separating them;
      on light the bar is already at full contrast against pale paper and the
      same weight would read as an outline drawn around it. */
@@ -1391,7 +1390,7 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 }
 @media (pointer: coarse) and (max-width: 389px) {
   /* Borrow the inset beside the capsule, leaving the icons inside it. */
-  .bottom-nav-bar { --nav-hit-edge: min(calc(var(--bottom-nav-side) + var(--border-w)), var(--space-2)); }
+  .bottom-nav-bar { --nav-hit-edge: min(var(--bottom-nav-side), var(--space-2)); }
   .bottom-nav-center svg { max-block-size: var(--fs-ui-16); }
 }
 @media (pointer: coarse) and (max-width: 360px) {
@@ -1533,6 +1532,41 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
 /* A six-digit invitation and its scannable, theme-independent print surface. */
 .tasting-share-code { font-size: clamp(var(--fs-ui-32), 19vw, 88px); letter-spacing: 0.08em; }
 .tasting-share-qr { display: block; width: min(100%, clamp(180px, 58dvh, 240px)); height: auto; }
+
+/* ═══ Soft graphite: the floating capsule (Adrian chose it, 2027-01-02) ═══
+   The phone's bottom bar, the tasting bar and the home opening's links are one
+   material: a smooth lit ground, an edge that catches light along the top, and
+   a soft shadow. No picture of a texture ("too 1990s"). `.capsule` is the
+   surface; the element brings its own position and shape. */
+:root, .dark, :root.light .dark, .light .dark {
+  --capsule-ground: linear-gradient(180deg, #33302a, #282622);
+  --capsule-edge: linear-gradient(180deg, rgb(242 228 202 / 0.38), rgb(242 228 202 / 0.05) 55%, transparent);
+  --capsule-shadow: 0 1px 1px rgb(0 0 0 / 0.3), 0 6px 14px -8px rgb(0 0 0 / 0.55), 0 18px 30px -22px rgb(0 0 0 / 0.55);
+}
+:root.light, .light {
+  --capsule-ground: linear-gradient(180deg, #fbf6ec, #efe6d7);
+  --capsule-edge: linear-gradient(180deg, rgb(142 109 46 / 0.16), rgb(142 109 46 / 0.3));
+  --capsule-shadow: 0 1px 1px rgb(36 29 19 / 0.06), 0 6px 14px -8px rgb(36 29 19 / 0.28), 0 18px 30px -22px rgb(36 29 19 / 0.3);
+}
+.capsule { isolation: isolate; border-radius: var(--radius-round); background: var(--capsule-ground); box-shadow: var(--capsule-shadow); }
+.capsule::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; padding: var(--border-w); border-radius: inherit; pointer-events: none;
+  background: var(--capsule-edge);
+  mask: linear-gradient(black 0 0) content-box exclude, linear-gradient(black 0 0);
+}
+/* Links inside one: a single word, or several sharing the capsule with a hairline between. */
+.capsule-link {
+  display: flex; align-items: center; justify-content: center; block-size: 46px; min-inline-size: var(--tap-min); padding-inline: 18px;
+  font-family: var(--font-body); font-weight: var(--fw-medium); font-size: 16px; white-space: nowrap; color: var(--tea-text);
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.capsule-link:only-child { padding-inline: 36px; font-size: 16.5px; }
+.capsule-link + .capsule-link { background: linear-gradient(rgb(var(--tea-text-rgb) / 0.16) 0 0) left center / var(--border-w) 40% no-repeat; }
+.capsule-link:hover { color: var(--tea-gold-lt); }
+.capsule-link:active { background-color: var(--wash-pressed); }
+.capsule-link:focus-visible { outline: none; border-radius: var(--radius-round); box-shadow: var(--focus-frame); }
+@media (max-width: 399px) { .capsule-link:not(:only-child) { padding-inline: 13px; font-size: 15.3px; } }
+@media (max-width: 349px) { .capsule-link:not(:only-child) { padding-inline: 9px; font-size: 14px; } }
 
 /* ═══ Home's opening day (src/pages/home/HomeDay.tsx) ═══
    How far above the screen's bottom edge its words start: over the phone's bar, or near the desk's edge. */
