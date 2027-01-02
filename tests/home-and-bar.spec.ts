@@ -181,13 +181,13 @@ test('Home: today\'s lines, or the four doors and "Come to a table"', async ({ p
 test('Read\'s three shelves on /read, /read/lessons and /wisdom, with the bar on or off', async ({ page }) => {
   for (const path of ['/read', '/read/lessons', '/wisdom']) {
     await page.goto(path);
-    const shelves = page.getByTestId('read-shelves');
+    const shelves = page.getByTestId(isPhone() ? 'read-shelves' : 'site-header-pages');
     await expect(shelves.getByRole('link')).toHaveText(['Stories', 'Lessons', 'Wisdom']);
     await expect(shelves.locator('[aria-current="page"]')).toHaveAttribute('href', path);
     await noHorizontalOverflow(page, path);
     if (barOn() && isPhone()) await expect(page.getByTestId('bottom-tab-bar').getByRole('button', { name: 'Read', exact: true })).toHaveAttribute('aria-current', 'page');
   }
-  await page.getByTestId('read-shelves').getByRole('link', { name: 'Stories' }).click();
+  await page.getByTestId(isPhone() ? 'read-shelves' : 'site-header-pages').getByRole('link', { name: 'Stories' }).click();
   await expect(page).toHaveURL(/\/read$/);
 });
 
