@@ -1,6 +1,6 @@
 /* The growing regions as a map to go into (RegionMap). At rest it lies in the page; open, it is the window.
    --land-story and --land-opened (0 to 1) come from the shared stage, landZoomStage.ts. */
-.region-map-hold { position: relative; block-size: calc(100svh - var(--region-map-rest)); min-block-size: var(--region-map-min); }
+.region-map-hold { position: relative; block-size: calc(100svh - var(--region-map-rest) - var(--site-header-h)); min-block-size: var(--region-map-min); }
 .region-map { position: absolute; inset: 0; overflow: hidden; isolation: isolate; color: var(--tea-text); background: var(--tea-bg); }
 .region-map:focus { outline: none; }
 .region-map[data-in] { position: fixed; inset: 0; margin: 0; padding: 0; border: 0; width: 100%; block-size: 100%; max-width: none; max-height: none; z-index: 60; overscroll-behavior: contain; }

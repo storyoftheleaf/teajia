@@ -4,9 +4,8 @@ import { useManageNav, isManagePathActive, roomTabs } from './manageNav';
 
 // A Manage room's own screens, as tabs across the top of the page on a laptop.
 // They used to be indented rows under the room in the column beside the rail;
-// moving them here is what lets the staff drawer stay one button wide
-// (LeftSidebar, 2026-11-25). The first tab is the room itself, under the same
-// word as its drawer button, so one word still leads to one place.
+// the rooms themselves are the header's second row (DesktopHeader). The first tab is the room itself, under the same
+// word as in the header, so one word still leads to one place.
 //
 // Publish also shows these tabs on phones so staff can reach Guest notes.
 export const ManageRoomTabs: React.FC = () => {

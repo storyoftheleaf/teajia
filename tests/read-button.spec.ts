@@ -6,8 +6,8 @@ import { test, expect } from './fixtures';
 test('the Read nav button navigates to /read', async ({ page }) => {
   await page.goto('/');
   const wide = (page.viewportSize()?.width ?? 0) >= 1024;
-  const nav = page.getByTestId(wide ? 'left-sidebar' : 'bottom-tab-bar');
-  // The sidebar spells Read as a real link, the phone bar as a button.
+  const nav = page.getByTestId(wide ? 'site-header' : 'bottom-tab-bar');
+  // The header spells Read as a real link, the phone bar as a button.
   const readBtn = nav.getByRole(wide ? 'link' : 'button', { name: 'Read', exact: true });
   await expect(readBtn).toBeVisible();
   await readBtn.click();

@@ -1,3 +1,7 @@
+## 2027-01-02: The laptop's navigation is a header, not a sidebar
+
+Adrian was "not loving the left sidebar" and picked the fourth of ten looks: one line across the top with teajiā in the middle, and a second row under it for a section's pages, "similar to the top, but just slightly darker. So they obviously are connected but different." His Manage buttons stand in that second row. The sidebar, its Manage drawer and the list that opened beside each word are gone; the phone is unchanged. See [layout](claude/layout.md#desktop--mobile-layout-principles). Check: `src/components/navSections.test.tsx`.
+
 ## 2026-12-30: Tea Wisdom is read on the site, not handed out as data
 
 Adrian: "I don't want this whole thing to be an open dataset, it's just inviting people to rip off everything I've done." The download of every record, the per-entry data files, the spreadsheets and the CC BY 4.0 license are gone, with the words on Tea Wisdom and in `llms.txt` that offered them. The public connector finds pages and no longer returns records. The signed-in connector gives a whole record to the platform owner alone. Every page reads as before. Copies taken earlier keep the license they came with, and the GitHub repository is still public. Check: `scripts/__tests__/export-wisdom-provenance.test.ts`.

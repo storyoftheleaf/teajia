@@ -246,11 +246,6 @@
       "sizes": 1,
       "fonts": 0
     },
-    "src/components/LeftSidebar.tsx": {
-      "colors": 2,
-      "sizes": 1,
-      "fonts": 0
-    },
     "src/components/Logos/LogoWordmark.tsx": {
       "colors": 1,
       "sizes": 0,

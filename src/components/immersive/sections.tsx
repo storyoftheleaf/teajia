@@ -354,7 +354,7 @@ export function BookPlate({ url, alt, caption, rememberSize }: { url?: string; a
 export function PinnedHero({ url, alt, title, kicker }: { url?: string; alt?: string; title: string; kicker?: string }) {
   return (
     <section className="relative" style={{ height: '210vh' }}>
-      <div className="sticky top-0 h-[100dvh] overflow-hidden">
+      <div className="sticky top-[var(--site-header-h)] h-[calc(100dvh-var(--site-header-h))] overflow-hidden">
         {url && <img src={url} alt={alt ?? ''} className="immersive-pinned-img absolute inset-0 w-full h-full object-cover" />}
         <div className="absolute inset-0" style={{ background: 'linear-gradient(rgba(20,18,15,.35), rgba(20,18,15,.72))' }} />
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-8">

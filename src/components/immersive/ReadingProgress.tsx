@@ -19,7 +19,7 @@ export function ReadingProgress() {
   return (
     <div
       aria-hidden
-      className="fixed top-0 left-0 h-[2px] z-modal"
+      className="fixed top-[var(--site-header-h)] left-0 h-[2px] z-modal"
       style={{ width: `${pct}%`, background: 'var(--tea-gold)' }}
     />
   );

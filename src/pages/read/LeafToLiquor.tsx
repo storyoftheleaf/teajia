@@ -19,6 +19,8 @@ import {
   S, C, F, ImmersiveRoot, ProgressTrack,
   useReadingProgress, useImmersiveChrome, grainCss, ACCENTS,
 } from './immersive';
+import { BAR_WORDS } from '../../components/navSections';
+import { usePageBar } from '../../lib/pageBar';
 import { hexA } from './articleParts';
 
 type Direction = 'manuscript' | 'gallery' | 'folio' | 'thread' | 'reverie';
@@ -655,6 +657,7 @@ const Reverie: React.FC = () => (
 //  SHELL, tab switcher + scroll behaviour
 // ════════════════════════════════════════════════════════════════════════════
 const LeafToLiquor: React.FC = () => {
+  usePageBar();
   // Each "direction" is a distinct template for the same piece. The template is
   // chosen by the URL (/read/leaf-to-liquor/<template>), so each one is its own
   // article-link in the Read index, no in-page mode switcher. Default: manuscript.
@@ -716,10 +719,11 @@ const LeafToLiquor: React.FC = () => {
       <Helmet><title>From Leaf to Liquor · Teajia</title></Helmet>
 
       {/* NAV with direction switcher */}
-      <nav style={{ position: 'sticky', top: 'env(safe-area-inset-top, 0px)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,40px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
+      <nav className="page-bar" style={{ position: 'sticky', top: 'var(--bar-top)', zIndex: 20, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, padding: '13px clamp(18px,4vw,40px)', background: 'rgb(var(--tj-read-bg-rgb) / 0.72)', backdropFilter: 'blur(14px)', WebkitBackdropFilter: 'blur(14px)', borderBottom: '1px solid rgb(var(--tj-read-gold-rgb) / 0.12)' }}>
         <a href="/read" className="shrink-0 tap-target -my-2 lg:my-0" style={{ display: 'flex', alignItems: 'center', gap: 9, textDecoration: 'none', color: 'inherit' }}>
           <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M9.5 3.5L5 7.5l4.5 4" stroke="var(--tj-gold, var(--tj-read-gold-default))" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }}>Teajia</span>
+          <span style={{ fontFamily: 'var(--font-masthead)', fontWeight: 500, fontSize: 17, letterSpacing: '0.14em', textTransform: 'uppercase', color: C.ink }} className="lg:hidden">Teajia</span>
+          <span className="hidden lg:inline"><span className="header-page-word">{BAR_WORDS.read}</span></span>
         </a>
         <span className="min-w-0 text-right" style={{ fontFamily: F.mono, fontSize: 10, letterSpacing: '0.2em', textTransform: 'uppercase', color: C.dim }}>
           From Leaf to Liquor <span className="whitespace-nowrap">· {DIRECTIONS.find((d) => d.key === active)?.label}</span>

@@ -93,7 +93,7 @@ async function linkTalk(page: Page, update = false) {
   if (!update) await page.screenshot({ path: `/tmp/tea-record-ar-passage-${viewport}.png`, fullPage: false, animations: 'disabled' });
   if (viewport === 'phone') {
     const buttonBox = await linkAction.boundingBox();
-    const nav = await page.locator('nav[aria-label="Main navigation"]').boundingBox();
+    const nav = await page.locator('nav[aria-label="Main navigation"]').filter({ visible: true }).boundingBox();
     expect(buttonBox!.y + buttonBox!.height).toBeLessThanOrEqual(nav!.y + 1);
   }
   await linkAction.click();

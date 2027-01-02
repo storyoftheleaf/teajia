@@ -82,14 +82,14 @@ export default function ImmersiveArticlePage({ article, verifiedAt }: { article:
         aria-label="Back"
         data-testid="immersive-back"
         className="btn-secondary btn-afloat tap-target fixed left-3 top-3 z-popover"
-        style={{ top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)' }}
+        style={{ top: 'calc(var(--bar-top) + 0.75rem)' }}
       >
         <span aria-hidden="true">&#8592;</span>
         Back
       </button>
       {favouritesOpen() && <div
         className="fixed right-3 z-popover bg-tea-bg/80 px-3 backdrop-blur-sm"
-        style={{ top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)' }}
+        style={{ top: 'calc(var(--bar-top) + 0.75rem)' }}
       >
         <KeepArticle articleId={article.id} />
       </div>}

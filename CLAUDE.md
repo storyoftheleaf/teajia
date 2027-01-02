@@ -96,7 +96,7 @@ Read `docs/COLOR_RULES.md` before writing any component styles. Full detail: [do
 - Mobile bottom nav overlaps content below `lg`: use `pb-nav` / `pb-nav-gap` / `bottom-nav` classes from `card-utilities.css`, never an inline `calc()`.
 - Full-screen admin overlays use `z-modal`, not `z-50` (z-50 blocks AccountPanel).
 - Headings/body via `TYPOGRAPHY_CLASSES`; raw sizes via `text-ui-N`. `text-[Npx]` for common sizes fails `lint:colors`.
-- Icon/button under 44×44 gets `tap-target` (never on the desktop rail words).
+- Icon/button under 44×44 gets `tap-target`.
 - Run `npm run lint:colors` before every commit. No exceptions.
 
 ## Money — detail in [docs/claude/money.md](docs/claude/money.md)
@@ -164,7 +164,7 @@ When Adrian says **"ship"**, follow [the Teajia release handoff](docs/claude/dep
 Use [Direction](docs/CONSOLIDATED_DIRECTION.md) to select work and [intake](TODO.md) for new observations. When work is built, superseded or abandoned, close its planning entry in the same change. Follow [Keep the plan current](docs/INDEX.md#keep-the-plan-current-as-part-of-the-work) for remaining release or human checks, historical evidence and safe removal of old briefs.
 
 ## Layout and buttons — [docs/claude/layout.md](docs/claude/layout.md)
-- Desktop rail and mobile bottom bar carry the same words from `src/components/navSections.ts` (Read, Tea table, Offerings, Shop; Adrian, 2026-12-07: Offerings took the place of Tea spaces, whose page `/tea-houses` now sits under Tea table. Offerings at `/offerings` is what Teajia offers and every way to take part; no label says "Work with". He chose "tea spaces" over "tea house": a tea house holds one or more tea spaces, and anyone can own a space) — keep them in sync. Craft is no longer a section (Adrian, 2026-11-27): Read holds three shelves, Stories (`/read`), Lessons (`/read/lessons`, what Craft became) and Wisdom (`/wisdom`, glossary at `/wisdom/glossary`). Manage rooms come from `src/components/manageNav.ts` only.
+- The laptop header (`DesktopHeader`; it replaced the left rail, Adrian, 2027-01-02) and the mobile bottom bar carry the same words from `src/components/navSections.ts` (Read, Tea table, Offerings, Shop; Adrian, 2026-12-07: Offerings took the place of Tea spaces, whose page `/tea-houses` now sits under Tea table. Offerings at `/offerings` is what Teajia offers and every way to take part; no label says "Work with". He chose "tea spaces" over "tea house": a tea house holds one or more tea spaces, and anyone can own a space) — keep them in sync. Craft is no longer a section (Adrian, 2026-11-27): Read holds three shelves, Stories (`/read`), Lessons (`/read/lessons`, what Craft became) and Wisdom (`/wisdom`, glossary at `/wisdom/glossary`). Manage rooms come from `src/components/manageNav.ts` only. Each section's pages, and the rooms in Manage, are the header's second row.
 - Back top-left; Cancel bottom-left; primary action on the right; close X top-right on centred modals, top-left on panels. Never below `text-tea-text-sec`.
 
 ## Back and forward: every admin place is in the address (Adrian, 2026-11-25)

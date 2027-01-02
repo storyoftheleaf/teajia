@@ -1,7 +1,7 @@
 import React from 'react';
 
 /**
- * The account glyph on the desktop rail and the phone bar: the person's head
+ * The account glyph on the laptop header and the phone bar: the person's head
  * and shoulders, always (Adrian, 2026-11-29: the initial in its place was not
  * wanted; the icon stays the icon on both).
  */

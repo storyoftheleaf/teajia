@@ -60,7 +60,7 @@
 .plant-family > header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); }
 .plant-family > header h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-3); font-family: var(--font-display); font-weight: 500; font-size: var(--fs-ui-28); line-height: 1.2; }
 .plant-opened { display: grid; grid-template-columns: minmax(0, 1fr) var(--plant-family-aside); gap: var(--space-8); align-items: start; margin-block: var(--space-6) var(--space-8); animation: plant-family-in var(--dur-standard) both; }
-.plant-opened > aside { position: sticky; top: calc(var(--space-8) * 2); }
+.plant-opened > aside { position: sticky; top: calc(var(--bar-top) + var(--space-8)); }
 .plant-opened > aside .plant-card { margin-bottom: var(--space-8); padding-bottom: var(--space-8); border-bottom: 1px solid var(--tea-border); }
 .plant-opened[data-small] { display: block; }
 .plant-opened[data-small] > aside { position: static; margin-top: var(--space-8); }

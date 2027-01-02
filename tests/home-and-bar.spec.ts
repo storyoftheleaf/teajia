@@ -58,15 +58,15 @@ async function shownWords(page: Page): Promise<string[]> {
     await expect(bar).toBeVisible();
     return bar.locator('.bottom-nav-label').allInnerTexts();
   }
-  const rail = page.getByRole('navigation', { name: 'Browse' });
-  await expect(rail).toBeVisible();
-  return rail.locator('.nav-rail-word').allInnerTexts();
+  const header = page.getByTestId('site-header');
+  await expect(header).toBeVisible();
+  return header.locator('.site-header__word').allInnerTexts();
 }
 
 function wordLink(page: Page, word: string) {
   return isPhone()
     ? page.getByTestId('bottom-tab-bar').getByRole('button', { name: word, exact: true })
-    : page.getByRole('navigation', { name: 'Browse' }).getByText(word, { exact: true });
+    : page.getByTestId('site-header').locator('.site-header__word').getByText(word, { exact: true });
 }
 
 test.beforeEach(async ({ page }) => {

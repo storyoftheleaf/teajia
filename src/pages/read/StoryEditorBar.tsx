@@ -27,7 +27,7 @@ const barWrap = (editing: boolean): React.CSSProperties => {
       position: 'fixed',
       left: editing ? 8 : 'auto',
       right: 8,
-      top: 'calc(env(safe-area-inset-top, 0px) + 52px)',
+      top: 'calc(var(--bar-top) + 52px)',
       zIndex: 200,
       display: 'flex',
       flexDirection: 'column',

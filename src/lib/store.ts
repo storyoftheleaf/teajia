@@ -91,14 +91,6 @@ export interface AuthUser {
 /** A half-filled product captured by the AddProductModal auto-save. */
 export type DraftProduct = Partial<Product>;
 
-/**
- * The two rooms of the desktop sidebar. 'browse' is the storefront (the same
- * four sections the mobile tab bar carries); 'manage' is the workshop. Only
- * one is visible at a time, which is what keeps the column from stacking two
- * navigation systems on top of each other.
- */
-export type SidebarRoom = 'browse' | 'manage';
-
 interface InventoryViewConfig {
   id: string;
   name: string;
@@ -180,15 +172,6 @@ interface AppState {
   favoriteTeas: string[];
   toggleFavoriteTea: (id: string) => void;
   setFavoriteTea: (id: string, saved: boolean) => void;
-
-  // Sidebar
-  sidebarCollapsed: boolean;
-  toggleSidebarCollapsed: () => void;
-  // Which room the desktop sidebar is showing: the storefront a visitor
-  // browses, or the workshop the business is run from. Only one hierarchy is
-  // visible at a time; the switch lives under the account row.
-  sidebarRoom: SidebarRoom;
-  setSidebarRoom: (room: SidebarRoom) => void;
 
   // Shop display preferences
   shopPriceWeight: 25 | 50 | 100;
@@ -589,12 +572,6 @@ const createdAppStore = create<AppState>()(
           };
         }),
 
-      // Sidebar
-      sidebarCollapsed: false,
-      toggleSidebarCollapsed: () => set((state) => ({ sidebarCollapsed: !state.sidebarCollapsed })),
-      sidebarRoom: 'browse',
-      setSidebarRoom: (sidebarRoom) => set({ sidebarRoom }),
-
       // The shop quotes 50 g by default; the toolbar toggle switches to 100 g.
       // Adrian's call (2026-09-09): 50 g is the amount most people actually
       // buy, so it is the figure the shelf should lead with.
@@ -794,7 +771,6 @@ const createdAppStore = create<AppState>()(
           return { draftProductByAccountId: next };
         }),
 
-
       // Public shop location
       shopStoreSlug: null,
       setShopStoreSlug: (slug) => set({ shopStoreSlug: slug }),
@@ -895,8 +871,6 @@ const createdAppStore = create<AppState>()(
         activeUserId: state.activeUserId,
         activeAccountId: state.activeAccountId,
         // isDevAdmin intentionally excluded, never persisted to localStorage (security fix)
-        sidebarCollapsed: state.sidebarCollapsed,
-        sidebarRoom: state.sidebarRoom,
         shopPriceWeight: state.shopPriceWeight,
         shopSort: state.shopSort,
         shopSavedOnly: state.shopSavedOnly,
@@ -1003,7 +977,6 @@ const createdAppStore = create<AppState>()(
     }
   )
 );
-
 
 /**
  * One store per page, however many times this module is evaluated.

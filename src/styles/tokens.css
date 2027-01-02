@@ -732,7 +732,6 @@
 
 :root {
   --tea-vignette-color: rgba(24, 19, 14, 0.12);
-  --teajia-sidebar-w: 3.75rem; /* the rail alone; LeftSidebar sets 7.25rem while the staff drawer is open */
 
   /* The two state hues the pill block needed and the palette did not have.
 
@@ -1459,6 +1458,31 @@ html[data-curate-dir='B'][data-curate-card] [data-form-layout='flow'] .curate-fl
   --status-strip-h: env(safe-area-inset-top, 0px);
   /* The tea page's reading line height on a phone. */
   --reading-lh-phone: 1.6;
+}
+/* The laptop header (DesktopHeader). --site-header-h is how tall it stands now,
+   zero on a phone and on a shared page that has none; --bar-top is where
+   anything that sticks to the top of the window stops. */
+:root {
+  --header-main-h: 4rem;
+  --header-pages-h: 2.875rem;
+  --header-name-h: 1.6875rem;
+  --site-header-h: 0px;
+  --bar-top: calc(env(safe-area-inset-top, 0px) + var(--site-header-h));
+}
+@media (min-width: 1024px) {
+  :root { --status-strip-h: var(--bar-top); }
+  :root[data-site-header='one'] { --site-header-h: var(--header-main-h); }
+  :root[data-site-header='two'] { --site-header-h: calc(var(--header-main-h) + var(--header-pages-h)); }
+}
+:root, .dark, :root.light .dark {
+  --header-ground: #24211d;
+  --header-ground-2: #1d1a17; /* one small step darker: "connected but different" */
+  --header-here: var(--tea-gold-lt);
+}
+:root.light {
+  --header-ground: #f4ece0;
+  --header-ground-2: #ece2d3;
+  --header-here: var(--tea-gold);
 }
 @media (max-width: 1023px) {
   :root { --status-strip-h: max(env(safe-area-inset-top, 0px), var(--status-strip-min)); }

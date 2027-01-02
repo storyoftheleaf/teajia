@@ -18,8 +18,8 @@ export const EMBLEM_BREATH_MS = 1900;
  * starting to load, blinking, and loading again (Adrian, 2026-11-29). So
  * every EmblemLoader is the same one:
  *
- * - it sits at the centre of the screen (beside the desktop rail, which sets
- *   --teajia-sidebar-w), whatever box it was mounted in, so the next wait's
+ * - it sits at the centre of the screen (under the laptop header, which
+ *   sets --site-header-h), whatever box it was mounted in, so the next wait's
  *   loader appears exactly where the last one was;
  * - its breath follows one clock for the whole page, so a loader that takes
  *   over from another carries on mid-breath instead of starting again.

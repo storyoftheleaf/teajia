@@ -488,7 +488,7 @@ export const ContributorEditorPanel: React.FC<Props> = ({ contributor, onClose, 
         aria-modal="true"
         aria-label={isNew ? 'New host' : 'Edit host'}
         onPaste={onPanelPaste}
-        className="sidebar-inset fixed inset-0 z-modal flex flex-col bg-tea-bg"
+        className="header-inset fixed inset-0 z-modal flex flex-col bg-tea-bg"
       >
         <header className="flex h-14 shrink-0 items-center gap-3 border-b border-tea-border px-3 sm:px-6">
           <button ref={closeButtonRef} type="button" onClick={onClose} disabled={saving} aria-label="Close" className="tap-target p-2 text-tea-text-sec hover:text-tea-text disabled:opacity-50"><X size={18} strokeWidth={1.5} /></button>

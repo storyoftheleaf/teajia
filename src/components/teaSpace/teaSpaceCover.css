@@ -102,7 +102,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: min(var(--band-cover-h), max(var(--band-cover-short-h), 100svh));
+  min-height: min(var(--band-cover-h), max(var(--band-cover-short-h), 100svh - var(--site-header-h)));
   overflow: hidden;
 }
 .tsb-cover-under-bar { margin-top: -64px; }

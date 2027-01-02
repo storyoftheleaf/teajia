@@ -268,7 +268,7 @@
   .tj-conv-cover {
     display: grid;
     grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    min-height: calc(100svh - 57px);
+    min-height: calc(100svh - 57px - var(--site-header-h));
   }
   .tj-conv-cover-photo { position: relative; overflow: hidden; min-height: 560px; }
   .tj-conv-cover-text {

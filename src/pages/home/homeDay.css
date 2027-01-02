@@ -6,11 +6,12 @@
   background: var(--tea-bg); color: var(--tea-text);
   /* It starts under the phone's status strip. Below it, the screen-tall stage ran past the foot and its buttons met the bar. */
   margin-block-start: calc(-1 * var(--status-strip-h));
+  --home-day-top: calc(var(--status-strip-h) - var(--site-header-h));
 }
-.home-day__stage { position: sticky; inset-block-start: 0; block-size: 100vh; block-size: 100dvh; overflow: hidden; }
+.home-day__stage { position: sticky; inset-block-start: var(--site-header-h); block-size: calc(100vh - var(--site-header-h)); block-size: calc(100dvh - var(--site-header-h)); overflow: hidden; }
 .home-day__picture {
   /* It fits the room above the words, so a short screen gets a smaller picture, never words over it. */
-  --room: calc(100dvh - var(--home-day-words));
+  --room: calc(100dvh - var(--site-header-h) - var(--home-day-words));
   position: absolute; inset-block-start: calc(var(--room) * 0.57); inset-inline-start: 50%; inline-size: min(108vw, var(--room) * 1.1); aspect-ratio: 1; transform: translate(-50%, -50%);
   /* No edge anywhere, and gone by the line where the words begin. */
   --home-day-fade: radial-gradient(closest-side, black 34%, color-mix(in srgb, black 72%, transparent) 56%, transparent 98%);
@@ -34,14 +35,16 @@
 .home-day__links { position: relative; display: flex; margin-block-start: calc(var(--space-6) + var(--space-2)); }
 
 @media (min-width: 1024px) {
-  .home-day__picture { inset-inline-start: calc(50% + var(--teajia-sidebar-w) / 2); inline-size: min(62vw, var(--room) * 1.22); }
-  .home-day__words { inset-inline: var(--teajia-sidebar-w) 0; }
+  /* It starts under the header, not behind it. */
+  .home-day { margin-block-start: 0; }
+  .home-day__picture { inline-size: min(62vw, var(--room) * 1.22); }
+  .home-day__words { inset-inline: 0; }
   .home-day__say { font-size: var(--fs-ui-34); max-inline-size: 40ch; }
   .home-day__title { font-size: var(--fs-ui-48); }
 }
 
 /* While the owner changes a picture it sits whole between the status strip and the words, so its buttons show and can be reached. */
-.home-day__picture[data-editing] { inset-block-start: calc((var(--room) + var(--status-strip-h)) * 0.5); inline-size: min(100vw, (var(--room) - var(--status-strip-h)) * 0.96); mask-image: none; }
+.home-day__picture[data-editing] { inset-block-start: calc((var(--room) + var(--home-day-top)) * 0.5); inline-size: min(100vw, (var(--room) - var(--home-day-top)) * 0.96); mask-image: none; }
 
 /* Short phones have room beside the words, even when no picture fits above.
    Keep every hour's links on the usable part of the screen above the bar. */

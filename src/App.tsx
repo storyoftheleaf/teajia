@@ -224,7 +224,7 @@ import type { PanelView } from './components/AccountPanel/types';
 import { useYourTablePage, YOUR_TABLE_PATHS } from './components/AccountPanel/useYourTablePage';
 const GlobalSearch = lazyPreload(() => import('./components/shared/GlobalSearch').then(m => ({ default: m.GlobalSearch })));
 import { useFindStep } from './hooks/useFindStep';
-import { LeftSidebar } from './components/LeftSidebar';
+import { DesktopHeader } from './components/DesktopHeader';
 import { BottomTabBar } from './components/BottomTabBar';
 import { SiteMenu } from './components/SiteMenu';
 import { cartPricingOf } from './lib/cartPricing';
@@ -945,19 +945,8 @@ const AppContent = () => {
     location.pathname === '/account/host' || location.pathname === OFFERINGS_PATH ||
     (location.pathname === '/store-launch-playbook' && new URLSearchParams(location.search).get('v') !== 'steps');
 
-  // The sidebar sets --teajia-sidebar-w while it is mounted, and it now mounts
-  // on public routes too. This only has to zero the variable where the sidebar
-  // genuinely is not there, which is the focused share route: zeroing it on
-  // every non-admin route would leave sidebar-inset overlays flush to the
-  // window edge and sitting under the sidebar.
-  useEffect(() => {
-    if (isFocusedShareRoute) {
-      document.documentElement.style.setProperty('--teajia-sidebar-w', '0px');
-    }
-  }, [isFocusedShareRoute]);
-
   return (
-    <div className={`${isAdminRoute ? 'h-dvh overflow-hidden' : 'min-h-dvh overflow-x-clip site-wall'} bg-tea-bg text-tea-text relative selection:bg-tea-gold selection:text-tea-bg font-serif flex flex-col lg:flex-row transition-colors duration-300 pt-[var(--status-strip-h)]`}>
+    <div className={`${isAdminRoute ? 'h-dvh overflow-hidden' : 'min-h-dvh overflow-x-clip site-wall'} bg-tea-bg text-tea-text relative selection:bg-tea-gold selection:text-tea-bg font-serif flex flex-col transition-colors duration-300 pt-[var(--status-strip-h)]`}>
 
       <div className="texture-overlay"></div>
       <ShortcutSheet />
@@ -972,23 +961,16 @@ const AppContent = () => {
       {/* Pull to Refresh Indicator */}
       {!isFocusedShareRoute && !isImmersiveRead && <PullToRefreshIndicator pullDistance={pullDistance} isRefreshing={isRefreshing} progress={progress} />}
 
-      {/* Desktop navigation is the sidebar, on every route rather than only on
-          admin. The floating bar used to carry the desk as well, on the argument
-          that one bar across every width is one mental model; in practice it
-          put navigation along the bottom edge of a desk screen, which is not
-          where the design puts it. The bar is now what it was drawn as: the
-          phone's navigation. */}
+      {/* The laptop's navigation is the header, on every route but a focused
+          share; below lg the phone's bottom bar is there instead. */}
       {!isFocusedShareRoute && (
-        <LeftSidebar activeSection={activeSection} onNavigate={setActiveSection} onAccountClick={handleOpenAccount} onCartClick={handleOpenCart} onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }} cartItemCount={cartCount} />
+        <DesktopHeader activeSection={activeSection} onNavigate={setActiveSection} onAccountClick={handleOpenAccount} onCartClick={handleOpenCart} onSearchClick={() => { window.dispatchEvent(new CustomEvent('dismiss-tasting-overlay')); setShowAccountModal(false); setAccountInitialView(undefined); setShowGlobalSearch(true); }} cartItemCount={cartCount} />
       )}
 
-      {/* Main Content Area. Every route clears the sidebar on the desk, public
-          included. Below lg the bar is there instead, which pb-nav-gap-lg on main is for. */}
-      <div className={`flex-1 min-w-0 min-h-0 flex flex-col relative ${
-        isFocusedShareRoute
-          ? 'lg:ml-0 lg:max-w-none'
-          : 'lg:ml-[var(--teajia-sidebar-w)] lg:max-w-[calc(100vw-var(--teajia-sidebar-w))]'
-      } lg:transition-[margin,max-width] lg:duration-300`}>
+      {/* Main Content Area. It starts under the laptop header (the wrapper's
+          top padding reads its height). Below lg the bar is there instead,
+          which pb-nav-gap-lg on main is for. */}
+      <div className="flex-1 w-full min-w-0 min-h-0 flex flex-col relative">
 
       {isAdminRoute ? (
         <Suspense fallback={<PageOutline />}>

@@ -38,7 +38,7 @@ export const EventForm: React.FC<EventFormProps> = ({ isOpen, onClose, initialDa
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 16 }}
-          className="fixed inset-0 sidebar-inset bg-tea-bg z-modal flex flex-col"
+          className="fixed inset-0 header-inset bg-tea-bg z-modal flex flex-col"
         >
           {/* Header, close-X on left per drawer/panel rule */}
           <div className="flex-shrink-0 flex items-center gap-3 px-6 py-4 border-b border-tea-border">
@@ -63,7 +63,7 @@ export const EventForm: React.FC<EventFormProps> = ({ isOpen, onClose, initialDa
         initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 16 }}
-        className="fixed inset-0 sidebar-inset bg-tea-bg z-modal flex flex-col"
+        className="fixed inset-0 header-inset bg-tea-bg z-modal flex flex-col"
       >
         <div className="flex-shrink-0 flex items-center gap-3 px-6 py-4 border-b border-tea-border">
           <button onClick={onClose} aria-label="Close" className="text-tea-text-sec hover:text-tea-text transition-colors p-1.5 tap-target">

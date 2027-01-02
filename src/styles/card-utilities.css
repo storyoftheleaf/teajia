@@ -114,21 +114,18 @@
 }
 .slide-loop { animation: slide-loop 3s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
 
-/* ==============================   Sidebar-aware full-screen panel offset
-   Add to any fixed inset-0 full-screen overlay so it
-   doesn't cover the desktop left sidebar.
-   --teajia-sidebar-w is set by LeftSidebar's useEffect.
+/* ==============================   Full-screen panels under the laptop header
+   Add to any fixed inset-0 full-screen overlay so it stands under
+   DesktopHeader and the navigation stays usable.
    ============================================ */
 
 @media (min-width: 1024px) {
-  .sidebar-inset {
-    left: var(--teajia-sidebar-w, 0px);
-  }
+  .header-inset { top: var(--bar-top); }
 }
 
 /* ==============================   The one loading emblem (EmblemLoader)
-   Every wait shows it at the same place, the centre of the screen beside
-   the desktop rail, so one wait handing over to the next never moves or
+   Every wait shows it at the same place, the centre of the screen under
+   the laptop header, so one wait handing over to the next never moves or
    restarts it. Its breath runs on one clock: EmblemLoader sets a negative
    animation-delay so a new loader joins mid-breath.
    ============================================ */
@@ -143,7 +140,7 @@
 
 @media (min-width: 1024px) {
   .emblem-loader-anchor {
-    left: calc(50% + var(--teajia-sidebar-w, 0px) / 2);
+    top: calc(50% + var(--site-header-h) / 2);
   }
 }
 
@@ -3526,146 +3523,104 @@ input[type="number"]::-webkit-outer-spin-button {
   opacity: 0.28;
 }
 
-/* The desk's navigation rail. The page's own ground lifted a few percent and
-   one keyline on the right edge: that is the entire material. No blur, no
-   paper, no shadow, no radius, so it reads as part of the page rather than an
-   object placed on it, which is what the two floating pods it replaced did on
-   a wide dark screen. Tone, never effects. */
-.nav-rail {
-  background: color-mix(in srgb, var(--tea-surface) 42%, rgb(var(--tea-bg-rgb)));
-  border-right: 1px solid var(--tea-keyline);
+/* The laptop header (DesktopHeader; Adrian, 2027-01-02): one line, the name
+   in the middle, and under it, where the section has pages of its own, a
+   second row one small step darker. No line and no shadow between them: the
+   tone alone says connected but different. A page that draws its own top bar
+   (.page-bar) and the shop's shelves (.shop-bar-row) wear the second row's
+   ground, so there are never three bars. */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: theme('zIndex.overlay');
+  display: none;
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--header-ground);
+  color: var(--tea-text-sec);
+  user-select: none;
 }
-
-/* The staff drawer beside the rail (LeftSidebar): a full-height porcelain
-   leaf joined to the rail, brightening toward the foot, a gold hairline down
-   its outer edge. The rooms stack up from the word manage, a small glyph
-   over each word in the rail's lowercase serif, hairlines between them; the
-   room you are in is lit gold on a soft gold wash. The word manage, open, is
-   gold with a gold hairline under it, and no longer folds into the drawer as
-   a tab (Adrian, 2026-11-27: flush, slim, chosen over eight other looks). */
-.nav-drawer {
-  justify-content: flex-end;
-  padding: 0 0 var(--space-3);
-  background: linear-gradient(180deg, var(--tea-surface), var(--tea-elevated));
-  border-right: 1px solid rgb(var(--tea-gold-rgb) / 0.22);
+.site-header__main {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  block-size: var(--header-main-h);
+  padding-inline: var(--space-4);
 }
-.nav-drawer-list { display: flex; flex-direction: column; }
-.nav-drawer-label, .nav-drawer-rule { display: none; }
-.nav-room {
-  position: relative;
-  display: flex;
-  flex-direction: column;
+.site-header__wing { display: flex; align-items: center; gap: clamp(1.875rem, 3.6vw, 3.25rem); }
+.site-header__wing:first-child { justify-content: flex-end; }
+.site-header__word, .header-page-word {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--tap-min);
+  font-family: var(--font-body);
+  line-height: 1;
+  text-transform: lowercase;
+  white-space: nowrap;
+  color: var(--tea-text-sec);
+  transition: color 150ms ease;
+}
+.site-header__word { font-size: var(--fs-ui-17); font-weight: var(--fw-medium); }
+.header-page-word { font-size: var(--fs-ui-15); }
+.site-header__icon {
+  display: inline-flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  gap: 4px;
-  min-height: var(--tap-min);
-  padding: var(--space-2) 0;
-  font-family: var(--font-body);
-  font-size: var(--fs-ui-8);
-  letter-spacing: 0.02em;
-  text-transform: lowercase;
+  inline-size: var(--tap-min);
+  block-size: var(--tap-min);
   color: var(--tea-text-sec);
-  white-space: nowrap;
-  transition: color 150ms ease, background-color 150ms ease;
-  font-weight: var(--fw-medium);
+  transition: color 150ms ease;
 }
-.nav-room ~ .nav-room { border-top: 1px solid var(--tea-border); margin: 0 var(--space-1); }
-.nav-room:hover { color: var(--tea-text); }
-.nav-room:focus-visible { outline: 2px solid rgb(var(--tea-gold-rgb) / 0.5); outline-offset: 1px; }
-.nav-room[aria-current="page"] { margin: 0; color: var(--tea-gold); background: rgb(var(--tea-gold-rgb) / 0.08); }
-.nav-room[aria-current="page"] + .nav-room { border-top-color: transparent; }
-.nav-room-glyph { flex-shrink: 0; }
-.nav-manage-word { position: relative; flex-shrink: 0; }
-.nav-manage-word::after {
-  content: '';
-  position: absolute;
-  inset: calc(-1 * var(--space-3)) calc(-1 * var(--space-2));
+.site-header__person { margin-inline-start: calc(-1 * clamp(1.875rem, 3.6vw, 3.25rem)); }
+.site-header__name {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--tap-min);
+  margin-inline: clamp(2.125rem, 4.2vw, 3.75rem);
+  color: var(--tea-text);
+  transition: opacity 150ms ease;
 }
-.nav-manage-word[data-open="true"]::before {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -8px;
-  width: 20px;
-  margin-left: -10px;
-  border-top: 1px solid var(--tea-gold);
-}
-
-/* The rail's words sit close, 14px type on a 20px gap, which is the design
-   Adrian picked off the canvas. `.tap-target` would make each word a 44px box
-   and spread the column down the whole edge, so the hit area grows here by a
-   pseudo-element instead: the full rail width, and half the gap above and
-   below, so the column is one contiguous strip of targets with nothing
-   moved. The rail is desktop only (hidden below lg), pointer territory. */
-.nav-rail-word {
-  position: relative;
-}
-.nav-rail-word::after {
-  content: '';
-  position: absolute;
-  left: -24px;
-  right: -24px;
-  top: -10px;
-  bottom: -10px;
-}
-
-/* What is behind a rail word (Adrian, 2026-12-30): the pages under it, the
-   same list the footer's columns carry, in a leaf joined to the rail's edge.
-   It opens while the pointer rests on the word, or the keyboard is inside it,
-   after a short pause so a pointer passing down the rail opens nothing. */
-.rail-leaf-host {
-  position: relative;
+/* The mark's marks sit above its letters, so it drops a hair to stand level with the words. */
+.site-header__wordmark { block-size: var(--header-name-h); inline-size: auto; margin-block-start: var(--space-1); }
+.site-header__pages {
   display: flex;
-  width: 100%;
+  align-items: center;
   justify-content: center;
+  gap: clamp(1.625rem, 3vw, 2.625rem);
+  block-size: var(--header-pages-h);
+  background: var(--header-ground-2);
 }
-.rail-leaf {
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: var(--space-4) var(--space-6) var(--space-4) var(--space-4);
-  white-space: nowrap;
-  background: color-mix(in srgb, var(--tea-surface) 42%, rgb(var(--tea-bg-rgb)));
-  border: 1px solid var(--tea-keyline);
-  border-left: 0;
-  visibility: hidden;
-  opacity: 0;
-  transition: opacity 150ms ease, visibility 0s linear 150ms;
+.site-header__name:hover { opacity: 0.8; }
+:is(.site-header__word, .header-page-word, .site-header__icon):hover { color: var(--tea-text); }
+:is(.site-header__word, .header-page-word, .site-header__icon)[aria-current] { color: var(--header-here); }
+:is(.site-header__word, .header-page-word, .site-header__icon, .site-header__name):focus-visible {
+  outline: 2px solid rgb(var(--tea-gold-rgb) / 0.5);
+  outline-offset: -2px;
 }
-/* `:focus-visible`, not `:focus-within`: a clicked word keeps focus, and the
-   leaf would stay open over the page after the pointer had gone. Hover only
-   where there is a real pointer, so a tap on a wide tablet leaves none stuck. */
-.rail-leaf-host:has(:focus-visible) .rail-leaf {
-  visibility: visible;
-  opacity: 1;
-  transition: opacity 150ms ease 140ms, visibility 0s linear 140ms;
-}
-@media (hover: hover) {
-  .rail-leaf-host:hover .rail-leaf {
-    visibility: visible;
-    opacity: 1;
-    transition: opacity 150ms ease 140ms, visibility 0s linear 140ms;
+@media (min-width: 1024px) {
+  .site-header { display: block; }
+  .page-bar, .shop-bar-row {
+    background: var(--header-ground-2) !important;
+    border-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
-}
-/* The leaf reaches over the page, whose own sticky bars share the rail's
-   layer and come later: the rail steps up one while a leaf is open. */
-aside:has(.rail-leaf-host:hover, .rail-leaf-host :focus-visible) { z-index: theme('zIndex.overlay'); }
-.rail-leaf-word { line-height: 1; letter-spacing: 0.04em; transition: color 150ms ease; }
-.rail-leaf-word:focus-visible { outline: 2px solid rgb(var(--tea-gold-rgb) / 0.5); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-  .rail-leaf, .rail-leaf-host:hover .rail-leaf, .rail-leaf-host:has(:focus-visible) .rail-leaf { transition: none; }
-}
-
-/* A two-word rail label on two lines held close, so "tea" over "table"
-   reads as one word and stays inside the 60px rail (Adrian, 2026-11-27). */
-.rail-stacked {
-  display: block;
-  width: min-content;
-  text-align: center;
+  /* The shop's shelves, set as the second row's words. */
+  .shop-shelves { gap: clamp(1.625rem, 3vw, 2.625rem); }
+  .shop-shelves > button {
+    border-color: transparent;
+    font-family: var(--font-body);
+    font-size: var(--fs-ui-15);
+    letter-spacing: normal;
+    text-transform: lowercase;
+  }
+  .shop-shelves > button[aria-selected='true'] { color: var(--header-here); }
+  /* A page is as tall as the window less the header, so a short one does not scroll. */
+  #main-content, #main-content :is(.min-h-screen, .min-h-dvh, .min-h-\[100dvh\]) {
+    min-height: calc(100dvh - var(--site-header-h));
+  }
+  /* A jump to a heading lands under the header. */
+  html { scroll-padding-top: var(--site-header-h); }
 }
 
 /* One price-list material for the product bar and the catalogue popup. */
@@ -3949,14 +3904,9 @@ body:has(.commerce-dock) .site-footer {
        round. A bar in an arbitrary corner of a desk window reads as something
        that came loose; a bar in the place the app already puts its floating
        bar reads as the app. */
-    /* Centred on the reading, not on the window. The navigation used to centre
-       on the viewport because nothing sat beside it; there is a sidebar there
-       now, and centring on the window puts the bar visibly left of the column
-       it belongs to. The sidebar publishes its own width, and it changes when
-       it collapses, so the offset is read from that rather than assumed. */
-    left: var(--teajia-sidebar-w, 0px);
+    left: 0;
     right: 0;
-    width: min(760px, calc(100vw - var(--teajia-sidebar-w, 0px) - 64px));
+    width: min(760px, calc(100vw - 64px));
     margin-inline: auto;
     transform: none;
     bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
@@ -3982,7 +3932,7 @@ body:has(.commerce-dock) .site-footer {
   /* On a desk the tea's bar is as wide as what it holds: the amount takes the
      width of its words, not 470px of empty field, and the bar stops covering
      the reading column beside it. */
-  .commerce-dock[data-tea-product-order] { width: fit-content; max-width: min(760px, calc(100vw - var(--teajia-sidebar-w, 0px) - 64px)); }
+  .commerce-dock[data-tea-product-order] { width: fit-content; max-width: min(760px, calc(100vw - 64px)); }
   .commerce-dock[data-tea-product-order] .alcove-dock-decision { flex: 0 1 auto; }
   .commerce-dock[data-tea-product-order] .alcove-dock-amount { flex: 0 1 auto; min-width: 8.5rem; }
 }
@@ -4006,16 +3956,15 @@ body:has(.commerce-dock) .site-footer {
    shelves sit centred in the page, so half the page width either side of the
    parent's centre is the page's edge. */
 .shop-bar-bleed {
-  --bleed-side: 0px;
   --bleed-pad: 1rem;
-  --bleed-w: calc(100vw - var(--bleed-side));
+  --bleed-w: 100vw;
   width: var(--bleed-w);
   max-width: none;
   margin-inline: calc(50% - var(--bleed-w) / 2);
   padding-inline: calc(max(0px, (var(--bleed-w) - 2 * var(--bleed-pad) - 1400px) / 2) + var(--bleed-pad));
 }
 @media (min-width: 768px) { .shop-bar-bleed { --bleed-pad: 1.5rem; } }
-@media (min-width: 1024px) { .shop-bar-bleed { --bleed-side: var(--teajia-sidebar-w, 0px); --bleed-pad: 2.5rem; } }
+@media (min-width: 1024px) { .shop-bar-bleed { --bleed-pad: 2.5rem; } }
 
 /* Adrian, 2026-12-19: "you're adding it too high up... look at what the cart
    looks like on the other areas". On a phone the band now stands exactly where
@@ -4096,8 +4045,10 @@ html:has(.tj-immersive) .status-strip { background: var(--tj-read-bg); }
    least 6px tall touching the top. So the strip is always that tall there, in
    the page's own ground, and fades into the page below over a long soft edge,
    so no bar reads (Adrian, 2026-12-21). */
+.sticky[class~='top-[env(safe-area-inset-top)]'] { top: var(--status-strip-h); }
+/* On a laptop the header carries the strip's height itself. */
+@media (min-width: 1024px) { .status-strip { display: none; } }
 @media (max-width: 1023px) {
-  .sticky[class~='top-[env(safe-area-inset-top)]'] { top: var(--status-strip-h); }
   .status-strip::after {
     content: ''; position: absolute; inset: 100% 0 auto; block-size: var(--status-strip-fade);
     background: linear-gradient(to bottom, rgb(var(--tea-bg-rgb) / 0.9), rgb(var(--tea-bg-rgb) / 0.55) 35%, rgb(var(--tea-bg-rgb) / 0.2) 70%, rgb(var(--tea-bg-rgb) / 0));
@@ -4461,12 +4412,12 @@ body.cart-panel-open :is(.commerce-dock, .nav-storey) {
   }
 }
 
-/* A tea opened from a link sits beside the desktop sidebar, never over it. */
+/* A tea opened from a link sits under the laptop header, never over it. */
 @media (min-width: 1024px) {
-  .link-tea-page { left: var(--teajia-sidebar-w, 0px); }
+  .link-tea-page { top: var(--bar-top); }
   /* The tea page's paper is laid over the whole window; here it stops at the
-     sidebar too, or it greys the sidebar out. */
-  .link-tea-page .paper-ground::before { left: var(--teajia-sidebar-w, 0px); }
+     header too, or it greys the header out. */
+  .link-tea-page .paper-ground::before { top: var(--bar-top); }
 }
 
 /* Date and saving share an uninterrupted tea-coloured ground. */
@@ -4779,7 +4730,8 @@ button.tea-weigh-price:focus-visible { outline: none; box-shadow: var(--focus-fr
   position: relative;
   padding-top: var(--space-3);
   --tea-heading-top: calc(var(--page-header-h, 0px) + var(--status-strip-h, 0px) + var(--shop-bar-h, var(--space-12)));
-  scroll-margin-top: var(--tea-heading-top);
+  /* The window already keeps the laptop header clear (scroll-padding-top). */
+  scroll-margin-top: calc(var(--tea-heading-top) - var(--site-header-h));
 }
 /* The observed line moves with the sticky offset when the toolbar wraps.
    Its bottom edge meets the viewport top as the heading touches the bar. */
