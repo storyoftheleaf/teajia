@@ -5,6 +5,76 @@ import type { DraftClaim } from '../claims';
 
 export const PART: readonly DraftClaim[] = [
   {
+    "claimId": "white-needle-golden-lotus:lotus",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "lotus",
+    "label": "An older lotus",
+    "axis": "grade",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [
+      {
+        "original": "芽茶",
+        "pinyin": "ya cha",
+        "gloss": "bud tea"
+      }
+    ],
+    "rev": 1,
+    "scope": "The lotus comparison in a book of 1775",
+    "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+    "sourceIds": [
+      "global-tea-hut-2018-12-p19"
+    ],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "The lotus comparison in a book of 1775",
+        "text": "The lotus comparison is far older than ripe tea. A Qing book of 1775, retold by the writer Yang Kai, says that bud tea from the Puerh area, picked before Grain Rain and left unpressed, had a flavour as sweet as lotus flowers and a colour as green as lotus leaves. That was fresh, green leaf. The later name borrows the flower for a dark, fermented tea, so the old line is a cousin of the name and not proof of where the recipe came from.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Date and words opened in the 2018 history",
+        "evidenceIds": [
+          "EVIDENCE-6D50A62DFD4F00E07EC99147"
+        ]
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
+    "claimId": "white-needle-golden-lotus:notice",
+    "pageId": "white-needle-golden-lotus",
+    "sectionKey": "notice",
+    "label": "What people often notice",
+    "axis": "sensory_observation",
+    "basis": "trade_knowledge",
+    "listingEligible": false,
+    "appliesWhen": {
+      "grade": "white-needle-golden-lotus"
+    },
+    "terms": [],
+    "rev": 1,
+    "scope": "Common impressions of teas under this name",
+    "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+    "sourceIds": [],
+    "reviewState": "approved",
+    "previousRevisions": [
+      {
+        "rev": 1,
+        "origin": "approved",
+        "scope": "Common impressions of teas under this name",
+        "text": "People often look for a lotus leaf or lotus flower scent, a soft and sweet cup, a deep red liquor and small, golden tipped leaf.",
+        "approvedAt": "2026-12-24",
+        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Four of six places agree",
+        "evidenceIds": []
+      }
+    ],
+    "pageVisibility": "public"
+  },
+  {
     "claimId": "white-needle-golden-lotus:raw-question",
     "pageId": "white-needle-golden-lotus",
     "sectionKey": "raw-question",
@@ -888,50 +958,6 @@ export const PART: readonly DraftClaim[] = [
         "evidenceIds": [
           "EVIDENCE-2A43E992948994AC8C3A6B1F",
           "EVIDENCE-B104B85AF7120A1707014D9F"
-        ]
-      }
-    ],
-    "pageVisibility": "public"
-  },
-  {
-    "claimId": "wudong-mountain-chaozhou:weather",
-    "pageId": "wudong-mountain-chaozhou",
-    "sectionKey": "weather",
-    "label": "Cloud, rain and frost",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "wudong"
-      ]
-    },
-    "terms": [
-      {
-        "original": "大坪",
-        "pinyin": "Daping",
-        "gloss": "a village with more sun"
-      }
-    ],
-    "rev": 1,
-    "scope": "Local climate",
-    "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
-    "sourceIds": [
-      "global-tea-hut-2022-06-p18"
-    ],
-    "reviewState": "approved",
-    "previousRevisions": [
-      {
-        "rev": 1,
-        "origin": "approved",
-        "scope": "Local climate",
-        "text": "Sea winds rise against the range, cool and drop their water, and every 100 metres of height takes nearly half a degree off the temperature. In April, in the middle of the spring harvest, about eight days in ten on Wudong are overcast and wet. A local saying has it that Daping village is good for sun-drying tea, while Wudong village never sees the sun. Winter can bite too. In December 1999 the lake near the summit froze more than 30 centimetres thick, branches snapped, and young plants and grafts died.",
-        "approvedAt": "2026-12-24",
-        "reason": "Approved by the Opus judge under Adrian's written rules, 2026-12-24: Article read in full; April share, temperature step and 1999 freeze all matched",
-        "evidenceIds": [
-          "EVIDENCE-A495E703B508FF6430748E0E",
-          "EVIDENCE-DE34CE51AEF607E3E3BCBE53",
-          "EVIDENCE-69693C21CBB1229B69405A69"
         ]
       }
     ],

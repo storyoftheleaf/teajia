@@ -3,6 +3,49 @@ import type { PublicClaim } from '../claims';
 
 export const PART: readonly PublicClaim[] = [
   {
+    "claimId": "tongmu-village-wuyi:bushes-why",
+    "pageId": "tongmu-village-wuyi",
+    "sectionKey": "bushes-why",
+    "label": "What the DNA of the old bushes shows",
+    "axis": "place",
+    "basis": "sourced",
+    "listingEligible": true,
+    "appliesWhen": {
+      "origin_includes": [
+        "tongmu"
+      ]
+    },
+    "terms": [
+      {
+        "original": "菜茶",
+        "pinyin": "càichá",
+        "gloss": "Cai Cha, vegetable tea"
+      },
+      {
+        "original": "星村",
+        "pinyin": "Xīngcūn",
+        "gloss": "Xingcun, a town on the rock tea side"
+      },
+      {
+        "original": "桐木关",
+        "pinyin": "Tóngmù Guān",
+        "gloss": "Tongmu pass"
+      },
+      {
+        "original": "建阳",
+        "pinyin": "Jiànyáng",
+        "gloss": "Jianyang, a district of northern Fujian"
+      }
+    ],
+    "rev": 1,
+    "scope": "Genetics of the old Wuyi bushes; 9 samples were from Tongmu Guan",
+    "text": "The old seed-grown bushes of Wuyi, called Cai Cha, are not one population. A 2022 study compared 137 tea plants from the mountain and its surroundings by their DNA, and the local bushes split into two groups. Those from Xingcun, on the rock tea side, fell in with teas from elsewhere in Fujian and had mixed with them. Those from Tongmu Guan, Guangze and Jianyang formed a second group that stood more on its own. The authors suggest that this may be because it descends from the original tea of the core of the mountain. That is an idea and not yet a proof, and only 9 of the plants came from Tongmu Guan.",
+    "sourceIds": [
+      "liu-2022-wuyi-snp"
+    ],
+    "reviewState": "approved"
+  },
+  {
     "claimId": "tongmu-village-wuyi:forest",
     "pageId": "tongmu-village-wuyi",
     "sectionKey": "forest",
@@ -915,56 +958,6 @@ export const PART: readonly PublicClaim[] = [
     "sourceIds": [
       "wikipedia-chicoral",
       "wikipedia-la-cumbre"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "valle-del-cauca:where-it-is",
-    "pageId": "valle-del-cauca",
-    "sectionKey": "where-it-is",
-    "label": "Where Valle del Cauca is",
-    "axis": "place",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "origin_includes": [
-        "valle del cauca"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "The department's location and land",
-    "text": "Valle del Cauca is a department of western Colombia that reaches the Pacific, with Cali as its capital. The broad valley of the Cauca River runs between the Western and Central ranges of the Andes. The valley floor is farm country known for sugar cane, and coffee grows in the mountains.",
-    "sourceIds": [
-      "wikipedia-valle-del-cauca"
-    ],
-    "reviewState": "approved"
-  },
-  {
-    "claimId": "wakocha:definition",
-    "pageId": "wakocha",
-    "sectionKey": "definition",
-    "label": "Red tea from Japan",
-    "axis": "type",
-    "basis": "sourced",
-    "listingEligible": true,
-    "appliesWhen": {
-      "type": "Red",
-      "origin_includes": [
-        "japan"
-      ],
-      "name_any": [
-        "wakocha",
-        "japanese black tea",
-        "japanese red tea"
-      ]
-    },
-    "terms": [],
-    "rev": 1,
-    "scope": "public Tea Wisdom page",
-    "text": "Wakocha just means Japanese red tea. Many of the bushes were planted for green tea, and the red tea they give is mild and soft. The name is young. It was suggested in 2003, after farmers had begun to make red tea again.",
-    "sourceIds": [
-      "sohu-japanese-red-tea-2017"
     ],
     "reviewState": "approved"
   }

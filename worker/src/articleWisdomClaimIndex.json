@@ -19032,6 +19032,17 @@
     ]
   },
   {
+    "id": "three-cranes:basket-number",
+    "public": true,
+    "withdrawn": false,
+    "revisions": [
+      {
+        "rev": 1,
+        "text": "On Three Cranes tea, the small baskets usually carry four digits. The first is the grade of the leaf, with 0 for special grade and 1 for first. The second is the last digit of the year the tea was put away to age, and the last two are the batch. So a basket marked 2506, sold as tea from 2015, is second grade, batch 06. One digit for the year leaves a question open: a 5 can mean 2005 or 2015, and the rest of the label has to settle it.\n\nThe big baskets usually carry five digits and put the year first. A 5 follows for the Wuzhou factory, then the grade and the batch. So 85109 is first grade from 2008. Newer numbers give the year two digits, and 21001 is special grade from 2021."
+      }
+    ]
+  },
+  {
     "id": "three-cranes:definition",
     "public": true,
     "withdrawn": false,
@@ -19061,6 +19072,10 @@
       {
         "rev": 1,
         "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade number such as third grade. The four or five digit codes that follow the brand name on many labels are recipe or batch numbers. What each digit stands for is not established here, so the number is best read as a lookup against the seller's own description."
+      },
+      {
+        "rev": 2,
+        "text": "The mark tells a buyer who made the tea: Wuzhou Tea Factory, working in its own warehouses. Sellers also treat it as a sign of consistent factory making, which is a reputation and not a measure of any one tea. It does not say how old the tea is, which leaf it holds or how it is stored. Those come from the rest of the label: the harvest year and the year of packing, which are often printed as a pair, and a grade such as third grade. Many labels also carry a number of four or five digits after the brand name. It holds the grade, the year the tea was put away to age and the batch."
       }
     ]
   },

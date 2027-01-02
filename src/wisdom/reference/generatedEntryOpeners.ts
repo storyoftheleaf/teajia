@@ -237,4 +237,5 @@ export const GENERATED_ENTRY_OPENERS: Readonly<Record<string, string>> = {
   "fed37e7f-fb67-4422-a888-27f5cca1f022": "Inspiration is a raw pu’er from Yunnan, sold as loose leaf rather than pressed.",
   "ff4e1549-98ee-4498-be19-f80730c38ece": "Bai cha simply means white tea, so the word that matters in this name is Yunnan.",
   "holding_acc_teajia_bali_1b25999d-ce0f-43e7-8f0b-3e0198e9da09": "Lao Tong Zhi means “old comrade,” and the comrade is the tea maker Zou Bingliang.",
+  "holding_acc_teajia_bali_6c3f0877-3e82-4a5c-9ca7-7775cbf408b9": "Liu Bao is named for Liubao, a town in Cangwu County in eastern Guangxi, under the river city of Wuzhou.",
 };
