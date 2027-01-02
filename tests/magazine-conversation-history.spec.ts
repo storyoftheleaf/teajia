@@ -120,7 +120,9 @@ test('leaving for Read after a chapter change restores the later reading positio
   await expect(heading).toBeInViewport();
   await expect.poll(() => page.evaluate(() => window.history.state?.magazineReturnLink)).toBeUndefined();
   await expect.poll(() => page.locator('#part-1').evaluate(el => Math.abs(
+    // The laptop header's height is the window's own scroll padding; a phone has none.
     el.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(el).scrollMarginTop)
+      - (Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)
   ))).toBeLessThanOrEqual(2);
   await page.evaluate(() => window.scrollBy({ top: 140, behavior: 'instant' }));
   const laterPosition = await page.evaluate(() => window.scrollY);
